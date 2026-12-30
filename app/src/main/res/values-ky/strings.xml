@@ -169,7 +169,7 @@
     <string name="theme_dark">Караңгы</string>
     <string name="typeface_monospace">Системанын бирдей туурадагы арибы</string>
     <string name="typeface_sans">Керттиксиз</string>
-    <string name="wrap_lines">Узун саптарды бөлүп көрсөтүү</string>
+    <string name="wrap_lines">Узун саптарды кийинки сапка өткөрүү</string>
     <string name="font_size">Ариптин өлчөмү</string>
     <string name="font_size_value">%1$d sp</string>
     <string name="font_sample">- [ ] Гүлдөрдү сугаруу</string>
