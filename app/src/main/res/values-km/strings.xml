@@ -130,7 +130,7 @@
     <string name="event_created">បានបង្កើតនៅក្នុង Drive</string>
     <string name="event_trashed">បានផ្លាស់ទីទៅធុងសំរាមនៅក្នុង Drive</string>
     <string name="event_removed">បានផ្លាស់ទីទៅធុងសំរាមនៅលើទូរសព្ទនេះ</string>
-    <string name="event_deletion_cancelled">បានបោះបង់ការលុប កំណត់ចំណាំត្រូវបានផ្លាស់ប្ដូរនៅក្នុង Drive</string>
+    <string name="event_deletion_cancelled">កំណត់ចំណាំមិនត្រូវបានលុបទេ ព្រោះវាបានផ្លាស់ប្ដូរនៅក្នុង Drive</string>
     <string name="event_conflict">ទំនាស់ បានរក្សាទុកកំណែទាំងពីរ</string>
     <string name="event_recovered">បានសង្គ្រោះអត្ថបទដែលត្រូវបានសរសេរជាន់ពីលើ</string>
     <string name="event_renamed">បានប្ដូរឈ្មោះនៅក្នុង Drive</string>
