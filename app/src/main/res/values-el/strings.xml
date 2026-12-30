@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Σημειώσεις</string>
+    <string name="back">Πίσω</string>
+    <string name="cancel">Ακύρωση</string>
+    <string name="clear">Απαλοιφή</string>
+    <string name="connect">Σύνδεση με το Google Drive</string>
+    <string name="connect_short">Σύνδεση</string>
+    <string name="choose_folder">Επιλογή φακέλου</string>
+    <string name="decide">Απόφαση</string>
+    <string name="delete">Διαγραφή</string>
+    <string name="got_it">Το κατάλαβα</string>
+    <string name="more_options">Περισσότερες επιλογές</string>
+    <string name="name">Όνομα</string>
+    <string name="open">Άνοιγμα</string>
+    <string name="previous_versions">Προηγούμενες εκδόσεις</string>
+    <string name="rename">Μετονομασία</string>
+    <string name="restore">Επαναφορά</string>
+    <string name="sort_selected">Επιλεγμένο</string>
+    <string name="sign_in">Είσοδος</string>
+    <string name="sign_out">Έξοδος</string>
+    <string name="sync">Συγχρονισμός</string>
+    <string name="syncing">Συγχρονισμός…</string>
+    <string name="trash">Κάδος</string>
+    <string name="try_again">Δοκιμάστε ξανά</string>
+    <string name="undo">Αναίρεση</string>
+    <string name="yesterday">Χθες</string>
+    <string name="last_sync">Συγχρονισμός: %1$s</string>
+    <string name="note_text">Κείμενο σημείωσης</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Μεταφέρθηκε στον κάδο</string>
+    <string name="message_connect_first">Συνδέστε το Google Drive για να συγχρονίσετε τις σημειώσεις</string>
+    <string name="message_failed">Δεν ήταν δυνατό. Δεν άλλαξε τίποτα.</string>
+    <string name="message_folder">Συνδεδεμένος φάκελος: «%1$s»</string>
+    <string name="message_restored">Επαναφέρθηκε ως «%1$s»</string>
+    <string name="message_signed_out">Έγινε έξοδος από τον λογαριασμό</string>
+    <string name="message_settings_lost">Οι ρυθμίσεις είχαν καταστραφεί και επανήλθαν στις προεπιλογές. Τα καρφιτσώματα χάθηκαν, οι σημειώσεις δεν επηρεάζονται.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Διένεξη: έκδοση του Drive</string>
+    <string name="state_conflict_phone">Διένεξη: έκδοση του τηλεφώνου</string>
+    <string name="state_damaged">Κατεστραμμένη στο τηλέφωνο</string>
+    <string name="state_not_in_drive">Δεν υπάρχει στο Drive</string>
+    <string name="state_only_on_phone">Μόνο σε αυτό το τηλέφωνο</string>
+    <string name="state_recovered">Κείμενο που διασώθηκε</string>
+    <string name="state_removal_approved">Θα αφαιρεθεί στον συγχρονισμό</string>
+    <string name="state_removal_asked">Αφαιρέθηκε από το Drive;</string>
+    <string name="state_synced">Συγχρονισμένη</string>
+    <string name="state_waiting">Αναμένει μεταφόρτωση</string>
+
+    <!-- Note list -->
+    <string name="notes">Σημειώσεις</string>
+    <string name="new_note">Νέα σημείωση</string>
+    <string name="new_note_name">Νέα σημείωση.md</string>
+    <string name="no_notes">Δεν υπάρχουν ακόμα σημειώσεις. Πατήστε + για να γράψετε την πρώτη.</string>
+    <string name="date">Ημερομηνία</string>
+    <string name="sorted">Ταξινόμηση: %1$s</string>
+    <string name="sort_newest">Πρώτα οι νεότερες</string>
+    <string name="sort_oldest">Πρώτα οι παλαιότερες</string>
+    <string name="sort_a_z">Όνομα, Α έως Ω</string>
+    <string name="sort_z_a">Όνομα, Ω έως Α</string>
+    <string name="search">Αναζήτηση</string>
+    <string name="search_hint">Αναζήτηση σε ονόματα και κείμενα</string>
+    <string name="close_search">Κλείσιμο αναζήτησης</string>
+    <string name="nothing_found">Δεν βρέθηκε τίποτα για «%1$s»</string>
+    <string name="banner_unsaved">Δεν ήταν δυνατή η αποθήκευση του κειμένου της σημείωσης «%1$s». Μην κλείσετε την εφαρμογή, συνεχίζει να προσπαθεί.</string>
+    <string name="banner_sign_in">Ο συγχρονισμός σταμάτησε: η Google ζητά να συνδεθείτε ξανά. Οι σημειώσεις σας είναι ασφαλείς σε αυτό το τηλέφωνο.</string>
+    <string name="banner_not_connected">Οι σημειώσεις σας βρίσκονται μόνο σε αυτό το τηλέφωνο. Συνδέστε το Google Drive για να τις συγχρονίσετε.</string>
+    <string name="banner_no_folder">Επιλέξτε τον φάκελο του Google Drive με τις σημειώσεις σας.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Δεν αποθηκεύτηκε</string>
+    <string name="editor_saving">Αποθήκευση…</string>
+    <string name="editor_waiting">Αποθηκεύτηκε στο τηλέφωνο, αναμένει μεταφόρτωση</string>
+    <string name="save_failed">Δεν ήταν δυνατή η αποθήκευση του κειμένου στο τηλέφωνο. Ίσως δεν υπάρχει ελεύθερος χώρος. Το κείμενο είναι ακόμα εδώ και η εφαρμογή συνεχίζει να προσπαθεί. Μην κλείσετε την εφαρμογή.</string>
+    <string name="notice_conflict_copy">Αυτή η σημείωση άλλαξε στο Drive ενώ γράφατε. Το κείμενό σας βρίσκεται τώρα σε αυτό το ξεχωριστό αντίγραφο. Η αρχική σημείωση έχει την έκδοση του Drive.</string>
+    <string name="notice_new_note">Η αρχική σημείωση αφαιρέθηκε ενώ γράφατε. Το κείμενό σας αποθηκεύτηκε ως νέα σημείωση «%1$s».</string>
+    <string name="notice_removed">Αυτή η σημείωση αφαιρέθηκε και βρίσκεται στον κάδο. Αν αλλάξετε το κείμενο, θα γίνει νέα σημείωση.</string>
+    <string name="mark_conflict_phone">Η σημείωση άλλαξε και σε αυτό το τηλέφωνο και στο Drive. Αυτό το αντίγραφο έχει την έκδοση αυτού του τηλεφώνου και η αρχική σημείωση έχει την έκδοση του Drive. Διατηρούνται και οι δύο.</string>
+    <string name="mark_conflict_drive">Η σημείωση άλλαξε και σε αυτό το τηλέφωνο και στο Drive. Αυτή είναι η έκδοση του Drive. Η έκδοση αυτού του τηλεφώνου βρίσκεται σε ξεχωριστό αντίγραφο. Διατηρούνται και οι δύο.</string>
+    <string name="mark_recovered">Αυτό το κείμενο γράφτηκε σε άλλη συσκευή και αντικαταστάθηκε από μια μεταφόρτωση. Η εφαρμογή το αποθήκευσε ως ξεχωριστή σημείωση.</string>
+    <string name="mark_recovered_several">Μια μεταφόρτωση ίσως αντικατέστησε κείμενα από άλλη συσκευή. Θα τα βρείτε στις προηγούμενες εκδόσεις αυτής της σημείωσης για 30 ημέρες.</string>
+    <string name="mark_removal_asked">Πολλές σημειώσεις εξαφανίστηκαν ταυτόχρονα από τον φάκελο του Drive και αυτή είναι μία από αυτές.</string>
+    <string name="read_only_not_utf8">Αυτό το αρχείο δεν είναι σε UTF-8, γι’ αυτό εδώ μπορείτε μόνο να το διαβάσετε. Κάποιοι χαρακτήρες ίσως είναι λανθασμένοι. Ένα αντίγραφο σε UTF-8 μπορεί να υποστεί επεξεργασία και το αρχείο μένει όπως είναι.</string>
+    <string name="read_only_too_large">Αυτό το αρχείο είναι μεγαλύτερο από 2 MB, γι’ αυτό εδώ μπορείτε μόνο να το διαβάσετε.</string>
+    <string name="damaged_explanation">Το κείμενο αυτής της σημείωσης έχει καταστραφεί σε αυτό το τηλέφωνο. Αν η σημείωση υπάρχει στο Drive, ο επόμενος συγχρονισμός θα την κατεβάσει ξανά. Δείτε και τις προηγούμενες εκδόσεις.</string>
+    <string name="note_missing">Αυτή η σημείωση δεν υπάρχει πια. Δείτε στον κάδο.</string>
+    <string name="redo">Επανάληψη</string>
+    <string name="find_in_note">Εύρεση στη σημείωση</string>
+    <string name="find_position">%1$d από %2$d</string>
+    <string name="find_previous">Προηγούμενη αντιστοιχία</string>
+    <string name="find_next">Επόμενη αντιστοιχία</string>
+    <string name="line_numbers">Αριθμοί γραμμών</string>
+    <string name="current_line">Επισήμανση τρέχουσας γραμμής</string>
+    <string name="highlight">Επισήμανση Markdown</string>
+    <string name="auto_indent">Εσοχή νέας γραμμής όπως στην προηγούμενη</string>
+    <string name="auto_capitals">Κεφαλαίο στην αρχή των προτάσεων</string>
+    <string name="suggestions">Πρόταση και διόρθωση λέξεων</string>
+    <string name="line_spacing">Διάστιχο</string>
+    <string name="line_spacing_tight">Μικρό</string>
+    <string name="line_spacing_normal">Κανονικό</string>
+    <string name="line_spacing_wide">Μεγάλο</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Συγχρονισμός τώρα</string>
+    <string name="never_synced">Δεν έχει γίνει ακόμα συγχρονισμός</string>
+    <string name="last_success">Τελευταίος επιτυχής συγχρονισμός: %1$s</string>
+    <string name="needs_attention">Απαιτούν προσοχή</string>
+    <string name="activity">Δραστηριότητα</string>
+    <string name="no_activity">Δεν έχει συμβεί ακόμα τίποτα.</string>
+    <string name="result_finished">Ολοκληρώθηκε χωρίς προβλήματα</string>
+    <string name="result_no_folder">Δεν έχει συνδεθεί φάκελος του Google Drive. Οι σημειώσεις βρίσκονται μόνο σε αυτό το τηλέφωνο.</string>
+    <string name="result_already_running">Εκτελούνταν ακόμα άλλος συγχρονισμός.</string>
+    <string name="result_cancelled">Ο συγχρονισμός διακόπηκε. Ο επόμενος θα συνεχίσει.</string>
+    <string name="result_folder_unavailable">Ο φάκελος δεν είναι διαθέσιμος στο Drive ή βρίσκεται στον κάδο του. Καμία σημείωση δεν άλλαξε εξαιτίας αυτού.</string>
+    <string name="result_sign_in_needed">Η Google ζητά να συνδεθείτε ξανά. Μέχρι τότε, οι αλλαγές μένουν στο τηλέφωνο.</string>
+    <string name="result_drive_error">Το Google Drive δεν είναι προσβάσιμο ή απέρριψε το αίτημα. Οι αλλαγές μένουν στο τηλέφωνο και θα σταλούν αργότερα.</string>
+    <string name="database_unreadable">Δεν είναι δυνατή η ανάγνωση των σημειώσεων σε αυτό το τηλέφωνο. Η εφαρμογή δεν άλλαξε ούτε διέγραψε τίποτα. Κλείστε την εφαρμογή και ανοίξτε την ξανά. Αν εγκαταστήσατε παλαιότερη έκδοση, εγκαταστήστε ξανά τη νεότερη.</string>
+    <string name="result_storage_error">Το τηλέφωνο δεν μπόρεσε να αποθηκεύσει τις σημειώσεις. Ελέγξτε τον ελεύθερο χώρο.</string>
+    <string name="not_in_drive_explanation">Το αρχείο διαγράφηκε οριστικά ή η εφαρμογή έχασε την πρόσβαση σε αυτό. Η σημείωση υπάρχει ακόμα σε αυτό το τηλέφωνο.</string>
+    <string name="delete_from_phone">Διαγραφή από το τηλέφωνο</string>
+    <string name="upload_again">Νέα μεταφόρτωση στο Drive</string>
+    <string name="removals_explanation">Υπάρχουν ακόμα σε αυτό το τηλέφωνο. Αφαιρέθηκαν σκόπιμα;</string>
+    <string name="remove_from_phone">Ναι, μεταφορά στον κάδο</string>
+    <string name="keep_and_upload">Όχι, νέα μεταφόρτωση</string>
+    <string name="event_uploaded">Μεταφορτώθηκε στο Drive</string>
+    <string name="event_downloaded">Λήφθηκε από το Drive</string>
+    <string name="event_created">Δημιουργήθηκε στο Drive</string>
+    <string name="event_trashed">Μεταφέρθηκε στον κάδο του Drive</string>
+    <string name="event_removed">Μεταφέρθηκε στον κάδο του τηλεφώνου</string>
+    <string name="event_deletion_cancelled">Η διαγραφή ακυρώθηκε, η σημείωση άλλαξε στο Drive</string>
+    <string name="event_conflict">Διένεξη, διατηρήθηκαν και οι δύο εκδόσεις</string>
+    <string name="event_recovered">Διασώθηκε κείμενο που είχε αντικατασταθεί</string>
+    <string name="event_renamed">Μετονομάστηκε στο Drive</string>
+    <string name="event_name_replaced">Μετονομάστηκε και στις δύο πλευρές, διατηρήθηκε το όνομα του Drive</string>
+    <string name="event_previous_name">Όνομα στο τηλέφωνο: %1$s</string>
+    <string name="event_not_in_drive">Δεν βρέθηκε στο Drive</string>
+    <string name="event_history_unavailable">Δεν ήταν δυνατός ο έλεγχος αν αντικαταστάθηκε κάποια αλλαγή</string>
+    <string name="event_failed">Δεν συγχρονίστηκε</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Οι σημειώσεις μένουν σε αυτόν τον κάδο για 30 ημέρες.</string>
+    <string name="trash_empty">Ο κάδος είναι κενός. Οι διαγραμμένες σημειώσεις μένουν εδώ για 30 ημέρες.</string>
+    <string name="versions_hint">Τα κείμενα που αντικατέστησε ο συγχρονισμός και οι αλλαγές που δεν αποθηκεύσατε μένουν εδώ για 30 ημέρες. Η «Επαναφορά» δημιουργεί νέα σημείωση.</string>
+    <string name="versions_empty">Δεν υπάρχουν προηγούμενες εκδόσεις. Τα κείμενα που αντικαθιστά ο συγχρονισμός και οι αλλαγές που δεν αποθηκεύετε μένουν εδώ για 30 ημέρες.</string>
+    <string name="reason_deleted_on_phone">Διαγράφηκε σε αυτό το τηλέφωνο</string>
+    <string name="reason_removed_in_drive">Διαγράφηκε ή μετακινήθηκε στο Drive</string>
+    <string name="reason_folder_changed">Άλλαξε ο φάκελος του Drive ή ο λογαριασμός</string>
+    <string name="reason_previous_version">Αντικαταστάθηκε από την έκδοση του Drive</string>
+    <string name="reason_overwritten">Αντικαταστάθηκε στο Drive από μεταφόρτωση</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Προβολή κειμένου</string>
+    <string name="saved_damaged">Αυτό το κείμενο έχει καταστραφεί στο τηλέφωνο και δεν μπορεί να εμφανιστεί.</string>
+    <string name="saved_missing">Αυτή η καταχώριση δεν βρίσκεται πια στον κάδο.</string>
+
+    <!-- Settings -->
+    <string name="settings">Ρυθμίσεις</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Χωρίς αυτό, οι σημειώσεις μένουν μόνο σε αυτό το τηλέφωνο</string>
+    <string name="account">Λογαριασμός</string>
+    <string name="folder">Φάκελος</string>
+    <string name="no_folder">Δεν έχει επιλεγεί ακόμα</string>
+    <string name="sign_out_explanation">Η εφαρμογή δείχνει πρώτα τι θα γίνει με τις σημειώσεις</string>
+    <string name="theme">Θέμα</string>
+    <string name="theme_system">Όπως το σύστημα</string>
+    <string name="theme_light">Φωτεινό</string>
+    <string name="theme_dark">Σκούρο</string>
+    <string name="typeface_monospace">Σταθερού πλάτους του συστήματος</string>
+    <string name="typeface_sans">Χωρίς ακρεμόνες</string>
+    <string name="wrap_lines">Αναδίπλωση μεγάλων γραμμών</string>
+    <string name="font_size">Μέγεθος γραμματοσειράς</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Πότισμα φυτών</string>
+    <string name="lists">Λίστες</string>
+    <string name="density_comfortable">Άνετη</string>
+    <string name="density_compact">Συμπαγής, περισσότερες σημειώσεις στην οθόνη</string>
+    <string name="show_previews">Εμφάνιση της αρχής του κειμένου</string>
+    <string name="about">Σχετικά με την εφαρμογή</string>
+    <string name="licenses">Άδειες</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Η εφαρμογή διατηρεί τις σημειώσεις σας ως συνηθισμένα αρχεία .md και .txt σε έναν φάκελο του Google Drive που επιλέγετε εσείς.</string>
+    <string name="sign_in_privacy">Η Google θα ζητήσει πρόσβαση στο Google Drive. Οι σημειώσεις μεταφέρονται μόνο ανάμεσα σε αυτό το τηλέφωνο και το Google Drive.</string>
+    <string name="sign_in_google">Συνδεθείτε με το Google</string>
+    <string name="sign_in_refused">Δεν δόθηκε πρόσβαση. Χωρίς αυτήν, ο συγχρονισμός δεν μπορεί να λειτουργήσει.</string>
+    <string name="drive_unreachable">Το Google Drive δεν είναι προσβάσιμο. Ελέγξτε τη σύνδεση.</string>
+    <string name="my_drive">Το Drive μου</string>
+    <string name="folder_explanation">Ανοίξτε τον φάκελο με τις σημειώσεις σας. Συγχρονίζονται τα αρχεία .md και .txt που περιέχει, όχι όμως οι υποφάκελοι.</string>
+    <string name="no_subfolders">Δεν υπάρχουν υποφάκελοι εδώ</string>
+    <string name="use_this_folder">Χρήση αυτού του φακέλου</string>
+    <string name="connect_folder">Σύνδεση φακέλου</string>
+    <string name="change_folder">Αλλαγή φακέλου</string>
+    <string name="new_folder">Νέος φάκελος: %1$s</string>
+    <string name="old_folder">Τρέχων φάκελος: %1$s</string>
+    <string name="checking_notes">Έλεγχος ποιες σημειώσεις είναι ασφαλείς στο Drive…</string>
+    <string name="changing_folder">Έλεγχος ημιτελών μεταφορτώσεων και αλλαγή της σύνδεσης…</string>
+    <string name="no_notes_affected">Δεν υπάρχουν σημειώσεις σε αυτό το τηλέφωνο, επομένως εδώ δεν αλλάζει τίποτα.</string>
+    <string name="confirmed_explanation">Μεταφέρονται από αυτό το τηλέφωνο στον κάδο της εφαρμογής, όπου μένουν για 30 ημέρες. Τα αρχεία στο Drive δεν αλλάζουν.</string>
+    <string name="others_explanation">Το κείμενό τους δεν υπάρχει στο Drive ή αυτό δεν ήταν δυνατό να ελεγχθεί. Το μοναδικό αντίγραφο ίσως βρίσκεται σε αυτό το τηλέφωνο.</string>
+    <string name="others_keep">Διατήρηση και μεταφόρτωση στον νέο φάκελο</string>
+    <string name="others_keep_sign_out">Διατήρηση σε αυτό το τηλέφωνο</string>
+    <string name="others_trash">Μεταφορά στον κάδο της εφαρμογής για 30 ημέρες</string>
+    <string name="change_unsaved">Δεν ήταν δυνατή η αποθήκευση του κειμένου μιας ανοιχτής σημείωσης. Επιστρέψτε πρώτα σε αυτήν.</string>
+    <string name="change_unreachable">Το Google Drive δεν είναι προσβάσιμο, γι’ αυτό δεν ήταν δυνατός ο έλεγχος μιας ημιτελούς μεταφόρτωσης. Δεν άλλαξε τίποτα. Δοκιμάστε ξανά όταν έχετε σύνδεση.</string>
+    <string name="change_sign_in_title">Συνδεθείτε πρώτα στον παλιό λογαριασμό</string>
+    <string name="change_sign_in">Μια μεταφόρτωση διακόπηκε. Η εφαρμογή πρέπει να ελέγξει στο Drive αν αντικατέστησε μια αλλαγή από άλλη συσκευή. Δεν έχει αλλάξει τίποτα ακόμα.</string>
+    <string name="skip_check_explanation">Αν δεν μπορείτε πια να συνδεθείτε σε εκείνον τον λογαριασμό, μπορείτε να συνεχίσετε χωρίς τον έλεγχο. Οι σημειώσεις σας σε αυτό το τηλέφωνο δεν επηρεάζονται, αλλά αν αντικαταστάθηκε μια αλλαγή από άλλη συσκευή, η εφαρμογή δεν θα μπορεί να τη διασώσει.</string>
+    <string name="skip_check">Συνέχεια χωρίς έλεγχο</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Συγχρονισμός, %1$d σημείωση απαιτεί προσοχή</item>
+        <item quantity="other">Συγχρονισμός, %1$d σημειώσεις απαιτούν προσοχή</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d σημείωση εξαφανίστηκε από τον φάκελο του Drive. Αφαιρέθηκε σκόπιμα;</item>
+        <item quantity="other">%1$d σημειώσεις εξαφανίστηκαν από τον φάκελο του Drive. Αφαιρέθηκαν σκόπιμα;</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d σημείωση εξαφανίστηκε από τον φάκελο του Drive</item>
+        <item quantity="other">%1$d σημειώσεις εξαφανίστηκαν από τον φάκελο του Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d σημείωση δεν συγχρονίστηκε. Ο επόμενος συγχρονισμός θα δοκιμάσει ξανά.</item>
+        <item quantity="other">%1$d σημειώσεις δεν συγχρονίστηκαν. Ο επόμενος συγχρονισμός θα δοκιμάσει ξανά.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Απομένει %1$d ημέρα</item>
+        <item quantity="other">Απομένουν %1$d ημέρες</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d σημείωση από αυτό το τηλέφωνο θα μεταφορτωθεί σε αυτόν τον φάκελο. Θα ληφθούν οι σημειώσεις του φακέλου. Δεν διαγράφεται τίποτα.</item>
+        <item quantity="other">%1$d σημειώσεις από αυτό το τηλέφωνο θα μεταφορτωθούν σε αυτόν τον φάκελο. Θα ληφθούν οι σημειώσεις του φακέλου. Δεν διαγράφεται τίποτα.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d σημείωση είναι ασφαλής στο Drive</item>
+        <item quantity="other">%1$d σημειώσεις είναι ασφαλείς στο Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d σημείωση ίσως υπάρχει μόνο σε αυτό το τηλέφωνο</item>
+        <item quantity="other">%1$d σημειώσεις ίσως υπάρχουν μόνο σε αυτό το τηλέφωνο</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Καρφίτσωμα στην κορυφή</string>
+    <string name="unpin">Ξεκαρφίτσωμα</string>
+    <string name="pinned">Καρφιτσωμένη</string>
+    <string name="share">Κοινοποίηση</string>
+    <string name="share_empty">Δεν υπάρχει κείμενο για κοινοποίηση</string>
+    <string name="share_too_long">Αυτή η σημείωση είναι πολύ μεγάλη και το Android δεν μπορεί να τη μεταβιβάσει σε άλλη εφαρμογή</string>
+    <string name="received_empty">Δεν αποθηκεύτηκε τίποτα: δεν υπήρχε κείμενο</string>
+    <string name="received_not_saved">Δεν ήταν δυνατή η αποθήκευση του κειμένου που κοινοποιήθηκε. Ίσως δεν υπάρχει ελεύθερος χώρος. Μην κλείσετε την εφαρμογή, συνεχίζει να προσπαθεί.</string>
+    <string name="behaviour">Εφαρμογή</string>
+    <string name="app_lock">Κλείδωμα εφαρμογής</string>
+    <string name="app_lock_explanation">Ζητά το δακτυλικό αποτύπωμα, το πρόσωπο ή το PIN του τηλεφώνου όταν ανοίγετε την εφαρμογή. Έτσι οι σημειώσεις κρύβονται από κάποιον που κρατά το ξεκλείδωτο τηλέφωνό σας. Δεν τις κρυπτογραφεί.</string>
+    <string name="open_last">Άνοιγμα της τελευταίας σημείωσης</string>
+    <string name="open_last_explanation">Έναρξη με τη σημείωση που ήταν ανοιχτή όταν φύγατε από την εφαρμογή</string>
+    <string name="language">Γλώσσα</string>
+    <string name="language_explanation">Ανοίγει τις ρυθμίσεις του τηλεφώνου για αυτήν την εφαρμογή</string>
+    <string name="version">Έκδοση %1$s</string>
+    <string name="source_code">Πηγαίος κώδικας</string>
+    <string name="locked">Οι σημειώσεις σας είναι κλειδωμένες</string>
+    <string name="unlock">Ξεκλείδωμα</string>
+    <string name="unlock_title">Ξεκλειδώστε τις σημειώσεις σας</string>
+    <string name="lock_on_title">Ενεργοποίηση κλειδώματος εφαρμογής</string>
+    <string name="lock_off_title">Απενεργοποίηση κλειδώματος εφαρμογής</string>
+    <string name="message_no_screen_lock">Ορίστε πρώτα PIN, μοτίβο ή κωδικό πρόσβασης στις ρυθμίσεις του τηλεφώνου. Το κλείδωμα εφαρμογής χρησιμοποιεί αυτό.</string>
+    <string name="message_lock_off">Το κλείδωμα εφαρμογής είναι πλέον ανενεργό, γιατί το τηλέφωνο δεν έχει πια κλείδωμα οθόνης</string>
+    <string name="symbol_row">Σειρά συμβόλων πάνω από το πληκτρολόγιο</string>
+    <string name="symbol_task">Πλαίσιο επιλογής</string>
+    <string name="symbol_list">Στοιχείο λίστας</string>
+    <string name="symbol_heading">Επικεφαλίδα</string>
+    <string name="symbol_outdent">Μικρότερη εσοχή</string>
+    <string name="symbol_indent">Μεγαλύτερη εσοχή</string>
+    <string name="symbol_bold">Έντονη γραφή</string>
+    <string name="symbol_italic">Πλάγια γραφή</string>
+    <string name="symbol_code">Κώδικας</string>
+    <string name="symbol_quote">Παράθεση</string>
+    <string name="symbol_link">Σύνδεσμος</string>
+    <string name="symbol_strike">Διακριτή διαγραφή</string>
+    <string name="full_screen">Πλήρης οθόνη</string>
+    <string name="leave_full_screen">Έξοδος από πλήρη οθόνη</string>
+    <string name="copy_as_utf8">Επεξεργάσιμο αντίγραφο</string>
+    <string name="widget_description">Ξεκινά μια νέα σημείωση</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Σύγκριση</string>
+    <string name="compare_with_other">Σύγκριση με την άλλη έκδοση</string>
+    <string name="compare_from_drive">Από το Drive</string>
+    <string name="compare_from_phone">Από αυτό το τηλέφωνο</string>
+    <string name="compare_from_device">Από «%1$s»</string>
+    <string name="compare_original">Αρχική σημείωση</string>
+    <string name="compare_copy">Αντίγραφο λόγω διένεξης</string>
+    <string name="compare_previous">Προηγούμενη έκδοση</string>
+    <string name="compare_current">Τρέχον κείμενο</string>
+    <string name="compare_choose">Η σημείωση «%1$s» έχει αρκετές άλλες εκδόσεις. Με ποια θέλετε να τη συγκρίνετε;</string>
+    <string name="compare_nothing">Δεν υπάρχει πια άλλη έκδοση αυτής της σημείωσης. Ίσως μετονομάστηκε, μετακινήθηκε ή διαγράφηκε.</string>
+    <string name="compare_gone">Η σημείωση «%1$s» δεν υπάρχει πια. Δείτε στον κάδο.</string>
+    <string name="compare_damaged">Το κείμενο της σημείωσης «%1$s» έχει καταστραφεί σε αυτό το τηλέφωνο, επομένως δεν είναι δυνατή η σύγκριση.</string>
+    <string name="compare_open">Άνοιγμα «%1$s»</string>
+    <string name="compare_same">Τα κείμενα είναι ίδια.</string>
+    <string name="compare_same_line_breaks">Τα κείμενα είναι ίδια. Τα αρχεία διαφέρουν μόνο στον τρόπο αποθήκευσης των αλλαγών γραμμής: όπως στα Windows ή όπως σε άλλα συστήματα.</string>
+    <string name="compare_same_mark">Τα κείμενα είναι ίδια. Τα αρχεία διαφέρουν μόνο στον τρόπο αποθήκευσης των αλλαγών γραμμής ή σε ένα αόρατο σημάδι στην αρχή.</string>
+    <string name="compare_same_unreadable">Όσα μπορούν να εμφανιστούν είναι ίδια, αλλά τα αρχεία δεν είναι. Τουλάχιστον ένα από αυτά δεν είναι σε UTF-8.</string>
+    <string name="compare_rough">Αυτά τα κείμενα διαφέρουν πολύ, επομένως κάποιες γραμμές που υπάρχουν και στα δύο ίσως εμφανίζονται ως αλλαγμένες.</string>
+    <string name="compare_not_utf8">Όχι UTF-8, κάποιοι χαρακτήρες ίσως είναι λανθασμένοι</string>
+    <string name="compare_unsaved">Δεν έχει αποθηκευτεί ακόμα. Μέχρι τότε πρέπει να μείνουν και οι δύο εκδόσεις.</string>
+    <string name="compare_with_current">Σύγκριση με το τρέχον κείμενο</string>
+    <string name="compare_removed_lines">Οι γραμμές που αφαιρέθηκαν είναι από αυτήν την έκδοση:</string>
+    <string name="compare_added_lines">Οι γραμμές που προστέθηκαν είναι από αυτήν την έκδοση:</string>
+    <string name="compare_removed_line">Αφαιρέθηκε: %1$s</string>
+    <string name="compare_added_line">Προστέθηκε: %1$s</string>
+    <string name="compare_empty_line">κενή γραμμή</string>
+    <string name="compare_unfold">Εμφάνιση αυτών των γραμμών</string>
+    <string name="compare_keep">Διατήρηση αυτής της έκδοσης</string>
+    <string name="compare_keep_title">Να διατηρηθεί μόνο μία έκδοση;</string>
+    <string name="compare_keep_text">Η σημείωση «%1$s» μεταφέρεται στον κάδο, από όπου μπορείτε να την επαναφέρετε για 30 ημέρες.\n\nΗ σημείωση «%2$s» μένει όπως είναι.</string>
+    <string name="compare_move_to_trash">Μεταφορά στον κάδο</string>
+    <string name="compare_changed">Μία από τις σημειώσεις μόλις άλλαξε, γι’ αυτό δεν μεταφέρθηκε τίποτα. Δείτε ξανά τη σύγκριση.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d γραμμή υπάρχει μόνο σε αυτήν την έκδοση</item>
+        <item quantity="other">%1$d γραμμές υπάρχουν μόνο σε αυτήν την έκδοση</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d γραμμή χωρίς αλλαγές</item>
+        <item quantity="other">%1$d γραμμές χωρίς αλλαγές</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Ανάγνωση</string>
+    <string name="edit_note">Επεξεργασία</string>
+    <string name="typeface_serif">Με ακρεμόνες</string>
+    <string name="font">Γραμματοσειρά</string>
+    <string name="list_font">Γραμματοσειρά της λίστας σημειώσεων</string>
+    <string name="show_sizes">Εμφάνιση μεγέθους αρχείου</string>
+    <string name="open_links">Σύνδεσμοι: υπογράμμιση και άνοιγμα με πάτημα</string>
+    <string name="licenses_explanation">Οι γραμματοσειρές και οι βιβλιοθήκες για μορφοποιημένο κείμενο</string>
+    <string name="save">Αποθήκευση</string>
+    <string name="do_not_save">Χωρίς αποθήκευση</string>
+    <string name="save_question">Να αποθηκευτούν οι αλλαγές;</string>
+    <string name="save_question_text">Αν δεν τις αποθηκεύσετε, η σημείωση θα έχει ξανά το προηγούμενο κείμενό της. Όσα γράψατε μένουν για 30 ημέρες στις «Προηγούμενες εκδόσεις».</string>
+    <string name="save_question_new">Αν δεν την αποθηκεύσετε, η νέα σημείωση μεταφέρεται στον κάδο, όπου μένει για 30 ημέρες.</string>
+    <string name="message_discarded">Οι αλλαγές δεν αποθηκεύτηκαν</string>
+    <string name="reason_discarded">Δεν αποθηκεύτηκε στο κλείσιμο της σημείωσης</string>
+    <string name="confirm_changes">Ερώτηση πριν κλείσει μια αλλαγμένη σημείωση</string>
+    <string name="confirm_changes_explanation">Όχι αφού πατήσετε «Αποθήκευση». Το κείμενο αποθηκεύεται και αυτόματα ενώ γράφετε, οπότε δεν χάνεται τίποτα αν σταματήσει η εφαρμογή.</string>
+    <string name="separators">Γραμμές ανάμεσα στις σημειώσεις</string>
+    <string name="sign_in_other_account">Ο φάκελος με τις σημειώσεις σας δεν ανήκει σε αυτόν τον λογαριασμό. Επιλέξτε τον λογαριασμό στον οποίο ανήκει ή κάντε πρώτα έξοδο από τις ρυθμίσεις.</string>
+    <string name="sign_in_not_available">Η Google δεν επιτρέπει τη σύνδεση σε αυτό το τηλέφωνο ή για αυτήν την έκδοση της εφαρμογής. Απαιτούνται οι υπηρεσίες Google Play. Οι σημειώσεις σας μένουν στο τηλέφωνο.</string>
+    <string name="message_setting_failed">Δεν ήταν δυνατή η αποθήκευση της ρύθμισης. Μήπως ο χώρος του τηλεφώνου είναι γεμάτος;</string>
+</resources>
