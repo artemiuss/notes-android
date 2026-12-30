@@ -237,8 +237,8 @@ def stale_save(d, folder, name, wait_for_download):
     def steady():
         now = look()
         if now != seen.get("value"):
-            seen.update(value=now, since=time.time())
-        return True if time.time() - seen["since"] >= SETTLE else None
+            seen.update(value=now, since=time.monotonic())
+        return True if time.monotonic() - seen["since"] >= SETTLE else None
 
     settled = bool(wait_for(steady, f"{name} to settle", max(3 * SETTLE, WAIT)))
     now = seen["value"]

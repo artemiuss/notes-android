@@ -144,8 +144,8 @@ class Drive:
         if shutil.which("powershell.exe"):
             subprocess.run(["powershell.exe", "-NoProfile", "-Command", f"Start-Process '{url}'"],
                            check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        deadline = time.time() + timeout
-        while not answer and time.time() < deadline:
+        deadline = time.monotonic() + timeout
+        while not answer and time.monotonic() < deadline:
             server.handle_request()
         server.server_close()
         if "code" not in answer:
@@ -312,15 +312,15 @@ POLL = float(os.environ.get("NOTES_POLL", 5))
 
 def wait_for(check, what, timeout=None):
     """Waits until check() returns something other than None. Returns None on timeout."""
-    deadline = time.time() + (WAIT if timeout is None else timeout)
+    deadline = time.monotonic() + (WAIT if timeout is None else timeout)
     while True:
         r = check()
         if r is not None:
             return r
-        if time.time() >= deadline:
+        if time.monotonic() >= deadline:
             print(f"  timed out waiting for: {what}", flush=True)
             return None
-        time.sleep(min(POLL, max(0.05, deadline - time.time())))
+        time.sleep(min(POLL, max(0.05, deadline - time.monotonic())))
 
 
 def attempt(fn):
