@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Piezīmes</string>
+    <string name="back">Atpakaļ</string>
+    <string name="cancel">Atcelt</string>
+    <string name="clear">Notīrīt</string>
+    <string name="connect">Pievienot Google disku</string>
+    <string name="connect_short">Pievienot</string>
+    <string name="choose_folder">Izvēlēties mapi</string>
+    <string name="decide">Izlemt</string>
+    <string name="delete">Dzēst</string>
+    <string name="got_it">Labi</string>
+    <string name="more_options">Vairāk opciju</string>
+    <string name="name">Nosaukums</string>
+    <string name="open">Atvērt</string>
+    <string name="previous_versions">Iepriekšējās versijas</string>
+    <string name="rename">Pārdēvēt</string>
+    <string name="restore">Atjaunot</string>
+    <string name="sort_selected">Atlasīts</string>
+    <string name="sign_in">Pierakstīties</string>
+    <string name="sign_out">Izrakstīties</string>
+    <string name="sync">Sinhronizācija</string>
+    <string name="syncing">Notiek sinhronizācija…</string>
+    <string name="trash">Atkritne</string>
+    <string name="try_again">Mēģināt vēlreiz</string>
+    <string name="undo">Atsaukt</string>
+    <string name="yesterday">Vakar</string>
+    <string name="last_sync">Sinhronizācija: %1$s</string>
+    <string name="note_text">Piezīmes teksts</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Pārvietots uz atkritni</string>
+    <string name="message_connect_first">Lai sinhronizētu piezīmes, pievienojiet Google disku</string>
+    <string name="message_failed">Neizdevās. Nekas netika mainīts.</string>
+    <string name="message_folder">Pievienotā mape: „%1$s”</string>
+    <string name="message_restored">Atjaunots ar nosaukumu „%1$s”</string>
+    <string name="message_signed_out">Jūs esat izrakstījies</string>
+    <string name="message_settings_lost">Iestatījumi bija bojāti, un ir atjaunoti noklusējuma iestatījumi. Piespraudes ir zudušas, piezīmes tas neietekmē.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflikts: versija no Diska</string>
+    <string name="state_conflict_phone">Konflikts: versija no tālruņa</string>
+    <string name="state_damaged">Bojāta šajā tālrunī</string>
+    <string name="state_not_in_drive">Nav Diskā</string>
+    <string name="state_only_on_phone">Tikai šajā tālrunī</string>
+    <string name="state_recovered">Izglābts teksts</string>
+    <string name="state_removal_approved">Tiks noņemta nākamajā sinhronizācijā</string>
+    <string name="state_removal_asked">Noņemta no Diska?</string>
+    <string name="state_synced">Sinhronizēta</string>
+    <string name="state_waiting">Gaida augšupielādi</string>
+
+    <!-- Note list -->
+    <string name="notes">Piezīmes</string>
+    <string name="new_note">Jauna piezīme</string>
+    <string name="new_note_name">Jauna piezīme.md</string>
+    <string name="no_notes">Piezīmju vēl nav. Lai uzrakstītu pirmo, pieskarieties pie +.</string>
+    <string name="date">Datums</string>
+    <string name="sorted">Secība: %1$s</string>
+    <string name="sort_newest">Vispirms jaunākās</string>
+    <string name="sort_oldest">Vispirms vecākās</string>
+    <string name="sort_a_z">Nosaukums, A–Ž</string>
+    <string name="sort_z_a">Nosaukums, Ž–A</string>
+    <string name="search">Meklēt</string>
+    <string name="search_hint">Meklēt nosaukumos un tekstos</string>
+    <string name="close_search">Aizvērt meklēšanu</string>
+    <string name="nothing_found">Vaicājumam „%1$s” nekas nav atrasts</string>
+    <string name="banner_unsaved">Piezīmes „%1$s” tekstu neizdevās saglabāt. Neaizveriet lietotni, tā turpina mēģināt.</string>
+    <string name="banner_sign_in">Sinhronizācija ir apstājusies: Google lūdz vēlreiz pierakstīties. Jūsu piezīmes šajā tālrunī ir drošībā.</string>
+    <string name="banner_not_connected">Jūsu piezīmes ir tikai šajā tālrunī. Lai tās sinhronizētu, pievienojiet Google disku.</string>
+    <string name="banner_no_folder">Izvēlieties Google diska mapi, kurā ir jūsu piezīmes.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Nav saglabāts</string>
+    <string name="editor_saving">Saglabā…</string>
+    <string name="editor_waiting">Saglabāts tālrunī, gaida augšupielādi</string>
+    <string name="save_failed">Tekstu neizdevās saglabāt tālrunī. Iespējams, vairs nav brīvas vietas. Teksts joprojām ir šeit, un lietotne turpina mēģināt. Neaizveriet lietotni.</string>
+    <string name="notice_conflict_copy">Kamēr rakstījāt, šī piezīme tika mainīta Diskā. Jūsu teksts tagad ir šajā atsevišķajā kopijā. Sākotnējā piezīmē ir versija no Diska.</string>
+    <string name="notice_new_note">Kamēr rakstījāt, sākotnējā piezīme tika noņemta. Jūsu teksts ir saglabāts kā jauna piezīme „%1$s”.</string>
+    <string name="notice_removed">Šī piezīme ir noņemta un atrodas atkritnē. Ja mainīsiet tekstu, tas kļūs par jaunu piezīmi.</string>
+    <string name="mark_conflict_phone">Piezīme tika mainīta gan šajā tālrunī, gan Diskā. Šajā kopijā ir versija no šī tālruņa, bet sākotnējā piezīmē ir versija no Diska. Abas ir saglabātas.</string>
+    <string name="mark_conflict_drive">Piezīme tika mainīta gan šajā tālrunī, gan Diskā. Šī ir versija no Diska, bet versija no šī tālruņa ir atsevišķā kopijā. Abas ir saglabātas.</string>
+    <string name="mark_recovered">Šis teksts tika uzrakstīts citā ierīcē, un augšupielāde to pārrakstīja. Lietotne to saglabāja kā atsevišķu piezīmi.</string>
+    <string name="mark_recovered_several">Iespējams, augšupielāde pārrakstīja tekstus no citas ierīces. Tie 30 dienas ir pieejami starp šīs piezīmes iepriekšējām versijām.</string>
+    <string name="mark_removal_asked">No Diska mapes vienlaikus ir pazudušas daudzas piezīmes, un šī ir viena no tām.</string>
+    <string name="read_only_not_utf8">Šis fails nav UTF-8 formātā, tāpēc šeit to var tikai lasīt. Dažas rakstzīmes var būt nepareizas. Kopiju UTF-8 formātā var rediģēt, un pats fails paliek nemainīts.</string>
+    <string name="read_only_too_large">Šis fails ir lielāks par 2 MB, tāpēc šeit to var tikai lasīt.</string>
+    <string name="damaged_explanation">Šīs piezīmes teksts šajā tālrunī ir bojāts. Ja piezīme ir Diskā, nākamā sinhronizācija to lejupielādēs vēlreiz. Apskatiet arī iepriekšējās versijas.</string>
+    <string name="note_missing">Šīs piezīmes vairs nav. Meklējiet to atkritnē.</string>
+    <string name="redo">Atkārtot</string>
+    <string name="find_in_note">Meklēt piezīmē</string>
+    <string name="find_position">%1$d no %2$d</string>
+    <string name="find_previous">Iepriekšējā atbilstība</string>
+    <string name="find_next">Nākamā atbilstība</string>
+    <string name="line_numbers">Rindu numuri</string>
+    <string name="current_line">Izcelt pašreizējo rindu</string>
+    <string name="highlight">Izcelt Markdown</string>
+    <string name="auto_indent">Jaunai rindai tāda pati atkāpe kā iepriekšējai</string>
+    <string name="auto_capitals">Sākt teikumus ar lielo burtu</string>
+    <string name="suggestions">Ieteikt un labot vārdus</string>
+    <string name="line_spacing">Atstarpe starp rindām</string>
+    <string name="line_spacing_tight">Maza</string>
+    <string name="line_spacing_normal">Parasta</string>
+    <string name="line_spacing_wide">Liela</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sinhronizēt tūlīt</string>
+    <string name="never_synced">Vēl nav sinhronizēts</string>
+    <string name="last_success">Pēdējā sekmīgā sinhronizācija: %1$s</string>
+    <string name="needs_attention">Jāpievērš uzmanība</string>
+    <string name="activity">Darbības</string>
+    <string name="no_activity">Vēl nekas nav noticis.</string>
+    <string name="result_finished">Pabeigta bez problēmām</string>
+    <string name="result_no_folder">Nav pievienota neviena Google diska mape. Piezīmes ir tikai šajā tālrunī.</string>
+    <string name="result_already_running">Vēl notika cita sinhronizācija.</string>
+    <string name="result_cancelled">Sinhronizācija tika pārtraukta. Nākamā to turpinās.</string>
+    <string name="result_folder_unavailable">Mape Diskā nav pieejama vai atrodas tur atkritnē. Neviena piezīme šī iemesla dēļ netika mainīta.</string>
+    <string name="result_sign_in_needed">Google lūdz vēlreiz pierakstīties. Līdz tam izmaiņas paliek tālrunī.</string>
+    <string name="result_drive_error">Google disks nav sasniedzams vai noraidīja pieprasījumu. Izmaiņas paliek tālrunī un tiks nosūtītas vēlāk.</string>
+    <string name="database_unreadable">Piezīmes šajā tālrunī nevar nolasīt. Lietotne neko nav mainījusi un neko nav dzēsusi. Aizveriet lietotni un atveriet to vēlreiz. Ja instalējāt vecāku versiju, vēlreiz instalējiet jaunāko.</string>
+    <string name="result_storage_error">Tālrunis nevarēja saglabāt piezīmes. Pārbaudiet brīvo vietu.</string>
+    <string name="not_in_drive_explanation">Fails tika neatgriezeniski izdzēsts, vai arī lietotne zaudēja piekļuvi tam. Piezīme joprojām ir šajā tālrunī.</string>
+    <string name="delete_from_phone">Dzēst no tālruņa</string>
+    <string name="upload_again">Vēlreiz augšupielādēt Diskā</string>
+    <string name="removals_explanation">Šajā tālrunī tās joprojām ir. Vai tās tika noņemtas ar nodomu?</string>
+    <string name="remove_from_phone">Jā, pārvietot uz atkritni</string>
+    <string name="keep_and_upload">Nē, augšupielādēt vēlreiz</string>
+    <string name="event_uploaded">Augšupielādēta</string>
+    <string name="event_downloaded">Lejupielādēta</string>
+    <string name="event_created">Izveidota Diskā</string>
+    <string name="event_trashed">Pārvietota uz atkritni Diskā</string>
+    <string name="event_removed">Pārvietota uz atkritni šajā tālrunī</string>
+    <string name="event_deletion_cancelled">Dzēšana atcelta, piezīme tika mainīta Diskā</string>
+    <string name="event_conflict">Konflikts, saglabātas abas versijas</string>
+    <string name="event_recovered">Pārrakstītais teksts izglābts</string>
+    <string name="event_renamed">Pārdēvēta Diskā</string>
+    <string name="event_name_replaced">Pārdēvēta abās vietās, paturēts nosaukums no Diska</string>
+    <string name="event_previous_name">Nosaukums tālrunī: %1$s</string>
+    <string name="event_not_in_drive">Nav atrasta Diskā</string>
+    <string name="event_history_unavailable">Nevarēja pārbaudīt, vai tika pārrakstīts kāds cits labojums</string>
+    <string name="event_failed">Nav sinhronizēta</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Piezīmes paliek šajā atkritnē 30 dienas.</string>
+    <string name="trash_empty">Atkritne ir tukša. Dzēstās piezīmes paliek šeit 30 dienas.</string>
+    <string name="versions_hint">Teksti, ko aizstājusi sinhronizācija, un izmaiņas, ko nesaglabājāt, paliek šeit 30 dienas. Izvēle „Atjaunot” izveido jaunu piezīmi.</string>
+    <string name="versions_empty">Iepriekšējo versiju nav. Teksti, ko aizstāj sinhronizācija, un izmaiņas, ko nesaglabājat, paliek šeit 30 dienas.</string>
+    <string name="reason_deleted_on_phone">Izdzēsta šajā tālrunī</string>
+    <string name="reason_removed_in_drive">Izdzēsta vai pārvietota Diskā</string>
+    <string name="reason_folder_changed">Mainīta Diska mape vai konts</string>
+    <string name="reason_previous_version">Aizstāta ar versiju no Diska</string>
+    <string name="reason_overwritten">Augšupielāde to pārrakstīja Diskā</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Skatīt tekstu</string>
+    <string name="saved_damaged">Šis teksts tālrunī ir bojāts, un to nevar parādīt.</string>
+    <string name="saved_missing">Šī ieraksta vairs nav atkritnē.</string>
+
+    <!-- Settings -->
+    <string name="settings">Iestatījumi</string>
+    <string name="google_drive">Google disks</string>
+    <string name="connect_explanation">Bez tā piezīmes paliek tikai šajā tālrunī</string>
+    <string name="account">Konts</string>
+    <string name="folder">Mape</string>
+    <string name="no_folder">Vēl nav izvēlēta</string>
+    <string name="sign_out_explanation">Lietotne vispirms parāda, kas notiks ar piezīmēm</string>
+    <string name="theme">Motīvs</string>
+    <string name="theme_system">Kā sistēmā</string>
+    <string name="theme_light">Gaišs</string>
+    <string name="theme_dark">Tumšs</string>
+    <string name="typeface_monospace">Sistēmas vienplatuma</string>
+    <string name="typeface_sans">Bez serifiem</string>
+    <string name="wrap_lines">Aplauzt garās rindas</string>
+    <string name="font_size">Fonta lielums</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Apliet puķes</string>
+    <string name="lists">Saraksti</string>
+    <string name="density_comfortable">Plašs</string>
+    <string name="density_compact">Kompakts, vairāk piezīmju ekrānā</string>
+    <string name="show_previews">Rādīt teksta sākumu</string>
+    <string name="about">Par lietotni</string>
+    <string name="licenses">Licences</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Lietotne glabā jūsu piezīmes kā parastus .md un .txt failus jūsu izvēlētā Google diska mapē.</string>
+    <string name="sign_in_privacy">Google lūgs piekļuvi Google diskam. Piezīmes tiek pārsūtītas tikai starp šo tālruni un Google disku.</string>
+    <string name="sign_in_google">Pierakstīties ar Google kontu</string>
+    <string name="sign_in_refused">Piekļuve netika piešķirta. Bez tās sinhronizācija nevar darboties.</string>
+    <string name="drive_unreachable">Google disks nav sasniedzams. Pārbaudiet savienojumu.</string>
+    <string name="my_drive">Mans disks</string>
+    <string name="folder_explanation">Atveriet mapi ar savām piezīmēm. Tiek sinhronizēti tajā esošie .md un .txt faili, bet ne apakšmapes.</string>
+    <string name="no_subfolders">Šeit nav apakšmapju</string>
+    <string name="use_this_folder">Izmantot šo mapi</string>
+    <string name="connect_folder">Pievienot mapi</string>
+    <string name="change_folder">Mainīt mapi</string>
+    <string name="new_folder">Jaunā mape: %1$s</string>
+    <string name="old_folder">Pašreizējā mape: %1$s</string>
+    <string name="checking_notes">Notiek pārbaude, kuras piezīmes Diskā ir drošībā…</string>
+    <string name="changing_folder">Tiek pārbaudītas nepabeigtās augšupielādes un mainīts savienojums…</string>
+    <string name="no_notes_affected">Šajā tālrunī nav piezīmju, tāpēc šeit nekas nemainās.</string>
+    <string name="confirmed_explanation">Tās no šī tālruņa tiek pārvietotas uz lietotnes atkritni, kur paliek 30 dienas. Faili Diskā netiek mainīti.</string>
+    <string name="others_explanation">To teksta nav Diskā, vai arī to neizdevās pārbaudīt. Iespējams, vienīgā kopija ir šajā tālrunī.</string>
+    <string name="others_keep">Paturēt un augšupielādēt jaunajā mapē</string>
+    <string name="others_keep_sign_out">Paturēt šajā tālrunī</string>
+    <string name="others_trash">Pārvietot uz lietotnes atkritni uz 30 dienām</string>
+    <string name="change_unsaved">Atvērtas piezīmes tekstu neizdevās saglabāt. Vispirms atgriezieties pie tās.</string>
+    <string name="change_unreachable">Google disks nav sasniedzams, tāpēc neizdevās pārbaudīt nepabeigtu augšupielādi. Nekas netika mainīts. Mēģiniet vēlreiz, kad būs savienojums.</string>
+    <string name="change_sign_in_title">Vispirms pierakstieties vecajā kontā</string>
+    <string name="change_sign_in">Kāda augšupielāde tika pārtraukta. Lietotnei Diskā jāpārbauda, vai tā nepārrakstīja labojumu no citas ierīces. Pagaidām nekas nav mainīts.</string>
+    <string name="skip_check_explanation">Ja tajā kontā vairs nevarat pierakstīties, varat turpināt bez pārbaudes. Jūsu piezīmes šajā tālrunī tas neietekmē, bet, ja tika pārrakstīts labojums no citas ierīces, lietotne to nevarēs izglābt.</string>
+    <string name="skip_check">Turpināt bez pārbaudes</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="zero">Sinhronizācija, %1$d piezīmēm jāpievērš uzmanība</item>
+        <item quantity="one">Sinhronizācija, %1$d piezīmei jāpievērš uzmanība</item>
+        <item quantity="other">Sinhronizācija, %1$d piezīmēm jāpievērš uzmanība</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="zero">No Diska mapes ir pazudušas %1$d piezīmes. Vai tās tika noņemtas ar nodomu?</item>
+        <item quantity="one">No Diska mapes ir pazudusi %1$d piezīme. Vai tā tika noņemta ar nodomu?</item>
+        <item quantity="other">No Diska mapes ir pazudušas %1$d piezīmes. Vai tās tika noņemtas ar nodomu?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="zero">No Diska mapes ir pazudušas %1$d piezīmes</item>
+        <item quantity="one">No Diska mapes ir pazudusi %1$d piezīme</item>
+        <item quantity="other">No Diska mapes ir pazudušas %1$d piezīmes</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="zero">Neizdevās sinhronizēt %1$d piezīmes. Nākamā sinhronizācija mēģinās vēlreiz.</item>
+        <item quantity="one">Neizdevās sinhronizēt %1$d piezīmi. Nākamā sinhronizācija mēģinās vēlreiz.</item>
+        <item quantity="other">Neizdevās sinhronizēt %1$d piezīmes. Nākamā sinhronizācija mēģinās vēlreiz.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="zero">Atlikušas %1$d dienas</item>
+        <item quantity="one">Atlikusi %1$d diena</item>
+        <item quantity="other">Atlikušas %1$d dienas</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="zero">%1$d piezīmes no šī tālruņa tiks augšupielādētas šajā mapē. Piezīmes no mapes tiks lejupielādētas. Nekas netiek dzēsts.</item>
+        <item quantity="one">%1$d piezīme no šī tālruņa tiks augšupielādēta šajā mapē. Piezīmes no mapes tiks lejupielādētas. Nekas netiek dzēsts.</item>
+        <item quantity="other">%1$d piezīmes no šī tālruņa tiks augšupielādētas šajā mapē. Piezīmes no mapes tiks lejupielādētas. Nekas netiek dzēsts.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="zero">%1$d piezīmes Diskā ir drošībā</item>
+        <item quantity="one">%1$d piezīme Diskā ir drošībā</item>
+        <item quantity="other">%1$d piezīmes Diskā ir drošībā</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="zero">%1$d piezīmes, iespējams, ir tikai šajā tālrunī</item>
+        <item quantity="one">%1$d piezīme, iespējams, ir tikai šajā tālrunī</item>
+        <item quantity="other">%1$d piezīmes, iespējams, ir tikai šajā tālrunī</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Piespraust augšpusē</string>
+    <string name="unpin">Atspraust</string>
+    <string name="pinned">Piesprausta</string>
+    <string name="share">Kopīgot</string>
+    <string name="share_empty">Nav teksta, ko kopīgot</string>
+    <string name="share_too_long">Šī piezīme ir pārāk gara, lai Android to varētu nodot citai lietotnei</string>
+    <string name="received_empty">Nekas netika saglabāts: teksta nebija</string>
+    <string name="received_not_saved">Kopīgoto tekstu neizdevās saglabāt. Iespējams, vairs nav brīvas vietas. Neaizveriet lietotni, tā turpina mēģināt.</string>
+    <string name="behaviour">Lietotne</string>
+    <string name="app_lock">Lietotnes bloķēšana</string>
+    <string name="app_lock_explanation">Atverot lietotni, tiek prasīts tālruņa pirksta nospiedums, seja vai PIN. Tas paslēpj piezīmes no cilvēka, kura rokās ir jūsu atbloķētais tālrunis. Piezīmes netiek šifrētas.</string>
+    <string name="open_last">Atvērt pēdējo piezīmi</string>
+    <string name="open_last_explanation">Sākt ar piezīmi, kas bija atvērta, kad izgājāt no lietotnes</string>
+    <string name="language">Valoda</string>
+    <string name="language_explanation">Atver tālruņa iestatījumus šai lietotnei</string>
+    <string name="version">Versija %1$s</string>
+    <string name="source_code">Pirmkods</string>
+    <string name="locked">Jūsu piezīmes ir bloķētas</string>
+    <string name="unlock">Atbloķēt</string>
+    <string name="unlock_title">Atbloķējiet savas piezīmes</string>
+    <string name="lock_on_title">Ieslēgt lietotnes bloķēšanu</string>
+    <string name="lock_off_title">Izslēgt lietotnes bloķēšanu</string>
+    <string name="message_no_screen_lock">Vispirms tālruņa iestatījumos iestatiet PIN, kombināciju vai paroli. Lietotnes bloķēšana to izmanto.</string>
+    <string name="message_lock_off">Lietotnes bloķēšana tagad ir izslēgta, jo tālrunim vairs nav ekrāna bloķēšanas</string>
+    <string name="symbol_row">Simbolu rinda virs tastatūras</string>
+    <string name="symbol_task">Izvēles rūtiņa</string>
+    <string name="symbol_list">Saraksta vienums</string>
+    <string name="symbol_heading">Virsraksts</string>
+    <string name="symbol_outdent">Samazināt atkāpi</string>
+    <string name="symbol_indent">Palielināt atkāpi</string>
+    <string name="symbol_bold">Treknraksts</string>
+    <string name="symbol_italic">Slīpraksts</string>
+    <string name="symbol_code">Kods</string>
+    <string name="symbol_quote">Citāts</string>
+    <string name="symbol_link">Saite</string>
+    <string name="symbol_strike">Pārsvītrojums</string>
+    <string name="full_screen">Pilnekrāna režīms</string>
+    <string name="leave_full_screen">Iziet no pilnekrāna režīma</string>
+    <string name="copy_as_utf8">Izveidot rediģējamu kopiju</string>
+    <string name="widget_description">Sāk jaunu piezīmi</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Salīdzināt</string>
+    <string name="compare_with_other">Salīdzināt ar otru versiju</string>
+    <string name="compare_from_drive">No Diska</string>
+    <string name="compare_from_phone">No šī tālruņa</string>
+    <string name="compare_from_device">No ierīces „%1$s”</string>
+    <string name="compare_original">Sākotnējā piezīme</string>
+    <string name="compare_copy">Konflikta kopija</string>
+    <string name="compare_previous">Iepriekšējā versija</string>
+    <string name="compare_current">Pašreizējais teksts</string>
+    <string name="compare_choose">Piezīmei „%1$s” ir vairākas citas versijas. Ar kuru vēlaties to salīdzināt?</string>
+    <string name="compare_nothing">Šai piezīmei vairs nav citas versijas. Iespējams, tā ir pārdēvēta, pārvietota vai izdzēsta.</string>
+    <string name="compare_gone">Piezīmes „%1$s” vairs nav. Meklējiet to atkritnē.</string>
+    <string name="compare_damaged">Piezīmes „%1$s” teksts šajā tālrunī ir bojāts, tāpēc to nevar salīdzināt.</string>
+    <string name="compare_open">Atvērt „%1$s”</string>
+    <string name="compare_same">Teksti ir vienādi.</string>
+    <string name="compare_same_line_breaks">Teksti ir vienādi. Faili atšķiras tikai ar to, kā saglabāti rindu pārtraukumi: kā sistēmā Windows vai kā citās sistēmās.</string>
+    <string name="compare_same_mark">Teksti ir vienādi. Faili atšķiras tikai ar to, kā saglabāti rindu pārtraukumi, vai ar neredzamu zīmi sākumā.</string>
+    <string name="compare_same_unreadable">Tas, ko var parādīt, ir vienāds, bet faili nav vienādi. Vismaz viens no tiem nav UTF-8 formātā.</string>
+    <string name="compare_rough">Šie teksti ir ļoti atšķirīgi, tāpēc dažas rindas, kas ir abos, var būt parādītas kā mainītas.</string>
+    <string name="compare_not_utf8">Nav UTF-8, dažas rakstzīmes var būt nepareizas</string>
+    <string name="compare_unsaved">Vēl nav saglabāts. Līdz tam jāpaliek abām versijām.</string>
+    <string name="compare_with_current">Salīdzināt ar pašreizējo tekstu</string>
+    <string name="compare_removed_lines">Noņemtās rindas ir no šīs versijas:</string>
+    <string name="compare_added_lines">Pievienotās rindas ir no šīs versijas:</string>
+    <string name="compare_removed_line">Noņemts: %1$s</string>
+    <string name="compare_added_line">Pievienots: %1$s</string>
+    <string name="compare_empty_line">tukša rinda</string>
+    <string name="compare_unfold">Rādīt šīs rindas</string>
+    <string name="compare_keep">Paturēt šo versiju</string>
+    <string name="compare_keep_title">Vai paturēt tikai vienu versiju?</string>
+    <string name="compare_keep_text">„%1$s” tiek pārvietota uz atkritni, no kurienes to var atjaunot 30 dienu laikā.\n\n„%2$s” paliek nemainīta.</string>
+    <string name="compare_move_to_trash">Pārvietot uz atkritni</string>
+    <string name="compare_changed">Viena no piezīmēm tikko mainījās, tāpēc nekas netika pārvietots. Apskatiet salīdzinājumu vēlreiz.</string>
+    <plurals name="compare_only_here">
+        <item quantity="zero">%1$d rindas ir tikai šajā versijā</item>
+        <item quantity="one">%1$d rinda ir tikai šajā versijā</item>
+        <item quantity="other">%1$d rindas ir tikai šajā versijā</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="zero">%1$d nemainītu rindu</item>
+        <item quantity="one">%1$d nemainīta rinda</item>
+        <item quantity="other">%1$d nemainītas rindas</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Lasīt</string>
+    <string name="edit_note">Rediģēt</string>
+    <string name="typeface_serif">Ar serifiem</string>
+    <string name="font">Fonts</string>
+    <string name="list_font">Piezīmju saraksta fonts</string>
+    <string name="show_sizes">Rādīt faila lielumu</string>
+    <string name="open_links">Saites: pasvītrot un atvērt ar pieskārienu</string>
+    <string name="licenses_explanation">Fonti un formatēta teksta bibliotēkas</string>
+    <string name="save">Saglabāt</string>
+    <string name="do_not_save">Nesaglabāt</string>
+    <string name="save_question">Vai saglabāt izmaiņas?</string>
+    <string name="save_question_text">Ja nesaglabāsiet, piezīme atgūs iepriekšējo tekstu. Tas, ko uzrakstījāt, 30 dienas paliek sadaļā „Iepriekšējās versijas”.</string>
+    <string name="save_question_new">Ja nesaglabāsiet, jaunā piezīme tiks pārvietota uz atkritni, kur paliks 30 dienas.</string>
+    <string name="message_discarded">Izmaiņas netika saglabātas</string>
+    <string name="reason_discarded">Netika saglabāts, aizverot piezīmi</string>
+    <string name="confirm_changes">Jautāt pirms mainītas piezīmes aizvēršanas</string>
+    <string name="confirm_changes_explanation">Ne pēc pieskāriena pogai „Saglabāt”. Teksts rakstīšanas laikā tiek saglabāts arī automātiski, tāpēc nekas nepazūd, ja lietotne pārstāj darboties.</string>
+    <string name="separators">Līnijas starp piezīmēm</string>
+    <string name="sign_in_other_account">Mape ar jūsu piezīmēm nepieder šim kontam. Izvēlieties kontu, kuram tā pieder, vai vispirms izrakstieties iestatījumos.</string>
+    <string name="sign_in_not_available">Google neļauj pierakstīties šajā tālrunī vai šajā lietotnes versijā. Ir nepieciešami Google Play pakalpojumi. Jūsu piezīmes paliek tālrunī.</string>
+    <string name="message_setting_failed">Iestatījumu neizdevās saglabāt. Vai tālruņa krātuve ir pilna?</string>
+</resources>
