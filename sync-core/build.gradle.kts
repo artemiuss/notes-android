@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    kotlin("jvm") version "2.5.0"
+    kotlin("jvm")
 }
 
 // Android consumes this module, so it must not depend on newer Java class files or APIs.

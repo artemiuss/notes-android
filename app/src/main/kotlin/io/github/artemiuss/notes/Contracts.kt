@@ -1,0 +1,90 @@
+package io.github.artemiuss.notes
+
+import android.content.Intent
+import android.content.IntentSender
+import io.github.artemiuss.notes.sync.Event
+import io.github.artemiuss.notes.sync.FolderChange
+import io.github.artemiuss.notes.sync.Note
+import io.github.artemiuss.notes.sync.Notes
+import io.github.artemiuss.notes.sync.Saved
+import io.github.artemiuss.notes.sync.SyncResult
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
+
+/** Everything the screens need. There is one instance per process. */
+interface AppServices {
+    /** All changes to notes go through here. The methods block, so call them on Dispatchers.IO. */
+    val notes: Notes
+    val feed: NotesFeed
+    val connection: DriveConnection
+    val sync: SyncControl
+
+    /** Outlives the screens. Saving a note runs here, so that leaving the editor cannot cancel it. */
+    val appScope: CoroutineScope
+}
+
+/** The database as it changes. Every flow emits the current state first. */
+interface NotesFeed {
+    /** Without notes that are marked as deleted. */
+    val notes: Flow<List<Note>>
+
+    /** Newest first. Includes previous and overwritten versions of notes that still exist. */
+    val saved: Flow<List<Saved>>
+
+    /** Newest first. */
+    val events: Flow<List<Event>>
+}
+
+data class DriveFolder(val id: String, val name: String)
+
+data class ConnectionState(
+    /** Null until the user has signed in for the first time. */
+    val account: String?,
+    /** The folder being synced. Null until one is selected. */
+    val folder: DriveFolder?,
+)
+
+/** The Google account and the folder. Methods throw DriveException if Drive cannot be reached or refuses. */
+interface DriveConnection {
+    val state: StateFlow<ConnectionState>
+
+    /** Asks for access. Returns null if there is access already, or else a Google screen that must be shown. */
+    suspend fun signIn(): IntentSender?
+
+    /** Takes the result of that screen. Returns false if the user did not agree. */
+    suspend fun finishSignIn(result: Intent?): Boolean
+
+    /** The subfolders of a folder, sorted by name. Null means the root of My Drive. */
+    suspend fun folders(parentId: String?): List<DriveFolder>
+
+    /** Looks up what [changeFolder] would do with the notes that belong to the current folder. */
+    suspend fun planFolderChange(): FolderChange
+
+    /** See SyncEngine.changeFolder. Starts a sync afterwards. */
+    suspend fun changeFolder(plan: FolderChange, folder: DriveFolder, keepOthers: Boolean, skipCheck: Boolean = false)
+
+    /**
+     * Forgets the account and closes the link to the folder, like a change to no folder. The next [signIn] can use
+     * another account.
+     */
+    suspend fun signOut(plan: FolderChange, keepOthers: Boolean, skipCheck: Boolean = false)
+}
+
+data class SyncStatus(
+    val running: Boolean = false,
+    /** When the last run ended, whatever the result. */
+    val lastRunAt: Long? = null,
+    val lastSuccessAt: Long? = null,
+    val lastResult: SyncResult? = null,
+)
+
+interface SyncControl {
+    val status: StateFlow<SyncStatus>
+
+    /** For pull-to-refresh, the button and opening the app. Does nothing without a folder. */
+    fun syncNow()
+
+    /** Starts a sync a few seconds after the last call. */
+    fun noteChanged()
+}
