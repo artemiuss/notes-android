@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">കുറിപ്പുകൾ</string>
+    <string name="back">മടങ്ങുക</string>
+    <string name="cancel">റദ്ദാക്കുക</string>
+    <string name="clear">മായ്ക്കുക</string>
+    <string name="connect">Google Drive കണക്റ്റ് ചെയ്യുക</string>
+    <string name="connect_short">കണക്റ്റ് ചെയ്യുക</string>
+    <string name="choose_folder">ഫോൾഡർ തിരഞ്ഞെടുക്കുക</string>
+    <string name="decide">തീരുമാനിക്കുക</string>
+    <string name="delete">ഇല്ലാതാക്കുക</string>
+    <string name="got_it">മനസ്സിലായി</string>
+    <string name="more_options">കൂടുതൽ ഓപ്ഷനുകൾ</string>
+    <string name="name">പേര്</string>
+    <string name="open">തുറക്കുക</string>
+    <string name="previous_versions">മുമ്പത്തെ പതിപ്പുകൾ</string>
+    <string name="rename">പേര് മാറ്റുക</string>
+    <string name="restore">പുനഃസ്ഥാപിക്കുക</string>
+    <string name="sort_selected">തിരഞ്ഞെടുത്തു</string>
+    <string name="sign_in">സൈൻ ഇൻ ചെയ്യുക</string>
+    <string name="sign_out">സൈൻ ഔട്ട് ചെയ്യുക</string>
+    <string name="sync">സമന്വയം</string>
+    <string name="syncing">സമന്വയിപ്പിക്കുന്നു…</string>
+    <string name="trash">ട്രാഷ്</string>
+    <string name="try_again">വീണ്ടും ശ്രമിക്കുക</string>
+    <string name="undo">പഴയപടിയാക്കുക</string>
+    <string name="yesterday">ഇന്നലെ</string>
+    <string name="last_sync">അവസാന സമന്വയം: %1$s</string>
+    <string name="note_text">കുറിപ്പിലെ ടെക്സ്റ്റ്</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">ട്രാഷിലേക്ക് നീക്കി</string>
+    <string name="message_connect_first">കുറിപ്പുകൾ സമന്വയിപ്പിക്കാൻ Google Drive കണക്റ്റ് ചെയ്യുക</string>
+    <string name="message_failed">അത് നടന്നില്ല. ഒന്നും മാറിയിട്ടില്ല.</string>
+    <string name="message_folder">“%1$s” എന്ന ഫോൾഡർ കണക്റ്റ് ചെയ്തു</string>
+    <string name="message_restored">“%1$s” എന്ന പേരിൽ പുനഃസ്ഥാപിച്ചു</string>
+    <string name="message_signed_out">സൈൻ ഔട്ട് ചെയ്തു</string>
+    <string name="message_settings_lost">ക്രമീകരണം കേടായിരുന്നു, അതിനാൽ അത് ഡിഫോൾട്ടിലേക്ക് മാറ്റി. പിൻ ചെയ്ത കുറിപ്പുകൾ ഇപ്പോൾ പിൻ ചെയ്തിട്ടില്ല, എന്നാൽ കുറിപ്പുകൾക്ക് ഒന്നും സംഭവിച്ചിട്ടില്ല.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">വൈരുദ്ധ്യം: Drive പതിപ്പ്</string>
+    <string name="state_conflict_phone">വൈരുദ്ധ്യം: ഫോണിലെ പതിപ്പ്</string>
+    <string name="state_damaged">ഈ ഫോണിൽ കേടായി</string>
+    <string name="state_not_in_drive">Drive-ൽ ഇല്ല</string>
+    <string name="state_only_on_phone">ഈ ഫോണിൽ മാത്രം</string>
+    <string name="state_recovered">വീണ്ടെടുത്ത ടെക്സ്റ്റ്</string>
+    <string name="state_removal_approved">അടുത്ത സമന്വയത്തിൽ നീക്കം ചെയ്യും</string>
+    <string name="state_removal_asked">Drive-ൽ നിന്ന് നീക്കം ചെയ്തോ?</string>
+    <string name="state_synced">സമന്വയിപ്പിച്ചു</string>
+    <string name="state_waiting">അപ്‌ലോഡ് ചെയ്യാനുണ്ട്</string>
+
+    <!-- Note list -->
+    <string name="notes">കുറിപ്പുകൾ</string>
+    <string name="new_note">പുതിയ കുറിപ്പ്</string>
+    <string name="new_note_name">പുതിയ കുറിപ്പ്.md</string>
+    <string name="no_notes">ഇതുവരെ കുറിപ്പുകളൊന്നുമില്ല. ആദ്യത്തേത് എഴുതാൻ + ടാപ്പ് ചെയ്യുക.</string>
+    <string name="date">തീയതി</string>
+    <string name="sorted">ക്രമം: %1$s</string>
+    <string name="sort_newest">പുതിയത് ആദ്യം</string>
+    <string name="sort_oldest">പഴയത് ആദ്യം</string>
+    <string name="sort_a_z">പേര്, A - Z</string>
+    <string name="sort_z_a">പേര്, Z - A</string>
+    <string name="search">തിരയുക</string>
+    <string name="search_hint">പേരുകളിലും ടെക്സ്റ്റിലും തിരയുക</string>
+    <string name="close_search">തിരയൽ അവസാനിപ്പിക്കുക</string>
+    <string name="nothing_found">“%1$s” എന്നതിന് ഒന്നും കണ്ടെത്തിയില്ല</string>
+    <string name="banner_unsaved">“%1$s” എന്ന കുറിപ്പിലെ ടെക്സ്റ്റ് സംരക്ഷിക്കാനായില്ല. ആപ്പ് അടയ്ക്കരുത്; അത് തുടർന്നും ശ്രമിക്കുന്നുണ്ട്.</string>
+    <string name="banner_sign_in">സമന്വയം നിലച്ചു: വീണ്ടും സൈൻ ഇൻ ചെയ്യാൻ Google ആവശ്യപ്പെടുന്നു. നിങ്ങളുടെ കുറിപ്പുകൾ ഈ ഫോണിൽ സുരക്ഷിതമാണ്.</string>
+    <string name="banner_not_connected">നിങ്ങളുടെ കുറിപ്പുകൾ ഈ ഫോണിൽ മാത്രമാണുള്ളത്. അവ സമന്വയിപ്പിക്കാൻ Google Drive കണക്റ്റ് ചെയ്യുക.</string>
+    <string name="banner_no_folder">നിങ്ങളുടെ കുറിപ്പുകളുള്ള Google Drive ഫോൾഡർ തിരഞ്ഞെടുക്കുക.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">സംരക്ഷിച്ചിട്ടില്ല</string>
+    <string name="editor_saving">സംരക്ഷിക്കുന്നു…</string>
+    <string name="editor_waiting">ഫോണിൽ സംരക്ഷിച്ചു, അപ്‌ലോഡ് ചെയ്യാനുണ്ട്</string>
+    <string name="save_failed">ടെക്സ്റ്റ് ഫോണിൽ സംരക്ഷിക്കാനായില്ല. ഒഴിഞ്ഞ ഇടമില്ലായിരിക്കാം. ടെക്സ്റ്റ് ഇപ്പോഴും ഇവിടെയുണ്ട്, ആപ്പ് തുടർന്നും ശ്രമിക്കുന്നുണ്ട്. ആപ്പ് അടയ്ക്കരുത്.</string>
+    <string name="notice_conflict_copy">നിങ്ങൾ ടൈപ്പ് ചെയ്യുന്നതിനിടെ ഈ കുറിപ്പ് Drive-ൽ മാറി. നിങ്ങളുടെ ടെക്സ്റ്റ് ഇപ്പോൾ ഈ പ്രത്യേക പകർപ്പിലാണ്. യഥാർത്ഥ കുറിപ്പിൽ Drive-ലെ പതിപ്പാണുള്ളത്.</string>
+    <string name="notice_new_note">നിങ്ങൾ ടൈപ്പ് ചെയ്യുന്നതിനിടെ യഥാർത്ഥ കുറിപ്പ് നീക്കം ചെയ്യപ്പെട്ടു. നിങ്ങളുടെ ടെക്സ്റ്റ് “%1$s” എന്ന പുതിയ കുറിപ്പായി സംരക്ഷിച്ചു.</string>
+    <string name="notice_removed">ഈ കുറിപ്പ് നീക്കം ചെയ്തു, ഇത് ഇപ്പോൾ ട്രാഷിലാണ്. ടെക്സ്റ്റ് മാറ്റിയാൽ ഇത് ഒരു പുതിയ കുറിപ്പാകും.</string>
+    <string name="mark_conflict_phone">ഈ കുറിപ്പ് ഈ ഫോണിലും Drive-ലും മാറ്റിയിട്ടുണ്ട്. ഈ പകർപ്പിൽ ഈ ഫോണിലെ പതിപ്പാണ്; യഥാർത്ഥ കുറിപ്പിൽ Drive-ലെ പതിപ്പാണ്. രണ്ടും സൂക്ഷിച്ചിട്ടുണ്ട്.</string>
+    <string name="mark_conflict_drive">ഈ കുറിപ്പ് ഈ ഫോണിലും Drive-ലും മാറ്റിയിട്ടുണ്ട്. ഇത് Drive-ലെ പതിപ്പാണ്; ഈ ഫോണിലെ പതിപ്പ് ഒരു പ്രത്യേക പകർപ്പിലുണ്ട്. രണ്ടും സൂക്ഷിച്ചിട്ടുണ്ട്.</string>
+    <string name="mark_recovered">ഈ ടെക്സ്റ്റ് മറ്റൊരു ഉപകരണത്തിൽ എഴുതിയതാണ്, ഒരു അപ്‌ലോഡ് ഇതിനെ മാറ്റിയെഴുതി. ആപ്പ് ഇത് ഒരു പ്രത്യേക കുറിപ്പായി സംരക്ഷിച്ചു.</string>
+    <string name="mark_recovered_several">ഒരു അപ്‌ലോഡ് മറ്റൊരു ഉപകരണത്തിലെ ടെക്സ്റ്റുകളെ മാറ്റിയെഴുതിയിരിക്കാം. അവ 30 ദിവസം ഈ കുറിപ്പിന്റെ മുമ്പത്തെ പതിപ്പുകളിൽ ഉണ്ടാകും.</string>
+    <string name="mark_removal_asked">Drive ഫോൾഡറിൽ നിന്ന് ഒരുമിച്ച് നിരവധി കുറിപ്പുകൾ കാണാതായി, ഇത് അവയിലൊന്നാണ്.</string>
+    <string name="read_only_not_utf8">ഈ ഫയൽ UTF-8 അല്ല, അതിനാൽ ഇത് ഇവിടെ വായിക്കാൻ മാത്രമേ കഴിയൂ. ചില അക്ഷരങ്ങൾ തെറ്റായി കാണിച്ചേക്കാം. UTF-8 പകർപ്പ് എഡിറ്റ് ചെയ്യാം, ഈ ഫയൽ അതേപടി തുടരും.</string>
+    <string name="read_only_too_large">ഈ ഫയൽ 2 MB-യേക്കാൾ വലുതാണ്, അതിനാൽ ഇത് ഇവിടെ വായിക്കാൻ മാത്രമേ കഴിയൂ.</string>
+    <string name="damaged_explanation">ഈ കുറിപ്പിലെ ടെക്സ്റ്റ് ഈ ഫോണിൽ കേടായി. കുറിപ്പ് Drive-ൽ ഉണ്ടെങ്കിൽ അടുത്ത സമന്വയം അത് വീണ്ടും ഡൗൺലോഡ് ചെയ്യും. മുമ്പത്തെ പതിപ്പുകളും നോക്കുക.</string>
+    <string name="note_missing">ഈ കുറിപ്പ് ഇപ്പോൾ നിലവിലില്ല. ട്രാഷിൽ നോക്കുക.</string>
+    <string name="redo">വീണ്ടും ചെയ്യുക</string>
+    <string name="find_in_note">കുറിപ്പിൽ തിരയുക</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">മുമ്പത്തെ ഫലം</string>
+    <string name="find_next">അടുത്ത ഫലം</string>
+    <string name="line_numbers">വരികളുടെ നമ്പറുകൾ</string>
+    <string name="current_line">നിലവിലെ വരി ഹൈലൈറ്റ് ചെയ്യുക</string>
+    <string name="highlight">Markdown ഹൈലൈറ്റ് ചെയ്യുക</string>
+    <string name="auto_indent">പുതിയ വരിക്ക് മുമ്പത്തെ വരിയുടെ അതേ ഇൻഡന്റ് നൽകുക</string>
+    <string name="auto_capitals">വാക്യങ്ങൾ വലിയക്ഷരത്തിൽ തുടങ്ങുക</string>
+    <string name="suggestions">വാക്കുകൾ നിർദ്ദേശിക്കുക, തിരുത്തുക</string>
+    <string name="line_spacing">വരികൾക്കിടയിലെ അകലം</string>
+    <string name="line_spacing_tight">കുറവ്</string>
+    <string name="line_spacing_normal">സാധാരണം</string>
+    <string name="line_spacing_wide">കൂടുതൽ</string>
+
+    <!-- Sync -->
+    <string name="sync_now">ഇപ്പോൾ സമന്വയിപ്പിക്കുക</string>
+    <string name="never_synced">ഇതുവരെ സമന്വയിപ്പിച്ചിട്ടില്ല</string>
+    <string name="last_success">അവസാനത്തെ വിജയകരമായ സമന്വയം: %1$s</string>
+    <string name="needs_attention">ശ്രദ്ധ ആവശ്യമാണ്</string>
+    <string name="activity">പ്രവർത്തനം</string>
+    <string name="no_activity">ഇതുവരെ ഒന്നും നടന്നിട്ടില്ല.</string>
+    <string name="result_finished">പ്രശ്നങ്ങളില്ലാതെ പൂർത്തിയായി</string>
+    <string name="result_no_folder">Google Drive ഫോൾഡറൊന്നും കണക്റ്റ് ചെയ്തിട്ടില്ല. കുറിപ്പുകൾ ഈ ഫോണിൽ മാത്രമാണുള്ളത്.</string>
+    <string name="result_already_running">മറ്റൊരു സമന്വയം അപ്പോഴും നടക്കുകയായിരുന്നു.</string>
+    <string name="result_cancelled">സമന്വയം തടസ്സപ്പെട്ടു. അടുത്ത സമന്വയം അത് തുടരും.</string>
+    <string name="result_folder_unavailable">ഫോൾഡർ Drive-ൽ ലഭ്യമല്ല, അല്ലെങ്കിൽ അവിടത്തെ ട്രാഷിലാണ്. ഇതുമൂലം കുറിപ്പുകളൊന്നും മാറ്റിയിട്ടില്ല.</string>
+    <string name="result_sign_in_needed">വീണ്ടും സൈൻ ഇൻ ചെയ്യാൻ Google ആവശ്യപ്പെടുന്നു. അതുവരെ മാറ്റങ്ങൾ ഫോണിൽ തന്നെ തുടരും.</string>
+    <string name="result_drive_error">Google Drive-ലേക്ക് എത്താനായില്ല, അല്ലെങ്കിൽ അത് അഭ്യർത്ഥന നിരസിച്ചു. മാറ്റങ്ങൾ ഫോണിൽ തന്നെ തുടരും, അവ പിന്നീട് അയയ്ക്കും.</string>
+    <string name="database_unreadable">ഈ ഫോണിലെ കുറിപ്പുകൾ വായിക്കാനാകുന്നില്ല. ആപ്പ് ഒന്നും മാറ്റുകയോ ഇല്ലാതാക്കുകയോ ചെയ്തിട്ടില്ല. ആപ്പ് അടച്ച് വീണ്ടും തുറക്കുക. നിങ്ങൾ ഒരു പഴയ പതിപ്പ് ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടെങ്കിൽ, പുതിയ പതിപ്പ് വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക.</string>
+    <string name="result_storage_error">ഫോണിന് കുറിപ്പുകൾ സംരക്ഷിക്കാനായില്ല. ഒഴിഞ്ഞ ഇടമുണ്ടോ എന്ന് പരിശോധിക്കുക.</string>
+    <string name="not_in_drive_explanation">ഫയൽ ശാശ്വതമായി ഇല്ലാതാക്കി, അല്ലെങ്കിൽ ആപ്പിന് അതിലേക്കുള്ള ആക്സസ് നഷ്ടമായി. കുറിപ്പ് ഇപ്പോഴും ഈ ഫോണിലുണ്ട്.</string>
+    <string name="delete_from_phone">ഫോണിൽ നിന്ന് ഇല്ലാതാക്കുക</string>
+    <string name="upload_again">Drive-ലേക്ക് വീണ്ടും അപ്‌ലോഡ് ചെയ്യുക</string>
+    <string name="removals_explanation">അവ ഇപ്പോഴും ഈ ഫോണിലുണ്ട്. അവ മനഃപൂർവം നീക്കം ചെയ്തതാണോ?</string>
+    <string name="remove_from_phone">അതെ, ട്രാഷിലേക്ക് നീക്കുക</string>
+    <string name="keep_and_upload">അല്ല, വീണ്ടും അപ്‌ലോഡ് ചെയ്യുക</string>
+    <string name="event_uploaded">അപ്‌ലോഡ് ചെയ്തു</string>
+    <string name="event_downloaded">ഡൗൺലോഡ് ചെയ്തു</string>
+    <string name="event_created">Drive-ൽ സൃഷ്ടിച്ചു</string>
+    <string name="event_trashed">Drive-ലെ ട്രാഷിലേക്ക് നീക്കി</string>
+    <string name="event_removed">ഈ ഫോണിലെ ട്രാഷിലേക്ക് നീക്കി</string>
+    <string name="event_deletion_cancelled">ഇല്ലാതാക്കൽ റദ്ദാക്കി, കുറിപ്പ് Drive-ൽ മാറിയിരുന്നു</string>
+    <string name="event_conflict">വൈരുദ്ധ്യം, രണ്ട് പതിപ്പുകളും സൂക്ഷിച്ചു</string>
+    <string name="event_recovered">മാറ്റിയെഴുതപ്പെട്ട ടെക്സ്റ്റ് വീണ്ടെടുത്തു</string>
+    <string name="event_renamed">Drive-ൽ പേര് മാറ്റി</string>
+    <string name="event_name_replaced">രണ്ടിടത്തും പേര് മാറ്റി, Drive-ലെ പേര് നിലനിർത്തി</string>
+    <string name="event_previous_name">ഫോണിലെ പേര്: %1$s</string>
+    <string name="event_not_in_drive">Drive-ൽ കണ്ടെത്തിയില്ല</string>
+    <string name="event_history_unavailable">ഏതെങ്കിലും എഡിറ്റ് മാറ്റിയെഴുതപ്പെട്ടോ എന്ന് പരിശോധിക്കാനായില്ല</string>
+    <string name="event_failed">സമന്വയിപ്പിച്ചിട്ടില്ല</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">കുറിപ്പുകൾ 30 ദിവസം ഈ ട്രാഷിൽ ഉണ്ടാകും.</string>
+    <string name="trash_empty">ട്രാഷ് ശൂന്യമാണ്. ഇല്ലാതാക്കിയ കുറിപ്പുകൾ 30 ദിവസം ഇവിടെ ഉണ്ടാകും.</string>
+    <string name="versions_hint">സമന്വയം പകരം വെച്ച പഴയ ടെക്സ്റ്റുകളും നിങ്ങൾ സംരക്ഷിക്കാത്ത മാറ്റങ്ങളും 30 ദിവസം ഇവിടെ ഉണ്ടാകും. “പുനഃസ്ഥാപിക്കുക” ടാപ്പ് ചെയ്താൽ ഒരു പുതിയ കുറിപ്പ് ഉണ്ടാകും.</string>
+    <string name="versions_empty">മുമ്പത്തെ പതിപ്പുകളൊന്നുമില്ല. സമന്വയം പകരം വെക്കുന്ന പഴയ ടെക്സ്റ്റുകളും നിങ്ങൾ സംരക്ഷിക്കാത്ത മാറ്റങ്ങളും 30 ദിവസം ഇവിടെ ഉണ്ടാകും.</string>
+    <string name="reason_deleted_on_phone">ഈ ഫോണിൽ ഇല്ലാതാക്കി</string>
+    <string name="reason_removed_in_drive">Drive-ൽ ഇല്ലാതാക്കി അല്ലെങ്കിൽ നീക്കി</string>
+    <string name="reason_folder_changed">Drive ഫോൾഡർ അല്ലെങ്കിൽ അക്കൗണ്ട് മാറി</string>
+    <string name="reason_previous_version">ഇതിന് പകരം Drive-ലെ പതിപ്പ് വന്നു</string>
+    <string name="reason_overwritten">Drive-ൽ ഒരു അപ്‌ലോഡ് ഇതിനെ മാറ്റിയെഴുതി</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">ടെക്സ്റ്റ് കാണുക</string>
+    <string name="saved_damaged">ഈ ടെക്സ്റ്റ് ഫോണിൽ കേടായതിനാൽ കാണിക്കാനാകില്ല.</string>
+    <string name="saved_missing">ഈ ഇനം ഇപ്പോൾ ട്രാഷിലില്ല.</string>
+
+    <!-- Settings -->
+    <string name="settings">ക്രമീകരണം</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">ഇതില്ലെങ്കിൽ കുറിപ്പുകൾ ഈ ഫോണിൽ മാത്രമായിരിക്കും</string>
+    <string name="account">അക്കൗണ്ട്</string>
+    <string name="folder">ഫോൾഡർ</string>
+    <string name="no_folder">ഇതുവരെ തിരഞ്ഞെടുത്തിട്ടില്ല</string>
+    <string name="sign_out_explanation">കുറിപ്പുകൾക്ക് എന്ത് സംഭവിക്കുമെന്ന് ആപ്പ് ആദ്യം കാണിക്കും</string>
+    <string name="theme">തീം</string>
+    <string name="theme_system">സിസ്റ്റത്തിലേതുപോലെ</string>
+    <string name="theme_light">ലൈറ്റ്</string>
+    <string name="theme_dark">ഡാർക്ക്</string>
+    <string name="typeface_monospace">സിസ്റ്റം മോണോസ്പേസ്</string>
+    <string name="typeface_sans">സാൻസ് സെരിഫ്</string>
+    <string name="wrap_lines">നീണ്ട വരികൾ റാപ്പ് ചെയ്യുക</string>
+    <string name="font_size">ഫോണ്ട് വലുപ്പം</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] ചെടികൾ നനയ്ക്കുക</string>
+    <string name="lists">ലിസ്റ്റുകൾ</string>
+    <string name="density_comfortable">സൗകര്യപ്രദം</string>
+    <string name="density_compact">ഒതുക്കമുള്ളത്, സ്ക്രീനിൽ കൂടുതൽ കുറിപ്പുകൾ</string>
+    <string name="show_previews">ടെക്സ്റ്റിന്റെ തുടക്കം കാണിക്കുക</string>
+    <string name="about">ആമുഖം</string>
+    <string name="licenses">ലൈസൻസുകൾ</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന Google Drive ഫോൾഡറിൽ സാധാരണ .md, .txt ഫയലുകളായി ആപ്പ് നിങ്ങളുടെ കുറിപ്പുകൾ സൂക്ഷിക്കുന്നു.</string>
+    <string name="sign_in_privacy">Google Drive-ലേക്കുള്ള ആക്സസ് Google ആവശ്യപ്പെടും. കുറിപ്പുകൾ ഈ ഫോണിനും Google Drive-നും ഇടയിൽ മാത്രമേ കൈമാറുകയുള്ളൂ.</string>
+    <string name="sign_in_google">Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക</string>
+    <string name="sign_in_refused">ആക്സസ് നൽകിയില്ല. അതില്ലാതെ സമന്വയം പ്രവർത്തിക്കില്ല.</string>
+    <string name="drive_unreachable">Google Drive-ലേക്ക് എത്താനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.</string>
+    <string name="my_drive">എന്റെ ഡ്രൈവ്</string>
+    <string name="folder_explanation">നിങ്ങളുടെ കുറിപ്പുകളുള്ള ഫോൾഡർ തുറക്കുക. അതിലെ .md, .txt ഫയലുകൾ സമന്വയിപ്പിക്കും; ഉപഫോൾഡറുകൾ സമന്വയിപ്പിക്കില്ല.</string>
+    <string name="no_subfolders">ഇവിടെ ഉപഫോൾഡറുകളൊന്നുമില്ല</string>
+    <string name="use_this_folder">ഈ ഫോൾഡർ ഉപയോഗിക്കുക</string>
+    <string name="connect_folder">ഫോൾഡർ കണക്റ്റ് ചെയ്യുക</string>
+    <string name="change_folder">ഫോൾഡർ മാറ്റുക</string>
+    <string name="new_folder">പുതിയ ഫോൾഡർ: %1$s</string>
+    <string name="old_folder">നിലവിലെ ഫോൾഡർ: %1$s</string>
+    <string name="checking_notes">ഏതൊക്കെ കുറിപ്പുകൾ Drive-ൽ സുരക്ഷിതമാണെന്ന് പരിശോധിക്കുന്നു…</string>
+    <string name="changing_folder">പൂർത്തിയാകാത്ത അപ്‌ലോഡുകൾ പരിശോധിക്കുന്നു, കണക്ഷൻ മാറ്റുന്നു…</string>
+    <string name="no_notes_affected">ഈ ഫോണിൽ കുറിപ്പുകളൊന്നുമില്ല, അതിനാൽ ഇവിടെ ഒന്നും മാറില്ല.</string>
+    <string name="confirmed_explanation">അവ ഈ ഫോണിൽ നിന്ന് ആപ്പിന്റെ ട്രാഷിലേക്ക് നീങ്ങും, 30 ദിവസം അവിടെ ഉണ്ടാകും. Drive-ലെ ഫയലുകൾക്ക് മാറ്റമുണ്ടാകില്ല.</string>
+    <string name="others_explanation">അവയുടെ ടെക്സ്റ്റ് Drive-ൽ ഇല്ല, അല്ലെങ്കിൽ അത് പരിശോധിക്കാനായില്ല. ഒരേയൊരു പകർപ്പ് ഈ ഫോണിലായിരിക്കാം.</string>
+    <string name="others_keep">അവ സൂക്ഷിക്കുക, പുതിയ ഫോൾഡറിലേക്ക് അപ്‌ലോഡ് ചെയ്യുക</string>
+    <string name="others_keep_sign_out">അവ ഈ ഫോണിൽ സൂക്ഷിക്കുക</string>
+    <string name="others_trash">അവ 30 ദിവസത്തേക്ക് ആപ്പിന്റെ ട്രാഷിലേക്ക് നീക്കുക</string>
+    <string name="change_unsaved">തുറന്നിരിക്കുന്ന ഒരു കുറിപ്പിലെ ടെക്സ്റ്റ് സംരക്ഷിക്കാനായില്ല. ആദ്യം ആ കുറിപ്പിലേക്ക് മടങ്ങുക.</string>
+    <string name="change_unreachable">പൂർത്തിയാകാത്ത ഒരു അപ്‌ലോഡ് പരിശോധിക്കാൻ Google Drive-ലേക്ക് എത്താനായില്ല. ഒന്നും മാറിയിട്ടില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ ഉള്ളപ്പോൾ വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="change_sign_in_title">ആദ്യം പഴയ അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്യുക</string>
+    <string name="change_sign_in">ഒരു അപ്‌ലോഡ് തടസ്സപ്പെട്ടു. അത് മറ്റൊരു ഉപകരണത്തിലെ എഡിറ്റ് മാറ്റിയെഴുതിയോ എന്ന് ആപ്പ് Drive-ൽ പരിശോധിക്കേണ്ടതുണ്ട്. ഇതുവരെ ഒന്നും മാറ്റിയിട്ടില്ല.</string>
+    <string name="skip_check_explanation">ആ അക്കൗണ്ടിൽ ഇനി സൈൻ ഇൻ ചെയ്യാനാകുന്നില്ലെങ്കിൽ, പരിശോധന കൂടാതെ നിങ്ങൾക്ക് തുടരാം. ഈ ഫോണിലെ നിങ്ങളുടെ കുറിപ്പുകൾക്ക് ഒന്നും സംഭവിക്കില്ല, എന്നാൽ മറ്റൊരു ഉപകരണത്തിലെ എഡിറ്റ് മാറ്റിയെഴുതപ്പെട്ടിട്ടുണ്ടെങ്കിൽ, അത് വീണ്ടെടുക്കാൻ ആപ്പിന് കഴിയില്ല.</string>
+    <string name="skip_check">പരിശോധന കൂടാതെ തുടരുക</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">സമന്വയം, %1$d കുറിപ്പിന് ശ്രദ്ധ ആവശ്യമാണ്</item>
+        <item quantity="other">സമന്വയം, %1$d കുറിപ്പുകൾക്ക് ശ്രദ്ധ ആവശ്യമാണ്</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive ഫോൾഡറിൽ നിന്ന് %1$d കുറിപ്പ് കാണാതായി. അത് മനഃപൂർവം നീക്കം ചെയ്തതാണോ?</item>
+        <item quantity="other">Drive ഫോൾഡറിൽ നിന്ന് %1$d കുറിപ്പുകൾ കാണാതായി. അവ മനഃപൂർവം നീക്കം ചെയ്തതാണോ?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive ഫോൾഡറിൽ നിന്ന് %1$d കുറിപ്പ് കാണാതായി</item>
+        <item quantity="other">Drive ഫോൾഡറിൽ നിന്ന് %1$d കുറിപ്പുകൾ കാണാതായി</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d കുറിപ്പ് സമന്വയിപ്പിക്കാനായില്ല. അടുത്ത സമന്വയം വീണ്ടും ശ്രമിക്കും.</item>
+        <item quantity="other">%1$d കുറിപ്പുകൾ സമന്വയിപ്പിക്കാനായില്ല. അടുത്ത സമന്വയം വീണ്ടും ശ്രമിക്കും.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d ദിവസം ശേഷിക്കുന്നു</item>
+        <item quantity="other">%1$d ദിവസം ശേഷിക്കുന്നു</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">ഈ ഫോണിലെ %1$d കുറിപ്പ് ഈ ഫോൾഡറിലേക്ക് അപ്‌ലോഡ് ചെയ്യും. ഫോൾഡറിലെ കുറിപ്പുകൾ ഡൗൺലോഡ് ചെയ്യും. ഒന്നും ഇല്ലാതാക്കില്ല.</item>
+        <item quantity="other">ഈ ഫോണിലെ %1$d കുറിപ്പുകൾ ഈ ഫോൾഡറിലേക്ക് അപ്‌ലോഡ് ചെയ്യും. ഫോൾഡറിലെ കുറിപ്പുകൾ ഡൗൺലോഡ് ചെയ്യും. ഒന്നും ഇല്ലാതാക്കില്ല.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d കുറിപ്പ് Drive-ൽ സുരക്ഷിതമാണ്</item>
+        <item quantity="other">%1$d കുറിപ്പുകൾ Drive-ൽ സുരക്ഷിതമാണ്</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d കുറിപ്പ് ഈ ഫോണിൽ മാത്രമായിരിക്കാം ഉള്ളത്</item>
+        <item quantity="other">%1$d കുറിപ്പുകൾ ഈ ഫോണിൽ മാത്രമായിരിക്കാം ഉള്ളത്</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">മുകളിൽ പിൻ ചെയ്യുക</string>
+    <string name="unpin">അൺപിൻ ചെയ്യുക</string>
+    <string name="pinned">പിൻ ചെയ്തു</string>
+    <string name="share">പങ്കിടുക</string>
+    <string name="share_empty">പങ്കിടാൻ ടെക്സ്റ്റൊന്നുമില്ല</string>
+    <string name="share_too_long">ഈ കുറിപ്പ് വളരെ നീണ്ടതായതിനാൽ Android-ന് ഇത് മറ്റൊരു ആപ്പിലേക്ക് കൈമാറാനാകില്ല</string>
+    <string name="received_empty">ഒന്നും സംരക്ഷിച്ചില്ല: അതിൽ ടെക്സ്റ്റൊന്നുമില്ലായിരുന്നു</string>
+    <string name="received_not_saved">പങ്കിട്ട ടെക്സ്റ്റ് സംരക്ഷിക്കാനായില്ല. ഒഴിഞ്ഞ ഇടമില്ലായിരിക്കാം. ആപ്പ് അടയ്ക്കരുത്; അത് തുടർന്നും ശ്രമിക്കുന്നുണ്ട്.</string>
+    <string name="behaviour">ആപ്പ്</string>
+    <string name="app_lock">ആപ്പ് ലോക്ക്</string>
+    <string name="app_lock_explanation">നിങ്ങൾ ആപ്പ് തുറക്കുമ്പോൾ ഫോണിന്റെ ഫിംഗർപ്രിന്റോ മുഖമോ PIN നമ്പറോ ആവശ്യപ്പെടുന്നു. അൺലോക്ക് ചെയ്ത നിങ്ങളുടെ ഫോൺ മറ്റൊരാളുടെ കൈയിലാണെങ്കിൽ, ഇത് അവരിൽ നിന്ന് കുറിപ്പുകൾ മറയ്ക്കുന്നു. ഇത് കുറിപ്പുകൾ എൻക്രിപ്റ്റ് ചെയ്യുന്നില്ല.</string>
+    <string name="open_last">അവസാനത്തെ കുറിപ്പ് തുറക്കുക</string>
+    <string name="open_last_explanation">നിങ്ങൾ ആപ്പ് വിട്ടപ്പോൾ തുറന്നിരുന്ന കുറിപ്പിൽ തുടങ്ങുക</string>
+    <string name="language">ഭാഷ</string>
+    <string name="language_explanation">ഈ ആപ്പിനുള്ള ഫോൺ ക്രമീകരണം തുറക്കുന്നു</string>
+    <string name="version">പതിപ്പ് %1$s</string>
+    <string name="source_code">സോഴ്സ് കോഡ്</string>
+    <string name="locked">നിങ്ങളുടെ കുറിപ്പുകൾ ലോക്ക് ചെയ്തിരിക്കുന്നു</string>
+    <string name="unlock">അൺലോക്ക് ചെയ്യുക</string>
+    <string name="unlock_title">നിങ്ങളുടെ കുറിപ്പുകൾ അൺലോക്ക് ചെയ്യുക</string>
+    <string name="lock_on_title">ആപ്പ് ലോക്ക് ഓണാക്കുക</string>
+    <string name="lock_off_title">ആപ്പ് ലോക്ക് ഓഫാക്കുക</string>
+    <string name="message_no_screen_lock">ആദ്യം ഫോണിന്റെ ക്രമീകരണത്തിൽ PIN, പാറ്റേൺ അല്ലെങ്കിൽ പാസ്‌വേഡ് സജ്ജീകരിക്കുക. ആപ്പ് ലോക്ക് അത് ഉപയോഗിക്കുന്നു.</string>
+    <string name="message_lock_off">ആപ്പ് ലോക്ക് ഇപ്പോൾ ഓഫാണ്, കാരണം ഫോണിൽ ഇപ്പോൾ സ്ക്രീൻ ലോക്ക് ഇല്ല</string>
+    <string name="symbol_row">കീബോർഡിന് മുകളിൽ ചിഹ്നങ്ങളുടെ നിര</string>
+    <string name="symbol_task">ചെക്ക് ബോക്സ്</string>
+    <string name="symbol_list">ലിസ്റ്റ് ഇനം</string>
+    <string name="symbol_heading">തലക്കെട്ട്</string>
+    <string name="symbol_outdent">ഇൻഡന്റ് കുറയ്ക്കുക</string>
+    <string name="symbol_indent">ഇൻഡന്റ് കൂട്ടുക</string>
+    <string name="symbol_bold">ബോൾഡ്</string>
+    <string name="symbol_italic">ഇറ്റാലിക്</string>
+    <string name="symbol_code">കോഡ്</string>
+    <string name="symbol_quote">ഉദ്ധരണി</string>
+    <string name="symbol_link">ലിങ്ക്</string>
+    <string name="symbol_strike">സ്ട്രൈക്ക്ത്രൂ</string>
+    <string name="full_screen">പൂർണ്ണ സ്ക്രീൻ</string>
+    <string name="leave_full_screen">പൂർണ്ണ സ്ക്രീനിൽ നിന്ന് പുറത്തുകടക്കുക</string>
+    <string name="copy_as_utf8">എഡിറ്റ് ചെയ്യാവുന്ന പകർപ്പ് ഉണ്ടാക്കുക</string>
+    <string name="widget_description">ഒരു പുതിയ കുറിപ്പ് തുടങ്ങുന്നു</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">താരതമ്യം ചെയ്യുക</string>
+    <string name="compare_with_other">മറ്റേ പതിപ്പുമായി താരതമ്യം ചെയ്യുക</string>
+    <string name="compare_from_drive">Drive-ൽ നിന്ന്</string>
+    <string name="compare_from_phone">ഈ ഫോണിൽ നിന്ന്</string>
+    <string name="compare_from_device">“%1$s” എന്നതിൽ നിന്ന്</string>
+    <string name="compare_original">യഥാർത്ഥ കുറിപ്പ്</string>
+    <string name="compare_copy">വൈരുദ്ധ്യം മൂലമുള്ള പകർപ്പ്</string>
+    <string name="compare_previous">മുമ്പത്തെ പതിപ്പ്</string>
+    <string name="compare_current">നിലവിലെ ടെക്സ്റ്റ്</string>
+    <string name="compare_choose">“%1$s” എന്ന കുറിപ്പിന് മറ്റ് നിരവധി പതിപ്പുകളുണ്ട്. ഏത് പതിപ്പുമായാണ് ഇത് താരതമ്യം ചെയ്യേണ്ടത്?</string>
+    <string name="compare_nothing">ഈ കുറിപ്പിന്റെ മറ്റൊരു പതിപ്പ് ഇപ്പോഴില്ല. അതിന്റെ പേര് മാറ്റിയിരിക്കാം, അത് നീക്കുകയോ ഇല്ലാതാക്കുകയോ ചെയ്തിരിക്കാം.</string>
+    <string name="compare_gone">“%1$s” ഇപ്പോൾ നിലവിലില്ല. ട്രാഷിൽ നോക്കുക.</string>
+    <string name="compare_damaged">“%1$s” എന്ന കുറിപ്പിലെ ടെക്സ്റ്റ് ഈ ഫോണിൽ കേടായതിനാൽ താരതമ്യം ചെയ്യാനാകില്ല.</string>
+    <string name="compare_open">“%1$s” തുറക്കുക</string>
+    <string name="compare_same">രണ്ട് ടെക്സ്റ്റുകളും ഒന്നുതന്നെയാണ്.</string>
+    <string name="compare_same_line_breaks">രണ്ട് ടെക്സ്റ്റുകളും ഒന്നുതന്നെയാണ്. ലൈൻ ബ്രേക്കുകൾ സൂക്ഷിക്കുന്ന രീതിയിൽ മാത്രമാണ് ഫയലുകൾക്ക് വ്യത്യാസമുള്ളത്: Windows-ലെ പോലെയോ മറ്റ് സിസ്റ്റങ്ങളിലെ പോലെയോ.</string>
+    <string name="compare_same_mark">രണ്ട് ടെക്സ്റ്റുകളും ഒന്നുതന്നെയാണ്. ലൈൻ ബ്രേക്കുകൾ സൂക്ഷിക്കുന്ന രീതിയിലോ തുടക്കത്തിലെ അദൃശ്യമായ അടയാളത്തിലോ മാത്രമാണ് ഫയലുകൾക്ക് വ്യത്യാസമുള്ളത്.</string>
+    <string name="compare_same_unreadable">കാണിക്കാനാകുന്നത് ഒന്നുതന്നെയാണ്, എന്നാൽ ഫയലുകൾ ഒന്നല്ല. അവയിൽ കുറഞ്ഞത് ഒന്നെങ്കിലും UTF-8 അല്ല.</string>
+    <string name="compare_rough">ഈ ടെക്സ്റ്റുകൾ വളരെ വ്യത്യസ്തമാണ്, അതിനാൽ രണ്ടിലുമുള്ള ചില വരികൾ മാറിയതായി കാണിച്ചേക്കാം.</string>
+    <string name="compare_not_utf8">UTF-8 അല്ല, ചില അക്ഷരങ്ങൾ തെറ്റായിരിക്കാം</string>
+    <string name="compare_unsaved">ഇതുവരെ സംരക്ഷിച്ചിട്ടില്ല. സംരക്ഷിക്കുന്നതുവരെ രണ്ട് പതിപ്പുകളും നിലനിർത്തണം.</string>
+    <string name="compare_with_current">നിലവിലെ ടെക്സ്റ്റുമായി താരതമ്യം ചെയ്യുക</string>
+    <string name="compare_removed_lines">നീക്കം ചെയ്ത വരികൾ ഈ പതിപ്പിലേതാണ്:</string>
+    <string name="compare_added_lines">ചേർത്ത വരികൾ ഈ പതിപ്പിലേതാണ്:</string>
+    <string name="compare_removed_line">നീക്കം ചെയ്തു: %1$s</string>
+    <string name="compare_added_line">ചേർത്തു: %1$s</string>
+    <string name="compare_empty_line">ശൂന്യമായ വരി</string>
+    <string name="compare_unfold">ഈ വരികൾ കാണിക്കുക</string>
+    <string name="compare_keep">ഈ പതിപ്പ് നിലനിർത്തുക</string>
+    <string name="compare_keep_title">ഒരു പതിപ്പ് മാത്രം നിലനിർത്തണോ?</string>
+    <string name="compare_keep_text">“%1$s” ട്രാഷിലേക്ക് നീങ്ങും, 30 ദിവസത്തേക്ക് നിങ്ങൾക്ക് അത് അവിടെ നിന്ന് പുനഃസ്ഥാപിക്കാം.\n\n“%2$s” അതേപടി തുടരും.</string>
+    <string name="compare_move_to_trash">ട്രാഷിലേക്ക് നീക്കുക</string>
+    <string name="compare_changed">കുറിപ്പുകളിലൊന്ന് ഇപ്പോൾ മാറിയതിനാൽ ഒന്നും നീക്കിയിട്ടില്ല. താരതമ്യം വീണ്ടും നോക്കുക.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d വരി ഈ പതിപ്പിൽ മാത്രമാണുള്ളത്</item>
+        <item quantity="other">%1$d വരികൾ ഈ പതിപ്പിൽ മാത്രമാണുള്ളത്</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d വരി മാറിയിട്ടില്ല</item>
+        <item quantity="other">%1$d വരികൾ മാറിയിട്ടില്ല</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">വായിക്കുക</string>
+    <string name="edit_note">എഡിറ്റ് ചെയ്യുക</string>
+    <string name="typeface_serif">സെരിഫ്</string>
+    <string name="font">ഫോണ്ട്</string>
+    <string name="list_font">കുറിപ്പുകളുടെ ലിസ്റ്റിന്റെ ഫോണ്ട്</string>
+    <string name="show_sizes">ഫയൽ വലുപ്പം കാണിക്കുക</string>
+    <string name="open_links">ലിങ്കുകൾ: അടിവരയിടുക, ടാപ്പ് ചെയ്യുമ്പോൾ തുറക്കുക</string>
+    <string name="licenses_explanation">ഫോണ്ടുകളും ഫോർമാറ്റ് ചെയ്ത ടെക്സ്റ്റിനുള്ള ലൈബ്രറികളും</string>
+    <string name="save">സംരക്ഷിക്കുക</string>
+    <string name="do_not_save">സംരക്ഷിക്കരുത്</string>
+    <string name="save_question">മാറ്റങ്ങൾ സംരക്ഷിക്കണോ?</string>
+    <string name="save_question_text">നിങ്ങൾ സംരക്ഷിച്ചില്ലെങ്കിൽ, കുറിപ്പിൽ മുമ്പുണ്ടായിരുന്ന ടെക്സ്റ്റ് തിരികെ വരും. നിങ്ങൾ ടൈപ്പ് ചെയ്തത് 30 ദിവസം “മുമ്പത്തെ പതിപ്പുകൾ” എന്നതിൽ ഉണ്ടാകും.</string>
+    <string name="save_question_new">നിങ്ങൾ സംരക്ഷിച്ചില്ലെങ്കിൽ, പുതിയ കുറിപ്പ് ട്രാഷിലേക്ക് നീങ്ങും, 30 ദിവസം അവിടെ ഉണ്ടാകും.</string>
+    <string name="message_discarded">മാറ്റങ്ങൾ സംരക്ഷിച്ചില്ല</string>
+    <string name="reason_discarded">കുറിപ്പ് അടച്ചപ്പോൾ സംരക്ഷിച്ചില്ല</string>
+    <string name="confirm_changes">മാറ്റം വരുത്തിയ കുറിപ്പ് അടയ്ക്കുന്നതിന് മുമ്പ് ചോദിക്കുക</string>
+    <string name="confirm_changes_explanation">“സംരക്ഷിക്കുക” ടാപ്പ് ചെയ്ത ശേഷം ചോദിക്കില്ല. നിങ്ങൾ ടൈപ്പ് ചെയ്യുമ്പോൾ ടെക്സ്റ്റ് സ്വയമേവയും സംരക്ഷിക്കുന്നു, അതിനാൽ ആപ്പ് നിലച്ചാലും ഒന്നും നഷ്ടമാകില്ല.</string>
+    <string name="separators">കുറിപ്പുകൾക്കിടയിൽ വരകൾ</string>
+    <string name="sign_in_other_account">നിങ്ങളുടെ കുറിപ്പുകളുടെ ഫോൾഡർ ഈ അക്കൗണ്ടിലേതല്ല. ആ ഫോൾഡറുള്ള അക്കൗണ്ട് തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ആദ്യം ക്രമീകരണത്തിൽ സൈൻ ഔട്ട് ചെയ്യുക.</string>
+    <string name="sign_in_not_available">ഈ ഫോണിലോ ആപ്പിന്റെ ഈ പതിപ്പിലോ സൈൻ ഇൻ ചെയ്യാൻ Google അനുവദിക്കുന്നില്ല. അതിന് Google Play സേവനങ്ങൾ ആവശ്യമാണ്. നിങ്ങളുടെ കുറിപ്പുകൾ ഫോണിൽ തന്നെ തുടരും.</string>
+    <string name="message_setting_failed">ക്രമീകരണം സംരക്ഷിക്കാനായില്ല. ഫോണിന്റെ സ്റ്റോറേജ് നിറഞ്ഞോ?</string>
+</resources>
