@@ -365,4 +365,5 @@
     <string name="reason_discarded">Не сохранена при закрытии заметки</string>
     <string name="confirm_changes">Спрашивать при закрытии изменённой заметки</string>
     <string name="confirm_changes_explanation">Если вы уже нажали «Сохранить», вопроса не будет. Текст сохраняется и сам, пока вы пишете, чтобы ничего не пропало при сбое.</string>
+    <string name="separators">Линии между заметками</string>
 </resources>

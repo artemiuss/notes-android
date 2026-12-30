@@ -197,6 +197,7 @@ class ListTest : AppTest() {
         tap("Lentil soup.md")
         field { it.append("!") }
         tapIcon(R.string.back)
+        tap(R.string.save)
         longTap("Lentil soup.md", R.string.share)
         assertEquals(Samples.SOUP_TEXT + "!", waitForSent().getStringExtra(Intent.EXTRA_TEXT))
     }
@@ -322,12 +323,15 @@ class ListTest : AppTest() {
         pause(1_100)
         waitUntil { current().lastNote != null }
         tapIcon(R.string.back)
+        tap(R.string.save)
         waitUntil { current().lastNote == null }
         tapIcon(R.string.new_note)
         field { it.append("Bread") }
         // The first save ends while the editor is still moving away.
         compose.mainClock.autoAdvance = false
         compose.onNode(hasContentDescription(text(R.string.back))).performClick()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.onNode(hasText(text(R.string.save))).performClick()
         compose.mainClock.advanceTimeBy(100)
         val end = System.nanoTime() + 5_000_000_000
         while (texts().size < 2 && System.nanoTime() < end) shadowOf(Looper.getMainLooper()).idle()

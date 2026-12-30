@@ -116,6 +116,7 @@ internal fun SettingsScreen(
         FontRow(R.string.list_font, settings.listTypeface) { typeface -> model.changeSettings { it.copy(listTypeface = typeface) } }
         SwitchRow(R.string.show_previews, settings.previews) { on -> model.changeSettings { it.copy(previews = on) } }
         SwitchRow(R.string.show_sizes, settings.sizes) { on -> model.changeSettings { it.copy(sizes = on) } }
+        SwitchRow(R.string.separators, settings.separators) { on -> model.changeSettings { it.copy(separators = on) } }
 
         SectionTitle(R.string.behaviour, section)
         BehaviourSettings(model, settings, onAppLock)

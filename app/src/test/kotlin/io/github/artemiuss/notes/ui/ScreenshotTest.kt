@@ -65,6 +65,11 @@ class ScreenshotTest(private val language: String, private val dark: Boolean, pr
         field { it.requestFocus(); it.setSelection(it.length()) }
         pause(500)   // the text scrolls smoothly to the cursor
         shoot("editor")
+        field { it.append("!") }
+        tapIcon(R.string.back)
+        shoot("save-question")
+        tap(R.string.cancel)
+        tapIcon(R.string.undo)
         tapIcon(R.string.more_options)
         shoot("editor-menu")
         tap(R.string.rename)
@@ -101,6 +106,10 @@ class ScreenshotTest(private val language: String, private val dark: Boolean, pr
         tap(R.string.settings)
         waitFor(text(R.string.account))
         shoot("settings")
+        tap(R.string.font)
+        waitFor("PT Serif")
+        shoot("fonts")
+        tap(R.string.cancel)
         node(text(R.string.font_sample)).performScrollTo()
         shoot("settings-text")
         node(text(R.string.licenses)).performScrollTo()
@@ -118,6 +127,11 @@ class ScreenshotTest(private val language: String, private val dark: Boolean, pr
         waitFor("Serves 4")
         waitFor("Помидоры")
         shoot("compact-list")
+        runBlocking { settings.update { it.copy(separators = true, listTypeface = NoteTypeface.IBM_PLEX_MONO) } }
+        shoot("compact-list-lines")
+        runBlocking { settings.update { it.copy(density = ListDensity.COMFORTABLE) } }
+        shoot("list-lines")
+        runBlocking { settings.update { it.copy(density = ListDensity.COMPACT, separators = false, listTypeface = NoteTypeface.SANS) } }
         tapIcon(resources.getQuantityString(R.plurals.sync_attention, 2, 2))
         waitFor(text(R.string.upload_again))
         shoot("compact-sync")

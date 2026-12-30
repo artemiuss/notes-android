@@ -219,6 +219,7 @@ class AppLockTest : AppTest() {
         waitUntil { texts()["Lentil soup.md"] == Samples.SOUP_TEXT + " secret" }
         // The screens before the lock are still there.
         tapIcon(R.string.back)
+        tap(R.string.save)
         waitFor("Book list.md")
     }
 
@@ -239,6 +240,7 @@ class AppLockTest : AppTest() {
         assertLocked()
         answer(true)
         tapIcon(R.string.back)
+        tap(R.string.save)
         waitFor("From Drive.md")
     }
 

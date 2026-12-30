@@ -46,7 +46,8 @@ class Editors(
         val session = open(null, newName = name)
         mutableReceived.update { it + session }
         session.typed(text)
-        scope.launch { if (!session.save()) onFailure() }
+        // Whoever shares a text wants to have it, so nobody has to be asked again.
+        scope.launch { if (!session.accept()) onFailure() }
     }
 
     /** Lets the next screen show a new, empty note. One is enough, however often the user taps. */

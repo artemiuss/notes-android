@@ -72,6 +72,8 @@ data class Settings(
     val links: Boolean = true,
     val previews: Boolean = true,
     val sizes: Boolean = true,
+    /** Lines between the notes in the list. */
+    val separators: Boolean = false,
     /** Of the names and texts in the list of notes. */
     val listTypeface: NoteTypeface = NoteTypeface.SANS,
     val density: ListDensity = ListDensity.COMFORTABLE,
@@ -125,6 +127,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
                 preferences[LINKS] = new.links
                 preferences[PREVIEWS] = new.previews
                 preferences[SIZES] = new.sizes
+                preferences[SEPARATORS] = new.separators
                 preferences[LIST_TYPEFACE] = new.listTypeface.name
                 preferences[CONFIRM_CHANGES] = new.confirmChanges
                 preferences[DENSITY] = new.density.name
@@ -157,6 +160,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             links = preferences[LINKS] ?: default.links,
             previews = preferences[PREVIEWS] ?: default.previews,
             sizes = preferences[SIZES] ?: default.sizes,
+            separators = preferences[SEPARATORS] ?: default.separators,
             listTypeface = NoteTypeface.entries.find { it.name == preferences[LIST_TYPEFACE] } ?: default.listTypeface,
             confirmChanges = preferences[CONFIRM_CHANGES] ?: default.confirmChanges,
             density = ListDensity.entries.find { it.name == preferences[DENSITY] } ?: default.density,
@@ -185,6 +189,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val LINKS = booleanPreferencesKey("links")
         val PREVIEWS = booleanPreferencesKey("previews")
         val SIZES = booleanPreferencesKey("sizes")
+        val SEPARATORS = booleanPreferencesKey("separators")
         val LIST_TYPEFACE = stringPreferencesKey("list_typeface")
         val CONFIRM_CHANGES = booleanPreferencesKey("confirm_changes")
         val DENSITY = stringPreferencesKey("density")

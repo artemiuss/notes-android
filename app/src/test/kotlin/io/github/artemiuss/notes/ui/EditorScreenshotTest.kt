@@ -64,6 +64,7 @@ class EditorScreenshotTest(private val language: String, private val dark: Boole
         shoot("tools-find-nothing")
         tapIcon(R.string.close_search)
         tapIcon(R.string.back)
+        tap(R.string.save)
 
         for (spacing in listOf(LineSpacing.TIGHT, LineSpacing.WIDE)) {
             runBlocking { settings.update { it.copy(lineSpacing = spacing, wrapLines = spacing == LineSpacing.TIGHT) } }

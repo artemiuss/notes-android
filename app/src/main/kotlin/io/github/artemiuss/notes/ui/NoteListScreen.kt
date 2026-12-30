@@ -70,6 +70,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.artemiuss.notes.R
@@ -207,7 +208,10 @@ internal fun NoteListScreen(
                                     onVersions = { onVersions(item.note.id) },
                                     Modifier.animateItem(),
                                 )
-                                if (index < shown.lastIndex) HorizontalDivider()
+                                if (settings.separators && index < shown.lastIndex) HorizontalDivider(
+                                    Modifier.padding(horizontal = 16.dp),
+                                    Dp.Hairline,
+                                )
                             }
                         }
                     }

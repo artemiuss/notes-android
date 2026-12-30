@@ -345,4 +345,5 @@
     <string name="reason_discarded">Not saved when the note was closed</string>
     <string name="confirm_changes">Ask before closing a changed note</string>
     <string name="confirm_changes_explanation">Not after a tap on “Save”. The text is also saved by itself while you type, so nothing is lost if the app stops.</string>
+    <string name="separators">Lines between notes</string>
 </resources>

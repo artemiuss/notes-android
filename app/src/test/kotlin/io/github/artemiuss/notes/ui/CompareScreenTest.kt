@@ -345,6 +345,7 @@ class CompareScreenTest : AppTest() {
         compose.onAllNodes(hasText(text(R.string.open)))[1].performClick()
         field { it.append(" with lemon") }
         tapIcon(R.string.back)
+        tap(R.string.save)
         waitForChanges(removed("Milk"), added("Tea with lemon"))
         keep(0).assertIsNotEnabled()
         services.storage.diskFull = false

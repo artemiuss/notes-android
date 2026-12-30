@@ -120,10 +120,12 @@ class ShareActivityTest : RealAppTest() {
         waitForText(activity, "second")
         field(activity)!!.append("!")
         tapIcon(R.string.back)
+        tap(text(R.string.save))
         waitForText(activity, "first")
-        tapIcon(R.string.back)
+        tapIcon(R.string.back)   // a shared text needs no question
         waitForText(activity, "old and new")
         tapIcon(R.string.back)
+        tap(text(R.string.save))
         waitUntil { texts() == listOf("first", "old and new", "second!") }
         assertEquals("old and new", notes { open(open.id)!!.bytes.decodeToString() })
     }

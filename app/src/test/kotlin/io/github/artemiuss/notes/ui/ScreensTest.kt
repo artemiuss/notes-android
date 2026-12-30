@@ -73,8 +73,9 @@ class ScreensTest : AppTest() {
         pause(1_100)
         waitUntil { texts().values.toList() == listOf("Milk") }
         tapIcon(R.string.back)
+        tap(R.string.save)
         waitFor("Milk")
-        assertTrue(isShown(text(R.string.state_only_on_phone)))
+        waitUntil { compose.onAllNodes(hasContentDescription(text(R.string.state_only_on_phone)), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         tap(R.string.connect)
         waitFor(text(R.string.sign_in_explanation))
     }
