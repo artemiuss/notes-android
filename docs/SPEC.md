@@ -355,6 +355,7 @@ Data moves only between the phone and Google Drive. There is no server of our ow
    - *No needless writes:* a repeated run without changes sends nothing.
 3. **Real Drive:** a separate test folder with copies of notes.
 4. **Phone:** sign-in, background work, offline mode, stopping the app during sync.
+5. **Release build:** CI uses it on emulators like a person and updates to it from the last release. The note and the settings must still be there. [Details](testing.md).
 
 The real `notes` folder is connected only after a separate backup.
 

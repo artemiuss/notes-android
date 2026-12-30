@@ -1,38 +1,143 @@
 name: CI
 
+# What runs when: docs/testing.md
 on:
   push:
+    branches: ['**']   # not for tags: their commits were tested before
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# A newer push to a branch makes the older run useless. Every state of main is tested to the end.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  experiments:
-    name: Drive experiment scripts
+  scripts:
+    name: Python scripts
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Run the tests against a fake Drive
+      - name: Test the Drive experiments against a fake Drive
         run: python3 -m unittest discover -s experiments/tests -v
+      - name: Test the scripts of CI against a pretended phone
+        run: python3 -m unittest discover -s ci/tests -v
 
   jvm:
     name: App and Kotlin modules
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: 21
-          cache: gradle
+      - uses: ./.github/actions/setup
+        id: setup
       - name: Build and run all tests
         # AGP downloads the Android platform it needs; the licenses are accepted on the runner image.
-        run: ./gradlew check :app:assembleDebug :app:assembleRelease --console=plain
+        run: ./gradlew check :app:assembleDebug --console=plain
+      - name: The database is the one in the repository
+        # The build writes app/schemas. If it differs, the tables were changed without a new version of the database, and
+        # the app would not start after an update.
+        run: |
+          git status --porcelain app/schemas
+          test -z "$(git status --porcelain app/schemas)"
+      # Only here, because this job needs the most. A smaller job would save an incomplete set under the same key.
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.setup.outputs.complete != 'true'
+        with:
+          path: ${{ steps.setup.outputs.downloads }}
+          key: ${{ steps.setup.outputs.key }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: test-reports
+          path: '**/build/reports'
+          retention-days: 7
+
+  apk:
+    name: Release APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FOR_PHONE: ${{ github.event_name != 'push' || github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0   # with the tags, to find the last release
+      - uses: ./.github/actions/setup
+      - name: Build and check the public version
+        run: |
+          ./gradlew :app:assembleRelease :test-launcher:assembleDebug --console=plain
+          mkdir -p build/phone-test
+          cp app/build/outputs/apk/release/app-release.apk build/phone-test/new.apk
+          cp ci/launcher/build/outputs/apk/debug/test-launcher-debug.apk build/phone-test/launcher.apk
+          ci/check_apk.py public build/phone-test/new.apk
+      - name: Build and check the personal version
+        run: |
+          ./gradlew :app:assembleRelease -Pnotes.personal --console=plain
+          ci/check_apk.py personal app/build/outputs/apk/release/app-release.apk
+      - name: Build the last release
+        if: env.FOR_PHONE == 'true'
+        run: ci/build_previous.sh build/phone-test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.FOR_PHONE == 'true'
+        with:
+          name: phone-test
+          path: build/phone-test
+          if-no-files-found: error
+          retention-days: 7
+
+  phone:
+    name: Android API ${{ matrix.api }}
+    needs: apk
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported Android, one from the middle, and the one that the app is made for.
+        include:
+          - api: 26
+            target: default
+          - api: 30
+            target: default
+          - api: 36
+            target: google_apis
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: phone-test
+          path: build/phone-test
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Use the release build, and update to it
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 3072M
+          disable-spellchecker: true
+          script: ci/phone_tests.sh build/phone-test build/phone
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: phone-api-${{ matrix.api }}
+          path: build/phone
+          retention-days: 7

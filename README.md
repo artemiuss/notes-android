@@ -103,6 +103,8 @@ This is a simplified view. The full decision table and the known limits are in t
 | [`sync-core/`](sync-core) | notes and sync logic in plain Kotlin, with the simulation |
 | [`drive/`](drive) | Google Drive client |
 | [`app/`](app) | the Android app: storage, Google sign-in, background sync and screens |
+| [`ci/`](ci) | scripts that check the built app, on an emulator and as a file |
+| [`docs/testing.md`](docs/testing.md) | which tests run when, and how to repeat them |
 | [`docs/releases/`](docs/releases) | release notes and the checklist for a release |
 | [`docs/google-cloud-setup.md`](docs/google-cloud-setup.md) | the Google Cloud project of the public app |
 | [`docs/google-play/`](docs/google-play) | what publishing would take, with drafts |
@@ -119,6 +121,8 @@ JDK 21 or newer and the Android SDK are needed.
 ./gradlew :sync-core:test -Psimulation.runs=600000   # a longer simulation
 ./gradlew :sync-core:test -Psimulation.seed=1889     # one run again, with a log if it fails
 ```
+
+GitHub also uses the release build on emulators with Android 8, 11 and 16 and checks the APK: see [Tests](docs/testing.md).
 
 The app builds and runs without further setup, but Google sign-in in your own build needs a Google Cloud project of your own, because Google ties it to the signing key. `-Pnotes.personal` builds the app with the ID `io.github.artemiuss.notes` instead of `io.github.artemiuss.mdnotes`.
 
