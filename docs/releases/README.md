@@ -6,8 +6,8 @@ One file per version. Its text becomes the description of the release on GitHub.
 
 Do the steps in this order. CI only tests; the APK, the tag and the release are made by hand.
 
-1. [ ] **Sign-in:** the public build connects to Google Drive on a phone and syncs a note in both directions. Use a folder with copies of notes. Compare what Google's screens show with the README.
-2. [ ] **Screenshots:** replace [`screenshots.png`](../images/screenshots.png), which shows 0.2.0. `./gradlew :app:recordRoborazziDebug` writes images of all screens to `app/build/outputs/roborazzi`.
+1. [x] **Sign-in:** the public build connects to Google Drive on a phone and syncs a note in both directions. Use a folder with copies of notes. Compare what Google's screens show with the README.
+2. [x] **Screenshots:** [`screenshots.png`](../images/screenshots.png). `./gradlew :app:recordRoborazziDebug` writes images of all screens to `app/build/outputs/roborazzi`.
 3. [ ] **Merge** `features-0.3` and the documents into `main`, push, and wait until CI is green. Open the README on GitHub and try its links.
 4. [ ] **Tag** that commit as `v0.3.2` and push the tag.
 5. [ ] **APK:** build it from the tag, on the computer with the signing key and without `-Pnotes.personal`:

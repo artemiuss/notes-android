@@ -2,7 +2,7 @@
 
 **Plain Markdown notes on Android, synced with a folder in your Google Drive.**
 
-![Screenshots: the note list with a conflict where both versions are kept, the editor in the dark theme, the formatted view of a note, and the comparison of two versions](docs/images/screenshots.png)
+![Screenshots: the note list with a conflict where both versions are kept, the editor with highlighted Markdown in the dark theme, and the comparison of two versions](docs/images/screenshots.png)
 
 ## Install
 
@@ -12,7 +12,7 @@
 4. To sync, tap **Connect Google Drive** and choose a folder. The app cannot create one, so make it in Google Drive first. Notes from the phone are uploaded to it, and the `.md` and `.txt` files in it are downloaded.
 
 > [!IMPORTANT]
-> **Google warns that it has not verified this app.** That is true: no verification has been requested. Without one, Google does not show the name of the app either.
+> **Google warns that it has not verified this app.** That is true: no verification has been requested. To go on, choose **Go to Notes (unsafe)** and then **Continue**.
 > - **The app asks for access to your whole Drive.** Google's narrower permission does not show files that you add from a computer ([tested](docs/SPEC.md#experiment-e1-is-drivefile-enough)). The app lists your folders so that you can choose one, and then works only with the notes in that folder. The code is open, so this can be checked.
 > - **At most 100 people can connect Drive.** This is [Google's limit](https://support.google.com/cloud/answer/15549945) for the whole life of an unverified project. After that, new users can use the app only without Drive.
 >

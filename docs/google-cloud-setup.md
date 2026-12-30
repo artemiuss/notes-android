@@ -27,7 +27,9 @@ The app contains no ID or key of the project. Google recognizes it by the packag
 - **Afterwards:** "Your app requires verification." and "Your branding is not being shown to users." The limit is shown as "0 users / 100 user cap".
 - **The client:** there was no message that the package name with this signing key is already in use.
 
-No verification was requested. The two messages can stay. They mean that users see a warning, that at most 100 people can connect Drive, and that Google does not show them the name of the app. According to [Google's help](https://support.google.com/cloud/answer/15549049), they see only the domain.
+No verification was requested. The two messages can stay. They mean that users see a warning, and that at most 100 people can connect Drive.
+
+**What users see** (sign-in with the public build on Android 16, 2026-12-30): "Google hasn't verified this app" with the support address, **Go to Notes (unsafe)**, then "Notes wants access to your Google Account" with the right to see, edit, create and delete all Drive files, and **Continue**. So the name of the app is shown, although [Google's help](https://support.google.com/cloud/answer/15549049) says otherwise. Afterwards, a note was synced in both directions.
 
 ## Do not change
 
