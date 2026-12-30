@@ -46,6 +46,13 @@ class EditorScreenshotTest(private val language: String, private val dark: Boole
         }
         pause(500)
         shoot("tools-current-line")
+        showKeyboard()
+        shoot("tools-symbols")
+        showKeyboard(false)
+        tapIcon(R.string.more_options)
+        tap(R.string.full_screen)
+        shoot("tools-full-screen")
+        tapIcon(R.string.leave_full_screen)
         field { it.text.insert(it.selectionStart, "2 ") }
         tapIcon(R.string.more_options)
         tap(R.string.find_in_note)

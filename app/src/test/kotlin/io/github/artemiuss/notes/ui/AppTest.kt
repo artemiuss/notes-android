@@ -17,6 +17,9 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.core.app.ActivityScenario
 import io.github.artemiuss.notes.R
@@ -128,6 +131,17 @@ abstract class AppTest {
         }
         compose.waitForIdle()
         return result!!.getOrThrow()
+    }
+
+    /** What Android says when the soft keyboard opens or closes. Works only on Android 11 and newer. */
+    fun showKeyboard(visible: Boolean = true) {
+        scenario.onActivity {
+            val type = WindowInsetsCompat.Type.ime()
+            val insets = WindowInsetsCompat.Builder().setVisible(type, visible)
+                .setInsets(type, Insets.of(0, 0, 0, if (visible) 800 else 0)).build()
+            ViewCompat.dispatchApplyWindowInsets(it.window.decorView, insets)
+        }
+        compose.waitForIdle()
     }
 
     /** For what the app does after a pause: the clock of the main thread stands still in tests. */

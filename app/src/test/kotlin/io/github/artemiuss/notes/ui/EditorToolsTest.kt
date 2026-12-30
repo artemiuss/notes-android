@@ -24,9 +24,6 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextReplacement
-import androidx.core.graphics.Insets
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.ui.Samples.note
 import java.time.Duration
@@ -73,16 +70,6 @@ class EditorToolsTest : AppTest() {
     private fun button(id: Int) = compose.onNodeWithContentDescription(text(id))
 
     // --- the buttons above the keyboard --------------------------------------------------------------------------
-
-    private fun showKeyboard(visible: Boolean = true) {
-        scenario.onActivity {
-            val type = WindowInsetsCompat.Type.ime()
-            val insets = WindowInsetsCompat.Builder().setVisible(type, visible)
-                .setInsets(type, Insets.of(0, 0, 0, if (visible) 800 else 0)).build()
-            ViewCompat.dispatchApplyWindowInsets(it.window.decorView, insets)
-        }
-        compose.waitForIdle()
-    }
 
     private fun hasRow() =
         compose.onAllNodes(hasContentDescription(text(R.string.symbol_task))).fetchSemanticsNodes().isNotEmpty()
