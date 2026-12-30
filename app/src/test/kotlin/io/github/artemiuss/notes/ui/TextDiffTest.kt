@@ -204,11 +204,25 @@ class TextDiffTest {
     }
 
     @Test
+    fun `without the time for a full comparison, the result says that it is rough`() {
+        val text = List(1_000) { "$it" }
+        val (first, second) = text.joinToString("\n") to text.shuffled(Random(1)).joinToString("\n")
+        val rough = TextDiff.between(first, second, TextDiff.Limits(lines = 1_000))
+        assertTrue(rough.rough)
+        assertFalse(TextDiff.between(first, second).rough)
+        assertTrue(rough.removed > TextDiff.between(first, second).removed)
+        check(first, second, rough)
+    }
+
+    @Test
     fun `a comparison that is not needed any more stops`() {
         class Stop : Exception()
         val text = List(100_000) { "$it" }
-        assertFailsWith<Stop> {
-            TextDiff.between(text.joinToString("\n"), text.shuffled(Random(1)).joinToString("\n"), TextDiff.Limits { throw Stop() })
-        }
+        val (first, second) = text.joinToString("\n") to text.shuffled(Random(1)).joinToString("\n")
+        var checks = 0
+        TextDiff.between(first, second, TextDiff.Limits { checks++ })
+        assertTrue(checks > 100, "asked only $checks times")
+        assertFailsWith<Stop> { TextDiff.between(first, second, TextDiff.Limits { if (--checks < 50) throw Stop() }) }
+        assertEquals(49, checks)
     }
 }
