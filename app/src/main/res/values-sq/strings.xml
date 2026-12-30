@@ -48,7 +48,7 @@
     <string name="state_removal_approved">Do të hiqet në sinkronizimin tjetër</string>
     <string name="state_removal_asked">U hoq në Disk?</string>
     <string name="state_synced">I sinkronizuar</string>
-    <string name="state_waiting">Në pritje për t’u ngarkuar</string>
+    <string name="state_waiting">Pret ngarkimin</string>
 
     <!-- Note list -->
     <string name="notes">Shënimet</string>
@@ -73,7 +73,7 @@
     <!-- Editor -->
     <string name="editor_not_saved">Nuk është ruajtur</string>
     <string name="editor_saving">Po ruhet…</string>
-    <string name="editor_waiting">U ruajt në telefon, në pritje për t’u ngarkuar</string>
+    <string name="editor_waiting">U ruajt në telefon, pret ngarkimin</string>
     <string name="save_failed">Teksti nuk mund të ruhej në telefon. Mund të mos ketë hapësirë të lirë. Teksti është ende këtu dhe aplikacioni vazhdon të provojë. Mos e mbyll aplikacionin.</string>
     <string name="notice_conflict_copy">Ky shënim ndryshoi në Disk ndërsa po shkruaje. Teksti yt tani është në këtë kopje të veçantë. Shënimi origjinal ka versionin nga Disku.</string>
     <string name="notice_new_note">Shënimi origjinal u hoq ndërsa po shkruaje. Teksti yt u ruajt si shënimi i ri “%1$s”.</string>
@@ -169,7 +169,7 @@
     <string name="theme_dark">E errët</string>
     <string name="typeface_monospace">Fonti i sistemit me gjerësi fikse</string>
     <string name="typeface_sans">Pa serife</string>
-    <string name="wrap_lines">Përshtat rreshtat e gjatë</string>
+    <string name="wrap_lines">Thyej rreshtat e gjatë</string>
     <string name="font_size">Madhësia e fontit</string>
     <string name="font_size_value">%1$d sp</string>
     <string name="font_sample">- [ ] Ujit bimët</string>
