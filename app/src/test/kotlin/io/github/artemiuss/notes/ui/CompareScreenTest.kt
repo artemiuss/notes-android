@@ -174,6 +174,7 @@ class CompareScreenTest : AppTest() {
         compose.onAllNodes(hasText(hidden))[0].performClick()
         waitUntil { isShown("line 11") }
         assertTrue(isShown("line 0"))
+        assertFalse(isShown("line 29"))
         scenario.recreate()
         show()
         services.notes.rename("a", "Lines.md")   // the texts are the same, so this must not fold anything

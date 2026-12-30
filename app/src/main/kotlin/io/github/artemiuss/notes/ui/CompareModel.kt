@@ -45,7 +45,19 @@ internal enum class Same { TEXTS, LINE_BREAKS, LINE_BREAKS_OR_MARK, UNREADABLE }
 
 /** A comparison and what the user has unfolded in it. A new text brings a new one. */
 internal class Comparison(val diff: TextDiff) {
-    var unfolded by mutableStateOf(emptySet<Int>())
+    private var unfolded = emptySet<Int>()
+
+    /** See [TextDiff.rows]. */
+    var rows by mutableStateOf(diff.folded)
+        private set
+
+    /** Called on the main thread. The rows can be very many, so they are made elsewhere. */
+    suspend fun unfold(line: Int) {
+        val all = unfolded + line
+        unfolded = all
+        val new = withContext(Dispatchers.Default) { diff.rows(all) }
+        if (unfolded === all) rows = new   // otherwise, there was another tap
+    }
 }
 
 internal sealed interface CompareState {
@@ -166,6 +178,10 @@ internal class CompareViewModel(private val model: AppModel, private val route: 
         first.version.notUtf8 || second.version.notUtf8 -> Same.UNREADABLE
         first.format?.bom != second.format?.bom -> Same.LINE_BREAKS_OR_MARK
         else -> Same.LINE_BREAKS
+    }
+
+    fun unfold(comparison: Comparison, line: Int) {
+        viewModelScope.launch { comparison.unfold(line) }
     }
 
     /**

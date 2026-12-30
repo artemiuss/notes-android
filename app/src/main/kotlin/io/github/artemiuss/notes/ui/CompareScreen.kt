@@ -179,7 +179,11 @@ internal fun CompareScreen(
             val text = if (shown.saved) stringResource(R.string.saved_damaged) else stringResource(R.string.compare_damaged, shown.name)
             CenteredHint(text, Modifier.padding(padding)) { OpenButtons(shown.notes, onOpen) }
         }
-        is CompareState.Compared -> Compared(shown, settings, padding, onOpen) { kept, removed -> compare.keep(kept, removed, onKept) }
+        is CompareState.Compared -> Compared(
+            shown, settings, padding, onOpen,
+            onUnfold = { compare.unfold(shown.comparison, it) },
+            onKeep = { kept, removed -> compare.keep(kept, removed, onKept) },
+        )
     }
 }
 
@@ -205,12 +209,12 @@ private fun Compared(
     settings: Settings,
     padding: PaddingValues,
     onOpen: (String) -> Unit,
+    onUnfold: (line: Int) -> Unit,
     onKeep: (kept: Version, removed: Version) -> Unit,
 ) {
     val (first, second) = state.first to state.second
     val diff = state.comparison.diff
-    val unfolded = state.comparison.unfolded
-    val rows = remember(diff, unfolded) { if (unfolded.isEmpty()) diff.folded else diff.rows(unfolded) }
+    val rows = state.comparison.rows
     // A new text closes the question, because the user has not seen that text yet.
     var firstGoes by rememberSaveable(first.hash, second.hash) { mutableStateOf<Boolean?>(null) }
     val colors = DiffColors.current()
@@ -240,7 +244,7 @@ private fun Compared(
                 items(rows.size, key = { rows[it] }, contentType = { TextDiff.Row(rows[it]).kind }) { index ->
                     val row = TextDiff.Row(rows[index])
                     if (row.kind == Kind.FOLDED) {
-                        DisableSelection { FoldedRow(row.part) { state.comparison.unfolded += row.line } }
+                        DisableSelection { FoldedRow(row.part) { onUnfold(row.line) } }
                     } else {
                         DiffRow(diff, row, numbers, look, colors)
                     }
