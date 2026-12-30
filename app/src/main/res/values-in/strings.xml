@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Catatan</string>
+    <string name="back">Kembali</string>
+    <string name="cancel">Batal</string>
+    <string name="clear">Bersihkan</string>
+    <string name="connect">Hubungkan Google Drive</string>
+    <string name="connect_short">Hubungkan</string>
+    <string name="choose_folder">Pilih folder</string>
+    <string name="decide">Putuskan</string>
+    <string name="delete">Hapus</string>
+    <string name="got_it">Oke</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="name">Nama</string>
+    <string name="open">Buka</string>
+    <string name="previous_versions">Versi sebelumnya</string>
+    <string name="rename">Ganti nama</string>
+    <string name="restore">Pulihkan</string>
+    <string name="sort_selected">Dipilih</string>
+    <string name="sign_in">Login</string>
+    <string name="sign_out">Logout</string>
+    <string name="sync">Sinkronisasi</string>
+    <string name="syncing">Menyinkronkan…</string>
+    <string name="trash">Sampah</string>
+    <string name="try_again">Coba lagi</string>
+    <string name="undo">Urungkan</string>
+    <string name="yesterday">Kemarin</string>
+    <string name="last_sync">Sinkronisasi terakhir: %1$s</string>
+    <string name="note_text">Teks catatan</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Dipindahkan ke Sampah</string>
+    <string name="message_connect_first">Hubungkan Google Drive untuk menyinkronkan catatan</string>
+    <string name="message_failed">Tindakan gagal. Tidak ada yang diubah.</string>
+    <string name="message_folder">Terhubung ke folder “%1$s”</string>
+    <string name="message_restored">Dipulihkan sebagai “%1$s”</string>
+    <string name="message_signed_out">Anda telah logout</string>
+    <string name="message_settings_lost">Setelan rusak dan telah dikembalikan ke default. Sematan hilang, tetapi catatan tidak terpengaruh.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflik: versi Drive</string>
+    <string name="state_conflict_phone">Konflik: versi ponsel</string>
+    <string name="state_damaged">Rusak di ponsel ini</string>
+    <string name="state_not_in_drive">Tidak ada di Drive</string>
+    <string name="state_only_on_phone">Hanya di ponsel ini</string>
+    <string name="state_recovered">Teks yang diselamatkan</string>
+    <string name="state_removal_approved">Akan dihapus saat sinkronisasi berikutnya</string>
+    <string name="state_removal_asked">Dihapus di Drive?</string>
+    <string name="state_synced">Disinkronkan</string>
+    <string name="state_waiting">Menunggu diupload</string>
+
+    <!-- Note list -->
+    <string name="notes">Catatan</string>
+    <string name="new_note">Catatan baru</string>
+    <string name="new_note_name">Catatan baru.md</string>
+    <string name="no_notes">Belum ada catatan. Ketuk + untuk menulis catatan pertama.</string>
+    <string name="date">Tanggal</string>
+    <string name="sorted">Urutan: %1$s</string>
+    <string name="sort_newest">Terbaru dahulu</string>
+    <string name="sort_oldest">Terlama dahulu</string>
+    <string name="sort_a_z">Nama, A ke Z</string>
+    <string name="sort_z_a">Nama, Z ke A</string>
+    <string name="search">Telusuri</string>
+    <string name="search_hint">Telusuri nama dan teks</string>
+    <string name="close_search">Tutup penelusuran</string>
+    <string name="nothing_found">Tidak ada hasil untuk “%1$s”</string>
+    <string name="banner_unsaved">Teks “%1$s” tidak dapat disimpan. Jangan tutup aplikasi; aplikasi terus mencoba.</string>
+    <string name="banner_sign_in">Sinkronisasi berhenti: Google meminta Anda login lagi. Catatan Anda aman di ponsel ini.</string>
+    <string name="banner_not_connected">Catatan Anda hanya ada di ponsel ini. Hubungkan Google Drive untuk menyinkronkannya.</string>
+    <string name="banner_no_folder">Pilih folder Google Drive yang berisi catatan Anda.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Belum disimpan</string>
+    <string name="editor_saving">Menyimpan…</string>
+    <string name="editor_waiting">Disimpan di ponsel, menunggu diupload</string>
+    <string name="save_failed">Teks tidak dapat disimpan di ponsel. Mungkin tidak ada ruang kosong. Teks masih ada di sini, dan aplikasi terus mencoba. Jangan tutup aplikasi.</string>
+    <string name="notice_conflict_copy">Catatan ini berubah di Drive saat Anda mengetik. Teks Anda sekarang ada di salinan terpisah ini. Catatan asli berisi versi dari Drive.</string>
+    <string name="notice_new_note">Catatan asli dihapus saat Anda mengetik. Teks Anda disimpan sebagai catatan baru “%1$s”.</string>
+    <string name="notice_removed">Catatan ini sudah dihapus dan ada di Sampah. Jika Anda mengubah teksnya, catatan ini menjadi catatan baru.</string>
+    <string name="mark_conflict_phone">Catatan ini diubah di ponsel ini dan di Drive. Salinan ini berisi versi dari ponsel ini; catatan asli berisi versi dari Drive. Keduanya tetap disimpan.</string>
+    <string name="mark_conflict_drive">Catatan ini diubah di ponsel ini dan di Drive. Ini adalah versi dari Drive; versi dari ponsel ini ada di salinan terpisah. Keduanya tetap disimpan.</string>
+    <string name="mark_recovered">Teks ini ditulis di perangkat lain dan tertimpa oleh sebuah upload. Aplikasi menyimpannya sebagai catatan terpisah.</string>
+    <string name="mark_recovered_several">Sebuah upload mungkin telah menimpa teks dari perangkat lain. Teks tersebut ada di antara versi sebelumnya dari catatan ini selama 30 hari.</string>
+    <string name="mark_removal_asked">Banyak catatan hilang sekaligus dari folder Drive, dan ini salah satunya.</string>
+    <string name="read_only_not_utf8">File ini bukan UTF-8, jadi hanya dapat dibaca di sini. Beberapa karakter mungkin salah. Salinannya dalam UTF-8 dapat diedit, dan file ini tidak berubah.</string>
+    <string name="read_only_too_large">File ini lebih besar dari 2 MB, jadi hanya dapat dibaca di sini.</string>
+    <string name="damaged_explanation">Teks catatan ini rusak di ponsel ini. Jika catatan ada di Drive, sinkronisasi berikutnya akan mendownloadnya lagi. Periksa juga versi sebelumnya.</string>
+    <string name="note_missing">Catatan ini sudah tidak ada. Cari di Sampah.</string>
+    <string name="redo">Ulangi</string>
+    <string name="find_in_note">Cari di catatan</string>
+    <string name="find_position">%1$d dari %2$d</string>
+    <string name="find_previous">Hasil sebelumnya</string>
+    <string name="find_next">Hasil berikutnya</string>
+    <string name="line_numbers">Nomor baris</string>
+    <string name="current_line">Sorot baris saat ini</string>
+    <string name="highlight">Sorot Markdown</string>
+    <string name="auto_indent">Beri baris baru indentasi yang sama dengan baris sebelumnya</string>
+    <string name="auto_capitals">Awali kalimat dengan huruf besar</string>
+    <string name="suggestions">Sarankan dan koreksi kata</string>
+    <string name="line_spacing">Spasi baris</string>
+    <string name="line_spacing_tight">Rapat</string>
+    <string name="line_spacing_normal">Normal</string>
+    <string name="line_spacing_wide">Lebar</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sinkronkan</string>
+    <string name="never_synced">Belum pernah disinkronkan</string>
+    <string name="last_success">Sinkronisasi terakhir yang berhasil: %1$s</string>
+    <string name="needs_attention">Perlu perhatian</string>
+    <string name="activity">Aktivitas</string>
+    <string name="no_activity">Belum ada aktivitas.</string>
+    <string name="result_finished">Selesai tanpa masalah</string>
+    <string name="result_no_folder">Tidak ada folder Google Drive yang terhubung. Catatan hanya ada di ponsel ini.</string>
+    <string name="result_already_running">Sinkronisasi lain masih berjalan.</string>
+    <string name="result_cancelled">Sinkronisasi terputus. Sinkronisasi berikutnya akan melanjutkannya.</string>
+    <string name="result_folder_unavailable">Folder tidak tersedia di Drive atau ada di Sampah Drive. Tidak ada catatan yang diubah karena hal ini.</string>
+    <string name="result_sign_in_needed">Google meminta Anda login lagi. Sampai saat itu, perubahan tetap ada di ponsel.</string>
+    <string name="result_drive_error">Google Drive tidak dapat dihubungi atau menolak permintaan. Perubahan tetap ada di ponsel dan dikirim nanti.</string>
+    <string name="database_unreadable">Catatan di ponsel ini tidak dapat dibaca. Aplikasi tidak mengubah atau menghapus apa pun. Tutup aplikasi dan buka lagi. Jika Anda menginstal versi lama, instal kembali versi yang lebih baru.</string>
+    <string name="result_storage_error">Ponsel tidak dapat menyimpan catatan. Periksa ruang kosong.</string>
+    <string name="not_in_drive_explanation">File sudah dihapus permanen, atau aplikasi kehilangan akses ke file tersebut. Catatan masih ada di ponsel ini.</string>
+    <string name="delete_from_phone">Hapus dari ponsel</string>
+    <string name="upload_again">Upload lagi ke Drive</string>
+    <string name="removals_explanation">Catatan tersebut masih ada di ponsel ini. Apakah sengaja dihapus?</string>
+    <string name="remove_from_phone">Ya, pindahkan ke Sampah</string>
+    <string name="keep_and_upload">Tidak, upload lagi</string>
+    <string name="event_uploaded">Diupload</string>
+    <string name="event_downloaded">Didownload</string>
+    <string name="event_created">Dibuat di Drive</string>
+    <string name="event_trashed">Dipindahkan ke Sampah di Drive</string>
+    <string name="event_removed">Dipindahkan ke Sampah di ponsel ini</string>
+    <string name="event_deletion_cancelled">Penghapusan dibatalkan, catatan diubah di Drive</string>
+    <string name="event_conflict">Konflik, kedua versi disimpan</string>
+    <string name="event_recovered">Teks yang tertimpa diselamatkan</string>
+    <string name="event_renamed">Namanya diganti di Drive</string>
+    <string name="event_name_replaced">Nama diganti di kedua tempat, nama dari Drive yang dipakai</string>
+    <string name="event_previous_name">Nama di ponsel: %1$s</string>
+    <string name="event_not_in_drive">Tidak ditemukan di Drive</string>
+    <string name="event_history_unavailable">Tidak dapat memeriksa apakah ada editan yang tertimpa</string>
+    <string name="event_failed">Tidak disinkronkan</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Catatan disimpan di Sampah ini selama 30 hari.</string>
+    <string name="trash_empty">Sampah kosong. Catatan yang dihapus disimpan di sini selama 30 hari.</string>
+    <string name="versions_hint">Teks yang diganti oleh sinkronisasi dan perubahan yang tidak Anda simpan tetap ada di sini selama 30 hari. “Pulihkan” akan membuat catatan baru.</string>
+    <string name="versions_empty">Tidak ada versi sebelumnya. Teks yang diganti oleh sinkronisasi dan perubahan yang tidak Anda simpan tetap ada di sini selama 30 hari.</string>
+    <string name="reason_deleted_on_phone">Dihapus di ponsel ini</string>
+    <string name="reason_removed_in_drive">Dihapus atau dipindahkan di Drive</string>
+    <string name="reason_folder_changed">Folder atau akun Drive diganti</string>
+    <string name="reason_previous_version">Diganti dengan versi dari Drive</string>
+    <string name="reason_overwritten">Tertimpa di Drive oleh sebuah upload</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Lihat teks</string>
+    <string name="saved_damaged">Teks ini rusak di ponsel dan tidak dapat ditampilkan.</string>
+    <string name="saved_missing">Entri ini sudah tidak ada di Sampah.</string>
+
+    <!-- Settings -->
+    <string name="settings">Setelan</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Tanpa Google Drive, catatan hanya disimpan di ponsel ini</string>
+    <string name="account">Akun</string>
+    <string name="folder">Folder</string>
+    <string name="no_folder">Belum dipilih</string>
+    <string name="sign_out_explanation">Aplikasi akan menunjukkan dahulu apa yang terjadi pada catatan</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Ikuti sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="typeface_monospace">Monospace sistem</string>
+    <string name="typeface_sans">Sans serif</string>
+    <string name="wrap_lines">Lipat baris panjang</string>
+    <string name="font_size">Ukuran font</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Siram tanaman</string>
+    <string name="lists">Daftar</string>
+    <string name="density_comfortable">Longgar</string>
+    <string name="density_compact">Rapat, lebih banyak catatan di layar</string>
+    <string name="show_previews">Tampilkan awal teks</string>
+    <string name="about">Tentang</string>
+    <string name="licenses">Lisensi</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Aplikasi menyimpan catatan Anda sebagai file .md dan .txt biasa di folder Google Drive pilihan Anda.</string>
+    <string name="sign_in_privacy">Google akan meminta akses ke Google Drive. Catatan hanya dikirim antara ponsel ini dan Google Drive.</string>
+    <string name="sign_in_google">Login dengan Google</string>
+    <string name="sign_in_refused">Akses tidak diberikan. Tanpa akses, sinkronisasi tidak dapat berjalan.</string>
+    <string name="drive_unreachable">Google Drive tidak dapat dihubungi. Periksa koneksi internet.</string>
+    <string name="my_drive">Drive Saya</string>
+    <string name="folder_explanation">Buka folder yang berisi catatan Anda. File .md dan .txt di dalamnya disinkronkan; subfolder tidak.</string>
+    <string name="no_subfolders">Tidak ada subfolder di sini</string>
+    <string name="use_this_folder">Gunakan folder ini</string>
+    <string name="connect_folder">Hubungkan folder</string>
+    <string name="change_folder">Ganti folder</string>
+    <string name="new_folder">Folder baru: %1$s</string>
+    <string name="old_folder">Folder saat ini: %1$s</string>
+    <string name="checking_notes">Memeriksa catatan mana yang sudah aman di Drive…</string>
+    <string name="changing_folder">Memeriksa upload yang belum selesai dan mengganti folder…</string>
+    <string name="no_notes_affected">Tidak ada catatan di ponsel ini, jadi tidak ada yang berubah di sini.</string>
+    <string name="confirmed_explanation">Catatan tersebut dipindahkan dari ponsel ini ke Sampah aplikasi dan disimpan di sana selama 30 hari. File di Drive tidak diubah.</string>
+    <string name="others_explanation">Teksnya tidak ada di Drive, atau tidak dapat diperiksa. Satu-satunya salinan mungkin ada di ponsel ini.</string>
+    <string name="others_keep">Pertahankan dan upload ke folder baru</string>
+    <string name="others_keep_sign_out">Pertahankan di ponsel ini</string>
+    <string name="others_trash">Pindahkan ke Sampah aplikasi selama 30 hari</string>
+    <string name="change_unsaved">Teks catatan yang sedang terbuka tidak dapat disimpan. Kembali ke catatan itu dahulu.</string>
+    <string name="change_unreachable">Google Drive tidak dapat dihubungi untuk memeriksa upload yang belum selesai. Tidak ada yang diubah. Coba lagi saat ada koneksi internet.</string>
+    <string name="change_sign_in_title">Login ke akun lama dahulu</string>
+    <string name="change_sign_in">Sebuah upload terputus. Aplikasi harus memeriksa di Drive apakah upload itu menimpa editan dari perangkat lain. Belum ada yang diubah.</string>
+    <string name="skip_check_explanation">Jika Anda tidak dapat lagi login ke akun itu, Anda dapat melanjutkan tanpa pemeriksaan. Catatan di ponsel ini tidak terpengaruh, tetapi jika ada editan dari perangkat lain yang tertimpa, aplikasi tidak akan dapat menyelamatkannya.</string>
+    <string name="skip_check">Lanjutkan tanpa pemeriksaan</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="other">Sinkronisasi, %1$d catatan perlu perhatian</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="other">%1$d catatan hilang dari folder Drive. Apakah sengaja dihapus?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="other">%1$d catatan hilang dari folder Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="other">%1$d catatan tidak dapat disinkronkan. Sinkronisasi berikutnya akan mencoba lagi.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="other">Sisa %1$d hari</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="other">%1$d catatan dari ponsel ini akan diupload ke folder ini. Catatan dari folder akan didownload. Tidak ada yang dihapus.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="other">%1$d catatan aman di Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="other">%1$d catatan mungkin hanya ada di ponsel ini</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Sematkan di atas</string>
+    <string name="unpin">Lepas sematan</string>
+    <string name="pinned">Disematkan</string>
+    <string name="share">Bagikan</string>
+    <string name="share_empty">Tidak ada teks untuk dibagikan</string>
+    <string name="share_too_long">Catatan ini terlalu panjang untuk dikirim Android ke aplikasi lain</string>
+    <string name="received_empty">Tidak ada yang disimpan: tidak ada teks di dalamnya</string>
+    <string name="received_not_saved">Teks yang dibagikan tidak dapat disimpan. Mungkin tidak ada ruang kosong. Jangan tutup aplikasi; aplikasi terus mencoba.</string>
+    <string name="behaviour">Aplikasi</string>
+    <string name="app_lock">Kunci aplikasi</string>
+    <string name="app_lock_explanation">Meminta sidik jari, wajah, atau PIN ponsel saat Anda membuka aplikasi. Ini menyembunyikan catatan dari orang yang memegang ponsel Anda saat tidak terkunci. Catatan tidak dienkripsi.</string>
+    <string name="open_last">Buka catatan terakhir</string>
+    <string name="open_last_explanation">Mulai dengan catatan yang terbuka saat Anda meninggalkan aplikasi</string>
+    <string name="language">Bahasa</string>
+    <string name="language_explanation">Membuka setelan ponsel untuk aplikasi ini</string>
+    <string name="version">Versi %1$s</string>
+    <string name="source_code">Kode sumber</string>
+    <string name="locked">Catatan Anda terkunci</string>
+    <string name="unlock">Buka kunci</string>
+    <string name="unlock_title">Buka kunci catatan Anda</string>
+    <string name="lock_on_title">Aktifkan kunci aplikasi</string>
+    <string name="lock_off_title">Nonaktifkan kunci aplikasi</string>
+    <string name="message_no_screen_lock">Setel PIN, pola, atau sandi di setelan ponsel dahulu. Kunci aplikasi menggunakannya.</string>
+    <string name="message_lock_off">Kunci aplikasi sekarang nonaktif karena ponsel tidak lagi memiliki kunci layar</string>
+    <string name="symbol_row">Baris simbol di atas keyboard</string>
+    <string name="symbol_task">Kotak centang</string>
+    <string name="symbol_list">Item daftar</string>
+    <string name="symbol_heading">Judul</string>
+    <string name="symbol_outdent">Kurangi indentasi</string>
+    <string name="symbol_indent">Tambah indentasi</string>
+    <string name="symbol_bold">Tebal</string>
+    <string name="symbol_italic">Miring</string>
+    <string name="symbol_code">Kode</string>
+    <string name="symbol_quote">Kutipan</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Coret</string>
+    <string name="full_screen">Layar penuh</string>
+    <string name="leave_full_screen">Keluar dari layar penuh</string>
+    <string name="copy_as_utf8">Buat salinan untuk diedit</string>
+    <string name="widget_description">Memulai catatan baru</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Bandingkan</string>
+    <string name="compare_with_other">Bandingkan dengan versi lain</string>
+    <string name="compare_from_drive">Dari Drive</string>
+    <string name="compare_from_phone">Dari ponsel ini</string>
+    <string name="compare_from_device">Dari “%1$s”</string>
+    <string name="compare_original">Catatan asli</string>
+    <string name="compare_copy">Salinan konflik</string>
+    <string name="compare_previous">Versi sebelumnya</string>
+    <string name="compare_current">Teks saat ini</string>
+    <string name="compare_choose">“%1$s” memiliki beberapa versi lain. Versi mana yang ingin Anda bandingkan?</string>
+    <string name="compare_nothing">Tidak ada lagi versi lain dari catatan ini. Mungkin namanya sudah diganti, atau catatannya dipindahkan atau dihapus.</string>
+    <string name="compare_gone">“%1$s” sudah tidak ada. Cari di Sampah.</string>
+    <string name="compare_damaged">Teks “%1$s” rusak di ponsel ini, jadi tidak dapat dibandingkan.</string>
+    <string name="compare_open">Buka “%1$s”</string>
+    <string name="compare_same">Teksnya sama.</string>
+    <string name="compare_same_line_breaks">Teksnya sama. File hanya berbeda dalam cara penyimpanan ganti baris, seperti di Windows atau seperti di sistem lain.</string>
+    <string name="compare_same_mark">Teksnya sama. File hanya berbeda dalam cara penyimpanan ganti baris atau pada tanda yang tidak terlihat di awal.</string>
+    <string name="compare_same_unreadable">Bagian yang dapat ditampilkan sama, tetapi filenya tidak sama. Setidaknya salah satunya bukan UTF-8.</string>
+    <string name="compare_rough">Kedua teks ini sangat berbeda, jadi beberapa baris yang ada di keduanya mungkin ditampilkan sebagai berubah.</string>
+    <string name="compare_not_utf8">Bukan UTF-8, beberapa karakter mungkin salah</string>
+    <string name="compare_unsaved">Belum disimpan. Sampai disimpan, kedua versi harus tetap ada.</string>
+    <string name="compare_with_current">Bandingkan dengan teks saat ini</string>
+    <string name="compare_removed_lines">Baris yang dihapus berasal dari versi ini:</string>
+    <string name="compare_added_lines">Baris yang ditambahkan berasal dari versi ini:</string>
+    <string name="compare_removed_line">Dihapus: %1$s</string>
+    <string name="compare_added_line">Ditambahkan: %1$s</string>
+    <string name="compare_empty_line">baris kosong</string>
+    <string name="compare_unfold">Tampilkan baris ini</string>
+    <string name="compare_keep">Pertahankan versi ini</string>
+    <string name="compare_keep_title">Pertahankan satu versi saja?</string>
+    <string name="compare_keep_text">“%1$s” dipindahkan ke Sampah dan dapat Anda pulihkan dalam 30 hari.\n\n“%2$s” tidak berubah.</string>
+    <string name="compare_move_to_trash">Pindahkan ke Sampah</string>
+    <string name="compare_changed">Salah satu catatan baru saja berubah, jadi tidak ada yang dipindahkan. Lihat lagi perbandingannya.</string>
+    <plurals name="compare_only_here">
+        <item quantity="other">%1$d baris hanya ada di versi ini</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="other">%1$d baris tidak berubah</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Baca</string>
+    <string name="edit_note">Edit</string>
+    <string name="typeface_serif">Serif</string>
+    <string name="font">Font</string>
+    <string name="list_font">Font daftar catatan</string>
+    <string name="show_sizes">Tampilkan ukuran file</string>
+    <string name="open_links">Link: garis bawahi dan buka dengan ketukan</string>
+    <string name="licenses_explanation">Font dan library untuk teks berformat</string>
+    <string name="save">Simpan</string>
+    <string name="do_not_save">Jangan simpan</string>
+    <string name="save_question">Simpan perubahan?</string>
+    <string name="save_question_text">Jika tidak disimpan, teks catatan kembali seperti sebelumnya. Yang sudah Anda ketik tetap ada di “Versi sebelumnya” selama 30 hari.</string>
+    <string name="save_question_new">Jika tidak disimpan, catatan baru ini dipindahkan ke Sampah dan disimpan di sana selama 30 hari.</string>
+    <string name="message_discarded">Perubahan tidak disimpan</string>
+    <string name="reason_discarded">Tidak disimpan saat catatan ditutup</string>
+    <string name="confirm_changes">Tanya sebelum menutup catatan yang diubah</string>
+    <string name="confirm_changes_explanation">Tidak ditanyakan setelah Anda mengetuk “Simpan”. Teks juga disimpan otomatis saat Anda mengetik, jadi tidak ada yang hilang jika aplikasi berhenti.</string>
+    <string name="separators">Garis di antara catatan</string>
+    <string name="sign_in_other_account">Ini bukan akun pemilik folder catatan Anda. Pilih akun tersebut, atau logout dahulu di setelan.</string>
+    <string name="sign_in_not_available">Google tidak mengizinkan login di ponsel ini atau untuk versi aplikasi ini. Login memerlukan layanan Google Play. Catatan Anda tetap ada di ponsel.</string>
+    <string name="message_setting_failed">Setelan tidak dapat disimpan. Apakah penyimpanan ponsel penuh?</string>
+</resources>

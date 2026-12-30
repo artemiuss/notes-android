@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">メモ</string>
+    <string name="back">戻る</string>
+    <string name="cancel">キャンセル</string>
+    <string name="clear">消去</string>
+    <string name="connect">Google ドライブに接続</string>
+    <string name="connect_short">接続</string>
+    <string name="choose_folder">フォルダを選択</string>
+    <string name="decide">対応を選ぶ</string>
+    <string name="delete">削除</string>
+    <string name="got_it">OK</string>
+    <string name="more_options">その他のオプション</string>
+    <string name="name">名前</string>
+    <string name="open">開く</string>
+    <string name="previous_versions">以前のバージョン</string>
+    <string name="rename">名前を変更</string>
+    <string name="restore">復元</string>
+    <string name="sort_selected">選択中</string>
+    <string name="sign_in">ログイン</string>
+    <string name="sign_out">ログアウト</string>
+    <string name="sync">同期</string>
+    <string name="syncing">同期中…</string>
+    <string name="trash">ゴミ箱</string>
+    <string name="try_again">再試行</string>
+    <string name="undo">元に戻す</string>
+    <string name="yesterday">昨日</string>
+    <string name="last_sync">前回の同期: %1$s</string>
+    <string name="note_text">メモの本文</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">ゴミ箱に移動しました</string>
+    <string name="message_connect_first">メモを同期するには、Google ドライブに接続してください</string>
+    <string name="message_failed">操作を完了できませんでした。何も変更されていません。</string>
+    <string name="message_folder">フォルダ「%1$s」に接続しました</string>
+    <string name="message_restored">「%1$s」として復元しました</string>
+    <string name="message_signed_out">ログアウトしました</string>
+    <string name="message_settings_lost">設定が破損していたため、初期設定に戻しました。メモの固定は解除されましたが、メモ自体に影響はありません。</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">競合: ドライブのバージョン</string>
+    <string name="state_conflict_phone">競合: スマートフォンのバージョン</string>
+    <string name="state_damaged">このスマートフォン上で破損</string>
+    <string name="state_not_in_drive">ドライブになし</string>
+    <string name="state_only_on_phone">このスマートフォンのみ</string>
+    <string name="state_recovered">救出したテキスト</string>
+    <string name="state_removal_approved">次回の同期で削除</string>
+    <string name="state_removal_asked">ドライブで削除済み？</string>
+    <string name="state_synced">同期済み</string>
+    <string name="state_waiting">アップロード待ち</string>
+
+    <!-- Note list -->
+    <string name="notes">メモ</string>
+    <string name="new_note">新しいメモ</string>
+    <string name="new_note_name">新しいメモ.md</string>
+    <string name="no_notes">メモはまだありません。+ をタップして最初のメモを書きましょう。</string>
+    <string name="date">日付</string>
+    <string name="sorted">並べ替え: %1$s</string>
+    <string name="sort_newest">新しい順</string>
+    <string name="sort_oldest">古い順</string>
+    <string name="sort_a_z">名前（昇順）</string>
+    <string name="sort_z_a">名前（降順）</string>
+    <string name="search">検索</string>
+    <string name="search_hint">名前と本文を検索</string>
+    <string name="close_search">検索を閉じる</string>
+    <string name="nothing_found">「%1$s」に一致するメモはありません</string>
+    <string name="banner_unsaved">「%1$s」のテキストを保存できませんでした。保存を繰り返し試みていますので、アプリを閉じないでください。</string>
+    <string name="banner_sign_in">同期が停止しています。Google への再ログインが必要です。メモはこのスマートフォンに安全に保存されています。</string>
+    <string name="banner_not_connected">メモはこのスマートフォンにしかありません。同期するには Google ドライブに接続してください。</string>
+    <string name="banner_no_folder">メモが入っている Google ドライブのフォルダを選択してください。</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">未保存</string>
+    <string name="editor_saving">保存中…</string>
+    <string name="editor_waiting">スマートフォンに保存済み、アップロード待ち</string>
+    <string name="save_failed">テキストをスマートフォンに保存できませんでした。空き容量が不足している可能性があります。テキストはこの画面に残っており、保存を繰り返し試みています。アプリを閉じないでください。</string>
+    <string name="notice_conflict_copy">入力中に、ドライブ上でこのメモが変更されました。入力したテキストは、この別のコピーに入っています。元のメモはドライブのバージョンになっています。</string>
+    <string name="notice_new_note">入力中に、元のメモが削除されました。入力したテキストは、新しいメモ「%1$s」として保存されました。</string>
+    <string name="notice_removed">このメモは削除され、ゴミ箱に入っています。テキストを変更すると、新しいメモになります。</string>
+    <string name="mark_conflict_phone">このメモは、このスマートフォンとドライブの両方で変更されました。このコピーはこのスマートフォンのバージョン、元のメモはドライブのバージョンです。両方とも残されています。</string>
+    <string name="mark_conflict_drive">このメモは、このスマートフォンとドライブの両方で変更されました。これはドライブのバージョンで、このスマートフォンのバージョンは別のコピーにあります。両方とも残されています。</string>
+    <string name="mark_recovered">このテキストは別のデバイスで書かれ、アップロードによって上書きされたものです。アプリが別のメモとして保存しました。</string>
+    <string name="mark_recovered_several">別のデバイスで書かれたテキストが、アップロードによって上書きされた可能性があります。それらのテキストは、このメモの以前のバージョンに 30 日間保管されます。</string>
+    <string name="mark_removal_asked">ドライブのフォルダから多数のメモが一度になくなりました。これはその 1 つです。</string>
+    <string name="read_only_not_utf8">このファイルは UTF-8 ではないため、ここでは閲覧のみ可能です。一部の文字が正しく表示されないことがあります。UTF-8 のコピーは編集でき、元のファイルはそのまま残ります。</string>
+    <string name="read_only_too_large">このファイルは 2 MB を超えているため、ここでは閲覧のみ可能です。</string>
+    <string name="damaged_explanation">このメモのテキストは、このスマートフォン上で破損しています。メモがドライブにあれば、次回の同期で再びダウンロードされます。以前のバージョンも確認してください。</string>
+    <string name="note_missing">このメモはもうありません。ゴミ箱を確認してください。</string>
+    <string name="redo">やり直し</string>
+    <string name="find_in_note">メモ内を検索</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">前の一致箇所</string>
+    <string name="find_next">次の一致箇所</string>
+    <string name="line_numbers">行番号</string>
+    <string name="current_line">現在の行を強調表示</string>
+    <string name="highlight">Markdown を強調表示</string>
+    <string name="auto_indent">新しい行を前の行と同じ字下げにする</string>
+    <string name="auto_capitals">英文の文頭を大文字にする</string>
+    <string name="suggestions">入力候補の表示と自動修正</string>
+    <string name="line_spacing">行間</string>
+    <string name="line_spacing_tight">狭い</string>
+    <string name="line_spacing_normal">標準</string>
+    <string name="line_spacing_wide">広い</string>
+
+    <!-- Sync -->
+    <string name="sync_now">今すぐ同期</string>
+    <string name="never_synced">まだ同期していません</string>
+    <string name="last_success">前回成功した同期: %1$s</string>
+    <string name="needs_attention">対応が必要</string>
+    <string name="activity">履歴</string>
+    <string name="no_activity">履歴はまだありません。</string>
+    <string name="result_finished">問題なく完了しました</string>
+    <string name="result_no_folder">Google ドライブのフォルダに接続していません。メモはこのスマートフォンにしかありません。</string>
+    <string name="result_already_running">別の同期がまだ実行中でした。</string>
+    <string name="result_cancelled">同期が中断されました。次回の同期で続きを行います。</string>
+    <string name="result_folder_unavailable">フォルダがドライブで利用できないか、ドライブのゴミ箱に入っています。これによるメモの変更はありません。</string>
+    <string name="result_sign_in_needed">Google への再ログインが必要です。ログインするまで、変更はスマートフォンに残ります。</string>
+    <string name="result_drive_error">Google ドライブに接続できないか、リクエストが拒否されました。変更はスマートフォンに残り、後で送信されます。</string>
+    <string name="database_unreadable">このスマートフォンのメモを読み込めません。アプリはメモの変更や削除を一切行っていません。アプリを閉じて、もう一度開いてください。古いバージョンをインストールした場合は、新しいバージョンをインストールし直してください。</string>
+    <string name="result_storage_error">スマートフォンにメモを保存できませんでした。空き容量を確認してください。</string>
+    <string name="not_in_drive_explanation">ファイルが完全に削除されたか、アプリがファイルにアクセスできなくなりました。メモはまだこのスマートフォンにあります。</string>
+    <string name="delete_from_phone">スマートフォンから削除</string>
+    <string name="upload_again">ドライブに再アップロード</string>
+    <string name="removals_explanation">これらのメモは、まだこのスマートフォンにあります。意図して削除したものですか？</string>
+    <string name="remove_from_phone">はい、ゴミ箱に移動</string>
+    <string name="keep_and_upload">いいえ、再アップロード</string>
+    <string name="event_uploaded">アップロードしました</string>
+    <string name="event_downloaded">ダウンロードしました</string>
+    <string name="event_created">ドライブに作成しました</string>
+    <string name="event_trashed">ドライブのゴミ箱に移動しました</string>
+    <string name="event_removed">このスマートフォンのゴミ箱に移動しました</string>
+    <string name="event_deletion_cancelled">ドライブで変更されたため、削除を取り消しました</string>
+    <string name="event_conflict">競合: 両方のバージョンを残しました</string>
+    <string name="event_recovered">上書きされたテキストを救出しました</string>
+    <string name="event_renamed">ドライブで名前を変更しました</string>
+    <string name="event_name_replaced">両方で名前が変更されたため、ドライブの名前を残しました</string>
+    <string name="event_previous_name">スマートフォンでの名前: %1$s</string>
+    <string name="event_not_in_drive">ドライブに見つかりません</string>
+    <string name="event_history_unavailable">編集内容が上書きされたかどうかを確認できませんでした</string>
+    <string name="event_failed">同期されていません</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">メモはこのゴミ箱に 30 日間保管されます。</string>
+    <string name="trash_empty">ゴミ箱は空です。削除したメモは、ここに 30 日間保管されます。</string>
+    <string name="versions_hint">同期で置き換えられたテキストと、保存しなかった変更は、ここに 30 日間保管されます。「復元」をタップすると、新しいメモが作成されます。</string>
+    <string name="versions_empty">以前のバージョンはありません。同期で置き換えられたテキストと、保存しなかった変更は、ここに 30 日間保管されます。</string>
+    <string name="reason_deleted_on_phone">このスマートフォンで削除</string>
+    <string name="reason_removed_in_drive">ドライブで削除または移動</string>
+    <string name="reason_folder_changed">ドライブのフォルダまたはアカウントを変更</string>
+    <string name="reason_previous_version">ドライブのバージョンに置き換え</string>
+    <string name="reason_overwritten">ドライブでアップロードにより上書き</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">テキストを表示</string>
+    <string name="saved_damaged">このテキストはスマートフォン上で破損しているため、表示できません。</string>
+    <string name="saved_missing">この項目はもうゴミ箱にありません。</string>
+
+    <!-- Settings -->
+    <string name="settings">設定</string>
+    <string name="google_drive">Google ドライブ</string>
+    <string name="connect_explanation">接続しない場合、メモはこのスマートフォンにのみ保存されます</string>
+    <string name="account">アカウント</string>
+    <string name="folder">フォルダ</string>
+    <string name="no_folder">まだ選択されていません</string>
+    <string name="sign_out_explanation">ログアウトの前に、メモがどうなるかを確認できます</string>
+    <string name="theme">テーマ</string>
+    <string name="theme_system">システムの設定に合わせる</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="typeface_monospace">システムの等幅フォント</string>
+    <string name="typeface_sans">ゴシック体</string>
+    <string name="wrap_lines">長い行を折り返す</string>
+    <string name="font_size">フォントサイズ</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] 植物に水をやる</string>
+    <string name="lists">一覧</string>
+    <string name="density_comfortable">ゆったり</string>
+    <string name="density_compact">コンパクト（画面に表示されるメモが増えます）</string>
+    <string name="show_previews">本文の冒頭を表示</string>
+    <string name="about">アプリについて</string>
+    <string name="licenses">ライセンス</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">メモは、選択した Google ドライブのフォルダに、通常の .md ファイルと .txt ファイルとして保存されます。</string>
+    <string name="sign_in_privacy">Google ドライブへのアクセス許可を求める Google の画面が表示されます。メモがやり取りされるのは、このスマートフォンと Google ドライブの間だけです。</string>
+    <string name="sign_in_google">Google でログイン</string>
+    <string name="sign_in_refused">アクセスが許可されませんでした。許可がないと同期できません。</string>
+    <string name="drive_unreachable">Google ドライブに接続できませんでした。ネットワーク接続を確認してください。</string>
+    <string name="my_drive">マイドライブ</string>
+    <string name="folder_explanation">メモが入っているフォルダを開いてください。フォルダ内の .md ファイルと .txt ファイルが同期されます。サブフォルダは同期されません。</string>
+    <string name="no_subfolders">サブフォルダはありません</string>
+    <string name="use_this_folder">このフォルダを使用</string>
+    <string name="connect_folder">フォルダに接続</string>
+    <string name="change_folder">フォルダを変更</string>
+    <string name="new_folder">新しいフォルダ: %1$s</string>
+    <string name="old_folder">現在のフォルダ: %1$s</string>
+    <string name="checking_notes">ドライブに保存済みのメモを確認しています…</string>
+    <string name="changing_folder">未完了のアップロードを確認し、接続先を変更しています…</string>
+    <string name="no_notes_affected">このスマートフォンにメモはないため、ここでは何も変わりません。</string>
+    <string name="confirmed_explanation">このスマートフォンからアプリのゴミ箱に移動し、30 日間保管されます。ドライブのファイルはそのまま残ります。</string>
+    <string name="others_explanation">テキストがドライブにないか、確認できませんでした。このスマートフォンにあるものが唯一のコピーかもしれません。</string>
+    <string name="others_keep">残して、新しいフォルダにアップロードする</string>
+    <string name="others_keep_sign_out">このスマートフォンに残す</string>
+    <string name="others_trash">アプリのゴミ箱に移動する（30 日間保管）</string>
+    <string name="change_unsaved">開いているメモのテキストを保存できませんでした。先にそのメモに戻ってください。</string>
+    <string name="change_unreachable">Google ドライブに接続できず、未完了のアップロードを確認できませんでした。何も変更されていません。ネットワークに接続してから、もう一度お試しください。</string>
+    <string name="change_sign_in_title">先に以前のアカウントにログインしてください</string>
+    <string name="change_sign_in">アップロードが途中で中断されました。別のデバイスでの編集内容を上書きしていないか、ドライブで確認する必要があります。まだ何も変更されていません。</string>
+    <string name="skip_check_explanation">以前のアカウントにもうログインできない場合は、確認せずに続行できます。このスマートフォンのメモに影響はありませんが、別のデバイスでの編集内容が上書きされていた場合、アプリで救出できなくなります。</string>
+    <string name="skip_check">確認せずに続行</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="other">同期、%1$d 件のメモに対応が必要です</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="other">%1$d 件のメモがドライブのフォルダからなくなりました。意図して削除したものですか？</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="other">%1$d 件のメモがドライブのフォルダからなくなりました</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="other">%1$d 件のメモを同期できませんでした。次回の同期で再試行します。</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="other">残り %1$d 日</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="other">このスマートフォンのメモ %1$d 件が、このフォルダにアップロードされます。フォルダ内のメモはダウンロードされます。何も削除されません。</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="other">%1$d 件のメモはドライブに保存済みです</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="other">%1$d 件のメモはこのスマートフォンにしかない可能性があります</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">一番上に固定</string>
+    <string name="unpin">固定を解除</string>
+    <string name="pinned">固定済み</string>
+    <string name="share">共有</string>
+    <string name="share_empty">共有するテキストがありません</string>
+    <string name="share_too_long">このメモは長すぎるため、Android では他のアプリに渡せません</string>
+    <string name="received_empty">テキストが含まれていなかったため、何も保存されませんでした</string>
+    <string name="received_not_saved">共有されたテキストを保存できませんでした。空き容量が不足している可能性があります。保存を繰り返し試みていますので、アプリを閉じないでください。</string>
+    <string name="behaviour">アプリ</string>
+    <string name="app_lock">アプリのロック</string>
+    <string name="app_lock_explanation">アプリを開くときに、スマートフォンの指紋、顔、または PIN による認証を求めます。ロックを解除したスマートフォンを他の人が手にしても、メモは見られません。メモは暗号化されません。</string>
+    <string name="open_last">最後のメモを開く</string>
+    <string name="open_last_explanation">アプリを離れたときに開いていたメモから始めます</string>
+    <string name="language">言語</string>
+    <string name="language_explanation">スマートフォンの設定で、このアプリの画面を開きます</string>
+    <string name="version">バージョン %1$s</string>
+    <string name="source_code">ソースコード</string>
+    <string name="locked">メモはロックされています</string>
+    <string name="unlock">ロックを解除</string>
+    <string name="unlock_title">メモのロックを解除</string>
+    <string name="lock_on_title">アプリのロックをオンにする</string>
+    <string name="lock_off_title">アプリのロックをオフにする</string>
+    <string name="message_no_screen_lock">先にスマートフォンの設定で PIN、パターン、またはパスワードを設定してください。アプリのロックに使用します。</string>
+    <string name="message_lock_off">スマートフォンの画面ロックがなくなったため、アプリのロックをオフにしました</string>
+    <string name="symbol_row">キーボードの上に記号の列を表示</string>
+    <string name="symbol_task">チェックボックス</string>
+    <string name="symbol_list">リスト項目</string>
+    <string name="symbol_heading">見出し</string>
+    <string name="symbol_outdent">字下げを減らす</string>
+    <string name="symbol_indent">字下げを増やす</string>
+    <string name="symbol_bold">太字</string>
+    <string name="symbol_italic">斜体</string>
+    <string name="symbol_code">コード</string>
+    <string name="symbol_quote">引用</string>
+    <string name="symbol_link">リンク</string>
+    <string name="symbol_strike">取り消し線</string>
+    <string name="full_screen">全画面表示</string>
+    <string name="leave_full_screen">全画面表示を終了</string>
+    <string name="copy_as_utf8">編集できるコピーを作成</string>
+    <string name="widget_description">新しいメモを作成します</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">比較</string>
+    <string name="compare_with_other">別のバージョンと比較</string>
+    <string name="compare_from_drive">ドライブのバージョン</string>
+    <string name="compare_from_phone">このスマートフォンのバージョン</string>
+    <string name="compare_from_device">「%1$s」のバージョン</string>
+    <string name="compare_original">元のメモ</string>
+    <string name="compare_copy">競合のコピー</string>
+    <string name="compare_previous">以前のバージョン</string>
+    <string name="compare_current">現在のテキスト</string>
+    <string name="compare_choose">「%1$s」には、他のバージョンが複数あります。どれと比較しますか？</string>
+    <string name="compare_nothing">このメモの他のバージョンはもうありません。名前の変更、移動、または削除が行われた可能性があります。</string>
+    <string name="compare_gone">「%1$s」はもうありません。ゴミ箱を確認してください。</string>
+    <string name="compare_damaged">「%1$s」のテキストはこのスマートフォン上で破損しているため、比較できません。</string>
+    <string name="compare_open">「%1$s」を開く</string>
+    <string name="compare_same">テキストは同じです。</string>
+    <string name="compare_same_line_breaks">テキストは同じです。ファイルの違いは、改行の保存方法（Windows の形式か、他のシステムの形式か）だけです。</string>
+    <string name="compare_same_mark">テキストは同じです。ファイルの違いは、改行の保存方法、または先頭にある見えない印だけです。</string>
+    <string name="compare_same_unreadable">表示できる部分は同じですが、ファイルは同じではありません。少なくとも一方は UTF-8 ではありません。</string>
+    <string name="compare_rough">2 つのテキストは大きく異なるため、両方にある行の一部が変更箇所として表示されることがあります。</string>
+    <string name="compare_not_utf8">UTF-8 ではないため、一部の文字が正しくない可能性があります</string>
+    <string name="compare_unsaved">まだ保存されていません。保存されるまで、両方のバージョンを残しておく必要があります。</string>
+    <string name="compare_with_current">現在のテキストと比較</string>
+    <string name="compare_removed_lines">削除された行は、このバージョンのものです:</string>
+    <string name="compare_added_lines">追加された行は、このバージョンのものです:</string>
+    <string name="compare_removed_line">削除: %1$s</string>
+    <string name="compare_added_line">追加: %1$s</string>
+    <string name="compare_empty_line">空の行</string>
+    <string name="compare_unfold">これらの行を表示</string>
+    <string name="compare_keep">このバージョンを残す</string>
+    <string name="compare_keep_title">1 つのバージョンだけを残しますか？</string>
+    <string name="compare_keep_text">「%1$s」はゴミ箱に移動します。30 日以内であれば復元できます。\n\n「%2$s」はそのまま残ります。</string>
+    <string name="compare_move_to_trash">ゴミ箱に移動</string>
+    <string name="compare_changed">どちらかのメモがたった今変更されたため、何も移動しませんでした。もう一度比較を確認してください。</string>
+    <plurals name="compare_only_here">
+        <item quantity="other">このバージョンにのみある行: %1$d 行</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="other">変更のない行: %1$d 行</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">閲覧</string>
+    <string name="edit_note">編集</string>
+    <string name="typeface_serif">明朝体</string>
+    <string name="font">フォント</string>
+    <string name="list_font">メモ一覧のフォント</string>
+    <string name="show_sizes">ファイルサイズを表示</string>
+    <string name="open_links">リンクに下線を付け、タップで開く</string>
+    <string name="licenses_explanation">フォントと、書式付きテキスト用のライブラリ</string>
+    <string name="save">保存</string>
+    <string name="do_not_save">保存しない</string>
+    <string name="save_question">変更を保存しますか？</string>
+    <string name="save_question_text">保存しない場合、メモは変更前のテキストに戻ります。入力した内容は「以前のバージョン」に 30 日間保管されます。</string>
+    <string name="save_question_new">保存しない場合、新しいメモはゴミ箱に移動し、30 日間保管されます。</string>
+    <string name="message_discarded">変更は保存されませんでした</string>
+    <string name="reason_discarded">メモを閉じたときに保存されなかった変更</string>
+    <string name="confirm_changes">変更したメモを閉じる前に確認する</string>
+    <string name="confirm_changes_explanation">「保存」をタップした後は確認しません。入力中のテキストは自動でも保存されるため、アプリが停止しても失われません。</string>
+    <string name="separators">メモの間に線を表示</string>
+    <string name="sign_in_other_account">これは、メモのフォルダがあるアカウントではありません。そのアカウントを選択するか、先に設定でログアウトしてください。</string>
+    <string name="sign_in_not_available">Google により、このスマートフォンまたはこのバージョンのアプリでのログインは許可されていません。ログインには Google Play 開発者サービスが必要です。メモはスマートフォンに残ります。</string>
+    <string name="message_setting_failed">設定を保存できませんでした。スマートフォンの空き容量がない可能性があります。</string>
+</resources>
