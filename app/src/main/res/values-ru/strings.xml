@@ -142,8 +142,8 @@
     <!-- Trash and versions -->
     <string name="trash_hint">Заметки хранятся в этой корзине 30 дней.</string>
     <string name="trash_empty">Корзина пуста. Удалённые заметки хранятся здесь 30 дней.</string>
-    <string name="versions_hint">Тексты, заменённые при синхронизации, хранятся 30 дней. Восстановленный текст станет новой заметкой.</string>
-    <string name="versions_empty">Прежних версий нет. Когда синхронизация заменит текст этой заметки, старый текст будет храниться здесь 30 дней.</string>
+    <string name="versions_hint">Здесь 30 дней хранятся тексты, заменённые при синхронизации, и изменения, которые вы не сохранили.</string>
+    <string name="versions_empty">Прежних версий нет. Тексты, заменённые при синхронизации, и изменения, которые вы не сохранили, хранятся здесь 30 дней.</string>
     <string name="reason_deleted_on_phone">Удалена на этом телефоне</string>
     <string name="reason_removed_in_drive">Удалена или перемещена на Диске</string>
     <string name="reason_folder_changed">Сменили папку или аккаунт</string>

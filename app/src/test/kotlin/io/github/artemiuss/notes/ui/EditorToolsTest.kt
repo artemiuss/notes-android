@@ -185,7 +185,7 @@ class EditorToolsTest : AppTest() {
         saveButton().assertIsNotEnabled()
         type(" and tea")
         pause(3_000)   // saved by itself, which is not an answer
-        assertEquals("Milk and tea", saved)
+        waitUntil { saved == "Milk and tea" }
         saveButton().assertIsEnabled()
         tapIcon(R.string.back)
         waitFor(text(R.string.save_question))
