@@ -4,7 +4,7 @@
     <string name="app_name">Jegyzetek</string>
     <string name="back">Vissza</string>
     <string name="cancel">Mégse</string>
-    <string name="clear">Törlés</string>
+    <string name="clear">Szöveg törlése</string>
     <string name="connect">Google Drive csatlakoztatása</string>
     <string name="connect_short">Csatlakoztatás</string>
     <string name="choose_folder">Mappa kiválasztása</string>
@@ -45,8 +45,8 @@
     <string name="state_not_in_drive">Nincs a Drive-ban</string>
     <string name="state_only_on_phone">Csak ezen a telefonon</string>
     <string name="state_recovered">Megmentett szöveg</string>
-    <string name="state_removal_approved">A következő szinkronizáláskor törlődik</string>
-    <string name="state_removal_asked">Törölték a Drive-ból?</string>
+    <string name="state_removal_approved">A következő szinkronizáláskor eltávolítjuk</string>
+    <string name="state_removal_asked">Eltávolították a Drive-ból?</string>
     <string name="state_synced">Szinkronizálva</string>
     <string name="state_waiting">Feltöltésre vár</string>
 
@@ -189,8 +189,8 @@
     <string name="my_drive">Saját meghajtó</string>
     <string name="folder_explanation">Nyissa meg a jegyzeteit tartalmazó mappát. A benne lévő .md és .txt fájlok szinkronizálódnak, az almappák nem.</string>
     <string name="no_subfolders">Itt nincsenek almappák</string>
-    <string name="use_this_folder">Ennek a mappának a használata</string>
-    <string name="connect_folder">A mappa csatlakoztatása</string>
+    <string name="use_this_folder">Mappa használata</string>
+    <string name="connect_folder">Mappa csatlakoztatása</string>
     <string name="change_folder">Mappa módosítása</string>
     <string name="new_folder">Új mappa: %1$s</string>
     <string name="old_folder">Jelenlegi mappa: %1$s</string>
@@ -239,8 +239,8 @@
         <item quantity="other">%1$d jegyzet biztonságban van a Drive-ban</item>
     </plurals>
     <plurals name="others_title">
-        <item quantity="one">%1$d jegyzet lehet, hogy csak ezen a telefonon van meg</item>
-        <item quantity="other">%1$d jegyzet lehet, hogy csak ezen a telefonon van meg</item>
+        <item quantity="one">%1$d jegyzet talán csak ezen a telefonon van meg</item>
+        <item quantity="other">%1$d jegyzet talán csak ezen a telefonon van meg</item>
     </plurals>
 
     <!-- Pins, sharing, the app lock and other settings of the app -->
@@ -254,7 +254,7 @@
     <string name="received_not_saved">A megosztott szöveget nem sikerült menteni. Lehet, hogy nincs szabad hely. Ne zárja be az alkalmazást, az tovább próbálkozik.</string>
     <string name="behaviour">Alkalmazás</string>
     <string name="app_lock">Alkalmazászár</string>
-    <string name="app_lock_explanation">Az alkalmazás megnyitásakor a telefon ujjlenyomatát, arcfelismerését vagy PIN-kódját kéri. Így a jegyzetek rejtve maradnak az elől, aki a feloldott telefonját a kezében tartja. A jegyzeteket nem titkosítja.</string>
+    <string name="app_lock_explanation">Az alkalmazás megnyitásakor ujjlenyomatot, arcot vagy a telefon PIN-kódját kéri. Így a jegyzetek rejtve maradnak az elől, aki a feloldott telefonját a kezében tartja. A jegyzeteket nem titkosítja.</string>
     <string name="open_last">Az utolsó jegyzet megnyitása</string>
     <string name="open_last_explanation">Indulás azzal a jegyzettel, amely az alkalmazás elhagyásakor nyitva volt</string>
     <string name="language">Nyelv</string>
@@ -302,7 +302,7 @@
     <string name="compare_open">Megnyitás: „%1$s”</string>
     <string name="compare_same">A szövegek megegyeznek.</string>
     <string name="compare_same_line_breaks">A szövegek megegyeznek. A fájlok csak a sortörések tárolásában különböznek: úgy, mint a Windowsban, vagy úgy, mint más rendszerekben.</string>
-    <string name="compare_same_mark">A szövegek megegyeznek. A fájlok csak a sortörések tárolásában vagy egy láthatatlan jelben különböznek az elején.</string>
+    <string name="compare_same_mark">A szövegek megegyeznek. A fájlok csak a sortörések tárolásában vagy egy, a fájl elején lévő láthatatlan jelben különböznek.</string>
     <string name="compare_same_unreadable">Ami megjeleníthető, az megegyezik, de a fájlok nem. Legalább az egyik nem UTF-8 kódolású.</string>
     <string name="compare_rough">Ezek a szövegek nagyon különböznek, ezért néhány sor, amely mindkettőben megvan, módosítottként jelenhet meg.</string>
     <string name="compare_not_utf8">Nem UTF-8, egyes karakterek hibásak lehetnek</string>
@@ -314,7 +314,7 @@
     <string name="compare_added_line">Hozzáadva: %1$s</string>
     <string name="compare_empty_line">üres sor</string>
     <string name="compare_unfold">A sorok megjelenítése</string>
-    <string name="compare_keep">Ennek a verziónak a megtartása</string>
+    <string name="compare_keep">Verzió megtartása</string>
     <string name="compare_keep_title">Csak az egyik verziót tartja meg?</string>
     <string name="compare_keep_text">A kukába kerül, ahonnan 30 napig visszaállítható: „%1$s”.\n\nVáltozatlan marad: „%2$s”.</string>
     <string name="compare_move_to_trash">Áthelyezés a kukába</string>
@@ -338,7 +338,7 @@
     <string name="open_links">Linkek: aláhúzás és megnyitás koppintással</string>
     <string name="licenses_explanation">A betűtípusok és a formázott szöveg könyvtárai</string>
     <string name="save">Mentés</string>
-    <string name="do_not_save">Mentés nélkül</string>
+    <string name="do_not_save">Ne mentse</string>
     <string name="save_question">Menti a módosításokat?</string>
     <string name="save_question_text">Ha nem menti, a jegyzet visszakapja a korábbi szövegét. Amit beírt, az 30 napig megmarad itt: „Korábbi verziók”.</string>
     <string name="save_question_new">Ha nem menti, az új jegyzet a kukába kerül, ahol 30 napig marad.</string>

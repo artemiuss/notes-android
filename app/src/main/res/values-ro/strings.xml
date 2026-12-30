@@ -129,7 +129,7 @@
     <string name="event_downloaded">Descărcată</string>
     <string name="event_created">Creată în Drive</string>
     <string name="event_trashed">Mutată în coșul de gunoi din Drive</string>
-    <string name="event_removed">Mutată în coșul de gunoi de pe acest telefon</string>
+    <string name="event_removed">Mutată în coșul de gunoi de pe telefon</string>
     <string name="event_deletion_cancelled">Ștergere anulată, nota a fost modificată în Drive</string>
     <string name="event_conflict">Conflict, ambele versiuni au fost păstrate</string>
     <string name="event_recovered">Text suprascris recuperat</string>
@@ -169,7 +169,7 @@
     <string name="theme_dark">Întunecată</string>
     <string name="typeface_monospace">Monospațiat, al sistemului</string>
     <string name="typeface_sans">Fără serife</string>
-    <string name="wrap_lines">Trece rândurile lungi pe rândul următor</string>
+    <string name="wrap_lines">Încadrează rândurile lungi</string>
     <string name="font_size">Dimensiunea fontului</string>
     <string name="font_size_value">%1$d sp</string>
     <string name="font_sample">- [ ] De udat florile</string>
