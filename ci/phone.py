@@ -163,9 +163,16 @@ class Phone:
         self.start(f"-a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {self.app}/{CODE}.MainActivity")
 
     def start(self, arguments):
-        output = self.shell(f"am start {arguments}")
-        if "Error" in output or "Exception" in output:
-            raise Failure(f"am start {arguments}: {output}")
+        """Tries again for a while: right after Android has started, it does not find the activities of an app yet."""
+        end = self.adb.now() + self.PATIENCE
+        while True:
+            # `am` writes its errors to stderr.
+            output = self.shell(f"am start {arguments} 2>&1", check=False)
+            if "Error" not in output and "Exception" not in output:
+                return
+            if self.adb.now() > end:
+                raise Failure(f"am start {arguments}: {output}")
+            self.adb.sleep(2)
 
     def share(self, text):
         """As the share sheet of another app does it."""

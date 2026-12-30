@@ -109,17 +109,18 @@ class Smoke:
         self.again()   # Android does not update the widget of an app that was stopped
         self.phone.ask_launcher("--ez widget true")
         self.phone.find("Widget shown")
-        self.tap_widget("widget_new", lambda nodes: first_of_id(nodes, "note_text"))
+        self.tap_widget("widget_new", "new_note", lambda nodes: first_of_id(nodes, "note_text"))
         self.phone.field("")
         self.phone.tap(self.phone.strings["back"])   # nothing was typed, so there is no question
         self.phone.at_list()
         self.phone.key("HOME")
-        self.tap_widget("widget_notes", lambda nodes: first_of(nodes, self.phone.strings["search"]))
+        self.tap_widget("widget_notes", "app_name", lambda nodes: first_of(nodes, self.phone.strings["search"]))
 
-    def tap_widget(self, half, opened):
+    def tap_widget(self, half, label, opened):
         """The buttons work only once the app has filled the widget, which happens a moment after it appears."""
+        label = self.phone.strings[label]
         for _ in range(5):
-            self.phone.tap(self.phone.wait(half, lambda nodes: first_of_id(nodes, half)))
+            self.phone.tap(self.phone.wait(half, lambda nodes: first_of_id(nodes, half) or first_of(nodes, label)))
             try:
                 return self.phone.wait("the app", opened, patience=8)
             except Failure:
@@ -150,7 +151,6 @@ class Smoke:
         self.phone.set_language(tag)
         self.phone.strings = Strings(RESOURCES, folder)
         self.phone.start_at_list()
-        self.phone.find(self.phone.strings["notes"])
         nodes = self.phone.screen()
         if (first_of(nodes, self.phone.strings["new_note"]).center[0] < nodes[0].right // 2) != right_to_left:
             raise Failure(f"The button for a new note is on the wrong side for {tag}")

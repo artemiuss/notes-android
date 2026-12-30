@@ -70,7 +70,7 @@ class FakePhone:
         raise AssertionError(f"Unknown: adb {arguments}")
 
     def shell(self, command):
-        words = shlex.split(command)
+        words = shlex.split(command.removesuffix(" 2>&1"))
         match words:
             case ["getprop", "ro.build.version.sdk"]: return str(self.api)
             case ["getprop", "ro.hardware"]: return "husky" if "real phone" in self.broken else "ranchu"
