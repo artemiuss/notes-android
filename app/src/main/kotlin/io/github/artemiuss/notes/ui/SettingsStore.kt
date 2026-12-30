@@ -61,6 +61,8 @@ data class Settings(
     val openLast: Boolean = false,
     /** The ID of the note that is open. Null while the list is on the screen. Only kept if [openLast] is on. */
     val lastNote: String? = null,
+    /** The stored settings were damaged, and the user does not know yet that they are gone. */
+    val lost: Boolean = false,
 ) {
     companion object {
         val FONT_SIZES = 10..28
@@ -102,6 +104,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
                 preferences[PINNED] = new.pinned
                 preferences[APP_LOCK] = new.appLock
                 preferences[OPEN_LAST] = new.openLast
+                if (new.lost) preferences[LOST] = true else preferences.remove(LOST)
                 if (new.lastNote == null) preferences.remove(LAST_NOTE) else preferences[LAST_NOTE] = new.lastNote
             }
         } catch (_: IOException) {
@@ -129,6 +132,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             appLock = preferences[APP_LOCK] ?: default.appLock,
             openLast = preferences[OPEN_LAST] ?: default.openLast,
             lastNote = preferences[LAST_NOTE],
+            lost = preferences[LOST] ?: default.lost,
         )
     }
 
@@ -151,11 +155,12 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val APP_LOCK = booleanPreferencesKey("app_lock")
         val OPEN_LAST = booleanPreferencesKey("open_last")
         val LAST_NOTE = stringPreferencesKey("last_note")
+        val LOST = booleanPreferencesKey("lost")
 
         /**
          * The defaults, but locked: nobody knows any more whether the lock was on. It keeps no owner out, because the
          * phone's own unlock opens it.
          */
-        val unreadable = preferencesOf(APP_LOCK to true)
+        val unreadable = preferencesOf(APP_LOCK to true, LOST to true)
     }
 }

@@ -36,6 +36,7 @@
     <string name="message_folder">Подключена папка «%1$s»</string>
     <string name="message_restored">Восстановлено: «%1$s»</string>
     <string name="message_signed_out">Вы вышли из аккаунта</string>
+    <string name="message_settings_lost">Настройки были повреждены и сброшены. Закрепления пропали, заметки не пострадали.</string>
 
     <!-- States of a note -->
     <string name="state_conflict_drive">Конфликт: версия с Диска</string>

@@ -36,6 +36,7 @@
     <string name="message_folder">Connected to the folder “%1$s”</string>
     <string name="message_restored">Restored as “%1$s”</string>
     <string name="message_signed_out">Signed out</string>
+    <string name="message_settings_lost">The settings were damaged and are back to the defaults. Pins are gone, the notes are not affected.</string>
 
     <!-- States of a note -->
     <string name="state_conflict_drive">Conflict: Drive version</string>

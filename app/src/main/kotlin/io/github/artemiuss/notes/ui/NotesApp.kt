@@ -116,6 +116,11 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
             if (result == SnackbarResult.ActionPerformed) it.onAction()
         }
     }
+    LaunchedEffect(model, settings.lost) {
+        if (settings.lost) model.show(
+            Message(R.string.message_settings_lost, action = R.string.got_it) { model.changeSettings { it.copy(lost = false) } },
+        )
+    }
     // Only the first of two quick taps counts: after it, the screen is not resumed any more.
     fun ifResumed(action: () -> Unit) {
         if (navigation.currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) action()

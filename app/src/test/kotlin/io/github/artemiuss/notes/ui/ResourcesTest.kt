@@ -89,13 +89,15 @@ class ResourcesTest {
             override val data = flow<Preferences> { throw IOException("read error") }
             override suspend fun updateData(transform: suspend (Preferences) -> Preferences) = throw IOException("read error")
         }
-        assertEquals(Settings(appLock = true), SettingsStore(broken).settings.first())
+        assertEquals(Settings(appLock = true, lost = true), SettingsStore(broken).settings.first())
 
         val context = RuntimeEnvironment.getApplication()
         context.preferencesDataStoreFile("settings").apply { parentFile!!.mkdirs() }.writeText("damaged")
         val store = SettingsStore(context)
-        assertEquals(Settings(appLock = true), store.settings.first())
+        assertEquals(Settings(appLock = true, lost = true), store.settings.first())
         store.update { it.copy(appLock = false) }
+        assertEquals(Settings(lost = true), store.settings.first())
+        store.update { it.copy(lost = false) }
         assertEquals(Settings(), store.settings.first())
     }
 

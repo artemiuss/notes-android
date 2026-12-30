@@ -336,6 +336,20 @@ class AppLockTest : AppTest() {
     }
 
     @Test
+    fun `lost settings are reported after the unlock, until the user has seen it`() {
+        runBlocking { settings.update { it.copy(appLock = true, lost = true) } }
+        start()
+        waitFor(text(R.string.locked))
+        assertFalse(isShown(text(R.string.message_settings_lost)))
+        lock.answered(true)
+        waitFor(text(R.string.message_settings_lost))
+        assertTrue(runBlocking { settings.settings.first() }.lost)
+        tap(R.string.got_it)
+        waitUntil { runBlocking { !settings.settings.first().lost } }
+        assertTrue(isOn())
+    }
+
+    @Test
     fun `without a screen lock the switch explains that`() {
         screenLock.isSet = false
         start()
