@@ -26,11 +26,15 @@ The engine and the simulation were changed in a scratch copy, which is not in th
 | Check | Result |
 |---|---|
 | All present tests of `sync-core`, including the decision table | pass; no expected result was changed |
-| 100,000 random runs with two phones that choose different subfolders, and the same again with old listings | no violation |
-| The same runs with 0.3.3 on one of the phones | no violation |
+| 100,000 random runs with two phones that choose different subfolders, all checks on | no violation |
+| 100,000 runs in which Drive sometimes gives old listings and does not say yet that a file is in a trashed folder. Two of the new checks (section 9) were off until the end of each run | no violation |
+| 30,000 of these with the check for hidden edits on all the time | no violation when notes leave because of Drive. **Open:** 2 violations when they leave because the user stops syncing a folder or changes it. The prototype lacks the check that section 5.3 asks for |
+| All of these with 0.3.3 on one of the phones | the same, with 3 violations of the open kind |
 | Each protection removed in turn | some gaps are **not noticed** by the random runs, see section 9 |
 
-The first versions of the prototype had three real faults. All were found by the simulation, two of them only after it had been made stricter. They are marked with **(found)** below. The fake Drive is only as good as our knowledge of the real one, which is why E3 comes first.
+The first versions of the prototype had three more faults. All were found by the simulation, two of them only after it had been made stricter. They are marked with **(found)** below.
+
+The fake Drive is only as good as our knowledge of the real one. In particular, it always tells the truth when it is asked for a folder by its ID, and the whole design rests on that. This is why E3 comes first.
 
 ## 2. Why not the whole tree
 
@@ -109,7 +113,7 @@ Each pass:
 
 Other costs:
 - A write into a subfolder needs one more GET afterwards (section 5.2).
-- While a question about a trashed folder is open, each of its notes costs one GET per run, as trashed files do today.
+- **While a question is open or a subfolder is refused, the prototype asks too much:** 44 requests per run for a trashed folder with 20 notes, and 75 for a refused one, because each of up to three passes asks for every note again. This would happen every 15 minutes. In the app, a subfolder is requested once per pass, a refused one does not cause another pass, and the files of a folder that is known to be trashed or refused are not requested one by one until the user has answered.
 - Two pages of 1,000 files are two requests, also as today.
 - The first download is one request per file, one after another. If Android stops a long background run, the notes that have arrived stay and the next run goes on.
 - `downloadNew` reads all notes for each new file. For 2,000 new files, that is 2 million rows. It is the same today, but with subfolders large numbers become likely. A query for one file ID solves it. Not measured on a phone.
@@ -144,7 +148,7 @@ Other costs:
 The rules of SPEC 6.1 stay. Three are added:
 
 1. **A text counts as uploaded only if its subfolder was alive after the write.** It is requested by ID. Drive accepts files in a trashed folder, and does not say at once that they are in the trash.
-2. **Nothing leaves the phone because of a subfolder without an answer,** however few notes there are.
+2. **Nothing leaves the phone without an answer because a chosen subfolder is gone, or because a note was moved into a folder directly inside a synced one,** however few notes there are. A note that was moved deeper or elsewhere has left, as today. The prototype looks only directly inside the notes folder.
 3. **While a question is open, the links stay.** If the folder comes back, everything goes on as if nothing had happened.
 
 "In the folder" becomes "in one of the synced folders". This changes `stateOf`, `settleUpdate`, `settleTrash`, `trash` and `create`; the rest of `SyncPass` keeps its logic.
@@ -193,7 +197,7 @@ Whether a file went into a subfolder nearby is decided by requesting its new par
 
 The check after an upload also runs when the folder is changed (`finishUploads`). There it must only ask whether the subfolder is alive. In the prototype it also checked the notes folder, and a change of the folder failed when that one was in the trash **(found)**.
 
-`planFolderChange` calls a text "confirmed in Drive" if the file is not trashed. For a file in a subfolder, the subfolder must be requested too, for the reason in rule 1. The present version has the same gap for the notes folder itself: right after it was trashed, its files may still look alive, and the notes would leave through the app trash.
+`planFolderChange` calls a text "confirmed in Drive" if the file is not trashed. For a file in a subfolder, the subfolder must be requested too, for the reason in rule 1. The prototype does not do this yet, and the simulation noticed it (section 1). The present version has the same gap for the notes folder itself: right after it was trashed, its files may still look alive, and the notes would leave through the app trash.
 
 ### 5.4. Step 2: moving a note on the phone
 
@@ -230,6 +234,11 @@ When a chosen subfolder is trashed, its notes get the present mark `REMOVAL_ASKE
 4. Or the answer "keep": the notes are created again **in the notes folder**, because the app does not create folders in step 1. The card has to say so.
 
 If the user never answers and Drive empties its trash after some time, the files give 404. The notes stay, with the question of that state.
+
+Two consequences, both seen in the prototype:
+
+- **"Keep" and then restoring the folder gives every note twice,** because "keep" cuts the links. So the card must offer restoring and keeping as alternatives, not as one after the other.
+- **A note deleted on the phone while its folder is in the trash comes back when the folder is restored.** The deletion is forgotten, as today for a file that is already in the trash, and the file is then downloaded as a new one. No text is lost, but the user has to delete it again. The alternative is to let the deletion wait as long as the folder is in the trash.
 
 The question covers only the notes that were shown, as today. The rule "from 5 notes on" stays for files that were trashed or moved one by one.
 
@@ -280,10 +289,13 @@ Files that are put into a chosen folder later are downloaded without a question,
 | creation found in a trashed subfolder counts as not sent | only with the new invariant, about 1 in 15,000 runs |
 | subfolder requested by ID and not taken from the list | only with delays, about 1 in 3,000 runs |
 | new parent requested by ID | only with delays, about 1 in 15,000 runs |
+| folder of an unfinished creation (step 2, section 5.5) | only with the new invariant, about 1 in 100,000 runs |
 | replaced file and same new file only in the same folder | **no** |
 | file in two lists, contradictory answers | **no** |
 
-So every row also needs a named test. The last two rows are caution and not a proven need: writes and removals check the file again anyway.
+The usual test run has 20,000 seeds. So the rare rows can be broken while all tests are green. **Every row needs a named test,** and `attackedChange` has to aim at the rare ones: a creation or an upload, the folder trashed at that moment, the response lost, then an old listing or a change of the chosen folders. Only the last row is mere caution: writes and removals check the file again anyway.
+
+The invariant for hidden edits must also cover notes that leave because a folder is changed or no longer synced.
 
 ### Other tests
 
@@ -367,6 +379,15 @@ The cards are grouped by folder. Notes with 404 from one folder also share a car
 - *Step 2:* "Move to..." in the menu of a note, with the list of synced folders.
 - *Step 3:* "New folder" on the screen "Subfolders", and "Rename" in the menu of a folder there.
 
+### What step 1 leaves out
+
+- **Folders inside a subfolder.** The screen offers only the direct subfolders of the notes folder. If a note is moved from `Work` to `Work/2026` on the computer, the app asks and can add `Work/2026` as another chosen folder, but it does not show the folders as a tree. Notes that were in `Work/2026` before are not seen until then.
+- Moving notes between folders on the phone, including shared texts and notes from the widget, which start in the notes folder.
+- Creating, renaming, moving and deleting folders on the phone.
+- New subfolders are not synced by themselves, and the choice is not carried over to other phones.
+- "Keep" cannot restore the folder; the notes go to the notes folder.
+- Sorting by folder, colours or icons for folders, and a default folder for new notes.
+
 ## 12. Size and risk
 
 Lines in the prototype, main code of `sync-core`: about 210 added and 60 removed for step 1; about 250 and 70 for steps 1 and 2 together. For comparison, the module has about 1,200 lines. The other numbers are estimates:
@@ -399,7 +420,7 @@ The writing is not the slow part. E3, the review and trying the app on a phone a
 | 2 | Chosen folders, or everything below the notes folder? | chosen folders |
 | 3 | A chosen subfolder is moved out of the notes folder: keep syncing it, or ask as if it were gone? | keep syncing; nothing disappears by surprise |
 | 4 | A subfolder is trashed while a note in it has an unsent edit: create the note in the notes folder at once, or wait for the answer? | at once, as today for a single file |
-| 5 | Answer "keep": may 200 notes land in the notes folder, or should "keep" wait for step 3, which could create the folder again? | allow it, and say it on the card |
+| 5 | Answer "keep": may 200 notes land in the notes folder, and exist twice if the folder is restored later? Or should "keep" wait for step 3, which could create the folder again? | allow it, and say it on the card |
 | 6 | One list with a filter, or folders to open? | one list |
 | 7 | Do phones with 0.3.3 share the folder, and can all be updated at once? | update first, then move notes |
 | 8 | Is deleting folders in Drive only acceptable? | yes |
@@ -412,6 +433,7 @@ The writing is not the slow part. E3, the review and trying the app on a phone a
 4. Is a question for even one note the right price for never removing anything because of a subfolder?
 5. Which behaviour of the real Drive is missing in E3 and in the delays of the fake?
 6. Can the new invariant "hidden edit" be stated more generally, so that it also covers the notes folder?
+7. Should a deletion wait while the folder of the note is in the trash, instead of being forgotten (section 6)?
 
 ## Sources
 
