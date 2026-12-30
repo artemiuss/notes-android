@@ -1,6 +1,6 @@
 # Publishing on Google Play: what it takes
 
-Status: preparation only. Nothing has been submitted, and whether to publish is a separate decision (stage 6 of the [specification](../SPEC.md)). The Google pages were read on 2026-12-30.
+Status: the owner decided on 2026-12-30 to publish. Nothing has been submitted yet. The Google pages were read on 2026-12-30.
 
 ## The main question: access to Drive
 
@@ -21,9 +21,9 @@ The Personal project of today's version cannot be converted. Publishing needs a 
 | What | Who | State |
 |---|---|---|
 | Developer account | owner | missing. For personal accounts created after 13 November 2023: a [closed test](https://support.google.com/googleplay/android-developer/answer/14151465) with at least 12 testers for 14 days in a row |
-| Own domain, verified in Search Console, with a home page and the privacy policy | owner | missing. The verification asks for both on a domain of our own |
+| Own domain, verified in Search Console, with a home page and the privacy policy | owner | will be bought after the name is chosen. The verification asks for both on a domain of our own, and developers report that `github.io` is [not always accepted](https://discuss.google.dev/t/google-oauth-domain-not-found-for-verified-github-pages-domain/404025) |
 | Name of the app | owner | open. "Notes" alone cannot be found in the store |
-| License of the source code | owner | open |
+| License of the source code | owner | GPL-3.0, decided on 2026-12-30 |
 | External project in Google Cloud with an OAuth client | owner, with instructions | missing |
 | Reasons for the scope and a demo video with the sign-in in English | can be prepared | after the name is chosen |
 | [Privacy policy](privacy-policy.md) | draft | contact and name are missing |
@@ -39,7 +39,7 @@ Facts for the answers: no server of our own, no analytics, no advertising, no cr
 
 ## Recommended order
 
-1. Finish the two weeks of use on a copy of real notes (stage 4) and the final review (stage 5).
-2. The owner decides about the name, the domain and the license.
+1. The owner decides about the name and buys the domain.
+2. The final review (stage 5). The two weeks on a copy of real notes (stage 4) were dropped by the owner; the closed test takes their place.
 3. External project, home page, privacy policy, then the verification with the question about the assessment.
-4. Closed test, then the public release. If Google insists on a yearly assessment, stay with the personal version or offer the APK on GitHub.
+4. Closed test, then the public release. Testers can use the app without connecting Google Drive. If Google insists on a yearly assessment, stay with the personal version or offer the APK on GitHub.

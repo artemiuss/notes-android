@@ -5,7 +5,7 @@
 ![Screenshots: the note list with a conflict where both versions are kept, the editor in the dark theme, the formatted view of a note, and the comparison of two versions](docs/images/screenshots.png)
 
 > [!NOTE]
-> **There is no release yet.** The app is being tested on a copy of real notes. You can build it yourself, but Google sign-in needs your own Google Cloud project. `notes-android` is a working name.
+> **There is no release yet.** The app is being prepared for Google Play. You can build it yourself, but Google sign-in needs your own Google Cloud project. `notes-android` is a working name.
 
 ## The idea
 
@@ -55,9 +55,8 @@ This is a simplified view. The full decision table and the known limits are in t
 - [x] Sync engine, tested against a simulated Drive with failures
 - [x] Drive client, checked against the real Google Drive
 - [x] Android app, tried on an emulator with the real Google Drive
-- [ ] **Two weeks of use on a copy of real notes** ← next
 - [ ] Independent review
-- [ ] Google Play, decided separately
+- [ ] **Google Play:** a name of its own, the check of the Drive access by Google, a closed test ← next
 
 ## Repository
 
@@ -83,6 +82,10 @@ JDK 21 or newer and the Android SDK are needed.
 ```
 
 `./gradlew :drive:realDriveCheck` works with the real Google Drive. It needs the sign-in described in [`experiments/`](experiments/README.md) and changes only a new subfolder of `notes-sync-test`.
+
+## License
+
+[GNU General Public License, version 3](LICENSE). Libraries and fonts keep their own licenses, which the app lists in its settings.
 
 ## Credits
 
