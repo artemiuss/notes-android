@@ -26,6 +26,9 @@ class HomeActivity : Activity() {
     private lateinit var status: TextView
     private lateinit var content: LinearLayout
 
+    /** What to do as soon as this activity is in front: Android lets only a visible app start others. */
+    private var task: Intent? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         status = TextView(this).apply { text = "Test launcher" }
@@ -35,12 +38,18 @@ class HomeActivity : Activity() {
             addView(status)
         }
         setContentView(content)
-        if (savedInstanceState == null) follow(intent)
+        if (savedInstanceState == null) task = intent
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        follow(intent)
+        task = intent
+    }
+
+    override fun onResume() {
+        super.onResume()
+        task?.let(::follow)
+        task = null
     }
 
     override fun onStart() {

@@ -191,6 +191,8 @@ class Phone:
             raise SystemExit("This is not an emulator. The test would delete the notes on this phone.")
         # Messages like "System UI isn't responding" would cover the app. Crashes are found in the log.
         self.shell("settings put global hide_error_dialogs 1")
+        # Google Play Protect would look at each installed file and may ask about it.
+        self.shell("settings put global verifier_verify_adb_installs 0")
         self.shell("settings put system accelerometer_rotation 0")
         self.shell("settings put system user_rotation 0")
         self.shell("svc power stayon true")
