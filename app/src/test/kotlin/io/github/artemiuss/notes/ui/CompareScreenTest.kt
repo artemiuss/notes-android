@@ -7,7 +7,6 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
@@ -187,8 +186,8 @@ class CompareScreenTest : AppTest() {
         pair("Milk", "Milk\n\nTea")
         compare()
         waitForChanges(added(text(R.string.compare_empty_line)), added("Tea"))
-        val none = resources.getQuantityString(R.plurals.compare_removed, 0, 0)
-        val two = resources.getQuantityString(R.plurals.compare_added, 2, 2)
+        val none = resources.getQuantityString(R.plurals.compare_only_here, 0, 0)
+        val two = resources.getQuantityString(R.plurals.compare_only_here, 2, 2)
         assertTrue(isShown(none) && isShown(two))
     }
 
@@ -377,7 +376,7 @@ class CompareScreenTest : AppTest() {
         field { it.setText("Serves 3, about 40 minutes.") }
         menu(R.string.previous_versions)
         tap(R.string.reason_previous_version)
-        tap(R.string.compare)
+        tap(R.string.compare_with_current)
         waitForChanges(removed("Serves 2, about 40 minutes."), added("Serves 3, about 40 minutes."))
         assertTrue(isShown(text(R.string.compare_previous)) && isShown(text(R.string.compare_current)))
         assertFalse(isShown(text(R.string.compare_keep)))
@@ -393,8 +392,7 @@ class CompareScreenTest : AppTest() {
         menu(R.string.trash)
         tap("Menu.md")
         waitFor("Soup")
-        assertFalse(compose.onAllNodes(hasText(text(R.string.compare))).fetchSemanticsNodes().isNotEmpty())
-        assertFalse(compose.onAllNodes(hasContentDescription(text(R.string.compare))).fetchSemanticsNodes().isNotEmpty())
+        assertFalse(isShown(text(R.string.compare_with_current)))
     }
 
     @Test

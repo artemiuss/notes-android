@@ -293,6 +293,9 @@
     <string name="compare_rough">These texts are very different, so some lines that are in both may be shown as changed.</string>
     <string name="compare_not_utf8">Not UTF-8, some characters may be wrong</string>
     <string name="compare_unsaved">Not saved yet. Until it is, both versions have to stay.</string>
+    <string name="compare_with_current">Compare with the current text</string>
+    <string name="compare_removed_lines">The removed lines are from this version:</string>
+    <string name="compare_added_lines">The added lines are from this version:</string>
     <string name="compare_removed_line">Removed: %1$s</string>
     <string name="compare_added_line">Added: %1$s</string>
     <string name="compare_empty_line">empty line</string>
@@ -302,13 +305,9 @@
     <string name="compare_keep_text">“%1$s” moves to the trash, where you can restore it for 30 days.\n\n“%2$s” stays as it is.</string>
     <string name="compare_move_to_trash">Move to the trash</string>
     <string name="compare_changed">One of the notes has just changed, so nothing was moved. Look at the comparison again.</string>
-    <plurals name="compare_removed">
-        <item quantity="one">%1$d line is only in this version, marked with −</item>
-        <item quantity="other">%1$d lines are only in this version, marked with −</item>
-    </plurals>
-    <plurals name="compare_added">
-        <item quantity="one">%1$d line is only in this version, marked with +</item>
-        <item quantity="other">%1$d lines are only in this version, marked with +</item>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d line is only in this version</item>
+        <item quantity="other">%1$d lines are only in this version</item>
     </plurals>
     <plurals name="compare_unchanged">
         <item quantity="one">%1$d unchanged line</item>

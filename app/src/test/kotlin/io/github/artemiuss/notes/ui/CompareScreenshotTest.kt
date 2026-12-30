@@ -82,11 +82,27 @@ class CompareScreenshotTest(private val language: String, private val dark: Bool
         tapIcon(R.string.more_options)
         tap(R.string.previous_versions)
         tap(R.string.reason_previous_version)
-        waitFor(text(R.string.compare))
+        waitFor(text(R.string.compare_with_current))
         shoot("compare-saved-text")
-        tap(R.string.compare)
+        tap(R.string.compare_with_current)
         waitFor(text(R.string.compare_current))
         shoot("compare-previous")
+    }
+
+    @Test
+    fun folded() {
+        val lines = List(1_200) { if (it % 7 == 0) "" else "Line $it of a longer note" }
+        val changed = lines.toMutableList().apply {
+            this[700] = "A new line, and one that is long enough to be wrapped"
+            this[900] += " with something at the end"
+            removeAt(100)
+        }
+        services.note("a", "Plan.md", lines.joinToString("\n"), "2026-12-29T10:00:00Z")
+        services.note("b", "Plan (conflict, Pixel 8, 2026-12-29 14-03).md", changed.joinToString("\n"), "2026-12-29T14:03:00Z")
+        start()
+        compare("Plan.md")
+        waitFor(text(R.string.compare_original))
+        shoot("compare-folded")
     }
 
     @Test

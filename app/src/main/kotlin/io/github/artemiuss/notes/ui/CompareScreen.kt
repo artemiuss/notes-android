@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -27,6 +29,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,6 +55,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -230,6 +234,7 @@ private fun Compared(
                             ) { firstGoes = true }
                         }
                         Notices(state)
+                        Spacer(Modifier.height(8.dp))
                     }
                 }
                 items(rows.size, key = { rows[it] }, contentType = { TextDiff.Row(rows[it]).kind }) { index ->
@@ -271,24 +276,36 @@ private fun VersionCard(
     onOpen: (String) -> Unit,
     label: String,
     onKeep: () -> Unit,
-) = Card {
+) = Surface(Modifier.fillMaxWidth(), RoundedCornerShape(12.dp), MaterialTheme.colorScheme.surfaceContainer) {
+    val note = version.note
+    // The buttons have enough space around them.
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = if (note == null) 12.dp else 4.dp)) {
+        Which(version, colors, lines.takeIf { state.same == null }, label)
+        if (note != null) Actions {
+            BannerButton(R.string.open) { onOpen(note.id) }
+            if (state.first.note != null) TextButton(onKeep, enabled = state.saved) {
+                Text(stringResource(R.string.compare_keep), textAlign = TextAlign.Center)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Which(version: Version, colors: DiffColors.Side, lines: Int?, label: String) {
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        val description = stringResource(colors.lines)
         Box(
-            Modifier.background(colors.mark, RoundedCornerShape(8.dp)).padding(horizontal = 8.dp).widthIn(min = 12.dp).clearAndSetSemantics {},
+            Modifier.background(colors.mark, RoundedCornerShape(8.dp)).padding(horizontal = 8.dp).widthIn(min = 12.dp)
+                .clearAndSetSemantics { contentDescription = description },
             Alignment.Center,
         ) { Text(colors.sign, color = colors.text, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium) }
         Text(label, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
     }
     val at = version.note?.editedAt ?: version.saved?.savedAt ?: 0
     Secondary(stringResource(R.string.reason_and_time, version.name, formatWhen(at)), Modifier.padding(top = 4.dp))
-    if (state.same == null) Secondary(pluralStringResource(colors.count, lines, lines))
+    if (lines != null) Secondary(pluralStringResource(R.plurals.compare_only_here, lines, lines))
     if (version.notUtf8) Secondary(stringResource(R.string.compare_not_utf8))
     if (version.hash == null) Secondary(stringResource(R.string.compare_unsaved))
-    val note = version.note ?: return@Card
-    Actions {
-        BannerButton(R.string.open) { onOpen(note.id) }
-        if (state.first.note != null) TextButton(onKeep, enabled = state.saved) { Text(stringResource(R.string.compare_keep), textAlign = TextAlign.Center) }
-    }
 }
 
 @Composable
@@ -328,8 +345,10 @@ private fun FoldedRow(lines: Int, onClick: () -> Unit) = Box(
 }
 
 /** How the text of the note looks, as in the editor. */
-private class TextLook(val style: TextStyle, val paint: Paint, val density: Density) {
-    val number = style.copy(fontSize = style.fontSize * NUMBER_SIZE)
+private class TextLook(style: TextStyle, val paint: Paint, val density: Density) {
+    /** Here each line is a text of its own, which normally loses the space above and below it. */
+    val style = style.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))
+    val number = this.style.copy(fontSize = style.fontSize * NUMBER_SIZE)
 }
 
 @Composable
@@ -374,7 +393,7 @@ private fun DiffRow(diff: TextDiff, row: TextDiff.Row, numbers: Dp?, look: TextL
             val width = with(look.density) { look.paint.measureText("0").toDp() }
             Text(
                 side?.sign.orEmpty(),
-                Modifier.padding(horizontal = 6.dp).widthIn(min = width).alignByBaseline(),
+                Modifier.padding(start = 6.dp, end = 10.dp).widthIn(min = width).alignByBaseline(),
                 color = side?.text ?: Color.Unspecified,
                 fontWeight = FontWeight.Bold,
                 style = look.style,
@@ -402,17 +421,17 @@ private fun marked(
 /** The scheme of the app has no pair of colours for this. The usual red and green, in its tones. */
 private class DiffColors(val removed: Side, val added: Side) {
     /** [line] is behind the whole line and [mark] behind what changed in it. */
-    class Side(val sign: String, val line: Color, val mark: Color, val text: Color, val count: Int, @param:StringRes val spoken: Int)
+    class Side(val sign: String, val line: Color, val mark: Color, val text: Color, @param:StringRes val lines: Int, @param:StringRes val spoken: Int)
 
     companion object {
         private fun of(removed: List<Long>, added: List<Long>): DiffColors {
-            fun side(sign: String, colors: List<Long>, count: Int, spoken: Int): Side {
+            fun side(sign: String, colors: List<Long>, lines: Int, spoken: Int): Side {
                 val (line, mark, text) = colors.map { Color(it) }
-                return Side(sign, line, mark, text, count, spoken)
+                return Side(sign, line, mark, text, lines, spoken)
             }
             return DiffColors(
-                side("−", removed, R.plurals.compare_removed, R.string.compare_removed_line),
-                side("+", added, R.plurals.compare_added, R.string.compare_added_line),
+                side("−", removed, R.string.compare_removed_lines, R.string.compare_removed_line),
+                side("+", added, R.string.compare_added_lines, R.string.compare_added_line),
             )
         }
 
