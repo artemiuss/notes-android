@@ -8,24 +8,30 @@ import kotlin.test.assertTrue
 import kotlin.test.fail
 
 /**
- * Random runs against an engine. The system property `simulation.runs` is the number of seeds, starting from 1. With
- * `simulation.seed` only that one seed runs:
+ * Random runs against an engine. The system property `simulation.runs` is the number of seeds, starting from
+ * `simulation.start`, which is 1 by default. With `simulation.seed` only that one seed runs:
  *
  *     ./gradlew :sync-core:test --tests '*SimulationTest' -Psimulation.seed=17
  */
 class SimulationTest {
-    private val runs = System.getProperty("simulation.runs").orEmpty().ifEmpty { "300" }.toInt()
-    private val seeds = System.getProperty("simulation.seed").orEmpty().toIntOrNull()?.let { listOf(it) } ?: (1..runs).toList()
+    /** A wrong value must fail here. Otherwise a test of one seed would silently run others. */
+    private fun number(name: String, default: Int) = System.getProperty(name).orEmpty().ifEmpty { "$default" }.toInt()
+
+    private val runs = number("simulation.runs", 300)
+    private val seeds = System.getProperty("simulation.seed").orEmpty().ifEmpty { null }?.toInt()?.let { it..it }
+        ?: number("simulation.start", 1).let { it..Math.addExact(it, runs - 1) }
 
     @Test
     fun `sync keeps every promise in random runs`() {
-        val violations = violations(seeds, ::realEngine)
-        if (violations.isEmpty()) return
+        // In parts, because millions of results do not fit into the memory. The first part with a failure is enough.
+        val (part, violations) = seeds.asSequence().chunked(PART).map { it to violations(it, ::realEngine) }
+            .firstOrNull { (_, violations) -> violations.isNotEmpty() } ?: return
         val byInvariant = violations.entries.groupBy({ it.value.invariant }, { it.key })
         // A few examples of each kind are enough to work with, and shrinking takes time.
         val examples = byInvariant.values.flatMap { it.take(3) }.joinToString("\n\n") { report(it, ::realEngine) }
         val failed = byInvariant.mapValues { (_, seeds) -> "${seeds.size}, seeds ${seeds.take(20)}" }
-        fail("${violations.size} of ${seeds.size} runs failed: $failed\n\n$examples")
+        val again = byInvariant.values.joinToString("\n") { "./gradlew :sync-core:test --tests '*SimulationTest' -Psimulation.seed=${it.first()}" }
+        fail("${violations.size} of the runs ${part.first()} to ${part.last()} failed: $failed\nTo repeat it:\n$again\n\n$examples")
     }
 
     @Test
@@ -122,5 +128,6 @@ class SimulationTest {
 
     private companion object {
         const val NAIVE_RUNS = 200
+        const val PART = 50_000
     }
 }
