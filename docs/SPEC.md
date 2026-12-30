@@ -66,6 +66,10 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - a font for the note list, separate from the one for the text, and optional lines between the notes;
 - the size of the file, which can be switched off, and the full date and time of the last change in the list. A note that is synced, waits for the upload or is only on the phone has just an icon; other states are also written out.
 
+**Added in 0.4:**
+- a new folder in Google Drive from the choice of the folder, also in My Drive itself, see section 4;
+- a check for a new version on GitHub, by a button or, if switched on, once a day, see section 8.
+
 **Not included:** subfolders, attachments and images, Google Docs, automatic conflict merging, other cloud services.
 
 ## 4. Google Drive access
@@ -132,6 +136,18 @@ E2 needs `drive` access, so it uses a different project from E1. The script only
 
 The scripts did not check saves from the owner's own editor.
 
+### A new folder
+
+The choice of the folder can also create one, in the folder that is shown or in My Drive itself. The new folder is then opened, but only "Use this folder" connects it.
+
+- **Never two folders.** Like a new note (6.6), a folder gets its ID in advance. The account, the parent folder, the ID and the name are saved before the request. After a lost answer or a restart, the next attempt in the same place uses the same ID, for which Drive makes one folder at most: a 409 means that it is there. If the user has changed the name in the meantime, the folder that was made is offered first.
+- **Same name.** Drive would allow it. The app looks at the list right before the creation and offers to open the existing folder. Upper and lower case count as the same, as on Windows.
+- **Names** are cleaned like the names of notes, because Google Drive puts the folder on the computer as well.
+- **My Drive** is asked for its real ID, which is then used as the parent.
+- **Nothing happens by itself:** a request that was running when the app was stopped is not sent again until the user taps "Create". The app does not rename or delete folders, so one that is not needed has to be removed in Drive.
+
+`./gradlew :drive:realDriveCheck` checks this in the test folder: the creation, the second one with the same ID, the list, and the ID of My Drive, which it only reads. This part has not run against the real Drive yet.
+
 ### Google Cloud projects
 
 - **E1:** a separate External project in Testing mode. Authorization expires after 7 days there, which does not matter for a test.
@@ -155,9 +171,10 @@ For Android these are two apps. They can be installed side by side, each with it
 |---|---|---|
 | `sync-core` | sync decisions and the order in which they are carried out | not needed |
 | `drive` | Drive REST API v3 requests | not needed |
+| `updates` | asks GitHub for the latest release | not needed |
 | `app` | UI, database, files, sign-in, background work | needed |
 
-`app` connects the other two modules; `sync-core` depends on neither of them.
+`app` connects the other modules; `sync-core` depends on none of them. `updates` depends on none of them either, so the code that talks to GitHub cannot see the notes, the account or the token for Drive.
 
 ```mermaid
 flowchart LR
@@ -167,7 +184,11 @@ flowchart LR
         drive["drive<br/>Drive REST API requests"]
         app --> core
         app --> drive
+        updates["updates<br/>new versions"]
+        app --> updates
     end
+    github["GitHub API"]
+    updates -->|"only if the user wants it"| github
     folder[("Google Drive folder<br/>.md and .txt files")]
     subgraph pc["Computer"]
         desktop["Google Drive<br/>for Windows"]
@@ -343,7 +364,16 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 
 ## 8. Privacy
 
-Data moves only between the phone and Google Drive. There is no server of our own, no analytics and no advertising. A tap on a link hands its address to the browser or the e-mail app. The [privacy policy](https://artemiuss.github.io/notes-android/privacy.html) says this for users. Texts, note names and tokens are never written to the system log.
+Notes move only between the phone and Google Drive. The only other request goes to GitHub, and only if the user checks for a new version. There is no server of our own, no analytics and no advertising. A tap on a link hands its address to the browser or the e-mail app. The [privacy policy](https://artemiuss.github.io/notes-android/privacy.html) says this for users. Texts, note names and tokens are never written to the system log.
+
+### New versions
+
+"Check for a new version" asks `https://api.github.com/repos/artemiuss/notes-android/releases/latest`. "Check once a day" does the same when the app is opened, at most once in 24 hours; without a connection it tries again the next time. It is off by default, and it does not run in the background.
+
+- **What GitHub gets:** the IP address, the fixed user agent `notes-android` and nothing about the installed version, the phone or the user. The versions are compared on the phone. There are no cookies, no redirects and no account.
+- **What the app takes from the answer:** only the tag. It must be `v` and a version, and the address of the release page is made from it. Numbers are compared as numbers, a pre-release is not offered, and any other answer is reported as unexpected.
+- **What happens then:** the app shows the version and a button that opens the page in the browser. It downloads and installs nothing. After the daily check, the list shows the version until the user taps one of the two buttons, and not again for this version.
+- **The personal build** has another app ID, so a release cannot update it. It says so and never asks GitHub.
 
 ## 9. Testing
 
@@ -387,8 +417,9 @@ Stage 6 needs the app's own name and icon, a license, a privacy policy and a dev
 ## Sources
 
 - [Drive: scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), [files](https://developers.google.com/workspace/drive/api/reference/rest/v3/files), [files.list](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/list), [files.update](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/update)
-- [Drive: uploads and pre-generated IDs](https://developers.google.com/workspace/drive/api/guides/manage-uploads), [trash](https://developers.google.com/workspace/drive/api/guides/delete), [revisions](https://developers.google.com/workspace/drive/api/guides/change-overview), [downloading revisions](https://developers.google.com/workspace/drive/api/guides/manage-downloads)
+- [Drive: uploads and pre-generated IDs](https://developers.google.com/workspace/drive/api/guides/manage-uploads), [trash](https://developers.google.com/workspace/drive/api/guides/delete), [pre-generated IDs for folders](https://developers.google.com/workspace/drive/api/guides/create-file), [revisions](https://developers.google.com/workspace/drive/api/guides/change-overview), [downloading revisions](https://developers.google.com/workspace/drive/api/guides/manage-downloads)
 - [Google Picker for Android and desktop](https://developers.google.com/workspace/drive/picker/guides/desktop-mobile-picker)
 - [Authorization on Android](https://developer.android.com/identity/authorization), [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work)
 - [Personal mode and Testing](https://support.google.com/cloud/answer/15549945), [verification requirements](https://support.google.com/cloud/answer/13464321), [security assessment](https://support.google.com/cloud/answer/13465431)
+- [GitHub: latest release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release), [rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 - [Google Play: targetSdk](https://support.google.com/googleplay/android-developer/answer/11926878), [closed testing](https://support.google.com/googleplay/android-developer/answer/14151465)

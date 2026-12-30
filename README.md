@@ -9,11 +9,11 @@
 1. Download the `.apk` file from the [latest release](https://github.com/artemiuss/notes-android/releases/latest). Android 8 or newer is needed.
 2. Open the file. Android asks whether your browser or file manager may install unknown apps. Allow it; you can take the permission back afterwards.
 3. Start writing. Without Google Drive, the app is a local notepad.
-4. To sync, tap **Connect Google Drive** and choose a folder. The app cannot create one, so make it in Google Drive first. Notes from the phone are uploaded to it, and the `.md` and `.txt` files in it are downloaded.
+4. To sync, tap **Connect Google Drive** and choose a folder, or create one with **New folder**. Notes from the phone are uploaded to it, and the `.md` and `.txt` files in it are downloaded.
 
 > [!IMPORTANT]
 > **Google warns that it has not verified this app.** That is true: no verification has been requested. To go on, choose **Go to Notes (unsafe)** and then **Continue**.
-> - **The app asks for access to your whole Drive.** Google's narrower permission does not show files that you add from a computer ([tested](docs/SPEC.md#experiment-e1-is-drivefile-enough)). The app lists your folders so that you can choose one, and then works only with the notes in that folder. The code is open, so this can be checked.
+> - **The app asks for access to your whole Drive.** Google's narrower permission does not show files that you add from a computer ([tested](docs/SPEC.md#experiment-e1-is-drivefile-enough)). The app lists your folders so that you can choose one, creates a folder only when you ask for it, and then works only with the notes in the chosen folder. The code is open, so this can be checked.
 > - **At most 100 people can connect Drive.** This is [Google's limit](https://support.google.com/cloud/answer/15549945) for the whole life of an unverified project. After that, new users can use the app only without Drive.
 >
 > If you do not want to give this access, do not connect Drive. See also the [privacy policy](https://artemiuss.github.io/notes-android/privacy.html).
@@ -21,7 +21,7 @@
 > [!WARNING]
 > **Uninstalling the app deletes everything that it keeps on the phone:** the notes, the trash and the previous versions. What is in your Drive folder stays there. Notes that are not in Drive are gone, and Android does not back them up or move them to a new phone. The app is young, so keep a backup of your notes in any case.
 
-**Updates:** add `https://github.com/artemiuss/notes-android` to [Obtainium](https://github.com/ImranR98/Obtainium), or install a newer APK over the old one, without uninstalling the app. Your notes and settings stay.
+**Updates:** add `https://github.com/artemiuss/notes-android` to [Obtainium](https://github.com/ImranR98/Obtainium), or install a newer APK over the old one, without uninstalling the app. Your notes and settings stay. **Check for a new version** in the settings asks GitHub and opens the release page; it installs nothing. The app can also check once a day, which is off by default.
 
 **Is the APK genuine?** `apksigner verify --print-certs <file>`, from the Android SDK, must show this SHA-256 digest of the certificate:
 
@@ -36,7 +36,7 @@ cae6ead29fefca19df323e2e8f92cbfc3dd50bac8dc6cfca36f7ce7f514bdf9b
 - **Your notes stay ordinary files.** Each note is a `.md` or `.txt` file in a Drive folder. Edit it on the phone, or on a computer with any editor.
 - **Sync must never lose text.** If a note changed in two places, both versions are kept. Deleted notes go to a trash, not into the void.
 - **It works offline.** Notes live on the phone. They sync when you open the app, after an edit, and about every 15 minutes in the background.
-- **No server, ads or analytics.** Data moves only between the phone and Google Drive.
+- **No server, ads or analytics.** Your notes move only between the phone and Google Drive. Only if you check for a new version, the app also asks GitHub, and that request has nothing about you or your notes in it.
 
 ## Features
 
@@ -100,6 +100,7 @@ This is a simplified view. The full decision table and the known limits are in t
 | [`docs/SPEC.md`](docs/SPEC.md) | what the app does and how sync works |
 | [`sync-core/`](sync-core) | notes and sync logic in plain Kotlin, with the simulation |
 | [`drive/`](drive) | Google Drive client |
+| [`updates/`](updates) | the question to GitHub for a new version, separate from the Drive client |
 | [`app/`](app) | the Android app: storage, Google sign-in, background sync and screens |
 | [`docs/releases/`](docs/releases) | release notes and the checklist for a release |
 | [`docs/google-cloud-setup.md`](docs/google-cloud-setup.md) | the Google Cloud project of the public app |
