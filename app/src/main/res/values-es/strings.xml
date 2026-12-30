@@ -125,8 +125,8 @@
     <string name="removals_explanation">Siguen en este teléfono. ¿Se han eliminado a propósito?</string>
     <string name="remove_from_phone">Sí, mover a la papelera</string>
     <string name="keep_and_upload">No, volver a subir</string>
-    <string name="event_uploaded">Subida</string>
-    <string name="event_downloaded">Descargada</string>
+    <string name="event_uploaded">Subida a Drive</string>
+    <string name="event_downloaded">Descargada de Drive</string>
     <string name="event_created">Creada en Drive</string>
     <string name="event_trashed">Movida a la papelera de Drive</string>
     <string name="event_removed">Movida a la papelera de este teléfono</string>
@@ -174,8 +174,8 @@
     <string name="font_size_value">%1$d sp</string>
     <string name="font_sample">- [ ] Regar las plantas</string>
     <string name="lists">Listas</string>
-    <string name="density_comfortable">Amplia</string>
-    <string name="density_compact">Compacta, más notas en la pantalla</string>
+    <string name="density_comfortable">Vista amplia</string>
+    <string name="density_compact">Vista compacta, más notas en la pantalla</string>
     <string name="show_previews">Mostrar el principio del texto</string>
     <string name="about">Acerca de</string>
     <string name="licenses">Licencias</string>

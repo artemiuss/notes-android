@@ -125,8 +125,8 @@
     <string name="removals_explanation">Ze staan nog op deze telefoon. Zijn ze met opzet verwijderd?</string>
     <string name="remove_from_phone">Ja, naar de prullenbak</string>
     <string name="keep_and_upload">Nee, opnieuw uploaden</string>
-    <string name="event_uploaded">Geüpload</string>
-    <string name="event_downloaded">Gedownload</string>
+    <string name="event_uploaded">Geüpload naar Drive</string>
+    <string name="event_downloaded">Gedownload uit Drive</string>
     <string name="event_created">Gemaakt in Drive</string>
     <string name="event_trashed">In Drive naar de prullenbak verplaatst</string>
     <string name="event_removed">Op deze telefoon naar de prullenbak verplaatst</string>
@@ -344,7 +344,7 @@
     <string name="save_question_new">Als je niet opslaat, gaat de nieuwe notitie naar de prullenbak, waar die 30 dagen blijft staan.</string>
     <string name="message_discarded">De wijzigingen zijn niet opgeslagen</string>
     <string name="reason_discarded">Niet opgeslagen bij het sluiten van de notitie</string>
-    <string name="confirm_changes">Vragen voor het sluiten van een gewijzigde notitie</string>
+    <string name="confirm_changes">Vragen vóór het sluiten van een gewijzigde notitie</string>
     <string name="confirm_changes_explanation">Niet nadat je op ‘Opslaan’ hebt getikt. De tekst wordt tijdens het typen ook automatisch opgeslagen, dus er gaat niets verloren als de app stopt.</string>
     <string name="separators">Lijnen tussen notities</string>
     <string name="sign_in_other_account">De map met je notities hoort bij een ander account. Kies dat account of log eerst uit bij de instellingen.</string>

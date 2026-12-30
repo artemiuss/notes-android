@@ -125,8 +125,8 @@
     <string name="removals_explanation">Auf diesem Smartphone sind sie noch vorhanden. Wurden sie absichtlich gelöscht?</string>
     <string name="remove_from_phone">Ja, in den Papierkorb</string>
     <string name="keep_and_upload">Nein, erneut hochladen</string>
-    <string name="event_uploaded">Hochgeladen</string>
-    <string name="event_downloaded">Heruntergeladen</string>
+    <string name="event_uploaded">In Drive hochgeladen</string>
+    <string name="event_downloaded">Aus Drive heruntergeladen</string>
     <string name="event_created">In Drive erstellt</string>
     <string name="event_trashed">In Drive in den Papierkorb verschoben</string>
     <string name="event_removed">Auf diesem Smartphone in den Papierkorb verschoben</string>
@@ -347,7 +347,7 @@
     <string name="confirm_changes">Vor dem Schließen einer geänderten Notiz fragen</string>
     <string name="confirm_changes_explanation">Nicht nach dem Tippen auf „Speichern“. Der Text wird beim Schreiben auch automatisch gespeichert, damit nichts verloren geht, wenn die App beendet wird.</string>
     <string name="separators">Linien zwischen Notizen</string>
-    <string name="sign_in_other_account">Der Ordner mit deinen Notizen gehört zu einem anderen Konto. Wähle jenes Konto aus oder melde dich zuerst in den Einstellungen ab.</string>
+    <string name="sign_in_other_account">Der Ordner mit deinen Notizen gehört zu einem anderen Konto. Wähle das andere Konto aus oder melde dich zuerst in den Einstellungen ab.</string>
     <string name="sign_in_not_available">Google erlaubt die Anmeldung auf diesem Smartphone oder für diese Version der App nicht. Dafür sind die Google Play-Dienste nötig. Deine Notizen bleiben auf dem Smartphone.</string>
     <string name="message_setting_failed">Die Einstellung konnte nicht gespeichert werden. Ist der Speicher des Smartphones voll?</string>
 </resources>

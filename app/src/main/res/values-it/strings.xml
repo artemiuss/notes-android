@@ -125,8 +125,8 @@
     <string name="removals_explanation">Sono ancora su questo telefono. Sono state eliminate di proposito?</string>
     <string name="remove_from_phone">Sì, sposta nel cestino</string>
     <string name="keep_and_upload">No, carica di nuovo</string>
-    <string name="event_uploaded">Caricata</string>
-    <string name="event_downloaded">Scaricata</string>
+    <string name="event_uploaded">Caricata in Drive</string>
+    <string name="event_downloaded">Scaricata da Drive</string>
     <string name="event_created">Creata in Drive</string>
     <string name="event_trashed">Spostata nel cestino di Drive</string>
     <string name="event_removed">Spostata nel cestino di questo telefono</string>
@@ -174,8 +174,8 @@
     <string name="font_size_value">%1$d sp</string>
     <string name="font_sample">- [ ] Annaffiare le piante</string>
     <string name="lists">Elenchi</string>
-    <string name="density_comfortable">Comoda</string>
-    <string name="density_compact">Compatta, più note sullo schermo</string>
+    <string name="density_comfortable">Vista comoda</string>
+    <string name="density_compact">Vista compatta, più note sullo schermo</string>
     <string name="show_previews">Mostra l’inizio del testo</string>
     <string name="about">Informazioni</string>
     <string name="licenses">Licenze</string>

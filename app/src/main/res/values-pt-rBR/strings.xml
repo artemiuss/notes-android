@@ -174,8 +174,8 @@
     <string name="font_size_value">%1$d sp</string>
     <string name="font_sample">- [ ] Regar as plantas</string>
     <string name="lists">Listas</string>
-    <string name="density_comfortable">Confortável</string>
-    <string name="density_compact">Compacta, mais notas na tela</string>
+    <string name="density_comfortable">Lista confortável</string>
+    <string name="density_compact">Lista compacta, mais notas na tela</string>
     <string name="show_previews">Mostrar o início do texto</string>
     <string name="about">Sobre</string>
     <string name="licenses">Licenças</string>

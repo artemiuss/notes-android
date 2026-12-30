@@ -174,8 +174,8 @@
     <string name="font_size_value">%1$d sp</string>
     <string name="font_sample">- [ ] Arroser les plantes</string>
     <string name="lists">Listes</string>
-    <string name="density_comfortable">Aérée</string>
-    <string name="density_compact">Compacte, plus de notes à l’écran</string>
+    <string name="density_comfortable">Affichage aéré</string>
+    <string name="density_compact">Affichage compact, plus de notes à l’écran</string>
     <string name="show_previews">Afficher le début du texte</string>
     <string name="about">À propos</string>
     <string name="licenses">Licences</string>
