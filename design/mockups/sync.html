@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sync (design mockup)</title>
+<link rel="stylesheet" href="mockups.css">
+<body>
+<div class="device"><div class="phone light">
+  <div class="status-bar">14:21<span><svg class="icon"><use href="#wifi"/></svg><svg class="icon"><use href="#battery"/></svg></span></div>
+
+  <header class="app-bar">
+    <span class="icon-button" aria-label="Back"><svg class="icon"><use href="#back"/></svg></span>
+    <h1>Sync</h1>
+  </header>
+
+  <main class="content">
+    <section class="card last-run">
+      <svg class="icon"><use href="#done"/></svg>
+      <div><h3>Last sync 14:19</h3><p>1 note uploaded</p></div>
+      <span class="button tonal"><svg class="icon"><use href="#sync"/></svg>Sync now</span>
+    </section>
+
+    <h2>Needs attention</h2>
+    <section class="card">
+      <div class="state missing"><svg class="icon small"><use href="#missing"/></svg>Not in Drive</div>
+      <h3>Window measurements.txt</h3>
+      <p>The file was permanently deleted, or the app lost access to it. The note is still on this phone.</p>
+      <div class="actions">
+        <span class="button">Delete from phone</span>
+        <span class="button filled">Upload to Drive again</span>
+      </div>
+    </section>
+    <section class="card link">
+      <div>
+        <div class="state conflict"><svg class="icon small"><use href="#conflict"/></svg>Conflict: phone version</div>
+        <h3>Packing list (conflict, Pixel 8, 2026-12-29 <span class="nowrap">14-03).md</span></h3>
+      </div>
+      <svg class="icon"><use href="#open"/></svg>
+    </section>
+
+    <h2>Activity</h2>
+    <ul class="log">
+      <li><svg class="icon"><use href="#uploaded"/></svg><div><strong>Uploaded</strong><span>Lentil soup.md</span></div><time>14:19</time></li>
+      <li><svg class="icon"><use href="#uploaded"/></svg><div><strong>Uploaded</strong><span>Packing list (conflict, Pixel 8, 2026-12-29 <span class="nowrap">14-03).md</span></span></div><time>14:03</time></li>
+      <li><svg class="icon"><use href="#conflict"/></svg><div><strong>Conflict, both versions kept</strong><span>Packing list.md</span></div><time>14:03</time></li>
+      <li><svg class="icon"><use href="#downloaded"/></svg><div><strong>Downloaded</strong><span>Book list.md</span></div><time>14:03</time></li>
+      <li><svg class="icon"><use href="#offline"/></svg><div><strong>No connection</strong><span>Changes stay on the phone</span></div><time>13:55</time></li>
+    </ul>
+  </main>
+
+  <div class="nav-pill"></div>
+</div></div>
+<script src="icons.js"></script>
+</body>
+</html>

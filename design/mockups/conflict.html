@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Conflict in the note list (design mockup)</title>
+<link rel="stylesheet" href="mockups.css">
+<body>
+<div class="device"><div class="phone dark">
+  <div class="status-bar">14:04<span><svg class="icon"><use href="#wifi"/></svg><svg class="icon"><use href="#battery"/></svg></span></div>
+
+  <header class="app-bar">
+    <h1>Notes</h1>
+    <span class="icon-button" aria-label="Search"><svg class="icon"><use href="#search"/></svg></span>
+    <span class="icon-button" aria-label="Sync"><svg class="icon"><use href="#sync"/></svg><b class="badge">3</b></span>
+    <span class="icon-button" aria-label="More options"><svg class="icon"><use href="#more"/></svg></span>
+  </header>
+  <div class="sort-bar">
+    <span class="text-button">Name<svg class="icon"><use href="#up"/></svg></span>
+    <span>Last sync 14:03</span>
+  </div>
+
+  <ul>
+    <li class="note">
+      <div class="note-head"><span class="note-name">Book list.md</span><time>11:26</time></div>
+      <p class="preview">To read next: a history of maps, a book about octopuses, short stories</p>
+      <div class="state"><svg class="icon small"><use href="#synced"/></svg>Synced</div>
+    </li>
+    <li class="note">
+      <div class="note-head"><span class="note-name">Garden plan.md</span><time>15 Dec</time></div>
+      <p class="preview">Tomatoes by the south wall, beans behind them, herbs in pots</p>
+      <div class="state"><svg class="icon small"><use href="#synced"/></svg>Synced</div>
+    </li>
+    <li class="note">
+      <div class="note-head"><span class="note-name">Lentil soup.md</span><time>Yesterday</time></div>
+      <p class="preview">Serves 4, about 40 minutes. ## Ingredients - 250 g red lentils</p>
+      <div class="state"><svg class="icon small"><use href="#synced"/></svg>Synced</div>
+    </li>
+    <li class="note">
+      <div class="note-head"><span class="note-name">Packing list.md</span><time>13:47</time></div>
+      <p class="preview">Three days, hand luggage only. - [ ] Passport - [ ] Rain jacket</p>
+      <div class="state conflict"><svg class="icon small"><use href="#conflict"/></svg>Conflict: Drive version</div>
+    </li>
+    <li class="note">
+      <div class="note-head"><span class="note-name">Packing list (conflict, Pixel 8, 2026-12-29 <span class="nowrap">14-03).md</span></span><time>14:03</time></div>
+      <p class="preview">Four days, one suitcase. - [ ] Passport - [ ] Swimwear - [ ] Sun cream</p>
+      <div class="state conflict"><svg class="icon small"><use href="#conflict"/></svg>Conflict: phone version</div>
+    </li>
+    <li class="note">
+      <div class="note-head"><span class="note-name">Sourdough schedule.md</span><time>22 Dec</time></div>
+      <p class="preview">Friday evening: feed the starter. Saturday 9:00: mix the dough</p>
+      <div class="state"><svg class="icon small"><use href="#synced"/></svg>Synced</div>
+    </li>
+    <li class="note">
+      <div class="note-head"><span class="note-name">Window measurements.txt</span><time>27 Dec</time></div>
+      <p class="preview">Kitchen 120 x 90 cm, bedroom 140 x 120 cm, hall 60 x 90 cm</p>
+      <div class="state missing"><svg class="icon small"><use href="#missing"/></svg>Not in Drive</div>
+    </li>
+  </ul>
+
+  <span class="fab" aria-label="New note"><svg class="icon"><use href="#add"/></svg></span>
+  <div class="nav-pill"></div>
+</div></div>
+<script src="icons.js"></script>
+</body>
+</html>

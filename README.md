@@ -1,10 +1,55 @@
 # notes-android
 
-Android notes app: ordinary `.md` and `.txt` files in a Google Drive folder, offline work, and sync that does not lose text.
+**Plain Markdown notes on Android, synced with a folder in your Google Drive.**
 
-`notes-android` is a working name.
+![Design mockup: note list, editor, sync screen and a conflict where both versions are kept](docs/images/overview.png)
 
-**Status:** the specification is approved and the Google Drive experiments (stage 0) are being prepared. There is no app code yet.
+> [!NOTE]
+> **There is nothing to install yet.** The specification is approved and the app is not written. The images are design mockups, not screenshots. `notes-android` is a working name.
 
-- [Specification](docs/SPEC.md)
-- [Google Drive experiments](experiments/README.md)
+## The idea
+
+- **Your notes stay ordinary files.** Each note is a `.md` or `.txt` file in a Drive folder. Edit it on the phone, or on a computer with any editor.
+- **Sync must never lose text.** If a note changed in two places, both versions are kept. Deleted notes go to a trash, not into the void.
+- **It works offline.** Notes live on the phone and sync when there is a network.
+- **No server, ads or analytics.** Data moves only between the phone and Google Drive.
+
+## How sync stays safe
+
+- A change is detected by comparing the content of the file, never by comparing clocks.
+- A missing file is not treated as a deleted one. The app looks for explicit evidence first.
+- An incomplete answer from Drive stops the run instead of leading to a wrong decision.
+- Before any overwrite, the app checks that the file is still the version it expects.
+
+The full decision table and the known limits are in the [specification](docs/SPEC.md#6-sync).
+
+## Mockups
+
+| Conflict | Sync | Editor | Trash |
+|---|---|---|---|
+| ![Design mockup: the Drive version and the phone version of a conflicting note in the note list](docs/images/mockup-conflict.png) | ![Design mockup: sync screen with the last run, a note that is not in Drive, a conflict and the activity log](docs/images/mockup-sync.png) | ![Design mockup: editor in the dark theme showing a recipe as plain Markdown text](docs/images/mockup-editor.png) | ![Design mockup: app trash with the reason, days left and a Restore button for each note](docs/images/mockup-trash.png) |
+
+The sources are in [`design/mockups`](design/mockups).
+
+## Progress
+
+- [x] Specification
+- [ ] **Experiments with the real Google Drive** ← now
+- [ ] Sync engine, tested against a simulated Drive with failures
+- [ ] Drive client
+- [ ] Android app
+- [ ] Two weeks of use on a copy of real notes
+- [ ] Independent review
+- [ ] Google Play, decided separately
+
+## Repository
+
+| Path | Contents |
+|---|---|
+| [`docs/SPEC.md`](docs/SPEC.md) | what the app does and how sync works |
+| [`experiments/`](experiments/README.md) | scripts that check how Google Drive really behaves |
+| [`design/mockups/`](design/mockups) | HTML sources of the mockups |
+
+## Credits
+
+The idea was inspired by [Filenotes](https://github.com/sbs20/filenotes-android) by sbs20. This project shares no code with it. The mockups use the Roboto font, licensed under [Apache 2.0](design/mockups/fonts/LICENSE-Apache-2.0.txt).

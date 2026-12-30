@@ -1,0 +1,231 @@
+/*
+ * Shared stylesheet of the design mockups. 1 CSS px = 1 dp, font sizes in px = sp.
+ *
+ * Colours: Material 3 roles, "tonal spot" scheme generated from the seed #2F6B5E.
+ * The names match androidx.compose.material3.ColorScheme (--surface-container = surfaceContainer).
+ *
+ * Fonts: Roboto 2.137 by Google, Apache License 2.0, see fonts/LICENSE-Apache-2.0.txt.
+ */
+
+@font-face { font-family: Roboto; font-weight: 400; src: url("fonts/Roboto-Regular.woff2") format("woff2"); }
+@font-face { font-family: Roboto; font-weight: 500; src: url("fonts/Roboto-Medium.woff2") format("woff2"); }
+
+.light {
+  --primary: #076b5b;
+  --on-primary: #ffffff;
+  --primary-container: #a0f2dd;
+  --on-primary-container: #005144;
+  --secondary: #4b635c;
+  --secondary-container: #cde8df;
+  --on-secondary-container: #334b45;
+  --tertiary: #436278;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #c8e6ff;
+  --on-tertiary-container: #2a4a5f;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --surface: #f5fbf7;
+  --on-surface: #171d1b;
+  --on-surface-variant: #3f4946;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eff5f1;
+  --surface-container: #e9efec;
+  --surface-container-high: #e3eae6;
+  --surface-container-highest: #dee4e0;
+  --outline: #6f7976;
+  --outline-variant: #bfc9c4;
+  --inverse-surface: #2b3230;
+}
+
+.dark {
+  --primary: #84d6c2;
+  --on-primary: #00382e;
+  --primary-container: #005144;
+  --on-primary-container: #a0f2dd;
+  --secondary: #b1ccc4;
+  --secondary-container: #334b45;
+  --on-secondary-container: #cde8df;
+  --tertiary: #aacbe4;
+  --on-tertiary: #113348;
+  --tertiary-container: #2a4a5f;
+  --on-tertiary-container: #c8e6ff;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --surface: #0e1513;
+  --on-surface: #dee4e0;
+  --on-surface-variant: #bfc9c4;
+  --surface-container-lowest: #090f0e;
+  --surface-container-low: #171d1b;
+  --surface-container: #1b211f;
+  --surface-container-high: #252b29;
+  --surface-container-highest: #303634;
+  --outline: #89938f;
+  --outline-variant: #3f4946;
+  --inverse-surface: #dee4e0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: transparent; }
+
+body { font: 400 14px/20px Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+
+ul { list-style: none; }
+
+.nowrap { white-space: nowrap; }
+
+/* --- Icons: drawn in icons.js, stroked with the current text colour --- */
+
+.icon {
+  flex: none; width: 24px; height: 24px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.icon.small { width: 16px; height: 16px; stroke-width: 2.2; }
+
+/* --- Phone frame: visible on both light and dark pages --- */
+
+.device {
+  width: 448px; height: 951px; padding: 8px;
+}
+.phone {
+  position: relative; width: 432px; height: 935px; overflow: hidden;
+  border: 10px solid #2a302e; border-radius: 52px; outline: 1.5px solid #8b9490; outline-offset: -1px;
+  background: var(--surface); color: var(--on-surface);
+  display: flex; flex-direction: column;
+}
+.status-bar {
+  flex: none; height: 40px; padding: 4px 26px 0; display: flex; align-items: center; justify-content: space-between;
+  font-size: 14px; font-weight: 500;
+}
+.status-bar::before {
+  content: ""; position: absolute; left: 50%; top: 13px; width: 18px; height: 18px; margin-left: -9px;
+  border-radius: 50%; background: #0b0e0d;
+}
+.status-bar span { display: flex; gap: 6px; }
+.status-bar .icon { width: 17px; height: 17px; }
+.nav-pill {
+  position: absolute; left: 50%; bottom: 8px; width: 108px; height: 4px; margin-left: -54px;
+  border-radius: 2px; background: var(--on-surface);
+}
+
+/* --- Top app bar --- */
+
+.app-bar { flex: none; height: 64px; padding: 0 4px; display: flex; align-items: center; }
+.app-bar h1 { flex: 1; min-width: 0; padding-left: 12px; font-size: 22px; line-height: 28px; font-weight: 400; }
+.app-bar .icon-button + h1, .app-bar .icon-button + .note-title { padding-left: 4px; }
+.icon-button {
+  position: relative; flex: none; width: 48px; height: 48px; display: grid; place-items: center;
+  color: var(--on-surface-variant);
+}
+.badge {
+  position: absolute; top: 6px; right: 5px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px;
+  background: var(--error); color: var(--on-error); font-size: 11px; line-height: 16px; font-weight: 500; text-align: center;
+}
+
+/* --- Note list --- */
+
+.sort-bar {
+  flex: none; height: 48px; padding: 0 16px 0 4px; display: flex; align-items: center; justify-content: space-between;
+  color: var(--on-surface-variant); font-size: 12px; line-height: 16px;
+}
+.text-button {
+  height: 48px; padding: 0 12px; display: flex; align-items: center; gap: 8px;
+  color: var(--primary); font-size: 14px; font-weight: 500; letter-spacing: .1px;
+}
+.text-button .icon { width: 18px; height: 18px; }
+
+.note { padding: 11px 16px 12px; border-bottom: 1px solid var(--outline-variant); }
+.note:last-child { border-bottom: 0; }
+.note-head { display: flex; align-items: baseline; gap: 16px; }
+.note-name { flex: 1; min-width: 0; font-size: 16px; line-height: 24px; font-weight: 500; overflow-wrap: anywhere; }
+.note time, .log time { flex: none; color: var(--on-surface-variant); font-size: 12px; line-height: 16px; }
+.preview {
+  color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Sync state: always an icon plus words. States that need the user get a filled chip. */
+.state {
+  width: fit-content; height: 24px; margin-top: 3px; display: flex; align-items: center; gap: 6px;
+  color: var(--on-surface-variant); font-size: 12px; line-height: 16px;
+}
+.state.conflict, .state.missing { padding: 0 10px 0 8px; margin-top: 5px; border-radius: 8px; font-weight: 500; }
+.state.conflict { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.state.missing { background: var(--error-container); color: var(--on-error-container); }
+
+.fab {
+  position: absolute; right: 16px; bottom: 36px; width: 56px; height: 56px; border-radius: 16px;
+  display: grid; place-items: center; background: var(--primary-container); color: var(--on-primary-container);
+  box-shadow: 0 1px 3px rgb(0 0 0 / .3), 0 4px 8px 3px rgb(0 0 0 / .15);
+}
+
+/* --- Editor --- */
+
+.note-title { flex: 1; min-width: 0; }
+.note-title h1 { padding: 0; font-size: 18px; line-height: 24px; font-weight: 500; }
+.note-title .state { height: 18px; margin: 0; }
+.editor {
+  flex: 1; padding: 12px 16px; font: 400 14px/23px "Droid Sans Mono", "DejaVu Sans Mono", monospace;
+  white-space: pre-wrap; overflow-wrap: break-word;
+}
+.caret { display: inline-block; width: 2px; height: 19px; margin-left: 1px; vertical-align: -4px; background: var(--primary); }
+
+/* --- Sync and trash --- */
+
+.content { flex: 1; padding: 4px 16px 0; }
+.content h2 {
+  margin: 18px 0 8px; color: var(--primary); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .1px;
+}
+.card { padding: 16px; border-radius: 12px; background: var(--surface-container); }
+.card + .card { margin-top: 8px; }
+.card h3 { font-size: 16px; line-height: 24px; font-weight: 500; }
+.card p { color: var(--on-surface-variant); }
+.last-run { display: flex; align-items: center; gap: 16px; }
+.last-run div { flex: 1; }
+.last-run > .icon { color: var(--primary); }
+.card .state { margin: 0 0 8px; }
+.card.link { display: flex; align-items: center; gap: 12px; padding-right: 12px; }
+.card.link div { flex: 1; min-width: 0; }
+.card.link .icon:last-child { color: var(--on-surface-variant); }
+
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+/* The button is 40 dp high, the margin completes the 48 dp touch target. */
+.button {
+  flex: none; height: 40px; margin: 4px 0; padding: 0 16px; border-radius: 20px;
+  display: flex; align-items: center; gap: 8px;
+  color: var(--primary); font-size: 14px; font-weight: 500; letter-spacing: .1px; white-space: nowrap;
+}
+.button .icon { width: 18px; height: 18px; }
+.button.filled { background-color: var(--primary); color: var(--on-primary); }
+.button.tonal { background-color: var(--secondary-container); color: var(--on-secondary-container); }
+
+.log li { display: flex; align-items: flex-start; gap: 16px; padding: 7px 0; }
+.log .icon { width: 20px; height: 20px; margin: 2px; color: var(--on-surface-variant); }
+.log div { flex: 1; min-width: 0; }
+.log strong { display: block; font-weight: 500; }
+.log span { color: var(--on-surface-variant); overflow-wrap: anywhere; }
+.log time { line-height: 20px; }
+
+.hint { padding: 0 16px 12px; color: var(--on-surface-variant); }
+.trash li { min-height: 88px; padding: 12px 16px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--outline-variant); }
+.trash li:last-child { border-bottom: 0; }
+.trash div { flex: 1; min-width: 0; }
+.trash .note-name { display: block; }
+.trash p { color: var(--on-surface-variant); }
+
+/* --- Overview image --- */
+
+.overview {
+  width: 1200px; height: 712px; padding: 40px 38px 0; border-radius: 28px; background: #c3d9d1; color: #171d1b;
+}
+.overview ul { display: flex; justify-content: space-between; }
+.overview li { width: 269px; text-align: center; font-size: 16px; line-height: 24px; font-weight: 500; }
+.overview .shot { width: 269px; height: 571px; margin-bottom: 10px; }
+.overview iframe { width: 448px; height: 951px; border: 0; transform: scale(.6); transform-origin: 0 0; }
+.overview .caption {
+  width: fit-content; margin: 12px auto 0; padding: 4px 14px; border: 1px solid #3f4946; border-radius: 8px;
+  color: #2b3230; font-size: 14px; line-height: 20px; font-weight: 500;
+}
