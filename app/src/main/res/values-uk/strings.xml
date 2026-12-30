@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Нотатки</string>
+    <string name="back">Назад</string>
+    <string name="cancel">Скасувати</string>
+    <string name="clear">Очистити</string>
+    <string name="connect">Підключити Google Диск</string>
+    <string name="connect_short">Підключити</string>
+    <string name="choose_folder">Вибрати папку</string>
+    <string name="decide">Вирішити</string>
+    <string name="delete">Видалити</string>
+    <string name="got_it">Зрозуміло</string>
+    <string name="more_options">Інші опції</string>
+    <string name="name">Назва</string>
+    <string name="open">Відкрити</string>
+    <string name="previous_versions">Попередні версії</string>
+    <string name="rename">Перейменувати</string>
+    <string name="restore">Відновити</string>
+    <string name="sort_selected">Вибрано</string>
+    <string name="sign_in">Увійти</string>
+    <string name="sign_out">Вийти</string>
+    <string name="sync">Синхронізація</string>
+    <string name="syncing">Синхронізація…</string>
+    <string name="trash">Кошик</string>
+    <string name="try_again">Спробувати ще раз</string>
+    <string name="undo">Скасувати</string>
+    <string name="yesterday">Учора</string>
+    <string name="last_sync">Остання синхронізація: %1$s</string>
+    <string name="note_text">Текст нотатки</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Переміщено в кошик</string>
+    <string name="message_connect_first">Щоб синхронізувати нотатки, підключіть Google Диск</string>
+    <string name="message_failed">Не вдалося. Нічого не змінено.</string>
+    <string name="message_folder">Підключено папку «%1$s»</string>
+    <string name="message_restored">Відновлено як «%1$s»</string>
+    <string name="message_signed_out">Ви вийшли з облікового запису</string>
+    <string name="message_settings_lost">Налаштування були пошкоджені, тому їх скинуто до стандартних. Закріплення зникли, нотатки не постраждали.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Конфлікт: версія з Диска</string>
+    <string name="state_conflict_phone">Конфлікт: версія з телефона</string>
+    <string name="state_damaged">Пошкоджено на цьому телефоні</string>
+    <string name="state_not_in_drive">Немає на Диску</string>
+    <string name="state_only_on_phone">Лише на цьому телефоні</string>
+    <string name="state_recovered">Відновлений текст</string>
+    <string name="state_removal_approved">Буде видалено під час синхронізації</string>
+    <string name="state_removal_asked">Видалено з Диска?</string>
+    <string name="state_synced">Синхронізовано</string>
+    <string name="state_waiting">Чекає на надсилання</string>
+
+    <!-- Note list -->
+    <string name="notes">Нотатки</string>
+    <string name="new_note">Нова нотатка</string>
+    <string name="new_note_name">Нова нотатка.md</string>
+    <string name="no_notes">Нотаток ще немає. Торкніться +, щоб написати першу.</string>
+    <string name="date">Дата</string>
+    <string name="sorted">Порядок: %1$s</string>
+    <string name="sort_newest">Спочатку нові</string>
+    <string name="sort_oldest">Спочатку старі</string>
+    <string name="sort_a_z">За назвою, від А до Я</string>
+    <string name="sort_z_a">За назвою, від Я до А</string>
+    <string name="search">Пошук</string>
+    <string name="search_hint">Пошук у назвах і текстах</string>
+    <string name="close_search">Закрити пошук</string>
+    <string name="nothing_found">За запитом «%1$s» нічого не знайдено</string>
+    <string name="banner_unsaved">Не вдалося зберегти текст нотатки «%1$s». Не закривайте застосунок: він повторює спроби.</string>
+    <string name="banner_sign_in">Синхронізацію зупинено: Google просить увійти знову. Ваші нотатки в безпеці на цьому телефоні.</string>
+    <string name="banner_not_connected">Ваші нотатки є лише на цьому телефоні. Підключіть Google Диск, щоб їх синхронізувати.</string>
+    <string name="banner_no_folder">Виберіть на Google Диску папку зі своїми нотатками.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Не збережено</string>
+    <string name="editor_saving">Збереження…</string>
+    <string name="editor_waiting">Збережено на телефоні, чекає на надсилання</string>
+    <string name="save_failed">Не вдалося зберегти текст на телефоні. Можливо, закінчилося вільне місце. Текст досі тут, і застосунок повторює спроби. Не закривайте застосунок.</string>
+    <string name="notice_conflict_copy">Поки ви писали, ця нотатка змінилася на Диску. Ваш текст тепер у цій окремій копії, а в початковій нотатці — версія з Диска.</string>
+    <string name="notice_new_note">Поки ви писали, початкову нотатку видалили. Ваш текст збережено як нову нотатку «%1$s».</string>
+    <string name="notice_removed">Цю нотатку видалено, вона в кошику. Якщо змінити текст, він стане новою нотаткою.</string>
+    <string name="mark_conflict_phone">Нотатку змінили і на цьому телефоні, і на Диску. У цій копії — версія з телефона, у початковій нотатці — версія з Диска. Обидві збережено.</string>
+    <string name="mark_conflict_drive">Нотатку змінили і на цьому телефоні, і на Диску. Тут — версія з Диска, а версія з телефона — в окремій копії. Обидві збережено.</string>
+    <string name="mark_recovered">Цей текст написали на іншому пристрої, а під час надсилання його було перезаписано. Застосунок зберіг його як окрему нотатку.</string>
+    <string name="mark_recovered_several">Можливо, під час надсилання було перезаписано тексти з іншого пристрою. Вони 30 днів зберігаються серед попередніх версій цієї нотатки.</string>
+    <string name="mark_removal_asked">З папки на Диску зникло одразу багато нотаток, і ця — одна з них.</string>
+    <string name="read_only_not_utf8">Цей файл не в кодуванні UTF-8, тому тут його можна лише читати. Деякі символи можуть бути неправильними. Копію в UTF-8 можна редагувати, а сам файл не зміниться.</string>
+    <string name="read_only_too_large">Цей файл більший за 2 МБ, тому тут його можна лише читати.</string>
+    <string name="damaged_explanation">Текст цієї нотатки на телефоні пошкоджено. Якщо вона є на Диску, наступна синхронізація завантажить її знову. Перегляньте також попередні версії.</string>
+    <string name="note_missing">Цієї нотатки вже немає. Пошукайте її в кошику.</string>
+    <string name="redo">Повторити</string>
+    <string name="find_in_note">Знайти в нотатці</string>
+    <string name="find_position">%1$d з %2$d</string>
+    <string name="find_previous">Попередній збіг</string>
+    <string name="find_next">Наступний збіг</string>
+    <string name="line_numbers">Номери рядків</string>
+    <string name="current_line">Виділяти поточний рядок</string>
+    <string name="highlight">Виділяти Markdown кольором</string>
+    <string name="auto_indent">Новий рядок із таким самим відступом</string>
+    <string name="auto_capitals">Починати речення з великої літери</string>
+    <string name="suggestions">Підказувати й виправляти слова</string>
+    <string name="line_spacing">Міжрядковий інтервал</string>
+    <string name="line_spacing_tight">Щільний</string>
+    <string name="line_spacing_normal">Звичайний</string>
+    <string name="line_spacing_wide">Широкий</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Синхронізувати</string>
+    <string name="never_synced">Синхронізації ще не було</string>
+    <string name="last_success">Остання успішна синхронізація: %1$s</string>
+    <string name="needs_attention">Потребують уваги</string>
+    <string name="activity">Журнал</string>
+    <string name="no_activity">Поки що нічого не відбувалося.</string>
+    <string name="result_finished">Завершено без помилок</string>
+    <string name="result_no_folder">Папку на Google Диску не підключено. Нотатки є лише на цьому телефоні.</string>
+    <string name="result_already_running">Ще тривала інша синхронізація.</string>
+    <string name="result_cancelled">Синхронізацію було перервано. Наступна продовжить роботу.</string>
+    <string name="result_folder_unavailable">Папка на Диску недоступна або лежить там у кошику. Жодної нотатки через це не змінено.</string>
+    <string name="result_sign_in_needed">Google просить увійти знову. До того часу зміни залишаються на телефоні.</string>
+    <string name="result_drive_error">Google Диск недоступний або відхилив запит. Зміни залишаються на телефоні, їх буде надіслано пізніше.</string>
+    <string name="database_unreadable">Не вдається прочитати нотатки на цьому телефоні. Застосунок нічого не змінив і не видалив. Закрийте його й відкрийте знову. Якщо ви встановили старішу версію, знову встановіть новішу.</string>
+    <string name="result_storage_error">Не вдалося записати нотатки на телефон. Перевірте, чи є вільне місце.</string>
+    <string name="not_in_drive_explanation">Файл видалено остаточно, або застосунок втратив до нього доступ. Нотатка досі є на цьому телефоні.</string>
+    <string name="delete_from_phone">Видалити з телефона</string>
+    <string name="upload_again">Знову надіслати на Диск</string>
+    <string name="removals_explanation">На цьому телефоні вони ще є. Їх видалили навмисно?</string>
+    <string name="remove_from_phone">Так, перемістити в кошик</string>
+    <string name="keep_and_upload">Ні, надіслати знову</string>
+    <string name="event_uploaded">Надіслано на Диск</string>
+    <string name="event_downloaded">Завантажено з Диска</string>
+    <string name="event_created">Створено на Диску</string>
+    <string name="event_trashed">Переміщено в кошик на Диску</string>
+    <string name="event_removed">Переміщено в кошик на цьому телефоні</string>
+    <string name="event_deletion_cancelled">Видалення скасовано: нотатку змінили на Диску</string>
+    <string name="event_conflict">Конфлікт, збережено обидві версії</string>
+    <string name="event_recovered">Відновлено перезаписаний текст</string>
+    <string name="event_renamed">Перейменовано на Диску</string>
+    <string name="event_name_replaced">Перейменовано і тут, і на Диску; залишено назву з Диска</string>
+    <string name="event_previous_name">Назва на телефоні: %1$s</string>
+    <string name="event_not_in_drive">Не знайдено на Диску</string>
+    <string name="event_history_unavailable">Не вдалося перевірити, чи не перезаписано чиїсь зміни</string>
+    <string name="event_failed">Не синхронізовано</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Нотатки зберігаються в цьому кошику 30 днів.</string>
+    <string name="trash_empty">Кошик порожній. Видалені нотатки зберігаються тут 30 днів.</string>
+    <string name="versions_hint">Тут 30 днів зберігаються тексти, які замінила синхронізація, і зміни, яких ви не зберегли. Відновлений текст стає новою нотаткою.</string>
+    <string name="versions_empty">Попередніх версій немає. Тексти, які замінила синхронізація, і зміни, яких ви не зберегли, зберігаються тут 30 днів.</string>
+    <string name="reason_deleted_on_phone">Видалено на цьому телефоні</string>
+    <string name="reason_removed_in_drive">Видалено або переміщено на Диску</string>
+    <string name="reason_folder_changed">Змінено папку або обліковий запис</string>
+    <string name="reason_previous_version">Замінено версією з Диска</string>
+    <string name="reason_overwritten">Перезаписано на Диску під час надсилання</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Переглянути текст</string>
+    <string name="saved_damaged">Цей текст на телефоні пошкоджено, показати його неможливо.</string>
+    <string name="saved_missing">Цього запису в кошику вже немає.</string>
+
+    <!-- Settings -->
+    <string name="settings">Налаштування</string>
+    <string name="google_drive">Google Диск</string>
+    <string name="connect_explanation">Без нього нотатки залишаються лише на цьому телефоні</string>
+    <string name="account">Обліковий запис</string>
+    <string name="folder">Папка</string>
+    <string name="no_folder">Ще не вибрано</string>
+    <string name="sign_out_explanation">Спершу застосунок покаже, що буде з нотатками</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Як у системі</string>
+    <string name="theme_light">Світла</string>
+    <string name="theme_dark">Темна</string>
+    <string name="typeface_monospace">Системний моноширинний</string>
+    <string name="typeface_sans">Без засічок</string>
+    <string name="wrap_lines">Переносити довгі рядки</string>
+    <string name="font_size">Розмір шрифту</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Полити квіти</string>
+    <string name="lists">Списки</string>
+    <string name="density_comfortable">Просторо</string>
+    <string name="density_compact">Компактно, більше нотаток на екрані</string>
+    <string name="show_previews">Показувати початок тексту</string>
+    <string name="about">Про застосунок</string>
+    <string name="licenses">Ліцензії</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Застосунок зберігає ваші нотатки як звичайні файли .md і .txt у папці на Google Диску, яку ви виберете.</string>
+    <string name="sign_in_privacy">Google попросить надати доступ до Google Диска. Нотатки передаються лише між цим телефоном і Google Диском.</string>
+    <string name="sign_in_google">Увійти через Google</string>
+    <string name="sign_in_refused">Доступ не надано. Без нього синхронізація неможлива.</string>
+    <string name="drive_unreachable">Google Диск недоступний. Перевірте з’єднання.</string>
+    <string name="my_drive">Мій диск</string>
+    <string name="folder_explanation">Відкрийте папку зі своїми нотатками. Синхронізуються файли .md і .txt у ній, а вкладені папки — ні.</string>
+    <string name="no_subfolders">Вкладених папок немає</string>
+    <string name="use_this_folder">Використовувати цю папку</string>
+    <string name="connect_folder">Підключити папку</string>
+    <string name="change_folder">Змінити папку</string>
+    <string name="new_folder">Нова папка: %1$s</string>
+    <string name="old_folder">Поточна папка: %1$s</string>
+    <string name="checking_notes">Перевіряємо, які нотатки збережено на Диску…</string>
+    <string name="changing_folder">Перевіряємо незавершені надсилання й змінюємо підключення…</string>
+    <string name="no_notes_affected">На цьому телефоні немає нотаток, тому тут нічого не зміниться.</string>
+    <string name="confirmed_explanation">Їх буде переміщено з цього телефона в кошик застосунку, де вони зберігатимуться 30 днів. Файли на Диску не зміняться.</string>
+    <string name="others_explanation">Їхнього тексту немає на Диску, або це не вдалося перевірити. Можливо, єдина копія — на цьому телефоні.</string>
+    <string name="others_keep">Залишити їх і надіслати в нову папку</string>
+    <string name="others_keep_sign_out">Залишити їх на цьому телефоні</string>
+    <string name="others_trash">Перемістити їх у кошик застосунку на 30 днів</string>
+    <string name="change_unsaved">Не вдалося зберегти текст відкритої нотатки. Спершу поверніться до неї.</string>
+    <string name="change_unreachable">Google Диск недоступний, тому не вдалося перевірити незавершене надсилання. Нічого не змінено. Спробуйте ще раз, коли з’явиться зв’язок.</string>
+    <string name="change_sign_in_title">Спершу ввійдіть у попередній обліковий запис</string>
+    <string name="change_sign_in">Одне з надсилань перервалося. Застосунок має перевірити на Диску, чи не перезаписало воно зміни з іншого пристрою. Поки що нічого не змінено.</string>
+    <string name="skip_check_explanation">Якщо ви більше не можете ввійти в той обліковий запис, можна продовжити без перевірки. Нотатки на цьому телефоні не постраждають, але якщо зміни з іншого пристрою було перезаписано, застосунок не зможе їх відновити.</string>
+    <string name="skip_check">Продовжити без перевірки</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Синхронізація, %1$d нотатка потребує уваги</item>
+        <item quantity="few">Синхронізація, %1$d нотатки потребують уваги</item>
+        <item quantity="many">Синхронізація, %1$d нотаток потребують уваги</item>
+        <item quantity="other">Синхронізація, %1$d нотатки потребують уваги</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">З папки на Диску зникла %1$d нотатка. Її видалили навмисно?</item>
+        <item quantity="few">З папки на Диску зникли %1$d нотатки. Їх видалили навмисно?</item>
+        <item quantity="many">З папки на Диску зникло %1$d нотаток. Їх видалили навмисно?</item>
+        <item quantity="other">З папки на Диску зникло %1$d нотатки. Їх видалили навмисно?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">З папки на Диску зникла %1$d нотатка</item>
+        <item quantity="few">З папки на Диску зникли %1$d нотатки</item>
+        <item quantity="many">З папки на Диску зникло %1$d нотаток</item>
+        <item quantity="other">З папки на Диску зникло %1$d нотатки</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">Не вдалося синхронізувати %1$d нотатку. Наступна синхронізація спробує ще раз.</item>
+        <item quantity="few">Не вдалося синхронізувати %1$d нотатки. Наступна синхронізація спробує ще раз.</item>
+        <item quantity="many">Не вдалося синхронізувати %1$d нотаток. Наступна синхронізація спробує ще раз.</item>
+        <item quantity="other">Не вдалося синхронізувати %1$d нотатки. Наступна синхронізація спробує ще раз.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Залишився %1$d день</item>
+        <item quantity="few">Залишилося %1$d дні</item>
+        <item quantity="many">Залишилося %1$d днів</item>
+        <item quantity="other">Залишилося %1$d дня</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d нотатку з цього телефона буде надіслано в цю папку. Нотатки з папки буде завантажено на телефон. Нічого не видаляється.</item>
+        <item quantity="few">%1$d нотатки з цього телефона буде надіслано в цю папку. Нотатки з папки буде завантажено на телефон. Нічого не видаляється.</item>
+        <item quantity="many">%1$d нотаток із цього телефона буде надіслано в цю папку. Нотатки з папки буде завантажено на телефон. Нічого не видаляється.</item>
+        <item quantity="other">%1$d нотатки з цього телефона буде надіслано в цю папку. Нотатки з папки буде завантажено на телефон. Нічого не видаляється.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d нотатка надійно збережена на Диску</item>
+        <item quantity="few">%1$d нотатки надійно збережені на Диску</item>
+        <item quantity="many">%1$d нотаток надійно збережено на Диску</item>
+        <item quantity="other">%1$d нотатки надійно збережено на Диску</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d нотатка, можливо, є лише на цьому телефоні</item>
+        <item quantity="few">%1$d нотатки, можливо, є лише на цьому телефоні</item>
+        <item quantity="many">%1$d нотаток, можливо, є лише на цьому телефоні</item>
+        <item quantity="other">%1$d нотатки, можливо, є лише на цьому телефоні</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Закріпити вгорі</string>
+    <string name="unpin">Відкріпити</string>
+    <string name="pinned">Закріплено</string>
+    <string name="share">Поділитися</string>
+    <string name="share_empty">Немає тексту, яким можна поділитися</string>
+    <string name="share_too_long">Ця нотатка задовга: Android не може передати її іншому застосунку</string>
+    <string name="received_empty">Нічого не збережено: тексту не було</string>
+    <string name="received_not_saved">Не вдалося зберегти отриманий текст. Можливо, закінчилося вільне місце. Не закривайте застосунок: він повторює спроби.</string>
+    <string name="behaviour">Застосунок</string>
+    <string name="app_lock">Блокування застосунку</string>
+    <string name="app_lock_explanation">Щоб відкрити застосунок, потрібно підтвердити особу відбитком пальця, обличчям або PIN-кодом телефона. Це приховує нотатки від того, хто тримає в руках ваш розблокований телефон. Самі нотатки не шифруються.</string>
+    <string name="open_last">Відкривати останню нотатку</string>
+    <string name="open_last_explanation">Починати з нотатки, яка була відкрита, коли ви вийшли із застосунку</string>
+    <string name="language">Мова</string>
+    <string name="language_explanation">Відкриває налаштування телефона для цього застосунку</string>
+    <string name="version">Версія %1$s</string>
+    <string name="source_code">Вихідний код</string>
+    <string name="locked">Ваші нотатки заблоковано</string>
+    <string name="unlock">Розблокувати</string>
+    <string name="unlock_title">Розблокуйте свої нотатки</string>
+    <string name="lock_on_title">Увімкнути блокування застосунку</string>
+    <string name="lock_off_title">Вимкнути блокування застосунку</string>
+    <string name="message_no_screen_lock">Спершу встановіть PIN-код, графічний ключ або пароль у налаштуваннях телефона. Блокування застосунку використовує їх.</string>
+    <string name="message_lock_off">Блокування застосунку вимкнено, бо на телефоні більше немає блокування екрана</string>
+    <string name="symbol_row">Рядок символів над клавіатурою</string>
+    <string name="symbol_task">Прапорець</string>
+    <string name="symbol_list">Пункт списку</string>
+    <string name="symbol_heading">Заголовок</string>
+    <string name="symbol_outdent">Зменшити відступ</string>
+    <string name="symbol_indent">Збільшити відступ</string>
+    <string name="symbol_bold">Жирний</string>
+    <string name="symbol_italic">Курсив</string>
+    <string name="symbol_code">Код</string>
+    <string name="symbol_quote">Цитата</string>
+    <string name="symbol_link">Посилання</string>
+    <string name="symbol_strike">Закреслений</string>
+    <string name="full_screen">На весь екран</string>
+    <string name="leave_full_screen">Вийти з повноекранного режиму</string>
+    <string name="copy_as_utf8">Створити копію для редагування</string>
+    <string name="widget_description">Створює нову нотатку</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Порівняти</string>
+    <string name="compare_with_other">Порівняти з іншою версією</string>
+    <string name="compare_from_drive">З Диска</string>
+    <string name="compare_from_phone">З цього телефона</string>
+    <string name="compare_from_device">З пристрою «%1$s»</string>
+    <string name="compare_original">Початкова нотатка</string>
+    <string name="compare_copy">Копія через конфлікт</string>
+    <string name="compare_previous">Попередня версія</string>
+    <string name="compare_current">Поточний текст</string>
+    <string name="compare_choose">Нотатка «%1$s» має кілька інших версій. З якою її порівняти?</string>
+    <string name="compare_nothing">Іншої версії цієї нотатки вже немає. Можливо, її перейменували, перемістили або видалили.</string>
+    <string name="compare_gone">Нотатки «%1$s» вже немає. Пошукайте її в кошику.</string>
+    <string name="compare_damaged">Текст нотатки «%1$s» на цьому телефоні пошкоджено, тому порівняти його неможливо.</string>
+    <string name="compare_open">Відкрити «%1$s»</string>
+    <string name="compare_same">Тексти однакові.</string>
+    <string name="compare_same_line_breaks">Тексти однакові. Файли відрізняються лише тим, як записано розриви рядків: як у Windows чи як в інших системах.</string>
+    <string name="compare_same_mark">Тексти однакові. Файли відрізняються лише тим, як записано розриви рядків, або невидимою позначкою на початку.</string>
+    <string name="compare_same_unreadable">Те, що можна показати, однакове, але самі файли різні. Принаймні один із них не в UTF-8.</string>
+    <string name="compare_rough">Ці тексти дуже різні, тому деякі спільні рядки можуть бути показані як змінені.</string>
+    <string name="compare_not_utf8">Не UTF-8, деякі символи можуть бути неправильними</string>
+    <string name="compare_unsaved">Ще не збережено. До того часу мають залишатися обидві версії.</string>
+    <string name="compare_with_current">Порівняти з поточним текстом</string>
+    <string name="compare_removed_lines">Видалені рядки — з цієї версії:</string>
+    <string name="compare_added_lines">Додані рядки — з цієї версії:</string>
+    <string name="compare_removed_line">Видалено: %1$s</string>
+    <string name="compare_added_line">Додано: %1$s</string>
+    <string name="compare_empty_line">порожній рядок</string>
+    <string name="compare_unfold">Показати ці рядки</string>
+    <string name="compare_keep">Залишити цю версію</string>
+    <string name="compare_keep_title">Залишити лише одну версію?</string>
+    <string name="compare_keep_text">«%1$s» буде переміщено в кошик, звідки цю версію можна відновити протягом 30 днів.\n\n«%2$s» залишиться без змін.</string>
+    <string name="compare_move_to_trash">Перемістити в кошик</string>
+    <string name="compare_changed">Одна з нотаток щойно змінилася, тому нічого не переміщено. Перегляньте порівняння ще раз.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d рядок є лише в цій версії</item>
+        <item quantity="few">%1$d рядки є лише в цій версії</item>
+        <item quantity="many">%1$d рядків є лише в цій версії</item>
+        <item quantity="other">%1$d рядка є лише в цій версії</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d рядок без змін</item>
+        <item quantity="few">%1$d рядки без змін</item>
+        <item quantity="many">%1$d рядків без змін</item>
+        <item quantity="other">%1$d рядка без змін</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Читати</string>
+    <string name="edit_note">Редагувати</string>
+    <string name="typeface_serif">Із засічками</string>
+    <string name="font">Шрифт</string>
+    <string name="list_font">Шрифт списку нотаток</string>
+    <string name="show_sizes">Показувати розмір файлу</string>
+    <string name="open_links">Посилання: підкреслювати й відкривати дотиком</string>
+    <string name="licenses_explanation">Шрифти та бібліотеки для форматованого тексту</string>
+    <string name="save">Зберегти</string>
+    <string name="do_not_save">Не зберігати</string>
+    <string name="save_question">Зберегти зміни?</string>
+    <string name="save_question_text">Якщо не зберегти, у нотатку повернеться текст, який був раніше. Те, що ви написали, зберігатиметься в розділі «Попередні версії» 30 днів.</string>
+    <string name="save_question_new">Якщо не зберегти, нову нотатку буде переміщено в кошик, де вона зберігатиметься 30 днів.</string>
+    <string name="message_discarded">Зміни не збережено</string>
+    <string name="reason_discarded">Не збережено під час закриття нотатки</string>
+    <string name="confirm_changes">Запитувати перед закриттям зміненої нотатки</string>
+    <string name="confirm_changes_explanation">Після дотику до «Зберегти» запитання не буде. Поки ви пишете, текст зберігається й автоматично, тому нічого не пропаде, якщо застосунок зупиниться.</string>
+    <string name="separators">Лінії між нотатками</string>
+    <string name="sign_in_other_account">Папка з вашими нотатками належить іншому обліковому запису. Виберіть той запис або спершу вийдіть із нього в налаштуваннях.</string>
+    <string name="sign_in_not_available">Google не дозволяє вхід на цьому телефоні або в цій версії застосунку. Потрібні сервіси Google Play. Ваші нотатки залишаються на телефоні.</string>
+    <string name="message_setting_failed">Не вдалося зберегти налаштування. Можливо, на телефоні закінчилося місце?</string>
+</resources>
