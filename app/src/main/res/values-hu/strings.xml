@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Jegyzetek</string>
+    <string name="back">Vissza</string>
+    <string name="cancel">Mégse</string>
+    <string name="clear">Szöveg törlése</string>
+    <string name="connect">Google Drive csatlakoztatása</string>
+    <string name="connect_short">Csatlakoztatás</string>
+    <string name="choose_folder">Mappa kiválasztása</string>
+    <string name="decide">Döntés</string>
+    <string name="delete">Törlés</string>
+    <string name="got_it">Értem</string>
+    <string name="more_options">További lehetőségek</string>
+    <string name="name">Név</string>
+    <string name="open">Megnyitás</string>
+    <string name="previous_versions">Korábbi verziók</string>
+    <string name="rename">Átnevezés</string>
+    <string name="restore">Visszaállítás</string>
+    <string name="sort_selected">Kiválasztva</string>
+    <string name="sign_in">Bejelentkezés</string>
+    <string name="sign_out">Kijelentkezés</string>
+    <string name="sync">Szinkronizálás</string>
+    <string name="syncing">Szinkronizálás…</string>
+    <string name="trash">Kuka</string>
+    <string name="try_again">Újrapróbálás</string>
+    <string name="undo">Visszavonás</string>
+    <string name="yesterday">Tegnap</string>
+    <string name="last_sync">Szinkronizálva: %1$s</string>
+    <string name="note_text">A jegyzet szövege</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Áthelyezve a kukába</string>
+    <string name="message_connect_first">A jegyzetek szinkronizálásához csatlakoztassa a Google Drive-ot</string>
+    <string name="message_failed">Nem sikerült. Semmi sem változott.</string>
+    <string name="message_folder">Csatlakoztatott mappa: „%1$s”</string>
+    <string name="message_restored">Visszaállítva ezen a néven: „%1$s”</string>
+    <string name="message_signed_out">Kijelentkezett</string>
+    <string name="message_settings_lost">A beállítások megsérültek, és visszaálltak az alapértékekre. A kitűzések elvesztek, a jegyzeteket ez nem érinti.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Ütközés: a Drive verziója</string>
+    <string name="state_conflict_phone">Ütközés: a telefon verziója</string>
+    <string name="state_damaged">Sérült ezen a telefonon</string>
+    <string name="state_not_in_drive">Nincs a Drive-ban</string>
+    <string name="state_only_on_phone">Csak ezen a telefonon</string>
+    <string name="state_recovered">Megmentett szöveg</string>
+    <string name="state_removal_approved">Eltávolítás a következő szinkronizáláskor</string>
+    <string name="state_removal_asked">Eltávolították a Drive-ból?</string>
+    <string name="state_synced">Szinkronizálva</string>
+    <string name="state_waiting">Feltöltésre vár</string>
+
+    <!-- Note list -->
+    <string name="notes">Jegyzetek</string>
+    <string name="new_note">Új jegyzet</string>
+    <string name="new_note_name">Új jegyzet.md</string>
+    <string name="no_notes">Még nincsenek jegyzetek. Az első megírásához koppintson a + gombra.</string>
+    <string name="date">Dátum</string>
+    <string name="sorted">Rendezés: %1$s</string>
+    <string name="sort_newest">Legújabb elöl</string>
+    <string name="sort_oldest">Legrégebbi elöl</string>
+    <string name="sort_a_z">Név, A–Z</string>
+    <string name="sort_z_a">Név, Z–A</string>
+    <string name="search">Keresés</string>
+    <string name="search_hint">Keresés a nevekben és a szövegekben</string>
+    <string name="close_search">Keresés bezárása</string>
+    <string name="nothing_found">Nincs találat erre: „%1$s”</string>
+    <string name="banner_unsaved">Nem sikerült menteni ennek a jegyzetnek a szövegét: „%1$s”. Ne zárja be az alkalmazást, az tovább próbálkozik.</string>
+    <string name="banner_sign_in">A szinkronizálás leállt: a Google azt kéri, hogy jelentkezzen be újra. A jegyzetei biztonságban vannak ezen a telefonon.</string>
+    <string name="banner_not_connected">A jegyzetei csak ezen a telefonon vannak. A szinkronizálásukhoz csatlakoztassa a Google Drive-ot.</string>
+    <string name="banner_no_folder">Válassza ki a Google Drive-ban a jegyzeteit tartalmazó mappát.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Nincs mentve</string>
+    <string name="editor_saving">Mentés…</string>
+    <string name="editor_waiting">Mentve a telefonra, feltöltésre vár</string>
+    <string name="save_failed">Nem sikerült a szöveget a telefonra menteni. Lehet, hogy nincs szabad hely. A szöveg még itt van, és az alkalmazás tovább próbálkozik. Ne zárja be.</string>
+    <string name="notice_conflict_copy">Gépelés közben ez a jegyzet megváltozott a Drive-ban. Az Ön szövege most ebben a külön másolatban van. Az eredeti jegyzetben a Drive verziója található.</string>
+    <string name="notice_new_note">Gépelés közben az eredeti jegyzetet eltávolították. Az Ön szövege új jegyzetként lett mentve: „%1$s”.</string>
+    <string name="notice_removed">Ezt a jegyzetet eltávolították, és a kukában van. Ha módosítja a szöveget, új jegyzet lesz belőle.</string>
+    <string name="mark_conflict_phone">A jegyzet ezen a telefonon és a Drive-ban is megváltozott. Ebben a másolatban a telefon verziója van, az eredeti jegyzetben a Drive verziója. Mindkettő megmaradt.</string>
+    <string name="mark_conflict_drive">A jegyzet ezen a telefonon és a Drive-ban is megváltozott. Ez a Drive verziója, a telefoné egy külön másolatban van. Mindkettő megmaradt.</string>
+    <string name="mark_recovered">Ezt a szöveget egy másik eszközön írták, és egy feltöltés felülírta. Az alkalmazás külön jegyzetként mentette.</string>
+    <string name="mark_recovered_several">Egy feltöltés felülírhatott más eszközről származó szövegeket. Ezek 30 napig megtalálhatók a jegyzet korábbi verziói között.</string>
+    <string name="mark_removal_asked">Egyszerre sok jegyzet tűnt el a Drive-mappából, és ez az egyik közülük.</string>
+    <string name="read_only_not_utf8">Ez a fájl nem UTF-8 kódolású, ezért itt csak olvasható. Egyes karakterek hibásak lehetnek. Egy UTF-8 kódolású másolat szerkeszthető, a fájl pedig változatlan marad.</string>
+    <string name="read_only_too_large">Ez a fájl nagyobb 2 MB-nál, ezért itt csak olvasható.</string>
+    <string name="damaged_explanation">A jegyzet szövege megsérült ezen a telefonon. Ha a jegyzet megvan a Drive-ban, a következő szinkronizálás újra letölti. Nézze meg a korábbi verziókat is.</string>
+    <string name="note_missing">Ez a jegyzet már nem létezik. Nézze meg a kukában.</string>
+    <string name="redo">Újra</string>
+    <string name="find_in_note">Keresés a jegyzetben</string>
+    <string name="find_position">%1$d / %2$d</string>
+    <string name="find_previous">Előző találat</string>
+    <string name="find_next">Következő találat</string>
+    <string name="line_numbers">Sorszámok</string>
+    <string name="current_line">Az aktuális sor kiemelése</string>
+    <string name="highlight">A Markdown kiemelése</string>
+    <string name="auto_indent">Új sor behúzása az előző szerint</string>
+    <string name="auto_capitals">Mondatok kezdése nagybetűvel</string>
+    <string name="suggestions">Szavak javaslása és javítása</string>
+    <string name="line_spacing">Sorköz</string>
+    <string name="line_spacing_tight">Szűk</string>
+    <string name="line_spacing_normal">Normál</string>
+    <string name="line_spacing_wide">Széles</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Szinkronizálás most</string>
+    <string name="never_synced">Még nem volt szinkronizálás</string>
+    <string name="last_success">Utolsó sikeres szinkronizálás: %1$s</string>
+    <string name="needs_attention">Teendőt igényel</string>
+    <string name="activity">Tevékenység</string>
+    <string name="no_activity">Még nem történt semmi.</string>
+    <string name="result_finished">Hiba nélkül befejeződött</string>
+    <string name="result_no_folder">Nincs csatlakoztatva Google Drive-mappa. A jegyzetek csak ezen a telefonon vannak.</string>
+    <string name="result_already_running">Még folyamatban volt egy másik szinkronizálás.</string>
+    <string name="result_cancelled">A szinkronizálás megszakadt. A következő folytatja.</string>
+    <string name="result_folder_unavailable">A mappa nem érhető el a Drive-ban, vagy ott a kukában van. Emiatt egyetlen jegyzet sem változott.</string>
+    <string name="result_sign_in_needed">A Google azt kéri, hogy jelentkezzen be újra. Addig a módosítások a telefonon maradnak.</string>
+    <string name="result_drive_error">A Google Drive nem érhető el, vagy elutasította a kérést. A módosítások a telefonon maradnak, és később lesznek elküldve.</string>
+    <string name="database_unreadable">Az ezen a telefonon lévő jegyzeteket nem lehet beolvasni. Az alkalmazás semmit sem módosított és semmit sem törölt. Zárja be, majd nyissa meg újra. Ha régebbi verziót telepített, telepítse újra az újabbat.</string>
+    <string name="result_storage_error">A telefon nem tudta tárolni a jegyzeteket. Ellenőrizze a szabad helyet.</string>
+    <string name="not_in_drive_explanation">A fájlt véglegesen törölték, vagy az alkalmazás elvesztette a hozzáférést. A jegyzet még megvan ezen a telefonon.</string>
+    <string name="delete_from_phone">Törlés a telefonról</string>
+    <string name="upload_again">Feltöltés újra a Drive-ba</string>
+    <string name="removals_explanation">Ezen a telefonon még megvannak. Szándékosan távolították el őket?</string>
+    <string name="remove_from_phone">Igen, áthelyezés a kukába</string>
+    <string name="keep_and_upload">Nem, feltöltés újra</string>
+    <string name="event_uploaded">Feltöltve</string>
+    <string name="event_downloaded">Letöltve</string>
+    <string name="event_created">Létrehozva a Drive-ban</string>
+    <string name="event_trashed">Áthelyezve a Drive kukájába</string>
+    <string name="event_removed">Áthelyezve a telefon kukájába</string>
+    <string name="event_deletion_cancelled">A törlés elmaradt, mert a jegyzet megváltozott a Drive-ban</string>
+    <string name="event_conflict">Ütközés, mindkét verzió megmaradt</string>
+    <string name="event_recovered">Felülírt szöveg megmentve</string>
+    <string name="event_renamed">Átnevezve a Drive-ban</string>
+    <string name="event_name_replaced">Mindkét helyen átnevezve, a Drive-beli név maradt meg</string>
+    <string name="event_previous_name">Név a telefonon: %1$s</string>
+    <string name="event_not_in_drive">Nem található a Drive-ban</string>
+    <string name="event_history_unavailable">Nem sikerült ellenőrizni, hogy felülíródott-e egy másik módosítás</string>
+    <string name="event_failed">Nincs szinkronizálva</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">A jegyzetek 30 napig maradnak ebben a kukában.</string>
+    <string name="trash_empty">A kuka üres. A törölt jegyzetek 30 napig maradnak itt.</string>
+    <string name="versions_hint">A szinkronizáláskor lecserélt szövegek és a nem mentett módosítások 30 napig maradnak itt. A „Visszaállítás” új jegyzetet hoz létre.</string>
+    <string name="versions_empty">Nincsenek korábbi verziók. A szinkronizáláskor lecserélt szövegek és a nem mentett módosítások 30 napig maradnak itt.</string>
+    <string name="reason_deleted_on_phone">Törölve ezen a telefonon</string>
+    <string name="reason_removed_in_drive">Törölve vagy áthelyezve a Drive-ban</string>
+    <string name="reason_folder_changed">Megváltozott a Drive-mappa vagy a fiók</string>
+    <string name="reason_previous_version">Lecserélve a Drive verziójára</string>
+    <string name="reason_overwritten">Egy feltöltés felülírta a Drive-ban</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">A szöveg megtekintése</string>
+    <string name="saved_damaged">Ez a szöveg megsérült a telefonon, ezért nem jeleníthető meg.</string>
+    <string name="saved_missing">Ez az elem már nincs a kukában.</string>
+
+    <!-- Settings -->
+    <string name="settings">Beállítások</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Nélküle a jegyzetek csak ezen a telefonon maradnak</string>
+    <string name="account">Fiók</string>
+    <string name="folder">Mappa</string>
+    <string name="no_folder">Még nincs kiválasztva</string>
+    <string name="sign_out_explanation">Az alkalmazás előbb megmutatja, mi történik a jegyzetekkel</string>
+    <string name="theme">Téma</string>
+    <string name="theme_system">Mint a rendszeré</string>
+    <string name="theme_light">Világos</string>
+    <string name="theme_dark">Sötét</string>
+    <string name="typeface_monospace">A rendszer fix szélességű betűtípusa</string>
+    <string name="typeface_sans">Talpatlan</string>
+    <string name="wrap_lines">Hosszú sorok tördelése</string>
+    <string name="font_size">Betűméret</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Megöntözni a virágokat</string>
+    <string name="lists">Listák</string>
+    <string name="density_comfortable">Kényelmes</string>
+    <string name="density_compact">Tömör, több jegyzet a képernyőn</string>
+    <string name="show_previews">A szöveg elejének megjelenítése</string>
+    <string name="about">Névjegy</string>
+    <string name="licenses">Licencek</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Az alkalmazás a jegyzeteit közönséges .md és .txt fájlként tárolja az Ön által választott Google Drive-mappában.</string>
+    <string name="sign_in_privacy">A Google engedélyt kér a Google Drive eléréséhez. A jegyzetek csak e telefon és a Google Drive között közlekednek.</string>
+    <string name="sign_in_google">Bejelentkezés Google-fiókkal</string>
+    <string name="sign_in_refused">Az alkalmazás nem kapott hozzáférést. Enélkül a szinkronizálás nem működhet.</string>
+    <string name="drive_unreachable">A Google Drive nem érhető el. Ellenőrizze a kapcsolatot.</string>
+    <string name="my_drive">Saját meghajtó</string>
+    <string name="folder_explanation">Nyissa meg a jegyzeteit tartalmazó mappát. A benne lévő .md és .txt fájlok szinkronizálódnak, az almappák nem.</string>
+    <string name="no_subfolders">Itt nincsenek almappák</string>
+    <string name="use_this_folder">Mappa használata</string>
+    <string name="connect_folder">Mappa csatlakoztatása</string>
+    <string name="change_folder">Mappa módosítása</string>
+    <string name="new_folder">Új mappa: %1$s</string>
+    <string name="old_folder">Jelenlegi mappa: %1$s</string>
+    <string name="checking_notes">Annak ellenőrzése, hogy mely jegyzetek vannak biztonságban a Drive-ban…</string>
+    <string name="changing_folder">A befejezetlen feltöltések ellenőrzése és a kapcsolat módosítása…</string>
+    <string name="no_notes_affected">Ezen a telefonon nincsenek jegyzetek, így itt semmi sem változik.</string>
+    <string name="confirmed_explanation">A telefonról az alkalmazás kukájába kerülnek, ahol 30 napig maradnak. A Drive-ban lévő fájlok nem változnak.</string>
+    <string name="others_explanation">A szövegük nincs a Drive-ban, vagy ezt nem sikerült ellenőrizni. Lehet, hogy az egyetlen példány ezen a telefonon van.</string>
+    <string name="others_keep">Megtartás és feltöltés az új mappába</string>
+    <string name="others_keep_sign_out">Megtartás ezen a telefonon</string>
+    <string name="others_trash">Áthelyezés az alkalmazás kukájába 30 napra</string>
+    <string name="change_unsaved">Egy nyitott jegyzet szövegét nem sikerült menteni. Előbb térjen vissza hozzá.</string>
+    <string name="change_unreachable">A Google Drive nem érhető el, ezért nem sikerült ellenőrizni egy befejezetlen feltöltést. Semmi sem változott. Próbálja újra, ha van kapcsolat.</string>
+    <string name="change_sign_in_title">Előbb jelentkezzen be a régi fiókba</string>
+    <string name="change_sign_in">Egy feltöltés megszakadt. Az alkalmazásnak ellenőriznie kell a Drive-ban, hogy felülírt-e egy másik eszközről származó módosítást. Eddig semmi sem változott.</string>
+    <string name="skip_check_explanation">Ha már nem tud bejelentkezni abba a fiókba, ellenőrzés nélkül is folytathatja. Az ezen a telefonon lévő jegyzeteit ez nem érinti, de ha egy másik eszközről származó módosítás felülíródott, az alkalmazás nem fogja tudni megmenteni.</string>
+    <string name="skip_check">Folytatás ellenőrzés nélkül</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Szinkronizálás, %1$d jegyzet teendőt igényel</item>
+        <item quantity="other">Szinkronizálás, %1$d jegyzet teendőt igényel</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d jegyzet eltűnt a Drive-mappából. Szándékosan távolították el?</item>
+        <item quantity="other">%1$d jegyzet eltűnt a Drive-mappából. Szándékosan távolították el őket?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d jegyzet eltűnt a Drive-mappából</item>
+        <item quantity="other">%1$d jegyzet eltűnt a Drive-mappából</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d jegyzetet nem sikerült szinkronizálni. A következő szinkronizálás újra megpróbálja.</item>
+        <item quantity="other">%1$d jegyzetet nem sikerült szinkronizálni. A következő szinkronizálás újra megpróbálja.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Még %1$d nap</item>
+        <item quantity="other">Még %1$d nap</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d jegyzet feltöltődik erről a telefonról ebbe a mappába. A mappában lévő jegyzetek letöltődnek. Semmi sem törlődik.</item>
+        <item quantity="other">%1$d jegyzet feltöltődik erről a telefonról ebbe a mappába. A mappában lévő jegyzetek letöltődnek. Semmi sem törlődik.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d jegyzet biztonságban van a Drive-ban</item>
+        <item quantity="other">%1$d jegyzet biztonságban van a Drive-ban</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d jegyzet talán csak ezen a telefonon van meg</item>
+        <item quantity="other">%1$d jegyzet talán csak ezen a telefonon van meg</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Kitűzés felülre</string>
+    <string name="unpin">Kitűzés megszüntetése</string>
+    <string name="pinned">Kitűzve</string>
+    <string name="share">Megosztás</string>
+    <string name="share_empty">Nincs megosztható szöveg</string>
+    <string name="share_too_long">Ez a jegyzet túl hosszú ahhoz, hogy az Android átadja egy másik alkalmazásnak</string>
+    <string name="received_empty">Semmi sem lett mentve: nem volt benne szöveg</string>
+    <string name="received_not_saved">A megosztott szöveget nem sikerült menteni. Lehet, hogy nincs szabad hely. Ne zárja be az alkalmazást, az tovább próbálkozik.</string>
+    <string name="behaviour">Alkalmazás</string>
+    <string name="app_lock">Alkalmazászár</string>
+    <string name="app_lock_explanation">Az alkalmazás megnyitásakor ujjlenyomatot, arcot vagy a telefon PIN-kódját kéri. Így a jegyzetek rejtve maradnak az elől, aki a feloldott telefonját a kezében tartja. A jegyzeteket nem titkosítja.</string>
+    <string name="open_last">Az utolsó jegyzet megnyitása</string>
+    <string name="open_last_explanation">Indulás azzal a jegyzettel, amely az alkalmazás elhagyásakor nyitva volt</string>
+    <string name="language">Nyelv</string>
+    <string name="language_explanation">Megnyitja a telefon beállításait ehhez az alkalmazáshoz</string>
+    <string name="version">%1$s verzió</string>
+    <string name="source_code">Forráskód</string>
+    <string name="locked">A jegyzetei zárolva vannak</string>
+    <string name="unlock">Feloldás</string>
+    <string name="unlock_title">Jegyzetek feloldása</string>
+    <string name="lock_on_title">Alkalmazászár bekapcsolása</string>
+    <string name="lock_off_title">Alkalmazászár kikapcsolása</string>
+    <string name="message_no_screen_lock">Előbb állítson be PIN-kódot, mintát vagy jelszót a telefon beállításaiban. Az alkalmazászár ezt használja.</string>
+    <string name="message_lock_off">Az alkalmazászár kikapcsolt, mert a telefonon már nincs képernyőzár</string>
+    <string name="symbol_row">Szimbólumsor a billentyűzet felett</string>
+    <string name="symbol_task">Jelölőnégyzet</string>
+    <string name="symbol_list">Listaelem</string>
+    <string name="symbol_heading">Címsor</string>
+    <string name="symbol_outdent">Behúzás csökkentése</string>
+    <string name="symbol_indent">Behúzás növelése</string>
+    <string name="symbol_bold">Félkövér</string>
+    <string name="symbol_italic">Dőlt</string>
+    <string name="symbol_code">Kód</string>
+    <string name="symbol_quote">Idézet</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Áthúzott</string>
+    <string name="full_screen">Teljes képernyő</string>
+    <string name="leave_full_screen">Kilépés a teljes képernyőből</string>
+    <string name="copy_as_utf8">Szerkeszthető másolat készítése</string>
+    <string name="widget_description">Új jegyzetet kezd</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Összehasonlítás</string>
+    <string name="compare_with_other">Összehasonlítás a másik verzióval</string>
+    <string name="compare_from_drive">A Drive-ból</string>
+    <string name="compare_from_phone">Erről a telefonról</string>
+    <string name="compare_from_device">Erről az eszközről: „%1$s”</string>
+    <string name="compare_original">Eredeti jegyzet</string>
+    <string name="compare_copy">Ütközés miatti másolat</string>
+    <string name="compare_previous">Korábbi verzió</string>
+    <string name="compare_current">Jelenlegi szöveg</string>
+    <string name="compare_choose">Ennek a jegyzetnek több másik verziója is van: „%1$s”. Melyikkel szeretné összehasonlítani?</string>
+    <string name="compare_nothing">Ennek a jegyzetnek már nincs másik verziója. Lehet, hogy átnevezték, áthelyezték vagy törölték.</string>
+    <string name="compare_gone">Ez a jegyzet már nem létezik: „%1$s”. Nézze meg a kukában.</string>
+    <string name="compare_damaged">Ennek a jegyzetnek a szövege megsérült ezen a telefonon: „%1$s”. Ezért nem lehet összehasonlítani.</string>
+    <string name="compare_open">Megnyitás: „%1$s”</string>
+    <string name="compare_same">A szövegek megegyeznek.</string>
+    <string name="compare_same_line_breaks">A szövegek megegyeznek. A fájlok csak a sortörések tárolásában különböznek: úgy, mint a Windowsban, vagy úgy, mint más rendszerekben.</string>
+    <string name="compare_same_mark">A szövegek megegyeznek. A fájlok csak a sortörések tárolásában vagy egy, a fájl elején lévő láthatatlan jelben különböznek.</string>
+    <string name="compare_same_unreadable">Ami megjeleníthető, az megegyezik, de a fájlok nem. Legalább az egyik nem UTF-8 kódolású.</string>
+    <string name="compare_rough">Ezek a szövegek nagyon különböznek, ezért néhány sor, amely mindkettőben megvan, módosítottként jelenhet meg.</string>
+    <string name="compare_not_utf8">Nem UTF-8, egyes karakterek hibásak lehetnek</string>
+    <string name="compare_unsaved">Még nincs mentve. Addig mindkét verziónak meg kell maradnia.</string>
+    <string name="compare_with_current">Összehasonlítás a jelenlegi szöveggel</string>
+    <string name="compare_removed_lines">Az eltávolított sorok ebből a verzióból valók:</string>
+    <string name="compare_added_lines">A hozzáadott sorok ebből a verzióból valók:</string>
+    <string name="compare_removed_line">Eltávolítva: %1$s</string>
+    <string name="compare_added_line">Hozzáadva: %1$s</string>
+    <string name="compare_empty_line">üres sor</string>
+    <string name="compare_unfold">A sorok megjelenítése</string>
+    <string name="compare_keep">Verzió megtartása</string>
+    <string name="compare_keep_title">Csak az egyik verziót tartja meg?</string>
+    <string name="compare_keep_text">A kukába kerül, ahonnan 30 napig visszaállítható: „%1$s”.\n\nVáltozatlan marad: „%2$s”.</string>
+    <string name="compare_move_to_trash">Áthelyezés a kukába</string>
+    <string name="compare_changed">Az egyik jegyzet épp most megváltozott, ezért semmi sem került át a kukába. Nézze meg újra az összehasonlítást.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d sor csak ebben a verzióban van</item>
+        <item quantity="other">%1$d sor csak ebben a verzióban van</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d változatlan sor</item>
+        <item quantity="other">%1$d változatlan sor</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Olvasás</string>
+    <string name="edit_note">Szerkesztés</string>
+    <string name="typeface_serif">Talpas</string>
+    <string name="font">Betűtípus</string>
+    <string name="list_font">A jegyzetlista betűtípusa</string>
+    <string name="show_sizes">Fájlméret megjelenítése</string>
+    <string name="open_links">Linkek: aláhúzás és megnyitás koppintással</string>
+    <string name="licenses_explanation">A betűtípusok és a formázott szöveg könyvtárai</string>
+    <string name="save">Mentés</string>
+    <string name="do_not_save">Ne mentse</string>
+    <string name="save_question">Menti a módosításokat?</string>
+    <string name="save_question_text">Ha nem menti, a jegyzet visszakapja a korábbi szövegét. Amit beírt, az 30 napig megmarad itt: „Korábbi verziók”.</string>
+    <string name="save_question_new">Ha nem menti, az új jegyzet a kukába kerül, ahol 30 napig marad.</string>
+    <string name="message_discarded">A módosítások nem lettek mentve</string>
+    <string name="reason_discarded">Nem lett mentve a jegyzet bezárásakor</string>
+    <string name="confirm_changes">Kérdezzen rá a módosított jegyzet bezárása előtt</string>
+    <string name="confirm_changes_explanation">A „Mentés” gomb megnyomása után nem kérdez. A szöveg gépelés közben magától is mentődik, így semmi sem vész el, ha az alkalmazás leáll.</string>
+    <string name="separators">Vonalak a jegyzetek között</string>
+    <string name="sign_in_other_account">A jegyzetei mappája nem ehhez a fiókhoz tartozik. Válassza azt a fiókot, amelyikhez tartozik, vagy előbb jelentkezzen ki a beállításokban.</string>
+    <string name="sign_in_not_available">A Google nem engedélyezi a bejelentkezést ezen a telefonon vagy az alkalmazás e verziójában. Ehhez Google Play-szolgáltatások szükségesek. A jegyzetei a telefonon maradnak.</string>
+    <string name="message_setting_failed">A beállítást nem sikerült tárolni. Megtelt a telefon tárhelye?</string>
+</resources>

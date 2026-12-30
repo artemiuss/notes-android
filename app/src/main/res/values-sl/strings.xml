@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Zapiski</string>
+    <string name="back">Nazaj</string>
+    <string name="cancel">Prekliči</string>
+    <string name="clear">Počisti</string>
+    <string name="connect">Poveži Google Drive</string>
+    <string name="connect_short">Poveži</string>
+    <string name="choose_folder">Izberi mapo</string>
+    <string name="decide">Odloči</string>
+    <string name="delete">Izbriši</string>
+    <string name="got_it">Razumem</string>
+    <string name="more_options">Več možnosti</string>
+    <string name="name">Ime</string>
+    <string name="open">Odpri</string>
+    <string name="previous_versions">Prejšnje različice</string>
+    <string name="rename">Preimenuj</string>
+    <string name="restore">Obnovi</string>
+    <string name="sort_selected">Izbrano</string>
+    <string name="sign_in">Prijava</string>
+    <string name="sign_out">Odjava</string>
+    <string name="sync">Sinhronizacija</string>
+    <string name="syncing">Sinhroniziranje…</string>
+    <string name="trash">Smetnjak</string>
+    <string name="try_again">Poskusi znova</string>
+    <string name="undo">Razveljavi</string>
+    <string name="yesterday">Včeraj</string>
+    <string name="last_sync">Sinhronizacija: %1$s</string>
+    <string name="note_text">Besedilo zapiska</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Premaknjeno v smetnjak</string>
+    <string name="message_connect_first">Če želite sinhronizirati zapiske, povežite Google Drive</string>
+    <string name="message_failed">Ni uspelo. Nič ni bilo spremenjeno.</string>
+    <string name="message_folder">Povezana mapa: »%1$s«</string>
+    <string name="message_restored">Obnovljeno kot »%1$s«</string>
+    <string name="message_signed_out">Odjavljeni ste</string>
+    <string name="message_settings_lost">Nastavitve so bile poškodovane in so spet privzete. Pripenjanja so izgubljena, na zapiske pa to ne vpliva.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Spor: različica iz Driva</string>
+    <string name="state_conflict_phone">Spor: različica iz telefona</string>
+    <string name="state_damaged">Poškodovan v tem telefonu</string>
+    <string name="state_not_in_drive">Ni ga v Drivu</string>
+    <string name="state_only_on_phone">Samo v tem telefonu</string>
+    <string name="state_recovered">Rešeno besedilo</string>
+    <string name="state_removal_approved">Ob sinhronizaciji bo odstranjen</string>
+    <string name="state_removal_asked">Odstranjen iz Driva?</string>
+    <string name="state_synced">Sinhroniziran</string>
+    <string name="state_waiting">Čaka na nalaganje</string>
+
+    <!-- Note list -->
+    <string name="notes">Zapiski</string>
+    <string name="new_note">Nov zapisek</string>
+    <string name="new_note_name">Nov zapisek.md</string>
+    <string name="no_notes">Zapiskov še ni. Dotaknite se + in napišite prvega.</string>
+    <string name="date">Datum</string>
+    <string name="sorted">Razvrstitev: %1$s</string>
+    <string name="sort_newest">Najprej najnovejši</string>
+    <string name="sort_oldest">Najprej najstarejši</string>
+    <string name="sort_a_z">Ime, od A do Ž</string>
+    <string name="sort_z_a">Ime, od Ž do A</string>
+    <string name="search">Iskanje</string>
+    <string name="search_hint">Iskanje po imenih in besedilih</string>
+    <string name="close_search">Zapri iskanje</string>
+    <string name="nothing_found">Za »%1$s« ni zadetkov</string>
+    <string name="banner_unsaved">Besedila zapiska »%1$s« ni bilo mogoče shraniti. Ne zapirajte aplikacije, saj še poskuša.</string>
+    <string name="banner_sign_in">Sinhronizacija se je ustavila: Google zahteva, da se znova prijavite. Vaši zapiski so v tem telefonu na varnem.</string>
+    <string name="banner_not_connected">Vaši zapiski so samo v tem telefonu. Če jih želite sinhronizirati, povežite Google Drive.</string>
+    <string name="banner_no_folder">Izberite mapo s svojimi zapiski v storitvi Google Drive.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Ni shranjeno</string>
+    <string name="editor_saving">Shranjevanje…</string>
+    <string name="editor_waiting">Shranjeno v telefon, čaka na nalaganje</string>
+    <string name="save_failed">Besedila ni bilo mogoče shraniti v telefon. Morda ni več prostora. Besedilo je še vedno tu in aplikacija še poskuša. Ne zapirajte je.</string>
+    <string name="notice_conflict_copy">Med pisanjem se je ta zapisek spremenil v Drivu. Vaše besedilo je zdaj v tej ločeni kopiji. V izvirnem zapisku je različica iz Driva.</string>
+    <string name="notice_new_note">Med pisanjem je bil izvirni zapisek odstranjen. Vaše besedilo je shranjeno kot nov zapisek »%1$s«.</string>
+    <string name="notice_removed">Ta zapisek je bil odstranjen in je v smetnjaku. Če spremenite besedilo, bo postalo nov zapisek.</string>
+    <string name="mark_conflict_phone">Zapisek je bil spremenjen v tem telefonu in v Drivu. V tej kopiji je različica iz tega telefona, v izvirnem zapisku pa je različica iz Driva. Obe sta ohranjeni.</string>
+    <string name="mark_conflict_drive">Zapisek je bil spremenjen v tem telefonu in v Drivu. To je različica iz Driva, različica iz tega telefona pa je v ločeni kopiji. Obe sta ohranjeni.</string>
+    <string name="mark_recovered">To besedilo je bilo napisano v drugi napravi in ob nalaganju prepisano. Aplikacija ga je shranila kot ločen zapisek.</string>
+    <string name="mark_recovered_several">Ob nalaganju so bila morda prepisana besedila iz druge naprave. 30 dni so med prejšnjimi različicami tega zapiska.</string>
+    <string name="mark_removal_asked">Iz mape v Drivu je naenkrat izginilo veliko zapiskov in ta je eden od njih.</string>
+    <string name="read_only_not_utf8">Ta datoteka ni v obliki UTF-8, zato jo je tu mogoče samo brati. Nekateri znaki so lahko napačni. Kopijo v obliki UTF-8 je mogoče urejati, datoteka pa ostane takšna, kot je.</string>
+    <string name="read_only_too_large">Ta datoteka je večja od 2 MB, zato jo je tu mogoče samo brati.</string>
+    <string name="damaged_explanation">Besedilo tega zapiska je v tem telefonu poškodovano. Če je zapisek v Drivu, ga bo naslednja sinhronizacija znova prenesla. Oglejte si tudi prejšnje različice.</string>
+    <string name="note_missing">Ta zapisek ne obstaja več. Poglejte v smetnjak.</string>
+    <string name="redo">Uveljavi</string>
+    <string name="find_in_note">Najdi v zapisku</string>
+    <string name="find_position">%1$d od %2$d</string>
+    <string name="find_previous">Prejšnji zadetek</string>
+    <string name="find_next">Naslednji zadetek</string>
+    <string name="line_numbers">Številke vrstic</string>
+    <string name="current_line">Označi trenutno vrstico</string>
+    <string name="highlight">Označi Markdown</string>
+    <string name="auto_indent">Zamakni novo vrstico kot prejšnjo</string>
+    <string name="auto_capitals">Začni stavke z veliko začetnico</string>
+    <string name="suggestions">Predlagaj in popravljaj besede</string>
+    <string name="line_spacing">Razmik med vrsticami</string>
+    <string name="line_spacing_tight">Ozek</string>
+    <string name="line_spacing_normal">Običajen</string>
+    <string name="line_spacing_wide">Širok</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sinhroniziraj</string>
+    <string name="never_synced">Še ni sinhronizirano</string>
+    <string name="last_success">Zadnja uspešna sinhronizacija: %1$s</string>
+    <string name="needs_attention">Zahteva pozornost</string>
+    <string name="activity">Dejavnost</string>
+    <string name="no_activity">Nič se še ni zgodilo.</string>
+    <string name="result_finished">Končano brez težav</string>
+    <string name="result_no_folder">Povezana ni nobena mapa v storitvi Google Drive. Zapiski so samo v tem telefonu.</string>
+    <string name="result_already_running">Druga sinhronizacija je še potekala.</string>
+    <string name="result_cancelled">Sinhronizacija je bila prekinjena. Naslednja jo bo nadaljevala.</string>
+    <string name="result_folder_unavailable">Mapa v Drivu ni na voljo ali pa je tam v smetnjaku. Zaradi tega ni bil spremenjen noben zapisek.</string>
+    <string name="result_sign_in_needed">Google zahteva, da se znova prijavite. Do takrat spremembe ostanejo v telefonu.</string>
+    <string name="result_drive_error">Google Drive ni dosegljiv ali pa je zavrnil zahtevo. Spremembe ostanejo v telefonu in bodo poslane pozneje.</string>
+    <string name="database_unreadable">Zapiskov v tem telefonu ni mogoče prebrati. Aplikacija ni ničesar spremenila ali izbrisala. Zaprite jo in jo znova odprite. Če ste namestili starejšo različico, znova namestite novejšo.</string>
+    <string name="result_storage_error">Telefon ni mogel shraniti zapiskov. Preverite, koliko je prostora.</string>
+    <string name="not_in_drive_explanation">Datoteka je bila trajno izbrisana ali pa je aplikacija izgubila dostop do nje. Zapisek je še vedno v tem telefonu.</string>
+    <string name="delete_from_phone">Izbriši iz telefona</string>
+    <string name="upload_again">Znova naloži v Drive</string>
+    <string name="removals_explanation">V tem telefonu so še vedno. So bili odstranjeni namenoma?</string>
+    <string name="remove_from_phone">Da, premakni v smetnjak</string>
+    <string name="keep_and_upload">Ne, znova naloži</string>
+    <string name="event_uploaded">Naložen</string>
+    <string name="event_downloaded">Prenesen</string>
+    <string name="event_created">Ustvarjen v Drivu</string>
+    <string name="event_trashed">Premaknjen v smetnjak v Drivu</string>
+    <string name="event_removed">Premaknjen v smetnjak v tem telefonu</string>
+    <string name="event_deletion_cancelled">Brisanje preklicano, zapisek je bil spremenjen v Drivu</string>
+    <string name="event_conflict">Spor, ohranjeni sta obe različici</string>
+    <string name="event_recovered">Prepisano besedilo je rešeno</string>
+    <string name="event_renamed">Preimenovan v Drivu</string>
+    <string name="event_name_replaced">Preimenovan na obeh straneh, ohranjeno je ime iz Driva</string>
+    <string name="event_previous_name">Ime v telefonu: %1$s</string>
+    <string name="event_not_in_drive">V Drivu ga ni mogoče najti</string>
+    <string name="event_history_unavailable">Ni bilo mogoče preveriti, ali je bila prepisana druga sprememba</string>
+    <string name="event_failed">Ni sinhroniziran</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Zapiski ostanejo v tem smetnjaku 30 dni.</string>
+    <string name="trash_empty">Smetnjak je prazen. Izbrisani zapiski ostanejo tu 30 dni.</string>
+    <string name="versions_hint">Besedila, ki jih je zamenjala sinhronizacija, in spremembe, ki jih niste shranili, ostanejo tu 30 dni. Možnost »Obnovi« ustvari nov zapisek.</string>
+    <string name="versions_empty">Prejšnjih različic ni. Besedila, ki jih zamenja sinhronizacija, in spremembe, ki jih ne shranite, ostanejo tu 30 dni.</string>
+    <string name="reason_deleted_on_phone">Izbrisan v tem telefonu</string>
+    <string name="reason_removed_in_drive">Izbrisan ali premaknjen v Drivu</string>
+    <string name="reason_folder_changed">Spremenjena mapa v Drivu ali račun</string>
+    <string name="reason_previous_version">Zamenjan z različico iz Driva</string>
+    <string name="reason_overwritten">Prepisan v Drivu ob nalaganju</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Prikaži besedilo</string>
+    <string name="saved_damaged">To besedilo je v telefonu poškodovano in ga ni mogoče prikazati.</string>
+    <string name="saved_missing">Tega vnosa ni več v smetnjaku.</string>
+
+    <!-- Settings -->
+    <string name="settings">Nastavitve</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Brez njega ostanejo zapiski samo v tem telefonu</string>
+    <string name="account">Račun</string>
+    <string name="folder">Mapa</string>
+    <string name="no_folder">Še ni izbrana</string>
+    <string name="sign_out_explanation">Aplikacija najprej pokaže, kaj se bo zgodilo z zapiski</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Kot v sistemu</string>
+    <string name="theme_light">Svetla</string>
+    <string name="theme_dark">Temna</string>
+    <string name="typeface_monospace">Sistemska, enake širine</string>
+    <string name="typeface_sans">Brez serifov</string>
+    <string name="wrap_lines">Prelomi dolge vrstice</string>
+    <string name="font_size">Velikost pisave</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Zaliti rože</string>
+    <string name="lists">Seznami</string>
+    <string name="density_comfortable">Udobno</string>
+    <string name="density_compact">Strnjeno, več zapiskov na zaslonu</string>
+    <string name="show_previews">Prikaži začetek besedila</string>
+    <string name="about">O aplikaciji</string>
+    <string name="licenses">Licence</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Aplikacija hrani vaše zapiske kot običajne datoteke .md in .txt v mapi, ki jo izberete v storitvi Google Drive.</string>
+    <string name="sign_in_privacy">Google bo zahteval dostop do storitve Google Drive. Zapiski se prenašajo samo med tem telefonom in storitvijo Google Drive.</string>
+    <string name="sign_in_google">Prijava z računom Google</string>
+    <string name="sign_in_refused">Dostop ni bil odobren. Brez njega sinhronizacija ne more delovati.</string>
+    <string name="drive_unreachable">Google Drive ni dosegljiv. Preverite povezavo.</string>
+    <string name="my_drive">Moj disk</string>
+    <string name="folder_explanation">Odprite mapo s svojimi zapiski. Sinhronizirajo se datoteke .md in .txt v njej, podmape pa ne.</string>
+    <string name="no_subfolders">Tu ni podmap</string>
+    <string name="use_this_folder">Uporabi to mapo</string>
+    <string name="connect_folder">Poveži mapo</string>
+    <string name="change_folder">Zamenjaj mapo</string>
+    <string name="new_folder">Nova mapa: %1$s</string>
+    <string name="old_folder">Trenutna mapa: %1$s</string>
+    <string name="checking_notes">Preverjanje, kateri zapiski so na varnem v Drivu…</string>
+    <string name="changing_folder">Preverjanje nedokončanih nalaganj in menjava povezave…</string>
+    <string name="no_notes_affected">V tem telefonu ni zapiskov, zato se tu nič ne spremeni.</string>
+    <string name="confirmed_explanation">Iz tega telefona se premaknejo v smetnjak aplikacije, kjer ostanejo 30 dni. Datoteke v Drivu se ne spremenijo.</string>
+    <string name="others_explanation">Njihovega besedila ni v Drivu ali pa tega ni bilo mogoče preveriti. Edina kopija je morda v tem telefonu.</string>
+    <string name="others_keep">Obdrži jih in jih naloži v novo mapo</string>
+    <string name="others_keep_sign_out">Obdrži jih v tem telefonu</string>
+    <string name="others_trash">Premakni jih v smetnjak aplikacije za 30 dni</string>
+    <string name="change_unsaved">Besedila odprtega zapiska ni bilo mogoče shraniti. Najprej se vrnite k njemu.</string>
+    <string name="change_unreachable">Google Drive ni dosegljiv, zato nedokončanega nalaganja ni bilo mogoče preveriti. Nič ni bilo spremenjeno. Poskusite znova, ko boste imeli povezavo.</string>
+    <string name="change_sign_in_title">Najprej se prijavite v stari račun</string>
+    <string name="change_sign_in">Neko nalaganje je bilo prekinjeno. Aplikacija mora v Drivu preveriti, ali je bila pri tem prepisana sprememba iz druge naprave. Nič še ni bilo spremenjeno.</string>
+    <string name="skip_check_explanation">Če se v tisti račun ne morete več prijaviti, lahko nadaljujete brez preverjanja. To ne vpliva na zapiske v tem telefonu, a če je bila prepisana sprememba iz druge naprave, je aplikacija ne bo mogla rešiti.</string>
+    <string name="skip_check">Nadaljuj brez preverjanja</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sinhronizacija, %1$d zapisek zahteva pozornost</item>
+        <item quantity="two">Sinhronizacija, %1$d zapiska zahtevata pozornost</item>
+        <item quantity="few">Sinhronizacija, %1$d zapiski zahtevajo pozornost</item>
+        <item quantity="other">Sinhronizacija, %1$d zapiskov zahteva pozornost</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d zapisek je izginil iz mape v Drivu. Je bil odstranjen namenoma?</item>
+        <item quantity="two">%1$d zapiska sta izginila iz mape v Drivu. Sta bila odstranjena namenoma?</item>
+        <item quantity="few">%1$d zapiski so izginili iz mape v Drivu. So bili odstranjeni namenoma?</item>
+        <item quantity="other">%1$d zapiskov je izginilo iz mape v Drivu. So bili odstranjeni namenoma?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d zapisek je izginil iz mape v Drivu</item>
+        <item quantity="two">%1$d zapiska sta izginila iz mape v Drivu</item>
+        <item quantity="few">%1$d zapiski so izginili iz mape v Drivu</item>
+        <item quantity="other">%1$d zapiskov je izginilo iz mape v Drivu</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d zapisek ni bil sinhroniziran. Naslednja sinhronizacija bo poskusila znova.</item>
+        <item quantity="two">%1$d zapiska nista bila sinhronizirana. Naslednja sinhronizacija bo poskusila znova.</item>
+        <item quantity="few">%1$d zapiski niso bili sinhronizirani. Naslednja sinhronizacija bo poskusila znova.</item>
+        <item quantity="other">%1$d zapiskov ni bilo sinhroniziranih. Naslednja sinhronizacija bo poskusila znova.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Še %1$d dan</item>
+        <item quantity="two">Še %1$d dneva</item>
+        <item quantity="few">Še %1$d dnevi</item>
+        <item quantity="other">Še %1$d dni</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d zapisek iz tega telefona bo naložen v to mapo. Zapiski iz mape bodo preneseni v telefon. Nič se ne izbriše.</item>
+        <item quantity="two">%1$d zapiska iz tega telefona bosta naložena v to mapo. Zapiski iz mape bodo preneseni v telefon. Nič se ne izbriše.</item>
+        <item quantity="few">%1$d zapiski iz tega telefona bodo naloženi v to mapo. Zapiski iz mape bodo preneseni v telefon. Nič se ne izbriše.</item>
+        <item quantity="other">%1$d zapiskov iz tega telefona bo naloženih v to mapo. Zapiski iz mape bodo preneseni v telefon. Nič se ne izbriše.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d zapisek je na varnem v Drivu</item>
+        <item quantity="two">%1$d zapiska sta na varnem v Drivu</item>
+        <item quantity="few">%1$d zapiski so na varnem v Drivu</item>
+        <item quantity="other">%1$d zapiskov je na varnem v Drivu</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d zapisek je morda samo v tem telefonu</item>
+        <item quantity="two">%1$d zapiska sta morda samo v tem telefonu</item>
+        <item quantity="few">%1$d zapiski so morda samo v tem telefonu</item>
+        <item quantity="other">%1$d zapiskov je morda samo v tem telefonu</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Pripni na vrh</string>
+    <string name="unpin">Odpni</string>
+    <string name="pinned">Pripet</string>
+    <string name="share">Deli</string>
+    <string name="share_empty">Ni besedila za deljenje</string>
+    <string name="share_too_long">Ta zapisek je predolg, da bi ga Android predal drugi aplikaciji</string>
+    <string name="received_empty">Nič ni bilo shranjeno: besedila ni bilo</string>
+    <string name="received_not_saved">Prejetega besedila ni bilo mogoče shraniti. Morda ni več prostora. Ne zapirajte aplikacije, saj še poskuša.</string>
+    <string name="behaviour">Aplikacija</string>
+    <string name="app_lock">Zaklepanje aplikacije</string>
+    <string name="app_lock_explanation">Ko odprete aplikacijo, zahteva prstni odtis, obraz ali kodo PIN telefona. Tako so zapiski skriti pred nekom, ki drži vaš odklenjeni telefon. Zapiski s tem niso šifrirani.</string>
+    <string name="open_last">Odpri zadnji zapisek</string>
+    <string name="open_last_explanation">Začni z zapiskom, ki je bil odprt, ko ste zapustili aplikacijo</string>
+    <string name="language">Jezik</string>
+    <string name="language_explanation">Odpre nastavitve telefona za to aplikacijo</string>
+    <string name="version">Različica %1$s</string>
+    <string name="source_code">Izvorna koda</string>
+    <string name="locked">Vaši zapiski so zaklenjeni</string>
+    <string name="unlock">Odkleni</string>
+    <string name="unlock_title">Odklenite svoje zapiske</string>
+    <string name="lock_on_title">Vklopi zaklepanje aplikacije</string>
+    <string name="lock_off_title">Izklopi zaklepanje aplikacije</string>
+    <string name="message_no_screen_lock">Najprej v nastavitvah telefona nastavite kodo PIN, vzorec ali geslo. Zaklepanje aplikacije uporablja isto.</string>
+    <string name="message_lock_off">Zaklepanje aplikacije je zdaj izklopljeno, ker telefon nima več zaklepanja zaslona</string>
+    <string name="symbol_row">Vrstica simbolov nad tipkovnico</string>
+    <string name="symbol_task">Potrditveno polje</string>
+    <string name="symbol_list">Element seznama</string>
+    <string name="symbol_heading">Naslov</string>
+    <string name="symbol_outdent">Zmanjšaj zamik</string>
+    <string name="symbol_indent">Povečaj zamik</string>
+    <string name="symbol_bold">Krepko</string>
+    <string name="symbol_italic">Ležeče</string>
+    <string name="symbol_code">Koda</string>
+    <string name="symbol_quote">Navedek</string>
+    <string name="symbol_link">Povezava</string>
+    <string name="symbol_strike">Prečrtano</string>
+    <string name="full_screen">Celozaslonsko</string>
+    <string name="leave_full_screen">Zapri celozaslonski način</string>
+    <string name="copy_as_utf8">Ustvari kopijo za urejanje</string>
+    <string name="widget_description">Začne nov zapisek</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Primerjaj</string>
+    <string name="compare_with_other">Primerjaj z drugo različico</string>
+    <string name="compare_from_drive">Iz Driva</string>
+    <string name="compare_from_phone">Iz tega telefona</string>
+    <string name="compare_from_device">Iz naprave »%1$s«</string>
+    <string name="compare_original">Izvirni zapisek</string>
+    <string name="compare_copy">Kopija zaradi spora</string>
+    <string name="compare_previous">Prejšnja različica</string>
+    <string name="compare_current">Trenutno besedilo</string>
+    <string name="compare_choose">Zapisek »%1$s« ima več drugih različic. S katero ga želite primerjati?</string>
+    <string name="compare_nothing">Druge različice tega zapiska ni več. Morda je bila preimenovana, premaknjena ali izbrisana.</string>
+    <string name="compare_gone">Zapisek »%1$s« ne obstaja več. Poglejte v smetnjak.</string>
+    <string name="compare_damaged">Besedilo zapiska »%1$s« je v tem telefonu poškodovano, zato ga ni mogoče primerjati.</string>
+    <string name="compare_open">Odpri »%1$s«</string>
+    <string name="compare_same">Besedili sta enaki.</string>
+    <string name="compare_same_line_breaks">Besedili sta enaki. Datoteki se razlikujeta samo po tem, kako so shranjeni prelomi vrstic: kot v sistemu Windows ali kot v drugih sistemih.</string>
+    <string name="compare_same_mark">Besedili sta enaki. Datoteki se razlikujeta samo po tem, kako so shranjeni prelomi vrstic, ali po nevidni oznaki na začetku.</string>
+    <string name="compare_same_unreadable">To, kar je mogoče prikazati, je enako, datoteki pa nista. Vsaj ena od njiju ni v obliki UTF-8.</string>
+    <string name="compare_rough">Besedili sta zelo različni, zato so lahko nekatere vrstice, ki so v obeh, prikazane kot spremenjene.</string>
+    <string name="compare_not_utf8">Ni UTF-8, nekateri znaki so lahko napačni</string>
+    <string name="compare_unsaved">Še ni shranjeno. Do takrat morata ostati obe različici.</string>
+    <string name="compare_with_current">Primerjaj s trenutnim besedilom</string>
+    <string name="compare_removed_lines">Odstranjene vrstice so iz te različice:</string>
+    <string name="compare_added_lines">Dodane vrstice so iz te različice:</string>
+    <string name="compare_removed_line">Odstranjeno: %1$s</string>
+    <string name="compare_added_line">Dodano: %1$s</string>
+    <string name="compare_empty_line">prazna vrstica</string>
+    <string name="compare_unfold">Prikaži te vrstice</string>
+    <string name="compare_keep">Obdrži to različico</string>
+    <string name="compare_keep_title">Obdržati samo eno različico?</string>
+    <string name="compare_keep_text">Zapisek »%1$s« se premakne v smetnjak, od koder ga lahko obnovite še 30 dni.\n\nZapisek »%2$s« ostane tak, kot je.</string>
+    <string name="compare_move_to_trash">Premakni v smetnjak</string>
+    <string name="compare_changed">Eden od zapiskov se je pravkar spremenil, zato ni bilo nič premaknjeno. Znova si oglejte primerjavo.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d vrstica je samo v tej različici</item>
+        <item quantity="two">%1$d vrstici sta samo v tej različici</item>
+        <item quantity="few">%1$d vrstice so samo v tej različici</item>
+        <item quantity="other">%1$d vrstic je samo v tej različici</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d nespremenjena vrstica</item>
+        <item quantity="two">%1$d nespremenjeni vrstici</item>
+        <item quantity="few">%1$d nespremenjene vrstice</item>
+        <item quantity="other">%1$d nespremenjenih vrstic</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Beri</string>
+    <string name="edit_note">Uredi</string>
+    <string name="typeface_serif">S serifi</string>
+    <string name="font">Pisava</string>
+    <string name="list_font">Pisava seznama zapiskov</string>
+    <string name="show_sizes">Prikaži velikost datoteke</string>
+    <string name="open_links">Povezave: podčrtaj in odpri z dotikom</string>
+    <string name="licenses_explanation">Pisave in knjižnice za oblikovano besedilo</string>
+    <string name="save">Shrani</string>
+    <string name="do_not_save">Ne shrani</string>
+    <string name="save_question">Želite shraniti spremembe?</string>
+    <string name="save_question_text">Če jih ne shranite, dobi zapisek nazaj prejšnje besedilo. Kar ste napisali, ostane 30 dni v razdelku »Prejšnje različice«.</string>
+    <string name="save_question_new">Če ga ne shranite, se novi zapisek premakne v smetnjak, kjer ostane 30 dni.</string>
+    <string name="message_discarded">Spremembe niso bile shranjene</string>
+    <string name="reason_discarded">Ni shranjeno ob zaprtju zapiska</string>
+    <string name="confirm_changes">Vprašaj pred zaprtjem spremenjenega zapiska</string>
+    <string name="confirm_changes_explanation">Po dotiku možnosti »Shrani« ne vpraša. Besedilo se med pisanjem shranjuje tudi samo, zato se nič ne izgubi, če se aplikacija ustavi.</string>
+    <string name="separators">Črte med zapiski</string>
+    <string name="sign_in_other_account">Mapa z vašimi zapiski ne pripada temu računu. Izberite račun, ki mu pripada, ali se najprej odjavite v nastavitvah.</string>
+    <string name="sign_in_not_available">Google ne dovoli prijave v tem telefonu ali za to različico aplikacije. Potrebne so storitve Google Play. Vaši zapiski ostanejo v telefonu.</string>
+    <string name="message_setting_failed">Nastavitve ni bilo mogoče shraniti. Je shramba telefona polna?</string>
+</resources>

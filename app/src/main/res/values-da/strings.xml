@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Noter</string>
+    <string name="back">Tilbage</string>
+    <string name="cancel">Annuller</string>
+    <string name="clear">Ryd</string>
+    <string name="connect">Tilknyt Google Drev</string>
+    <string name="connect_short">Tilknyt</string>
+    <string name="choose_folder">Vælg en mappe</string>
+    <string name="decide">Vælg</string>
+    <string name="delete">Slet</string>
+    <string name="got_it">OK</string>
+    <string name="more_options">Flere valgmuligheder</string>
+    <string name="name">Navn</string>
+    <string name="open">Åbn</string>
+    <string name="previous_versions">Tidligere versioner</string>
+    <string name="rename">Omdøb</string>
+    <string name="restore">Gendan</string>
+    <string name="sort_selected">Valgt</string>
+    <string name="sign_in">Log ind</string>
+    <string name="sign_out">Log ud</string>
+    <string name="sync">Synkronisering</string>
+    <string name="syncing">Synkroniserer…</string>
+    <string name="trash">Papirkurv</string>
+    <string name="try_again">Prøv igen</string>
+    <string name="undo">Fortryd</string>
+    <string name="yesterday">I går</string>
+    <string name="last_sync">Synkronisering: %1$s</string>
+    <string name="note_text">Notens tekst</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Flyttet til papirkurven</string>
+    <string name="message_connect_first">Tilknyt Google Drev for at synkronisere noterne</string>
+    <string name="message_failed">Det lykkedes ikke. Intet er ændret.</string>
+    <string name="message_folder">Tilknyttet mappe: ”%1$s”</string>
+    <string name="message_restored">Gendannet som ”%1$s”</string>
+    <string name="message_signed_out">Du er logget ud</string>
+    <string name="message_settings_lost">Indstillingerne var beskadiget og er tilbage til standard. Noter er ikke længere fastgjort, men selve noterne er ikke berørt.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflikt: versionen i Drev</string>
+    <string name="state_conflict_phone">Konflikt: telefonens version</string>
+    <string name="state_damaged">Beskadiget på denne telefon</string>
+    <string name="state_not_in_drive">Ikke i Drev</string>
+    <string name="state_only_on_phone">Kun på denne telefon</string>
+    <string name="state_recovered">Reddet tekst</string>
+    <string name="state_removal_approved">Fjernes ved næste synkronisering</string>
+    <string name="state_removal_asked">Fjernet i Drev?</string>
+    <string name="state_synced">Synkroniseret</string>
+    <string name="state_waiting">Venter på upload</string>
+
+    <!-- Note list -->
+    <string name="notes">Noter</string>
+    <string name="new_note">Ny note</string>
+    <string name="new_note_name">Ny note.md</string>
+    <string name="no_notes">Ingen noter endnu. Tryk på + for at skrive den første.</string>
+    <string name="date">Dato</string>
+    <string name="sorted">Sortering: %1$s</string>
+    <string name="sort_newest">Nyeste først</string>
+    <string name="sort_oldest">Ældste først</string>
+    <string name="sort_a_z">Navn, A til Å</string>
+    <string name="sort_z_a">Navn, Å til A</string>
+    <string name="search">Søg</string>
+    <string name="search_hint">Søg i navne og tekster</string>
+    <string name="close_search">Luk søgningen</string>
+    <string name="nothing_found">Ingen resultater for ”%1$s”</string>
+    <string name="banner_unsaved">Teksten i ”%1$s” kunne ikke gemmes. Luk ikke appen, den bliver ved med at prøve.</string>
+    <string name="banner_sign_in">Synkroniseringen er stoppet: Google beder dig om at logge ind igen. Dine noter er i sikkerhed på denne telefon.</string>
+    <string name="banner_not_connected">Dine noter er kun på denne telefon. Tilknyt Google Drev for at synkronisere dem.</string>
+    <string name="banner_no_folder">Vælg mappen med dine noter i Google Drev.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Ikke gemt</string>
+    <string name="editor_saving">Gemmer…</string>
+    <string name="editor_waiting">Gemt på telefonen, venter på upload</string>
+    <string name="save_failed">Teksten kunne ikke gemmes på telefonen. Der er måske ikke mere ledig plads. Teksten er her stadig, og appen bliver ved med at prøve. Luk ikke appen.</string>
+    <string name="notice_conflict_copy">Denne note blev ændret i Drev, mens du skrev. Din tekst er nu i denne separate kopi. Den oprindelige note har versionen fra Drev.</string>
+    <string name="notice_new_note">Den oprindelige note blev fjernet, mens du skrev. Din tekst blev gemt som den nye note ”%1$s”.</string>
+    <string name="notice_removed">Denne note er blevet fjernet og ligger i papirkurven. Hvis du ændrer teksten, bliver den til en ny note.</string>
+    <string name="mark_conflict_phone">Noten blev ændret både på denne telefon og i Drev. Denne kopi har versionen fra telefonen, og den oprindelige note har versionen fra Drev. Begge er bevaret.</string>
+    <string name="mark_conflict_drive">Noten blev ændret både på denne telefon og i Drev. Dette er versionen fra Drev. Versionen fra telefonen er i en separat kopi. Begge er bevaret.</string>
+    <string name="mark_recovered">Denne tekst blev skrevet på en anden enhed og blev overskrevet af en upload. Appen gemte den som en separat note.</string>
+    <string name="mark_recovered_several">En upload kan have overskrevet tekster fra en anden enhed. De er blandt de tidligere versioner af denne note i 30 dage.</string>
+    <string name="mark_removal_asked">Mange noter er forsvundet fra mappen i Drev på én gang, og dette er en af dem.</string>
+    <string name="read_only_not_utf8">Denne fil er ikke i UTF-8, så den kan kun læses her. Nogle tegn kan være forkerte. En kopi i UTF-8 kan redigeres, og filen forbliver, som den er.</string>
+    <string name="read_only_too_large">Denne fil er større end 2 MB, så den kan kun læses her.</string>
+    <string name="damaged_explanation">Teksten i denne note er beskadiget på denne telefon. Hvis noten er i Drev, downloader næste synkronisering den igen. Se også de tidligere versioner.</string>
+    <string name="note_missing">Denne note findes ikke længere. Se i papirkurven.</string>
+    <string name="redo">Gentag</string>
+    <string name="find_in_note">Find i noten</string>
+    <string name="find_position">%1$d af %2$d</string>
+    <string name="find_previous">Forrige forekomst</string>
+    <string name="find_next">Næste forekomst</string>
+    <string name="line_numbers">Linjenumre</string>
+    <string name="current_line">Fremhæv den aktuelle linje</string>
+    <string name="highlight">Fremhæv Markdown</string>
+    <string name="auto_indent">Indryk nye linjer som linjen før</string>
+    <string name="auto_capitals">Start sætninger med stort bogstav</string>
+    <string name="suggestions">Foreslå og ret ord</string>
+    <string name="line_spacing">Linjeafstand</string>
+    <string name="line_spacing_tight">Lille</string>
+    <string name="line_spacing_normal">Normal</string>
+    <string name="line_spacing_wide">Stor</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Synkroniser nu</string>
+    <string name="never_synced">Ikke synkroniseret endnu</string>
+    <string name="last_success">Seneste vellykkede synkronisering: %1$s</string>
+    <string name="needs_attention">Kræver handling</string>
+    <string name="activity">Aktivitet</string>
+    <string name="no_activity">Der er ikke sket noget endnu.</string>
+    <string name="result_finished">Afsluttet uden problemer</string>
+    <string name="result_no_folder">Der er ikke tilknyttet en mappe i Google Drev. Noterne er kun på denne telefon.</string>
+    <string name="result_already_running">En anden synkronisering var stadig i gang.</string>
+    <string name="result_cancelled">Synkroniseringen blev afbrudt. Den næste fortsætter.</string>
+    <string name="result_folder_unavailable">Mappen er ikke tilgængelig i Drev eller ligger i papirkurven der. Ingen noter er ændret på grund af dette.</string>
+    <string name="result_sign_in_needed">Google beder dig om at logge ind igen. Indtil da bliver ændringerne på telefonen.</string>
+    <string name="result_drive_error">Google Drev kunne ikke nås eller afviste anmodningen. Ændringerne bliver på telefonen og sendes senere.</string>
+    <string name="database_unreadable">Noterne på denne telefon kan ikke læses. Appen har ikke ændret eller slettet noget. Luk appen, og åbn den igen. Hvis du har installeret en ældre version, skal du installere den nyere igen.</string>
+    <string name="result_storage_error">Telefonen kunne ikke gemme noterne. Tjek den ledige plads.</string>
+    <string name="not_in_drive_explanation">Filen blev slettet permanent, eller appen mistede adgangen til den. Noten er stadig på denne telefon.</string>
+    <string name="delete_from_phone">Slet fra telefonen</string>
+    <string name="upload_again">Upload til Drev igen</string>
+    <string name="removals_explanation">De er stadig på denne telefon. Blev de fjernet med vilje?</string>
+    <string name="remove_from_phone">Ja, flyt til papirkurven</string>
+    <string name="keep_and_upload">Nej, upload igen</string>
+    <string name="event_uploaded">Uploadet</string>
+    <string name="event_downloaded">Downloadet</string>
+    <string name="event_created">Oprettet i Drev</string>
+    <string name="event_trashed">Flyttet til papirkurven i Drev</string>
+    <string name="event_removed">Flyttet til papirkurven på denne telefon</string>
+    <string name="event_deletion_cancelled">Sletningen blev annulleret, noten blev ændret i Drev</string>
+    <string name="event_conflict">Konflikt, begge versioner er bevaret</string>
+    <string name="event_recovered">Overskrevet tekst reddet</string>
+    <string name="event_renamed">Omdøbt i Drev</string>
+    <string name="event_name_replaced">Omdøbt begge steder, navnet fra Drev blev beholdt</string>
+    <string name="event_previous_name">Navn på telefonen: %1$s</string>
+    <string name="event_not_in_drive">Ikke fundet i Drev</string>
+    <string name="event_history_unavailable">Kunne ikke tjekke, om en anden ændring blev overskrevet</string>
+    <string name="event_failed">Ikke synkroniseret</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Noter bliver i denne papirkurv i 30 dage.</string>
+    <string name="trash_empty">Papirkurven er tom. Slettede noter bliver her i 30 dage.</string>
+    <string name="versions_hint">Tekster, som synkroniseringen har erstattet, og ændringer, som du ikke har gemt, bliver her i 30 dage. ”Gendan” laver en ny note.</string>
+    <string name="versions_empty">Ingen tidligere versioner. Tekster, som synkroniseringen erstatter, og ændringer, som du ikke gemmer, bliver her i 30 dage.</string>
+    <string name="reason_deleted_on_phone">Slettet på denne telefon</string>
+    <string name="reason_removed_in_drive">Slettet eller flyttet i Drev</string>
+    <string name="reason_folder_changed">Mappen i Drev eller kontoen blev skiftet</string>
+    <string name="reason_previous_version">Erstattet af versionen fra Drev</string>
+    <string name="reason_overwritten">Overskrevet i Drev af en upload</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Vis teksten</string>
+    <string name="saved_damaged">Denne tekst er beskadiget på telefonen og kan ikke vises.</string>
+    <string name="saved_missing">Dette element er ikke længere i papirkurven.</string>
+
+    <!-- Settings -->
+    <string name="settings">Indstillinger</string>
+    <string name="google_drive">Google Drev</string>
+    <string name="connect_explanation">Uden det bliver noterne kun på denne telefon</string>
+    <string name="account">Konto</string>
+    <string name="folder">Mappe</string>
+    <string name="no_folder">Ikke valgt endnu</string>
+    <string name="sign_out_explanation">Appen viser først, hvad der sker med noterne</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Som systemet</string>
+    <string name="theme_light">Lyst</string>
+    <string name="theme_dark">Mørkt</string>
+    <string name="typeface_monospace">Systemets med fast bredde</string>
+    <string name="typeface_sans">Uden seriffer</string>
+    <string name="wrap_lines">Ombryd lange linjer</string>
+    <string name="font_size">Skriftstørrelse</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Vand blomsterne</string>
+    <string name="lists">Lister</string>
+    <string name="density_comfortable">Luftig</string>
+    <string name="density_compact">Kompakt, flere noter på skærmen</string>
+    <string name="show_previews">Vis begyndelsen af teksten</string>
+    <string name="about">Om appen</string>
+    <string name="licenses">Licenser</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Appen gemmer dine noter som almindelige .md- og .txt-filer i en mappe i Google Drev, som du selv vælger.</string>
+    <string name="sign_in_privacy">Google vil bede om adgang til Google Drev. Noterne sendes kun mellem denne telefon og Google Drev.</string>
+    <string name="sign_in_google">Log ind med Google</string>
+    <string name="sign_in_refused">Der blev ikke givet adgang. Uden den kan synkroniseringen ikke fungere.</string>
+    <string name="drive_unreachable">Google Drev kunne ikke nås. Tjek forbindelsen.</string>
+    <string name="my_drive">Mit drev</string>
+    <string name="folder_explanation">Åbn mappen med dine noter. Dens .md- og .txt-filer synkroniseres, men undermapper gør ikke.</string>
+    <string name="no_subfolders">Ingen undermapper her</string>
+    <string name="use_this_folder">Brug denne mappe</string>
+    <string name="connect_folder">Tilknyt mappen</string>
+    <string name="change_folder">Skift mappe</string>
+    <string name="new_folder">Ny mappe: %1$s</string>
+    <string name="old_folder">Nuværende mappe: %1$s</string>
+    <string name="checking_notes">Tjekker, hvilke noter der er i sikkerhed i Drev…</string>
+    <string name="changing_folder">Tjekker ufærdige uploads og ændrer tilknytningen…</string>
+    <string name="no_notes_affected">Der er ingen noter på denne telefon, så intet ændres her.</string>
+    <string name="confirmed_explanation">De flyttes fra denne telefon til appens papirkurv, hvor de bliver i 30 dage. Filerne i Drev ændres ikke.</string>
+    <string name="others_explanation">Deres tekst er ikke i Drev, eller det kunne ikke tjekkes. Den eneste kopi er måske på denne telefon.</string>
+    <string name="others_keep">Behold dem, og upload dem til den nye mappe</string>
+    <string name="others_keep_sign_out">Behold dem på denne telefon</string>
+    <string name="others_trash">Flyt dem til appens papirkurv i 30 dage</string>
+    <string name="change_unsaved">Teksten i en åben note kunne ikke gemmes. Gå tilbage til den først.</string>
+    <string name="change_unreachable">Google Drev kunne ikke nås for at tjekke en ufærdig upload. Intet er ændret. Prøv igen, når du har forbindelse.</string>
+    <string name="change_sign_in_title">Log først ind på den gamle konto</string>
+    <string name="change_sign_in">En upload blev afbrudt. Appen skal tjekke i Drev, om den overskrev en ændring fra en anden enhed. Intet er ændret endnu.</string>
+    <string name="skip_check_explanation">Hvis du ikke længere kan logge ind på den konto, kan du fortsætte uden tjekket. Dine noter på denne telefon er ikke berørt, men hvis en ændring fra en anden enhed blev overskrevet, kan appen ikke redde den.</string>
+    <string name="skip_check">Fortsæt uden tjekket</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Synkronisering, %1$d note kræver handling</item>
+        <item quantity="other">Synkronisering, %1$d noter kræver handling</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d note er forsvundet fra mappen i Drev. Blev den fjernet med vilje?</item>
+        <item quantity="other">%1$d noter er forsvundet fra mappen i Drev. Blev de fjernet med vilje?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d note er forsvundet fra mappen i Drev</item>
+        <item quantity="other">%1$d noter er forsvundet fra mappen i Drev</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d note kunne ikke synkroniseres. Næste synkronisering prøver igen.</item>
+        <item quantity="other">%1$d noter kunne ikke synkroniseres. Næste synkronisering prøver igen.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d dag tilbage</item>
+        <item quantity="other">%1$d dage tilbage</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d note fra denne telefon bliver uploadet til denne mappe. Noterne i mappen bliver downloadet. Intet slettes.</item>
+        <item quantity="other">%1$d noter fra denne telefon bliver uploadet til denne mappe. Noterne i mappen bliver downloadet. Intet slettes.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d note er i sikkerhed i Drev</item>
+        <item quantity="other">%1$d noter er i sikkerhed i Drev</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d note er måske kun på denne telefon</item>
+        <item quantity="other">%1$d noter er måske kun på denne telefon</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Fastgør øverst</string>
+    <string name="unpin">Frigør</string>
+    <string name="pinned">Fastgjort</string>
+    <string name="share">Del</string>
+    <string name="share_empty">Der er ingen tekst at dele</string>
+    <string name="share_too_long">Denne note er for lang til, at Android kan sende den til en anden app</string>
+    <string name="received_empty">Intet blev gemt: der var ingen tekst</string>
+    <string name="received_not_saved">Den delte tekst kunne ikke gemmes. Der er måske ikke mere ledig plads. Luk ikke appen, den bliver ved med at prøve.</string>
+    <string name="behaviour">App</string>
+    <string name="app_lock">Applås</string>
+    <string name="app_lock_explanation">Beder om telefonens fingeraftryk, ansigt eller pinkode, når du åbner appen. Det skjuler noterne for en person, der sidder med din oplåste telefon. De bliver ikke krypteret.</string>
+    <string name="open_last">Åbn den seneste note</string>
+    <string name="open_last_explanation">Start med den note, der var åben, da du forlod appen</string>
+    <string name="language">Sprog</string>
+    <string name="language_explanation">Åbner telefonens indstillinger for denne app</string>
+    <string name="version">Version %1$s</string>
+    <string name="source_code">Kildekode</string>
+    <string name="locked">Dine noter er låst</string>
+    <string name="unlock">Lås op</string>
+    <string name="unlock_title">Lås dine noter op</string>
+    <string name="lock_on_title">Slå applåsen til</string>
+    <string name="lock_off_title">Slå applåsen fra</string>
+    <string name="message_no_screen_lock">Angiv først en pinkode, et mønster eller en adgangskode i telefonens indstillinger. Applåsen bruger den.</string>
+    <string name="message_lock_off">Applåsen er nu slået fra, fordi telefonen ikke længere har en skærmlås</string>
+    <string name="symbol_row">Række med symboler over tastaturet</string>
+    <string name="symbol_task">Afkrydsningsfelt</string>
+    <string name="symbol_list">Listepunkt</string>
+    <string name="symbol_heading">Overskrift</string>
+    <string name="symbol_outdent">Mindre indrykning</string>
+    <string name="symbol_indent">Større indrykning</string>
+    <string name="symbol_bold">Fed</string>
+    <string name="symbol_italic">Kursiv</string>
+    <string name="symbol_code">Kode</string>
+    <string name="symbol_quote">Citat</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Gennemstregning</string>
+    <string name="full_screen">Fuld skærm</string>
+    <string name="leave_full_screen">Afslut fuld skærm</string>
+    <string name="copy_as_utf8">Lav en redigerbar kopi</string>
+    <string name="widget_description">Starter en ny note</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Sammenlign</string>
+    <string name="compare_with_other">Sammenlign med den anden version</string>
+    <string name="compare_from_drive">Fra Drev</string>
+    <string name="compare_from_phone">Fra denne telefon</string>
+    <string name="compare_from_device">Fra ”%1$s”</string>
+    <string name="compare_original">Oprindelig note</string>
+    <string name="compare_copy">Konfliktkopi</string>
+    <string name="compare_previous">Tidligere version</string>
+    <string name="compare_current">Nuværende tekst</string>
+    <string name="compare_choose">”%1$s” har flere andre versioner. Hvilken vil du sammenligne den med?</string>
+    <string name="compare_nothing">Der findes ikke længere en anden version af denne note. Den kan være blevet omdøbt, flyttet eller slettet.</string>
+    <string name="compare_gone">”%1$s” findes ikke længere. Se i papirkurven.</string>
+    <string name="compare_damaged">Teksten i ”%1$s” er beskadiget på denne telefon, så den kan ikke sammenlignes.</string>
+    <string name="compare_open">Åbn ”%1$s”</string>
+    <string name="compare_same">Teksterne er ens.</string>
+    <string name="compare_same_line_breaks">Teksterne er ens. Filerne adskiller sig kun ved, hvordan linjeskift er gemt: som i Windows eller som i andre systemer.</string>
+    <string name="compare_same_mark">Teksterne er ens. Filerne adskiller sig kun ved, hvordan linjeskift er gemt, eller ved et usynligt mærke i begyndelsen.</string>
+    <string name="compare_same_unreadable">Det, der kan vises, er ens, men filerne er ikke ens. Mindst en af dem er ikke i UTF-8.</string>
+    <string name="compare_rough">Teksterne er meget forskellige, så nogle linjer, der findes i begge, kan blive vist som ændret.</string>
+    <string name="compare_not_utf8">Ikke UTF-8, nogle tegn kan være forkerte</string>
+    <string name="compare_unsaved">Ikke gemt endnu. Indtil det er gemt, skal begge versioner blive.</string>
+    <string name="compare_with_current">Sammenlign med den nuværende tekst</string>
+    <string name="compare_removed_lines">De fjernede linjer er fra denne version:</string>
+    <string name="compare_added_lines">De tilføjede linjer er fra denne version:</string>
+    <string name="compare_removed_line">Fjernet: %1$s</string>
+    <string name="compare_added_line">Tilføjet: %1$s</string>
+    <string name="compare_empty_line">tom linje</string>
+    <string name="compare_unfold">Vis disse linjer</string>
+    <string name="compare_keep">Behold denne version</string>
+    <string name="compare_keep_title">Vil du kun beholde én version?</string>
+    <string name="compare_keep_text">”%1$s” flyttes til papirkurven, hvor du kan gendanne den i 30 dage.\n\n”%2$s” forbliver, som den er.</string>
+    <string name="compare_move_to_trash">Flyt til papirkurven</string>
+    <string name="compare_changed">En af noterne er lige blevet ændret, så intet blev flyttet. Se på sammenligningen igen.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d linje findes kun i denne version</item>
+        <item quantity="other">%1$d linjer findes kun i denne version</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d uændret linje</item>
+        <item quantity="other">%1$d uændrede linjer</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Læs</string>
+    <string name="edit_note">Rediger</string>
+    <string name="typeface_serif">Med seriffer</string>
+    <string name="font">Skrifttype</string>
+    <string name="list_font">Skrifttype på notelisten</string>
+    <string name="show_sizes">Vis filstørrelsen</string>
+    <string name="open_links">Links: understreg, og åbn med et tryk</string>
+    <string name="licenses_explanation">Skrifttyperne og bibliotekerne til formateret tekst</string>
+    <string name="save">Gem</string>
+    <string name="do_not_save">Gem ikke</string>
+    <string name="save_question">Vil du gemme ændringerne?</string>
+    <string name="save_question_text">Hvis du ikke gemmer, får noten sin tidligere tekst tilbage. Det, du har skrevet, bliver under ”Tidligere versioner” i 30 dage.</string>
+    <string name="save_question_new">Hvis du ikke gemmer, flyttes den nye note til papirkurven, hvor den bliver i 30 dage.</string>
+    <string name="message_discarded">Ændringerne blev ikke gemt</string>
+    <string name="reason_discarded">Ikke gemt, da noten blev lukket</string>
+    <string name="confirm_changes">Spørg, før en ændret note lukkes</string>
+    <string name="confirm_changes_explanation">Spørger ikke efter et tryk på ”Gem”. Teksten gemmes også af sig selv, mens du skriver, så intet går tabt, hvis appen stopper.</string>
+    <string name="separators">Linjer mellem noter</string>
+    <string name="sign_in_other_account">Dette er ikke den konto, som mappen med dine noter tilhører. Vælg den konto, eller log først ud i indstillingerne.</string>
+    <string name="sign_in_not_available">Google tillader ikke login på denne telefon eller for denne version af appen. Det kræver Google Play-tjenester. Dine noter bliver på telefonen.</string>
+    <string name="message_setting_failed">Indstillingen kunne ikke gemmes. Er telefonens lagerplads fuld?</string>
+</resources>

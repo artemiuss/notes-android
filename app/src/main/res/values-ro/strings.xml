@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Note</string>
+    <string name="back">Înapoi</string>
+    <string name="cancel">Anulează</string>
+    <string name="clear">Șterge textul</string>
+    <string name="connect">Conectează Google Drive</string>
+    <string name="connect_short">Conectează</string>
+    <string name="choose_folder">Alege un dosar</string>
+    <string name="decide">Decide</string>
+    <string name="delete">Șterge</string>
+    <string name="got_it">Am înțeles</string>
+    <string name="more_options">Mai multe opțiuni</string>
+    <string name="name">Nume</string>
+    <string name="open">Deschide</string>
+    <string name="previous_versions">Versiuni anterioare</string>
+    <string name="rename">Redenumește</string>
+    <string name="restore">Restabilește</string>
+    <string name="sort_selected">Selectat</string>
+    <string name="sign_in">Conectează-te</string>
+    <string name="sign_out">Deconectează-te</string>
+    <string name="sync">Sincronizare</string>
+    <string name="syncing">Se sincronizează…</string>
+    <string name="trash">Coș de gunoi</string>
+    <string name="try_again">Încearcă din nou</string>
+    <string name="undo">Anulează</string>
+    <string name="yesterday">Ieri</string>
+    <string name="last_sync">Sincronizare: %1$s</string>
+    <string name="note_text">Textul notei</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Mutată în coșul de gunoi</string>
+    <string name="message_connect_first">Conectează Google Drive ca să sincronizezi notele</string>
+    <string name="message_failed">Nu a reușit. Nu s-a schimbat nimic.</string>
+    <string name="message_folder">Dosar conectat: „%1$s”</string>
+    <string name="message_restored">Restabilită ca „%1$s”</string>
+    <string name="message_signed_out">Te-ai deconectat</string>
+    <string name="message_settings_lost">Setările erau deteriorate și au revenit la valorile prestabilite. Fixările s-au pierdut, notele nu sunt afectate.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Conflict: versiunea din Drive</string>
+    <string name="state_conflict_phone">Conflict: versiunea de pe telefon</string>
+    <string name="state_damaged">Deteriorată pe acest telefon</string>
+    <string name="state_not_in_drive">Nu este în Drive</string>
+    <string name="state_only_on_phone">Doar pe acest telefon</string>
+    <string name="state_recovered">Text recuperat</string>
+    <string name="state_removal_approved">Va fi eliminată la următoarea sincronizare</string>
+    <string name="state_removal_asked">Eliminată din Drive?</string>
+    <string name="state_synced">Sincronizată</string>
+    <string name="state_waiting">Așteaptă încărcarea</string>
+
+    <!-- Note list -->
+    <string name="notes">Note</string>
+    <string name="new_note">Notă nouă</string>
+    <string name="new_note_name">Notă nouă.md</string>
+    <string name="no_notes">Încă nu există note. Atinge + ca să o scrii pe prima.</string>
+    <string name="date">Dată</string>
+    <string name="sorted">Ordine: %1$s</string>
+    <string name="sort_newest">Cele mai noi primele</string>
+    <string name="sort_oldest">Cele mai vechi primele</string>
+    <string name="sort_a_z">Nume, de la A la Z</string>
+    <string name="sort_z_a">Nume, de la Z la A</string>
+    <string name="search">Caută</string>
+    <string name="search_hint">Caută în nume și în texte</string>
+    <string name="close_search">Închide căutarea</string>
+    <string name="nothing_found">Niciun rezultat pentru „%1$s”</string>
+    <string name="banner_unsaved">Textul notei „%1$s” nu a putut fi salvat. Nu închide aplicația, aceasta încearcă în continuare.</string>
+    <string name="banner_sign_in">Sincronizarea s-a oprit: Google îți cere să te conectezi din nou. Notele tale sunt în siguranță pe acest telefon.</string>
+    <string name="banner_not_connected">Notele tale sunt doar pe acest telefon. Conectează Google Drive ca să le sincronizezi.</string>
+    <string name="banner_no_folder">Alege dosarul din Google Drive în care sunt notele tale.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Nesalvat</string>
+    <string name="editor_saving">Se salvează…</string>
+    <string name="editor_waiting">Salvat pe telefon, așteaptă încărcarea</string>
+    <string name="save_failed">Textul nu a putut fi salvat pe telefon. Poate că nu mai este spațiu liber. Textul este încă aici, iar aplicația încearcă în continuare. Nu închide aplicația.</string>
+    <string name="notice_conflict_copy">Această notă s-a schimbat în Drive în timp ce scriai. Textul tău este acum în această copie separată. Nota originală are versiunea din Drive.</string>
+    <string name="notice_new_note">Nota originală a fost eliminată în timp ce scriai. Textul tău a fost salvat ca notă nouă, „%1$s”.</string>
+    <string name="notice_removed">Această notă a fost eliminată și este în coșul de gunoi. Dacă modifici textul, el devine o notă nouă.</string>
+    <string name="mark_conflict_phone">Nota a fost modificată și pe acest telefon, și în Drive. Această copie are versiunea de pe acest telefon, iar nota originală are versiunea din Drive. Ambele sunt păstrate.</string>
+    <string name="mark_conflict_drive">Nota a fost modificată și pe acest telefon, și în Drive. Aceasta este versiunea din Drive, iar cea de pe acest telefon este într-o copie separată. Ambele sunt păstrate.</string>
+    <string name="mark_recovered">Acest text a fost scris pe alt dispozitiv și a fost suprascris de o încărcare. Aplicația l-a salvat ca notă separată.</string>
+    <string name="mark_recovered_several">Este posibil ca o încărcare să fi suprascris texte de pe alt dispozitiv. Le găsești timp de 30 de zile printre versiunile anterioare ale acestei note.</string>
+    <string name="mark_removal_asked">Multe note au dispărut deodată din dosarul din Drive, iar aceasta este una dintre ele.</string>
+    <string name="read_only_not_utf8">Acest fișier nu este în format UTF-8, așa că aici poate fi doar citit. Unele caractere pot fi greșite. O copie în UTF-8 poate fi editată, iar fișierul rămâne așa cum este.</string>
+    <string name="read_only_too_large">Acest fișier are peste 2 MB, așa că aici poate fi doar citit.</string>
+    <string name="damaged_explanation">Textul acestei note este deteriorat pe acest telefon. Dacă nota este în Drive, următoarea sincronizare o descarcă din nou. Uită-te și la versiunile anterioare.</string>
+    <string name="note_missing">Această notă nu mai există. Caut-o în coșul de gunoi.</string>
+    <string name="redo">Repetă</string>
+    <string name="find_in_note">Găsește în notă</string>
+    <string name="find_position">%1$d din %2$d</string>
+    <string name="find_previous">Rezultatul anterior</string>
+    <string name="find_next">Rezultatul următor</string>
+    <string name="line_numbers">Numere de rând</string>
+    <string name="current_line">Evidențiază rândul curent</string>
+    <string name="highlight">Evidențiază Markdown</string>
+    <string name="auto_indent">Indentează rândul nou ca pe cel dinainte</string>
+    <string name="auto_capitals">Începe propozițiile cu majusculă</string>
+    <string name="suggestions">Sugerează și corectează cuvinte</string>
+    <string name="line_spacing">Spațiere între rânduri</string>
+    <string name="line_spacing_tight">Mică</string>
+    <string name="line_spacing_normal">Normală</string>
+    <string name="line_spacing_wide">Mare</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sincronizează acum</string>
+    <string name="never_synced">Încă nesincronizat</string>
+    <string name="last_success">Ultima sincronizare reușită: %1$s</string>
+    <string name="needs_attention">Necesită atenție</string>
+    <string name="activity">Activitate</string>
+    <string name="no_activity">Încă nu s-a întâmplat nimic.</string>
+    <string name="result_finished">Încheiată fără probleme</string>
+    <string name="result_no_folder">Nu este conectat niciun dosar din Google Drive. Notele sunt doar pe acest telefon.</string>
+    <string name="result_already_running">O altă sincronizare era încă în curs.</string>
+    <string name="result_cancelled">Sincronizarea a fost întreruptă. Următoarea o continuă.</string>
+    <string name="result_folder_unavailable">Dosarul nu este disponibil în Drive sau se află acolo în coșul de gunoi. Din această cauză nu s-a modificat nicio notă.</string>
+    <string name="result_sign_in_needed">Google îți cere să te conectezi din nou. Până atunci, modificările rămân pe telefon.</string>
+    <string name="result_drive_error">Google Drive nu a putut fi accesat sau a refuzat solicitarea. Modificările rămân pe telefon și se trimit mai târziu.</string>
+    <string name="database_unreadable">Notele de pe acest telefon nu pot fi citite. Aplicația nu a modificat și nu a șters nimic. Închide aplicația și deschide-o din nou. Dacă ai instalat o versiune mai veche, instaleaz-o din nou pe cea mai nouă.</string>
+    <string name="result_storage_error">Telefonul nu a putut stoca notele. Verifică spațiul liber.</string>
+    <string name="not_in_drive_explanation">Fișierul a fost șters definitiv sau aplicația nu mai are acces la el. Nota este încă pe acest telefon.</string>
+    <string name="delete_from_phone">Șterge de pe telefon</string>
+    <string name="upload_again">Încarcă din nou în Drive</string>
+    <string name="removals_explanation">Sunt încă pe acest telefon. Au fost eliminate intenționat?</string>
+    <string name="remove_from_phone">Da, mută în coșul de gunoi</string>
+    <string name="keep_and_upload">Nu, încarcă din nou</string>
+    <string name="event_uploaded">Încărcată</string>
+    <string name="event_downloaded">Descărcată</string>
+    <string name="event_created">Creată în Drive</string>
+    <string name="event_trashed">Mutată în coșul de gunoi din Drive</string>
+    <string name="event_removed">Mutată în coșul de gunoi de pe telefon</string>
+    <string name="event_deletion_cancelled">Ștergere anulată, nota a fost modificată în Drive</string>
+    <string name="event_conflict">Conflict, ambele versiuni au fost păstrate</string>
+    <string name="event_recovered">Text suprascris recuperat</string>
+    <string name="event_renamed">Redenumită în Drive</string>
+    <string name="event_name_replaced">Redenumită în ambele locuri, s-a păstrat numele din Drive</string>
+    <string name="event_previous_name">Numele de pe telefon: %1$s</string>
+    <string name="event_not_in_drive">Nu a fost găsită în Drive</string>
+    <string name="event_history_unavailable">Nu s-a putut verifica dacă a fost suprascrisă altă modificare</string>
+    <string name="event_failed">Nesincronizată</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Notele rămân în acest coș de gunoi 30 de zile.</string>
+    <string name="trash_empty">Coșul de gunoi este gol. Notele șterse rămân aici 30 de zile.</string>
+    <string name="versions_hint">Textele înlocuite la sincronizare și modificările pe care nu le-ai salvat rămân aici 30 de zile. „Restabilește” creează o notă nouă.</string>
+    <string name="versions_empty">Nu există versiuni anterioare. Textele înlocuite la sincronizare și modificările pe care nu le salvezi rămân aici 30 de zile.</string>
+    <string name="reason_deleted_on_phone">Ștearsă pe acest telefon</string>
+    <string name="reason_removed_in_drive">Ștearsă sau mutată în Drive</string>
+    <string name="reason_folder_changed">S-a schimbat dosarul din Drive sau contul</string>
+    <string name="reason_previous_version">Înlocuită cu versiunea din Drive</string>
+    <string name="reason_overwritten">Suprascrisă în Drive de o încărcare</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Vezi textul</string>
+    <string name="saved_damaged">Acest text este deteriorat pe telefon și nu poate fi afișat.</string>
+    <string name="saved_missing">Acest element nu mai este în coșul de gunoi.</string>
+
+    <!-- Settings -->
+    <string name="settings">Setări</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Fără el, notele rămân doar pe acest telefon</string>
+    <string name="account">Cont</string>
+    <string name="folder">Dosar</string>
+    <string name="no_folder">Încă neales</string>
+    <string name="sign_out_explanation">Aplicația îți arată mai întâi ce se întâmplă cu notele</string>
+    <string name="theme">Temă</string>
+    <string name="theme_system">Ca sistemul</string>
+    <string name="theme_light">Deschisă</string>
+    <string name="theme_dark">Întunecată</string>
+    <string name="typeface_monospace">Monospațiat, al sistemului</string>
+    <string name="typeface_sans">Fără serife</string>
+    <string name="wrap_lines">Încadrează rândurile lungi</string>
+    <string name="font_size">Dimensiunea fontului</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] De udat florile</string>
+    <string name="lists">Liste</string>
+    <string name="density_comfortable">Aerisit</string>
+    <string name="density_compact">Compact, mai multe note pe ecran</string>
+    <string name="show_previews">Afișează începutul textului</string>
+    <string name="about">Despre</string>
+    <string name="licenses">Licențe</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Aplicația îți păstrează notele ca fișiere .md și .txt obișnuite, într-un dosar din Google Drive ales de tine.</string>
+    <string name="sign_in_privacy">Google îți va cere acces la Google Drive. Notele circulă doar între acest telefon și Google Drive.</string>
+    <string name="sign_in_google">Conectează-te cu Google</string>
+    <string name="sign_in_refused">Accesul nu a fost acordat. Fără el, sincronizarea nu poate funcționa.</string>
+    <string name="drive_unreachable">Google Drive nu a putut fi accesat. Verifică conexiunea.</string>
+    <string name="my_drive">Contul meu Drive</string>
+    <string name="folder_explanation">Deschide dosarul cu notele tale. Se sincronizează fișierele .md și .txt din el, nu și subdosarele.</string>
+    <string name="no_subfolders">Aici nu sunt subdosare</string>
+    <string name="use_this_folder">Folosește acest dosar</string>
+    <string name="connect_folder">Conectează dosarul</string>
+    <string name="change_folder">Schimbă dosarul</string>
+    <string name="new_folder">Dosar nou: %1$s</string>
+    <string name="old_folder">Dosar actual: %1$s</string>
+    <string name="checking_notes">Se verifică ce note sunt în siguranță în Drive…</string>
+    <string name="changing_folder">Se verifică încărcările neterminate și se schimbă conexiunea…</string>
+    <string name="no_notes_affected">Nu există note pe acest telefon, așa că aici nu se schimbă nimic.</string>
+    <string name="confirmed_explanation">Se mută de pe acest telefon în coșul de gunoi al aplicației, unde rămân 30 de zile. Fișierele din Drive nu se modifică.</string>
+    <string name="others_explanation">Textul lor nu este în Drive sau acest lucru nu a putut fi verificat. Este posibil ca singura copie să fie pe acest telefon.</string>
+    <string name="others_keep">Păstrează-le și încarcă-le în dosarul nou</string>
+    <string name="others_keep_sign_out">Păstrează-le pe acest telefon</string>
+    <string name="others_trash">Mută-le în coșul de gunoi al aplicației pentru 30 de zile</string>
+    <string name="change_unsaved">Textul unei note deschise nu a putut fi salvat. Întoarce-te mai întâi la ea.</string>
+    <string name="change_unreachable">Google Drive nu a putut fi accesat pentru a verifica o încărcare neterminată. Nu s-a schimbat nimic. Încearcă din nou când ai conexiune.</string>
+    <string name="change_sign_in_title">Conectează-te mai întâi la contul vechi</string>
+    <string name="change_sign_in">O încărcare a fost întreruptă. Aplicația trebuie să verifice în Drive dacă a suprascris o modificare de pe alt dispozitiv. Încă nu s-a schimbat nimic.</string>
+    <string name="skip_check_explanation">Dacă nu te mai poți conecta la acel cont, poți continua fără verificare. Notele de pe acest telefon nu sunt afectate, dar dacă a fost suprascrisă o modificare de pe alt dispozitiv, aplicația nu o va putea recupera.</string>
+    <string name="skip_check">Continuă fără verificare</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sincronizare, %1$d notă necesită atenție</item>
+        <item quantity="few">Sincronizare, %1$d note necesită atenție</item>
+        <item quantity="other">Sincronizare, %1$d de note necesită atenție</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d notă a dispărut din dosarul din Drive. A fost eliminată intenționat?</item>
+        <item quantity="few">%1$d note au dispărut din dosarul din Drive. Au fost eliminate intenționat?</item>
+        <item quantity="other">%1$d de note au dispărut din dosarul din Drive. Au fost eliminate intenționat?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d notă a dispărut din dosarul din Drive</item>
+        <item quantity="few">%1$d note au dispărut din dosarul din Drive</item>
+        <item quantity="other">%1$d de note au dispărut din dosarul din Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d notă nu a putut fi sincronizată. Următoarea sincronizare încearcă din nou.</item>
+        <item quantity="few">%1$d note nu au putut fi sincronizate. Următoarea sincronizare încearcă din nou.</item>
+        <item quantity="other">%1$d de note nu au putut fi sincronizate. Următoarea sincronizare încearcă din nou.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">A mai rămas %1$d zi</item>
+        <item quantity="few">Au mai rămas %1$d zile</item>
+        <item quantity="other">Au mai rămas %1$d de zile</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d notă de pe acest telefon va fi încărcată în acest dosar. Notele din dosar vor fi descărcate. Nu se șterge nimic.</item>
+        <item quantity="few">%1$d note de pe acest telefon vor fi încărcate în acest dosar. Notele din dosar vor fi descărcate. Nu se șterge nimic.</item>
+        <item quantity="other">%1$d de note de pe acest telefon vor fi încărcate în acest dosar. Notele din dosar vor fi descărcate. Nu se șterge nimic.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d notă este în siguranță în Drive</item>
+        <item quantity="few">%1$d note sunt în siguranță în Drive</item>
+        <item quantity="other">%1$d de note sunt în siguranță în Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">Este posibil ca %1$d notă să fie doar pe acest telefon</item>
+        <item quantity="few">Este posibil ca %1$d note să fie doar pe acest telefon</item>
+        <item quantity="other">Este posibil ca %1$d de note să fie doar pe acest telefon</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Fixează sus</string>
+    <string name="unpin">Anulează fixarea</string>
+    <string name="pinned">Fixată</string>
+    <string name="share">Distribuie</string>
+    <string name="share_empty">Nu există text de distribuit</string>
+    <string name="share_too_long">Această notă este prea lungă ca Android să o poată trimite altei aplicații</string>
+    <string name="received_empty">Nu s-a salvat nimic: nu era niciun text</string>
+    <string name="received_not_saved">Textul primit nu a putut fi salvat. Poate că nu mai este spațiu liber. Nu închide aplicația, aceasta încearcă în continuare.</string>
+    <string name="behaviour">Aplicație</string>
+    <string name="app_lock">Blocarea aplicației</string>
+    <string name="app_lock_explanation">La deschiderea aplicației ți se cere amprenta, chipul sau codul PIN al telefonului. Așa notele sunt ascunse de cineva care îți ține în mână telefonul deblocat. Notele nu sunt criptate.</string>
+    <string name="open_last">Deschide ultima notă</string>
+    <string name="open_last_explanation">Începe cu nota care era deschisă când ai ieșit din aplicație</string>
+    <string name="language">Limbă</string>
+    <string name="language_explanation">Deschide setările telefonului pentru această aplicație</string>
+    <string name="version">Versiunea %1$s</string>
+    <string name="source_code">Cod sursă</string>
+    <string name="locked">Notele tale sunt blocate</string>
+    <string name="unlock">Deblochează</string>
+    <string name="unlock_title">Deblochează-ți notele</string>
+    <string name="lock_on_title">Activează blocarea aplicației</string>
+    <string name="lock_off_title">Dezactivează blocarea aplicației</string>
+    <string name="message_no_screen_lock">Mai întâi setează un cod PIN, un model sau o parolă în setările telefonului. Blocarea aplicației folosește aceeași metodă.</string>
+    <string name="message_lock_off">Blocarea aplicației este acum dezactivată, pentru că telefonul nu mai are blocarea ecranului</string>
+    <string name="symbol_row">Rând de simboluri deasupra tastaturii</string>
+    <string name="symbol_task">Casetă de bifat</string>
+    <string name="symbol_list">Element de listă</string>
+    <string name="symbol_heading">Titlu</string>
+    <string name="symbol_outdent">Micșorează indentarea</string>
+    <string name="symbol_indent">Mărește indentarea</string>
+    <string name="symbol_bold">Aldin</string>
+    <string name="symbol_italic">Cursiv</string>
+    <string name="symbol_code">Cod</string>
+    <string name="symbol_quote">Citat</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Tăiat</string>
+    <string name="full_screen">Ecran complet</string>
+    <string name="leave_full_screen">Ieși din ecranul complet</string>
+    <string name="copy_as_utf8">Creează o copie editabilă</string>
+    <string name="widget_description">Începe o notă nouă</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Compară</string>
+    <string name="compare_with_other">Compară cu cealaltă versiune</string>
+    <string name="compare_from_drive">Din Drive</string>
+    <string name="compare_from_phone">De pe acest telefon</string>
+    <string name="compare_from_device">De pe „%1$s”</string>
+    <string name="compare_original">Nota originală</string>
+    <string name="compare_copy">Copie din cauza conflictului</string>
+    <string name="compare_previous">Versiune anterioară</string>
+    <string name="compare_current">Text curent</string>
+    <string name="compare_choose">„%1$s” are mai multe alte versiuni. Cu care vrei să o compari?</string>
+    <string name="compare_nothing">Nu mai există altă versiune a acestei note. Poate a fost redenumită, mutată sau ștearsă.</string>
+    <string name="compare_gone">„%1$s” nu mai există. Caut-o în coșul de gunoi.</string>
+    <string name="compare_damaged">Textul notei „%1$s” este deteriorat pe acest telefon, așa că nu poate fi comparat.</string>
+    <string name="compare_open">Deschide „%1$s”</string>
+    <string name="compare_same">Textele sunt identice.</string>
+    <string name="compare_same_line_breaks">Textele sunt identice. Fișierele diferă doar prin modul în care sunt stocate sfârșiturile de rând: ca în Windows sau ca în alte sisteme.</string>
+    <string name="compare_same_mark">Textele sunt identice. Fișierele diferă doar prin modul în care sunt stocate sfârșiturile de rând sau printr-un marcaj invizibil la început.</string>
+    <string name="compare_same_unreadable">Tot ce poate fi afișat este identic, dar fișierele nu sunt. Cel puțin unul dintre ele nu este în UTF-8.</string>
+    <string name="compare_rough">Aceste texte sunt foarte diferite, așa că unele rânduri care există în ambele pot apărea ca modificate.</string>
+    <string name="compare_not_utf8">Nu este UTF-8, unele caractere pot fi greșite</string>
+    <string name="compare_unsaved">Încă nesalvată. Până la salvare, trebuie să rămână ambele versiuni.</string>
+    <string name="compare_with_current">Compară cu textul curent</string>
+    <string name="compare_removed_lines">Rândurile eliminate sunt din această versiune:</string>
+    <string name="compare_added_lines">Rândurile adăugate sunt din această versiune:</string>
+    <string name="compare_removed_line">Eliminat: %1$s</string>
+    <string name="compare_added_line">Adăugat: %1$s</string>
+    <string name="compare_empty_line">rând gol</string>
+    <string name="compare_unfold">Afișează aceste rânduri</string>
+    <string name="compare_keep">Păstrează această versiune</string>
+    <string name="compare_keep_title">Păstrezi o singură versiune?</string>
+    <string name="compare_keep_text">„%1$s” se mută în coșul de gunoi, de unde o poți restabili timp de 30 de zile.\n\n„%2$s” rămâne așa cum este.</string>
+    <string name="compare_move_to_trash">Mută în coșul de gunoi</string>
+    <string name="compare_changed">Una dintre note tocmai s-a modificat, așa că nu s-a mutat nimic. Uită-te din nou la comparație.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d rând este doar în această versiune</item>
+        <item quantity="few">%1$d rânduri sunt doar în această versiune</item>
+        <item quantity="other">%1$d de rânduri sunt doar în această versiune</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d rând nemodificat</item>
+        <item quantity="few">%1$d rânduri nemodificate</item>
+        <item quantity="other">%1$d de rânduri nemodificate</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Citește</string>
+    <string name="edit_note">Editează</string>
+    <string name="typeface_serif">Cu serife</string>
+    <string name="font">Font</string>
+    <string name="list_font">Fontul listei de note</string>
+    <string name="show_sizes">Afișează dimensiunea fișierului</string>
+    <string name="open_links">Linkuri: subliniază și deschide la atingere</string>
+    <string name="licenses_explanation">Fonturile și bibliotecile pentru textul formatat</string>
+    <string name="save">Salvează</string>
+    <string name="do_not_save">Nu salva</string>
+    <string name="save_question">Salvezi modificările?</string>
+    <string name="save_question_text">Dacă nu salvezi, nota revine la textul de dinainte. Ce ai scris rămâne 30 de zile la „Versiuni anterioare”.</string>
+    <string name="save_question_new">Dacă nu salvezi, nota nouă se mută în coșul de gunoi, unde rămâne 30 de zile.</string>
+    <string name="message_discarded">Modificările nu au fost salvate</string>
+    <string name="reason_discarded">Nesalvat la închiderea notei</string>
+    <string name="confirm_changes">Întreabă înainte de a închide o notă modificată</string>
+    <string name="confirm_changes_explanation">Nu întreabă după ce atingi „Salvează”. Textul se salvează și singur în timp ce scrii, așa că nu se pierde nimic dacă aplicația se oprește.</string>
+    <string name="separators">Linii între note</string>
+    <string name="sign_in_other_account">Dosarul cu notele tale nu aparține acestui cont. Alege contul căruia îi aparține sau deconectează-te mai întâi din setări.</string>
+    <string name="sign_in_not_available">Google nu permite conectarea pe acest telefon sau pentru această versiune a aplicației. Sunt necesare serviciile Google Play. Notele tale rămân pe telefon.</string>
+    <string name="message_setting_failed">Setarea nu a putut fi stocată. Este plin spațiul de stocare al telefonului?</string>
+</resources>
