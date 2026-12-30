@@ -1,0 +1,45 @@
+# Publishing on Google Play: what it takes
+
+Status: preparation only. Nothing has been submitted, and whether to publish is a separate decision (stage 6 of the [specification](../SPEC.md)). The Google pages were read on 2026-12-30.
+
+## The main question: access to Drive
+
+The app needs the `drive` scope. The narrower `drive.file` does not show files that were created on the computer (experiment E1 in the specification), so it is no alternative.
+
+| Question | What Google says | Meaning for this app |
+|---|---|---|
+| May a notes app use `drive`? | Restricted scope. Permitted types include "productivity and education" apps, with "note-taking" as an example ([scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth)) | the type of app fits; Google still decides after a review |
+| Is a security assessment needed? | Needed "if you store or transmit restricted scope data on servers", and for apps that can access the data "from or through a third-party server" ([verification](https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification)) | the app has no server, so probably not. No page says so outright: **ask Google during the verification** |
+| How often? | At least every 12 months, if it is needed. No price on the pages that were read | a yearly cost would hardly make sense for a free app |
+| How long does it take? | "Can potentially take several weeks" | start before the closed test ends |
+| Without verification? | A warning at sign-in and at most 100 new users in the lifetime of the project ([audience](https://support.google.com/cloud/answer/15549945)) | enough for a closed test, not for a public release |
+
+The Personal project of today's version cannot be converted. Publishing needs a new External project, with a new OAuth client for the key that Play signs with.
+
+## What has to exist
+
+| What | Who | State |
+|---|---|---|
+| Developer account | owner | missing. For personal accounts created after 13 November 2023: a [closed test](https://support.google.com/googleplay/android-developer/answer/14151465) with at least 12 testers for 14 days in a row |
+| Own domain, verified in Search Console, with a home page and the privacy policy | owner | missing. The verification asks for both on a domain of our own |
+| Name of the app | owner | open. "Notes" alone cannot be found in the store |
+| License of the source code | owner | open |
+| External project in Google Cloud with an OAuth client | owner, with instructions | missing |
+| Reasons for the scope and a demo video with the sign-in in English | can be prepared | after the name is chosen |
+| [Privacy policy](privacy-policy.md) | draft | contact and name are missing |
+| [Store texts](store-listing.md) in English and Russian | draft | name is missing |
+| Screenshots, icon 512 × 512, feature graphic 1024 × 500 | can be prepared | after the name is chosen |
+| App bundle (`.aab`) signed with an upload key | can be prepared | `./gradlew :app:bundleRelease` |
+
+## Data safety form
+
+The form and a link to a privacy policy are required for every app, also for one that collects nothing ([help](https://support.google.com/googleplay/android-developer/answer/10787469)). For Google, "collect" means sending data off the device. The app sends the notes to the user's own Google Drive and nowhere else. Whether that has to be declared as collection of user files is **not settled** and has to be checked against the wording in the Play Console before the form is filled in.
+
+Facts for the answers: no server of our own, no analytics, no advertising, no crash reporting. Requests go to Google only, over HTTPS. The notes and the e-mail address of the account are stored on the phone. Notes can be deleted in the app, in Drive, and by uninstalling it.
+
+## Recommended order
+
+1. Finish the two weeks of use on a copy of real notes (stage 4) and the final review (stage 5).
+2. The owner decides about the name, the domain and the license.
+3. External project, home page, privacy policy, then the verification with the question about the assessment.
+4. Closed test, then the public release. If Google insists on a yearly assessment, stay with the personal version or offer the APK on GitHub.
