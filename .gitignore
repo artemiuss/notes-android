@@ -1,0 +1,24 @@
+# Секреты: OAuth-клиенты, токены, ключи подписи
+client_secret*.json
+*token*.json
+google-services.json
+*.jks
+*.keystore
+keystore.properties
+.env
+
+# Результаты экспериментов: содержат ID файлов Drive
+experiments/results/
+
+# Python
+__pycache__/
+
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.cxx/
