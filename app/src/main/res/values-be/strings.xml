@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Нататкі</string>
+    <string name="back">Назад</string>
+    <string name="cancel">Скасаваць</string>
+    <string name="clear">Ачысціць</string>
+    <string name="connect">Падключыць Google Дыск</string>
+    <string name="connect_short">Падключыць</string>
+    <string name="choose_folder">Выбраць папку</string>
+    <string name="decide">Вырашыць</string>
+    <string name="delete">Выдаліць</string>
+    <string name="got_it">Зразумела</string>
+    <string name="more_options">Яшчэ</string>
+    <string name="name">Назва</string>
+    <string name="open">Адкрыць</string>
+    <string name="previous_versions">Ранейшыя версіі</string>
+    <string name="rename">Перайменаваць</string>
+    <string name="restore">Аднавіць</string>
+    <string name="sort_selected">Выбрана</string>
+    <string name="sign_in">Увайсці</string>
+    <string name="sign_out">Выйсці</string>
+    <string name="sync">Сінхранізацыя</string>
+    <string name="syncing">Сінхранізацыя…</string>
+    <string name="trash">Сметніца</string>
+    <string name="try_again">Паўтарыць</string>
+    <string name="undo">Адрабіць</string>
+    <string name="yesterday">Учора</string>
+    <string name="last_sync">Сінхранізацыя: %1$s</string>
+    <string name="note_text">Тэкст нататкі</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Перамешчана ў сметніцу</string>
+    <string name="message_connect_first">Каб сінхранізаваць нататкі, падключыце Google Дыск</string>
+    <string name="message_failed">Не атрымалася. Нічога не зменена.</string>
+    <string name="message_folder">Падключана папка «%1$s»</string>
+    <string name="message_restored">Адноўлена як «%1$s»</string>
+    <string name="message_signed_out">Вы выйшлі з уліковага запісу</string>
+    <string name="message_settings_lost">Налады былі пашкоджаны і вернуты да стандартных. Замацаванні страчаны, нататкі не закрануты.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Канфлікт: версія з Дыска</string>
+    <string name="state_conflict_phone">Канфлікт: версія з тэлефона</string>
+    <string name="state_damaged">Пашкоджана на гэтым тэлефоне</string>
+    <string name="state_not_in_drive">Няма на Дыску</string>
+    <string name="state_only_on_phone">Толькі на гэтым тэлефоне</string>
+    <string name="state_recovered">Выратаваны тэкст</string>
+    <string name="state_removal_approved">Будзе прыбрана пры сінхранізацыі</string>
+    <string name="state_removal_asked">Выдалена з Дыска?</string>
+    <string name="state_synced">Сінхранізавана</string>
+    <string name="state_waiting">Чакае запампоўкі</string>
+
+    <!-- Note list -->
+    <string name="notes">Нататкі</string>
+    <string name="new_note">Новая нататка</string>
+    <string name="new_note_name">Новая нататка.md</string>
+    <string name="no_notes">Нататак пакуль няма. Націсніце +, каб напісаць першую.</string>
+    <string name="date">Дата</string>
+    <string name="sorted">Парадак: %1$s</string>
+    <string name="sort_newest">Спачатку новыя</string>
+    <string name="sort_oldest">Спачатку старыя</string>
+    <string name="sort_a_z">Паводле назвы, ад А да Я</string>
+    <string name="sort_z_a">Паводле назвы, ад Я да А</string>
+    <string name="search">Пошук</string>
+    <string name="search_hint">Пошук у назвах і тэкстах</string>
+    <string name="close_search">Закрыць пошук</string>
+    <string name="nothing_found">Па запыце «%1$s» нічога не знойдзена</string>
+    <string name="banner_unsaved">Не ўдалося захаваць тэкст нататкі «%1$s». Не закрывайце праграму, яна працягвае спробы.</string>
+    <string name="banner_sign_in">Сінхранізацыя спынілася: Google просіць увайсці яшчэ раз. Вашы нататкі ў бяспецы на гэтым тэлефоне.</string>
+    <string name="banner_not_connected">Вашы нататкі ёсць толькі на гэтым тэлефоне. Каб сінхранізаваць іх, падключыце Google Дыск.</string>
+    <string name="banner_no_folder">Выберыце на Google Дыску папку з вашымі нататкамі.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Не захавана</string>
+    <string name="editor_saving">Захаванне…</string>
+    <string name="editor_waiting">Захавана на тэлефоне, чакае запампоўкі</string>
+    <string name="save_failed">Не ўдалося захаваць тэкст на тэлефоне. Магчыма, няма вольнага месца. Тэкст усё яшчэ тут, і праграма працягвае спробы. Не закрывайце яе.</string>
+    <string name="notice_conflict_copy">Пакуль вы пісалі, гэта нататка змянілася на Дыску. Ваш тэкст цяпер у гэтай асобнай копіі. У зыходнай нататцы — версія з Дыска.</string>
+    <string name="notice_new_note">Пакуль вы пісалі, зыходная нататка была выдалена. Ваш тэкст захаваны як новая нататка «%1$s».</string>
+    <string name="notice_removed">Гэта нататка выдалена і ляжыць у сметніцы. Калі змяніць тэкст, ён стане новай нататкай.</string>
+    <string name="mark_conflict_phone">Нататка зменена і на гэтым тэлефоне, і на Дыску. У гэтай копіі — версія з гэтага тэлефона, у зыходнай нататцы — версія з Дыска. Абедзве захаваны.</string>
+    <string name="mark_conflict_drive">Нататка зменена і на гэтым тэлефоне, і на Дыску. Тут версія з Дыска, а версія з гэтага тэлефона — у асобнай копіі. Абедзве захаваны.</string>
+    <string name="mark_recovered">Гэты тэкст быў напісаны на іншай прыладзе і перазапісаны пры запампоўцы. Праграма захавала яго як асобную нататку.</string>
+    <string name="mark_recovered_several">Магчыма, пры запампоўцы былі перазапісаны тэксты з іншай прылады. 30 дзён яны ёсць сярод ранейшых версій гэтай нататкі.</string>
+    <string name="mark_removal_asked">З папкі на Дыску адначасова знікла шмат нататак, і гэта — адна з іх.</string>
+    <string name="read_only_not_utf8">Гэты файл не ў кадыроўцы UTF-8, таму тут яго можна толькі чытаць. Некаторыя сімвалы могуць быць няправільнымі. Копію ў UTF-8 можна рэдагаваць, а сам файл не зменіцца.</string>
+    <string name="read_only_too_large">Гэты файл большы за 2 МБ, таму тут яго можна толькі чытаць.</string>
+    <string name="damaged_explanation">Тэкст гэтай нататкі пашкоджаны на гэтым тэлефоне. Калі нататка ёсць на Дыску, наступная сінхранізацыя спампуе яе зноў. Паглядзіце таксама ранейшыя версіі.</string>
+    <string name="note_missing">Гэтай нататкі больш няма. Пашукайце яе ў сметніцы.</string>
+    <string name="redo">Узнавіць</string>
+    <string name="find_in_note">Знайсці ў нататцы</string>
+    <string name="find_position">%1$d з %2$d</string>
+    <string name="find_previous">Папярэдняе супадзенне</string>
+    <string name="find_next">Наступнае супадзенне</string>
+    <string name="line_numbers">Нумары радкоў</string>
+    <string name="current_line">Вылучаць бягучы радок</string>
+    <string name="highlight">Вылучаць Markdown</string>
+    <string name="auto_indent">Новы радок з такім жа водступам</string>
+    <string name="auto_capitals">Пачынаць сказы з вялікай літары</string>
+    <string name="suggestions">Прапаноўваць і выпраўляць словы</string>
+    <string name="line_spacing">Міжрадковы інтэрвал</string>
+    <string name="line_spacing_tight">Вузкі</string>
+    <string name="line_spacing_normal">Звычайны</string>
+    <string name="line_spacing_wide">Шырокі</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Сінхранізаваць</string>
+    <string name="never_synced">Яшчэ не выконвалася</string>
+    <string name="last_success">Апошняя паспяховая: %1$s</string>
+    <string name="needs_attention">Патрабуе ўвагі</string>
+    <string name="activity">Журнал</string>
+    <string name="no_activity">Пакуль нічога не адбывалася.</string>
+    <string name="result_finished">Завершана без праблем</string>
+    <string name="result_no_folder">Папка на Google Дыску не падключана. Нататкі ёсць толькі на гэтым тэлефоне.</string>
+    <string name="result_already_running">Яшчэ ішла іншая сінхранізацыя.</string>
+    <string name="result_cancelled">Сінхранізацыя была перапынена. Наступная яе працягне.</string>
+    <string name="result_folder_unavailable">Папка на Дыску недаступная або знаходзіцца там у сметніцы. Ніводная нататка праз гэта не зменена.</string>
+    <string name="result_sign_in_needed">Google просіць увайсці яшчэ раз. Да гэтага змены застаюцца на тэлефоне.</string>
+    <string name="result_drive_error">Google Дыск недаступны або адхіліў запыт. Змены застаюцца на тэлефоне і будуць адпраўлены пазней.</string>
+    <string name="database_unreadable">Не ўдаецца прачытаць нататкі на гэтым тэлефоне. Праграма нічога не змяніла і не выдаліла. Закрыйце яе і адкрыйце зноў. Калі вы ўсталявалі старэйшую версію, усталюйце зноў навейшую.</string>
+    <string name="result_storage_error">Тэлефон не змог захаваць нататкі. Праверце вольнае месца.</string>
+    <string name="not_in_drive_explanation">Файл выдалены назаўсёды, або праграма страціла доступ да яго. Нататка ўсё яшчэ ёсць на гэтым тэлефоне.</string>
+    <string name="delete_from_phone">Выдаліць з тэлефона</string>
+    <string name="upload_again">Зноў запампаваць на Дыск</string>
+    <string name="removals_explanation">На гэтым тэлефоне яны ўсё яшчэ ёсць. Іх выдалілі наўмысна?</string>
+    <string name="remove_from_phone">Так, перамясціць у сметніцу</string>
+    <string name="keep_and_upload">Не, запампаваць зноў</string>
+    <string name="event_uploaded">Запампавана на Дыск</string>
+    <string name="event_downloaded">Спампавана з Дыска</string>
+    <string name="event_created">Створана на Дыску</string>
+    <string name="event_trashed">Перамешчана ў сметніцу на Дыску</string>
+    <string name="event_removed">Перамешчана ў сметніцу на тэлефоне</string>
+    <string name="event_deletion_cancelled">Выдаленне скасавана: нататка зменена на Дыску</string>
+    <string name="event_conflict">Канфлікт, захаваны абедзве версіі</string>
+    <string name="event_recovered">Перазапісаны тэкст выратаваны</string>
+    <string name="event_renamed">Перайменавана на Дыску</string>
+    <string name="event_name_replaced">Перайменавана з двух бакоў, пакінута назва з Дыска</string>
+    <string name="event_previous_name">Назва на тэлефоне: %1$s</string>
+    <string name="event_not_in_drive">Не знойдзена на Дыску</string>
+    <string name="event_history_unavailable">Не ўдалося праверыць, ці не перазапісана іншая праўка</string>
+    <string name="event_failed">Не сінхранізавана</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Нататкі захоўваюцца ў гэтай сметніцы 30 дзён.</string>
+    <string name="trash_empty">Сметніца пустая. Выдаленыя нататкі захоўваюцца тут 30 дзён.</string>
+    <string name="versions_hint">Тэксты, замененыя пры сінхранізацыі, і змены, якія вы не захавалі, застаюцца тут 30 дзён. «Аднавіць» стварае новую нататку.</string>
+    <string name="versions_empty">Ранейшых версій няма. Тэксты, замененыя пры сінхранізацыі, і змены, якія вы не захавалі, застаюцца тут 30 дзён.</string>
+    <string name="reason_deleted_on_phone">Выдалена на гэтым тэлефоне</string>
+    <string name="reason_removed_in_drive">Выдалена або перамешчана на Дыску</string>
+    <string name="reason_folder_changed">Змянілася папка або ўліковы запіс</string>
+    <string name="reason_previous_version">Заменена версіяй з Дыска</string>
+    <string name="reason_overwritten">Перазапісана на Дыску пры запампоўцы</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Паглядзець тэкст</string>
+    <string name="saved_damaged">Гэты тэкст на тэлефоне пашкоджаны, паказаць яго нельга.</string>
+    <string name="saved_missing">Гэтага запісу ў сметніцы больш няма.</string>
+
+    <!-- Settings -->
+    <string name="settings">Налады</string>
+    <string name="google_drive">Google Дыск</string>
+    <string name="connect_explanation">Без яго нататкі застаюцца толькі на гэтым тэлефоне</string>
+    <string name="account">Уліковы запіс</string>
+    <string name="folder">Папка</string>
+    <string name="no_folder">Яшчэ не выбрана</string>
+    <string name="sign_out_explanation">Спачатку праграма пакажа, што будзе з нататкамі</string>
+    <string name="theme">Тэма</string>
+    <string name="theme_system">Як у сістэме</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Цёмная</string>
+    <string name="typeface_monospace">Сістэмны монашырынны</string>
+    <string name="typeface_sans">Без засечак</string>
+    <string name="wrap_lines">Пераносіць доўгія радкі</string>
+    <string name="font_size">Памер шрыфту</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Паліць кветкі</string>
+    <string name="lists">Спісы</string>
+    <string name="density_comfortable">Прасторна</string>
+    <string name="density_compact">Кампактна, больш нататак на экране</string>
+    <string name="show_previews">Паказваць пачатак тэксту</string>
+    <string name="about">Аб праграме</string>
+    <string name="licenses">Ліцэнзіі</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Праграма захоўвае вашы нататкі як звычайныя файлы .md і .txt у выбранай вамі папцы на Google Дыску.</string>
+    <string name="sign_in_privacy">Google папросіць доступ да Google Дыска. Нататкі перадаюцца толькі паміж гэтым тэлефонам і Google Дыскам.</string>
+    <string name="sign_in_google">Увайсці праз Google</string>
+    <string name="sign_in_refused">Доступ не дадзены. Без яго сінхранізацыя немагчымая.</string>
+    <string name="drive_unreachable">Google Дыск недаступны. Праверце падключэнне.</string>
+    <string name="my_drive">Мой дыск</string>
+    <string name="folder_explanation">Адкрыйце папку з вашымі нататкамі. Сінхранізуюцца файлы .md і .txt у ёй, а ўкладзеныя папкі — не.</string>
+    <string name="no_subfolders">Укладзеных папак няма</string>
+    <string name="use_this_folder">Выкарыстаць гэту папку</string>
+    <string name="connect_folder">Падключыць папку</string>
+    <string name="change_folder">Змяніць папку</string>
+    <string name="new_folder">Новая папка: %1$s</string>
+    <string name="old_folder">Цяперашняя папка: %1$s</string>
+    <string name="checking_notes">Правяраем, якія нататкі надзейна захаваны на Дыску…</string>
+    <string name="changing_folder">Правяраем незавершаныя запампоўкі і змяняем падключэнне…</string>
+    <string name="no_notes_affected">На гэтым тэлефоне няма нататак, таму тут нічога не зменіцца.</string>
+    <string name="confirmed_explanation">Яны перамесцяцца з гэтага тэлефона ў сметніцу праграмы і застануцца там 30 дзён. Файлы на Дыску не зменяцца.</string>
+    <string name="others_explanation">Іх тэксту няма на Дыску, або гэта не ўдалося праверыць. Магчыма, адзіная копія — на гэтым тэлефоне.</string>
+    <string name="others_keep">Пакінуць і запампаваць у новую папку</string>
+    <string name="others_keep_sign_out">Пакінуць на гэтым тэлефоне</string>
+    <string name="others_trash">Перамясціць у сметніцу праграмы на 30 дзён</string>
+    <string name="change_unsaved">Не ўдалося захаваць тэкст адкрытай нататкі. Спачатку вярніцеся да яе.</string>
+    <string name="change_unreachable">Google Дыск недаступны, таму не ўдалося праверыць незавершаную запампоўку. Нічога не зменена. Паўтарыце спробу, калі будзе сувязь.</string>
+    <string name="change_sign_in_title">Спачатку ўвайдзіце ў стары ўліковы запіс</string>
+    <string name="change_sign_in">Адна запампоўка была перапынена. Праграма павінна праверыць на Дыску, ці не перазапісала яна праўку з іншай прылады. Пакуль нічога не зменена.</string>
+    <string name="skip_check_explanation">Калі ў той уліковы запіс больш нельга ўвайсці, можна працягнуць без праверкі. Нататкі на гэтым тэлефоне не закрануты, але калі праўка з іншай прылады была перазапісана, праграма не зможа яе выратаваць.</string>
+    <string name="skip_check">Працягнуць без праверкі</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Сінхранізацыя, %1$d нататка патрабуе ўвагі</item>
+        <item quantity="few">Сінхранізацыя, %1$d нататкі патрабуюць увагі</item>
+        <item quantity="many">Сінхранізацыя, %1$d нататак патрабуюць увагі</item>
+        <item quantity="other">Сінхранізацыя, %1$d нататкі патрабуюць увагі</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">З папкі на Дыску знікла %1$d нататка. Яе выдалілі наўмысна?</item>
+        <item quantity="few">З папкі на Дыску зніклі %1$d нататкі. Іх выдалілі наўмысна?</item>
+        <item quantity="many">З папкі на Дыску знікла %1$d нататак. Іх выдалілі наўмысна?</item>
+        <item quantity="other">З папкі на Дыску знікла %1$d нататкі. Іх выдалілі наўмысна?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">З папкі на Дыску знікла %1$d нататка</item>
+        <item quantity="few">З папкі на Дыску зніклі %1$d нататкі</item>
+        <item quantity="many">З папкі на Дыску знікла %1$d нататак</item>
+        <item quantity="other">З папкі на Дыску знікла %1$d нататкі</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">Не ўдалося сінхранізаваць %1$d нататку. Наступная сінхранізацыя паўторыць спробу.</item>
+        <item quantity="few">Не ўдалося сінхранізаваць %1$d нататкі. Наступная сінхранізацыя паўторыць спробу.</item>
+        <item quantity="many">Не ўдалося сінхранізаваць %1$d нататак. Наступная сінхранізацыя паўторыць спробу.</item>
+        <item quantity="other">Не ўдалося сінхранізаваць %1$d нататкі. Наступная сінхранізацыя паўторыць спробу.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Застаўся %1$d дзень</item>
+        <item quantity="few">Засталося %1$d дні</item>
+        <item quantity="many">Засталося %1$d дзён</item>
+        <item quantity="other">Засталося %1$d дня</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d нататка з гэтага тэлефона будзе запампавана ў гэту папку. Нататкі з папкі будуць спампаваны на тэлефон. Нічога не выдаляецца.</item>
+        <item quantity="few">%1$d нататкі з гэтага тэлефона будуць запампаваны ў гэту папку. Нататкі з папкі будуць спампаваны на тэлефон. Нічога не выдаляецца.</item>
+        <item quantity="many">%1$d нататак з гэтага тэлефона будуць запампаваны ў гэту папку. Нататкі з папкі будуць спампаваны на тэлефон. Нічога не выдаляецца.</item>
+        <item quantity="other">%1$d нататкі з гэтага тэлефона будуць запампаваны ў гэту папку. Нататкі з папкі будуць спампаваны на тэлефон. Нічога не выдаляецца.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d нататка надзейна захавана на Дыску</item>
+        <item quantity="few">%1$d нататкі надзейна захаваны на Дыску</item>
+        <item quantity="many">%1$d нататак надзейна захаваны на Дыску</item>
+        <item quantity="other">%1$d нататкі надзейна захаваны на Дыску</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d нататка, магчыма, ёсць толькі на гэтым тэлефоне</item>
+        <item quantity="few">%1$d нататкі, магчыма, ёсць толькі на гэтым тэлефоне</item>
+        <item quantity="many">%1$d нататак, магчыма, ёсць толькі на гэтым тэлефоне</item>
+        <item quantity="other">%1$d нататкі, магчыма, ёсць толькі на гэтым тэлефоне</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Замацаваць уверсе</string>
+    <string name="unpin">Адмацаваць</string>
+    <string name="pinned">Замацавана</string>
+    <string name="share">Абагуліць</string>
+    <string name="share_empty">Няма тэксту, які можна абагуліць</string>
+    <string name="share_too_long">Нататка занадта доўгая: Android не можа перадаць яе іншай праграме</string>
+    <string name="received_empty">Нічога не захавана: тэксту не было</string>
+    <string name="received_not_saved">Не ўдалося захаваць атрыманы тэкст. Магчыма, няма вольнага месца. Не закрывайце праграму, яна працягвае спробы.</string>
+    <string name="behaviour">Праграма</string>
+    <string name="app_lock">Блакіроўка праграмы</string>
+    <string name="app_lock_explanation">Пры адкрыцці праграмы запытваецца адбітак пальца, твар або PIN-код тэлефона. Гэта хавае нататкі ад таго, хто трымае ў руках ваш разблакіраваны тэлефон. Самі нататкі не шыфруюцца.</string>
+    <string name="open_last">Адкрываць апошнюю нататку</string>
+    <string name="open_last_explanation">Пачынаць з нататкі, якая была адкрыта, калі вы выйшлі з праграмы</string>
+    <string name="language">Мова</string>
+    <string name="language_explanation">Адкрывае налады тэлефона для гэтай праграмы</string>
+    <string name="version">Версія %1$s</string>
+    <string name="source_code">Зыходны код</string>
+    <string name="locked">Вашы нататкі заблакіраваны</string>
+    <string name="unlock">Разблакіраваць</string>
+    <string name="unlock_title">Разблакіруйце нататкі</string>
+    <string name="lock_on_title">Уключыць блакіроўку праграмы</string>
+    <string name="lock_off_title">Выключыць блакіроўку праграмы</string>
+    <string name="message_no_screen_lock">Спачатку задайце PIN-код, камбінацыю разблакіроўкі або пароль у наладах тэлефона. Блакіроўка праграмы выкарыстоўвае іх.</string>
+    <string name="message_lock_off">Блакіроўка праграмы цяпер выключана, бо на тэлефоне больш няма блакіроўкі экрана</string>
+    <string name="symbol_row">Радок сімвалаў над клавіятурай</string>
+    <string name="symbol_task">Сцяжок</string>
+    <string name="symbol_list">Пункт спіса</string>
+    <string name="symbol_heading">Загаловак</string>
+    <string name="symbol_outdent">Паменшыць водступ</string>
+    <string name="symbol_indent">Павялічыць водступ</string>
+    <string name="symbol_bold">Паўтлусты</string>
+    <string name="symbol_italic">Курсіў</string>
+    <string name="symbol_code">Код</string>
+    <string name="symbol_quote">Цытата</string>
+    <string name="symbol_link">Спасылка</string>
+    <string name="symbol_strike">Закрэслены</string>
+    <string name="full_screen">На ўвесь экран</string>
+    <string name="leave_full_screen">Выйсці з поўнаэкраннага рэжыму</string>
+    <string name="copy_as_utf8">Стварыць копію для праўкі</string>
+    <string name="widget_description">Стварае новую нататку</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Параўнаць</string>
+    <string name="compare_with_other">Параўнаць з іншай версіяй</string>
+    <string name="compare_from_drive">З Дыска</string>
+    <string name="compare_from_phone">З гэтага тэлефона</string>
+    <string name="compare_from_device">З прылады «%1$s»</string>
+    <string name="compare_original">Зыходная нататка</string>
+    <string name="compare_copy">Копія праз канфлікт</string>
+    <string name="compare_previous">Ранейшая версія</string>
+    <string name="compare_current">Бягучы тэкст</string>
+    <string name="compare_choose">У нататкі «%1$s» некалькі іншых версій. З якой яе параўнаць?</string>
+    <string name="compare_nothing">Іншай версіі гэтай нататкі больш няма. Магчыма, яе перайменавалі, перамясцілі або выдалілі.</string>
+    <string name="compare_gone">Нататкі «%1$s» больш няма. Пашукайце ў сметніцы.</string>
+    <string name="compare_damaged">Тэкст нататкі «%1$s» на гэтым тэлефоне пашкоджаны, таму параўнаць яго нельга.</string>
+    <string name="compare_open">Адкрыць «%1$s»</string>
+    <string name="compare_same">Тэксты аднолькавыя.</string>
+    <string name="compare_same_line_breaks">Тэксты аднолькавыя. Файлы адрозніваюцца толькі тым, як запісаны пераносы радкоў: як у Windows або як у іншых сістэмах.</string>
+    <string name="compare_same_mark">Тэксты аднолькавыя. Файлы адрозніваюцца толькі тым, як запісаны пераносы радкоў, або нябачнай пазнакай у пачатку.</string>
+    <string name="compare_same_unreadable">Усё, што можна паказаць, аднолькавае, але самі файлы адрозніваюцца. Прынамсі адзін з іх не ў UTF-8.</string>
+    <string name="compare_rough">Гэтыя тэксты вельмі розныя, таму некаторыя агульныя радкі могуць быць паказаны як змененыя.</string>
+    <string name="compare_not_utf8">Не UTF-8, некаторыя сімвалы могуць быць няправільнымі</string>
+    <string name="compare_unsaved">Яшчэ не захавана. Да гэтага павінны застацца абедзве версіі.</string>
+    <string name="compare_with_current">Параўнаць з бягучым тэкстам</string>
+    <string name="compare_removed_lines">Выдаленыя радкі — з гэтай версіі:</string>
+    <string name="compare_added_lines">Дададзеныя радкі — з гэтай версіі:</string>
+    <string name="compare_removed_line">Выдалена: %1$s</string>
+    <string name="compare_added_line">Дададзена: %1$s</string>
+    <string name="compare_empty_line">пусты радок</string>
+    <string name="compare_unfold">Паказаць гэтыя радкі</string>
+    <string name="compare_keep">Пакінуць гэту версію</string>
+    <string name="compare_keep_title">Пакінуць толькі адну версію?</string>
+    <string name="compare_keep_text">«%1$s» перамесціцца ў сметніцу. Адтуль яе можна аднавіць на працягу 30 дзён.\n\n«%2$s» застанецца без змен.</string>
+    <string name="compare_move_to_trash">Перамясціць у сметніцу</string>
+    <string name="compare_changed">Адна з нататак толькі што змянілася, таму нічога не перамешчана. Паглядзіце параўнанне яшчэ раз.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d радок ёсць толькі ў гэтай версіі</item>
+        <item quantity="few">%1$d радкі ёсць толькі ў гэтай версіі</item>
+        <item quantity="many">%1$d радкоў ёсць толькі ў гэтай версіі</item>
+        <item quantity="other">%1$d радка ёсць толькі ў гэтай версіі</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d радок без змен</item>
+        <item quantity="few">%1$d радкі без змен</item>
+        <item quantity="many">%1$d радкоў без змен</item>
+        <item quantity="other">%1$d радка без змен</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Чытаць</string>
+    <string name="edit_note">Рэдагаваць</string>
+    <string name="typeface_serif">З засечкамі</string>
+    <string name="font">Шрыфт</string>
+    <string name="list_font">Шрыфт спіса нататак</string>
+    <string name="show_sizes">Паказваць памер файла</string>
+    <string name="open_links">Спасылкі: падкрэсліваць і адкрываць дотыкам</string>
+    <string name="licenses_explanation">Шрыфты і бібліятэкі для аформленага тэксту</string>
+    <string name="save">Захаваць</string>
+    <string name="do_not_save">Не захоўваць</string>
+    <string name="save_question">Захаваць змены?</string>
+    <string name="save_question_text">Калі не захаваць, у нататцы зноў будзе ранейшы тэкст. Тое, што вы напісалі, 30 дзён застаецца ў раздзеле «Ранейшыя версіі».</string>
+    <string name="save_question_new">Калі не захаваць, новая нататка перамесціцца ў сметніцу і застанецца там 30 дзён.</string>
+    <string name="message_discarded">Змены не захаваны</string>
+    <string name="reason_discarded">Не захавана пры закрыцці нататкі</string>
+    <string name="confirm_changes">Пытацца перад закрыццём змененай нататкі</string>
+    <string name="confirm_changes_explanation">Пасля націскання «Захаваць» пытання не будзе. Тэкст захоўваецца і сам, пакуль вы пішаце, таму нічога не прападзе, калі праграма спыніцца.</string>
+    <string name="separators">Лініі паміж нататкамі</string>
+    <string name="sign_in_other_account">Папка з вашымі нататкамі належыць іншаму ўліковаму запісу. Выберыце той уліковы запіс або спачатку выйдзіце з цяперашняга ў наладах.</string>
+    <string name="sign_in_not_available">Google не дазваляе ўваход на гэтым тэлефоне або ў гэтай версіі праграмы. Патрэбны сэрвісы Google Play. Вашы нататкі застаюцца на тэлефоне.</string>
+    <string name="message_setting_failed">Не ўдалося захаваць наладу. Магчыма, на тэлефоне няма месца.</string>
+</resources>

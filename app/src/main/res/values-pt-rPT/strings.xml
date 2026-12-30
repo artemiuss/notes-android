@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Notas</string>
+    <string name="back">Voltar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="clear">Limpar</string>
+    <string name="connect">Associar o Google Drive</string>
+    <string name="connect_short">Associar</string>
+    <string name="choose_folder">Escolher uma pasta</string>
+    <string name="decide">Decidir</string>
+    <string name="delete">Eliminar</string>
+    <string name="got_it">OK</string>
+    <string name="more_options">Mais opções</string>
+    <string name="name">Nome</string>
+    <string name="open">Abrir</string>
+    <string name="previous_versions">Versões anteriores</string>
+    <string name="rename">Mudar o nome</string>
+    <string name="restore">Restaurar</string>
+    <string name="sort_selected">Selecionado</string>
+    <string name="sign_in">Iniciar sessão</string>
+    <string name="sign_out">Terminar sessão</string>
+    <string name="sync">Sincronização</string>
+    <string name="syncing">A sincronizar…</string>
+    <string name="trash">Lixo</string>
+    <string name="try_again">Tentar novamente</string>
+    <string name="undo">Anular</string>
+    <string name="yesterday">Ontem</string>
+    <string name="last_sync">Sincronização: %1$s</string>
+    <string name="note_text">Texto da nota</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Movida para o lixo</string>
+    <string name="message_connect_first">Associe o Google Drive para sincronizar as notas</string>
+    <string name="message_failed">Não foi possível. Nada foi alterado.</string>
+    <string name="message_folder">Pasta associada: «%1$s»</string>
+    <string name="message_restored">Restaurada como «%1$s»</string>
+    <string name="message_signed_out">Sessão terminada</string>
+    <string name="message_settings_lost">As definições estavam danificadas e voltaram aos valores predefinidos. As notas deixaram de estar fixadas, mas não foram afetadas.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Conflito: versão do Drive</string>
+    <string name="state_conflict_phone">Conflito: versão do telemóvel</string>
+    <string name="state_damaged">Danificada neste telemóvel</string>
+    <string name="state_not_in_drive">Não está no Drive</string>
+    <string name="state_only_on_phone">Só neste telemóvel</string>
+    <string name="state_recovered">Texto recuperado</string>
+    <string name="state_removal_approved">Será removida na próxima sincronização</string>
+    <string name="state_removal_asked">Removida do Drive?</string>
+    <string name="state_synced">Sincronizada</string>
+    <string name="state_waiting">A aguardar carregamento</string>
+
+    <!-- Note list -->
+    <string name="notes">Notas</string>
+    <string name="new_note">Nova nota</string>
+    <string name="new_note_name">Nova nota.md</string>
+    <string name="no_notes">Ainda não existem notas. Toque em + para escrever a primeira.</string>
+    <string name="date">Data</string>
+    <string name="sorted">Ordem: %1$s</string>
+    <string name="sort_newest">Mais recentes primeiro</string>
+    <string name="sort_oldest">Mais antigas primeiro</string>
+    <string name="sort_a_z">Nome, A–Z</string>
+    <string name="sort_z_a">Nome, Z–A</string>
+    <string name="search">Pesquisar</string>
+    <string name="search_hint">Pesquisar em nomes e textos</string>
+    <string name="close_search">Fechar a pesquisa</string>
+    <string name="nothing_found">Nenhum resultado para «%1$s»</string>
+    <string name="banner_unsaved">Não foi possível guardar o texto de «%1$s». Não feche a app, que continua a tentar.</string>
+    <string name="banner_sign_in">A sincronização parou: a Google pede que inicie sessão novamente. As suas notas estão seguras neste telemóvel.</string>
+    <string name="banner_not_connected">As suas notas estão só neste telemóvel. Associe o Google Drive para as sincronizar.</string>
+    <string name="banner_no_folder">Escolha a pasta do Google Drive com as suas notas.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Não guardado</string>
+    <string name="editor_saving">A guardar…</string>
+    <string name="editor_waiting">Guardado no telemóvel, a aguardar carregamento</string>
+    <string name="save_failed">Não foi possível guardar o texto no telemóvel. Pode não haver espaço livre. O texto ainda está aqui e a app continua a tentar. Não feche a app.</string>
+    <string name="notice_conflict_copy">Esta nota foi alterada no Drive enquanto escrevia. O seu texto está agora nesta cópia separada. A nota original tem a versão do Drive.</string>
+    <string name="notice_new_note">A nota original foi removida enquanto escrevia. O seu texto foi guardado como a nova nota «%1$s».</string>
+    <string name="notice_removed">Esta nota foi removida e está no lixo. Se alterar o texto, este passa a ser uma nova nota.</string>
+    <string name="mark_conflict_phone">A nota foi alterada neste telemóvel e no Drive. Esta cópia tem a versão deste telemóvel e a nota original tem a versão do Drive. Ambas foram mantidas.</string>
+    <string name="mark_conflict_drive">A nota foi alterada neste telemóvel e no Drive. Esta é a versão do Drive e a versão deste telemóvel está numa cópia separada. Ambas foram mantidas.</string>
+    <string name="mark_recovered">Este texto foi escrito noutro dispositivo e foi substituído por um carregamento. A app guardou-o como uma nota separada.</string>
+    <string name="mark_recovered_several">Um carregamento pode ter substituído textos de outro dispositivo. Estes ficam entre as versões anteriores desta nota durante 30 dias.</string>
+    <string name="mark_removal_asked">Desapareceram muitas notas da pasta do Drive ao mesmo tempo e esta é uma delas.</string>
+    <string name="read_only_not_utf8">Este ficheiro não está em UTF-8, por isso só pode ser lido aqui. Alguns carateres podem estar errados. Pode editar uma cópia em UTF-8, e o ficheiro fica como está.</string>
+    <string name="read_only_too_large">Este ficheiro tem mais de 2 MB, por isso só pode ser lido aqui.</string>
+    <string name="damaged_explanation">O texto desta nota está danificado neste telemóvel. Se a nota estiver no Drive, a próxima sincronização volta a transferi-la. Veja também as versões anteriores.</string>
+    <string name="note_missing">Esta nota já não existe. Procure no lixo.</string>
+    <string name="redo">Refazer</string>
+    <string name="find_in_note">Procurar na nota</string>
+    <string name="find_position">%1$d de %2$d</string>
+    <string name="find_previous">Ocorrência anterior</string>
+    <string name="find_next">Ocorrência seguinte</string>
+    <string name="line_numbers">Números de linha</string>
+    <string name="current_line">Realçar a linha atual</string>
+    <string name="highlight">Realçar Markdown</string>
+    <string name="auto_indent">Avançar novas linhas como a anterior</string>
+    <string name="auto_capitals">Começar as frases com maiúscula</string>
+    <string name="suggestions">Sugerir e corrigir palavras</string>
+    <string name="line_spacing">Espaçamento entre linhas</string>
+    <string name="line_spacing_tight">Reduzido</string>
+    <string name="line_spacing_normal">Normal</string>
+    <string name="line_spacing_wide">Amplo</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sincronizar agora</string>
+    <string name="never_synced">Ainda não sincronizado</string>
+    <string name="last_success">Última sincronização com êxito: %1$s</string>
+    <string name="needs_attention">Requer atenção</string>
+    <string name="activity">Atividade</string>
+    <string name="no_activity">Ainda não aconteceu nada.</string>
+    <string name="result_finished">Concluída sem problemas</string>
+    <string name="result_no_folder">Nenhuma pasta do Google Drive está associada. As notas estão só neste telemóvel.</string>
+    <string name="result_already_running">Ainda estava em curso outra sincronização.</string>
+    <string name="result_cancelled">A sincronização foi interrompida. A próxima continua.</string>
+    <string name="result_folder_unavailable">A pasta não está disponível no Drive ou está no lixo do Drive. Nenhuma nota foi alterada por este motivo.</string>
+    <string name="result_sign_in_needed">A Google pede que inicie sessão novamente. Até lá, as alterações ficam no telemóvel.</string>
+    <string name="result_drive_error">Não foi possível aceder ao Google Drive ou este recusou o pedido. As alterações ficam no telemóvel e são enviadas mais tarde.</string>
+    <string name="database_unreadable">Não é possível ler as notas neste telemóvel. A app não alterou nem eliminou nada. Feche a app e abra-a novamente. Se instalou uma versão mais antiga, volte a instalar a mais recente.</string>
+    <string name="result_storage_error">O telemóvel não conseguiu armazenar as notas. Verifique o espaço livre.</string>
+    <string name="not_in_drive_explanation">O ficheiro foi eliminado permanentemente ou a app perdeu o acesso ao mesmo. A nota ainda está neste telemóvel.</string>
+    <string name="delete_from_phone">Eliminar do telemóvel</string>
+    <string name="upload_again">Carregar de novo para o Drive</string>
+    <string name="removals_explanation">Ainda estão neste telemóvel. Foram removidas de propósito?</string>
+    <string name="remove_from_phone">Sim, mover para o lixo</string>
+    <string name="keep_and_upload">Não, carregar de novo</string>
+    <string name="event_uploaded">Carregada</string>
+    <string name="event_downloaded">Transferida</string>
+    <string name="event_created">Criada no Drive</string>
+    <string name="event_trashed">Movida para o lixo do Drive</string>
+    <string name="event_removed">Movida para o lixo deste telemóvel</string>
+    <string name="event_deletion_cancelled">Eliminação cancelada, a nota foi alterada no Drive</string>
+    <string name="event_conflict">Conflito, ambas as versões mantidas</string>
+    <string name="event_recovered">Recuperado texto que tinha sido substituído</string>
+    <string name="event_renamed">Nome alterado no Drive</string>
+    <string name="event_name_replaced">Nome alterado nos dois lados, foi mantido o nome do Drive</string>
+    <string name="event_previous_name">Nome no telemóvel: %1$s</string>
+    <string name="event_not_in_drive">Não encontrada no Drive</string>
+    <string name="event_history_unavailable">Não foi possível verificar se outra alteração foi substituída</string>
+    <string name="event_failed">Não sincronizada</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">As notas ficam neste lixo durante 30 dias.</string>
+    <string name="trash_empty">O lixo está vazio. As notas eliminadas ficam aqui durante 30 dias.</string>
+    <string name="versions_hint">Os textos que a sincronização substituiu e as alterações que não guardou ficam aqui durante 30 dias. «Restaurar» cria uma nova nota.</string>
+    <string name="versions_empty">Não existem versões anteriores. Os textos que a sincronização substitui e as alterações que não guarda ficam aqui durante 30 dias.</string>
+    <string name="reason_deleted_on_phone">Eliminada neste telemóvel</string>
+    <string name="reason_removed_in_drive">Eliminada ou movida no Drive</string>
+    <string name="reason_folder_changed">Mudança da pasta do Drive ou da conta</string>
+    <string name="reason_previous_version">Substituída pela versão do Drive</string>
+    <string name="reason_overwritten">Substituída no Drive por um carregamento</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Ver o texto</string>
+    <string name="saved_damaged">Este texto está danificado no telemóvel e não pode ser mostrado.</string>
+    <string name="saved_missing">Este item já não está no lixo.</string>
+
+    <!-- Settings -->
+    <string name="settings">Definições</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Sem ele, as notas ficam só neste telemóvel</string>
+    <string name="account">Conta</string>
+    <string name="folder">Pasta</string>
+    <string name="no_folder">Ainda não escolhida</string>
+    <string name="sign_out_explanation">A app mostra primeiro o que acontece às notas</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Como o sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="typeface_monospace">De largura fixa do sistema</string>
+    <string name="typeface_sans">Sem serifa</string>
+    <string name="wrap_lines">Quebrar linhas longas</string>
+    <string name="font_size">Tamanho da letra</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Regar as plantas</string>
+    <string name="lists">Listas</string>
+    <string name="density_comfortable">Confortável</string>
+    <string name="density_compact">Compacta, mais notas no ecrã</string>
+    <string name="show_previews">Mostrar o início do texto</string>
+    <string name="about">Acerca da app</string>
+    <string name="licenses">Licenças</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">A app mantém as suas notas como ficheiros .md e .txt normais numa pasta do Google Drive à sua escolha.</string>
+    <string name="sign_in_privacy">A Google vai pedir acesso ao Google Drive. As notas circulam apenas entre este telemóvel e o Google Drive.</string>
+    <string name="sign_in_google">Iniciar sessão com o Google</string>
+    <string name="sign_in_refused">O acesso não foi concedido. Sem ele, a sincronização não pode funcionar.</string>
+    <string name="drive_unreachable">Não foi possível aceder ao Google Drive. Verifique a ligação.</string>
+    <string name="my_drive">O meu disco</string>
+    <string name="folder_explanation">Abra a pasta com as suas notas. Os ficheiros .md e .txt da pasta são sincronizados, mas as subpastas não.</string>
+    <string name="no_subfolders">Não existem subpastas aqui</string>
+    <string name="use_this_folder">Usar esta pasta</string>
+    <string name="connect_folder">Associar a pasta</string>
+    <string name="change_folder">Mudar de pasta</string>
+    <string name="new_folder">Nova pasta: %1$s</string>
+    <string name="old_folder">Pasta atual: %1$s</string>
+    <string name="checking_notes">A verificar que notas estão seguras no Drive…</string>
+    <string name="changing_folder">A verificar carregamentos incompletos e a mudar a associação…</string>
+    <string name="no_notes_affected">Não existem notas neste telemóvel, por isso nada muda aqui.</string>
+    <string name="confirmed_explanation">São movidas deste telemóvel para o lixo da app, onde ficam durante 30 dias. Os ficheiros no Drive não são alterados.</string>
+    <string name="others_explanation">O texto delas não está no Drive ou não foi possível verificar. A única cópia pode estar neste telemóvel.</string>
+    <string name="others_keep">Mantê-las e carregá-las para a nova pasta</string>
+    <string name="others_keep_sign_out">Mantê-las neste telemóvel</string>
+    <string name="others_trash">Movê-las para o lixo da app durante 30 dias</string>
+    <string name="change_unsaved">Não foi possível guardar o texto de uma nota aberta. Volte primeiro a essa nota.</string>
+    <string name="change_unreachable">Não foi possível aceder ao Google Drive para verificar um carregamento incompleto. Nada foi alterado. Tente novamente quando tiver ligação.</string>
+    <string name="change_sign_in_title">Inicie primeiro sessão na conta antiga</string>
+    <string name="change_sign_in">Um carregamento foi interrompido. A app tem de verificar no Drive se este substituiu uma alteração de outro dispositivo. Ainda nada foi alterado.</string>
+    <string name="skip_check_explanation">Se já não conseguir iniciar sessão nessa conta, pode continuar sem a verificação. As suas notas neste telemóvel não são afetadas, mas, se uma alteração de outro dispositivo tiver sido substituída, a app não a poderá recuperar.</string>
+    <string name="skip_check">Continuar sem a verificação</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sincronização, %1$d nota requer atenção</item>
+        <item quantity="many">Sincronização, %1$d de notas requerem atenção</item>
+        <item quantity="other">Sincronização, %1$d notas requerem atenção</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Desapareceu %1$d nota da pasta do Drive. Foi removida de propósito?</item>
+        <item quantity="many">Desapareceram %1$d de notas da pasta do Drive. Foram removidas de propósito?</item>
+        <item quantity="other">Desapareceram %1$d notas da pasta do Drive. Foram removidas de propósito?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Desapareceu %1$d nota da pasta do Drive</item>
+        <item quantity="many">Desapareceram %1$d de notas da pasta do Drive</item>
+        <item quantity="other">Desapareceram %1$d notas da pasta do Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">Não foi possível sincronizar %1$d nota. A próxima sincronização tenta novamente.</item>
+        <item quantity="many">Não foi possível sincronizar %1$d de notas. A próxima sincronização tenta novamente.</item>
+        <item quantity="other">Não foi possível sincronizar %1$d notas. A próxima sincronização tenta novamente.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Resta %1$d dia</item>
+        <item quantity="many">Restam %1$d de dias</item>
+        <item quantity="other">Restam %1$d dias</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d nota deste telemóvel vai ser carregada para esta pasta. As notas da pasta vão ser transferidas para o telemóvel. Nada é eliminado.</item>
+        <item quantity="many">%1$d de notas deste telemóvel vão ser carregadas para esta pasta. As notas da pasta vão ser transferidas para o telemóvel. Nada é eliminado.</item>
+        <item quantity="other">%1$d notas deste telemóvel vão ser carregadas para esta pasta. As notas da pasta vão ser transferidas para o telemóvel. Nada é eliminado.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d nota está segura no Drive</item>
+        <item quantity="many">%1$d de notas estão seguras no Drive</item>
+        <item quantity="other">%1$d notas estão seguras no Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d nota pode estar só neste telemóvel</item>
+        <item quantity="many">%1$d de notas podem estar só neste telemóvel</item>
+        <item quantity="other">%1$d notas podem estar só neste telemóvel</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Fixar no topo</string>
+    <string name="unpin">Soltar</string>
+    <string name="pinned">Fixada</string>
+    <string name="share">Partilhar</string>
+    <string name="share_empty">Não existe texto para partilhar</string>
+    <string name="share_too_long">Esta nota é demasiado longa para o Android a passar a outra app</string>
+    <string name="received_empty">Nada foi guardado: não havia texto</string>
+    <string name="received_not_saved">Não foi possível guardar o texto partilhado. Pode não haver espaço livre. Não feche a app, que continua a tentar.</string>
+    <string name="behaviour">App</string>
+    <string name="app_lock">Bloqueio da app</string>
+    <string name="app_lock_explanation">Pede a impressão digital, o rosto ou o PIN do telemóvel quando abre a app. Isto oculta as notas de alguém que tenha na mão o seu telemóvel desbloqueado. Não as encripta.</string>
+    <string name="open_last">Abrir a última nota</string>
+    <string name="open_last_explanation">Começar pela nota que estava aberta quando saiu da app</string>
+    <string name="language">Idioma</string>
+    <string name="language_explanation">Abre as definições do telemóvel para esta app</string>
+    <string name="version">Versão %1$s</string>
+    <string name="source_code">Código-fonte</string>
+    <string name="locked">As suas notas estão bloqueadas</string>
+    <string name="unlock">Desbloquear</string>
+    <string name="unlock_title">Desbloqueie as suas notas</string>
+    <string name="lock_on_title">Ativar o bloqueio da app</string>
+    <string name="lock_off_title">Desativar o bloqueio da app</string>
+    <string name="message_no_screen_lock">Defina primeiro um PIN, um padrão ou uma palavra-passe nas definições do telemóvel. O bloqueio da app usa-os.</string>
+    <string name="message_lock_off">O bloqueio da app está agora desativado, porque o telemóvel já não tem bloqueio de ecrã</string>
+    <string name="symbol_row">Linha de símbolos acima do teclado</string>
+    <string name="symbol_task">Caixa</string>
+    <string name="symbol_list">Item de lista</string>
+    <string name="symbol_heading">Título</string>
+    <string name="symbol_outdent">Diminuir o avanço</string>
+    <string name="symbol_indent">Aumentar o avanço</string>
+    <string name="symbol_bold">Negrito</string>
+    <string name="symbol_italic">Itálico</string>
+    <string name="symbol_code">Código</string>
+    <string name="symbol_quote">Citação</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Rasurado</string>
+    <string name="full_screen">Ecrã inteiro</string>
+    <string name="leave_full_screen">Sair do ecrã inteiro</string>
+    <string name="copy_as_utf8">Criar uma cópia editável</string>
+    <string name="widget_description">Começa uma nova nota</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Comparar</string>
+    <string name="compare_with_other">Comparar com a outra versão</string>
+    <string name="compare_from_drive">Do Drive</string>
+    <string name="compare_from_phone">Deste telemóvel</string>
+    <string name="compare_from_device">De «%1$s»</string>
+    <string name="compare_original">Nota original</string>
+    <string name="compare_copy">Cópia do conflito</string>
+    <string name="compare_previous">Versão anterior</string>
+    <string name="compare_current">Texto atual</string>
+    <string name="compare_choose">«%1$s» tem várias outras versões. Com qual a quer comparar?</string>
+    <string name="compare_nothing">Já não existe outra versão desta nota. O nome pode ter sido alterado ou a versão pode ter sido movida ou eliminada.</string>
+    <string name="compare_gone">«%1$s» já não existe. Procure no lixo.</string>
+    <string name="compare_damaged">O texto de «%1$s» está danificado neste telemóvel, por isso não pode ser comparado.</string>
+    <string name="compare_open">Abrir «%1$s»</string>
+    <string name="compare_same">Os textos são iguais.</string>
+    <string name="compare_same_line_breaks">Os textos são iguais. Os ficheiros só diferem na forma como as quebras de linha são guardadas: como no Windows ou como noutros sistemas.</string>
+    <string name="compare_same_mark">Os textos são iguais. Os ficheiros só diferem na forma como as quebras de linha são guardadas ou numa marca invisível no início.</string>
+    <string name="compare_same_unreadable">O que pode ser mostrado é igual, mas os ficheiros não são. Pelo menos um deles não está em UTF-8.</string>
+    <string name="compare_rough">Estes textos são muito diferentes, por isso algumas linhas que estão em ambos podem aparecer como alteradas.</string>
+    <string name="compare_not_utf8">Não é UTF-8, alguns carateres podem estar errados</string>
+    <string name="compare_unsaved">Ainda não guardada. Até lá, as duas versões têm de ficar.</string>
+    <string name="compare_with_current">Comparar com o texto atual</string>
+    <string name="compare_removed_lines">As linhas removidas são desta versão:</string>
+    <string name="compare_added_lines">As linhas adicionadas são desta versão:</string>
+    <string name="compare_removed_line">Removida: %1$s</string>
+    <string name="compare_added_line">Adicionada: %1$s</string>
+    <string name="compare_empty_line">linha vazia</string>
+    <string name="compare_unfold">Mostrar estas linhas</string>
+    <string name="compare_keep">Manter esta versão</string>
+    <string name="compare_keep_title">Manter só uma versão?</string>
+    <string name="compare_keep_text">«%1$s» é movida para o lixo, de onde a pode restaurar durante 30 dias.\n\n«%2$s» fica como está.</string>
+    <string name="compare_move_to_trash">Mover para o lixo</string>
+    <string name="compare_changed">Uma das notas acabou de ser alterada, por isso nada foi movido. Veja novamente a comparação.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d linha está só nesta versão</item>
+        <item quantity="many">%1$d de linhas estão só nesta versão</item>
+        <item quantity="other">%1$d linhas estão só nesta versão</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d linha inalterada</item>
+        <item quantity="many">%1$d de linhas inalteradas</item>
+        <item quantity="other">%1$d linhas inalteradas</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Ler</string>
+    <string name="edit_note">Editar</string>
+    <string name="typeface_serif">Com serifa</string>
+    <string name="font">Tipo de letra</string>
+    <string name="list_font">Tipo de letra da lista de notas</string>
+    <string name="show_sizes">Mostrar o tamanho do ficheiro</string>
+    <string name="open_links">Links: sublinhar e abrir com um toque</string>
+    <string name="licenses_explanation">Os tipos de letra e as bibliotecas para texto formatado</string>
+    <string name="save">Guardar</string>
+    <string name="do_not_save">Não guardar</string>
+    <string name="save_question">Guardar as alterações?</string>
+    <string name="save_question_text">Se não guardar, a nota volta a ter o texto anterior. O que escreveu fica em «Versões anteriores» durante 30 dias.</string>
+    <string name="save_question_new">Se não guardar, a nova nota é movida para o lixo, onde fica durante 30 dias.</string>
+    <string name="message_discarded">As alterações não foram guardadas</string>
+    <string name="reason_discarded">Não guardada ao fechar a nota</string>
+    <string name="confirm_changes">Perguntar antes de fechar uma nota alterada</string>
+    <string name="confirm_changes_explanation">Não pergunta depois de tocar em «Guardar». O texto também é guardado automaticamente enquanto escreve, por isso nada se perde se a app parar.</string>
+    <string name="separators">Linhas entre as notas</string>
+    <string name="sign_in_other_account">Esta não é a conta a que pertence a pasta das suas notas. Escolha essa conta ou termine primeiro a sessão nas definições.</string>
+    <string name="sign_in_not_available">A Google não permite iniciar sessão neste telemóvel ou com esta versão da app. São necessários os Serviços do Google Play. As suas notas ficam no telemóvel.</string>
+    <string name="message_setting_failed">Não foi possível guardar a definição. O armazenamento do telemóvel está cheio?</string>
+</resources>

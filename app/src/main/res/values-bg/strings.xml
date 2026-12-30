@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Бележки</string>
+    <string name="back">Назад</string>
+    <string name="cancel">Отказ</string>
+    <string name="clear">Изчистване</string>
+    <string name="connect">Свързване с Google Диск</string>
+    <string name="connect_short">Свързване</string>
+    <string name="choose_folder">Избор на папка</string>
+    <string name="decide">Решаване</string>
+    <string name="delete">Изтриване</string>
+    <string name="got_it">Разбрах</string>
+    <string name="more_options">Още опции</string>
+    <string name="name">Име</string>
+    <string name="open">Отваряне</string>
+    <string name="previous_versions">Предишни версии</string>
+    <string name="rename">Преименуване</string>
+    <string name="restore">Възстановяване</string>
+    <string name="sort_selected">Избрано</string>
+    <string name="sign_in">Вход</string>
+    <string name="sign_out">Изход</string>
+    <string name="sync">Синхронизиране</string>
+    <string name="syncing">Синхронизира се…</string>
+    <string name="trash">Кошче</string>
+    <string name="try_again">Нов опит</string>
+    <string name="undo">Отмяна</string>
+    <string name="yesterday">Вчера</string>
+    <string name="last_sync">Синхронизиране: %1$s</string>
+    <string name="note_text">Текст на бележката</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Преместено в кошчето</string>
+    <string name="message_connect_first">За да синхронизирате бележките, свържете Google Диск</string>
+    <string name="message_failed">Не се получи. Нищо не е променено.</string>
+    <string name="message_folder">Свързана папка: „%1$s“</string>
+    <string name="message_restored">Възстановено като „%1$s“</string>
+    <string name="message_signed_out">Излязохте от профила</string>
+    <string name="message_settings_lost">Настройките бяха повредени и са върнати към стандартните. Закрепванията са изгубени, бележките не са засегнати.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Конфликт: версия от Диск</string>
+    <string name="state_conflict_phone">Конфликт: версия от телефона</string>
+    <string name="state_damaged">Повредена на този телефон</string>
+    <string name="state_not_in_drive">Не е в Диск</string>
+    <string name="state_only_on_phone">Само на този телефон</string>
+    <string name="state_recovered">Спасен текст</string>
+    <string name="state_removal_approved">Ще се премахне при синхронизиране</string>
+    <string name="state_removal_asked">Премахната от Диск?</string>
+    <string name="state_synced">Синхронизирана</string>
+    <string name="state_waiting">Чака качване</string>
+
+    <!-- Note list -->
+    <string name="notes">Бележки</string>
+    <string name="new_note">Нова бележка</string>
+    <string name="new_note_name">Нова бележка.md</string>
+    <string name="no_notes">Още няма бележки. Докоснете +, за да напишете първата.</string>
+    <string name="date">Дата</string>
+    <string name="sorted">Подредба: %1$s</string>
+    <string name="sort_newest">Първо най-новите</string>
+    <string name="sort_oldest">Първо най-старите</string>
+    <string name="sort_a_z">Име, от А до Я</string>
+    <string name="sort_z_a">Име, от Я до А</string>
+    <string name="search">Търсене</string>
+    <string name="search_hint">Търсене в имена и текстове</string>
+    <string name="close_search">Затваряне на търсенето</string>
+    <string name="nothing_found">Няма резултати за „%1$s“</string>
+    <string name="banner_unsaved">Текстът на „%1$s“ не можа да бъде запазен. Не затваряйте приложението, то продължава да опитва.</string>
+    <string name="banner_sign_in">Синхронизирането спря: Google иска да влезете отново. Бележките ви са в безопасност на този телефон.</string>
+    <string name="banner_not_connected">Бележките ви са само на този телефон. Свържете Google Диск, за да ги синхронизирате.</string>
+    <string name="banner_no_folder">Изберете папката в Google Диск с вашите бележки.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Не е запазено</string>
+    <string name="editor_saving">Запазва се…</string>
+    <string name="editor_waiting">Запазено на телефона, чака качване</string>
+    <string name="save_failed">Текстът не можа да бъде запазен на телефона. Може би няма свободно място. Текстът все още е тук и приложението продължава да опитва. Не го затваряйте.</string>
+    <string name="notice_conflict_copy">Докато пишехте, тази бележка се промени в Диск. Вашият текст сега е в това отделно копие. В първоначалната бележка е версията от Диск.</string>
+    <string name="notice_new_note">Докато пишехте, първоначалната бележка беше премахната. Вашият текст е запазен като новата бележка „%1$s“.</string>
+    <string name="notice_removed">Тази бележка е премахната и е в кошчето. Ако промените текста, той ще стане нова бележка.</string>
+    <string name="mark_conflict_phone">Бележката е променена и на този телефон, и в Диск. В това копие е версията от този телефон, а в първоначалната бележка е версията от Диск. И двете са запазени.</string>
+    <string name="mark_conflict_drive">Бележката е променена и на този телефон, и в Диск. Това е версията от Диск, а версията от този телефон е в отделно копие. И двете са запазени.</string>
+    <string name="mark_recovered">Този текст е написан на друго устройство и е бил презаписан при качване. Приложението го запази като отделна бележка.</string>
+    <string name="mark_recovered_several">При качване може да са били презаписани текстове от друго устройство. Те са сред предишните версии на тази бележка в продължение на 30 дни.</string>
+    <string name="mark_removal_asked">От папката в Диск изчезнаха много бележки наведнъж и тази е една от тях.</string>
+    <string name="read_only_not_utf8">Този файл не е в UTF-8, затова тук може само да се чете. Някои знаци може да са грешни. Копие в UTF-8 може да се редактира, а самият файл остава непроменен.</string>
+    <string name="read_only_too_large">Този файл е по-голям от 2 МБ, затова тук може само да се чете.</string>
+    <string name="damaged_explanation">Текстът на тази бележка е повреден на този телефон. Ако бележката е в Диск, следващото синхронизиране ще я изтегли отново. Вижте и предишните версии.</string>
+    <string name="note_missing">Тази бележка вече не съществува. Потърсете я в кошчето.</string>
+    <string name="redo">Повтаряне</string>
+    <string name="find_in_note">Търсене в бележката</string>
+    <string name="find_position">%1$d от %2$d</string>
+    <string name="find_previous">Предишно съвпадение</string>
+    <string name="find_next">Следващо съвпадение</string>
+    <string name="line_numbers">Номера на редовете</string>
+    <string name="current_line">Открояване на текущия ред</string>
+    <string name="highlight">Открояване на Markdown</string>
+    <string name="auto_indent">Отстъп на новия ред като на предишния</string>
+    <string name="auto_capitals">Начало на изреченията с главна буква</string>
+    <string name="suggestions">Предлагане и поправяне на думи</string>
+    <string name="line_spacing">Разстояние между редовете</string>
+    <string name="line_spacing_tight">Малко</string>
+    <string name="line_spacing_normal">Нормално</string>
+    <string name="line_spacing_wide">Голямо</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Синхронизиране сега</string>
+    <string name="never_synced">Още не е синхронизирано</string>
+    <string name="last_success">Последно успешно синхронизиране: %1$s</string>
+    <string name="needs_attention">Изисква внимание</string>
+    <string name="activity">Активност</string>
+    <string name="no_activity">Още нищо не се е случило.</string>
+    <string name="result_finished">Завърши без проблеми</string>
+    <string name="result_no_folder">Няма свързана папка в Google Диск. Бележките са само на този телефон.</string>
+    <string name="result_already_running">Все още течеше друго синхронизиране.</string>
+    <string name="result_cancelled">Синхронизирането беше прекъснато. Следващото ще го продължи.</string>
+    <string name="result_folder_unavailable">Папката не е налице в Диск или там е в кошчето. Нито една бележка не е променена заради това.</string>
+    <string name="result_sign_in_needed">Google иска да влезете отново. Дотогава промените остават на телефона.</string>
+    <string name="result_drive_error">Няма връзка с Google Диск или той отказа заявката. Промените остават на телефона и ще бъдат изпратени по-късно.</string>
+    <string name="database_unreadable">Бележките на този телефон не могат да бъдат прочетени. Приложението не е променило и не е изтрило нищо. Затворете го и го отворете отново. Ако сте инсталирали по-стара версия, инсталирайте отново по-новата.</string>
+    <string name="result_storage_error">Телефонът не можа да съхрани бележките. Проверете свободното място.</string>
+    <string name="not_in_drive_explanation">Файлът е изтрит окончателно или приложението е загубило достъп до него. Бележката все още е на този телефон.</string>
+    <string name="delete_from_phone">Изтриване от телефона</string>
+    <string name="upload_again">Повторно качване в Диск</string>
+    <string name="removals_explanation">Те все още са на този телефон. Нарочно ли са премахнати?</string>
+    <string name="remove_from_phone">Да, преместване в кошчето</string>
+    <string name="keep_and_upload">Не, повторно качване</string>
+    <string name="event_uploaded">Качена</string>
+    <string name="event_downloaded">Изтеглена</string>
+    <string name="event_created">Създадена в Диск</string>
+    <string name="event_trashed">Преместена в кошчето в Диск</string>
+    <string name="event_removed">Преместена в кошчето на този телефон</string>
+    <string name="event_deletion_cancelled">Изтриването е отменено, бележката е променена в Диск</string>
+    <string name="event_conflict">Конфликт, запазени са и двете версии</string>
+    <string name="event_recovered">Презаписаният текст е спасен</string>
+    <string name="event_renamed">Преименувана в Диск</string>
+    <string name="event_name_replaced">Преименувана и на двете места, запазено е името от Диск</string>
+    <string name="event_previous_name">Име на телефона: %1$s</string>
+    <string name="event_not_in_drive">Не е намерена в Диск</string>
+    <string name="event_history_unavailable">Не можа да се провери дали не е презаписана друга редакция</string>
+    <string name="event_failed">Не е синхронизирана</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Бележките остават в това кошче 30 дни.</string>
+    <string name="trash_empty">Кошчето е празно. Изтритите бележки остават тук 30 дни.</string>
+    <string name="versions_hint">Текстовете, заменени при синхронизиране, и промените, които не сте запазили, остават тук 30 дни. „Възстановяване“ създава нова бележка.</string>
+    <string name="versions_empty">Няма предишни версии. Текстовете, заменени при синхронизиране, и промените, които не запазите, остават тук 30 дни.</string>
+    <string name="reason_deleted_on_phone">Изтрита на този телефон</string>
+    <string name="reason_removed_in_drive">Изтрита или преместена в Диск</string>
+    <string name="reason_folder_changed">Сменена е папката в Диск или профилът</string>
+    <string name="reason_previous_version">Заменена с версията от Диск</string>
+    <string name="reason_overwritten">Презаписана в Диск при качване</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Преглед на текста</string>
+    <string name="saved_damaged">Този текст е повреден на телефона и не може да бъде показан.</string>
+    <string name="saved_missing">Този запис вече не е в кошчето.</string>
+
+    <!-- Settings -->
+    <string name="settings">Настройки</string>
+    <string name="google_drive">Google Диск</string>
+    <string name="connect_explanation">Без него бележките остават само на този телефон</string>
+    <string name="account">Профил</string>
+    <string name="folder">Папка</string>
+    <string name="no_folder">Още не е избрана</string>
+    <string name="sign_out_explanation">Приложението първо показва какво ще стане с бележките</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Като на системата</string>
+    <string name="theme_light">Светла</string>
+    <string name="theme_dark">Тъмна</string>
+    <string name="typeface_monospace">Системен моноширинен</string>
+    <string name="typeface_sans">Безсерифен</string>
+    <string name="wrap_lines">Пренасяне на дългите редове</string>
+    <string name="font_size">Размер на шрифта</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Да се полеят цветята</string>
+    <string name="lists">Списъци</string>
+    <string name="density_comfortable">Просторно</string>
+    <string name="density_compact">Сбито, повече бележки на екрана</string>
+    <string name="show_previews">Показване на началото на текста</string>
+    <string name="about">За приложението</string>
+    <string name="licenses">Лицензи</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Приложението пази бележките ви като обикновени файлове .md и .txt в избрана от вас папка в Google Диск.</string>
+    <string name="sign_in_privacy">Google ще поиска достъп до Google Диск. Бележките се прехвърлят само между този телефон и Google Диск.</string>
+    <string name="sign_in_google">Вход с Google</string>
+    <string name="sign_in_refused">Достъпът не е разрешен. Без него синхронизирането не може да работи.</string>
+    <string name="drive_unreachable">Няма връзка с Google Диск. Проверете връзката с интернет.</string>
+    <string name="my_drive">Моят диск</string>
+    <string name="folder_explanation">Отворете папката с вашите бележки. Синхронизират се файловете .md и .txt в нея, но не и подпапките.</string>
+    <string name="no_subfolders">Тук няма подпапки</string>
+    <string name="use_this_folder">Използване на тази папка</string>
+    <string name="connect_folder">Свързване на папката</string>
+    <string name="change_folder">Смяна на папката</string>
+    <string name="new_folder">Нова папка: %1$s</string>
+    <string name="old_folder">Текуща папка: %1$s</string>
+    <string name="checking_notes">Проверява се кои бележки са на сигурно място в Диск…</string>
+    <string name="changing_folder">Проверяват се незавършените качвания и се сменя връзката…</string>
+    <string name="no_notes_affected">На този телефон няма бележки, затова тук нищо не се променя.</string>
+    <string name="confirmed_explanation">Те се преместват от телефона в кошчето на приложението, където остават 30 дни. Файловете в Диск не се променят.</string>
+    <string name="others_explanation">Текстът им не е в Диск или това не можа да се провери. Може би единственото копие е на този телефон.</string>
+    <string name="others_keep">Оставяне и качване в новата папка</string>
+    <string name="others_keep_sign_out">Оставяне на този телефон</string>
+    <string name="others_trash">Преместване в кошчето на приложението за 30 дни</string>
+    <string name="change_unsaved">Текстът на отворена бележка не можа да бъде запазен. Първо се върнете към нея.</string>
+    <string name="change_unreachable">Няма връзка с Google Диск, затова едно незавършено качване не можа да бъде проверено. Нищо не е променено. Опитайте отново, когато има връзка.</string>
+    <string name="change_sign_in_title">Първо влезте в стария профил</string>
+    <string name="change_sign_in">Едно качване беше прекъснато. Приложението трябва да провери в Диск дали то не е презаписало редакция от друго устройство. Засега нищо не е променено.</string>
+    <string name="skip_check_explanation">Ако вече не можете да влезете в онзи профил, може да продължите без проверка. Бележките на този телефон не са засегнати, но ако е била презаписана редакция от друго устройство, приложението няма да може да я спаси.</string>
+    <string name="skip_check">Продължаване без проверка</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Синхронизиране, %1$d бележка изисква внимание</item>
+        <item quantity="other">Синхронизиране, %1$d бележки изискват внимание</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d бележка изчезна от папката в Диск. Нарочно ли е премахната?</item>
+        <item quantity="other">%1$d бележки изчезнаха от папката в Диск. Нарочно ли са премахнати?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d бележка изчезна от папката в Диск</item>
+        <item quantity="other">%1$d бележки изчезнаха от папката в Диск</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d бележка не можа да се синхронизира. Следващото синхронизиране ще опита отново.</item>
+        <item quantity="other">%1$d бележки не можаха да се синхронизират. Следващото синхронизиране ще опита отново.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Остава %1$d ден</item>
+        <item quantity="other">Остават %1$d дни</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d бележка от този телефон ще бъде качена в тази папка. Бележките от папката ще бъдат изтеглени. Нищо не се изтрива.</item>
+        <item quantity="other">%1$d бележки от този телефон ще бъдат качени в тази папка. Бележките от папката ще бъдат изтеглени. Нищо не се изтрива.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d бележка е на сигурно място в Диск</item>
+        <item quantity="other">%1$d бележки са на сигурно място в Диск</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d бележка може би е само на този телефон</item>
+        <item quantity="other">%1$d бележки може би са само на този телефон</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Закрепване най-горе</string>
+    <string name="unpin">Откачване</string>
+    <string name="pinned">Закрепена</string>
+    <string name="share">Споделяне</string>
+    <string name="share_empty">Няма текст за споделяне</string>
+    <string name="share_too_long">Тази бележка е твърде дълга и Android не може да я предаде на друго приложение</string>
+    <string name="received_empty">Нищо не е запазено: нямаше текст</string>
+    <string name="received_not_saved">Споделеният текст не можа да бъде запазен. Може би няма свободно място. Не затваряйте приложението, то продължава да опитва.</string>
+    <string name="behaviour">Приложение</string>
+    <string name="app_lock">Заключване на приложението</string>
+    <string name="app_lock_explanation">При отваряне на приложението се иска отпечатъкът, лицето или ПИН кодът за телефона. Това скрива бележките от човек, който държи отключения ви телефон. То не ги шифрова.</string>
+    <string name="open_last">Отваряне на последната бележка</string>
+    <string name="open_last_explanation">Започване с бележката, която е била отворена при излизане от приложението</string>
+    <string name="language">Език</string>
+    <string name="language_explanation">Отваря настройките на телефона за това приложение</string>
+    <string name="version">Версия %1$s</string>
+    <string name="source_code">Изходен код</string>
+    <string name="locked">Бележките ви са заключени</string>
+    <string name="unlock">Отключване</string>
+    <string name="unlock_title">Отключете бележките си</string>
+    <string name="lock_on_title">Включване на заключването</string>
+    <string name="lock_off_title">Изключване на заключването</string>
+    <string name="message_no_screen_lock">Първо задайте ПИН код, фигура или парола в настройките на телефона. Заключването на приложението ги използва.</string>
+    <string name="message_lock_off">Заключването на приложението е изключено, защото телефонът вече няма заключване на екрана</string>
+    <string name="symbol_row">Ред със символи над клавиатурата</string>
+    <string name="symbol_task">Квадратче за отметка</string>
+    <string name="symbol_list">Елемент от списък</string>
+    <string name="symbol_heading">Заглавие</string>
+    <string name="symbol_outdent">По-малък отстъп</string>
+    <string name="symbol_indent">По-голям отстъп</string>
+    <string name="symbol_bold">Получер</string>
+    <string name="symbol_italic">Курсив</string>
+    <string name="symbol_code">Код</string>
+    <string name="symbol_quote">Цитат</string>
+    <string name="symbol_link">Връзка</string>
+    <string name="symbol_strike">Зачертан</string>
+    <string name="full_screen">Цял екран</string>
+    <string name="leave_full_screen">Изход от цял екран</string>
+    <string name="copy_as_utf8">Създаване на копие за редактиране</string>
+    <string name="widget_description">Започва нова бележка</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Сравняване</string>
+    <string name="compare_with_other">Сравняване с другата версия</string>
+    <string name="compare_from_drive">От Диск</string>
+    <string name="compare_from_phone">От този телефон</string>
+    <string name="compare_from_device">От „%1$s“</string>
+    <string name="compare_original">Първоначална бележка</string>
+    <string name="compare_copy">Копие заради конфликт</string>
+    <string name="compare_previous">Предишна версия</string>
+    <string name="compare_current">Текущ текст</string>
+    <string name="compare_choose">„%1$s“ има няколко други версии. С коя искате да я сравните?</string>
+    <string name="compare_nothing">Вече няма друга версия на тази бележка. Може да е преименувана, преместена или изтрита.</string>
+    <string name="compare_gone">„%1$s“ вече не съществува. Потърсете в кошчето.</string>
+    <string name="compare_damaged">Текстът на „%1$s“ е повреден на този телефон, затова не може да бъде сравнен.</string>
+    <string name="compare_open">Отваряне на „%1$s“</string>
+    <string name="compare_same">Текстовете са еднакви.</string>
+    <string name="compare_same_line_breaks">Текстовете са еднакви. Файловете се различават само по това как са записани краищата на редовете: както в Windows или както в други системи.</string>
+    <string name="compare_same_mark">Текстовете са еднакви. Файловете се различават само по това как са записани краищата на редовете или по невидим знак в началото.</string>
+    <string name="compare_same_unreadable">Това, което може да се покаже, е еднакво, но файловете не са. Поне един от тях не е в UTF-8.</string>
+    <string name="compare_rough">Тези текстове са много различни, затова някои редове, които ги има и в двата, може да са показани като променени.</string>
+    <string name="compare_not_utf8">Не е UTF-8, някои знаци може да са грешни</string>
+    <string name="compare_unsaved">Още не е запазено. Дотогава трябва да останат и двете версии.</string>
+    <string name="compare_with_current">Сравняване с текущия текст</string>
+    <string name="compare_removed_lines">Премахнатите редове са от тази версия:</string>
+    <string name="compare_added_lines">Добавените редове са от тази версия:</string>
+    <string name="compare_removed_line">Премахнато: %1$s</string>
+    <string name="compare_added_line">Добавено: %1$s</string>
+    <string name="compare_empty_line">празен ред</string>
+    <string name="compare_unfold">Показване на тези редове</string>
+    <string name="compare_keep">Оставяне на тази версия</string>
+    <string name="compare_keep_title">Да остане само една версия?</string>
+    <string name="compare_keep_text">„%1$s“ се премества в кошчето, откъдето може да се възстанови в продължение на 30 дни.\n\n„%2$s“ остава непроменена.</string>
+    <string name="compare_move_to_trash">Преместване в кошчето</string>
+    <string name="compare_changed">Една от бележките току-що се промени, затова нищо не е преместено. Прегледайте сравнението отново.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d ред е само в тази версия</item>
+        <item quantity="other">%1$d реда са само в тази версия</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d непроменен ред</item>
+        <item quantity="other">%1$d непроменени реда</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Четене</string>
+    <string name="edit_note">Редактиране</string>
+    <string name="typeface_serif">Серифен</string>
+    <string name="font">Шрифт</string>
+    <string name="list_font">Шрифт на списъка с бележки</string>
+    <string name="show_sizes">Показване на размера на файла</string>
+    <string name="open_links">Връзки: подчертаване и отваряне с докосване</string>
+    <string name="licenses_explanation">Шрифтовете и библиотеките за форматиран текст</string>
+    <string name="save">Запазване</string>
+    <string name="do_not_save">Без запазване</string>
+    <string name="save_question">Да се запазят ли промените?</string>
+    <string name="save_question_text">Ако не ги запазите, бележката ще си върне предишния текст. Това, което сте написали, остава 30 дни в „Предишни версии“.</string>
+    <string name="save_question_new">Ако не я запазите, новата бележка ще се премести в кошчето, където остава 30 дни.</string>
+    <string name="message_discarded">Промените не са запазени</string>
+    <string name="reason_discarded">Не е запазено при затварянето на бележката</string>
+    <string name="confirm_changes">Въпрос преди затваряне на променена бележка</string>
+    <string name="confirm_changes_explanation">След докосване на „Запазване“ не пита. Текстът се запазва и сам, докато пишете, така че нищо не се губи, ако приложението спре.</string>
+    <string name="separators">Линии между бележките</string>
+    <string name="sign_in_other_account">Папката с бележките ви не принадлежи на този профил. Изберете профила, на който принадлежи, или първо излезте от профила в настройките.</string>
+    <string name="sign_in_not_available">Google не разрешава влизането на този телефон или за тази версия на приложението. Нужни са услугите за Google Play. Бележките ви остават на телефона.</string>
+    <string name="message_setting_failed">Настройката не можа да бъде запазена. Пълно ли е хранилището на телефона?</string>
+</resources>

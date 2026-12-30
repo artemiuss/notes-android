@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Notizen</string>
+    <string name="back">Zurück</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="clear">Leeren</string>
+    <string name="connect">Google Drive verbinden</string>
+    <string name="connect_short">Verbinden</string>
+    <string name="choose_folder">Ordner auswählen</string>
+    <string name="decide">Entscheiden</string>
+    <string name="delete">Löschen</string>
+    <string name="got_it">OK</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="name">Name</string>
+    <string name="open">Öffnen</string>
+    <string name="previous_versions">Frühere Versionen</string>
+    <string name="rename">Umbenennen</string>
+    <string name="restore">Wiederherstellen</string>
+    <string name="sort_selected">Ausgewählt</string>
+    <string name="sign_in">Anmelden</string>
+    <string name="sign_out">Abmelden</string>
+    <string name="sync">Synchronisierung</string>
+    <string name="syncing">Synchronisierung läuft…</string>
+    <string name="trash">Papierkorb</string>
+    <string name="try_again">Erneut versuchen</string>
+    <string name="undo">Rückgängig</string>
+    <string name="yesterday">Gestern</string>
+    <string name="last_sync">Synchronisierung: %1$s</string>
+    <string name="note_text">Text der Notiz</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">In den Papierkorb verschoben</string>
+    <string name="message_connect_first">Verbinde Google Drive, um die Notizen zu synchronisieren</string>
+    <string name="message_failed">Das hat nicht geklappt. Es wurde nichts geändert.</string>
+    <string name="message_folder">Mit dem Ordner „%1$s“ verbunden</string>
+    <string name="message_restored">Wiederhergestellt als „%1$s“</string>
+    <string name="message_signed_out">Abgemeldet</string>
+    <string name="message_settings_lost">Die Einstellungen waren beschädigt und wurden zurückgesetzt. Angepinnte Notizen sind nicht mehr angepinnt, die Notizen selbst sind nicht betroffen.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflikt: Version aus Drive</string>
+    <string name="state_conflict_phone">Konflikt: Version vom Smartphone</string>
+    <string name="state_damaged">Auf diesem Smartphone beschädigt</string>
+    <string name="state_not_in_drive">Nicht in Drive</string>
+    <string name="state_only_on_phone">Nur auf diesem Smartphone</string>
+    <string name="state_recovered">Geretteter Text</string>
+    <string name="state_removal_approved">Wird beim Synchronisieren entfernt</string>
+    <string name="state_removal_asked">In Drive gelöscht?</string>
+    <string name="state_synced">Synchronisiert</string>
+    <string name="state_waiting">Wartet auf Upload</string>
+
+    <!-- Note list -->
+    <string name="notes">Notizen</string>
+    <string name="new_note">Neue Notiz</string>
+    <string name="new_note_name">Neue Notiz.md</string>
+    <string name="no_notes">Noch keine Notizen. Tippe auf +, um die erste zu schreiben.</string>
+    <string name="date">Datum</string>
+    <string name="sorted">Sortierung: %1$s</string>
+    <string name="sort_newest">Neueste zuerst</string>
+    <string name="sort_oldest">Älteste zuerst</string>
+    <string name="sort_a_z">Name, A bis Z</string>
+    <string name="sort_z_a">Name, Z bis A</string>
+    <string name="search">Suchen</string>
+    <string name="search_hint">In Namen und Texten suchen</string>
+    <string name="close_search">Suche schließen</string>
+    <string name="nothing_found">Nichts gefunden für „%1$s“</string>
+    <string name="banner_unsaved">Der Text von „%1$s“ konnte nicht gespeichert werden. Schließe die App nicht, sie versucht es weiter.</string>
+    <string name="banner_sign_in">Die Synchronisierung wurde angehalten: Google verlangt, dass du dich erneut anmeldest. Deine Notizen sind auf diesem Smartphone sicher.</string>
+    <string name="banner_not_connected">Deine Notizen sind nur auf diesem Smartphone. Verbinde Google Drive, um sie zu synchronisieren.</string>
+    <string name="banner_no_folder">Wähle in Google Drive den Ordner mit deinen Notizen aus.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Nicht gespeichert</string>
+    <string name="editor_saving">Wird gespeichert…</string>
+    <string name="editor_waiting">Auf dem Smartphone gespeichert, wartet auf Upload</string>
+    <string name="save_failed">Der Text konnte nicht auf dem Smartphone gespeichert werden. Vielleicht ist kein Speicherplatz frei. Der Text ist noch hier, und die App versucht es weiter. Schließe die App nicht.</string>
+    <string name="notice_conflict_copy">Während du geschrieben hast, wurde diese Notiz in Drive geändert. Dein Text ist jetzt in dieser separaten Kopie. Die ursprüngliche Notiz enthält die Version aus Drive.</string>
+    <string name="notice_new_note">Während du geschrieben hast, wurde die ursprüngliche Notiz gelöscht. Dein Text wurde als neue Notiz „%1$s“ gespeichert.</string>
+    <string name="notice_removed">Diese Notiz wurde gelöscht und liegt im Papierkorb. Wenn du den Text änderst, wird daraus eine neue Notiz.</string>
+    <string name="mark_conflict_phone">Die Notiz wurde auf diesem Smartphone und in Drive geändert. Diese Kopie enthält die Version von diesem Smartphone, die ursprüngliche Notiz die aus Drive. Beide sind erhalten.</string>
+    <string name="mark_conflict_drive">Die Notiz wurde auf diesem Smartphone und in Drive geändert. Dies ist die Version aus Drive, die von diesem Smartphone ist in einer separaten Kopie. Beide sind erhalten.</string>
+    <string name="mark_recovered">Dieser Text wurde auf einem anderen Gerät geschrieben und beim Hochladen überschrieben. Die App hat ihn als separate Notiz gespeichert.</string>
+    <string name="mark_recovered_several">Beim Hochladen wurden vielleicht Texte von einem anderen Gerät überschrieben. Du findest sie 30 Tage lang unter den früheren Versionen dieser Notiz.</string>
+    <string name="mark_removal_asked">Aus dem Drive-Ordner sind viele Notizen auf einmal verschwunden. Diese ist eine davon.</string>
+    <string name="read_only_not_utf8">Diese Datei ist nicht in UTF-8 und kann hier deshalb nur gelesen werden. Einige Zeichen sind möglicherweise falsch. Eine Kopie in UTF-8 kannst du bearbeiten, die Datei selbst bleibt unverändert.</string>
+    <string name="read_only_too_large">Diese Datei ist größer als 2 MB und kann hier deshalb nur gelesen werden.</string>
+    <string name="damaged_explanation">Der Text dieser Notiz ist auf diesem Smartphone beschädigt. Wenn die Notiz in Drive ist, wird sie bei der nächsten Synchronisierung erneut heruntergeladen. Sieh auch in den früheren Versionen nach.</string>
+    <string name="note_missing">Diese Notiz gibt es nicht mehr. Sieh im Papierkorb nach.</string>
+    <string name="redo">Wiederholen</string>
+    <string name="find_in_note">In der Notiz suchen</string>
+    <string name="find_position">%1$d von %2$d</string>
+    <string name="find_previous">Vorheriger Treffer</string>
+    <string name="find_next">Nächster Treffer</string>
+    <string name="line_numbers">Zeilennummern</string>
+    <string name="current_line">Aktuelle Zeile hervorheben</string>
+    <string name="highlight">Markdown hervorheben</string>
+    <string name="auto_indent">Neue Zeilen wie die vorherige einrücken</string>
+    <string name="auto_capitals">Sätze mit einem Großbuchstaben beginnen</string>
+    <string name="suggestions">Wörter vorschlagen und korrigieren</string>
+    <string name="line_spacing">Zeilenabstand</string>
+    <string name="line_spacing_tight">Eng</string>
+    <string name="line_spacing_normal">Normal</string>
+    <string name="line_spacing_wide">Weit</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Synchronisieren</string>
+    <string name="never_synced">Noch nicht synchronisiert</string>
+    <string name="last_success">Letzte erfolgreiche Synchronisierung: %1$s</string>
+    <string name="needs_attention">Zu prüfen</string>
+    <string name="activity">Verlauf</string>
+    <string name="no_activity">Bisher ist nichts passiert.</string>
+    <string name="result_finished">Ohne Probleme abgeschlossen</string>
+    <string name="result_no_folder">Es ist kein Google Drive-Ordner verbunden. Die Notizen sind nur auf diesem Smartphone.</string>
+    <string name="result_already_running">Eine andere Synchronisierung lief noch.</string>
+    <string name="result_cancelled">Die Synchronisierung wurde unterbrochen. Die nächste macht weiter.</string>
+    <string name="result_folder_unavailable">Der Ordner ist in Drive nicht verfügbar oder liegt dort im Papierkorb. Deshalb wurden keine Notizen geändert.</string>
+    <string name="result_sign_in_needed">Google verlangt, dass du dich erneut anmeldest. Bis dahin bleiben Änderungen auf dem Smartphone.</string>
+    <string name="result_drive_error">Google Drive war nicht erreichbar oder hat die Anfrage abgelehnt. Änderungen bleiben auf dem Smartphone und werden später hochgeladen.</string>
+    <string name="database_unreadable">Die Notizen auf diesem Smartphone können nicht gelesen werden. Die App hat nichts geändert oder gelöscht. Schließe die App und öffne sie wieder. Wenn du eine ältere Version installiert hast, installiere wieder die neuere.</string>
+    <string name="result_storage_error">Die Notizen konnten nicht auf dem Smartphone gespeichert werden. Prüfe den freien Speicherplatz.</string>
+    <string name="not_in_drive_explanation">Die Datei wurde endgültig gelöscht, oder die App hat keinen Zugriff mehr darauf. Die Notiz ist noch auf diesem Smartphone.</string>
+    <string name="delete_from_phone">Vom Smartphone löschen</string>
+    <string name="upload_again">Erneut in Drive hochladen</string>
+    <string name="removals_explanation">Auf diesem Smartphone sind sie noch vorhanden. Wurden sie absichtlich gelöscht?</string>
+    <string name="remove_from_phone">Ja, in den Papierkorb</string>
+    <string name="keep_and_upload">Nein, erneut hochladen</string>
+    <string name="event_uploaded">In Drive hochgeladen</string>
+    <string name="event_downloaded">Aus Drive heruntergeladen</string>
+    <string name="event_created">In Drive erstellt</string>
+    <string name="event_trashed">In Drive in den Papierkorb verschoben</string>
+    <string name="event_removed">Auf diesem Smartphone in den Papierkorb verschoben</string>
+    <string name="event_deletion_cancelled">Löschen abgebrochen, die Notiz wurde in Drive geändert</string>
+    <string name="event_conflict">Konflikt, beide Versionen sind erhalten</string>
+    <string name="event_recovered">Überschriebener Text gerettet</string>
+    <string name="event_renamed">In Drive umbenannt</string>
+    <string name="event_name_replaced">Auf beiden Seiten umbenannt, der Name aus Drive wurde behalten</string>
+    <string name="event_previous_name">Name auf dem Smartphone: %1$s</string>
+    <string name="event_not_in_drive">In Drive nicht gefunden</string>
+    <string name="event_history_unavailable">Es konnte nicht geprüft werden, ob eine Änderung überschrieben wurde</string>
+    <string name="event_failed">Nicht synchronisiert</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Notizen bleiben 30 Tage in diesem Papierkorb.</string>
+    <string name="trash_empty">Der Papierkorb ist leer. Gelöschte Notizen bleiben 30 Tage hier.</string>
+    <string name="versions_hint">Texte, die bei der Synchronisierung ersetzt wurden, und Änderungen, die du nicht gespeichert hast, bleiben 30 Tage hier. Beim Wiederherstellen entsteht eine neue Notiz.</string>
+    <string name="versions_empty">Keine früheren Versionen. Texte, die bei der Synchronisierung ersetzt werden, und Änderungen, die du nicht speicherst, bleiben 30 Tage hier.</string>
+    <string name="reason_deleted_on_phone">Auf diesem Smartphone gelöscht</string>
+    <string name="reason_removed_in_drive">In Drive gelöscht oder verschoben</string>
+    <string name="reason_folder_changed">Drive-Ordner oder Konto gewechselt</string>
+    <string name="reason_previous_version">Durch die Version aus Drive ersetzt</string>
+    <string name="reason_overwritten">In Drive beim Hochladen überschrieben</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Text ansehen</string>
+    <string name="saved_damaged">Dieser Text ist auf dem Smartphone beschädigt und kann nicht angezeigt werden.</string>
+    <string name="saved_missing">Dieser Eintrag ist nicht mehr im Papierkorb.</string>
+
+    <!-- Settings -->
+    <string name="settings">Einstellungen</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Ohne Google Drive bleiben die Notizen nur auf diesem Smartphone</string>
+    <string name="account">Konto</string>
+    <string name="folder">Ordner</string>
+    <string name="no_folder">Noch nicht ausgewählt</string>
+    <string name="sign_out_explanation">Die App zeigt vorher, was mit den Notizen passiert</string>
+    <string name="theme">Design</string>
+    <string name="theme_system">Wie das System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="typeface_monospace">Systemschrift, Monospace</string>
+    <string name="typeface_sans">Ohne Serifen</string>
+    <string name="wrap_lines">Lange Zeilen umbrechen</string>
+    <string name="font_size">Schriftgröße</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Blumen gießen</string>
+    <string name="lists">Listen</string>
+    <string name="density_comfortable">Großzügig</string>
+    <string name="density_compact">Kompakt, mehr Notizen auf dem Bildschirm</string>
+    <string name="show_previews">Textanfang anzeigen</string>
+    <string name="about">Über die App</string>
+    <string name="licenses">Lizenzen</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Die App speichert deine Notizen als gewöhnliche .md- und .txt-Dateien in einem Google Drive-Ordner deiner Wahl.</string>
+    <string name="sign_in_privacy">Google fragt dich nach dem Zugriff auf Google Drive. Notizen werden nur zwischen diesem Smartphone und Google Drive übertragen.</string>
+    <string name="sign_in_google">Über Google anmelden</string>
+    <string name="sign_in_refused">Der Zugriff wurde nicht gewährt. Ohne ihn ist keine Synchronisierung möglich.</string>
+    <string name="drive_unreachable">Google Drive ist nicht erreichbar. Prüfe die Verbindung.</string>
+    <string name="my_drive">Meine Ablage</string>
+    <string name="folder_explanation">Öffne den Ordner mit deinen Notizen. Die .md- und .txt-Dateien darin werden synchronisiert, Unterordner nicht.</string>
+    <string name="no_subfolders">Hier gibt es keine Unterordner</string>
+    <string name="use_this_folder">Ordner verwenden</string>
+    <string name="connect_folder">Ordner verbinden</string>
+    <string name="change_folder">Ordner wechseln</string>
+    <string name="new_folder">Neuer Ordner: %1$s</string>
+    <string name="old_folder">Aktueller Ordner: %1$s</string>
+    <string name="checking_notes">Es wird geprüft, welche Notizen sicher in Drive sind…</string>
+    <string name="changing_folder">Nicht abgeschlossene Uploads werden geprüft, und die Verbindung wird geändert…</string>
+    <string name="no_notes_affected">Auf diesem Smartphone sind keine Notizen, hier ändert sich also nichts.</string>
+    <string name="confirmed_explanation">Sie werden von diesem Smartphone in den Papierkorb der App verschoben und bleiben dort 30 Tage. Die Dateien in Drive werden nicht verändert.</string>
+    <string name="others_explanation">Ihr Text ist nicht in Drive, oder das konnte nicht geprüft werden. Möglicherweise gibt es die einzige Kopie auf diesem Smartphone.</string>
+    <string name="others_keep">Behalten und in den neuen Ordner hochladen</string>
+    <string name="others_keep_sign_out">Auf diesem Smartphone behalten</string>
+    <string name="others_trash">Für 30 Tage in den Papierkorb der App verschieben</string>
+    <string name="change_unsaved">Der Text einer geöffneten Notiz konnte nicht gespeichert werden. Kehre zuerst zu ihr zurück.</string>
+    <string name="change_unreachable">Google Drive war nicht erreichbar, deshalb konnte ein nicht abgeschlossener Upload nicht geprüft werden. Es wurde nichts geändert. Versuche es erneut, wenn du eine Verbindung hast.</string>
+    <string name="change_sign_in_title">Melde dich zuerst im alten Konto an</string>
+    <string name="change_sign_in">Ein Upload wurde unterbrochen. Die App muss in Drive prüfen, ob dabei eine Änderung von einem anderen Gerät überschrieben wurde. Bisher wurde nichts geändert.</string>
+    <string name="skip_check_explanation">Wenn du dich in diesem Konto nicht mehr anmelden kannst, kannst du ohne die Prüfung fortfahren. Deine Notizen auf diesem Smartphone sind nicht betroffen. Wenn aber eine Änderung von einem anderen Gerät überschrieben wurde, kann die App sie nicht wiederherstellen.</string>
+    <string name="skip_check">Ohne Prüfung fortfahren</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Synchronisierung, %1$d Notiz erfordert deine Aufmerksamkeit</item>
+        <item quantity="other">Synchronisierung, %1$d Notizen erfordern deine Aufmerksamkeit</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d Notiz ist aus dem Drive-Ordner verschwunden. Wurde sie absichtlich gelöscht?</item>
+        <item quantity="other">%1$d Notizen sind aus dem Drive-Ordner verschwunden. Wurden sie absichtlich gelöscht?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d Notiz ist aus dem Drive-Ordner verschwunden</item>
+        <item quantity="other">%1$d Notizen sind aus dem Drive-Ordner verschwunden</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d Notiz konnte nicht synchronisiert werden. Die nächste Synchronisierung versucht es erneut.</item>
+        <item quantity="other">%1$d Notizen konnten nicht synchronisiert werden. Die nächste Synchronisierung versucht es erneut.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Noch %1$d Tag</item>
+        <item quantity="other">Noch %1$d Tage</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d Notiz von diesem Smartphone wird in diesen Ordner hochgeladen. Notizen aus dem Ordner werden heruntergeladen. Es wird nichts gelöscht.</item>
+        <item quantity="other">%1$d Notizen von diesem Smartphone werden in diesen Ordner hochgeladen. Notizen aus dem Ordner werden heruntergeladen. Es wird nichts gelöscht.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d Notiz ist sicher in Drive</item>
+        <item quantity="other">%1$d Notizen sind sicher in Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d Notiz ist möglicherweise nur auf diesem Smartphone</item>
+        <item quantity="other">%1$d Notizen sind möglicherweise nur auf diesem Smartphone</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Oben anpinnen</string>
+    <string name="unpin">Nicht mehr anpinnen</string>
+    <string name="pinned">Angepinnt</string>
+    <string name="share">Teilen</string>
+    <string name="share_empty">Es gibt keinen Text zum Teilen</string>
+    <string name="share_too_long">Diese Notiz ist zu lang: Android kann sie nicht an eine andere App übergeben</string>
+    <string name="received_empty">Es wurde nichts gespeichert, weil kein Text enthalten war</string>
+    <string name="received_not_saved">Der geteilte Text konnte nicht gespeichert werden. Vielleicht ist kein Speicherplatz frei. Schließe die App nicht, sie versucht es weiter.</string>
+    <string name="behaviour">App</string>
+    <string name="app_lock">App-Sperre</string>
+    <string name="app_lock_explanation">Beim Öffnen fragt die App nach Fingerabdruck, Gesicht oder PIN des Smartphones. So bleiben die Notizen vor Personen verborgen, die dein entsperrtes Smartphone in der Hand haben. Verschlüsselt werden die Notizen dadurch nicht.</string>
+    <string name="open_last">Letzte Notiz öffnen</string>
+    <string name="open_last_explanation">Mit der Notiz beginnen, die beim Verlassen der App geöffnet war</string>
+    <string name="language">Sprache</string>
+    <string name="language_explanation">Öffnet die Smartphone-Einstellungen für diese App</string>
+    <string name="version">Version %1$s</string>
+    <string name="source_code">Quellcode</string>
+    <string name="locked">Deine Notizen sind gesperrt</string>
+    <string name="unlock">Entsperren</string>
+    <string name="unlock_title">Notizen entsperren</string>
+    <string name="lock_on_title">App-Sperre aktivieren</string>
+    <string name="lock_off_title">App-Sperre deaktivieren</string>
+    <string name="message_no_screen_lock">Lege zuerst in den Einstellungen des Smartphones eine PIN, ein Muster oder ein Passwort fest. Die App-Sperre verwendet diese Displaysperre.</string>
+    <string name="message_lock_off">Die App-Sperre ist jetzt deaktiviert, weil das Smartphone keine Displaysperre mehr hat</string>
+    <string name="symbol_row">Zeichenleiste über der Tastatur</string>
+    <string name="symbol_task">Kästchen</string>
+    <string name="symbol_list">Listenpunkt</string>
+    <string name="symbol_heading">Überschrift</string>
+    <string name="symbol_outdent">Einzug verkleinern</string>
+    <string name="symbol_indent">Einzug vergrößern</string>
+    <string name="symbol_bold">Fett</string>
+    <string name="symbol_italic">Kursiv</string>
+    <string name="symbol_code">Code</string>
+    <string name="symbol_quote">Zitat</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Durchgestrichen</string>
+    <string name="full_screen">Vollbild</string>
+    <string name="leave_full_screen">Vollbild beenden</string>
+    <string name="copy_as_utf8">Bearbeitbare Kopie erstellen</string>
+    <string name="widget_description">Erstellt eine neue Notiz</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Vergleichen</string>
+    <string name="compare_with_other">Mit der anderen Version vergleichen</string>
+    <string name="compare_from_drive">Aus Drive</string>
+    <string name="compare_from_phone">Von diesem Smartphone</string>
+    <string name="compare_from_device">Von „%1$s“</string>
+    <string name="compare_original">Ursprüngliche Notiz</string>
+    <string name="compare_copy">Konfliktkopie</string>
+    <string name="compare_previous">Frühere Version</string>
+    <string name="compare_current">Aktueller Text</string>
+    <string name="compare_choose">Von „%1$s“ gibt es mehrere andere Versionen. Mit welcher möchtest du vergleichen?</string>
+    <string name="compare_nothing">Es gibt keine andere Version dieser Notiz mehr. Vielleicht wurde sie umbenannt, verschoben oder gelöscht.</string>
+    <string name="compare_gone">„%1$s“ gibt es nicht mehr. Sieh im Papierkorb nach.</string>
+    <string name="compare_damaged">Der Text von „%1$s“ ist auf diesem Smartphone beschädigt und kann deshalb nicht verglichen werden.</string>
+    <string name="compare_open">„%1$s“ öffnen</string>
+    <string name="compare_same">Die Texte sind gleich.</string>
+    <string name="compare_same_line_breaks">Die Texte sind gleich. Die Dateien unterscheiden sich nur darin, wie Zeilenumbrüche gespeichert sind: wie unter Windows oder wie auf anderen Systemen.</string>
+    <string name="compare_same_mark">Die Texte sind gleich. Die Dateien unterscheiden sich nur darin, wie Zeilenumbrüche gespeichert sind, oder in einer unsichtbaren Markierung am Anfang.</string>
+    <string name="compare_same_unreadable">Was angezeigt werden kann, ist gleich, die Dateien sind es aber nicht. Mindestens eine davon ist nicht in UTF-8.</string>
+    <string name="compare_rough">Diese Texte sind sehr unterschiedlich. Deshalb werden einige Zeilen, die in beiden vorkommen, möglicherweise als geändert angezeigt.</string>
+    <string name="compare_not_utf8">Nicht in UTF-8, einige Zeichen sind möglicherweise falsch</string>
+    <string name="compare_unsaved">Noch nicht gespeichert. Bis dahin müssen beide Versionen bleiben.</string>
+    <string name="compare_with_current">Mit dem aktuellen Text vergleichen</string>
+    <string name="compare_removed_lines">Die entfernten Zeilen sind aus dieser Version:</string>
+    <string name="compare_added_lines">Die hinzugefügten Zeilen sind aus dieser Version:</string>
+    <string name="compare_removed_line">Entfernt: %1$s</string>
+    <string name="compare_added_line">Hinzugefügt: %1$s</string>
+    <string name="compare_empty_line">leere Zeile</string>
+    <string name="compare_unfold">Diese Zeilen anzeigen</string>
+    <string name="compare_keep">Diese Version behalten</string>
+    <string name="compare_keep_title">Nur eine Version behalten?</string>
+    <string name="compare_keep_text">„%1$s“ wird in den Papierkorb verschoben. Dort kannst du diese Version 30 Tage lang wiederherstellen.\n\n„%2$s“ bleibt unverändert.</string>
+    <string name="compare_move_to_trash">In den Papierkorb</string>
+    <string name="compare_changed">Eine der Notizen hat sich gerade geändert, deshalb wurde nichts verschoben. Sieh dir den Vergleich noch einmal an.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d Zeile ist nur in dieser Version</item>
+        <item quantity="other">%1$d Zeilen sind nur in dieser Version</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d unveränderte Zeile</item>
+        <item quantity="other">%1$d unveränderte Zeilen</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Lesen</string>
+    <string name="edit_note">Bearbeiten</string>
+    <string name="typeface_serif">Mit Serifen</string>
+    <string name="font">Schriftart</string>
+    <string name="list_font">Schriftart der Notizliste</string>
+    <string name="show_sizes">Dateigröße anzeigen</string>
+    <string name="open_links">Links unterstreichen und durch Tippen öffnen</string>
+    <string name="licenses_explanation">Die Schriftarten und die Bibliotheken für formatierten Text</string>
+    <string name="save">Speichern</string>
+    <string name="do_not_save">Nicht speichern</string>
+    <string name="save_question">Änderungen speichern?</string>
+    <string name="save_question_text">Wenn du nicht speicherst, erhält die Notiz wieder ihren vorherigen Text. Was du geschrieben hast, bleibt 30 Tage unter „Frühere Versionen“.</string>
+    <string name="save_question_new">Wenn du nicht speicherst, wird die neue Notiz in den Papierkorb verschoben und bleibt dort 30 Tage.</string>
+    <string name="message_discarded">Die Änderungen wurden nicht gespeichert</string>
+    <string name="reason_discarded">Beim Schließen der Notiz nicht gespeichert</string>
+    <string name="confirm_changes">Vor dem Schließen einer geänderten Notiz fragen</string>
+    <string name="confirm_changes_explanation">Nicht nach dem Tippen auf „Speichern“. Der Text wird beim Schreiben auch automatisch gespeichert, damit nichts verloren geht, wenn die App beendet wird.</string>
+    <string name="separators">Linien zwischen Notizen</string>
+    <string name="sign_in_other_account">Der Ordner mit deinen Notizen gehört zu einem anderen Konto. Wähle das andere Konto aus oder melde dich zuerst in den Einstellungen ab.</string>
+    <string name="sign_in_not_available">Google erlaubt die Anmeldung auf diesem Smartphone oder für diese Version der App nicht. Dafür sind die Google Play-Dienste nötig. Deine Notizen bleiben auf dem Smartphone.</string>
+    <string name="message_setting_failed">Die Einstellung konnte nicht gespeichert werden. Ist der Speicher des Smartphones voll?</string>
+</resources>

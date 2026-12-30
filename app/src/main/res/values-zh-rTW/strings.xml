@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">筆記</string>
+    <string name="back">返回</string>
+    <string name="cancel">取消</string>
+    <string name="clear">清除</string>
+    <string name="connect">連結 Google 雲端硬碟</string>
+    <string name="connect_short">連結</string>
+    <string name="choose_folder">選擇資料夾</string>
+    <string name="decide">決定</string>
+    <string name="delete">刪除</string>
+    <string name="got_it">我知道了</string>
+    <string name="more_options">更多選項</string>
+    <string name="name">名稱</string>
+    <string name="open">開啟</string>
+    <string name="previous_versions">先前版本</string>
+    <string name="rename">重新命名</string>
+    <string name="restore">還原</string>
+    <string name="sort_selected">已選取</string>
+    <string name="sign_in">登入</string>
+    <string name="sign_out">登出</string>
+    <string name="sync">同步處理</string>
+    <string name="syncing">同步處理中…</string>
+    <string name="trash">垃圾桶</string>
+    <string name="try_again">重試</string>
+    <string name="undo">復原</string>
+    <string name="yesterday">昨天</string>
+    <string name="last_sync">上次同步處理：%1$s</string>
+    <string name="note_text">筆記內容</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">已移至垃圾桶</string>
+    <string name="message_connect_first">如要同步處理筆記，請連結 Google 雲端硬碟</string>
+    <string name="message_failed">操作失敗，未做任何變更。</string>
+    <string name="message_folder">已連結資料夾「%1$s」</string>
+    <string name="message_restored">已還原為「%1$s」</string>
+    <string name="message_signed_out">已登出</string>
+    <string name="message_settings_lost">設定檔已損毀，因此已恢復為預設值。置頂標記已遺失，筆記不受影響。</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">衝突：雲端硬碟版本</string>
+    <string name="state_conflict_phone">衝突：手機版本</string>
+    <string name="state_damaged">這支手機上的內容已損毀</string>
+    <string name="state_not_in_drive">不在雲端硬碟中</string>
+    <string name="state_only_on_phone">只在這支手機上</string>
+    <string name="state_recovered">救回的文字</string>
+    <string name="state_removal_approved">將於下次同步處理時移除</string>
+    <string name="state_removal_asked">已從雲端硬碟移除？</string>
+    <string name="state_synced">已同步處理</string>
+    <string name="state_waiting">等待上傳</string>
+
+    <!-- Note list -->
+    <string name="notes">筆記</string>
+    <string name="new_note">新筆記</string>
+    <string name="new_note_name">新筆記.md</string>
+    <string name="no_notes">目前沒有筆記。輕觸 + 即可撰寫第一則筆記。</string>
+    <string name="date">日期</string>
+    <string name="sorted">排序方式：%1$s</string>
+    <string name="sort_newest">最新的在前</string>
+    <string name="sort_oldest">最舊的在前</string>
+    <string name="sort_a_z">名稱，A 到 Z</string>
+    <string name="sort_z_a">名稱，Z 到 A</string>
+    <string name="search">搜尋</string>
+    <string name="search_hint">搜尋名稱和內容</string>
+    <string name="close_search">關閉搜尋</string>
+    <string name="nothing_found">找不到符合「%1$s」的結果</string>
+    <string name="banner_unsaved">無法儲存「%1$s」的內容。請勿關閉應用程式，系統會持續重試。</string>
+    <string name="banner_sign_in">同步處理已停止：Google 要求你重新登入。你的筆記仍安全地保存在這支手機上。</string>
+    <string name="banner_not_connected">你的筆記只存在這支手機上。連結 Google 雲端硬碟即可同步處理。</string>
+    <string name="banner_no_folder">請選擇 Google 雲端硬碟中存放筆記的資料夾。</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">未儲存</string>
+    <string name="editor_saving">儲存中…</string>
+    <string name="editor_waiting">已存在手機上，等待上傳</string>
+    <string name="save_failed">無法將文字儲存到手機，可能是儲存空間不足。文字仍在畫面上，應用程式會持續重試。請勿關閉應用程式。</string>
+    <string name="notice_conflict_copy">你輸入文字時，雲端硬碟中的這則筆記有所變更。你的文字現在位於這個獨立的副本中，原始筆記則是雲端硬碟中的版本。</string>
+    <string name="notice_new_note">你輸入文字時，原始筆記已遭移除。你的文字已另存為新筆記「%1$s」。</string>
+    <string name="notice_removed">這則筆記已移除，目前在垃圾桶中。如果你修改內容，系統會將它存成一則新筆記。</string>
+    <string name="mark_conflict_phone">這則筆記在這支手機和雲端硬碟中都有變更。這個副本是這支手機上的版本，原始筆記則是雲端硬碟中的版本。兩個版本都已保留。</string>
+    <string name="mark_conflict_drive">這則筆記在這支手機和雲端硬碟中都有變更。這是雲端硬碟中的版本，這支手機上的版本則在另一個副本中。兩個版本都已保留。</string>
+    <string name="mark_recovered">這段文字是在另一台裝置上撰寫的，後來在上傳時遭到覆寫。應用程式已將它另存為一則筆記。</string>
+    <string name="mark_recovered_several">某次上傳可能覆寫了來自另一台裝置的文字。你可以在 30 天內從這則筆記的先前版本中找到這些文字。</string>
+    <string name="mark_removal_asked">雲端硬碟資料夾中一次少了許多筆記，這是其中一則。</string>
+    <string name="read_only_not_utf8">這個檔案不是 UTF-8 編碼，因此在這裡只能閱讀，部分字元可能會顯示錯誤。你可以建立 UTF-8 副本來編輯，原始檔案會維持不變。</string>
+    <string name="read_only_too_large">這個檔案超過 2 MB，因此在這裡只能閱讀。</string>
+    <string name="damaged_explanation">這則筆記在這支手機上的內容已損毀。如果雲端硬碟中有這則筆記，下次同步處理時會重新下載。也請查看先前版本。</string>
+    <string name="note_missing">這則筆記已不存在。請到垃圾桶中查看。</string>
+    <string name="redo">重做</string>
+    <string name="find_in_note">在筆記中尋找</string>
+    <string name="find_position">%1$d / %2$d</string>
+    <string name="find_previous">上一個相符項目</string>
+    <string name="find_next">下一個相符項目</string>
+    <string name="line_numbers">行號</string>
+    <string name="current_line">醒目顯示目前這一行</string>
+    <string name="highlight">醒目顯示 Markdown 語法</string>
+    <string name="auto_indent">新的一行沿用上一行的縮排</string>
+    <string name="auto_capitals">句首字母自動大寫</string>
+    <string name="suggestions">提供建議並修正字詞</string>
+    <string name="line_spacing">行距</string>
+    <string name="line_spacing_tight">緊密</string>
+    <string name="line_spacing_normal">標準</string>
+    <string name="line_spacing_wide">寬鬆</string>
+
+    <!-- Sync -->
+    <string name="sync_now">立即同步處理</string>
+    <string name="never_synced">尚未同步處理</string>
+    <string name="last_success">上次成功同步處理：%1$s</string>
+    <string name="needs_attention">需要處理</string>
+    <string name="activity">活動記錄</string>
+    <string name="no_activity">目前沒有任何活動。</string>
+    <string name="result_finished">已完成，沒有發生問題</string>
+    <string name="result_no_folder">尚未連結 Google 雲端硬碟資料夾。筆記只存在這支手機上。</string>
+    <string name="result_already_running">當時另一次同步處理仍在進行。</string>
+    <string name="result_cancelled">同步處理中斷，下次會繼續進行。</string>
+    <string name="result_folder_unavailable">雲端硬碟中的資料夾無法使用，或已在雲端硬碟的垃圾桶中。筆記並未因此變更。</string>
+    <string name="result_sign_in_needed">Google 要求你重新登入。在你登入之前，變更會保留在手機上。</string>
+    <string name="result_drive_error">無法連上 Google 雲端硬碟，或是 Google 雲端硬碟拒絕了要求。變更會保留在手機上，稍後再傳送。</string>
+    <string name="database_unreadable">無法讀取這支手機上的筆記。應用程式沒有變更或刪除任何內容。請關閉應用程式後再重新開啟。如果你安裝了較舊的版本，請重新安裝較新的版本。</string>
+    <string name="result_storage_error">手機無法儲存筆記。請檢查可用空間。</string>
+    <string name="not_in_drive_explanation">檔案已永久刪除，或是應用程式已無法存取該檔案。這則筆記仍在這支手機上。</string>
+    <string name="delete_from_phone">從手機中刪除</string>
+    <string name="upload_again">重新上傳到雲端硬碟</string>
+    <string name="removals_explanation">這些筆記仍在這支手機上。是有人刻意移除的嗎？</string>
+    <string name="remove_from_phone">是，移至垃圾桶</string>
+    <string name="keep_and_upload">不是，重新上傳</string>
+    <string name="event_uploaded">已上傳</string>
+    <string name="event_downloaded">已下載</string>
+    <string name="event_created">已在雲端硬碟中建立</string>
+    <string name="event_trashed">已移至雲端硬碟的垃圾桶</string>
+    <string name="event_removed">已移至這支手機上的垃圾桶</string>
+    <string name="event_deletion_cancelled">已取消刪除，因為雲端硬碟中的筆記有變更</string>
+    <string name="event_conflict">發生衝突，兩個版本都已保留</string>
+    <string name="event_recovered">已救回遭覆寫的文字</string>
+    <string name="event_renamed">已在雲端硬碟中重新命名</string>
+    <string name="event_name_replaced">兩邊都重新命名過，已保留雲端硬碟中的名稱</string>
+    <string name="event_previous_name">手機上的名稱：%1$s</string>
+    <string name="event_not_in_drive">在雲端硬碟中找不到</string>
+    <string name="event_history_unavailable">無法檢查是否有編輯內容遭到覆寫</string>
+    <string name="event_failed">未同步處理</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">筆記會在這個垃圾桶中保留 30 天。</string>
+    <string name="trash_empty">垃圾桶是空的。刪除的筆記會在這裡保留 30 天。</string>
+    <string name="versions_hint">同步處理時遭取代的文字，以及你未儲存的變更，會在這裡保留 30 天。還原後會建立一則新筆記。</string>
+    <string name="versions_empty">沒有先前版本。同步處理時遭取代的文字，以及你未儲存的變更，會在這裡保留 30 天。</string>
+    <string name="reason_deleted_on_phone">已在這支手機上刪除</string>
+    <string name="reason_removed_in_drive">已在雲端硬碟中刪除或移動</string>
+    <string name="reason_folder_changed">已變更雲端硬碟資料夾或帳戶</string>
+    <string name="reason_previous_version">已由雲端硬碟中的版本取代</string>
+    <string name="reason_overwritten">上傳時在雲端硬碟中遭到覆寫</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">查看文字</string>
+    <string name="saved_damaged">這段文字在手機上已損毀，無法顯示。</string>
+    <string name="saved_missing">這個項目已不在垃圾桶中。</string>
+
+    <!-- Settings -->
+    <string name="settings">設定</string>
+    <string name="google_drive">Google 雲端硬碟</string>
+    <string name="connect_explanation">如未連結，筆記只會存在這支手機上</string>
+    <string name="account">帳戶</string>
+    <string name="folder">資料夾</string>
+    <string name="no_folder">尚未選擇</string>
+    <string name="sign_out_explanation">應用程式會先說明筆記將如何處理</string>
+    <string name="theme">主題</string>
+    <string name="theme_system">跟隨系統設定</string>
+    <string name="theme_light">淺色</string>
+    <string name="theme_dark">深色</string>
+    <string name="typeface_monospace">系統等寬字型</string>
+    <string name="typeface_sans">無襯線字型</string>
+    <string name="wrap_lines">長行自動換行</string>
+    <string name="font_size">字型大小</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] 幫植物澆水</string>
+    <string name="lists">清單</string>
+    <string name="density_comfortable">寬鬆</string>
+    <string name="density_compact">精簡，畫面上可顯示更多筆記</string>
+    <string name="show_previews">顯示內容開頭</string>
+    <string name="about">關於</string>
+    <string name="licenses">授權</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">應用程式會將筆記以一般的 .md 和 .txt 檔案形式，保存在你選擇的 Google 雲端硬碟資料夾中。</string>
+    <string name="sign_in_privacy">Google 會要求你授予 Google 雲端硬碟的存取權。筆記只會在這支手機和 Google 雲端硬碟之間傳輸。</string>
+    <string name="sign_in_google">使用 Google 帳戶登入</string>
+    <string name="sign_in_refused">未取得存取權，因此無法同步處理。</string>
+    <string name="drive_unreachable">無法連上 Google 雲端硬碟。請檢查網路連線。</string>
+    <string name="my_drive">我的雲端硬碟</string>
+    <string name="folder_explanation">請開啟存放筆記的資料夾。系統會同步處理其中的 .md 和 .txt 檔案，但不包括子資料夾。</string>
+    <string name="no_subfolders">這裡沒有子資料夾</string>
+    <string name="use_this_folder">使用這個資料夾</string>
+    <string name="connect_folder">連結資料夾</string>
+    <string name="change_folder">變更資料夾</string>
+    <string name="new_folder">新資料夾：%1$s</string>
+    <string name="old_folder">目前的資料夾：%1$s</string>
+    <string name="checking_notes">正在檢查哪些筆記已安全存在雲端硬碟中…</string>
+    <string name="changing_folder">正在檢查未完成的上傳作業並變更連結的資料夾…</string>
+    <string name="no_notes_affected">這支手機上沒有筆記，因此這裡不會有任何變更。</string>
+    <string name="confirmed_explanation">這些筆記會從這支手機移至應用程式的垃圾桶，並保留 30 天。雲端硬碟中的檔案不受影響。</string>
+    <string name="others_explanation">這些筆記的內容不在雲端硬碟中，或是無法確認是否在雲端硬碟中。這支手機上的可能是唯一的一份。</string>
+    <string name="others_keep">保留並上傳到新資料夾</string>
+    <string name="others_keep_sign_out">保留在這支手機上</string>
+    <string name="others_trash">移至應用程式的垃圾桶，保留 30 天</string>
+    <string name="change_unsaved">有一則開啟中的筆記無法儲存內容。請先返回該筆記。</string>
+    <string name="change_unreachable">無法連上 Google 雲端硬碟，因此無法檢查未完成的上傳作業。未做任何變更。請在連上網路後再試一次。</string>
+    <string name="change_sign_in_title">請先登入原本的帳戶</string>
+    <string name="change_sign_in">有一次上傳中斷了。應用程式必須在雲端硬碟中檢查，那次上傳是否覆寫了來自另一台裝置的編輯內容。目前尚未做任何變更。</string>
+    <string name="skip_check_explanation">如果你已無法登入該帳戶，可以略過檢查並繼續。這支手機上的筆記不受影響，但如果來自另一台裝置的編輯內容已遭覆寫，應用程式將無法救回。</string>
+    <string name="skip_check">略過檢查並繼續</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="other">同步處理，%1$d 則筆記需要處理</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="other">雲端硬碟資料夾中少了 %1$d 則筆記。是有人刻意移除的嗎？</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="other">雲端硬碟資料夾中少了 %1$d 則筆記</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="other">%1$d 則筆記無法同步處理。下次同步處理時會再試一次。</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="other">還剩 %1$d 天</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="other">這支手機上的 %1$d 則筆記會上傳到這個資料夾，資料夾中的筆記則會下載到手機。不會刪除任何內容。</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="other">%1$d 則筆記已安全存在雲端硬碟中</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="other">%1$d 則筆記可能只在這支手機上</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">置頂</string>
+    <string name="unpin">取消置頂</string>
+    <string name="pinned">已置頂</string>
+    <string name="share">分享</string>
+    <string name="share_empty">沒有可分享的文字</string>
+    <string name="share_too_long">這則筆記太長，Android 無法將它傳送到其他應用程式</string>
+    <string name="received_empty">未儲存任何內容：收到的內容中沒有文字</string>
+    <string name="received_not_saved">無法儲存分享的文字，可能是儲存空間不足。請勿關閉應用程式，系統會持續重試。</string>
+    <string name="behaviour">應用程式</string>
+    <string name="app_lock">應用程式鎖定</string>
+    <string name="app_lock_explanation">開啟應用程式時，會要求使用手機的指紋、臉孔或 PIN 碼驗證。這樣一來，即使有人拿著你已解鎖的手機，也看不到筆記。這項功能不會加密筆記。</string>
+    <string name="open_last">開啟上次的筆記</string>
+    <string name="open_last_explanation">啟動時顯示你離開應用程式時開啟的筆記</string>
+    <string name="language">語言</string>
+    <string name="language_explanation">開啟手機上這個應用程式的設定</string>
+    <string name="version">版本 %1$s</string>
+    <string name="source_code">原始碼</string>
+    <string name="locked">你的筆記已鎖定</string>
+    <string name="unlock">解鎖</string>
+    <string name="unlock_title">將筆記解鎖</string>
+    <string name="lock_on_title">啟用應用程式鎖定</string>
+    <string name="lock_off_title">停用應用程式鎖定</string>
+    <string name="message_no_screen_lock">請先在手機的設定中設定 PIN 碼、解鎖圖案或密碼。應用程式鎖定會使用這些驗證方式。</string>
+    <string name="message_lock_off">手機已沒有螢幕鎖定，因此應用程式鎖定現已停用</string>
+    <string name="symbol_row">鍵盤上方的符號列</string>
+    <string name="symbol_task">核取方塊</string>
+    <string name="symbol_list">清單項目</string>
+    <string name="symbol_heading">標題</string>
+    <string name="symbol_outdent">減少縮排</string>
+    <string name="symbol_indent">增加縮排</string>
+    <string name="symbol_bold">粗體</string>
+    <string name="symbol_italic">斜體</string>
+    <string name="symbol_code">程式碼</string>
+    <string name="symbol_quote">引文</string>
+    <string name="symbol_link">超連結</string>
+    <string name="symbol_strike">刪除線</string>
+    <string name="full_screen">全螢幕</string>
+    <string name="leave_full_screen">離開全螢幕</string>
+    <string name="copy_as_utf8">建立可編輯的副本</string>
+    <string name="widget_description">建立新筆記</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">比較</string>
+    <string name="compare_with_other">與另一個版本比較</string>
+    <string name="compare_from_drive">來自雲端硬碟</string>
+    <string name="compare_from_phone">來自這支手機</string>
+    <string name="compare_from_device">來自「%1$s」</string>
+    <string name="compare_original">原始筆記</string>
+    <string name="compare_copy">衝突副本</string>
+    <string name="compare_previous">先前版本</string>
+    <string name="compare_current">目前的文字</string>
+    <string name="compare_choose">「%1$s」有多個其他版本。你要與哪個版本比較？</string>
+    <string name="compare_nothing">這則筆記已沒有其他版本。該版本可能已重新命名、移動或刪除。</string>
+    <string name="compare_gone">「%1$s」已不存在。請到垃圾桶中查看。</string>
+    <string name="compare_damaged">「%1$s」的內容在這支手機上已損毀，因此無法比較。</string>
+    <string name="compare_open">開啟「%1$s」</string>
+    <string name="compare_same">兩份文字相同。</string>
+    <string name="compare_same_line_breaks">兩份文字相同。檔案之間只有換行字元的儲存方式不同，一種是 Windows 的方式，另一種是其他系統的方式。</string>
+    <string name="compare_same_mark">兩份文字相同。檔案之間只有換行字元的儲存方式，或是開頭的隱藏標記不同。</string>
+    <string name="compare_same_unreadable">可顯示的內容相同，但檔案並不相同。其中至少有一個檔案不是 UTF-8 編碼。</string>
+    <string name="compare_rough">這兩份文字差異很大，因此有些兩邊都有的行可能會顯示為已變更。</string>
+    <string name="compare_not_utf8">不是 UTF-8 編碼，部分字元可能有誤</string>
+    <string name="compare_unsaved">尚未儲存。在儲存之前，兩個版本都必須保留。</string>
+    <string name="compare_with_current">與目前的文字比較</string>
+    <string name="compare_removed_lines">標示為移除的行來自這個版本：</string>
+    <string name="compare_added_lines">標示為新增的行來自這個版本：</string>
+    <string name="compare_removed_line">已移除：%1$s</string>
+    <string name="compare_added_line">已新增：%1$s</string>
+    <string name="compare_empty_line">空白行</string>
+    <string name="compare_unfold">顯示這些行</string>
+    <string name="compare_keep">保留這個版本</string>
+    <string name="compare_keep_title">只保留一個版本？</string>
+    <string name="compare_keep_text">「%1$s」會移至垃圾桶，你可以在 30 天內還原。\n\n「%2$s」會維持原樣。</string>
+    <string name="compare_move_to_trash">移至垃圾桶</string>
+    <string name="compare_changed">其中一則筆記剛剛有變更，因此未移動任何內容。請重新查看比較結果。</string>
+    <plurals name="compare_only_here">
+        <item quantity="other">%1$d 行只在這個版本中</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="other">%1$d 行未變更</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">閱讀</string>
+    <string name="edit_note">編輯</string>
+    <string name="typeface_serif">襯線字型</string>
+    <string name="font">字型</string>
+    <string name="list_font">筆記清單的字型</string>
+    <string name="show_sizes">顯示檔案大小</string>
+    <string name="open_links">超連結：加上底線，輕觸即可開啟</string>
+    <string name="licenses_explanation">字型以及用於顯示格式化文字的程式庫</string>
+    <string name="save">儲存</string>
+    <string name="do_not_save">不儲存</string>
+    <string name="save_question">要儲存變更嗎？</string>
+    <string name="save_question_text">如果不儲存，筆記會恢復為先前的內容。你輸入的文字會在「先前版本」中保留 30 天。</string>
+    <string name="save_question_new">如果不儲存，新筆記會移至垃圾桶，並在其中保留 30 天。</string>
+    <string name="message_discarded">未儲存變更</string>
+    <string name="reason_discarded">關閉筆記時未儲存</string>
+    <string name="confirm_changes">關閉已變更的筆記前先詢問</string>
+    <string name="confirm_changes_explanation">輕觸「儲存」後就不會詢問。你輸入時文字也會自動儲存，因此即使應用程式停止運作，也不會遺失任何內容。</string>
+    <string name="separators">筆記之間的分隔線</string>
+    <string name="sign_in_other_account">筆記資料夾不屬於這個帳戶。請選擇資料夾所屬的帳戶，或先在設定中登出。</string>
+    <string name="sign_in_not_available">Google 不允許在這支手機上登入，或不允許這個版本的應用程式登入。這項功能需要 Google Play 服務。你的筆記會保留在手機上。</string>
+    <string name="message_setting_failed">無法儲存設定。手機的儲存空間是否已滿？</string>
+</resources>

@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Notes</string>
+    <string name="back">Enrere</string>
+    <string name="cancel">Cancel·la</string>
+    <string name="clear">Esborra</string>
+    <string name="connect">Connecta Google Drive</string>
+    <string name="connect_short">Connecta</string>
+    <string name="choose_folder">Tria una carpeta</string>
+    <string name="decide">Decideix</string>
+    <string name="delete">Suprimeix</string>
+    <string name="got_it">Entesos</string>
+    <string name="more_options">Més opcions</string>
+    <string name="name">Nom</string>
+    <string name="open">Obre</string>
+    <string name="previous_versions">Versions anteriors</string>
+    <string name="rename">Canvia el nom</string>
+    <string name="restore">Restaura</string>
+    <string name="sort_selected">Seleccionat</string>
+    <string name="sign_in">Inicia la sessió</string>
+    <string name="sign_out">Tanca la sessió</string>
+    <string name="sync">Sincronització</string>
+    <string name="syncing">S\'està sincronitzant…</string>
+    <string name="trash">Paperera</string>
+    <string name="try_again">Torna-ho a provar</string>
+    <string name="undo">Desfés</string>
+    <string name="yesterday">Ahir</string>
+    <string name="last_sync">Sincronització: %1$s</string>
+    <string name="note_text">Text de la nota</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">S\'ha mogut a la paperera</string>
+    <string name="message_connect_first">Connecta Google Drive per sincronitzar les notes</string>
+    <string name="message_failed">No ha funcionat. No s\'ha canviat res.</string>
+    <string name="message_folder">Carpeta connectada: «%1$s»</string>
+    <string name="message_restored">S\'ha restaurat com a «%1$s»</string>
+    <string name="message_signed_out">S\'ha tancat la sessió</string>
+    <string name="message_settings_lost">La configuració estava malmesa i ha tornat als valors predeterminats. S\'han perdut les fixacions, però les notes no n\'han quedat afectades.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Conflicte: versió de Drive</string>
+    <string name="state_conflict_phone">Conflicte: versió del telèfon</string>
+    <string name="state_damaged">Malmesa en aquest telèfon</string>
+    <string name="state_not_in_drive">No és a Drive</string>
+    <string name="state_only_on_phone">Només en aquest telèfon</string>
+    <string name="state_recovered">Text recuperat</string>
+    <string name="state_removal_approved">Es traurà en sincronitzar</string>
+    <string name="state_removal_asked">S\'ha tret de Drive?</string>
+    <string name="state_synced">Sincronitzada</string>
+    <string name="state_waiting">Pendent de pujar</string>
+
+    <!-- Note list -->
+    <string name="notes">Notes</string>
+    <string name="new_note">Nota nova</string>
+    <string name="new_note_name">Nota nova.md</string>
+    <string name="no_notes">Encara no hi ha cap nota. Toca + per escriure la primera.</string>
+    <string name="date">Data</string>
+    <string name="sorted">Ordre: %1$s</string>
+    <string name="sort_newest">Les més noves primer</string>
+    <string name="sort_oldest">Les més antigues primer</string>
+    <string name="sort_a_z">Nom, A–Z</string>
+    <string name="sort_z_a">Nom, Z–A</string>
+    <string name="search">Cerca</string>
+    <string name="search_hint">Cerca en noms i textos</string>
+    <string name="close_search">Tanca la cerca</string>
+    <string name="nothing_found">No s\'ha trobat res per a «%1$s»</string>
+    <string name="banner_unsaved">No s\'ha pogut desar el text de «%1$s». No tanquis l\'aplicació, que ho continua provant.</string>
+    <string name="banner_sign_in">La sincronització s\'ha aturat: Google et demana que tornis a iniciar la sessió. Les teves notes estan segures en aquest telèfon.</string>
+    <string name="banner_not_connected">Les teves notes només són en aquest telèfon. Connecta Google Drive per sincronitzar-les.</string>
+    <string name="banner_no_folder">Tria la carpeta de Google Drive on tens les notes.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">No desat</string>
+    <string name="editor_saving">S\'està desant…</string>
+    <string name="editor_waiting">Desat al telèfon, pendent de pujar</string>
+    <string name="save_failed">No s\'ha pogut desar el text al telèfon. Potser no hi ha espai lliure. El text encara és aquí i l\'aplicació ho continua provant. No tanquis l\'aplicació.</string>
+    <string name="notice_conflict_copy">Aquesta nota ha canviat a Drive mentre escrivies. El teu text ara és en aquesta còpia separada. La nota original té la versió de Drive.</string>
+    <string name="notice_new_note">La nota original s\'ha tret mentre escrivies. El teu text s\'ha desat com a nota nova: «%1$s».</string>
+    <string name="notice_removed">Aquesta nota s\'ha tret i és a la paperera. Si canvies el text, es convertirà en una nota nova.</string>
+    <string name="mark_conflict_phone">La nota s\'ha canviat en aquest telèfon i també a Drive. Aquesta còpia té la versió d\'aquest telèfon i la nota original té la de Drive. Es conserven totes dues.</string>
+    <string name="mark_conflict_drive">La nota s\'ha canviat en aquest telèfon i també a Drive. Aquesta és la versió de Drive i la d\'aquest telèfon és en una còpia separada. Es conserven totes dues.</string>
+    <string name="mark_recovered">Aquest text es va escriure en un altre dispositiu i una pujada el va sobreescriure. L\'aplicació l\'ha desat com a nota separada.</string>
+    <string name="mark_recovered_several">És possible que una pujada hagi sobreescrit textos d\'un altre dispositiu. Els trobaràs entre les versions anteriors d\'aquesta nota durant 30 dies.</string>
+    <string name="mark_removal_asked">Han desaparegut moltes notes alhora de la carpeta de Drive, i aquesta n\'és una.</string>
+    <string name="read_only_not_utf8">Aquest fitxer no és UTF-8, així que aquí només es pot llegir. Alguns caràcters poden ser incorrectes. Una còpia en UTF-8 es pot editar, i el fitxer es queda com està.</string>
+    <string name="read_only_too_large">Aquest fitxer fa més de 2 MB, així que aquí només es pot llegir.</string>
+    <string name="damaged_explanation">El text d\'aquesta nota està malmès en aquest telèfon. Si la nota és a Drive, la pròxima sincronització la tornarà a baixar. Mira també les versions anteriors.</string>
+    <string name="note_missing">Aquesta nota ja no existeix. Mira a la paperera.</string>
+    <string name="redo">Refés</string>
+    <string name="find_in_note">Cerca a la nota</string>
+    <string name="find_position">%1$d de %2$d</string>
+    <string name="find_previous">Coincidència anterior</string>
+    <string name="find_next">Coincidència següent</string>
+    <string name="line_numbers">Números de línia</string>
+    <string name="current_line">Ressalta la línia actual</string>
+    <string name="highlight">Ressalta el Markdown</string>
+    <string name="auto_indent">Sagna les línies noves com l\'anterior</string>
+    <string name="auto_capitals">Comença les frases amb majúscula</string>
+    <string name="suggestions">Suggereix i corregeix paraules</string>
+    <string name="line_spacing">Interlineat</string>
+    <string name="line_spacing_tight">Estret</string>
+    <string name="line_spacing_normal">Normal</string>
+    <string name="line_spacing_wide">Ample</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sincronitza ara</string>
+    <string name="never_synced">Encara no s\'ha sincronitzat</string>
+    <string name="last_success">Última sincronització correcta: %1$s</string>
+    <string name="needs_attention">Requereix atenció</string>
+    <string name="activity">Activitat</string>
+    <string name="no_activity">Encara no ha passat res.</string>
+    <string name="result_finished">S\'ha acabat sense problemes</string>
+    <string name="result_no_folder">No hi ha cap carpeta de Google Drive connectada. Les notes només són en aquest telèfon.</string>
+    <string name="result_already_running">Encara hi havia una altra sincronització en curs.</string>
+    <string name="result_cancelled">La sincronització s\'ha interromput. La següent la continuarà.</string>
+    <string name="result_folder_unavailable">La carpeta no està disponible a Drive o és a la paperera de Drive. No s\'ha canviat cap nota per aquest motiu.</string>
+    <string name="result_sign_in_needed">Google et demana que tornis a iniciar la sessió. Fins aleshores, els canvis es queden al telèfon.</string>
+    <string name="result_drive_error">No s\'ha pogut accedir a Google Drive o Drive ha rebutjat la sol·licitud. Els canvis es queden al telèfon i s\'enviaran més tard.</string>
+    <string name="database_unreadable">No es poden llegir les notes d\'aquest telèfon. L\'aplicació no ha canviat ni suprimit res. Tanca l\'aplicació i torna-la a obrir. Si has instal·lat una versió més antiga, torna a instal·lar la més nova.</string>
+    <string name="result_storage_error">El telèfon no ha pogut emmagatzemar les notes. Comprova l\'espai lliure.</string>
+    <string name="not_in_drive_explanation">El fitxer s\'ha suprimit definitivament o l\'aplicació n\'ha perdut l\'accés. La nota encara és en aquest telèfon.</string>
+    <string name="delete_from_phone">Suprimeix del telèfon</string>
+    <string name="upload_again">Torna a pujar a Drive</string>
+    <string name="removals_explanation">Encara són en aquest telèfon. S\'han tret a propòsit?</string>
+    <string name="remove_from_phone">Sí, mou a la paperera</string>
+    <string name="keep_and_upload">No, torna a pujar</string>
+    <string name="event_uploaded">Pujada</string>
+    <string name="event_downloaded">Baixada</string>
+    <string name="event_created">Creada a Drive</string>
+    <string name="event_trashed">Moguda a la paperera de Drive</string>
+    <string name="event_removed">Moguda a la paperera d\'aquest telèfon</string>
+    <string name="event_deletion_cancelled">Supressió cancel·lada, la nota s\'ha canviat a Drive</string>
+    <string name="event_conflict">Conflicte, es conserven les dues versions</string>
+    <string name="event_recovered">S\'ha recuperat un text sobreescrit</string>
+    <string name="event_renamed">S\'ha canviat el nom a Drive</string>
+    <string name="event_name_replaced">S\'ha canviat el nom als dos llocs, es conserva el de Drive</string>
+    <string name="event_previous_name">Nom al telèfon: %1$s</string>
+    <string name="event_not_in_drive">No s\'ha trobat a Drive</string>
+    <string name="event_history_unavailable">No s\'ha pogut comprovar si s\'ha sobreescrit algun altre canvi</string>
+    <string name="event_failed">No sincronitzada</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Les notes es queden en aquesta paperera durant 30 dies.</string>
+    <string name="trash_empty">La paperera és buida. Les notes suprimides es queden aquí durant 30 dies.</string>
+    <string name="versions_hint">Els textos que la sincronització ha substituït i els canvis que no has desat es queden aquí durant 30 dies. «Restaura» crea una nota nova.</string>
+    <string name="versions_empty">No hi ha versions anteriors. Els textos que la sincronització substitueix i els canvis que no deses es queden aquí durant 30 dies.</string>
+    <string name="reason_deleted_on_phone">Suprimida en aquest telèfon</string>
+    <string name="reason_removed_in_drive">Suprimida o moguda a Drive</string>
+    <string name="reason_folder_changed">Canvi de carpeta de Drive o de compte</string>
+    <string name="reason_previous_version">Substituïda per la versió de Drive</string>
+    <string name="reason_overwritten">Sobreescrita a Drive per una pujada</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Mostra el text</string>
+    <string name="saved_damaged">Aquest text està malmès al telèfon i no es pot mostrar.</string>
+    <string name="saved_missing">Aquest element ja no és a la paperera.</string>
+
+    <!-- Settings -->
+    <string name="settings">Configuració</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Sense això, les notes només es queden en aquest telèfon</string>
+    <string name="account">Compte</string>
+    <string name="folder">Carpeta</string>
+    <string name="no_folder">Encara no s\'ha triat</string>
+    <string name="sign_out_explanation">L\'aplicació primer mostra què passarà amb les notes</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Com el sistema</string>
+    <string name="theme_light">Clar</string>
+    <string name="theme_dark">Fosc</string>
+    <string name="typeface_monospace">D\'amplada fixa del sistema</string>
+    <string name="typeface_sans">Sense serifa</string>
+    <string name="wrap_lines">Ajusta les línies llargues</string>
+    <string name="font_size">Mida de la lletra</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Regar les plantes</string>
+    <string name="lists">Llistes</string>
+    <string name="density_comfortable">Còmoda</string>
+    <string name="density_compact">Compacta, més notes a la pantalla</string>
+    <string name="show_previews">Mostra el començament del text</string>
+    <string name="about">Quant a l\'aplicació</string>
+    <string name="licenses">Llicències</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">L\'aplicació guarda les teves notes com a fitxers .md i .txt normals en una carpeta de Google Drive que tries tu.</string>
+    <string name="sign_in_privacy">Google demanarà accés a Google Drive. Les notes només viatgen entre aquest telèfon i Google Drive.</string>
+    <string name="sign_in_google">Inicia la sessió amb Google</string>
+    <string name="sign_in_refused">No s\'ha concedit l\'accés. Sense això, la sincronització no pot funcionar.</string>
+    <string name="drive_unreachable">No s\'ha pogut accedir a Google Drive. Comprova la connexió.</string>
+    <string name="my_drive">La meva unitat</string>
+    <string name="folder_explanation">Obre la carpeta amb les teves notes. Se\'n sincronitzen els fitxers .md i .txt, però no les subcarpetes.</string>
+    <string name="no_subfolders">Aquí no hi ha subcarpetes</string>
+    <string name="use_this_folder">Utilitza aquesta carpeta</string>
+    <string name="connect_folder">Connecta la carpeta</string>
+    <string name="change_folder">Canvia la carpeta</string>
+    <string name="new_folder">Carpeta nova: %1$s</string>
+    <string name="old_folder">Carpeta actual: %1$s</string>
+    <string name="checking_notes">S\'està comprovant quines notes estan segures a Drive…</string>
+    <string name="changing_folder">S\'estan comprovant les pujades inacabades i canviant la connexió…</string>
+    <string name="no_notes_affected">No hi ha notes en aquest telèfon, així que aquí no canvia res.</string>
+    <string name="confirmed_explanation">Es mouen d\'aquest telèfon a la paperera de l\'aplicació, on es queden durant 30 dies. Els fitxers de Drive no es toquen.</string>
+    <string name="others_explanation">El seu text no és a Drive o no s\'ha pogut comprovar. És possible que l\'única còpia sigui en aquest telèfon.</string>
+    <string name="others_keep">Conserva-les i puja-les a la carpeta nova</string>
+    <string name="others_keep_sign_out">Conserva-les en aquest telèfon</string>
+    <string name="others_trash">Mou-les a la paperera de l\'aplicació durant 30 dies</string>
+    <string name="change_unsaved">No s\'ha pogut desar el text d\'una nota oberta. Primer torna a la nota.</string>
+    <string name="change_unreachable">No s\'ha pogut accedir a Google Drive per comprovar una pujada inacabada. No s\'ha canviat res. Torna-ho a provar quan tinguis connexió.</string>
+    <string name="change_sign_in_title">Primer inicia la sessió al compte antic</string>
+    <string name="change_sign_in">S\'ha interromput una pujada. L\'aplicació ha de comprovar a Drive si va sobreescriure un canvi d\'un altre dispositiu. Encara no s\'ha canviat res.</string>
+    <string name="skip_check_explanation">Si ja no pots iniciar la sessió en aquell compte, pots continuar sense la comprovació. Les teves notes d\'aquest telèfon no en queden afectades, però si es va sobreescriure un canvi d\'un altre dispositiu, l\'aplicació no el podrà recuperar.</string>
+    <string name="skip_check">Continua sense la comprovació</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sincronització, %1$d nota requereix atenció</item>
+        <item quantity="many">Sincronització, %1$d de notes requereixen atenció</item>
+        <item quantity="other">Sincronització, %1$d notes requereixen atenció</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Ha desaparegut %1$d nota de la carpeta de Drive. S\'ha tret a propòsit?</item>
+        <item quantity="many">Han desaparegut %1$d de notes de la carpeta de Drive. S\'han tret a propòsit?</item>
+        <item quantity="other">Han desaparegut %1$d notes de la carpeta de Drive. S\'han tret a propòsit?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Ha desaparegut %1$d nota de la carpeta de Drive</item>
+        <item quantity="many">Han desaparegut %1$d de notes de la carpeta de Drive</item>
+        <item quantity="other">Han desaparegut %1$d notes de la carpeta de Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">No s\'ha pogut sincronitzar %1$d nota. La pròxima sincronització ho tornarà a provar.</item>
+        <item quantity="many">No s\'han pogut sincronitzar %1$d de notes. La pròxima sincronització ho tornarà a provar.</item>
+        <item quantity="other">No s\'han pogut sincronitzar %1$d notes. La pròxima sincronització ho tornarà a provar.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Queda %1$d dia</item>
+        <item quantity="many">Queden %1$d de dies</item>
+        <item quantity="other">Queden %1$d dies</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">Es pujarà %1$d nota d\'aquest telèfon a aquesta carpeta. Es baixaran les notes de la carpeta. No se suprimeix res.</item>
+        <item quantity="many">Es pujaran %1$d de notes d\'aquest telèfon a aquesta carpeta. Es baixaran les notes de la carpeta. No se suprimeix res.</item>
+        <item quantity="other">Es pujaran %1$d notes d\'aquest telèfon a aquesta carpeta. Es baixaran les notes de la carpeta. No se suprimeix res.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d nota està segura a Drive</item>
+        <item quantity="many">%1$d de notes estan segures a Drive</item>
+        <item quantity="other">%1$d notes estan segures a Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d nota potser només és en aquest telèfon</item>
+        <item quantity="many">%1$d de notes potser només són en aquest telèfon</item>
+        <item quantity="other">%1$d notes potser només són en aquest telèfon</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Fixa a dalt</string>
+    <string name="unpin">No fixis</string>
+    <string name="pinned">Fixada</string>
+    <string name="share">Comparteix</string>
+    <string name="share_empty">No hi ha text per compartir</string>
+    <string name="share_too_long">Aquesta nota és massa llarga perquè Android la pugui passar a una altra aplicació</string>
+    <string name="received_empty">No s\'ha desat res: no hi havia text</string>
+    <string name="received_not_saved">No s\'ha pogut desar el text compartit. Potser no hi ha espai lliure. No tanquis l\'aplicació, que ho continua provant.</string>
+    <string name="behaviour">Aplicació</string>
+    <string name="app_lock">Bloqueig de l\'aplicació</string>
+    <string name="app_lock_explanation">Demana l\'empremta digital, la cara o el PIN del telèfon quan obres l\'aplicació. Això amaga les notes a qui tingui a les mans el teu telèfon desbloquejat. No les encripta.</string>
+    <string name="open_last">Obre l\'última nota</string>
+    <string name="open_last_explanation">Comença amb la nota que era oberta quan vas sortir de l\'aplicació</string>
+    <string name="language">Idioma</string>
+    <string name="language_explanation">Obre la configuració del telèfon per a aquesta aplicació</string>
+    <string name="version">Versió %1$s</string>
+    <string name="source_code">Codi font</string>
+    <string name="locked">Les teves notes estan bloquejades</string>
+    <string name="unlock">Desbloqueja</string>
+    <string name="unlock_title">Desbloqueja les teves notes</string>
+    <string name="lock_on_title">Activa el bloqueig de l\'aplicació</string>
+    <string name="lock_off_title">Desactiva el bloqueig de l\'aplicació</string>
+    <string name="message_no_screen_lock">Primer defineix un PIN, un patró o una contrasenya a la configuració del telèfon. El bloqueig de l\'aplicació l\'utilitza.</string>
+    <string name="message_lock_off">El bloqueig de l\'aplicació ara està desactivat, perquè el telèfon ja no té bloqueig de pantalla</string>
+    <string name="symbol_row">Fila de símbols a sobre del teclat</string>
+    <string name="symbol_task">Casella</string>
+    <string name="symbol_list">Element de llista</string>
+    <string name="symbol_heading">Títol</string>
+    <string name="symbol_outdent">Redueix el sagnat</string>
+    <string name="symbol_indent">Augmenta el sagnat</string>
+    <string name="symbol_bold">Negreta</string>
+    <string name="symbol_italic">Cursiva</string>
+    <string name="symbol_code">Codi</string>
+    <string name="symbol_quote">Citació</string>
+    <string name="symbol_link">Enllaç</string>
+    <string name="symbol_strike">Ratllat</string>
+    <string name="full_screen">Pantalla completa</string>
+    <string name="leave_full_screen">Surt de la pantalla completa</string>
+    <string name="copy_as_utf8">Fes una còpia editable</string>
+    <string name="widget_description">Comença una nota nova</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Compara</string>
+    <string name="compare_with_other">Compara amb l\'altra versió</string>
+    <string name="compare_from_drive">De Drive</string>
+    <string name="compare_from_phone">D\'aquest telèfon</string>
+    <string name="compare_from_device">De «%1$s»</string>
+    <string name="compare_original">Nota original</string>
+    <string name="compare_copy">Còpia per conflicte</string>
+    <string name="compare_previous">Versió anterior</string>
+    <string name="compare_current">Text actual</string>
+    <string name="compare_choose">«%1$s» té diverses versions més. Amb quina la vols comparar?</string>
+    <string name="compare_nothing">Ja no hi ha cap altra versió d\'aquesta nota. Potser se n\'ha canviat el nom, s\'ha mogut o s\'ha suprimit.</string>
+    <string name="compare_gone">«%1$s» ja no existeix. Mira a la paperera.</string>
+    <string name="compare_damaged">El text de «%1$s» està malmès en aquest telèfon i no es pot comparar.</string>
+    <string name="compare_open">Obre «%1$s»</string>
+    <string name="compare_same">Els textos són iguals.</string>
+    <string name="compare_same_line_breaks">Els textos són iguals. Els fitxers només es diferencien en com es desen els salts de línia: com a Windows o com en altres sistemes.</string>
+    <string name="compare_same_mark">Els textos són iguals. Els fitxers només es diferencien en com es desen els salts de línia o en una marca invisible al començament.</string>
+    <string name="compare_same_unreadable">El que es pot mostrar és igual, però els fitxers no ho són. Com a mínim un no és UTF-8.</string>
+    <string name="compare_rough">Aquests textos són molt diferents, així que algunes línies que són a tots dos es poden mostrar com a canviades.</string>
+    <string name="compare_not_utf8">No és UTF-8, alguns caràcters poden ser incorrectes</string>
+    <string name="compare_unsaved">Encara no s\'ha desat. Fins aleshores, s\'han de conservar les dues versions.</string>
+    <string name="compare_with_current">Compara amb el text actual</string>
+    <string name="compare_removed_lines">Les línies tretes són d\'aquesta versió:</string>
+    <string name="compare_added_lines">Les línies afegides són d\'aquesta versió:</string>
+    <string name="compare_removed_line">Treta: %1$s</string>
+    <string name="compare_added_line">Afegida: %1$s</string>
+    <string name="compare_empty_line">línia buida</string>
+    <string name="compare_unfold">Mostra aquestes línies</string>
+    <string name="compare_keep">Conserva aquesta versió</string>
+    <string name="compare_keep_title">Vols conservar només una versió?</string>
+    <string name="compare_keep_text">«%1$s» es mou a la paperera, des d\'on la pots restaurar durant 30 dies.\n\n«%2$s» es queda com està.</string>
+    <string name="compare_move_to_trash">Mou a la paperera</string>
+    <string name="compare_changed">Una de les notes acaba de canviar, així que no s\'ha mogut res. Torna a mirar la comparació.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d línia només és en aquesta versió</item>
+        <item quantity="many">%1$d de línies només són en aquesta versió</item>
+        <item quantity="other">%1$d línies només són en aquesta versió</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d línia sense canvis</item>
+        <item quantity="many">%1$d de línies sense canvis</item>
+        <item quantity="other">%1$d línies sense canvis</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Llegeix</string>
+    <string name="edit_note">Edita</string>
+    <string name="typeface_serif">Amb serifa</string>
+    <string name="font">Tipus de lletra</string>
+    <string name="list_font">Tipus de lletra de la llista de notes</string>
+    <string name="show_sizes">Mostra la mida del fitxer</string>
+    <string name="open_links">Enllaços: subratlla i obre amb un toc</string>
+    <string name="licenses_explanation">Els tipus de lletra i les biblioteques per al text amb format</string>
+    <string name="save">Desa</string>
+    <string name="do_not_save">No desis</string>
+    <string name="save_question">Vols desar els canvis?</string>
+    <string name="save_question_text">Si no els deses, la nota recupera el text d\'abans. El que has escrit es queda a «Versions anteriors» durant 30 dies.</string>
+    <string name="save_question_new">Si no la deses, la nota nova es mou a la paperera, on es queda durant 30 dies.</string>
+    <string name="message_discarded">Els canvis no s\'han desat</string>
+    <string name="reason_discarded">No s\'ha desat en tancar la nota</string>
+    <string name="confirm_changes">Pregunta abans de tancar una nota canviada</string>
+    <string name="confirm_changes_explanation">No ho pregunta després de tocar «Desa». El text també es desa sol mentre escrius, així que no es perd res si l\'aplicació s\'atura.</string>
+    <string name="separators">Línies entre notes</string>
+    <string name="sign_in_other_account">La carpeta de les teves notes no pertany a aquest compte. Tria el compte al qual pertany o primer tanca la sessió a la configuració.</string>
+    <string name="sign_in_not_available">Google no permet iniciar la sessió en aquest telèfon o amb aquesta versió de l\'aplicació. Calen els Serveis de Google Play. Les teves notes es queden al telèfon.</string>
+    <string name="message_setting_failed">No s\'ha pogut desar l\'opció. L\'emmagatzematge del telèfon és ple?</string>
+</resources>

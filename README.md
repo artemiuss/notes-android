@@ -29,6 +29,8 @@
 cae6ead29fefca19df323e2e8f92cbfc3dd50bac8dc6cfca36f7ce7f514bdf9b
 ```
 
+**Help:** the [help page](https://artemiuss.github.io/notes-android/help.html) shows every step with pictures.
+
 **Questions and problems:** [open an issue](https://github.com/artemiuss/notes-android/issues) or write to notes-apk-support@googlegroups.com.
 
 ## The idea

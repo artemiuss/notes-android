@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">یادداشت‌ها</string>
+    <string name="back">برگشت</string>
+    <string name="cancel">لغو</string>
+    <string name="clear">پاک کردن</string>
+    <string name="connect">اتصال به Google Drive</string>
+    <string name="connect_short">اتصال</string>
+    <string name="choose_folder">انتخاب پوشه</string>
+    <string name="decide">تصمیم‌گیری</string>
+    <string name="delete">حذف</string>
+    <string name="got_it">متوجه شدم</string>
+    <string name="more_options">گزینه‌های بیشتر</string>
+    <string name="name">نام</string>
+    <string name="open">باز کردن</string>
+    <string name="previous_versions">نسخه‌های قبلی</string>
+    <string name="rename">تغییر نام</string>
+    <string name="restore">بازیابی</string>
+    <string name="sort_selected">انتخاب‌شده</string>
+    <string name="sign_in">ورود به سیستم</string>
+    <string name="sign_out">خروج از سیستم</string>
+    <string name="sync">همگام‌سازی</string>
+    <string name="syncing">درحال همگام‌سازی…</string>
+    <string name="trash">سطل زباله</string>
+    <string name="try_again">تلاش مجدد</string>
+    <string name="undo">واگرد</string>
+    <string name="yesterday">دیروز</string>
+    <string name="last_sync">آخرین همگام‌سازی: \u2068%1$s\u2069</string>
+    <string name="note_text">متن یادداشت</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">به سطل زباله منتقل شد</string>
+    <string name="message_connect_first">برای همگام‌سازی یادداشت‌ها، به Google Drive متصل شوید</string>
+    <string name="message_failed">این کار انجام نشد. چیزی تغییر نکرد.</string>
+    <string name="message_folder">به پوشه «\u2068%1$s\u2069» متصل شد</string>
+    <string name="message_restored">با نام «\u2068%1$s\u2069» بازیابی شد</string>
+    <string name="message_signed_out">از سیستم خارج شدید</string>
+    <string name="message_settings_lost">تنظیمات خراب شده بود و به حالت پیش‌فرض برگشت. سنجاق‌ها از بین رفته‌اند، اما یادداشت‌ها تغییری نکرده‌اند.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">تداخل: نسخه Drive</string>
+    <string name="state_conflict_phone">تداخل: نسخه تلفن</string>
+    <string name="state_damaged">در این تلفن خراب شده است</string>
+    <string name="state_not_in_drive">در Drive نیست</string>
+    <string name="state_only_on_phone">فقط در این تلفن</string>
+    <string name="state_recovered">متن بازیابی‌شده</string>
+    <string name="state_removal_approved">در همگام‌سازی بعدی برداشته می‌شود</string>
+    <string name="state_removal_asked">از Drive برداشته شده است؟</string>
+    <string name="state_synced">همگام‌سازی شد</string>
+    <string name="state_waiting">در انتظار بارگذاری</string>
+
+    <!-- Note list -->
+    <string name="notes">یادداشت‌ها</string>
+    <string name="new_note">یادداشت جدید</string>
+    <string name="new_note_name">یادداشت جدید.md</string>
+    <string name="no_notes">هنوز یادداشتی وجود ندارد. برای نوشتن اولین یادداشت، روی + ضربه بزنید.</string>
+    <string name="date">تاریخ</string>
+    <string name="sorted">ترتیب: \u2068%1$s\u2069</string>
+    <string name="sort_newest">ابتدا جدیدترین</string>
+    <string name="sort_oldest">ابتدا قدیمی‌ترین</string>
+    <string name="sort_a_z">نام، A تا Z</string>
+    <string name="sort_z_a">نام، Z تا A</string>
+    <string name="search">جستجو</string>
+    <string name="search_hint">جستجو در نام‌ها و متن‌ها</string>
+    <string name="close_search">بستن جستجو</string>
+    <string name="nothing_found">چیزی برای «\u2068%1$s\u2069» پیدا نشد</string>
+    <string name="banner_unsaved">متن «\u2068%1$s\u2069» ذخیره نشد. برنامه را نبندید؛ برنامه همچنان تلاش می‌کند.</string>
+    <string name="banner_sign_in">همگام‌سازی متوقف شده است: Google از شما می‌خواهد دوباره وارد سیستم شوید. یادداشت‌هایتان در این تلفن محفوظ هستند.</string>
+    <string name="banner_not_connected">یادداشت‌هایتان فقط در این تلفن هستند. برای همگام‌سازی آن‌ها، به Google Drive متصل شوید.</string>
+    <string name="banner_no_folder">پوشه‌ای از Google Drive را که یادداشت‌هایتان در آن است انتخاب کنید.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">ذخیره نشده</string>
+    <string name="editor_saving">درحال ذخیره…</string>
+    <string name="editor_waiting">در تلفن ذخیره شد، در انتظار بارگذاری</string>
+    <string name="save_failed">متن در تلفن ذخیره نشد. شاید فضای خالی وجود نداشته باشد. متن هنوز اینجاست و برنامه همچنان تلاش می‌کند. برنامه را نبندید.</string>
+    <string name="notice_conflict_copy">هنگامی که تایپ می‌کردید، این یادداشت در Drive تغییر کرد. متن شما اکنون در این کپی جداگانه است. متن Drive در یادداشت اصلی است.</string>
+    <string name="notice_new_note">هنگامی که تایپ می‌کردید، یادداشت اصلی برداشته شد. متن شما به‌عنوان یادداشت جدید «\u2068%1$s\u2069» ذخیره شد.</string>
+    <string name="notice_removed">این یادداشت برداشته شده و در سطل زباله است. اگر متن را تغییر دهید، به یادداشتی جدید تبدیل می‌شود.</string>
+    <string name="mark_conflict_phone">این یادداشت هم در این تلفن و هم در Drive تغییر کرده است. نسخه این تلفن در همین کپی جداگانه است؛ نسخه Drive در یادداشت اصلی است. هر دو نگه داشته شده‌اند.</string>
+    <string name="mark_conflict_drive">این یادداشت هم در این تلفن و هم در Drive تغییر کرده است. این نسخه Drive است؛ نسخه این تلفن در یک کپی جداگانه است. هر دو نگه داشته شده‌اند.</string>
+    <string name="mark_recovered">این متن در دستگاه دیگری نوشته شده بود و با یک بارگذاری، متن دیگری جای آن را گرفت. برنامه آن را به‌عنوان یادداشتی جداگانه ذخیره کرد.</string>
+    <string name="mark_recovered_several">ممکن است با یک بارگذاری، متن دیگری جای متن‌های دستگاه دیگری را گرفته باشد. این متن‌ها تا ۳۰ روز در نسخه‌های قبلی این یادداشت هستند.</string>
+    <string name="mark_removal_asked">یادداشت‌های زیادی هم‌زمان از پوشه Drive ناپدید شده‌اند و این یکی از آن‌هاست.</string>
+    <string name="read_only_not_utf8">این فایل UTF-8 نیست، بنابراین اینجا فقط می‌توان آن را خواند. ممکن است برخی نویسه‌ها نادرست باشند. می‌توان یک کپی UTF-8 از آن را ویرایش کرد و خود این فایل تغییر نمی‌کند.</string>
+    <string name="read_only_too_large">این فایل بزرگ‌تر از \u2066۲ MB\u2069 است، بنابراین اینجا فقط می‌توان آن را خواند.</string>
+    <string name="damaged_explanation">متن این یادداشت در این تلفن خراب شده است. اگر یادداشت در Drive باشد، همگام‌سازی بعدی دوباره آن را بارگیری می‌کند. نسخه‌های قبلی را هم ببینید.</string>
+    <string name="note_missing">این یادداشت دیگر وجود ندارد. در سطل زباله بگردید.</string>
+    <string name="redo">ازنو</string>
+    <string name="find_in_note">یافتن در یادداشت</string>
+    <string name="find_position">%1$d از %2$d</string>
+    <string name="find_previous">مورد قبلی</string>
+    <string name="find_next">مورد بعدی</string>
+    <string name="line_numbers">شماره خطوط</string>
+    <string name="current_line">برجسته کردن خط فعلی</string>
+    <string name="highlight">برجسته کردن Markdown</string>
+    <string name="auto_indent">تورفتگی خط جدید مانند خط قبل</string>
+    <string name="auto_capitals">شروع جمله با حرف بزرگ</string>
+    <string name="suggestions">پیشنهاد و تصحیح واژه‌ها</string>
+    <string name="line_spacing">فاصله خطوط</string>
+    <string name="line_spacing_tight">کم</string>
+    <string name="line_spacing_normal">معمولی</string>
+    <string name="line_spacing_wide">زیاد</string>
+
+    <!-- Sync -->
+    <string name="sync_now">همگام‌سازی اکنون</string>
+    <string name="never_synced">هنوز همگام‌سازی نشده است</string>
+    <string name="last_success">آخرین همگام‌سازی موفق: \u2068%1$s\u2069</string>
+    <string name="needs_attention">نیازمند توجه</string>
+    <string name="activity">فعالیت</string>
+    <string name="no_activity">هنوز اتفاقی نیفتاده است.</string>
+    <string name="result_finished">بدون مشکل تمام شد</string>
+    <string name="result_no_folder">هیچ پوشه‌ای از Google Drive متصل نیست. یادداشت‌ها فقط در این تلفن هستند.</string>
+    <string name="result_already_running">در آن زمان همگام‌سازی دیگری درحال اجرا بود.</string>
+    <string name="result_cancelled">همگام‌سازی قطع شد. همگام‌سازی بعدی آن را ادامه می‌دهد.</string>
+    <string name="result_folder_unavailable">پوشه در Drive دردسترس نیست یا در سطل زباله آنجاست. به این دلیل هیچ یادداشتی تغییر نکرد.</string>
+    <string name="result_sign_in_needed">\u200FGoogle از شما می‌خواهد دوباره وارد سیستم شوید. تا آن زمان، تغییرات در تلفن می‌مانند.</string>
+    <string name="result_drive_error">دسترسی به Google Drive ممکن نشد یا Google Drive درخواست را رد کرد. تغییرات در تلفن می‌مانند و بعداً ارسال می‌شوند.</string>
+    <string name="database_unreadable">یادداشت‌های این تلفن خوانده نمی‌شوند. برنامه چیزی را تغییر نداده و حذف نکرده است. برنامه را ببندید و دوباره باز کنید. اگر نسخه قدیمی‌تری نصب کرده‌اید، نسخه جدیدتر را دوباره نصب کنید.</string>
+    <string name="result_storage_error">تلفن نتوانست یادداشت‌ها را ذخیره کند. فضای خالی را بررسی کنید.</string>
+    <string name="not_in_drive_explanation">فایل برای همیشه حذف شده یا برنامه دسترسی به آن را از دست داده است. یادداشت هنوز در این تلفن است.</string>
+    <string name="delete_from_phone">حذف از تلفن</string>
+    <string name="upload_again">بارگذاری مجدد در Drive</string>
+    <string name="removals_explanation">آن‌ها هنوز در این تلفن هستند. آیا عمداً برداشته شده‌اند؟</string>
+    <string name="remove_from_phone">بله، انتقال به سطل زباله</string>
+    <string name="keep_and_upload">نه، بارگذاری مجدد</string>
+    <string name="event_uploaded">بارگذاری شد</string>
+    <string name="event_downloaded">بارگیری شد</string>
+    <string name="event_created">در Drive ایجاد شد</string>
+    <string name="event_trashed">به سطل زباله Drive منتقل شد</string>
+    <string name="event_removed">به سطل زباله این تلفن منتقل شد</string>
+    <string name="event_deletion_cancelled">حذف لغو شد، یادداشت در Drive تغییر کرده بود</string>
+    <string name="event_conflict">تداخل، هر دو نسخه نگه داشته شد</string>
+    <string name="event_recovered">متن جایگزین‌شده بازیابی شد</string>
+    <string name="event_renamed">نام در Drive تغییر کرد</string>
+    <string name="event_name_replaced">نام در هر دو طرف تغییر کرده بود، نام Drive حفظ شد</string>
+    <string name="event_previous_name">نام در تلفن: \u2068%1$s\u2069</string>
+    <string name="event_not_in_drive">در Drive پیدا نشد</string>
+    <string name="event_history_unavailable">بررسی اینکه ویرایشی از بین رفته است یا نه ممکن نشد</string>
+    <string name="event_failed">همگام‌سازی نشد</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">یادداشت‌ها ۳۰ روز در این سطل زباله می‌مانند.</string>
+    <string name="trash_empty">سطل زباله خالی است. یادداشت‌های حذف‌شده ۳۰ روز اینجا می‌مانند.</string>
+    <string name="versions_hint">متن‌هایی که همگام‌سازی جایگزین کرده است و تغییراتی که ذخیره نکرده‌اید ۳۰ روز اینجا می‌مانند. بازیابی، یادداشت جدیدی ایجاد می‌کند.</string>
+    <string name="versions_empty">نسخه قبلی وجود ندارد. متن‌هایی که همگام‌سازی جایگزین می‌کند و تغییراتی که ذخیره نمی‌کنید ۳۰ روز اینجا می‌مانند.</string>
+    <string name="reason_deleted_on_phone">در این تلفن حذف شد</string>
+    <string name="reason_removed_in_drive">در Drive حذف یا منتقل شد</string>
+    <string name="reason_folder_changed">پوشه Drive یا حساب تغییر کرد</string>
+    <string name="reason_previous_version">نسخه Drive جای آن را گرفت</string>
+    <string name="reason_overwritten">در Drive با یک بارگذاری جایگزین شد</string>
+    <string name="reason_and_time">\u2068%1$s\u2069 · \u2068%2$s\u2069</string>
+    <string name="view_text">مشاهده متن</string>
+    <string name="saved_damaged">این متن در تلفن خراب شده است و نمی‌توان آن را نشان داد.</string>
+    <string name="saved_missing">این مورد دیگر در سطل زباله نیست.</string>
+
+    <!-- Settings -->
+    <string name="settings">تنظیمات</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">بدون آن، یادداشت‌ها فقط در این تلفن می‌مانند</string>
+    <string name="account">حساب</string>
+    <string name="folder">پوشه</string>
+    <string name="no_folder">هنوز انتخاب نشده است</string>
+    <string name="sign_out_explanation">برنامه ابتدا نشان می‌دهد چه اتفاقی برای یادداشت‌ها می‌افتد</string>
+    <string name="theme">زمینه</string>
+    <string name="theme_system">مطابق سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+    <string name="typeface_monospace">تک‌فاصله سیستم</string>
+    <string name="typeface_sans">بدون سریف</string>
+    <string name="wrap_lines">شکستن خطوط طولانی</string>
+    <string name="font_size">اندازه قلم</string>
+    <string name="font_size_value">\u2066%1$d sp\u2069</string>
+    <string name="font_sample">- [ ] آب دادن به گلدان‌ها</string>
+    <string name="lists">فهرست‌ها</string>
+    <string name="density_comfortable">جادار</string>
+    <string name="density_compact">فشرده، یادداشت‌های بیشتر در صفحه</string>
+    <string name="show_previews">نمایش ابتدای متن</string>
+    <string name="about">درباره</string>
+    <string name="licenses">مجوزها</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">برنامه یادداشت‌هایتان را به‌صورت فایل‌های معمولی \u200E.md و \u200E.txt در پوشه‌ای از Google Drive که خودتان انتخاب می‌کنید نگه می‌دارد.</string>
+    <string name="sign_in_privacy">\u200FGoogle اجازه دسترسی به Google Drive را از شما می‌خواهد. یادداشت‌ها فقط بین این تلفن و Google Drive جابه‌جا می‌شوند.</string>
+    <string name="sign_in_google">ورود به سیستم با Google</string>
+    <string name="sign_in_refused">اجازه دسترسی داده نشد. بدون آن، همگام‌سازی کار نمی‌کند.</string>
+    <string name="drive_unreachable">دسترسی به Google Drive ممکن نشد. اتصال اینترنت را بررسی کنید.</string>
+    <string name="my_drive">\u200FMy Drive</string>
+    <string name="folder_explanation">پوشه‌ای را که یادداشت‌هایتان در آن است باز کنید. فایل‌های \u200E.md و \u200E.txt آن همگام‌سازی می‌شوند، اما زیرپوشه‌ها همگام‌سازی نمی‌شوند.</string>
+    <string name="no_subfolders">اینجا زیرپوشه‌ای نیست</string>
+    <string name="use_this_folder">استفاده از این پوشه</string>
+    <string name="connect_folder">اتصال پوشه</string>
+    <string name="change_folder">تغییر پوشه</string>
+    <string name="new_folder">پوشه جدید: \u2068%1$s\u2069</string>
+    <string name="old_folder">پوشه فعلی: \u2068%1$s\u2069</string>
+    <string name="checking_notes">درحال بررسی اینکه کدام یادداشت‌ها در Drive محفوظ هستند…</string>
+    <string name="changing_folder">درحال بررسی بارگذاری‌های ناتمام و تغییر اتصال…</string>
+    <string name="no_notes_affected">یادداشتی در این تلفن نیست، بنابراین اینجا چیزی تغییر نمی‌کند.</string>
+    <string name="confirmed_explanation">این‌ها از این تلفن به سطل زباله برنامه منتقل می‌شوند و ۳۰ روز آنجا می‌مانند. فایل‌های Drive تغییری نمی‌کنند.</string>
+    <string name="others_explanation">متن این‌ها در Drive نیست یا بررسی آن ممکن نشد. شاید تنها کپی آن‌ها در همین تلفن باشد.</string>
+    <string name="others_keep">نگه داشتن و بارگذاری در پوشه جدید</string>
+    <string name="others_keep_sign_out">نگه داشتن در این تلفن</string>
+    <string name="others_trash">انتقال به سطل زباله برنامه برای ۳۰ روز</string>
+    <string name="change_unsaved">متن یکی از یادداشت‌های باز ذخیره نشد. ابتدا به آن یادداشت برگردید.</string>
+    <string name="change_unreachable">برای بررسی یک بارگذاری ناتمام، دسترسی به Google Drive ممکن نشد. چیزی تغییر نکرد. وقتی اتصال اینترنت برقرار بود دوباره امتحان کنید.</string>
+    <string name="change_sign_in_title">ابتدا وارد حساب قبلی شوید</string>
+    <string name="change_sign_in">یک بارگذاری قطع شده است. برنامه باید در Drive بررسی کند که آیا این بارگذاری ویرایشی از دستگاه دیگری را از بین برده است یا نه. هنوز چیزی تغییر نکرده است.</string>
+    <string name="skip_check_explanation">اگر دیگر نمی‌توانید وارد آن حساب شوید، می‌توانید بدون این بررسی ادامه دهید. یادداشت‌هایتان در این تلفن تغییری نمی‌کنند، اما اگر ویرایشی از دستگاه دیگری از بین رفته باشد، برنامه نمی‌تواند آن را بازیابی کند.</string>
+    <string name="skip_check">ادامه بدون بررسی</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">همگام‌سازی، %1$d یادداشت نیازمند توجه است</item>
+        <item quantity="other">همگام‌سازی، %1$d یادداشت نیازمند توجه است</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d یادداشت از پوشه Drive ناپدید شده است. آیا عمداً برداشته شده است؟</item>
+        <item quantity="other">%1$d یادداشت از پوشه Drive ناپدید شده‌اند. آیا عمداً برداشته شده‌اند؟</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d یادداشت از پوشه Drive ناپدید شده است</item>
+        <item quantity="other">%1$d یادداشت از پوشه Drive ناپدید شده‌اند</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d یادداشت همگام‌سازی نشد. همگام‌سازی بعدی دوباره تلاش می‌کند.</item>
+        <item quantity="other">%1$d یادداشت همگام‌سازی نشدند. همگام‌سازی بعدی دوباره تلاش می‌کند.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d روز باقی مانده است</item>
+        <item quantity="other">%1$d روز باقی مانده است</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d یادداشت از این تلفن در این پوشه بارگذاری می‌شود. یادداشت‌های پوشه بارگیری می‌شوند. چیزی حذف نمی‌شود.</item>
+        <item quantity="other">%1$d یادداشت از این تلفن در این پوشه بارگذاری می‌شوند. یادداشت‌های پوشه بارگیری می‌شوند. چیزی حذف نمی‌شود.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d یادداشت در Drive محفوظ است</item>
+        <item quantity="other">%1$d یادداشت در Drive محفوظ هستند</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d یادداشت شاید فقط در این تلفن باشد</item>
+        <item quantity="other">%1$d یادداشت شاید فقط در این تلفن باشند</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">سنجاق کردن به بالا</string>
+    <string name="unpin">برداشتن سنجاق</string>
+    <string name="pinned">سنجاق‌شده</string>
+    <string name="share">هم‌رسانی</string>
+    <string name="share_empty">متنی برای هم‌رسانی وجود ندارد</string>
+    <string name="share_too_long">این یادداشت طولانی‌تر از آن است که Android بتواند آن را به برنامه دیگری بفرستد</string>
+    <string name="received_empty">چیزی ذخیره نشد: متنی در آن نبود</string>
+    <string name="received_not_saved">متن هم‌رسانی‌شده ذخیره نشد. شاید فضای خالی وجود نداشته باشد. برنامه را نبندید؛ برنامه همچنان تلاش می‌کند.</string>
+    <string name="behaviour">برنامه</string>
+    <string name="app_lock">قفل برنامه</string>
+    <string name="app_lock_explanation">هنگام باز کردن برنامه، اثر انگشت، چهره یا پین تلفن را می‌خواهد. این کار یادداشت‌ها را از کسی که تلفن شما را با قفل باز در دست دارد پنهان می‌کند، اما آن‌ها را رمزگذاری نمی‌کند.</string>
+    <string name="open_last">باز کردن آخرین یادداشت</string>
+    <string name="open_last_explanation">شروع با یادداشتی که هنگام خروج از برنامه باز بود</string>
+    <string name="language">زبان</string>
+    <string name="language_explanation">تنظیمات این برنامه را در تلفن باز می‌کند</string>
+    <string name="version">نسخه \u2068%1$s\u2069</string>
+    <string name="source_code">کد منبع</string>
+    <string name="locked">یادداشت‌هایتان قفل هستند</string>
+    <string name="unlock">باز کردن قفل</string>
+    <string name="unlock_title">قفل یادداشت‌هایتان را باز کنید</string>
+    <string name="lock_on_title">روشن کردن قفل برنامه</string>
+    <string name="lock_off_title">خاموش کردن قفل برنامه</string>
+    <string name="message_no_screen_lock">ابتدا در تنظیمات تلفن، پین، الگو یا گذرواژه تنظیم کنید. قفل برنامه از آن استفاده می‌کند.</string>
+    <string name="message_lock_off">قفل برنامه اکنون خاموش است، زیرا تلفن دیگر قفل صفحه ندارد</string>
+    <string name="symbol_row">ردیف نمادها بالای صفحه‌کلید</string>
+    <string name="symbol_task">چارگوش تأیید</string>
+    <string name="symbol_list">مورد فهرست</string>
+    <string name="symbol_heading">عنوان</string>
+    <string name="symbol_outdent">کاهش تورفتگی</string>
+    <string name="symbol_indent">افزایش تورفتگی</string>
+    <string name="symbol_bold">پررنگ</string>
+    <string name="symbol_italic">کج</string>
+    <string name="symbol_code">کد</string>
+    <string name="symbol_quote">نقل‌قول</string>
+    <string name="symbol_link">پیوند</string>
+    <string name="symbol_strike">خط‌خورده</string>
+    <string name="full_screen">تمام‌صفحه</string>
+    <string name="leave_full_screen">خروج از حالت تمام‌صفحه</string>
+    <string name="copy_as_utf8">ایجاد کپی قابل‌ویرایش</string>
+    <string name="widget_description">یادداشت جدیدی شروع می‌کند</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">مقایسه</string>
+    <string name="compare_with_other">مقایسه با نسخه دیگر</string>
+    <string name="compare_from_drive">از Drive</string>
+    <string name="compare_from_phone">از این تلفن</string>
+    <string name="compare_from_device">از «\u2068%1$s\u2069»</string>
+    <string name="compare_original">یادداشت اصلی</string>
+    <string name="compare_copy">کپی تداخل</string>
+    <string name="compare_previous">نسخه قبلی</string>
+    <string name="compare_current">متن فعلی</string>
+    <string name="compare_choose">«\u2068%1$s\u2069» چند نسخه دیگر دارد. می‌خواهید آن را با کدام‌یک مقایسه کنید؟</string>
+    <string name="compare_nothing">نسخه دیگری از این یادداشت وجود ندارد. شاید نام آن تغییر کرده یا منتقل یا حذف شده باشد.</string>
+    <string name="compare_gone">«\u2068%1$s\u2069» دیگر وجود ندارد. در سطل زباله بگردید.</string>
+    <string name="compare_damaged">متن «\u2068%1$s\u2069» در این تلفن خراب شده است، بنابراین نمی‌توان آن را مقایسه کرد.</string>
+    <string name="compare_open">باز کردن «\u2068%1$s\u2069»</string>
+    <string name="compare_same">متن‌ها یکسان هستند.</string>
+    <string name="compare_same_line_breaks">متن‌ها یکسان هستند. تفاوت فایل‌ها فقط در شیوه ذخیره پایان خط‌هاست: مانند Windows یا مانند سیستم‌های دیگر.</string>
+    <string name="compare_same_mark">متن‌ها یکسان هستند. تفاوت فایل‌ها فقط در شیوه ذخیره پایان خط‌ها یا در یک نشانه نامرئی در ابتدای فایل است.</string>
+    <string name="compare_same_unreadable">آنچه می‌توان نشان داد یکسان است، اما فایل‌ها یکسان نیستند. دست‌کم یکی از آن‌ها UTF-8 نیست.</string>
+    <string name="compare_rough">این متن‌ها بسیار متفاوت هستند، بنابراین ممکن است برخی خط‌هایی که در هر دو هستند تغییریافته نشان داده شوند.</string>
+    <string name="compare_not_utf8">\u200FUTF-8 نیست، ممکن است برخی نویسه‌ها نادرست باشند</string>
+    <string name="compare_unsaved">هنوز ذخیره نشده است. تا زمانی که ذخیره نشود، هر دو نسخه باید بمانند.</string>
+    <string name="compare_with_current">مقایسه با متن فعلی</string>
+    <string name="compare_removed_lines">خط‌هایی که با «برداشته‌شده» مشخص شده‌اند در این نسخه هستند:</string>
+    <string name="compare_added_lines">خط‌هایی که با «اضافه‌شده» مشخص شده‌اند در این نسخه هستند:</string>
+    <string name="compare_removed_line">برداشته‌شده: \u2068%1$s\u2069</string>
+    <string name="compare_added_line">اضافه‌شده: \u2068%1$s\u2069</string>
+    <string name="compare_empty_line">خط خالی</string>
+    <string name="compare_unfold">نمایش این خط‌ها</string>
+    <string name="compare_keep">نگه داشتن این نسخه</string>
+    <string name="compare_keep_title">فقط یک نسخه نگه داشته شود؟</string>
+    <string name="compare_keep_text">«\u2068%1$s\u2069» به سطل زباله منتقل می‌شود و تا ۳۰ روز می‌توانید آن را بازیابی کنید.\n\n«\u2068%2$s\u2069» بدون تغییر می‌ماند.</string>
+    <string name="compare_move_to_trash">انتقال به سطل زباله</string>
+    <string name="compare_changed">یکی از یادداشت‌ها همین حالا تغییر کرد، بنابراین چیزی منتقل نشد. دوباره مقایسه را ببینید.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d خط فقط در این نسخه است</item>
+        <item quantity="other">%1$d خط فقط در این نسخه هستند</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d خط بدون تغییر</item>
+        <item quantity="other">%1$d خط بدون تغییر</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">خواندن</string>
+    <string name="edit_note">ویرایش</string>
+    <string name="typeface_serif">سریف‌دار</string>
+    <string name="font">قلم</string>
+    <string name="list_font">قلم فهرست یادداشت‌ها</string>
+    <string name="show_sizes">نمایش اندازه فایل</string>
+    <string name="open_links">پیوندها: زیرشان خط کشیده شود و با ضربه باز شوند</string>
+    <string name="licenses_explanation">قلم‌ها و کتابخانه‌های متن قالب‌بندی‌شده</string>
+    <string name="save">ذخیره</string>
+    <string name="do_not_save">ذخیره نشود</string>
+    <string name="save_question">تغییرات ذخیره شود؟</string>
+    <string name="save_question_text">اگر ذخیره نکنید، متن قبلی به یادداشت برمی‌گردد. آنچه تایپ کرده‌اید ۳۰ روز در «نسخه‌های قبلی» می‌ماند.</string>
+    <string name="save_question_new">اگر ذخیره نکنید، یادداشت جدید به سطل زباله منتقل می‌شود و ۳۰ روز آنجا می‌ماند.</string>
+    <string name="message_discarded">تغییرات ذخیره نشد</string>
+    <string name="reason_discarded">هنگام بستن یادداشت ذخیره نشد</string>
+    <string name="confirm_changes">پرسش پیش از بستن یادداشت تغییریافته</string>
+    <string name="confirm_changes_explanation">پس از ضربه زدن روی «ذخیره» پرسیده نمی‌شود. متن هنگام تایپ به‌طور خودکار هم ذخیره می‌شود، بنابراین اگر برنامه متوقف شود چیزی از دست نمی‌رود.</string>
+    <string name="separators">خط بین یادداشت‌ها</string>
+    <string name="sign_in_other_account">پوشه یادداشت‌هایتان به این حساب تعلق ندارد. حسابی را که پوشه به آن تعلق دارد انتخاب کنید، یا ابتدا در تنظیمات از سیستم خارج شوید.</string>
+    <string name="sign_in_not_available">\u200FGoogle ورود به سیستم را در این تلفن یا برای این نسخه از برنامه مجاز نمی‌داند. این کار به خدمات Google Play نیاز دارد. یادداشت‌هایتان در تلفن می‌مانند.</string>
+    <string name="message_setting_failed">تنظیم ذخیره نشد. آیا فضای ذخیره‌سازی تلفن پر است؟</string>
+</resources>

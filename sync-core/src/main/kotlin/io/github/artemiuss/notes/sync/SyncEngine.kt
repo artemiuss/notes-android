@@ -32,19 +32,19 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
 
     public fun run(isCancelled: () -> Boolean = { false }): SyncResult {
         if (lock.isHeldByCurrentThread || !lock.tryLock()) return stopped(SyncResult.Reason.ALREADY_RUNNING)
+        val failures = mutableSetOf<Pair<String, String?>>()
+        var pass: SyncPass? = null
         try {
             val folderId = notes.read { folderId } ?: return stopped(SyncResult.Reason.NO_FOLDER)
-            var pass: SyncPass
             var passes = 0
             var removed = 0
-            val failures = mutableSetOf<Pair<String, String?>>()
             do {
                 pass = SyncPass(notes, drive, folderId, isCancelled, removed, reported + failures)
                 pass.run()
                 removed = pass.removed
                 failures += pass.failures
             } while (pass.again && ++passes < MAX_PASSES)
-            reported = failures
+            reported = emptySet()   // what has worked by now is news if it fails again
             return SyncResult.Finished(pass.failed)
         } catch (_: CancelledException) {
             return stopped(SyncResult.Reason.CANCELLED)
@@ -56,13 +56,18 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
         } catch (e: IOException) {
             return stopped(SyncResult.Reason.STORAGE_ERROR, e.message)
         } finally {
+            reported += failures + pass?.failures.orEmpty()
             lock.unlock()
         }
     }
 
     /** Checks every note in Drive before the folder or account is changed. Changes nothing. */
     public fun planFolderChange(): FolderChange = lock.withLock {
-        var unreachable = false
+        var unreachable = try {
+            !folderExists()
+        } catch (_: DriveException) {
+            true
+        }
         val (confirmed, others) = notes.list().partition { note ->
             try {
                 !unreachable && isInDrive(note)
@@ -74,6 +79,9 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
         }
         FolderChange(confirmed, others)
     }
+
+    /** The files of a folder that was just moved to the trash may still look as if they were there. */
+    private fun folderExists(): Boolean = notes.read { folderId }?.let { drive.get(it)?.trashed == false } == true
 
     private fun isInDrive(note: Note): Boolean {
         val fileId = note.link?.fileId ?: return false
@@ -99,7 +107,8 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
         if (oldFolderId != null && !skipCheck) SyncPass(notes, drive, oldFolderId).finishUploads()
         val planned = (plan.confirmed + plan.others).associateBy { it.id }
         // A sync after the plan may have brought more notes of the old folder. They must not go to the new one.
-        val synced = if (skipCheck) emptyList() else notes.list().filter { note ->
+        val exists = !skipCheck && folderExists()
+        val synced = if (!exists) emptyList() else notes.list().filter { note ->
             try {
                 !note.isAsIn(planned[note.id]) && isInDrive(note)
             } catch (e: DriveException) {
@@ -110,7 +119,7 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
         // The user may have read the question for a long time. A text must not leave the phone if Drive has lost it since.
         val confirmed = if (skipCheck) plan.confirmed else plan.confirmed.filter { note ->
             try {
-                isInDrive(note)
+                exists && isInDrive(note)
             } catch (e: DriveException) {
                 if (!e.onlyThisFile) throw e
                 false

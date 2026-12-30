@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Notater</string>
+    <string name="back">Tilbake</string>
+    <string name="cancel">Avbryt</string>
+    <string name="clear">Tøm</string>
+    <string name="connect">Koble til Google Disk</string>
+    <string name="connect_short">Koble til</string>
+    <string name="choose_folder">Velg en mappe</string>
+    <string name="decide">Velg</string>
+    <string name="delete">Slett</string>
+    <string name="got_it">Greit</string>
+    <string name="more_options">Flere alternativer</string>
+    <string name="name">Navn</string>
+    <string name="open">Åpne</string>
+    <string name="previous_versions">Tidligere versjoner</string>
+    <string name="rename">Gi nytt navn</string>
+    <string name="restore">Gjenopprett</string>
+    <string name="sort_selected">Valgt</string>
+    <string name="sign_in">Logg på</string>
+    <string name="sign_out">Logg av</string>
+    <string name="sync">Synkronisering</string>
+    <string name="syncing">Synkroniserer…</string>
+    <string name="trash">Papirkurv</string>
+    <string name="try_again">Prøv igjen</string>
+    <string name="undo">Angre</string>
+    <string name="yesterday">I går</string>
+    <string name="last_sync">Synkronisering: %1$s</string>
+    <string name="note_text">Notatets tekst</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Flyttet til papirkurven</string>
+    <string name="message_connect_first">Koble til Google Disk for å synkronisere notatene</string>
+    <string name="message_failed">Det fungerte ikke. Ingenting er endret.</string>
+    <string name="message_folder">Tilkoblet mappe: «%1$s»</string>
+    <string name="message_restored">Gjenopprettet som «%1$s»</string>
+    <string name="message_signed_out">Du er logget av</string>
+    <string name="message_settings_lost">Innstillingene var skadet og er tilbake til standard. Notater er ikke lenger festet, men selve notatene er ikke berørt.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflikt: versjonen i Disk</string>
+    <string name="state_conflict_phone">Konflikt: telefonens versjon</string>
+    <string name="state_damaged">Skadet på denne telefonen</string>
+    <string name="state_not_in_drive">Ikke i Disk</string>
+    <string name="state_only_on_phone">Bare på denne telefonen</string>
+    <string name="state_recovered">Reddet tekst</string>
+    <string name="state_removal_approved">Fjernes ved neste synkronisering</string>
+    <string name="state_removal_asked">Fjernet i Disk?</string>
+    <string name="state_synced">Synkronisert</string>
+    <string name="state_waiting">Venter på opplasting</string>
+
+    <!-- Note list -->
+    <string name="notes">Notater</string>
+    <string name="new_note">Nytt notat</string>
+    <string name="new_note_name">Nytt notat.md</string>
+    <string name="no_notes">Ingen notater ennå. Trykk på + for å skrive det første.</string>
+    <string name="date">Dato</string>
+    <string name="sorted">Sortering: %1$s</string>
+    <string name="sort_newest">Nyeste først</string>
+    <string name="sort_oldest">Eldste først</string>
+    <string name="sort_a_z">Navn, A til Å</string>
+    <string name="sort_z_a">Navn, Å til A</string>
+    <string name="search">Søk</string>
+    <string name="search_hint">Søk i navn og tekster</string>
+    <string name="close_search">Lukk søket</string>
+    <string name="nothing_found">Ingen treff for «%1$s»</string>
+    <string name="banner_unsaved">Teksten i «%1$s» kunne ikke lagres. Ikke lukk appen, den fortsetter å prøve.</string>
+    <string name="banner_sign_in">Synkroniseringen har stoppet: Google ber deg logge på igjen. Notatene dine er trygge på denne telefonen.</string>
+    <string name="banner_not_connected">Notatene dine er bare på denne telefonen. Koble til Google Disk for å synkronisere dem.</string>
+    <string name="banner_no_folder">Velg mappen med notatene dine i Google Disk.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Ikke lagret</string>
+    <string name="editor_saving">Lagrer…</string>
+    <string name="editor_waiting">Lagret på telefonen, venter på opplasting</string>
+    <string name="save_failed">Teksten kunne ikke lagres på telefonen. Det kan hende det ikke er ledig plass. Teksten er fortsatt her, og appen fortsetter å prøve. Ikke lukk appen.</string>
+    <string name="notice_conflict_copy">Dette notatet ble endret i Disk mens du skrev. Teksten din er nå i denne separate kopien. Det opprinnelige notatet har versjonen fra Disk.</string>
+    <string name="notice_new_note">Det opprinnelige notatet ble fjernet mens du skrev. Teksten din ble lagret som det nye notatet «%1$s».</string>
+    <string name="notice_removed">Dette notatet er fjernet og ligger i papirkurven. Hvis du endrer teksten, blir den et nytt notat.</string>
+    <string name="mark_conflict_phone">Notatet ble endret både på denne telefonen og i Disk. Denne kopien har versjonen fra telefonen, og det opprinnelige notatet har versjonen fra Disk. Begge er beholdt.</string>
+    <string name="mark_conflict_drive">Notatet ble endret både på denne telefonen og i Disk. Dette er versjonen fra Disk. Versjonen fra telefonen er i en separat kopi. Begge er beholdt.</string>
+    <string name="mark_recovered">Denne teksten ble skrevet på en annen enhet og ble overskrevet av en opplasting. Appen lagret den som et eget notat.</string>
+    <string name="mark_recovered_several">En opplasting kan ha overskrevet tekster fra en annen enhet. De ligger blant de tidligere versjonene av dette notatet i 30 dager.</string>
+    <string name="mark_removal_asked">Mange notater har forsvunnet fra mappen i Disk samtidig, og dette er ett av dem.</string>
+    <string name="read_only_not_utf8">Denne filen er ikke i UTF-8, så den kan bare leses her. Noen tegn kan være feil. En kopi i UTF-8 kan redigeres, og filen forblir som den er.</string>
+    <string name="read_only_too_large">Denne filen er større enn 2 MB, så den kan bare leses her.</string>
+    <string name="damaged_explanation">Teksten i dette notatet er skadet på denne telefonen. Hvis notatet er i Disk, laster neste synkronisering det ned igjen. Se også på de tidligere versjonene.</string>
+    <string name="note_missing">Dette notatet finnes ikke lenger. Se i papirkurven.</string>
+    <string name="redo">Gjør om</string>
+    <string name="find_in_note">Finn i notatet</string>
+    <string name="find_position">%1$d av %2$d</string>
+    <string name="find_previous">Forrige treff</string>
+    <string name="find_next">Neste treff</string>
+    <string name="line_numbers">Linjenumre</string>
+    <string name="current_line">Uthev gjeldende linje</string>
+    <string name="highlight">Uthev Markdown</string>
+    <string name="auto_indent">Rykk inn nye linjer som linjen før</string>
+    <string name="auto_capitals">Start setninger med stor bokstav</string>
+    <string name="suggestions">Foreslå og rett ord</string>
+    <string name="line_spacing">Linjeavstand</string>
+    <string name="line_spacing_tight">Liten</string>
+    <string name="line_spacing_normal">Normal</string>
+    <string name="line_spacing_wide">Stor</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Synkroniser nå</string>
+    <string name="never_synced">Ikke synkronisert ennå</string>
+    <string name="last_success">Siste vellykkede synkronisering: %1$s</string>
+    <string name="needs_attention">Krever handling</string>
+    <string name="activity">Aktivitet</string>
+    <string name="no_activity">Ingenting har skjedd ennå.</string>
+    <string name="result_finished">Fullført uten problemer</string>
+    <string name="result_no_folder">Ingen mappe i Google Disk er tilkoblet. Notatene er bare på denne telefonen.</string>
+    <string name="result_already_running">En annen synkronisering pågikk fortsatt.</string>
+    <string name="result_cancelled">Synkroniseringen ble avbrutt. Den neste fortsetter.</string>
+    <string name="result_folder_unavailable">Mappen er ikke tilgjengelig i Disk eller ligger i papirkurven der. Ingen notater er endret på grunn av dette.</string>
+    <string name="result_sign_in_needed">Google ber deg logge på igjen. Frem til da blir endringene på telefonen.</string>
+    <string name="result_drive_error">Google Disk kunne ikke nås eller avviste forespørselen. Endringene blir på telefonen og sendes senere.</string>
+    <string name="database_unreadable">Notatene på denne telefonen kan ikke leses. Appen har ikke endret eller slettet noe. Lukk appen og åpne den igjen. Hvis du har installert en eldre versjon, må du installere den nyere igjen.</string>
+    <string name="result_storage_error">Telefonen kunne ikke lagre notatene. Sjekk ledig plass.</string>
+    <string name="not_in_drive_explanation">Filen ble slettet permanent, eller appen mistet tilgangen til den. Notatet er fortsatt på denne telefonen.</string>
+    <string name="delete_from_phone">Slett fra telefonen</string>
+    <string name="upload_again">Last opp til Disk igjen</string>
+    <string name="removals_explanation">De er fortsatt på denne telefonen. Ble de fjernet med vilje?</string>
+    <string name="remove_from_phone">Ja, flytt til papirkurven</string>
+    <string name="keep_and_upload">Nei, last opp igjen</string>
+    <string name="event_uploaded">Lastet opp</string>
+    <string name="event_downloaded">Lastet ned</string>
+    <string name="event_created">Opprettet i Disk</string>
+    <string name="event_trashed">Flyttet til papirkurven i Disk</string>
+    <string name="event_removed">Flyttet til papirkurven på denne telefonen</string>
+    <string name="event_deletion_cancelled">Slettingen ble avbrutt, notatet ble endret i Disk</string>
+    <string name="event_conflict">Konflikt, begge versjonene er beholdt</string>
+    <string name="event_recovered">Overskrevet tekst reddet</string>
+    <string name="event_renamed">Fikk nytt navn i Disk</string>
+    <string name="event_name_replaced">Fikk nytt navn begge steder, navnet fra Disk ble beholdt</string>
+    <string name="event_previous_name">Navn på telefonen: %1$s</string>
+    <string name="event_not_in_drive">Ikke funnet i Disk</string>
+    <string name="event_history_unavailable">Kunne ikke sjekke om en annen endring ble overskrevet</string>
+    <string name="event_failed">Ikke synkronisert</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Notater ligger i denne papirkurven i 30 dager.</string>
+    <string name="trash_empty">Papirkurven er tom. Slettede notater ligger her i 30 dager.</string>
+    <string name="versions_hint">Tekster som synkroniseringen har erstattet, og endringer du ikke har lagret, ligger her i 30 dager. «Gjenopprett» lager et nytt notat.</string>
+    <string name="versions_empty">Ingen tidligere versjoner. Tekster som synkroniseringen erstatter, og endringer du ikke lagrer, ligger her i 30 dager.</string>
+    <string name="reason_deleted_on_phone">Slettet på denne telefonen</string>
+    <string name="reason_removed_in_drive">Slettet eller flyttet i Disk</string>
+    <string name="reason_folder_changed">Mappen i Disk eller kontoen ble byttet</string>
+    <string name="reason_previous_version">Erstattet av versjonen fra Disk</string>
+    <string name="reason_overwritten">Overskrevet i Disk av en opplasting</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Vis teksten</string>
+    <string name="saved_damaged">Denne teksten er skadet på telefonen og kan ikke vises.</string>
+    <string name="saved_missing">Denne oppføringen er ikke lenger i papirkurven.</string>
+
+    <!-- Settings -->
+    <string name="settings">Innstillinger</string>
+    <string name="google_drive">Google Disk</string>
+    <string name="connect_explanation">Uten den blir notatene bare på denne telefonen</string>
+    <string name="account">Konto</string>
+    <string name="folder">Mappe</string>
+    <string name="no_folder">Ikke valgt ennå</string>
+    <string name="sign_out_explanation">Appen viser først hva som skjer med notatene</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Som systemet</string>
+    <string name="theme_light">Lyst</string>
+    <string name="theme_dark">Mørkt</string>
+    <string name="typeface_monospace">Systemets med fast bredde</string>
+    <string name="typeface_sans">Uten seriffer</string>
+    <string name="wrap_lines">Bryt lange linjer</string>
+    <string name="font_size">Skriftstørrelse</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Vanne blomstene</string>
+    <string name="lists">Lister</string>
+    <string name="density_comfortable">Luftig</string>
+    <string name="density_compact">Kompakt, flere notater på skjermen</string>
+    <string name="show_previews">Vis starten av teksten</string>
+    <string name="about">Om appen</string>
+    <string name="licenses">Lisenser</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Appen lagrer notatene dine som vanlige .md- og .txt-filer i en mappe i Google Disk som du velger selv.</string>
+    <string name="sign_in_privacy">Google kommer til å be om tilgang til Google Disk. Notatene sendes bare mellom denne telefonen og Google Disk.</string>
+    <string name="sign_in_google">Logg på med Google</string>
+    <string name="sign_in_refused">Tilgang ble ikke gitt. Uten den kan ikke synkroniseringen fungere.</string>
+    <string name="drive_unreachable">Google Disk kunne ikke nås. Sjekk tilkoblingen.</string>
+    <string name="my_drive">Min disk</string>
+    <string name="folder_explanation">Åpne mappen med notatene dine. Filene av typen .md og .txt i den blir synkronisert, men ikke undermappene.</string>
+    <string name="no_subfolders">Ingen undermapper her</string>
+    <string name="use_this_folder">Bruk denne mappen</string>
+    <string name="connect_folder">Koble til mappen</string>
+    <string name="change_folder">Bytt mappe</string>
+    <string name="new_folder">Ny mappe: %1$s</string>
+    <string name="old_folder">Nåværende mappe: %1$s</string>
+    <string name="checking_notes">Sjekker hvilke notater som er trygge i Disk…</string>
+    <string name="changing_folder">Sjekker uferdige opplastinger og endrer tilkoblingen…</string>
+    <string name="no_notes_affected">Det er ingen notater på denne telefonen, så ingenting endres her.</string>
+    <string name="confirmed_explanation">De flyttes fra denne telefonen til appens papirkurv, der de ligger i 30 dager. Filene i Disk endres ikke.</string>
+    <string name="others_explanation">Teksten deres er ikke i Disk, eller det kunne ikke sjekkes. Den eneste kopien kan være på denne telefonen.</string>
+    <string name="others_keep">Behold dem og last dem opp til den nye mappen</string>
+    <string name="others_keep_sign_out">Behold dem på denne telefonen</string>
+    <string name="others_trash">Flytt dem til appens papirkurv i 30 dager</string>
+    <string name="change_unsaved">Teksten i et åpent notat kunne ikke lagres. Gå tilbake til det først.</string>
+    <string name="change_unreachable">Google Disk kunne ikke nås for å sjekke en uferdig opplasting. Ingenting er endret. Prøv igjen når du har tilkobling.</string>
+    <string name="change_sign_in_title">Logg på den gamle kontoen først</string>
+    <string name="change_sign_in">En opplasting ble avbrutt. Appen må sjekke i Disk om den overskrev en endring fra en annen enhet. Ingenting er endret ennå.</string>
+    <string name="skip_check_explanation">Hvis du ikke lenger kan logge på den kontoen, kan du fortsette uten sjekken. Notatene dine på denne telefonen er ikke berørt, men hvis en endring fra en annen enhet ble overskrevet, kan ikke appen redde den.</string>
+    <string name="skip_check">Fortsett uten sjekken</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Synkronisering, %1$d notat krever handling</item>
+        <item quantity="other">Synkronisering, %1$d notater krever handling</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d notat har forsvunnet fra mappen i Disk. Ble det fjernet med vilje?</item>
+        <item quantity="other">%1$d notater har forsvunnet fra mappen i Disk. Ble de fjernet med vilje?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d notat har forsvunnet fra mappen i Disk</item>
+        <item quantity="other">%1$d notater har forsvunnet fra mappen i Disk</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d notat kunne ikke synkroniseres. Neste synkronisering prøver igjen.</item>
+        <item quantity="other">%1$d notater kunne ikke synkroniseres. Neste synkronisering prøver igjen.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d dag igjen</item>
+        <item quantity="other">%1$d dager igjen</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d notat fra denne telefonen blir lastet opp til denne mappen. Notatene i mappen blir lastet ned. Ingenting slettes.</item>
+        <item quantity="other">%1$d notater fra denne telefonen blir lastet opp til denne mappen. Notatene i mappen blir lastet ned. Ingenting slettes.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d notat er trygt i Disk</item>
+        <item quantity="other">%1$d notater er trygge i Disk</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d notat er kanskje bare på denne telefonen</item>
+        <item quantity="other">%1$d notater er kanskje bare på denne telefonen</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Fest øverst</string>
+    <string name="unpin">Løsne</string>
+    <string name="pinned">Festet</string>
+    <string name="share">Del</string>
+    <string name="share_empty">Det er ingen tekst å dele</string>
+    <string name="share_too_long">Dette notatet er for langt til at Android kan sende det til en annen app</string>
+    <string name="received_empty">Ingenting ble lagret: det var ingen tekst</string>
+    <string name="received_not_saved">Den delte teksten kunne ikke lagres. Det kan hende det ikke er ledig plass. Ikke lukk appen, den fortsetter å prøve.</string>
+    <string name="behaviour">App</string>
+    <string name="app_lock">Applås</string>
+    <string name="app_lock_explanation">Ber om telefonens fingeravtrykk, ansikt eller PIN-kode når du åpner appen. Dette skjuler notatene for noen som holder den opplåste telefonen din. De blir ikke kryptert.</string>
+    <string name="open_last">Åpne det siste notatet</string>
+    <string name="open_last_explanation">Start med notatet som var åpent da du forlot appen</string>
+    <string name="language">Språk</string>
+    <string name="language_explanation">Åpner telefonens innstillinger for denne appen</string>
+    <string name="version">Versjon %1$s</string>
+    <string name="source_code">Kildekode</string>
+    <string name="locked">Notatene dine er låst</string>
+    <string name="unlock">Lås opp</string>
+    <string name="unlock_title">Lås opp notatene dine</string>
+    <string name="lock_on_title">Slå på applåsen</string>
+    <string name="lock_off_title">Slå av applåsen</string>
+    <string name="message_no_screen_lock">Angi først en PIN-kode, et mønster eller et passord i telefonens innstillinger. Applåsen bruker dette.</string>
+    <string name="message_lock_off">Applåsen er nå slått av fordi telefonen ikke lenger har skjermlås</string>
+    <string name="symbol_row">Rad med symboler over tastaturet</string>
+    <string name="symbol_task">Avmerkingsboks</string>
+    <string name="symbol_list">Listepunkt</string>
+    <string name="symbol_heading">Overskrift</string>
+    <string name="symbol_outdent">Mindre innrykk</string>
+    <string name="symbol_indent">Større innrykk</string>
+    <string name="symbol_bold">Fet skrift</string>
+    <string name="symbol_italic">Kursiv</string>
+    <string name="symbol_code">Kode</string>
+    <string name="symbol_quote">Sitat</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Gjennomstreking</string>
+    <string name="full_screen">Fullskjerm</string>
+    <string name="leave_full_screen">Avslutt fullskjerm</string>
+    <string name="copy_as_utf8">Lag en redigerbar kopi</string>
+    <string name="widget_description">Starter et nytt notat</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Sammenlign</string>
+    <string name="compare_with_other">Sammenlign med den andre versjonen</string>
+    <string name="compare_from_drive">Fra Disk</string>
+    <string name="compare_from_phone">Fra denne telefonen</string>
+    <string name="compare_from_device">Fra «%1$s»</string>
+    <string name="compare_original">Opprinnelig notat</string>
+    <string name="compare_copy">Konfliktkopi</string>
+    <string name="compare_previous">Tidligere versjon</string>
+    <string name="compare_current">Nåværende tekst</string>
+    <string name="compare_choose">«%1$s» har flere andre versjoner. Hvilken vil du sammenligne det med?</string>
+    <string name="compare_nothing">Det finnes ikke lenger noen annen versjon av dette notatet. Den kan ha fått nytt navn eller blitt flyttet eller slettet.</string>
+    <string name="compare_gone">«%1$s» finnes ikke lenger. Se i papirkurven.</string>
+    <string name="compare_damaged">Teksten i «%1$s» er skadet på denne telefonen, så den kan ikke sammenlignes.</string>
+    <string name="compare_open">Åpne «%1$s»</string>
+    <string name="compare_same">Tekstene er like.</string>
+    <string name="compare_same_line_breaks">Tekstene er like. Filene skiller seg bare i hvordan linjeskift er lagret: som i Windows eller som i andre systemer.</string>
+    <string name="compare_same_mark">Tekstene er like. Filene skiller seg bare i hvordan linjeskift er lagret, eller ved et usynlig merke i starten.</string>
+    <string name="compare_same_unreadable">Det som kan vises, er likt, men filene er ikke like. Minst én av dem er ikke i UTF-8.</string>
+    <string name="compare_rough">Tekstene er svært forskjellige, så noen linjer som finnes i begge, kan vises som endret.</string>
+    <string name="compare_not_utf8">Ikke UTF-8, noen tegn kan være feil</string>
+    <string name="compare_unsaved">Ikke lagret ennå. Til det er lagret, må begge versjonene bli værende.</string>
+    <string name="compare_with_current">Sammenlign med den nåværende teksten</string>
+    <string name="compare_removed_lines">De fjernede linjene er fra denne versjonen:</string>
+    <string name="compare_added_lines">De tilføyde linjene er fra denne versjonen:</string>
+    <string name="compare_removed_line">Fjernet: %1$s</string>
+    <string name="compare_added_line">Tilføyd: %1$s</string>
+    <string name="compare_empty_line">tom linje</string>
+    <string name="compare_unfold">Vis disse linjene</string>
+    <string name="compare_keep">Behold denne versjonen</string>
+    <string name="compare_keep_title">Beholde bare én versjon?</string>
+    <string name="compare_keep_text">«%1$s» flyttes til papirkurven, der du kan gjenopprette det i 30 dager.\n\n«%2$s» forblir som det er.</string>
+    <string name="compare_move_to_trash">Flytt til papirkurven</string>
+    <string name="compare_changed">Et av notatene ble nettopp endret, så ingenting ble flyttet. Se på sammenligningen igjen.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d linje finnes bare i denne versjonen</item>
+        <item quantity="other">%1$d linjer finnes bare i denne versjonen</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d uendret linje</item>
+        <item quantity="other">%1$d uendrede linjer</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Les</string>
+    <string name="edit_note">Rediger</string>
+    <string name="typeface_serif">Med seriffer</string>
+    <string name="font">Skrifttype</string>
+    <string name="list_font">Skrifttype i notatlisten</string>
+    <string name="show_sizes">Vis filstørrelse</string>
+    <string name="open_links">Linker: understrek og åpne med et trykk</string>
+    <string name="licenses_explanation">Skrifttypene og bibliotekene for formatert tekst</string>
+    <string name="save">Lagre</string>
+    <string name="do_not_save">Ikke lagre</string>
+    <string name="save_question">Vil du lagre endringene?</string>
+    <string name="save_question_text">Hvis du ikke lagrer, får notatet tilbake den tidligere teksten. Det du har skrevet, ligger under «Tidligere versjoner» i 30 dager.</string>
+    <string name="save_question_new">Hvis du ikke lagrer, flyttes det nye notatet til papirkurven, der det ligger i 30 dager.</string>
+    <string name="message_discarded">Endringene ble ikke lagret</string>
+    <string name="reason_discarded">Ikke lagret da notatet ble lukket</string>
+    <string name="confirm_changes">Spør før et endret notat lukkes</string>
+    <string name="confirm_changes_explanation">Spør ikke etter et trykk på «Lagre». Teksten lagres også av seg selv mens du skriver, så ingenting går tapt hvis appen stopper.</string>
+    <string name="separators">Linjer mellom notater</string>
+    <string name="sign_in_other_account">Dette er ikke kontoen som mappen med notatene dine tilhører. Velg den kontoen, eller logg av i innstillingene først.</string>
+    <string name="sign_in_not_available">Google tillater ikke pålogging på denne telefonen eller for denne versjonen av appen. Det krever Google Play-tjenester. Notatene dine blir på telefonen.</string>
+    <string name="message_setting_failed">Innstillingen kunne ikke lagres. Er lagringsplassen på telefonen full?</string>
+</resources>

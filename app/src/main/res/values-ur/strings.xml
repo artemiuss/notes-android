@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">نوٹس</string>
+    <string name="back">واپس جائیں</string>
+    <string name="cancel">منسوخ کریں</string>
+    <string name="clear">صاف کریں</string>
+    <string name="connect">\u200FGoogle Drive منسلک کریں</string>
+    <string name="connect_short">منسلک کریں</string>
+    <string name="choose_folder">فولڈر منتخب کریں</string>
+    <string name="decide">فیصلہ کریں</string>
+    <string name="delete">حذف کریں</string>
+    <string name="got_it">سمجھ آ گئی</string>
+    <string name="more_options">مزید اختیارات</string>
+    <string name="name">نام</string>
+    <string name="open">کھولیں</string>
+    <string name="previous_versions">پچھلے ورژنز</string>
+    <string name="rename">نام تبدیل کریں</string>
+    <string name="restore">بحال کریں</string>
+    <string name="sort_selected">منتخب کردہ</string>
+    <string name="sign_in">سائن ان کریں</string>
+    <string name="sign_out">سائن آؤٹ کریں</string>
+    <string name="sync">مطابقت پذیری</string>
+    <string name="syncing">مطابقت پذیری ہو رہی ہے…</string>
+    <string name="trash">کوڑے دان</string>
+    <string name="try_again">پھر کوشش کریں</string>
+    <string name="undo">کالعدم کریں</string>
+    <string name="yesterday">گزشتہ کل</string>
+    <string name="last_sync">آخری مطابقت پذیری: \u2068%1$s\u2069</string>
+    <string name="note_text">نوٹ کا متن</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">کوڑے دان میں منتقل کر دیا گیا</string>
+    <string name="message_connect_first">نوٹس کی مطابقت پذیری کے لیے Google Drive منسلک کریں</string>
+    <string name="message_failed">یہ کام نہیں ہو سکا۔ کچھ بھی تبدیل نہیں ہوا۔</string>
+    <string name="message_folder">فولڈر ”\u2068%1$s\u2069“ منسلک ہو گیا</string>
+    <string name="message_restored">”\u2068%1$s\u2069“ کے نام سے بحال کر دیا گیا</string>
+    <string name="message_signed_out">سائن آؤٹ ہو گیا</string>
+    <string name="message_settings_lost">ترتیبات خراب ہو گئی تھیں، اس لیے انہیں ڈیفالٹ پر واپس کر دیا گیا ہے۔ پن کیے ہوئے نوٹس اب پن نہیں ہیں، لیکن نوٹس پر کوئی اثر نہیں پڑا۔</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">تضاد: Drive کا ورژن</string>
+    <string name="state_conflict_phone">تضاد: فون کا ورژن</string>
+    <string name="state_damaged">اس فون پر خراب ہے</string>
+    <string name="state_not_in_drive">\u200FDrive میں نہیں ہے</string>
+    <string name="state_only_on_phone">صرف اس فون پر ہے</string>
+    <string name="state_recovered">بازیافت کردہ متن</string>
+    <string name="state_removal_approved">اگلی مطابقت پذیری پر ہٹا دیا جائے گا</string>
+    <string name="state_removal_asked">\u200FDrive سے ہٹایا گیا؟</string>
+    <string name="state_synced">مطابقت پذیری ہو گئی</string>
+    <string name="state_waiting">اپ لوڈ کا انتظار ہے</string>
+
+    <!-- Note list -->
+    <string name="notes">نوٹس</string>
+    <string name="new_note">نیا نوٹ</string>
+    <string name="new_note_name">نیا نوٹ.md</string>
+    <string name="no_notes">ابھی کوئی نوٹ نہیں ہے۔ پہلا نوٹ لکھنے کے لیے + پر تھپتھپائیں۔</string>
+    <string name="date">تاریخ</string>
+    <string name="sorted">ترتیب: \u2068%1$s\u2069</string>
+    <string name="sort_newest">نئے پہلے</string>
+    <string name="sort_oldest">پرانے پہلے</string>
+    <string name="sort_a_z">نام، A سے Z</string>
+    <string name="sort_z_a">نام، Z سے A</string>
+    <string name="search">تلاش کریں</string>
+    <string name="search_hint">ناموں اور متن میں تلاش کریں</string>
+    <string name="close_search">تلاش بند کریں</string>
+    <string name="nothing_found">”\u2068%1$s\u2069“ کے لیے کچھ نہیں ملا</string>
+    <string name="banner_unsaved">”\u2068%1$s\u2069“ کا متن محفوظ نہیں ہو سکا۔ ایپ بند نہ کریں؛ یہ کوشش کرتی رہے گی۔</string>
+    <string name="banner_sign_in">مطابقت پذیری رک گئی ہے: Google آپ سے دوبارہ سائن ان کرنے کو کہہ رہا ہے۔ آپ کے نوٹس اس فون پر محفوظ ہیں۔</string>
+    <string name="banner_not_connected">آپ کے نوٹس صرف اس فون پر ہیں۔ ان کی مطابقت پذیری کے لیے Google Drive منسلک کریں۔</string>
+    <string name="banner_no_folder">\u200FGoogle Drive کا وہ فولڈر منتخب کریں جس میں آپ کے نوٹس ہیں۔</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">محفوظ نہیں ہوا</string>
+    <string name="editor_saving">محفوظ ہو رہا ہے…</string>
+    <string name="editor_waiting">فون پر محفوظ ہے، اپ لوڈ کا انتظار ہے</string>
+    <string name="save_failed">متن فون پر محفوظ نہیں ہو سکا۔ ہو سکتا ہے کہ خالی جگہ نہ ہو۔ متن اب بھی یہاں موجود ہے اور ایپ کوشش کرتی رہے گی۔ ایپ بند نہ کریں۔</string>
+    <string name="notice_conflict_copy">جب آپ ٹائپ کر رہے تھے تو یہ نوٹ Drive میں تبدیل ہو گیا۔ آپ کا متن اب اس الگ کاپی میں ہے۔ اصل نوٹ میں Drive کا ورژن ہے۔</string>
+    <string name="notice_new_note">جب آپ ٹائپ کر رہے تھے تو اصل نوٹ ہٹا دیا گیا۔ آپ کا متن نئے نوٹ ”\u2068%1$s\u2069“ کے طور پر محفوظ کر دیا گیا ہے۔</string>
+    <string name="notice_removed">یہ نوٹ ہٹا دیا گیا ہے اور کوڑے دان میں ہے۔ اگر آپ متن تبدیل کریں گے تو یہ ایک نیا نوٹ بن جائے گا۔</string>
+    <string name="mark_conflict_phone">یہ نوٹ اس فون پر بھی تبدیل ہوا اور Drive میں بھی۔ اس کاپی میں اس فون کا ورژن ہے؛ اصل نوٹ میں Drive کا ورژن ہے۔ دونوں رکھے گئے ہیں۔</string>
+    <string name="mark_conflict_drive">یہ نوٹ اس فون پر بھی تبدیل ہوا اور Drive میں بھی۔ یہ Drive کا ورژن ہے؛ اس فون کا ورژن ایک الگ کاپی میں ہے۔ دونوں رکھے گئے ہیں۔</string>
+    <string name="mark_recovered">یہ متن کسی دوسرے آلے پر لکھا گیا تھا اور ایک اپ لوڈ نے اسے اوور رائٹ کر دیا تھا۔ ایپ نے اسے ایک الگ نوٹ کے طور پر محفوظ کر لیا ہے۔</string>
+    <string name="mark_recovered_several">ہو سکتا ہے کہ کسی اپ لوڈ نے دوسرے آلے کے متن اوور رائٹ کر دیے ہوں۔ وہ 30 دن تک اس نوٹ کے پچھلے ورژنز میں موجود رہیں گے۔</string>
+    <string name="mark_removal_asked">\u200FDrive کے فولڈر سے ایک ساتھ بہت سے نوٹس غائب ہو گئے ہیں، اور یہ ان میں سے ایک ہے۔</string>
+    <string name="read_only_not_utf8">یہ فائل UTF-8 نہیں ہے، اس لیے اسے یہاں صرف پڑھا جا سکتا ہے۔ کچھ حروف غلط ہو سکتے ہیں۔ UTF-8 میں اس کی کاپی میں ترمیم کی جا سکتی ہے، اور یہ فائل ویسی ہی رہے گی۔</string>
+    <string name="read_only_too_large">یہ فائل \u20662 MB\u2069 سے بڑی ہے، اس لیے اسے یہاں صرف پڑھا جا سکتا ہے۔</string>
+    <string name="damaged_explanation">اس نوٹ کا متن اس فون پر خراب ہے۔ اگر نوٹ Drive میں ہے تو اگلی مطابقت پذیری اسے دوبارہ ڈاؤن لوڈ کر لے گی۔ پچھلے ورژنز بھی دیکھیں۔</string>
+    <string name="note_missing">یہ نوٹ اب موجود نہیں ہے۔ کوڑے دان میں دیکھیں۔</string>
+    <string name="redo">دوبارہ کریں</string>
+    <string name="find_in_note">نوٹ میں تلاش کریں</string>
+    <string name="find_position">%2$d میں سے %1$d</string>
+    <string name="find_previous">پچھلا نتیجہ</string>
+    <string name="find_next">اگلا نتیجہ</string>
+    <string name="line_numbers">سطر نمبر</string>
+    <string name="current_line">موجودہ سطر کو نمایاں کریں</string>
+    <string name="highlight">\u200FMarkdown کو نمایاں کریں</string>
+    <string name="auto_indent">نئی سطر میں پچھلی سطر جتنا حاشیہ رکھیں</string>
+    <string name="auto_capitals">جملے بڑے حرف سے شروع کریں</string>
+    <string name="suggestions">الفاظ تجویز کریں اور درست کریں</string>
+    <string name="line_spacing">سطروں کا فاصلہ</string>
+    <string name="line_spacing_tight">کم</string>
+    <string name="line_spacing_normal">معمول کا</string>
+    <string name="line_spacing_wide">زیادہ</string>
+
+    <!-- Sync -->
+    <string name="sync_now">ابھی مطابقت پذیری کریں</string>
+    <string name="never_synced">ابھی تک مطابقت پذیری نہیں ہوئی</string>
+    <string name="last_success">آخری کامیاب مطابقت پذیری: \u2068%1$s\u2069</string>
+    <string name="needs_attention">توجہ درکار ہے</string>
+    <string name="activity">سرگرمی</string>
+    <string name="no_activity">ابھی تک کچھ نہیں ہوا۔</string>
+    <string name="result_finished">کسی مسئلے کے بغیر مکمل ہوئی</string>
+    <string name="result_no_folder">کوئی Google Drive فولڈر منسلک نہیں ہے۔ نوٹس صرف اس فون پر ہیں۔</string>
+    <string name="result_already_running">اس وقت ایک اور مطابقت پذیری چل رہی تھی۔</string>
+    <string name="result_cancelled">مطابقت پذیری میں رکاوٹ آ گئی۔ اگلی مطابقت پذیری اسے جاری رکھے گی۔</string>
+    <string name="result_folder_unavailable">فولڈر Drive میں دستیاب نہیں ہے یا وہاں کوڑے دان میں ہے۔ اس کی وجہ سے کوئی نوٹ تبدیل نہیں کیا گیا۔</string>
+    <string name="result_sign_in_needed">\u200FGoogle آپ سے دوبارہ سائن ان کرنے کو کہہ رہا ہے۔ تب تک تبدیلیاں فون پر رہیں گی۔</string>
+    <string name="result_drive_error">\u200FGoogle Drive تک رسائی نہیں ہو سکی یا اس نے درخواست مسترد کر دی۔ تبدیلیاں فون پر رہیں گی اور بعد میں بھیجی جائیں گی۔</string>
+    <string name="database_unreadable">اس فون پر موجود نوٹس پڑھے نہیں جا سکتے۔ ایپ نے کچھ بھی تبدیل یا حذف نہیں کیا۔ ایپ بند کریں اور دوبارہ کھولیں۔ اگر آپ نے پرانا ورژن انسٹال کیا ہے تو نیا ورژن دوبارہ انسٹال کریں۔</string>
+    <string name="result_storage_error">فون نوٹس کو اسٹور نہیں کر سکا۔ خالی جگہ چیک کریں۔</string>
+    <string name="not_in_drive_explanation">فائل مستقل طور پر حذف کر دی گئی ہے، یا ایپ کی اس تک رسائی ختم ہو گئی ہے۔ نوٹ اب بھی اس فون پر ہے۔</string>
+    <string name="delete_from_phone">فون سے حذف کریں</string>
+    <string name="upload_again">\u200FDrive پر دوبارہ اپ لوڈ کریں</string>
+    <string name="removals_explanation">وہ اب بھی اس فون پر ہیں۔ کیا انہیں جان بوجھ کر ہٹایا گیا تھا؟</string>
+    <string name="remove_from_phone">ہاں، کوڑے دان میں منتقل کریں</string>
+    <string name="keep_and_upload">نہیں، دوبارہ اپ لوڈ کریں</string>
+    <string name="event_uploaded">اپ لوڈ ہو گیا</string>
+    <string name="event_downloaded">ڈاؤن لوڈ ہو گیا</string>
+    <string name="event_created">\u200FDrive میں بنایا گیا</string>
+    <string name="event_trashed">\u200FDrive کے کوڑے دان میں منتقل کیا گیا</string>
+    <string name="event_removed">اس فون کے کوڑے دان میں منتقل کیا گیا</string>
+    <string name="event_deletion_cancelled">حذف کرنا منسوخ ہو گیا، نوٹ Drive میں تبدیل ہوا تھا</string>
+    <string name="event_conflict">تضاد، دونوں ورژن رکھے گئے</string>
+    <string name="event_recovered">اوور رائٹ شدہ متن بازیافت ہو گیا</string>
+    <string name="event_renamed">\u200FDrive میں نام تبدیل ہوا</string>
+    <string name="event_name_replaced">دونوں جگہ نام تبدیل ہوا تھا، Drive کا نام رکھا گیا</string>
+    <string name="event_previous_name">فون پر نام: \u2068%1$s\u2069</string>
+    <string name="event_not_in_drive">\u200FDrive میں نہیں ملا</string>
+    <string name="event_history_unavailable">یہ چیک نہیں ہو سکا کہ کوئی ترمیم اوور رائٹ ہوئی یا نہیں</string>
+    <string name="event_failed">مطابقت پذیری نہیں ہوئی</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">نوٹس اس کوڑے دان میں 30 دن رہتے ہیں۔</string>
+    <string name="trash_empty">کوڑے دان خالی ہے۔ حذف کردہ نوٹس یہاں 30 دن رہتے ہیں۔</string>
+    <string name="versions_hint">جن متنوں کی جگہ مطابقت پذیری نے دوسرا متن رکھ دیا، اور جو تبدیلیاں آپ نے محفوظ نہیں کیں، وہ یہاں 30 دن رہتی ہیں۔ بحال کرنے سے ایک نیا نوٹ بنتا ہے۔</string>
+    <string name="versions_empty">کوئی پچھلا ورژن نہیں ہے۔ جن متنوں کی جگہ مطابقت پذیری دوسرا متن رکھ دیتی ہے، اور جو تبدیلیاں آپ محفوظ نہیں کرتے، وہ یہاں 30 دن رہتی ہیں۔</string>
+    <string name="reason_deleted_on_phone">اس فون پر حذف کیا گیا</string>
+    <string name="reason_removed_in_drive">\u200FDrive میں حذف یا منتقل کیا گیا</string>
+    <string name="reason_folder_changed">\u200FDrive فولڈر یا اکاؤنٹ تبدیل ہوا</string>
+    <string name="reason_previous_version">اس کی جگہ Drive کا ورژن آ گیا</string>
+    <string name="reason_overwritten">\u200FDrive میں ایک اپ لوڈ نے اوور رائٹ کر دیا</string>
+    <string name="reason_and_time">\u2068%1$s\u2069 · \u2068%2$s\u2069</string>
+    <string name="view_text">متن دیکھیں</string>
+    <string name="saved_damaged">یہ متن فون پر خراب ہے اور دکھایا نہیں جا سکتا۔</string>
+    <string name="saved_missing">یہ اندراج اب کوڑے دان میں نہیں ہے۔</string>
+
+    <!-- Settings -->
+    <string name="settings">ترتیبات</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">اس کے بغیر نوٹس صرف اس فون پر رہتے ہیں</string>
+    <string name="account">اکاؤنٹ</string>
+    <string name="folder">فولڈر</string>
+    <string name="no_folder">ابھی منتخب نہیں کیا گیا</string>
+    <string name="sign_out_explanation">ایپ پہلے دکھاتی ہے کہ نوٹس کا کیا ہوگا</string>
+    <string name="theme">تھیم</string>
+    <string name="theme_system">سسٹم کے مطابق</string>
+    <string name="theme_light">ہلکی</string>
+    <string name="theme_dark">گہری</string>
+    <string name="typeface_monospace">سسٹم مونو اسپیس</string>
+    <string name="typeface_sans">سینز سیرف</string>
+    <string name="wrap_lines">لمبی سطریں موڑ کر دکھائیں</string>
+    <string name="font_size">فونٹ سائز</string>
+    <string name="font_size_value">\u2066%1$d sp\u2069</string>
+    <string name="font_sample">- [ ] پودوں کو پانی دینا</string>
+    <string name="lists">فہرستیں</string>
+    <string name="density_comfortable">کشادہ</string>
+    <string name="density_compact">مختصر، اسکرین پر زیادہ نوٹس</string>
+    <string name="show_previews">متن کا ابتدائی حصہ دکھائیں</string>
+    <string name="about">تعارف</string>
+    <string name="licenses">لائسنسز</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">ایپ آپ کے نوٹس کو آپ کے منتخب کردہ Google Drive فولڈر میں عام \u200E.md اور \u200E.txt فائلوں کے طور پر رکھتی ہے۔</string>
+    <string name="sign_in_privacy">\u200FGoogle آپ سے Google Drive تک رسائی کی اجازت مانگے گا۔ نوٹس صرف اس فون اور Google Drive کے درمیان منتقل ہوتے ہیں۔</string>
+    <string name="sign_in_google">\u200FGoogle کے ساتھ سائن ان کریں</string>
+    <string name="sign_in_refused">رسائی نہیں دی گئی۔ اس کے بغیر مطابقت پذیری کام نہیں کر سکتی۔</string>
+    <string name="drive_unreachable">\u200FGoogle Drive تک رسائی نہیں ہو سکی۔ انٹرنیٹ کنکشن چیک کریں۔</string>
+    <string name="my_drive">میری ڈرائیو</string>
+    <string name="folder_explanation">وہ فولڈر کھولیں جس میں آپ کے نوٹس ہیں۔ اس کی \u200E.md اور \u200E.txt فائلوں کی مطابقت پذیری ہوتی ہے؛ ذیلی فولڈرز کی نہیں ہوتی۔</string>
+    <string name="no_subfolders">یہاں کوئی ذیلی فولڈر نہیں ہے</string>
+    <string name="use_this_folder">یہ فولڈر استعمال کریں</string>
+    <string name="connect_folder">فولڈر منسلک کریں</string>
+    <string name="change_folder">فولڈر تبدیل کریں</string>
+    <string name="new_folder">نیا فولڈر: \u2068%1$s\u2069</string>
+    <string name="old_folder">موجودہ فولڈر: \u2068%1$s\u2069</string>
+    <string name="checking_notes">چیک کیا جا رہا ہے کہ کون سے نوٹس Drive میں محفوظ ہیں…</string>
+    <string name="changing_folder">نامکمل اپ لوڈز چیک کیے جا رہے ہیں اور کنکشن تبدیل کیا جا رہا ہے…</string>
+    <string name="no_notes_affected">اس فون پر کوئی نوٹ نہیں ہے، اس لیے یہاں کچھ تبدیل نہیں ہوگا۔</string>
+    <string name="confirmed_explanation">یہ اس فون سے ایپ کے کوڑے دان میں منتقل ہو جائیں گے، جہاں یہ 30 دن رہیں گے۔ Drive میں موجود فائلوں میں کوئی تبدیلی نہیں ہوگی۔</string>
+    <string name="others_explanation">ان کا متن Drive میں نہیں ہے، یا یہ چیک نہیں ہو سکا۔ ہو سکتا ہے کہ ان کی واحد کاپی اسی فون پر ہو۔</string>
+    <string name="others_keep">انہیں رکھیں اور نئے فولڈر میں اپ لوڈ کریں</string>
+    <string name="others_keep_sign_out">انہیں اس فون پر رکھیں</string>
+    <string name="others_trash">انہیں 30 دن کے لیے ایپ کے کوڑے دان میں منتقل کریں</string>
+    <string name="change_unsaved">ایک کھلے ہوئے نوٹ کا متن محفوظ نہیں ہو سکا۔ پہلے اس نوٹ پر واپس جائیں۔</string>
+    <string name="change_unreachable">ایک نامکمل اپ لوڈ چیک کرنے کے لیے Google Drive تک رسائی نہیں ہو سکی۔ کچھ بھی تبدیل نہیں ہوا۔ انٹرنیٹ کنکشن ہونے پر پھر کوشش کریں۔</string>
+    <string name="change_sign_in_title">پہلے پرانے اکاؤنٹ میں سائن ان کریں</string>
+    <string name="change_sign_in">ایک اپ لوڈ میں رکاوٹ آ گئی تھی۔ ایپ کو Drive میں چیک کرنا ہوگا کہ کہیں اس نے کسی دوسرے آلے کی ترمیم کو اوور رائٹ تو نہیں کر دیا۔ ابھی تک کچھ بھی تبدیل نہیں ہوا۔</string>
+    <string name="skip_check_explanation">اگر آپ اب اس اکاؤنٹ میں سائن ان نہیں کر سکتے تو آپ چیک کیے بغیر جاری رکھ سکتے ہیں۔ اس فون پر آپ کے نوٹس متاثر نہیں ہوں گے، لیکن اگر کسی دوسرے آلے کی ترمیم اوور رائٹ ہوئی تھی تو ایپ اسے بازیافت نہیں کر سکے گی۔</string>
+    <string name="skip_check">چیک کیے بغیر جاری رکھیں</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">مطابقت پذیری، %1$d نوٹ پر توجہ درکار ہے</item>
+        <item quantity="other">مطابقت پذیری، %1$d نوٹس پر توجہ درکار ہے</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">\u200FDrive کے فولڈر سے %1$d نوٹ غائب ہو گیا ہے۔ کیا اسے جان بوجھ کر ہٹایا گیا تھا؟</item>
+        <item quantity="other">\u200FDrive کے فولڈر سے %1$d نوٹس غائب ہو گئے ہیں۔ کیا انہیں جان بوجھ کر ہٹایا گیا تھا؟</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">\u200FDrive کے فولڈر سے %1$d نوٹ غائب ہو گیا ہے</item>
+        <item quantity="other">\u200FDrive کے فولڈر سے %1$d نوٹس غائب ہو گئے ہیں</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d نوٹ کی مطابقت پذیری نہیں ہو سکی۔ اگلی مطابقت پذیری پھر کوشش کرے گی۔</item>
+        <item quantity="other">%1$d نوٹس کی مطابقت پذیری نہیں ہو سکی۔ اگلی مطابقت پذیری پھر کوشش کرے گی۔</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d دن باقی ہے</item>
+        <item quantity="other">%1$d دن باقی ہیں</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">اس فون سے %1$d نوٹ اس فولڈر میں اپ لوڈ کیا جائے گا۔ فولڈر کے نوٹس ڈاؤن لوڈ کیے جائیں گے۔ کچھ بھی حذف نہیں ہوگا۔</item>
+        <item quantity="other">اس فون سے %1$d نوٹس اس فولڈر میں اپ لوڈ کیے جائیں گے۔ فولڈر کے نوٹس ڈاؤن لوڈ کیے جائیں گے۔ کچھ بھی حذف نہیں ہوگا۔</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d نوٹ Drive میں محفوظ ہے</item>
+        <item quantity="other">%1$d نوٹس Drive میں محفوظ ہیں</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d نوٹ شاید صرف اس فون پر ہے</item>
+        <item quantity="other">%1$d نوٹس شاید صرف اس فون پر ہیں</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">سب سے اوپر پن کریں</string>
+    <string name="unpin">پن ہٹائیں</string>
+    <string name="pinned">پن کیا ہوا ہے</string>
+    <string name="share">اشتراک کریں</string>
+    <string name="share_empty">اشتراک کرنے کے لیے کوئی متن نہیں ہے</string>
+    <string name="share_too_long">یہ نوٹ اتنا لمبا ہے کہ Android اسے کسی دوسری ایپ کو نہیں بھیج سکتا</string>
+    <string name="received_empty">کچھ محفوظ نہیں ہوا: اس میں کوئی متن نہیں تھا</string>
+    <string name="received_not_saved">اشتراک کردہ متن محفوظ نہیں ہو سکا۔ ہو سکتا ہے کہ خالی جگہ نہ ہو۔ ایپ بند نہ کریں؛ یہ کوشش کرتی رہے گی۔</string>
+    <string name="behaviour">ایپ</string>
+    <string name="app_lock">ایپ لاک</string>
+    <string name="app_lock_explanation">ایپ کھولنے پر فون کا فنگر پرنٹ، چہرہ یا PIN مانگتا ہے۔ یہ نوٹس کو اس شخص سے چھپاتا ہے جس کے ہاتھ میں آپ کا غیر مقفل فون ہو۔ یہ نوٹس کو انکرپٹ نہیں کرتا۔</string>
+    <string name="open_last">آخری نوٹ کھولیں</string>
+    <string name="open_last_explanation">اس نوٹ سے شروع کریں جو ایپ چھوڑتے وقت کھلا تھا</string>
+    <string name="language">زبان</string>
+    <string name="language_explanation">اس ایپ کے لیے فون کی ترتیبات کھولتا ہے</string>
+    <string name="version">ورژن \u2068%1$s\u2069</string>
+    <string name="source_code">سورس کوڈ</string>
+    <string name="locked">آپ کے نوٹس مقفل ہیں</string>
+    <string name="unlock">غیر مقفل کریں</string>
+    <string name="unlock_title">اپنے نوٹس کو غیر مقفل کریں</string>
+    <string name="lock_on_title">ایپ لاک آن کریں</string>
+    <string name="lock_off_title">ایپ لاک آف کریں</string>
+    <string name="message_no_screen_lock">پہلے فون کی ترتیبات میں PIN، پیٹرن یا پاس ورڈ سیٹ کریں۔ ایپ لاک اسی کو استعمال کرتا ہے۔</string>
+    <string name="message_lock_off">ایپ لاک اب آف ہے، کیونکہ فون پر اب کوئی اسکرین لاک نہیں ہے</string>
+    <string name="symbol_row">کی بورڈ کے اوپر علامتوں کی قطار</string>
+    <string name="symbol_task">چیک باکس</string>
+    <string name="symbol_list">فہرست کا آئٹم</string>
+    <string name="symbol_heading">سرخی</string>
+    <string name="symbol_outdent">حاشیہ کم کریں</string>
+    <string name="symbol_indent">حاشیہ بڑھائیں</string>
+    <string name="symbol_bold">بولڈ</string>
+    <string name="symbol_italic">اٹالک</string>
+    <string name="symbol_code">کوڈ</string>
+    <string name="symbol_quote">اقتباس</string>
+    <string name="symbol_link">لنک</string>
+    <string name="symbol_strike">اسٹرائیک تھرو</string>
+    <string name="full_screen">پوری اسکرین</string>
+    <string name="leave_full_screen">پوری اسکرین سے باہر نکلیں</string>
+    <string name="copy_as_utf8">قابل ترمیم کاپی بنائیں</string>
+    <string name="widget_description">نیا نوٹ شروع کرتا ہے</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">موازنہ کریں</string>
+    <string name="compare_with_other">دوسرے ورژن سے موازنہ کریں</string>
+    <string name="compare_from_drive">\u200FDrive سے</string>
+    <string name="compare_from_phone">اس فون سے</string>
+    <string name="compare_from_device">”\u2068%1$s\u2069“ سے</string>
+    <string name="compare_original">اصل نوٹ</string>
+    <string name="compare_copy">تضاد والی کاپی</string>
+    <string name="compare_previous">پچھلا ورژن</string>
+    <string name="compare_current">موجودہ متن</string>
+    <string name="compare_choose">”\u2068%1$s\u2069“ کے کئی دوسرے ورژنز ہیں۔ آپ کس سے اس کا موازنہ کرنا چاہتے ہیں؟</string>
+    <string name="compare_nothing">اب اس نوٹ کا کوئی دوسرا ورژن نہیں ہے۔ ہو سکتا ہے کہ اس کا نام تبدیل کر دیا گیا ہو، یا اسے منتقل یا حذف کر دیا گیا ہو۔</string>
+    <string name="compare_gone">”\u2068%1$s\u2069“ اب موجود نہیں ہے۔ کوڑے دان میں دیکھیں۔</string>
+    <string name="compare_damaged">”\u2068%1$s\u2069“ کا متن اس فون پر خراب ہے، اس لیے اس کا موازنہ نہیں کیا جا سکتا۔</string>
+    <string name="compare_open">”\u2068%1$s\u2069“ کھولیں</string>
+    <string name="compare_same">دونوں متن ایک جیسے ہیں۔</string>
+    <string name="compare_same_line_breaks">دونوں متن ایک جیسے ہیں۔ فائلوں میں فرق صرف یہ ہے کہ سطروں کے اختتام کس طرح محفوظ ہیں: Windows کی طرح یا دوسرے سسٹمز کی طرح۔</string>
+    <string name="compare_same_mark">دونوں متن ایک جیسے ہیں۔ فائلوں میں فرق صرف یہ ہے کہ سطروں کے اختتام کس طرح محفوظ ہیں، یا شروع میں ایک نظر نہ آنے والے نشان کا۔</string>
+    <string name="compare_same_unreadable">جو کچھ دکھایا جا سکتا ہے وہ ایک جیسا ہے، لیکن فائلیں ایک جیسی نہیں ہیں۔ ان میں سے کم از کم ایک UTF-8 نہیں ہے۔</string>
+    <string name="compare_rough">یہ متن بہت مختلف ہیں، اس لیے دونوں میں موجود کچھ سطریں تبدیل شدہ دکھائی جا سکتی ہیں۔</string>
+    <string name="compare_not_utf8">\u200FUTF-8 نہیں ہے، کچھ حروف غلط ہو سکتے ہیں</string>
+    <string name="compare_unsaved">ابھی محفوظ نہیں ہوا۔ جب تک یہ محفوظ نہ ہو جائے، دونوں ورژنز کا رہنا ضروری ہے۔</string>
+    <string name="compare_with_current">موجودہ متن سے موازنہ کریں</string>
+    <string name="compare_removed_lines">”ہٹائی گئی“ کے طور پر نشان زد سطریں اس ورژن میں ہیں:</string>
+    <string name="compare_added_lines">”شامل کی گئی“ کے طور پر نشان زد سطریں اس ورژن میں ہیں:</string>
+    <string name="compare_removed_line">ہٹائی گئی: \u2068%1$s\u2069</string>
+    <string name="compare_added_line">شامل کی گئی: \u2068%1$s\u2069</string>
+    <string name="compare_empty_line">خالی سطر</string>
+    <string name="compare_unfold">یہ سطریں دکھائیں</string>
+    <string name="compare_keep">یہ ورژن رکھیں</string>
+    <string name="compare_keep_title">صرف ایک ورژن رکھیں؟</string>
+    <string name="compare_keep_text">”\u2068%1$s\u2069“ کوڑے دان میں منتقل ہو جائے گا، جہاں سے آپ اسے 30 دن کے اندر بحال کر سکتے ہیں۔\n\n”\u2068%2$s\u2069“ ویسا ہی رہے گا جیسا ہے۔</string>
+    <string name="compare_move_to_trash">کوڑے دان میں منتقل کریں</string>
+    <string name="compare_changed">ان میں سے ایک نوٹ ابھی ابھی تبدیل ہوا ہے، اس لیے کچھ بھی منتقل نہیں کیا گیا۔ موازنہ دوبارہ دیکھیں۔</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d سطر صرف اس ورژن میں ہے</item>
+        <item quantity="other">%1$d سطریں صرف اس ورژن میں ہیں</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d غیر تبدیل شدہ سطر</item>
+        <item quantity="other">%1$d غیر تبدیل شدہ سطریں</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">پڑھیں</string>
+    <string name="edit_note">ترمیم کریں</string>
+    <string name="typeface_serif">سیرف</string>
+    <string name="font">فونٹ</string>
+    <string name="list_font">نوٹس کی فہرست کا فونٹ</string>
+    <string name="show_sizes">فائل کا سائز دکھائیں</string>
+    <string name="open_links">لنکس: ان کے نیچے لکیر دکھائیں اور تھپتھپانے پر کھولیں</string>
+    <string name="licenses_explanation">فونٹس اور فارمیٹ شدہ متن کی لائبریریاں</string>
+    <string name="save">محفوظ کریں</string>
+    <string name="do_not_save">محفوظ نہ کریں</string>
+    <string name="save_question">تبدیلیاں محفوظ کریں؟</string>
+    <string name="save_question_text">اگر آپ محفوظ نہیں کرتے تو نوٹ میں پہلے والا متن واپس آ جائے گا۔ آپ نے جو ٹائپ کیا ہے وہ 30 دن تک ”پچھلے ورژنز“ میں رہے گا۔</string>
+    <string name="save_question_new">اگر آپ محفوظ نہیں کرتے تو نیا نوٹ کوڑے دان میں منتقل ہو جائے گا، جہاں یہ 30 دن رہے گا۔</string>
+    <string name="message_discarded">تبدیلیاں محفوظ نہیں کی گئیں</string>
+    <string name="reason_discarded">نوٹ بند کرتے وقت محفوظ نہیں کیا گیا</string>
+    <string name="confirm_changes">تبدیل شدہ نوٹ بند کرنے سے پہلے پوچھیں</string>
+    <string name="confirm_changes_explanation">”محفوظ کریں“ پر تھپتھپانے کے بعد نہیں پوچھا جاتا۔ ٹائپ کرتے وقت متن خود بھی محفوظ ہوتا رہتا ہے، اس لیے اگر ایپ رک جائے تو کچھ ضائع نہیں ہوتا۔</string>
+    <string name="separators">نوٹس کے درمیان لکیریں</string>
+    <string name="sign_in_other_account">آپ کے نوٹس کا فولڈر اس اکاؤنٹ کا نہیں ہے۔ وہ اکاؤنٹ منتخب کریں جس کا یہ فولڈر ہے، یا پہلے ترتیبات میں سائن آؤٹ کریں۔</string>
+    <string name="sign_in_not_available">\u200FGoogle اس فون پر یا ایپ کے اس ورژن کے لیے سائن ان کی اجازت نہیں دیتا۔ اس کے لیے Google Play سروسز ضروری ہیں۔ آپ کے نوٹس فون پر ہی رہیں گے۔</string>
+    <string name="message_setting_failed">ترتیب اسٹور نہیں ہو سکی۔ کیا فون کا اسٹوریج بھر گیا ہے؟</string>
+</resources>

@@ -162,6 +162,8 @@ class EditorSession(
     }
 
     fun typed(newText: String) {
+        // Sync has just brought a file that is only shown. A key that is still on its way would replace all of it.
+        if (state.value.content is EditorContent.ReadOnly) return
         text = newText
         mutableState.update { it.copy(unsaved = unsaved, changed = changed) }
         pause?.cancel()
@@ -202,6 +204,11 @@ class EditorSession(
      */
     suspend fun save(): Boolean = locked { saveAll() }
 
+    /** After a failed save. It is no answer to the question about the changes, so sync is not told. */
+    fun saveAgain() {
+        scope.launch { save() }
+    }
+
     /** For callers that cannot wait. */
     fun saveSoon() {
         scope.launch {
@@ -219,8 +226,8 @@ class EditorSession(
     }
 
     private fun accepted(new: String) {
+        if (new != accepted) acceptedFile = null
         accepted = new
-        acceptedFile = null
         acceptedNew = noteId == null
         acceptedAt = state.value.note?.editedAt ?: 0
         mutableState.update { it.copy(changed = changed) }
@@ -259,7 +266,12 @@ class EditorSession(
             return@locked null
         }
         if (saved == null) return@locked null
-        if (!unsaved) replaceText(hash, old, from.format, acceptedAt, acceptedFile)
+        if (unsaved) {
+            // Something was typed in the meantime. It belongs to the text from before now, and the user is asked again.
+            version = Version(hash, old, from.format)
+            return@locked null
+        }
+        replaceText(hash, old, from.format, acceptedAt, acceptedFile)
         held = false
         services.sync.noteChanged()
         Discarded(saved, hash, null)
@@ -281,7 +293,8 @@ class EditorSession(
             val name = state.value.name
             val (note, hash) = try {
                 withContext(io) {
-                    val bytes = from.format.encode(sent)
+                    // The same text means the same file, also if its line breaks were mixed.
+                    val bytes = acceptedFile?.takeIf { sent == accepted } ?: from.format.encode(sent)
                     val note = if (id == null) services.notes.create(name, bytes)
                     else services.notes.save(id, checkNotNull(from.hash), bytes, name)
                     note to textHash(bytes)

@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Notatki</string>
+    <string name="back">Wstecz</string>
+    <string name="cancel">Anuluj</string>
+    <string name="clear">Wyczyść</string>
+    <string name="connect">Połącz z Dyskiem Google</string>
+    <string name="connect_short">Połącz</string>
+    <string name="choose_folder">Wybierz folder</string>
+    <string name="decide">Zdecyduj</string>
+    <string name="delete">Usuń</string>
+    <string name="got_it">OK</string>
+    <string name="more_options">Więcej opcji</string>
+    <string name="name">Nazwa</string>
+    <string name="open">Otwórz</string>
+    <string name="previous_versions">Poprzednie wersje</string>
+    <string name="rename">Zmień nazwę</string>
+    <string name="restore">Przywróć</string>
+    <string name="sort_selected">Wybrano</string>
+    <string name="sign_in">Zaloguj się</string>
+    <string name="sign_out">Wyloguj się</string>
+    <string name="sync">Synchronizacja</string>
+    <string name="syncing">Synchronizowanie…</string>
+    <string name="trash">Kosz</string>
+    <string name="try_again">Spróbuj ponownie</string>
+    <string name="undo">Cofnij</string>
+    <string name="yesterday">Wczoraj</string>
+    <string name="last_sync">Synchronizacja: %1$s</string>
+    <string name="note_text">Tekst notatki</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Przeniesiono do kosza</string>
+    <string name="message_connect_first">Połącz się z Dyskiem Google, aby synchronizować notatki</string>
+    <string name="message_failed">Nie udało się. Nic nie zostało zmienione.</string>
+    <string name="message_folder">Połączono z folderem „%1$s”</string>
+    <string name="message_restored">Przywrócono jako „%1$s”</string>
+    <string name="message_signed_out">Wylogowano</string>
+    <string name="message_settings_lost">Ustawienia były uszkodzone i przywrócono wartości domyślne. Przypięcia zniknęły, notatki są nienaruszone.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflikt: wersja z Dysku</string>
+    <string name="state_conflict_phone">Konflikt: wersja z telefonu</string>
+    <string name="state_damaged">Uszkodzona na tym telefonie</string>
+    <string name="state_not_in_drive">Nie ma na Dysku</string>
+    <string name="state_only_on_phone">Tylko na tym telefonie</string>
+    <string name="state_recovered">Odzyskany tekst</string>
+    <string name="state_removal_approved">Zostanie usunięta przy synchronizacji</string>
+    <string name="state_removal_asked">Usunięta z Dysku?</string>
+    <string name="state_synced">Zsynchronizowana</string>
+    <string name="state_waiting">Czeka na przesłanie</string>
+
+    <!-- Note list -->
+    <string name="notes">Notatki</string>
+    <string name="new_note">Nowa notatka</string>
+    <string name="new_note_name">Nowa notatka.md</string>
+    <string name="no_notes">Nie ma jeszcze notatek. Dotknij +, aby napisać pierwszą.</string>
+    <string name="date">Data</string>
+    <string name="sorted">Kolejność: %1$s</string>
+    <string name="sort_newest">Od najnowszych</string>
+    <string name="sort_oldest">Od najstarszych</string>
+    <string name="sort_a_z">Nazwa, od A do Z</string>
+    <string name="sort_z_a">Nazwa, od Z do A</string>
+    <string name="search">Szukaj</string>
+    <string name="search_hint">Szukaj w nazwach i tekstach</string>
+    <string name="close_search">Zamknij wyszukiwanie</string>
+    <string name="nothing_found">Brak wyników dla „%1$s”</string>
+    <string name="banner_unsaved">Nie udało się zapisać tekstu notatki „%1$s”. Nie zamykaj aplikacji, ciągle ponawia próby.</string>
+    <string name="banner_sign_in">Synchronizacja została zatrzymana: Google prosi o ponowne zalogowanie się. Twoje notatki są bezpieczne na tym telefonie.</string>
+    <string name="banner_not_connected">Twoje notatki są tylko na tym telefonie. Połącz się z Dyskiem Google, aby je synchronizować.</string>
+    <string name="banner_no_folder">Wybierz na Dysku Google folder ze swoimi notatkami.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Nie zapisano</string>
+    <string name="editor_saving">Zapisywanie…</string>
+    <string name="editor_waiting">Zapisano na telefonie, czeka na przesłanie</string>
+    <string name="save_failed">Nie udało się zapisać tekstu na telefonie. Być może brakuje wolnego miejsca. Tekst nadal tu jest, a aplikacja ponawia próby. Nie zamykaj aplikacji.</string>
+    <string name="notice_conflict_copy">Ta notatka zmieniła się na Dysku podczas pisania. Twój tekst jest teraz w tej osobnej kopii. Oryginalna notatka zawiera wersję z Dysku.</string>
+    <string name="notice_new_note">Oryginalna notatka została usunięta podczas pisania. Twój tekst zapisano jako nową notatkę „%1$s”.</string>
+    <string name="notice_removed">Ta notatka została usunięta i jest w koszu. Jeśli zmienisz tekst, powstanie z niego nowa notatka.</string>
+    <string name="mark_conflict_phone">Notatka została zmieniona na tym telefonie i na Dysku. Ta kopia zawiera wersję z tego telefonu, a oryginalna notatka – wersję z Dysku. Obie zostały zachowane.</string>
+    <string name="mark_conflict_drive">Notatka została zmieniona na tym telefonie i na Dysku. To jest wersja z Dysku, a wersja z tego telefonu jest w osobnej kopii. Obie zostały zachowane.</string>
+    <string name="mark_recovered">Ten tekst napisano na innym urządzeniu, a potem został nadpisany podczas przesyłania. Aplikacja zapisała go jako osobną notatkę.</string>
+    <string name="mark_recovered_several">Podczas przesyłania mogły zostać nadpisane teksty z innego urządzenia. Przez 30 dni są wśród poprzednich wersji tej notatki.</string>
+    <string name="mark_removal_asked">Z folderu na Dysku zniknęło naraz wiele notatek, a to jedna z nich.</string>
+    <string name="read_only_not_utf8">Ten plik nie jest w formacie UTF-8, więc można go tu tylko czytać. Niektóre znaki mogą być nieprawidłowe. Kopię w UTF-8 można edytować, a sam plik się nie zmieni.</string>
+    <string name="read_only_too_large">Ten plik ma ponad 2 MB, więc można go tu tylko czytać.</string>
+    <string name="damaged_explanation">Tekst tej notatki jest uszkodzony na tym telefonie. Jeśli notatka jest na Dysku, następna synchronizacja pobierze ją ponownie. Sprawdź też poprzednie wersje.</string>
+    <string name="note_missing">Tej notatki już nie ma. Poszukaj jej w koszu.</string>
+    <string name="redo">Ponów</string>
+    <string name="find_in_note">Znajdź w notatce</string>
+    <string name="find_position">%1$d z %2$d</string>
+    <string name="find_previous">Poprzedni wynik</string>
+    <string name="find_next">Następny wynik</string>
+    <string name="line_numbers">Numery wierszy</string>
+    <string name="current_line">Wyróżniaj bieżący wiersz</string>
+    <string name="highlight">Wyróżniaj składnię Markdown</string>
+    <string name="auto_indent">Nowy wiersz z takim samym wcięciem</string>
+    <string name="auto_capitals">Zaczynaj zdania wielką literą</string>
+    <string name="suggestions">Podpowiadaj i poprawiaj słowa</string>
+    <string name="line_spacing">Odstęp między wierszami</string>
+    <string name="line_spacing_tight">Mały</string>
+    <string name="line_spacing_normal">Normalny</string>
+    <string name="line_spacing_wide">Duży</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Synchronizuj</string>
+    <string name="never_synced">Jeszcze nie synchronizowano</string>
+    <string name="last_success">Ostatnia udana synchronizacja: %1$s</string>
+    <string name="needs_attention">Wymagają uwagi</string>
+    <string name="activity">Aktywność</string>
+    <string name="no_activity">Nic się jeszcze nie wydarzyło.</string>
+    <string name="result_finished">Zakończono bez problemów</string>
+    <string name="result_no_folder">Nie połączono z żadnym folderem na Dysku Google. Notatki są tylko na tym telefonie.</string>
+    <string name="result_already_running">Trwała jeszcze inna synchronizacja.</string>
+    <string name="result_cancelled">Synchronizacja została przerwana. Następna będzie ją kontynuować.</string>
+    <string name="result_folder_unavailable">Folder na Dysku jest niedostępny lub znajduje się tam w koszu. Z tego powodu nie zmieniono żadnych notatek.</string>
+    <string name="result_sign_in_needed">Google prosi o ponowne zalogowanie się. Do tego czasu zmiany pozostaną na telefonie.</string>
+    <string name="result_drive_error">Dysk Google jest niedostępny lub odrzucił żądanie. Zmiany pozostają na telefonie i zostaną przesłane później.</string>
+    <string name="database_unreadable">Nie można odczytać notatek na tym telefonie. Aplikacja niczego nie zmieniła ani nie usunęła. Zamknij aplikację i otwórz ją ponownie. Jeśli zainstalowano starszą wersję, zainstaluj ponownie nowszą.</string>
+    <string name="result_storage_error">Nie udało się zapisać notatek na telefonie. Sprawdź ilość wolnego miejsca.</string>
+    <string name="not_in_drive_explanation">Plik został trwale usunięty lub aplikacja straciła do niego dostęp. Notatka nadal jest na tym telefonie.</string>
+    <string name="delete_from_phone">Usuń z telefonu</string>
+    <string name="upload_again">Prześlij ponownie na Dysk</string>
+    <string name="removals_explanation">Nadal są na tym telefonie. Czy usunięto je celowo?</string>
+    <string name="remove_from_phone">Tak, przenieś do kosza</string>
+    <string name="keep_and_upload">Nie, prześlij ponownie</string>
+    <string name="event_uploaded">Przesłano na Dysk</string>
+    <string name="event_downloaded">Pobrano z Dysku</string>
+    <string name="event_created">Utworzono na Dysku</string>
+    <string name="event_trashed">Przeniesiono do kosza na Dysku</string>
+    <string name="event_removed">Przeniesiono do kosza na tym telefonie</string>
+    <string name="event_deletion_cancelled">Anulowano usunięcie, notatka zmieniła się na Dysku</string>
+    <string name="event_conflict">Konflikt, zachowano obie wersje</string>
+    <string name="event_recovered">Odzyskano nadpisany tekst</string>
+    <string name="event_renamed">Zmieniono nazwę na Dysku</string>
+    <string name="event_name_replaced">Zmieniono nazwę po obu stronach, zachowano nazwę z Dysku</string>
+    <string name="event_previous_name">Nazwa na telefonie: %1$s</string>
+    <string name="event_not_in_drive">Nie znaleziono na Dysku</string>
+    <string name="event_history_unavailable">Nie udało się sprawdzić, czy nadpisano jakąś zmianę</string>
+    <string name="event_failed">Nie zsynchronizowano</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Notatki pozostają w tym koszu przez 30 dni.</string>
+    <string name="trash_empty">Kosz jest pusty. Usunięte notatki pozostają tu przez 30 dni.</string>
+    <string name="versions_hint">Teksty zastąpione podczas synchronizacji i niezapisane przez Ciebie zmiany pozostają tu przez 30 dni. Przywrócenie tworzy nową notatkę.</string>
+    <string name="versions_empty">Brak poprzednich wersji. Teksty zastąpione podczas synchronizacji i niezapisane przez Ciebie zmiany pozostają tu przez 30 dni.</string>
+    <string name="reason_deleted_on_phone">Usunięto na tym telefonie</string>
+    <string name="reason_removed_in_drive">Usunięto lub przeniesiono na Dysku</string>
+    <string name="reason_folder_changed">Zmieniono folder na Dysku lub konto</string>
+    <string name="reason_previous_version">Zastąpiono wersją z Dysku</string>
+    <string name="reason_overwritten">Nadpisano na Dysku podczas przesyłania</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Pokaż tekst</string>
+    <string name="saved_damaged">Ten tekst jest uszkodzony na telefonie i nie można go pokazać.</string>
+    <string name="saved_missing">Tego elementu nie ma już w koszu.</string>
+
+    <!-- Settings -->
+    <string name="settings">Ustawienia</string>
+    <string name="google_drive">Dysk Google</string>
+    <string name="connect_explanation">Bez niego notatki pozostają tylko na tym telefonie</string>
+    <string name="account">Konto</string>
+    <string name="folder">Folder</string>
+    <string name="no_folder">Jeszcze nie wybrano</string>
+    <string name="sign_out_explanation">Najpierw aplikacja pokaże, co stanie się z notatkami</string>
+    <string name="theme">Motyw</string>
+    <string name="theme_system">Jak w systemie</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
+    <string name="typeface_monospace">Systemowa o stałej szerokości</string>
+    <string name="typeface_sans">Bezszeryfowa</string>
+    <string name="wrap_lines">Zawijaj długie wiersze</string>
+    <string name="font_size">Rozmiar czcionki</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Podlać kwiaty</string>
+    <string name="lists">Listy</string>
+    <string name="density_comfortable">Przestronnie</string>
+    <string name="density_compact">Kompaktowo, więcej notatek na ekranie</string>
+    <string name="show_previews">Pokazuj początek tekstu</string>
+    <string name="about">O aplikacji</string>
+    <string name="licenses">Licencje</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Aplikacja przechowuje Twoje notatki jako zwykłe pliki .md i .txt w wybranym przez Ciebie folderze na Dysku Google.</string>
+    <string name="sign_in_privacy">Google poprosi o dostęp do Dysku Google. Notatki są przesyłane tylko między tym telefonem a Dyskiem Google.</string>
+    <string name="sign_in_google">Zaloguj się przez Google</string>
+    <string name="sign_in_refused">Nie przyznano dostępu. Bez niego synchronizacja nie może działać.</string>
+    <string name="drive_unreachable">Dysk Google jest niedostępny. Sprawdź połączenie.</string>
+    <string name="my_drive">Mój dysk</string>
+    <string name="folder_explanation">Otwórz folder ze swoimi notatkami. Synchronizowane są jego pliki .md i .txt, a podfoldery nie.</string>
+    <string name="no_subfolders">Nie ma tu podfolderów</string>
+    <string name="use_this_folder">Użyj tego folderu</string>
+    <string name="connect_folder">Połącz z folderem</string>
+    <string name="change_folder">Zmień folder</string>
+    <string name="new_folder">Nowy folder: %1$s</string>
+    <string name="old_folder">Obecny folder: %1$s</string>
+    <string name="checking_notes">Sprawdzanie, które notatki są bezpieczne na Dysku…</string>
+    <string name="changing_folder">Sprawdzanie niedokończonego przesyłania i zmiana połączenia…</string>
+    <string name="no_notes_affected">Na tym telefonie nie ma notatek, więc nic się tu nie zmieni.</string>
+    <string name="confirmed_explanation">Zostaną przeniesione z tego telefonu do kosza aplikacji, gdzie pozostaną przez 30 dni. Pliki na Dysku się nie zmienią.</string>
+    <string name="others_explanation">Ich tekstu nie ma na Dysku lub nie udało się tego sprawdzić. Jedyna kopia może być na tym telefonie.</string>
+    <string name="others_keep">Zachowaj je i prześlij do nowego folderu</string>
+    <string name="others_keep_sign_out">Zachowaj je na tym telefonie</string>
+    <string name="others_trash">Przenieś je do kosza aplikacji na 30 dni</string>
+    <string name="change_unsaved">Nie udało się zapisać tekstu otwartej notatki. Najpierw do niej wróć.</string>
+    <string name="change_unreachable">Dysk Google jest niedostępny, więc nie udało się sprawdzić niedokończonego przesyłania. Nic nie zostało zmienione. Spróbuj ponownie, gdy będzie połączenie.</string>
+    <string name="change_sign_in_title">Najpierw zaloguj się na poprzednie konto</string>
+    <string name="change_sign_in">Przesyłanie zostało przerwane. Aplikacja musi sprawdzić na Dysku, czy nie nadpisało ono zmiany z innego urządzenia. Na razie nic nie zostało zmienione.</string>
+    <string name="skip_check_explanation">Jeśli nie możesz już zalogować się na to konto, możesz kontynuować bez sprawdzania. Notatki na tym telefonie pozostaną nienaruszone, ale jeśli zmiana z innego urządzenia została nadpisana, aplikacja nie będzie mogła jej odzyskać.</string>
+    <string name="skip_check">Kontynuuj bez sprawdzania</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Synchronizacja, %1$d notatka wymaga uwagi</item>
+        <item quantity="few">Synchronizacja, %1$d notatki wymagają uwagi</item>
+        <item quantity="many">Synchronizacja, %1$d notatek wymaga uwagi</item>
+        <item quantity="other">Synchronizacja, %1$d notatki wymaga uwagi</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Z folderu na Dysku zniknęła %1$d notatka. Czy usunięto ją celowo?</item>
+        <item quantity="few">Z folderu na Dysku zniknęły %1$d notatki. Czy usunięto je celowo?</item>
+        <item quantity="many">Z folderu na Dysku zniknęło %1$d notatek. Czy usunięto je celowo?</item>
+        <item quantity="other">Z folderu na Dysku zniknęło %1$d notatki. Czy usunięto je celowo?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Z folderu na Dysku zniknęła %1$d notatka</item>
+        <item quantity="few">Z folderu na Dysku zniknęły %1$d notatki</item>
+        <item quantity="many">Z folderu na Dysku zniknęło %1$d notatek</item>
+        <item quantity="other">Z folderu na Dysku zniknęło %1$d notatki</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">Nie udało się zsynchronizować %1$d notatki. Następna synchronizacja ponowi próbę.</item>
+        <item quantity="few">Nie udało się zsynchronizować %1$d notatek. Następna synchronizacja ponowi próbę.</item>
+        <item quantity="many">Nie udało się zsynchronizować %1$d notatek. Następna synchronizacja ponowi próbę.</item>
+        <item quantity="other">Nie udało się zsynchronizować %1$d notatki. Następna synchronizacja ponowi próbę.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Pozostał %1$d dzień</item>
+        <item quantity="few">Pozostały %1$d dni</item>
+        <item quantity="many">Pozostało %1$d dni</item>
+        <item quantity="other">Pozostało %1$d dnia</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d notatka z tego telefonu zostanie przesłana do tego folderu. Notatki z folderu zostaną pobrane na telefon. Nic nie zostanie usunięte.</item>
+        <item quantity="few">%1$d notatki z tego telefonu zostaną przesłane do tego folderu. Notatki z folderu zostaną pobrane na telefon. Nic nie zostanie usunięte.</item>
+        <item quantity="many">%1$d notatek z tego telefonu zostanie przesłanych do tego folderu. Notatki z folderu zostaną pobrane na telefon. Nic nie zostanie usunięte.</item>
+        <item quantity="other">%1$d notatki z tego telefonu zostanie przesłane do tego folderu. Notatki z folderu zostaną pobrane na telefon. Nic nie zostanie usunięte.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d notatka jest bezpieczna na Dysku</item>
+        <item quantity="few">%1$d notatki są bezpieczne na Dysku</item>
+        <item quantity="many">%1$d notatek jest bezpiecznych na Dysku</item>
+        <item quantity="other">%1$d notatki jest bezpieczne na Dysku</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d notatka może być tylko na tym telefonie</item>
+        <item quantity="few">%1$d notatki mogą być tylko na tym telefonie</item>
+        <item quantity="many">%1$d notatek może być tylko na tym telefonie</item>
+        <item quantity="other">%1$d notatki może być tylko na tym telefonie</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Przypnij u góry</string>
+    <string name="unpin">Odepnij</string>
+    <string name="pinned">Przypięta</string>
+    <string name="share">Udostępnij</string>
+    <string name="share_empty">Nie ma tekstu do udostępnienia</string>
+    <string name="share_too_long">Ta notatka jest zbyt długa, aby Android mógł przekazać ją innej aplikacji</string>
+    <string name="received_empty">Niczego nie zapisano: nie było tekstu</string>
+    <string name="received_not_saved">Nie udało się zapisać udostępnionego tekstu. Być może brakuje wolnego miejsca. Nie zamykaj aplikacji, ciągle ponawia próby.</string>
+    <string name="behaviour">Aplikacja</string>
+    <string name="app_lock">Blokada aplikacji</string>
+    <string name="app_lock_explanation">Przy otwieraniu aplikacja prosi o odcisk palca, skan twarzy lub kod PIN telefonu. Ukrywa to notatki przed osobą, która trzyma Twój odblokowany telefon. Notatki nie są szyfrowane.</string>
+    <string name="open_last">Otwieraj ostatnią notatkę</string>
+    <string name="open_last_explanation">Zaczynaj od notatki, która była otwarta przy wyjściu z aplikacji</string>
+    <string name="language">Język</string>
+    <string name="language_explanation">Otwiera ustawienia telefonu dla tej aplikacji</string>
+    <string name="version">Wersja %1$s</string>
+    <string name="source_code">Kod źródłowy</string>
+    <string name="locked">Twoje notatki są zablokowane</string>
+    <string name="unlock">Odblokuj</string>
+    <string name="unlock_title">Odblokuj swoje notatki</string>
+    <string name="lock_on_title">Włącz blokadę aplikacji</string>
+    <string name="lock_off_title">Wyłącz blokadę aplikacji</string>
+    <string name="message_no_screen_lock">Najpierw ustaw kod PIN, wzór lub hasło w ustawieniach telefonu. Blokada aplikacji z nich korzysta.</string>
+    <string name="message_lock_off">Blokada aplikacji została wyłączona, ponieważ telefon nie ma już blokady ekranu</string>
+    <string name="symbol_row">Pasek symboli nad klawiaturą</string>
+    <string name="symbol_task">Pole wyboru</string>
+    <string name="symbol_list">Element listy</string>
+    <string name="symbol_heading">Nagłówek</string>
+    <string name="symbol_outdent">Zmniejsz wcięcie</string>
+    <string name="symbol_indent">Zwiększ wcięcie</string>
+    <string name="symbol_bold">Pogrubienie</string>
+    <string name="symbol_italic">Kursywa</string>
+    <string name="symbol_code">Kod</string>
+    <string name="symbol_quote">Cytat</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Przekreślenie</string>
+    <string name="full_screen">Pełny ekran</string>
+    <string name="leave_full_screen">Zamknij pełny ekran</string>
+    <string name="copy_as_utf8">Utwórz kopię do edycji</string>
+    <string name="widget_description">Tworzy nową notatkę</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Porównaj</string>
+    <string name="compare_with_other">Porównaj z drugą wersją</string>
+    <string name="compare_from_drive">Z Dysku</string>
+    <string name="compare_from_phone">Z tego telefonu</string>
+    <string name="compare_from_device">Z urządzenia „%1$s”</string>
+    <string name="compare_original">Oryginalna notatka</string>
+    <string name="compare_copy">Kopia z powodu konfliktu</string>
+    <string name="compare_previous">Poprzednia wersja</string>
+    <string name="compare_current">Bieżący tekst</string>
+    <string name="compare_choose">Notatka „%1$s” ma kilka innych wersji. Z którą chcesz ją porównać?</string>
+    <string name="compare_nothing">Nie ma już innej wersji tej notatki. Być może zmieniono jej nazwę, przeniesiono ją lub usunięto.</string>
+    <string name="compare_gone">Notatki „%1$s” już nie ma. Poszukaj jej w koszu.</string>
+    <string name="compare_damaged">Tekst notatki „%1$s” jest uszkodzony na tym telefonie, więc nie można go porównać.</string>
+    <string name="compare_open">Otwórz „%1$s”</string>
+    <string name="compare_same">Teksty są takie same.</string>
+    <string name="compare_same_line_breaks">Teksty są takie same. Pliki różnią się tylko sposobem zapisu końców wierszy: jak w systemie Windows lub jak w innych systemach.</string>
+    <string name="compare_same_mark">Teksty są takie same. Pliki różnią się tylko sposobem zapisu końców wierszy lub niewidocznym znacznikiem na początku.</string>
+    <string name="compare_same_unreadable">To, co można pokazać, jest takie samo, ale pliki się różnią. Co najmniej jeden z nich nie jest w formacie UTF-8.</string>
+    <string name="compare_rough">Te teksty bardzo się różnią, więc niektóre wiersze obecne w obu mogą być pokazane jako zmienione.</string>
+    <string name="compare_not_utf8">To nie UTF-8, niektóre znaki mogą być nieprawidłowe</string>
+    <string name="compare_unsaved">Jeszcze nie zapisano. Do tego czasu muszą pozostać obie wersje.</string>
+    <string name="compare_with_current">Porównaj z bieżącym tekstem</string>
+    <string name="compare_removed_lines">Usunięte wiersze pochodzą z tej wersji:</string>
+    <string name="compare_added_lines">Dodane wiersze pochodzą z tej wersji:</string>
+    <string name="compare_removed_line">Usunięto: %1$s</string>
+    <string name="compare_added_line">Dodano: %1$s</string>
+    <string name="compare_empty_line">pusty wiersz</string>
+    <string name="compare_unfold">Pokaż te wiersze</string>
+    <string name="compare_keep">Zachowaj tę wersję</string>
+    <string name="compare_keep_title">Zachować tylko jedną wersję?</string>
+    <string name="compare_keep_text">Notatka „%1$s” zostanie przeniesiona do kosza, skąd można ją przywrócić przez 30 dni.\n\nNotatka „%2$s” się nie zmieni.</string>
+    <string name="compare_move_to_trash">Przenieś do kosza</string>
+    <string name="compare_changed">Jedna z notatek właśnie się zmieniła, więc niczego nie przeniesiono. Spójrz na porównanie jeszcze raz.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d wiersz jest tylko w tej wersji</item>
+        <item quantity="few">%1$d wiersze są tylko w tej wersji</item>
+        <item quantity="many">%1$d wierszy jest tylko w tej wersji</item>
+        <item quantity="other">%1$d wiersza jest tylko w tej wersji</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d wiersz bez zmian</item>
+        <item quantity="few">%1$d wiersze bez zmian</item>
+        <item quantity="many">%1$d wierszy bez zmian</item>
+        <item quantity="other">%1$d wiersza bez zmian</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Czytaj</string>
+    <string name="edit_note">Edytuj</string>
+    <string name="typeface_serif">Szeryfowa</string>
+    <string name="font">Czcionka</string>
+    <string name="list_font">Czcionka listy notatek</string>
+    <string name="show_sizes">Pokazuj rozmiar pliku</string>
+    <string name="open_links">Linki: podkreślaj i otwieraj dotknięciem</string>
+    <string name="licenses_explanation">Czcionki i biblioteki do tekstu sformatowanego</string>
+    <string name="save">Zapisz</string>
+    <string name="do_not_save">Nie zapisuj</string>
+    <string name="save_question">Zapisać zmiany?</string>
+    <string name="save_question_text">Jeśli nie zapiszesz, do notatki wróci poprzedni tekst. To, co zostało wpisane, przez 30 dni będzie w sekcji „Poprzednie wersje”.</string>
+    <string name="save_question_new">Jeśli nie zapiszesz, nowa notatka zostanie przeniesiona do kosza, gdzie pozostanie przez 30 dni.</string>
+    <string name="message_discarded">Zmiany nie zostały zapisane</string>
+    <string name="reason_discarded">Nie zapisano przy zamykaniu notatki</string>
+    <string name="confirm_changes">Pytaj przed zamknięciem zmienionej notatki</string>
+    <string name="confirm_changes_explanation">Po dotknięciu „Zapisz” pytania nie będzie. Podczas pisania tekst zapisuje się też automatycznie, więc nic nie zginie, jeśli aplikacja się zatrzyma.</string>
+    <string name="separators">Linie między notatkami</string>
+    <string name="sign_in_other_account">Folder z Twoimi notatkami należy do innego konta. Wybierz tamto konto albo najpierw wyloguj się z niego w ustawieniach.</string>
+    <string name="sign_in_not_available">Google nie pozwala na logowanie na tym telefonie lub w tej wersji aplikacji. Potrzebne są Usługi Google Play. Twoje notatki pozostają na telefonie.</string>
+    <string name="message_setting_failed">Nie udało się zapisać ustawienia. Czy pamięć telefonu jest pełna?</string>
+</resources>

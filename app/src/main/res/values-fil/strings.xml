@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Mga Tala</string>
+    <string name="back">Bumalik</string>
+    <string name="cancel">Kanselahin</string>
+    <string name="clear">I-clear</string>
+    <string name="connect">Ikonekta ang Google Drive</string>
+    <string name="connect_short">Ikonekta</string>
+    <string name="choose_folder">Pumili ng folder</string>
+    <string name="decide">Magpasya</string>
+    <string name="delete">I-delete</string>
+    <string name="got_it">OK</string>
+    <string name="more_options">Higit pang opsyon</string>
+    <string name="name">Pangalan</string>
+    <string name="open">Buksan</string>
+    <string name="previous_versions">Mga nakaraang bersyon</string>
+    <string name="rename">Palitan ang pangalan</string>
+    <string name="restore">I-restore</string>
+    <string name="sort_selected">Napili</string>
+    <string name="sign_in">Mag-sign in</string>
+    <string name="sign_out">Mag-sign out</string>
+    <string name="sync">Pag-sync</string>
+    <string name="syncing">Nagsi-sync…</string>
+    <string name="trash">Trash</string>
+    <string name="try_again">Subukan ulit</string>
+    <string name="undo">I-undo</string>
+    <string name="yesterday">Kahapon</string>
+    <string name="last_sync">Huling pag-sync: %1$s</string>
+    <string name="note_text">Text ng tala</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Inilipat sa trash</string>
+    <string name="message_connect_first">Ikonekta ang Google Drive para ma-sync ang mga tala</string>
+    <string name="message_failed">Hindi ito gumana. Walang binago.</string>
+    <string name="message_folder">Nakakonekta sa folder na “%1$s”</string>
+    <string name="message_restored">Na-restore bilang “%1$s”</string>
+    <string name="message_signed_out">Naka-sign out na</string>
+    <string name="message_settings_lost">Nasira ang mga setting at ibinalik ang mga ito sa default. Nawala ang mga pin, pero hindi naapektuhan ang mga tala.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Conflict: bersyon sa Drive</string>
+    <string name="state_conflict_phone">Conflict: bersyon sa telepono</string>
+    <string name="state_damaged">Sira sa teleponong ito</string>
+    <string name="state_not_in_drive">Wala sa Drive</string>
+    <string name="state_only_on_phone">Nasa teleponong ito lang</string>
+    <string name="state_recovered">Na-recover na text</string>
+    <string name="state_removal_approved">Aalisin sa susunod na pag-sync</string>
+    <string name="state_removal_asked">Inalis sa Drive?</string>
+    <string name="state_synced">Naka-sync</string>
+    <string name="state_waiting">Naghihintay na ma-upload</string>
+
+    <!-- Note list -->
+    <string name="notes">Mga Tala</string>
+    <string name="new_note">Bagong tala</string>
+    <string name="new_note_name">Bagong tala.md</string>
+    <string name="no_notes">Wala pang tala. I-tap ang + para isulat ang una.</string>
+    <string name="date">Petsa</string>
+    <string name="sorted">Pagkakaayos: %1$s</string>
+    <string name="sort_newest">Pinakabago muna</string>
+    <string name="sort_oldest">Pinakaluma muna</string>
+    <string name="sort_a_z">Pangalan, A hanggang Z</string>
+    <string name="sort_z_a">Pangalan, Z hanggang A</string>
+    <string name="search">Maghanap</string>
+    <string name="search_hint">Maghanap sa mga pangalan at text</string>
+    <string name="close_search">Isara ang paghahanap</string>
+    <string name="nothing_found">Walang nakita para sa “%1$s”</string>
+    <string name="banner_unsaved">Hindi ma-save ang text ng “%1$s”. Huwag isara ang app; patuloy itong sumusubok.</string>
+    <string name="banner_sign_in">Huminto ang pag-sync: hinihiling ng Google na mag-sign in ka ulit. Ligtas sa teleponong ito ang iyong mga tala.</string>
+    <string name="banner_not_connected">Nasa teleponong ito lang ang iyong mga tala. Ikonekta ang Google Drive para ma-sync ang mga ito.</string>
+    <string name="banner_no_folder">Piliin ang folder sa Google Drive kung nasaan ang iyong mga tala.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Hindi naka-save</string>
+    <string name="editor_saving">Sine-save…</string>
+    <string name="editor_waiting">Naka-save sa telepono, naghihintay na ma-upload</string>
+    <string name="save_failed">Hindi ma-save ang text sa telepono. Posibleng wala nang bakanteng espasyo. Narito pa rin ang text at patuloy na sumusubok ang app. Huwag isara ang app.</string>
+    <string name="notice_conflict_copy">Nagbago ang talang ito sa Drive habang nagta-type ka. Nasa hiwalay na kopyang ito na ngayon ang iyong text. Nasa orihinal na tala ang bersyong mula sa Drive.</string>
+    <string name="notice_new_note">Inalis ang orihinal na tala habang nagta-type ka. Na-save ang iyong text bilang bagong tala na “%1$s”.</string>
+    <string name="notice_removed">Inalis ang talang ito at nasa trash na. Kung babaguhin mo ang text, magiging bagong tala ito.</string>
+    <string name="mark_conflict_phone">Binago ang tala sa teleponong ito at sa Drive. Nasa kopyang ito ang bersyong mula sa teleponong ito; nasa orihinal na tala ang bersyong mula sa Drive. Parehong pinanatili ang mga ito.</string>
+    <string name="mark_conflict_drive">Binago ang tala sa teleponong ito at sa Drive. Ito ang bersyong mula sa Drive; nasa hiwalay na kopya ang bersyong mula sa teleponong ito. Parehong pinanatili ang mga ito.</string>
+    <string name="mark_recovered">Isinulat ang text na ito sa ibang device at na-overwrite ito ng isang pag-upload. Na-save ito ng app bilang hiwalay na tala.</string>
+    <string name="mark_recovered_several">Posibleng may mga text mula sa ibang device na na-overwrite ng isang pag-upload. Makikita ang mga ito sa mga nakaraang bersyon ng talang ito sa loob ng 30 araw.</string>
+    <string name="mark_removal_asked">Maraming tala ang sabay-sabay na nawala sa folder sa Drive, at isa ito sa mga iyon.</string>
+    <string name="read_only_not_utf8">Hindi UTF-8 ang file na ito, kaya mababasa lang ito rito. Posibleng mali ang ilang character. Puwedeng i-edit ang isang kopya sa UTF-8, at hindi magbabago ang file na ito.</string>
+    <string name="read_only_too_large">Mas malaki sa 2 MB ang file na ito, kaya mababasa lang ito rito.</string>
+    <string name="damaged_explanation">Sira ang text ng talang ito sa teleponong ito. Kung nasa Drive ang tala, ida-download ito ulit sa susunod na pag-sync. Tingnan din ang mga nakaraang bersyon.</string>
+    <string name="note_missing">Wala na ang talang ito. Tingnan sa trash.</string>
+    <string name="redo">I-redo</string>
+    <string name="find_in_note">Maghanap sa tala</string>
+    <string name="find_position">%1$d sa %2$d</string>
+    <string name="find_previous">Nakaraang tugma</string>
+    <string name="find_next">Susunod na tugma</string>
+    <string name="line_numbers">Mga numero ng linya</string>
+    <string name="current_line">I-highlight ang kasalukuyang linya</string>
+    <string name="highlight">I-highlight ang Markdown</string>
+    <string name="auto_indent">I-indent ang bagong linya gaya ng nauna</string>
+    <string name="auto_capitals">Simulan ang pangungusap sa malaking titik</string>
+    <string name="suggestions">Magmungkahi at magtama ng mga salita</string>
+    <string name="line_spacing">Espasyo ng linya</string>
+    <string name="line_spacing_tight">Masikip</string>
+    <string name="line_spacing_normal">Normal</string>
+    <string name="line_spacing_wide">Maluwag</string>
+
+    <!-- Sync -->
+    <string name="sync_now">I-sync ngayon</string>
+    <string name="never_synced">Hindi pa nasi-sync</string>
+    <string name="last_success">Huling matagumpay na pag-sync: %1$s</string>
+    <string name="needs_attention">Kailangan ng pansin</string>
+    <string name="activity">Aktibidad</string>
+    <string name="no_activity">Wala pang nangyayari.</string>
+    <string name="result_finished">Natapos nang walang problema</string>
+    <string name="result_no_folder">Walang nakakonektang folder sa Google Drive. Nasa teleponong ito lang ang mga tala.</string>
+    <string name="result_already_running">May iba pang pag-sync na tumatakbo noon.</string>
+    <string name="result_cancelled">Naantala ang pag-sync. Itutuloy ito ng susunod na pag-sync.</string>
+    <string name="result_folder_unavailable">Hindi available ang folder sa Drive o nasa trash ito roon. Walang talang binago dahil dito.</string>
+    <string name="result_sign_in_needed">Hinihiling ng Google na mag-sign in ka ulit. Hanggang hindi ka nagsa-sign in, mananatili sa telepono ang mga pagbabago.</string>
+    <string name="result_drive_error">Hindi maabot ang Google Drive o tinanggihan nito ang kahilingan. Mananatili sa telepono ang mga pagbabago at ipapadala ang mga ito sa ibang pagkakataon.</string>
+    <string name="database_unreadable">Hindi mabasa ang mga tala sa teleponong ito. Walang binago o dinelete ang app. Isara ang app at buksan ito ulit. Kung nag-install ka ng mas lumang bersyon, i-install ulit ang mas bagong bersyon.</string>
+    <string name="result_storage_error">Hindi ma-store ng telepono ang mga tala. Tingnan ang bakanteng espasyo.</string>
+    <string name="not_in_drive_explanation">Permanenteng na-delete ang file, o nawalan ng access dito ang app. Nasa teleponong ito pa rin ang tala.</string>
+    <string name="delete_from_phone">I-delete sa telepono</string>
+    <string name="upload_again">I-upload ulit sa Drive</string>
+    <string name="removals_explanation">Nasa teleponong ito pa rin ang mga ito. Sinadya bang alisin ang mga ito?</string>
+    <string name="remove_from_phone">Oo, ilipat sa trash</string>
+    <string name="keep_and_upload">Hindi, i-upload ulit</string>
+    <string name="event_uploaded">Na-upload</string>
+    <string name="event_downloaded">Na-download</string>
+    <string name="event_created">Ginawa sa Drive</string>
+    <string name="event_trashed">Inilipat sa trash sa Drive</string>
+    <string name="event_removed">Inilipat sa trash sa teleponong ito</string>
+    <string name="event_deletion_cancelled">Kinansela ang pag-delete, binago ang tala sa Drive</string>
+    <string name="event_conflict">May conflict, pinanatili ang dalawang bersyon</string>
+    <string name="event_recovered">Na-recover ang na-overwrite na text</string>
+    <string name="event_renamed">Pinalitan ang pangalan sa Drive</string>
+    <string name="event_name_replaced">Pinalitan ang pangalan sa telepono at sa Drive, pinanatili ang pangalang mula sa Drive</string>
+    <string name="event_previous_name">Pangalan sa telepono: %1$s</string>
+    <string name="event_not_in_drive">Hindi nakita sa Drive</string>
+    <string name="event_history_unavailable">Hindi matingnan kung may na-overwrite na pag-edit</string>
+    <string name="event_failed">Hindi na-sync</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Mananatili ang mga tala sa trash na ito nang 30 araw.</string>
+    <string name="trash_empty">Walang laman ang trash. Mananatili rito ang mga na-delete na tala nang 30 araw.</string>
+    <string name="versions_hint">Mananatili rito nang 30 araw ang mga text na pinalitan ng pag-sync at ang mga pagbabagong hindi mo na-save. Gagawa ng bagong tala ang pag-restore.</string>
+    <string name="versions_empty">Walang nakaraang bersyon. Mananatili rito nang 30 araw ang mga text na pinalitan ng pag-sync at ang mga pagbabagong hindi mo na-save.</string>
+    <string name="reason_deleted_on_phone">Na-delete sa teleponong ito</string>
+    <string name="reason_removed_in_drive">Na-delete o inilipat sa Drive</string>
+    <string name="reason_folder_changed">Binago ang folder sa Drive o ang account</string>
+    <string name="reason_previous_version">Pinalitan ng bersyong mula sa Drive</string>
+    <string name="reason_overwritten">Na-overwrite sa Drive ng isang pag-upload</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Tingnan ang text</string>
+    <string name="saved_damaged">Sira ang text na ito sa telepono at hindi ito maipapakita.</string>
+    <string name="saved_missing">Wala na sa trash ang entry na ito.</string>
+
+    <!-- Settings -->
+    <string name="settings">Mga Setting</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Kung wala ito, mananatili lang sa teleponong ito ang mga tala</string>
+    <string name="account">Account</string>
+    <string name="folder">Folder</string>
+    <string name="no_folder">Hindi pa napipili</string>
+    <string name="sign_out_explanation">Ipapakita muna ng app kung ano ang mangyayari sa mga tala</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Gaya ng sa system</string>
+    <string name="theme_light">Maliwanag</string>
+    <string name="theme_dark">Madilim</string>
+    <string name="typeface_monospace">Monospace ng system</string>
+    <string name="typeface_sans">Sans serif</string>
+    <string name="wrap_lines">I-wrap ang mahahabang linya</string>
+    <string name="font_size">Laki ng font</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Diligan ang mga halaman</string>
+    <string name="lists">Mga listahan</string>
+    <string name="density_comfortable">Maluwag</string>
+    <string name="density_compact">Compact, mas maraming tala sa screen</string>
+    <string name="show_previews">Ipakita ang simula ng text</string>
+    <string name="about">Tungkol dito</string>
+    <string name="licenses">Mga Lisensya</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Itinatabi ng app ang iyong mga tala bilang mga ordinaryong .md at .txt file sa isang folder sa Google Drive na pipiliin mo.</string>
+    <string name="sign_in_privacy">Hihingi ang Google ng access sa Google Drive. Sa pagitan lang ng teleponong ito at ng Google Drive ipinapadala ang mga tala.</string>
+    <string name="sign_in_google">Mag-sign in gamit ang Google</string>
+    <string name="sign_in_refused">Hindi ibinigay ang access. Kung wala ito, hindi gagana ang pag-sync.</string>
+    <string name="drive_unreachable">Hindi maabot ang Google Drive. Tingnan ang koneksyon.</string>
+    <string name="my_drive">Aking Drive</string>
+    <string name="folder_explanation">Buksan ang folder kung nasaan ang iyong mga tala. Sini-sync ang mga .md at .txt file nito; hindi sini-sync ang mga subfolder.</string>
+    <string name="no_subfolders">Walang subfolder dito</string>
+    <string name="use_this_folder">Gamitin ang folder na ito</string>
+    <string name="connect_folder">Ikonekta ang folder</string>
+    <string name="change_folder">Palitan ang folder</string>
+    <string name="new_folder">Bagong folder: %1$s</string>
+    <string name="old_folder">Kasalukuyang folder: %1$s</string>
+    <string name="checking_notes">Tinitingnan kung aling mga tala ang ligtas na nasa Drive…</string>
+    <string name="changing_folder">Tinitingnan ang mga hindi natapos na pag-upload at pinapalitan ang koneksyon…</string>
+    <string name="no_notes_affected">Walang tala sa teleponong ito, kaya walang magbabago rito.</string>
+    <string name="confirmed_explanation">Ililipat ang mga ito mula sa teleponong ito papunta sa trash ng app, kung saan mananatili ang mga ito nang 30 araw. Hindi gagalawin ang mga file sa Drive.</string>
+    <string name="others_explanation">Wala sa Drive ang text ng mga ito, o hindi iyon natingnan. Posibleng nasa teleponong ito ang nag-iisang kopya.</string>
+    <string name="others_keep">Panatilihin at i-upload sa bagong folder</string>
+    <string name="others_keep_sign_out">Panatilihin sa teleponong ito</string>
+    <string name="others_trash">Ilipat sa trash ng app nang 30 araw</string>
+    <string name="change_unsaved">Hindi ma-save ang text ng isang nakabukas na tala. Bumalik muna sa talang iyon.</string>
+    <string name="change_unreachable">Hindi maabot ang Google Drive para tingnan ang isang hindi natapos na pag-upload. Walang binago. Subukan ulit kapag may koneksyon.</string>
+    <string name="change_sign_in_title">Mag-sign in muna sa dating account</string>
+    <string name="change_sign_in">May naantalang pag-upload. Dapat tingnan ng app sa Drive kung may na-overwrite itong pag-edit mula sa ibang device. Wala pang binabago.</string>
+    <string name="skip_check_explanation">Kung hindi ka na makakapag-sign in sa account na iyon, puwede kang magpatuloy nang hindi ito tinitingnan. Hindi maaapektuhan ang iyong mga tala sa teleponong ito, pero kung may na-overwrite na pag-edit mula sa ibang device, hindi na iyon mare-recover ng app.</string>
+    <string name="skip_check">Magpatuloy nang hindi tinitingnan</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Pag-sync, %1$d tala ang nangangailangan ng pansin</item>
+        <item quantity="other">Pag-sync, %1$d na tala ang nangangailangan ng pansin</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d tala ang nawala sa folder sa Drive. Sinadya ba ang pag-alis?</item>
+        <item quantity="other">%1$d na tala ang nawala sa folder sa Drive. Sinadya ba ang pag-alis?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d tala ang nawala sa folder sa Drive</item>
+        <item quantity="other">%1$d na tala ang nawala sa folder sa Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d tala ang hindi na-sync. Susubukan ulit sa susunod na pag-sync.</item>
+        <item quantity="other">%1$d na tala ang hindi na-sync. Susubukan ulit sa susunod na pag-sync.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d araw na lang</item>
+        <item quantity="other">%1$d na araw na lang</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d tala mula sa teleponong ito ang ia-upload sa folder na ito. Ida-download ang mga tala mula sa folder. Walang ide-delete.</item>
+        <item quantity="other">%1$d na tala mula sa teleponong ito ang ia-upload sa folder na ito. Ida-download ang mga tala mula sa folder. Walang ide-delete.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d tala ang ligtas na nasa Drive</item>
+        <item quantity="other">%1$d na tala ang ligtas na nasa Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d tala ang posibleng nasa teleponong ito lang</item>
+        <item quantity="other">%1$d na tala ang posibleng nasa teleponong ito lang</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">I-pin sa itaas</string>
+    <string name="unpin">I-unpin</string>
+    <string name="pinned">Naka-pin</string>
+    <string name="share">Ibahagi</string>
+    <string name="share_empty">Walang text na maibabahagi</string>
+    <string name="share_too_long">Masyadong mahaba ang talang ito para maipasa ng Android sa ibang app</string>
+    <string name="received_empty">Walang na-save: wala itong text</string>
+    <string name="received_not_saved">Hindi ma-save ang ibinahaging text. Posibleng wala nang bakanteng espasyo. Huwag isara ang app; patuloy itong sumusubok.</string>
+    <string name="behaviour">App</string>
+    <string name="app_lock">Lock ng app</string>
+    <string name="app_lock_explanation">Hinihingi ang fingerprint, mukha, o PIN ng telepono kapag binuksan mo ang app. Itinatago nito ang mga tala mula sa taong may hawak ng iyong naka-unlock na telepono. Hindi nito ine-encrypt ang mga tala.</string>
+    <string name="open_last">Buksan ang huling tala</string>
+    <string name="open_last_explanation">Magsimula sa talang nakabukas noong umalis ka sa app</string>
+    <string name="language">Wika</string>
+    <string name="language_explanation">Binubuksan ang mga setting ng telepono para sa app na ito</string>
+    <string name="version">Bersyon %1$s</string>
+    <string name="source_code">Source code</string>
+    <string name="locked">Naka-lock ang iyong mga tala</string>
+    <string name="unlock">I-unlock</string>
+    <string name="unlock_title">I-unlock ang iyong mga tala</string>
+    <string name="lock_on_title">I-on ang lock ng app</string>
+    <string name="lock_off_title">I-off ang lock ng app</string>
+    <string name="message_no_screen_lock">Magtakda muna ng PIN, pattern, o password sa mga setting ng telepono. Ginagamit ito ng lock ng app.</string>
+    <string name="message_lock_off">Naka-off na ang lock ng app dahil wala nang lock ng screen ang telepono</string>
+    <string name="symbol_row">Hanay ng mga simbolo sa itaas ng keyboard</string>
+    <string name="symbol_task">Checkbox</string>
+    <string name="symbol_list">Item sa listahan</string>
+    <string name="symbol_heading">Heading</string>
+    <string name="symbol_outdent">Bawasan ang indent</string>
+    <string name="symbol_indent">Dagdagan ang indent</string>
+    <string name="symbol_bold">Bold</string>
+    <string name="symbol_italic">Italic</string>
+    <string name="symbol_code">Code</string>
+    <string name="symbol_quote">Quote</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Strikethrough</string>
+    <string name="full_screen">Full screen</string>
+    <string name="leave_full_screen">Umalis sa full screen</string>
+    <string name="copy_as_utf8">Gumawa ng nae-edit na kopya</string>
+    <string name="widget_description">Nagsisimula ng bagong tala</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Ihambing</string>
+    <string name="compare_with_other">Ihambing sa ibang bersyon</string>
+    <string name="compare_from_drive">Mula sa Drive</string>
+    <string name="compare_from_phone">Mula sa teleponong ito</string>
+    <string name="compare_from_device">Mula sa “%1$s”</string>
+    <string name="compare_original">Orihinal na tala</string>
+    <string name="compare_copy">Kopya dahil sa conflict</string>
+    <string name="compare_previous">Nakaraang bersyon</string>
+    <string name="compare_current">Kasalukuyang text</string>
+    <string name="compare_choose">May ilang iba pang bersyon ang “%1$s”. Saan mo ito gustong ihambing?</string>
+    <string name="compare_nothing">Wala nang ibang bersyon ang talang ito. Posibleng pinalitan ang pangalan nito, inilipat ito, o na-delete ito.</string>
+    <string name="compare_gone">Wala na ang “%1$s”. Tingnan sa trash.</string>
+    <string name="compare_damaged">Sira ang text ng “%1$s” sa teleponong ito, kaya hindi ito maihahambing.</string>
+    <string name="compare_open">Buksan ang “%1$s”</string>
+    <string name="compare_same">Magkapareho ang mga text.</string>
+    <string name="compare_same_line_breaks">Magkapareho ang mga text. Magkaiba lang ang mga file sa kung paano naka-store ang mga line break, gaya ng sa Windows o gaya ng sa ibang system.</string>
+    <string name="compare_same_mark">Magkapareho ang mga text. Magkaiba lang ang mga file sa kung paano naka-store ang mga line break o sa isang hindi nakikitang marka sa simula.</string>
+    <string name="compare_same_unreadable">Magkapareho ang maipapakita, pero hindi magkapareho ang mga file. Hindi UTF-8 ang kahit isa man lang sa mga ito.</string>
+    <string name="compare_rough">Ibang-iba ang mga text na ito sa isa’t isa, kaya posibleng ipakitang nabago ang ilang linyang nasa parehong text.</string>
+    <string name="compare_not_utf8">Hindi UTF-8, posibleng mali ang ilang character</string>
+    <string name="compare_unsaved">Hindi pa naka-save. Hanggang hindi ito nase-save, dapat manatili ang dalawang bersyon.</string>
+    <string name="compare_with_current">Ihambing sa kasalukuyang text</string>
+    <string name="compare_removed_lines">Nasa bersyong ito ang mga linyang minarkahang inalis:</string>
+    <string name="compare_added_lines">Nasa bersyong ito ang mga linyang minarkahang idinagdag:</string>
+    <string name="compare_removed_line">Inalis: %1$s</string>
+    <string name="compare_added_line">Idinagdag: %1$s</string>
+    <string name="compare_empty_line">blangkong linya</string>
+    <string name="compare_unfold">Ipakita ang mga linyang ito</string>
+    <string name="compare_keep">Panatilihin ang bersyong ito</string>
+    <string name="compare_keep_title">Isang bersyon lang ang panatilihin?</string>
+    <string name="compare_keep_text">Ililipat ang “%1$s” sa trash, kung saan mo ito puwedeng i-restore sa loob ng 30 araw.\n\nHindi magbabago ang “%2$s”.</string>
+    <string name="compare_move_to_trash">Ilipat sa trash</string>
+    <string name="compare_changed">Kakabago lang ng isa sa mga tala, kaya walang inilipat. Tingnan ulit ang paghahambing.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d linya ang nasa bersyong ito lang</item>
+        <item quantity="other">%1$d na linya ang nasa bersyong ito lang</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d linyang hindi nabago</item>
+        <item quantity="other">%1$d na linyang hindi nabago</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Basahin</string>
+    <string name="edit_note">I-edit</string>
+    <string name="typeface_serif">Serif</string>
+    <string name="font">Font</string>
+    <string name="list_font">Font ng listahan ng mga tala</string>
+    <string name="show_sizes">Ipakita ang laki ng file</string>
+    <string name="open_links">Mga link: salungguhitan at buksan sa isang tap</string>
+    <string name="licenses_explanation">Ang mga font at library para sa naka-format na text</string>
+    <string name="save">I-save</string>
+    <string name="do_not_save">Huwag i-save</string>
+    <string name="save_question">I-save ang mga pagbabago?</string>
+    <string name="save_question_text">Kung hindi mo ise-save, babalik ang tala sa dati nitong text. Mananatili nang 30 araw sa “Mga nakaraang bersyon” ang na-type mo.</string>
+    <string name="save_question_new">Kung hindi mo ise-save, ililipat sa trash ang bagong tala, kung saan mananatili ito nang 30 araw.</string>
+    <string name="message_discarded">Hindi na-save ang mga pagbabago</string>
+    <string name="reason_discarded">Hindi na-save noong isinara ang tala</string>
+    <string name="confirm_changes">Magtanong bago isara ang binagong tala</string>
+    <string name="confirm_changes_explanation">Hindi magtatanong pagkatapos i-tap ang “I-save”. Kusa ring nase-save ang text habang nagta-type ka, kaya walang mawawala kung hihinto ang app.</string>
+    <string name="separators">Mga linya sa pagitan ng mga tala</string>
+    <string name="sign_in_other_account">Hindi ito ang account na may-ari ng folder ng iyong mga tala. Piliin ang account na iyon, o mag-sign out muna sa mga setting.</string>
+    <string name="sign_in_not_available">Hindi pinapayagan ng Google ang pag-sign in sa teleponong ito o para sa bersyong ito ng app. Kailangan nito ang mga serbisyo ng Google Play. Mananatili sa telepono ang iyong mga tala.</string>
+    <string name="message_setting_failed">Hindi ma-store ang setting. Puno na ba ang storage ng telepono?</string>
+</resources>
