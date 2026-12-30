@@ -144,7 +144,7 @@ The scripts did not check saves from the owner's own editor.
 
 The choice of the folder can also create one, in the folder that is shown or in My Drive itself. The new folder is then opened, but only "Use this folder" connects it.
 
-- **Never two folders.** Like a new note (6.6), a folder gets its ID in advance. The account, the parent folder, the ID and the name are saved before the request. After a lost answer or a restart, the next attempt in the same place uses the same ID, for which Drive makes one folder at most: a 409 means that it is there. If the user has changed the name in the meantime, the folder that was made is offered first.
+- **Never two folders.** Like a new note (6.6), a folder gets its ID in advance. The account, the parent folder, the ID and the name are saved before the request. After a lost answer or a restart, the next attempt in the same place uses the same ID, for which Drive makes one folder at most: a 409 means that it was made. If it is in the trash or in another place now, a new one is made. If the user has changed the name in the meantime, the folder that was made is offered first.
 - **Same name.** Drive would allow it. The app looks at the list right before the creation and offers to open the existing folder. Upper and lower case count as the same, as on Windows.
 - **Names** are cleaned like the names of notes, because Google Drive puts the folder on the computer as well.
 - **My Drive** is asked for its real ID, which is then used as the parent.
@@ -344,7 +344,7 @@ A widget does not start a sync by itself and does not wake the phone. It changes
 
 ### 6.8. Changing the folder or account
 
-Changing the folder or account is **never** treated as deleting notes. Notes always leave the phone through the app trash. The old link is closed. Before removing anything, the app checks each file in Drive: the old folder may no longer exist, and the phone may hold the last copy. Notes whose current text is confirmed in Drive are removed from the phone after confirmation. All other notes, including those whose file cannot be checked, are treated as not uploaded: they stay, and the app asks what to do with them. A sync may bring more notes of the old folder while the user reads the question. They are checked in the same way when the folder is changed, so that they do not end up in the new folder.
+Changing the folder or account is **never** treated as deleting notes. Notes always leave the phone through the app trash. The old link is closed. Before removing anything, the app checks each file in Drive: the old folder may no longer exist, and the phone may hold the last copy. The old folder itself is looked at before and after the files, because files of a folder that has just gone to the trash still look as if they were there. Notes whose current text is confirmed in Drive are removed from the phone after confirmation. All other notes, including those whose file cannot be checked, are treated as not uploaded: they stay, and the app asks what to do with them. A sync may bring more notes of the old folder while the user reads the question. They are checked in the same way when the folder is changed, so that they do not end up in the new folder.
 
 An unfinished upload is checked first (6.6), because after the change nothing would look for an edit it overwrote. If the check is impossible, for example without a connection, the folder is not changed. If the user cannot sign in to the old account any more, the app explains this and lets them continue without the check.
 

@@ -232,17 +232,23 @@ class Phone:
         self.start(f"-n {LAUNCHER}/.HomeActivity")
 
     def rotate(self, landscape):
-        """Android 8 sometimes misses the change of the setting, so it is changed again."""
+        """On GitHub, Android sometimes takes the setting and does not turn the screen, so there is a second way."""
         def is_turned(nodes):
             return nodes and (nodes[0].right > nodes[0].bottom) == landscape
 
-        for _ in range(2):
-            self.shell(f"settings put system user_rotation {int(landscape)}")
-            try:
-                return self.wait("the other orientation", is_turned, patience=10)
-            except Failure:
-                self.shell(f"settings put system user_rotation {int(not landscape)}")
-        self.shell(f"settings put system user_rotation {int(landscape)}")
+        def by_setting(turned):
+            self.shell("settings put system accelerometer_rotation 0")
+            self.shell(f"settings put system user_rotation {int(turned)}")
+
+        by_setting(landscape)
+        try:
+            return self.wait("the other orientation", is_turned, patience=10)
+        except Failure:
+            print("       Android did not turn the screen:", self.shell("dumpsys window displays | grep -i rotation", check=False))
+        by_setting(not landscape)
+        self.adb.sleep(3)   # otherwise Android sees no change
+        by_setting(landscape)
+        self.shell(f"wm {'user-rotation' if self.api >= 30 else 'set-user-rotation'} lock {int(landscape)}", check=False)
         self.wait("the other orientation", is_turned)
 
     def set_language(self, tag):
