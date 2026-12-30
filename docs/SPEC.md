@@ -1,6 +1,6 @@
 # Android notes with Google Drive sync: specification
 
-Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. Stages 1 and 2 were finished on the same day, and so was the first complete version of the app (stage 3). The functions planned for version 2 followed on 2026-12-30 as version 0.2.0. Version 0.3.0 is the first one meant for the public, as an APK on GitHub.
+Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. Stages 1 and 2 were finished on the same day, and so was the first complete version of the app (stage 3). The functions planned for version 2 followed on 2026-12-30 as version 0.2.0. Version 0.3.2 is the first one for the public, as an APK on GitHub.
 `notes-android` is the working name of the repository, not the name of the app.
 
 ## 1. Goal
@@ -40,7 +40,6 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - font size and typeface of the note text: system monospace (default), JetBrains Mono or sans serif;
 - long lines are wrapped or scroll sideways;
 - optional line numbers and highlight of the current line in the editor;
-- the editor shows headings, emphasis, code, lists and quotes of `.md` files, which can be switched off. The marks stay visible, the letters keep their size, and nothing of it gets into the file, the clipboard or the undo history;
 - line spacing, automatic indentation of new lines, and switches for automatic capitals and for the keyboard's word suggestions and corrections. Some keyboards show suggestions even when they are switched off, but do not correct words then;
 - optionally, the app opens the note that was open last;
 - pulling the list down starts a sync;
@@ -62,7 +61,7 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 **Added in 0.3:**
 - a save button and Ctrl+S, and a question before a changed note is closed. It is on by default and can be switched off, see section 7;
 - a tap on a link in the editor opens it, unless the keyboard is open or text is selected. Links are underlined. The option can be switched off, also for the formatted view. The same kinds of links can be opened as there;
-- light highlighting of Markdown in `.md` notes while typing: headings, emphasis, code, lists, quotes. It is only drawn and never gets into the text or the clipboard;
+- light highlighting of Markdown in `.md` notes while typing: headings, emphasis, code, lists, quotes. It can be switched off. The marks stay visible, the letters keep their size, and nothing of it gets into the file, the clipboard or the undo history;
 - 20 more fonts, 17 of them monospaced, all with Russian and Ukrainian letters. Ligatures are off, so that every character stays visible;
 - a font for the note list, separate from the one for the text, and optional lines between the notes;
 - the size of the file, which can be switched off, and the full date and time of the last change in the list. A note that is synced, waits for the upload or is only on the phone has just an icon; other states are also written out.
@@ -138,7 +137,7 @@ The scripts did not check saves from the owner's own editor.
 - **E1:** a separate External project in Testing mode. Authorization expires after 7 days there, which does not matter for a test.
 - **E2:** the project of the personal version. Personal mode allows the `drive` scope with a Desktop client.
 - **Personal build:** the project of E2 in Personal mode. Only the owner's account can sign in.
-- **Public build:** an External project with the status "In production" that Google has not verified. Users see a warning at sign-in, and at most 100 people can connect Drive over the lifetime of the project. On 2026-12-30 the project did not exist yet, and the sign-in of this build had not been tried. [Setup](google-cloud-setup.md).
+- **Public build:** an External project with the status "In production" that Google has not verified. Users see a warning at sign-in, and at most 100 people can connect Drive over the lifetime of the project. It was created on 2026-12-30, and no verification was requested. [Record](google-cloud-setup.md).
 - **Google Play:** postponed. It needs the verification. A Personal project cannot be converted later.
 
 Google accepts an app ID with a signing key in one project only, and both builds are signed with the same key. They therefore have different app IDs:
@@ -344,7 +343,7 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 
 ## 8. Privacy
 
-Data moves only between the phone and Google Drive. There is no server of our own, no analytics and no advertising. A tap on a link hands its address to the browser or the e-mail app. The [privacy policy](../PRIVACY.md) says this for users. Texts, note names and tokens are never written to the system log.
+Data moves only between the phone and Google Drive. There is no server of our own, no analytics and no advertising. A tap on a link hands its address to the browser or the e-mail app. The [privacy policy](https://artemiuss.github.io/notes-android/privacy.html) says this for users. Texts, note names and tokens are never written to the system log.
 
 ## 9. Testing
 
