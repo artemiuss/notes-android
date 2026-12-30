@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Muistiinpanot</string>
+    <string name="back">Takaisin</string>
+    <string name="cancel">Peru</string>
+    <string name="clear">Tyhjennä</string>
+    <string name="connect">Yhdistä Google Drive</string>
+    <string name="connect_short">Yhdistä</string>
+    <string name="choose_folder">Valitse kansio</string>
+    <string name="decide">Päätä</string>
+    <string name="delete">Poista</string>
+    <string name="got_it">Selvä</string>
+    <string name="more_options">Lisää asetuksia</string>
+    <string name="name">Nimi</string>
+    <string name="open">Avaa</string>
+    <string name="previous_versions">Aiemmat versiot</string>
+    <string name="rename">Nimeä uudelleen</string>
+    <string name="restore">Palauta</string>
+    <string name="sort_selected">Valittu</string>
+    <string name="sign_in">Kirjaudu sisään</string>
+    <string name="sign_out">Kirjaudu ulos</string>
+    <string name="sync">Synkronointi</string>
+    <string name="syncing">Synkronoidaan…</string>
+    <string name="trash">Roskakori</string>
+    <string name="try_again">Yritä uudelleen</string>
+    <string name="undo">Kumoa</string>
+    <string name="yesterday">Eilen</string>
+    <string name="last_sync">Synkronointi: %1$s</string>
+    <string name="note_text">Muistiinpanon teksti</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Siirretty roskakoriin</string>
+    <string name="message_connect_first">Yhdistä Google Drive, jotta muistiinpanot voidaan synkronoida</string>
+    <string name="message_failed">Se ei onnistunut. Mitään ei muutettu.</string>
+    <string name="message_folder">Yhdistetty kansio: ”%1$s”</string>
+    <string name="message_restored">Palautettu nimellä ”%1$s”</string>
+    <string name="message_signed_out">Olet kirjautunut ulos</string>
+    <string name="message_settings_lost">Asetukset olivat vioittuneet, ja oletukset on palautettu. Kiinnitykset ovat kadonneet, mutta muistiinpanoihin tämä ei vaikuta.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Ristiriita: Driven versio</string>
+    <string name="state_conflict_phone">Ristiriita: puhelimen versio</string>
+    <string name="state_damaged">Vioittunut tässä puhelimessa</string>
+    <string name="state_not_in_drive">Ei Drivessa</string>
+    <string name="state_only_on_phone">Vain tässä puhelimessa</string>
+    <string name="state_recovered">Pelastettu teksti</string>
+    <string name="state_removal_approved">Poistetaan seuraavassa synkronoinnissa</string>
+    <string name="state_removal_asked">Poistettu Drivesta?</string>
+    <string name="state_synced">Synkronoitu</string>
+    <string name="state_waiting">Odottaa lähetystä</string>
+
+    <!-- Note list -->
+    <string name="notes">Muistiinpanot</string>
+    <string name="new_note">Uusi muistiinpano</string>
+    <string name="new_note_name">Uusi muistiinpano.md</string>
+    <string name="no_notes">Ei vielä muistiinpanoja. Kirjoita ensimmäinen napauttamalla +.</string>
+    <string name="date">Päivämäärä</string>
+    <string name="sorted">Järjestys: %1$s</string>
+    <string name="sort_newest">Uusin ensin</string>
+    <string name="sort_oldest">Vanhin ensin</string>
+    <string name="sort_a_z">Nimi, A–Ö</string>
+    <string name="sort_z_a">Nimi, Ö–A</string>
+    <string name="search">Haku</string>
+    <string name="search_hint">Hae nimistä ja teksteistä</string>
+    <string name="close_search">Sulje haku</string>
+    <string name="nothing_found">Ei tuloksia haulla ”%1$s”</string>
+    <string name="banner_unsaved">Muistiinpanon ”%1$s” tekstiä ei voitu tallentaa. Älä sulje sovellusta, se yrittää edelleen.</string>
+    <string name="banner_sign_in">Synkronointi on pysähtynyt: Google pyytää sinua kirjautumaan uudelleen. Muistiinpanosi ovat turvassa tässä puhelimessa.</string>
+    <string name="banner_not_connected">Muistiinpanosi ovat vain tässä puhelimessa. Synkronoi ne yhdistämällä Google Drive.</string>
+    <string name="banner_no_folder">Valitse Google Drivesta kansio, jossa muistiinpanosi ovat.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Ei tallennettu</string>
+    <string name="editor_saving">Tallennetaan…</string>
+    <string name="editor_waiting">Tallennettu puhelimeen, odottaa lähetystä</string>
+    <string name="save_failed">Tekstiä ei voitu tallentaa puhelimeen. Vapaa tila on ehkä loppunut. Teksti on yhä tässä, ja sovellus yrittää edelleen. Älä sulje sovellusta.</string>
+    <string name="notice_conflict_copy">Tämä muistiinpano muuttui Drivessa, kun kirjoitit. Tekstisi on nyt tässä erillisessä kopiossa. Alkuperäisessä muistiinpanossa on Driven versio.</string>
+    <string name="notice_new_note">Alkuperäinen muistiinpano poistettiin, kun kirjoitit. Tekstisi tallennettiin uutena muistiinpanona ”%1$s”.</string>
+    <string name="notice_removed">Tämä muistiinpano on poistettu, ja se on roskakorissa. Jos muutat tekstiä, siitä tulee uusi muistiinpano.</string>
+    <string name="mark_conflict_phone">Muistiinpanoa on muutettu sekä tässä puhelimessa että Drivessa. Tässä kopiossa on tämän puhelimen versio ja alkuperäisessä muistiinpanossa Driven versio. Molemmat on säilytetty.</string>
+    <string name="mark_conflict_drive">Muistiinpanoa on muutettu sekä tässä puhelimessa että Drivessa. Tämä on Driven versio. Tämän puhelimen versio on erillisessä kopiossa. Molemmat on säilytetty.</string>
+    <string name="mark_recovered">Tämä teksti kirjoitettiin toisella laitteella, ja lähetys korvasi sen. Sovellus tallensi sen erilliseksi muistiinpanoksi.</string>
+    <string name="mark_recovered_several">Lähetys on voinut korvata toisella laitteella kirjoitettuja tekstejä. Ne ovat tämän muistiinpanon aiemmissa versioissa 30 päivän ajan.</string>
+    <string name="mark_removal_asked">Drive-kansiosta on kadonnut monta muistiinpanoa kerralla, ja tämä on yksi niistä.</string>
+    <string name="read_only_not_utf8">Tämä tiedosto ei ole UTF-8-muodossa, joten sitä voi täällä vain lukea. Jotkin merkit voivat olla väärin. UTF-8-muotoista kopiota voi muokata, ja tiedosto säilyy ennallaan.</string>
+    <string name="read_only_too_large">Tämä tiedosto on yli 2 Mt, joten sitä voi täällä vain lukea.</string>
+    <string name="damaged_explanation">Tämän muistiinpanon teksti on vioittunut tässä puhelimessa. Jos muistiinpano on Drivessa, seuraava synkronointi lataa sen uudelleen. Katso myös aiemmat versiot.</string>
+    <string name="note_missing">Tätä muistiinpanoa ei enää ole. Katso roskakorista.</string>
+    <string name="redo">Tee uudelleen</string>
+    <string name="find_in_note">Etsi muistiinpanosta</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">Edellinen osuma</string>
+    <string name="find_next">Seuraava osuma</string>
+    <string name="line_numbers">Rivinumerot</string>
+    <string name="current_line">Korosta nykyinen rivi</string>
+    <string name="highlight">Korosta Markdown</string>
+    <string name="auto_indent">Sisennä uusi rivi kuten edellinen</string>
+    <string name="auto_capitals">Aloita virkkeet isolla kirjaimella</string>
+    <string name="suggestions">Ehdota ja korjaa sanoja</string>
+    <string name="line_spacing">Riviväli</string>
+    <string name="line_spacing_tight">Tiivis</string>
+    <string name="line_spacing_normal">Normaali</string>
+    <string name="line_spacing_wide">Väljä</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Synkronoi nyt</string>
+    <string name="never_synced">Ei vielä synkronoitu</string>
+    <string name="last_success">Viimeisin onnistunut synkronointi: %1$s</string>
+    <string name="needs_attention">Vaatii toimia</string>
+    <string name="activity">Tapahtumat</string>
+    <string name="no_activity">Mitään ei ole vielä tapahtunut.</string>
+    <string name="result_finished">Valmis, ei ongelmia</string>
+    <string name="result_no_folder">Google Drive ‑kansiota ei ole yhdistetty. Muistiinpanot ovat vain tässä puhelimessa.</string>
+    <string name="result_already_running">Toinen synkronointi oli vielä käynnissä.</string>
+    <string name="result_cancelled">Synkronointi keskeytyi. Seuraava jatkaa sitä.</string>
+    <string name="result_folder_unavailable">Kansio ei ole käytettävissä Drivessa tai on siellä roskakorissa. Muistiinpanoja ei muutettu tämän takia.</string>
+    <string name="result_sign_in_needed">Google pyytää sinua kirjautumaan uudelleen. Siihen asti muutokset pysyvät puhelimessa.</string>
+    <string name="result_drive_error">Google Driveen ei saatu yhteyttä, tai se hylkäsi pyynnön. Muutokset pysyvät puhelimessa ja lähetetään myöhemmin.</string>
+    <string name="database_unreadable">Tämän puhelimen muistiinpanoja ei voi lukea. Sovellus ei ole muuttanut eikä poistanut mitään. Sulje sovellus ja avaa se uudelleen. Jos asensit vanhemman version, asenna uudempi uudelleen.</string>
+    <string name="result_storage_error">Puhelin ei voinut tallentaa muistiinpanoja. Tarkista vapaa tila.</string>
+    <string name="not_in_drive_explanation">Tiedosto on poistettu pysyvästi, tai sovellus on menettänyt pääsyn siihen. Muistiinpano on yhä tässä puhelimessa.</string>
+    <string name="delete_from_phone">Poista puhelimesta</string>
+    <string name="upload_again">Lähetä Driveen uudelleen</string>
+    <string name="removals_explanation">Ne ovat yhä tässä puhelimessa. Poistettiinko ne tarkoituksella?</string>
+    <string name="remove_from_phone">Kyllä, siirrä roskakoriin</string>
+    <string name="keep_and_upload">Ei, lähetä uudelleen</string>
+    <string name="event_uploaded">Lähetetty</string>
+    <string name="event_downloaded">Ladattu</string>
+    <string name="event_created">Luotu Driveen</string>
+    <string name="event_trashed">Siirretty Driven roskakoriin</string>
+    <string name="event_removed">Siirretty tämän puhelimen roskakoriin</string>
+    <string name="event_deletion_cancelled">Poisto peruttu, muistiinpanoa muutettiin Drivessa</string>
+    <string name="event_conflict">Ristiriita, molemmat versiot säilytetty</string>
+    <string name="event_recovered">Korvattu teksti pelastettu</string>
+    <string name="event_renamed">Nimetty uudelleen Drivessa</string>
+    <string name="event_name_replaced">Nimetty uudelleen molemmissa, Driven nimi säilytettiin</string>
+    <string name="event_previous_name">Nimi puhelimessa: %1$s</string>
+    <string name="event_not_in_drive">Ei löytynyt Drivesta</string>
+    <string name="event_history_unavailable">Ei voitu tarkistaa, korvattiinko jokin toinen muutos</string>
+    <string name="event_failed">Ei synkronoitu</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Muistiinpanot säilyvät tässä roskakorissa 30 päivää.</string>
+    <string name="trash_empty">Roskakori on tyhjä. Poistetut muistiinpanot säilyvät täällä 30 päivää.</string>
+    <string name="versions_hint">Synkronoinnin korvaamat tekstit ja tallentamatta jättämäsi muutokset säilyvät täällä 30 päivää. ”Palauta” luo uuden muistiinpanon.</string>
+    <string name="versions_empty">Ei aiempia versioita. Synkronoinnin korvaamat tekstit ja tallentamatta jättämäsi muutokset säilyvät täällä 30 päivää.</string>
+    <string name="reason_deleted_on_phone">Poistettu tässä puhelimessa</string>
+    <string name="reason_removed_in_drive">Poistettu tai siirretty Drivessa</string>
+    <string name="reason_folder_changed">Drive-kansio tai tili vaihdettiin</string>
+    <string name="reason_previous_version">Korvattu Driven versiolla</string>
+    <string name="reason_overwritten">Lähetys korvasi tämän Drivessa</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Näytä teksti</string>
+    <string name="saved_damaged">Tämä teksti on vioittunut puhelimessa, eikä sitä voi näyttää.</string>
+    <string name="saved_missing">Tämä kohde ei ole enää roskakorissa.</string>
+
+    <!-- Settings -->
+    <string name="settings">Asetukset</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Ilman sitä muistiinpanot pysyvät vain tässä puhelimessa</string>
+    <string name="account">Tili</string>
+    <string name="folder">Kansio</string>
+    <string name="no_folder">Ei vielä valittu</string>
+    <string name="sign_out_explanation">Sovellus näyttää ensin, mitä muistiinpanoille tapahtuu</string>
+    <string name="theme">Teema</string>
+    <string name="theme_system">Kuten järjestelmä</string>
+    <string name="theme_light">Vaalea</string>
+    <string name="theme_dark">Tumma</string>
+    <string name="typeface_monospace">Järjestelmän tasalevyinen</string>
+    <string name="typeface_sans">Päätteetön</string>
+    <string name="wrap_lines">Rivitä pitkät rivit</string>
+    <string name="font_size">Fonttikoko</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Kastele kukat</string>
+    <string name="lists">Luettelot</string>
+    <string name="density_comfortable">Väljä</string>
+    <string name="density_compact">Tiivis, enemmän muistiinpanoja näytöllä</string>
+    <string name="show_previews">Näytä tekstin alku</string>
+    <string name="about">Tietoja</string>
+    <string name="licenses">Lisenssit</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Sovellus säilyttää muistiinpanosi tavallisina .md- ja .txt-tiedostoina valitsemassasi Google Drive ‑kansiossa.</string>
+    <string name="sign_in_privacy">Google pyytää pääsyä Google Driveen. Muistiinpanot kulkevat vain tämän puhelimen ja Google Driven välillä.</string>
+    <string name="sign_in_google">Kirjaudu Google-tilille</string>
+    <string name="sign_in_refused">Pääsyä ei myönnetty. Ilman sitä synkronointi ei voi toimia.</string>
+    <string name="drive_unreachable">Google Driveen ei saatu yhteyttä. Tarkista yhteys.</string>
+    <string name="my_drive">Oma Drive</string>
+    <string name="folder_explanation">Avaa kansio, jossa muistiinpanosi ovat. Sen .md- ja .txt-tiedostot synkronoidaan, alikansioita ei.</string>
+    <string name="no_subfolders">Ei alikansioita täällä</string>
+    <string name="use_this_folder">Käytä tätä kansiota</string>
+    <string name="connect_folder">Yhdistä kansio</string>
+    <string name="change_folder">Vaihda kansio</string>
+    <string name="new_folder">Uusi kansio: %1$s</string>
+    <string name="old_folder">Nykyinen kansio: %1$s</string>
+    <string name="checking_notes">Tarkistetaan, mitkä muistiinpanot ovat turvassa Drivessa…</string>
+    <string name="changing_folder">Tarkistetaan keskeneräiset lähetykset ja vaihdetaan yhteys…</string>
+    <string name="no_notes_affected">Tässä puhelimessa ei ole muistiinpanoja, joten mikään ei muutu täällä.</string>
+    <string name="confirmed_explanation">Ne siirtyvät tästä puhelimesta sovelluksen roskakoriin, jossa ne säilyvät 30 päivää. Drivessa olevat tiedostot eivät muutu.</string>
+    <string name="others_explanation">Niiden teksti ei ole Drivessa, tai sitä ei voitu tarkistaa. Ainoa kopio saattaa olla tässä puhelimessa.</string>
+    <string name="others_keep">Säilytä ne ja lähetä uuteen kansioon</string>
+    <string name="others_keep_sign_out">Säilytä ne tässä puhelimessa</string>
+    <string name="others_trash">Siirrä ne sovelluksen roskakoriin 30 päiväksi</string>
+    <string name="change_unsaved">Avoinna olevan muistiinpanon tekstiä ei voitu tallentaa. Palaa ensin siihen.</string>
+    <string name="change_unreachable">Google Driveen ei saatu yhteyttä, joten keskeneräistä lähetystä ei voitu tarkistaa. Mitään ei muutettu. Yritä uudelleen, kun yhteys toimii.</string>
+    <string name="change_sign_in_title">Kirjaudu ensin vanhalle tilille</string>
+    <string name="change_sign_in">Lähetys keskeytyi. Sovelluksen on tarkistettava Drivesta, korvasiko lähetys toisella laitteella tehdyn muutoksen. Mitään ei ole vielä muutettu.</string>
+    <string name="skip_check_explanation">Jos et enää voi kirjautua sille tilille, voit jatkaa ilman tarkistusta. Tämä ei vaikuta tämän puhelimen muistiinpanoihin, mutta jos toisella laitteella tehty muutos korvattiin, sovellus ei pysty pelastamaan sitä.</string>
+    <string name="skip_check">Jatka ilman tarkistusta</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Synkronointi, %1$d muistiinpano vaatii toimia</item>
+        <item quantity="other">Synkronointi, %1$d muistiinpanoa vaatii toimia</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d muistiinpano on kadonnut Drive-kansiosta. Poistettiinko se tarkoituksella?</item>
+        <item quantity="other">%1$d muistiinpanoa on kadonnut Drive-kansiosta. Poistettiinko ne tarkoituksella?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d muistiinpano on kadonnut Drive-kansiosta</item>
+        <item quantity="other">%1$d muistiinpanoa on kadonnut Drive-kansiosta</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d muistiinpanoa ei voitu synkronoida. Seuraava synkronointi yrittää uudelleen.</item>
+        <item quantity="other">%1$d muistiinpanoa ei voitu synkronoida. Seuraava synkronointi yrittää uudelleen.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d päivä jäljellä</item>
+        <item quantity="other">%1$d päivää jäljellä</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d muistiinpano tästä puhelimesta lähetetään tähän kansioon. Kansion muistiinpanot ladataan puhelimeen. Mitään ei poisteta.</item>
+        <item quantity="other">%1$d muistiinpanoa tästä puhelimesta lähetetään tähän kansioon. Kansion muistiinpanot ladataan puhelimeen. Mitään ei poisteta.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d muistiinpano on turvassa Drivessa</item>
+        <item quantity="other">%1$d muistiinpanoa on turvassa Drivessa</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d muistiinpano on ehkä vain tässä puhelimessa</item>
+        <item quantity="other">%1$d muistiinpanoa on ehkä vain tässä puhelimessa</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Kiinnitä ylös</string>
+    <string name="unpin">Irrota</string>
+    <string name="pinned">Kiinnitetty</string>
+    <string name="share">Jaa</string>
+    <string name="share_empty">Ei jaettavaa tekstiä</string>
+    <string name="share_too_long">Tämä muistiinpano on liian pitkä, jotta Android voisi välittää sen toiselle sovellukselle</string>
+    <string name="received_empty">Mitään ei tallennettu: tekstiä ei ollut</string>
+    <string name="received_not_saved">Jaettua tekstiä ei voitu tallentaa. Vapaa tila on ehkä loppunut. Älä sulje sovellusta, se yrittää edelleen.</string>
+    <string name="behaviour">Sovellus</string>
+    <string name="app_lock">Sovelluslukko</string>
+    <string name="app_lock_explanation">Pyytää puhelimen sormenjälkeä, kasvoja tai PIN-koodia, kun avaat sovelluksen. Tämä piilottaa muistiinpanot henkilöltä, jolla on lukitsematon puhelimesi kädessään. Muistiinpanoja ei salata.</string>
+    <string name="open_last">Avaa viimeisin muistiinpano</string>
+    <string name="open_last_explanation">Aloita muistiinpanosta, joka oli auki, kun poistuit sovelluksesta</string>
+    <string name="language">Kieli</string>
+    <string name="language_explanation">Avaa puhelimen asetukset tälle sovellukselle</string>
+    <string name="version">Versio %1$s</string>
+    <string name="source_code">Lähdekoodi</string>
+    <string name="locked">Muistiinpanosi on lukittu</string>
+    <string name="unlock">Avaa lukitus</string>
+    <string name="unlock_title">Avaa muistiinpanojen lukitus</string>
+    <string name="lock_on_title">Ota sovelluslukko käyttöön</string>
+    <string name="lock_off_title">Poista sovelluslukko käytöstä</string>
+    <string name="message_no_screen_lock">Aseta ensin PIN-koodi, kuvio tai salasana puhelimen asetuksissa. Sovelluslukko käyttää sitä.</string>
+    <string name="message_lock_off">Sovelluslukko ei ole enää käytössä, koska puhelimessa ei ole enää näytön lukitusta</string>
+    <string name="symbol_row">Symbolirivi näppäimistön yläpuolella</string>
+    <string name="symbol_task">Valintaruutu</string>
+    <string name="symbol_list">Luettelokohta</string>
+    <string name="symbol_heading">Otsikko</string>
+    <string name="symbol_outdent">Pienennä sisennystä</string>
+    <string name="symbol_indent">Suurenna sisennystä</string>
+    <string name="symbol_bold">Lihavointi</string>
+    <string name="symbol_italic">Kursivointi</string>
+    <string name="symbol_code">Koodi</string>
+    <string name="symbol_quote">Lainaus</string>
+    <string name="symbol_link">Linkki</string>
+    <string name="symbol_strike">Yliviivaus</string>
+    <string name="full_screen">Koko näyttö</string>
+    <string name="leave_full_screen">Poistu koko näytöstä</string>
+    <string name="copy_as_utf8">Tee muokattava kopio</string>
+    <string name="widget_description">Aloittaa uuden muistiinpanon</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Vertaa</string>
+    <string name="compare_with_other">Vertaa toiseen versioon</string>
+    <string name="compare_from_drive">Drivesta</string>
+    <string name="compare_from_phone">Tästä puhelimesta</string>
+    <string name="compare_from_device">Laitteesta ”%1$s”</string>
+    <string name="compare_original">Alkuperäinen muistiinpano</string>
+    <string name="compare_copy">Ristiriidan kopio</string>
+    <string name="compare_previous">Aiempi versio</string>
+    <string name="compare_current">Nykyinen teksti</string>
+    <string name="compare_choose">Muistiinpanosta ”%1$s” on useita muita versioita. Mihin haluat verrata sitä?</string>
+    <string name="compare_nothing">Tästä muistiinpanosta ei ole enää toista versiota. Se on ehkä nimetty uudelleen, siirretty tai poistettu.</string>
+    <string name="compare_gone">Muistiinpanoa ”%1$s” ei enää ole. Katso roskakorista.</string>
+    <string name="compare_damaged">Muistiinpanon ”%1$s” teksti on vioittunut tässä puhelimessa, joten sitä ei voi verrata.</string>
+    <string name="compare_open">Avaa ”%1$s”</string>
+    <string name="compare_same">Tekstit ovat samat.</string>
+    <string name="compare_same_line_breaks">Tekstit ovat samat. Tiedostot eroavat vain siinä, miten rivinvaihdot on tallennettu: kuten Windowsissa tai kuten muissa järjestelmissä.</string>
+    <string name="compare_same_mark">Tekstit ovat samat. Tiedostot eroavat vain siinä, miten rivinvaihdot on tallennettu, tai alussa olevan näkymättömän merkin osalta.</string>
+    <string name="compare_same_unreadable">Se, mitä voidaan näyttää, on samaa, mutta tiedostot eivät ole samat. Ainakin toinen niistä ei ole UTF-8-muodossa.</string>
+    <string name="compare_rough">Nämä tekstit ovat hyvin erilaisia, joten jotkin molemmissa olevat rivit saatetaan näyttää muuttuneina.</string>
+    <string name="compare_not_utf8">Ei UTF-8, jotkin merkit voivat olla väärin</string>
+    <string name="compare_unsaved">Ei vielä tallennettu. Siihen asti molempien versioiden on säilyttävä.</string>
+    <string name="compare_with_current">Vertaa nykyiseen tekstiin</string>
+    <string name="compare_removed_lines">Poistetut rivit ovat tästä versiosta:</string>
+    <string name="compare_added_lines">Lisätyt rivit ovat tästä versiosta:</string>
+    <string name="compare_removed_line">Poistettu: %1$s</string>
+    <string name="compare_added_line">Lisätty: %1$s</string>
+    <string name="compare_empty_line">tyhjä rivi</string>
+    <string name="compare_unfold">Näytä nämä rivit</string>
+    <string name="compare_keep">Säilytä tämä versio</string>
+    <string name="compare_keep_title">Säilytetäänkö vain yksi versio?</string>
+    <string name="compare_keep_text">”%1$s” siirtyy roskakoriin, josta voit palauttaa sen 30 päivän ajan.\n\n”%2$s” säilyy ennallaan.</string>
+    <string name="compare_move_to_trash">Siirrä roskakoriin</string>
+    <string name="compare_changed">Toinen muistiinpanoista muuttui juuri, joten mitään ei siirretty. Katso vertailu uudelleen.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d rivi on vain tässä versiossa</item>
+        <item quantity="other">%1$d riviä on vain tässä versiossa</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d muuttumaton rivi</item>
+        <item quantity="other">%1$d muuttumatonta riviä</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Lue</string>
+    <string name="edit_note">Muokkaa</string>
+    <string name="typeface_serif">Päätteellinen</string>
+    <string name="font">Fontti</string>
+    <string name="list_font">Muistiinpanoluettelon fontti</string>
+    <string name="show_sizes">Näytä tiedoston koko</string>
+    <string name="open_links">Linkit: alleviivaa ja avaa napauttamalla</string>
+    <string name="licenses_explanation">Fontit ja muotoillun tekstin kirjastot</string>
+    <string name="save">Tallenna</string>
+    <string name="do_not_save">Älä tallenna</string>
+    <string name="save_question">Tallennetaanko muutokset?</string>
+    <string name="save_question_text">Jos et tallenna, muistiinpanoon palaa sen aiempi teksti. Kirjoittamasi teksti säilyy 30 päivää kohdassa ”Aiemmat versiot”.</string>
+    <string name="save_question_new">Jos et tallenna, uusi muistiinpano siirtyy roskakoriin, jossa se säilyy 30 päivää.</string>
+    <string name="message_discarded">Muutoksia ei tallennettu</string>
+    <string name="reason_discarded">Ei tallennettu, kun muistiinpano suljettiin</string>
+    <string name="confirm_changes">Kysy ennen muutetun muistiinpanon sulkemista</string>
+    <string name="confirm_changes_explanation">Ei kysytä, jos olet napauttanut ”Tallenna”. Teksti tallentuu myös itsestään, kun kirjoitat, joten mitään ei katoa, jos sovellus pysähtyy.</string>
+    <string name="separators">Viivat muistiinpanojen välissä</string>
+    <string name="sign_in_other_account">Muistiinpanojesi kansio ei kuulu tähän tiliin. Valitse tili, johon se kuuluu, tai kirjaudu ensin ulos asetuksissa.</string>
+    <string name="sign_in_not_available">Google ei salli kirjautumista tässä puhelimessa tai tällä sovelluksen versiolla. Se vaatii Google Play Palvelut. Muistiinpanosi pysyvät puhelimessa.</string>
+    <string name="message_setting_failed">Asetusta ei voitu tallentaa. Onko puhelimen tallennustila täynnä?</string>
+</resources>
