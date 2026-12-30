@@ -26,7 +26,7 @@
     <string name="try_again">Tentar novamente</string>
     <string name="undo">Desfazer</string>
     <string name="yesterday">Ontem</string>
-    <string name="last_sync">Última sincronização: %1$s</string>
+    <string name="last_sync">Sincronização: %1$s</string>
     <string name="note_text">Texto da nota</string>
 
     <!-- Messages -->

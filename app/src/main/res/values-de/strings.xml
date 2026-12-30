@@ -26,7 +26,7 @@
     <string name="try_again">Erneut versuchen</string>
     <string name="undo">Rückgängig</string>
     <string name="yesterday">Gestern</string>
-    <string name="last_sync">Letzte Synchronisierung: %1$s</string>
+    <string name="last_sync">Synchronisierung: %1$s</string>
     <string name="note_text">Text der Notiz</string>
 
     <!-- Messages -->
@@ -45,7 +45,7 @@
     <string name="state_not_in_drive">Nicht in Drive</string>
     <string name="state_only_on_phone">Nur auf diesem Smartphone</string>
     <string name="state_recovered">Geretteter Text</string>
-    <string name="state_removal_approved">Wird bei der nächsten Synchronisierung entfernt</string>
+    <string name="state_removal_approved">Wird beim Synchronisieren entfernt</string>
     <string name="state_removal_asked">In Drive gelöscht?</string>
     <string name="state_synced">Synchronisiert</string>
     <string name="state_waiting">Wartet auf Upload</string>
@@ -249,7 +249,7 @@
     <string name="pinned">Angepinnt</string>
     <string name="share">Teilen</string>
     <string name="share_empty">Es gibt keinen Text zum Teilen</string>
-    <string name="share_too_long">Diese Notiz ist zu lang. Android kann sie nicht an eine andere App übergeben.</string>
+    <string name="share_too_long">Diese Notiz ist zu lang: Android kann sie nicht an eine andere App übergeben</string>
     <string name="received_empty">Es wurde nichts gespeichert, weil kein Text enthalten war</string>
     <string name="received_not_saved">Der geteilte Text konnte nicht gespeichert werden. Vielleicht ist kein Speicherplatz frei. Schließe die App nicht, sie versucht es weiter.</string>
     <string name="behaviour">App</string>

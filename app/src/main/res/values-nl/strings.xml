@@ -26,7 +26,7 @@
     <string name="try_again">Opnieuw proberen</string>
     <string name="undo">Ongedaan maken</string>
     <string name="yesterday">Gisteren</string>
-    <string name="last_sync">Laatste synchronisatie: %1$s</string>
+    <string name="last_sync">Synchronisatie: %1$s</string>
     <string name="note_text">Tekst van de notitie</string>
 
     <!-- Messages -->
@@ -45,7 +45,7 @@
     <string name="state_not_in_drive">Niet in Drive</string>
     <string name="state_only_on_phone">Alleen op deze telefoon</string>
     <string name="state_recovered">Herstelde tekst</string>
-    <string name="state_removal_approved">Wordt bij de volgende synchronisatie verwijderd</string>
+    <string name="state_removal_approved">Wordt bij synchronisatie verwijderd</string>
     <string name="state_removal_asked">Verwijderd uit Drive?</string>
     <string name="state_synced">Gesynchroniseerd</string>
     <string name="state_waiting">Wacht op uploaden</string>
@@ -249,7 +249,7 @@
     <string name="pinned">Vastgezet</string>
     <string name="share">Delen</string>
     <string name="share_empty">Er is geen tekst om te delen</string>
-    <string name="share_too_long">Deze notitie is te lang. Android kan die niet aan een andere app doorgeven.</string>
+    <string name="share_too_long">Deze notitie is te lang: Android kan die niet aan een andere app doorgeven</string>
     <string name="received_empty">Er is niets opgeslagen: er was geen tekst</string>
     <string name="received_not_saved">De gedeelde tekst kan niet worden opgeslagen. Misschien is er geen vrije ruimte. Sluit de app niet, die blijft het proberen.</string>
     <string name="behaviour">App</string>

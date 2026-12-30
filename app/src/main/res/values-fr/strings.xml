@@ -26,7 +26,7 @@
     <string name="try_again">Réessayer</string>
     <string name="undo">Annuler</string>
     <string name="yesterday">Hier</string>
-    <string name="last_sync">Dernière synchronisation\u00A0: %1$s</string>
+    <string name="last_sync">Synchronisation\u00A0: %1$s</string>
     <string name="note_text">Texte de la note</string>
 
     <!-- Messages -->
@@ -35,7 +35,7 @@
     <string name="message_failed">L’opération a échoué. Rien n’a été modifié.</string>
     <string name="message_folder">Connecté au dossier «\u00A0%1$s\u00A0»</string>
     <string name="message_restored">Restaurée sous le nom «\u00A0%1$s\u00A0»</string>
-    <string name="message_signed_out">Vous êtes déconnecté</string>
+    <string name="message_signed_out">Déconnexion effectuée</string>
     <string name="message_settings_lost">Les paramètres étaient endommagés et ont été réinitialisés. Les notes ne sont plus épinglées, mais leur contenu est intact.</string>
 
     <!-- States of a note -->
@@ -45,7 +45,7 @@
     <string name="state_not_in_drive">Absente de Drive</string>
     <string name="state_only_on_phone">Uniquement sur ce téléphone</string>
     <string name="state_recovered">Texte récupéré</string>
-    <string name="state_removal_approved">Sera retirée à la prochaine synchronisation</string>
+    <string name="state_removal_approved">Sera retirée à la synchronisation</string>
     <string name="state_removal_asked">Supprimée de Drive\u00A0?</string>
     <string name="state_synced">Synchronisée</string>
     <string name="state_waiting">En attente d’envoi</string>
@@ -131,7 +131,7 @@
     <string name="event_trashed">Placée dans la corbeille de Drive</string>
     <string name="event_removed">Placée dans la corbeille de ce téléphone</string>
     <string name="event_deletion_cancelled">Suppression annulée, la note a été modifiée dans Drive</string>
-    <string name="event_conflict">Conflit, les deux versions sont conservées</string>
+    <string name="event_conflict">Conflit, les deux versions conservées</string>
     <string name="event_recovered">Texte écrasé récupéré</string>
     <string name="event_renamed">Renommée dans Drive</string>
     <string name="event_name_replaced">Renommée des deux côtés, le nom de Drive a été conservé</string>

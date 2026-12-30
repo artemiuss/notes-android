@@ -26,7 +26,7 @@
     <string name="try_again">Riprova</string>
     <string name="undo">Annulla</string>
     <string name="yesterday">Ieri</string>
-    <string name="last_sync">Ultima sincronizzazione: %1$s</string>
+    <string name="last_sync">Sincronizzazione: %1$s</string>
     <string name="note_text">Testo della nota</string>
 
     <!-- Messages -->
@@ -35,7 +35,7 @@
     <string name="message_failed">Operazione non riuscita. Non è stato modificato nulla.</string>
     <string name="message_folder">Cartella “%1$s” collegata</string>
     <string name="message_restored">Ripristinata come “%1$s”</string>
-    <string name="message_signed_out">Sei uscito dall’account</string>
+    <string name="message_signed_out">Disconnessione completata</string>
     <string name="message_settings_lost">Le impostazioni erano danneggiate e sono state ripristinate ai valori predefiniti. Le note non sono più fissate in alto, ma il loro contenuto è intatto.</string>
 
     <!-- States of a note -->
@@ -45,7 +45,7 @@
     <string name="state_not_in_drive">Non presente in Drive</string>
     <string name="state_only_on_phone">Solo su questo telefono</string>
     <string name="state_recovered">Testo recuperato</string>
-    <string name="state_removal_approved">Verrà rimossa alla prossima sincronizzazione</string>
+    <string name="state_removal_approved">Verrà rimossa alla sincronizzazione</string>
     <string name="state_removal_asked">Eliminata da Drive?</string>
     <string name="state_synced">Sincronizzata</string>
     <string name="state_waiting">Da caricare</string>

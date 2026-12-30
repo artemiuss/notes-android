@@ -26,7 +26,7 @@
     <string name="try_again">Спробувати ще раз</string>
     <string name="undo">Скасувати</string>
     <string name="yesterday">Учора</string>
-    <string name="last_sync">Остання синхронізація: %1$s</string>
+    <string name="last_sync">Синхронізація: %1$s</string>
     <string name="note_text">Текст нотатки</string>
 
     <!-- Messages -->
@@ -85,7 +85,7 @@
     <string name="mark_removal_asked">З папки на Диску зникло одразу багато нотаток, і ця — одна з них.</string>
     <string name="read_only_not_utf8">Цей файл не в кодуванні UTF-8, тому тут його можна лише читати. Деякі символи можуть бути неправильними. Копію в UTF-8 можна редагувати, а сам файл не зміниться.</string>
     <string name="read_only_too_large">Цей файл більший за 2 МБ, тому тут його можна лише читати.</string>
-    <string name="damaged_explanation">Текст цієї нотатки на телефоні пошкоджено. Якщо вона є на Диску, наступна синхронізація завантажить її знову. Перегляньте також попередні версії.</string>
+    <string name="damaged_explanation">Текст цієї нотатки на телефоні пошкоджено. Якщо вона є на Диску, наступна синхронізація знову завантажить її з Диска. Перегляньте також попередні версії.</string>
     <string name="note_missing">Цієї нотатки вже немає. Пошукайте її в кошику.</string>
     <string name="redo">Повторити</string>
     <string name="find_in_note">Знайти в нотатці</string>
@@ -213,8 +213,8 @@
     <plurals name="sync_attention">
         <item quantity="one">Синхронізація, %1$d нотатка потребує уваги</item>
         <item quantity="few">Синхронізація, %1$d нотатки потребують уваги</item>
-        <item quantity="many">Синхронізація, %1$d нотаток потребують уваги</item>
-        <item quantity="other">Синхронізація, %1$d нотатки потребують уваги</item>
+        <item quantity="many">Синхронізація, %1$d нотаток потребує уваги</item>
+        <item quantity="other">Синхронізація, %1$d нотатки потребує уваги</item>
     </plurals>
     <plurals name="banner_removals">
         <item quantity="one">З папки на Диску зникла %1$d нотатка. Її видалили навмисно?</item>
@@ -276,7 +276,7 @@
     <string name="language">Мова</string>
     <string name="language_explanation">Відкриває налаштування телефона для цього застосунку</string>
     <string name="version">Версія %1$s</string>
-    <string name="source_code">Вихідний код</string>
+    <string name="source_code">Початковий код</string>
     <string name="locked">Ваші нотатки заблоковано</string>
     <string name="unlock">Розблокувати</string>
     <string name="unlock_title">Розблокуйте свої нотатки</string>
@@ -365,7 +365,7 @@
     <string name="message_discarded">Зміни не збережено</string>
     <string name="reason_discarded">Не збережено під час закриття нотатки</string>
     <string name="confirm_changes">Запитувати перед закриттям зміненої нотатки</string>
-    <string name="confirm_changes_explanation">Після дотику до «Зберегти» запитання не буде. Поки ви пишете, текст зберігається й автоматично, тому нічого не пропаде, якщо застосунок зупиниться.</string>
+    <string name="confirm_changes_explanation">Після натискання «Зберегти» запитання не буде. Поки ви пишете, текст зберігається й автоматично, тому нічого не пропаде, якщо застосунок зупиниться.</string>
     <string name="separators">Лінії між нотатками</string>
     <string name="sign_in_other_account">Папка з вашими нотатками належить іншому обліковому запису. Виберіть той запис або спершу вийдіть із нього в налаштуваннях.</string>
     <string name="sign_in_not_available">Google не дозволяє вхід на цьому телефоні або в цій версії застосунку. Потрібні сервіси Google Play. Ваші нотатки залишаються на телефоні.</string>
