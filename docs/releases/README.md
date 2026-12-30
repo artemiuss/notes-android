@@ -4,13 +4,13 @@ One file per version. Its text becomes the description of the release on GitHub.
 
 ## Checklist
 
-Written for 0.3.2, which was released on 2026-12-30. Everything was done except step 8, the update with Obtainium.
+Written for 0.3.2 and used again for 0.4.0, both released on 2026-12-30. Step 8, the update with Obtainium, has not been done yet.
 
 Do the steps in this order. CI only [tests](../testing.md); the APK, the tag and the release are made by hand.
 
 1. **Sign-in:** the public build connects to Google Drive on a phone and syncs a note in both directions. Use a folder with copies of notes. Compare what Google's screens show with the README.
 2. **Screenshots:** if the app looks different, replace [`screenshots.png`](../images/screenshots.png). It is put together from three screens: list with a conflict, editor in the dark theme, comparison. `./gradlew :app:recordRoborazziDebug` writes single screens to `app/build/outputs/roborazzi`.
-3. **Merge** `features-0.3` and the documents into `main`, push, and wait until CI is green, also on the emulators. Open the README on GitHub and try its links.
+3. **Merge:** push the branch, test it on the emulators too (`gh workflow run ci.yml --ref <branch>`), and move `main` to the same commit when everything is green. `main` [refuses untested commits](../testing.md#what-runs-when). Open the README on GitHub and try its links.
 4. **Tag** that commit as `v0.3.2`, for now only locally.
 5. **APK:** build it from the tag, on the computer with the signing key and without `-Pnotes.personal`:
 

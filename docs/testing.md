@@ -15,6 +15,15 @@ What the tests of the sync have to prove is in the [specification](SPEC.md#9-tes
 
 The jobs run side by side, so a push to a branch takes about 10 minutes and one to `main` about 20. Only the time of the unit tests is measured; the others are estimates. A tag starts nothing, because its commit was tested before. To test a branch on the emulators before it is merged: `gh workflow run ci.yml --ref <branch>`.
 
+`main` takes only commits that have passed "Python scripts", "App and Kotlin modules" and "Release APK" already. So a change goes to a branch first, and `main` is then moved to the same commit:
+
+```sh
+git push origin my-branch          # wait until its run is green
+git push origin my-branch:main
+```
+
+If `main` has moved in the meantime, rebase the branch on it and let it be tested again. The names of the three jobs are part of the rule on GitHub (Settings → Rules → Rulesets), so a job that gets another name has to be changed there too. Force pushes to `main` are refused.
+
 If a job on an emulator fails, its run has the screenshots, the elements on the screen and the log as a download.
 
 ## The release build on Android
