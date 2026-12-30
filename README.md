@@ -90,7 +90,7 @@ This is a simplified view. The full decision table and the known limits are in t
 - [x] Drive client, checked against the real Google Drive
 - [x] Android app; the personal build was tried on an emulator with the real Google Drive
 - [x] First public release, 0.3.2, on GitHub
-- [ ] Independent review
+- [x] Independent review
 - [ ] **Google Play:** a name of its own, the check of the Drive access by Google, a closed test (postponed)
 
 ## Repository
