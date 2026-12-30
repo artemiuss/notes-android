@@ -183,7 +183,12 @@ class Phone:
     # --- the phone itself ---
 
     def prepare(self):
-        """Makes the screens of the phone the same everywhere. The app is not touched."""
+        """Refuses to work on a real phone, because the tests remove the app with all its notes. Then it makes the screens of
+        the emulator the same everywhere."""
+        # The names differ between the versions of Android.
+        if self.shell("getprop ro.hardware") not in ("ranchu", "goldfish") and "1" not in (
+                self.shell("getprop ro.boot.qemu"), self.shell("getprop ro.kernel.qemu")):
+            raise SystemExit("This is not an emulator. The test would delete the notes on this phone.")
         # Messages like "System UI isn't responding" would cover the app. Crashes are found in the log.
         self.shell("settings put global hide_error_dialogs 1")
         self.shell("settings put system accelerometer_rotation 0")

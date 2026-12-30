@@ -73,6 +73,8 @@ class FakePhone:
         words = shlex.split(command)
         match words:
             case ["getprop", "ro.build.version.sdk"]: return str(self.api)
+            case ["getprop", "ro.hardware"]: return "husky" if "real phone" in self.broken else "ranchu"
+            case ["getprop", "ro.boot.qemu" | "ro.kernel.qemu"]: return ""
             case ["getprop", "sys.boot_completed"]: return "1"
             case ["getprop", "persist.sys.locale"]: return self.language
             case ["setprop", "persist.sys.locale", tag]:

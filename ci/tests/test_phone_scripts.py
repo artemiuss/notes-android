@@ -73,6 +73,16 @@ class SmokeTest(PhoneTest):
         self.assertIn("java.lang.IllegalStateException: Oops", output)
 
 
+class RealPhoneTest(PhoneTest):
+    def test_nothing_is_removed_from_a_real_phone(self):
+        for test, files in ((smoke_test.run, ("new.apk", "0.4.0", "launcher.apk")), (update_test.run, (("old.apk", "0.3.2"), None, ("new.apk", "0.4.0"), None))):
+            fake = FakePhone(broken={"real phone"})
+            fake.installed[APP], fake.notes = "0.3.3", ["Milk"]
+            with self.assertRaisesRegex(SystemExit, "not an emulator"):
+                test(Notes(fake, APP, self.folder, Strings(RESOURCES)), *files)
+            self.assertEqual(({APP: "0.3.3"}, ["Milk"]), (fake.installed, fake.notes))
+
+
 class UpdateTest(PhoneTest):
     def update(self, **options):
         fake = FakePhone(**options)

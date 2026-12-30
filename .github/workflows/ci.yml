@@ -42,6 +42,12 @@ jobs:
       - name: Build and run all tests
         # AGP downloads the Android platform it needs; the licenses are accepted on the runner image.
         run: ./gradlew check :app:assembleDebug --console=plain
+      - name: The database is the one in the repository
+        # The build writes app/schemas. If it differs, the tables were changed without a new version of the database, and
+        # the app would not start after an update.
+        run: |
+          git status --porcelain app/schemas
+          test -z "$(git status --porcelain app/schemas)"
       # Only here, because this job needs the most. A smaller job would save an incomplete set under the same key.
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: steps.setup.outputs.complete != 'true'
