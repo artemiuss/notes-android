@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">ਨੋਟ</string>
+    <string name="back">ਪਿੱਛੇ</string>
+    <string name="cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="clear">ਕਲੀਅਰ ਕਰੋ</string>
+    <string name="connect">Google Drive ਕਨੈਕਟ ਕਰੋ</string>
+    <string name="connect_short">ਕਨੈਕਟ ਕਰੋ</string>
+    <string name="choose_folder">ਫੋਲਡਰ ਚੁਣੋ</string>
+    <string name="decide">ਫ਼ੈਸਲਾ ਕਰੋ</string>
+    <string name="delete">ਮਿਟਾਓ</string>
+    <string name="got_it">ਸਮਝ ਲਿਆ</string>
+    <string name="more_options">ਹੋਰ ਵਿਕਲਪ</string>
+    <string name="name">ਨਾਮ</string>
+    <string name="open">ਖੋਲ੍ਹੋ</string>
+    <string name="previous_versions">ਪਿਛਲੇ ਵਰਜਨ</string>
+    <string name="rename">ਨਾਮ ਬਦਲੋ</string>
+    <string name="restore">ਮੁੜ-ਬਹਾਲ ਕਰੋ</string>
+    <string name="sort_selected">ਚੁਣਿਆ ਗਿਆ</string>
+    <string name="sign_in">ਸਾਈਨ-ਇਨ ਕਰੋ</string>
+    <string name="sign_out">ਸਾਈਨ-ਆਊਟ ਕਰੋ</string>
+    <string name="sync">ਸਿੰਕ</string>
+    <string name="syncing">ਸਿੰਕ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="trash">ਰੱਦੀ</string>
+    <string name="try_again">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="undo">ਅਣਕੀਤਾ ਕਰੋ</string>
+    <string name="yesterday">ਕੱਲ੍ਹ</string>
+    <string name="last_sync">ਪਿਛਲਾ ਸਿੰਕ: %1$s</string>
+    <string name="note_text">ਨੋਟ ਦੀ ਲਿਖਤ</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">ਰੱਦੀ ਵਿੱਚ ਲਿਜਾਇਆ ਗਿਆ</string>
+    <string name="message_connect_first">ਨੋਟ ਸਿੰਕ ਕਰਨ ਲਈ Google Drive ਕਨੈਕਟ ਕਰੋ</string>
+    <string name="message_failed">ਇਹ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</string>
+    <string name="message_folder">ਫੋਲਡਰ “%1$s” ਕਨੈਕਟ ਹੋ ਗਿਆ</string>
+    <string name="message_restored">“%1$s” ਨਾਮ ਨਾਲ ਮੁੜ-ਬਹਾਲ ਕੀਤਾ ਗਿਆ</string>
+    <string name="message_signed_out">ਸਾਈਨ-ਆਊਟ ਹੋ ਗਿਆ</string>
+    <string name="message_settings_lost">ਸੈਟਿੰਗਾਂ ਖਰਾਬ ਹੋ ਗਈਆਂ ਸਨ, ਇਸ ਲਈ ਉਨ੍ਹਾਂ ਨੂੰ ਪੂਰਵ-ਨਿਰਧਾਰਤ ’ਤੇ ਰੀਸੈੱਟ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਪਿੰਨ ਕੀਤੇ ਨੋਟ ਹੁਣ ਪਿੰਨ ਨਹੀਂ ਹਨ, ਪਰ ਨੋਟਾਂ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪਿਆ।</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">ਟਕਰਾਅ: Drive ਵਾਲਾ ਵਰਜਨ</string>
+    <string name="state_conflict_phone">ਟਕਰਾਅ: ਫ਼ੋਨ ਵਾਲਾ ਵਰਜਨ</string>
+    <string name="state_damaged">ਇਸ ਫ਼ੋਨ ’ਤੇ ਖਰਾਬ ਹੋ ਗਿਆ</string>
+    <string name="state_not_in_drive">Drive ਵਿੱਚ ਨਹੀਂ ਹੈ</string>
+    <string name="state_only_on_phone">ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ</string>
+    <string name="state_recovered">ਬਚਾਈ ਗਈ ਲਿਖਤ</string>
+    <string name="state_removal_approved">ਅਗਲੇ ਸਿੰਕ ਵੇਲੇ ਹਟਾਇਆ ਜਾਵੇਗਾ</string>
+    <string name="state_removal_asked">Drive ਵਿੱਚੋਂ ਹਟਾਇਆ ਗਿਆ?</string>
+    <string name="state_synced">ਸਿੰਕ ਹੋ ਗਿਆ</string>
+    <string name="state_waiting">ਅੱਪਲੋਡ ਹੋਣਾ ਬਾਕੀ</string>
+
+    <!-- Note list -->
+    <string name="notes">ਨੋਟ</string>
+    <string name="new_note">ਨਵਾਂ ਨੋਟ</string>
+    <string name="new_note_name">ਨਵਾਂ ਨੋਟ.md</string>
+    <string name="no_notes">ਹਾਲੇ ਕੋਈ ਨੋਟ ਨਹੀਂ ਹੈ। ਪਹਿਲਾ ਨੋਟ ਲਿਖਣ ਲਈ + ’ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="date">ਤਾਰੀਖ</string>
+    <string name="sorted">ਕ੍ਰਮ: %1$s</string>
+    <string name="sort_newest">ਸਭ ਤੋਂ ਨਵੇਂ ਪਹਿਲਾਂ</string>
+    <string name="sort_oldest">ਸਭ ਤੋਂ ਪੁਰਾਣੇ ਪਹਿਲਾਂ</string>
+    <string name="sort_a_z">ਨਾਮ, A ਤੋਂ Z</string>
+    <string name="sort_z_a">ਨਾਮ, Z ਤੋਂ A</string>
+    <string name="search">ਖੋਜੋ</string>
+    <string name="search_hint">ਨਾਵਾਂ ਅਤੇ ਲਿਖਤਾਂ ਵਿੱਚ ਖੋਜੋ</string>
+    <string name="close_search">ਖੋਜ ਬੰਦ ਕਰੋ</string>
+    <string name="nothing_found">“%1$s” ਲਈ ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ</string>
+    <string name="banner_unsaved">“%1$s” ਦੀ ਲਿਖਤ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ। ਐਪ ਬੰਦ ਨਾ ਕਰੋ, ਇਹ ਲਗਾਤਾਰ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੀ ਹੈ।</string>
+    <string name="banner_sign_in">ਸਿੰਕ ਰੁਕ ਗਿਆ ਹੈ: Google ਤੁਹਾਨੂੰ ਦੁਬਾਰਾ ਸਾਈਨ-ਇਨ ਕਰਨ ਲਈ ਕਹਿ ਰਿਹਾ ਹੈ। ਤੁਹਾਡੇ ਨੋਟ ਇਸ ਫ਼ੋਨ ’ਤੇ ਸੁਰੱਖਿਅਤ ਹਨ।</string>
+    <string name="banner_not_connected">ਤੁਹਾਡੇ ਨੋਟ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ ਹਨ। ਉਨ੍ਹਾਂ ਨੂੰ ਸਿੰਕ ਕਰਨ ਲਈ Google Drive ਕਨੈਕਟ ਕਰੋ।</string>
+    <string name="banner_no_folder">Google Drive ਦਾ ਉਹ ਫੋਲਡਰ ਚੁਣੋ ਜਿਸ ਵਿੱਚ ਤੁਹਾਡੇ ਨੋਟ ਹਨ।</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">ਰੱਖਿਅਤ ਨਹੀਂ ਹੋਇਆ</string>
+    <string name="editor_saving">ਰੱਖਿਅਤ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="editor_waiting">ਫ਼ੋਨ ’ਤੇ ਰੱਖਿਅਤ ਹੈ, ਅੱਪਲੋਡ ਹੋਣਾ ਬਾਕੀ</string>
+    <string name="save_failed">ਲਿਖਤ ਫ਼ੋਨ ’ਤੇ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ। ਸ਼ਾਇਦ ਖਾਲੀ ਜਗ੍ਹਾ ਨਹੀਂ ਹੈ। ਲਿਖਤ ਹਾਲੇ ਵੀ ਇੱਥੇ ਹੈ ਅਤੇ ਐਪ ਲਗਾਤਾਰ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੀ ਹੈ। ਐਪ ਬੰਦ ਨਾ ਕਰੋ।</string>
+    <string name="notice_conflict_copy">ਜਦੋਂ ਤੁਸੀਂ ਟਾਈਪ ਕਰ ਰਹੇ ਸੀ, ਇਹ ਨੋਟ Drive ਵਿੱਚ ਬਦਲ ਗਿਆ। ਤੁਹਾਡੀ ਲਿਖਤ ਹੁਣ ਇਸ ਵੱਖਰੀ ਕਾਪੀ ਵਿੱਚ ਹੈ। ਮੂਲ ਨੋਟ ਵਿੱਚ Drive ਵਾਲਾ ਵਰਜਨ ਹੈ।</string>
+    <string name="notice_new_note">ਜਦੋਂ ਤੁਸੀਂ ਟਾਈਪ ਕਰ ਰਹੇ ਸੀ, ਮੂਲ ਨੋਟ ਹਟਾ ਦਿੱਤਾ ਗਿਆ। ਤੁਹਾਡੀ ਲਿਖਤ ਨਵੇਂ ਨੋਟ “%1$s” ਵਜੋਂ ਰੱਖਿਅਤ ਕੀਤੀ ਗਈ ਹੈ।</string>
+    <string name="notice_removed">ਇਹ ਨੋਟ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ ਅਤੇ ਰੱਦੀ ਵਿੱਚ ਹੈ। ਜੇ ਤੁਸੀਂ ਲਿਖਤ ਬਦਲਦੇ ਹੋ, ਤਾਂ ਇਹ ਨਵਾਂ ਨੋਟ ਬਣ ਜਾਵੇਗਾ।</string>
+    <string name="mark_conflict_phone">ਇਹ ਨੋਟ ਇਸ ਫ਼ੋਨ ’ਤੇ ਵੀ ਬਦਲਿਆ ਗਿਆ ਅਤੇ Drive ਵਿੱਚ ਵੀ। ਇਸ ਕਾਪੀ ਵਿੱਚ ਇਸ ਫ਼ੋਨ ਵਾਲਾ ਵਰਜਨ ਹੈ, ਮੂਲ ਨੋਟ ਵਿੱਚ Drive ਵਾਲਾ। ਦੋਵੇਂ ਰੱਖੇ ਗਏ ਹਨ।</string>
+    <string name="mark_conflict_drive">ਇਹ ਨੋਟ ਇਸ ਫ਼ੋਨ ’ਤੇ ਵੀ ਬਦਲਿਆ ਗਿਆ ਅਤੇ Drive ਵਿੱਚ ਵੀ। ਇਹ Drive ਵਾਲਾ ਵਰਜਨ ਹੈ, ਇਸ ਫ਼ੋਨ ਵਾਲਾ ਵਰਜਨ ਵੱਖਰੀ ਕਾਪੀ ਵਿੱਚ ਹੈ। ਦੋਵੇਂ ਰੱਖੇ ਗਏ ਹਨ।</string>
+    <string name="mark_recovered">ਇਹ ਲਿਖਤ ਕਿਸੇ ਹੋਰ ਡੀਵਾਈਸ ’ਤੇ ਲਿਖੀ ਗਈ ਸੀ ਅਤੇ ਇੱਕ ਅੱਪਲੋਡ ਨੇ ਇਸ ਨੂੰ ਓਵਰਰਾਈਟ ਕਰ ਦਿੱਤਾ ਸੀ। ਐਪ ਨੇ ਇਸ ਨੂੰ ਵੱਖਰੇ ਨੋਟ ਵਜੋਂ ਰੱਖਿਅਤ ਕੀਤਾ ਹੈ।</string>
+    <string name="mark_recovered_several">ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਕਿਸੇ ਅੱਪਲੋਡ ਨੇ ਹੋਰ ਡੀਵਾਈਸ ਦੀਆਂ ਲਿਖਤਾਂ ਓਵਰਰਾਈਟ ਕਰ ਦਿੱਤੀਆਂ ਹੋਣ। ਉਹ 30 ਦਿਨਾਂ ਤੱਕ ਇਸ ਨੋਟ ਦੇ ਪਿਛਲੇ ਵਰਜਨਾਂ ਵਿੱਚ ਰਹਿਣਗੀਆਂ।</string>
+    <string name="mark_removal_asked">Drive ਫੋਲਡਰ ਵਿੱਚੋਂ ਇੱਕੋ ਵਾਰ ਬਹੁਤ ਸਾਰੇ ਨੋਟ ਗਾਇਬ ਹੋ ਗਏ ਹਨ ਅਤੇ ਇਹ ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ।</string>
+    <string name="read_only_not_utf8">ਇਹ ਫ਼ਾਈਲ UTF-8 ਵਿੱਚ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਇੱਥੇ ਸਿਰਫ਼ ਪੜ੍ਹਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਕੁਝ ਅੱਖਰ ਗਲਤ ਹੋ ਸਕਦੇ ਹਨ। UTF-8 ਵਾਲੀ ਕਾਪੀ ਦਾ ਸੰਪਾਦਨ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ ਅਤੇ ਇਹ ਫ਼ਾਈਲ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਹੀ ਰਹਿੰਦੀ ਹੈ।</string>
+    <string name="read_only_too_large">ਇਹ ਫ਼ਾਈਲ 2 MB ਤੋਂ ਵੱਡੀ ਹੈ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਇੱਥੇ ਸਿਰਫ਼ ਪੜ੍ਹਿਆ ਜਾ ਸਕਦਾ ਹੈ।</string>
+    <string name="damaged_explanation">ਇਸ ਨੋਟ ਦੀ ਲਿਖਤ ਇਸ ਫ਼ੋਨ ’ਤੇ ਖਰਾਬ ਹੋ ਗਈ ਹੈ। ਜੇ ਨੋਟ Drive ਵਿੱਚ ਹੈ, ਤਾਂ ਅਗਲਾ ਸਿੰਕ ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ ਕਰੇਗਾ। ਪਿਛਲੇ ਵਰਜਨ ਵੀ ਦੇਖੋ।</string>
+    <string name="note_missing">ਇਹ ਨੋਟ ਹੁਣ ਮੌਜੂਦ ਨਹੀਂ ਹੈ। ਰੱਦੀ ਵਿੱਚ ਦੇਖੋ।</string>
+    <string name="redo">ਮੁੜ-ਓਹੀ ਕਰੋ</string>
+    <string name="find_in_note">ਨੋਟ ਵਿੱਚ ਲੱਭੋ</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">ਪਿਛਲਾ ਨਤੀਜਾ</string>
+    <string name="find_next">ਅਗਲਾ ਨਤੀਜਾ</string>
+    <string name="line_numbers">ਲਾਈਨ ਨੰਬਰ</string>
+    <string name="current_line">ਮੌਜੂਦਾ ਲਾਈਨ ਨੂੰ ਹਾਈਲਾਈਟ ਕਰੋ</string>
+    <string name="highlight">Markdown ਨੂੰ ਹਾਈਲਾਈਟ ਕਰੋ</string>
+    <string name="auto_indent">ਨਵੀਂ ਲਾਈਨ ਵਿੱਚ ਪਿਛਲੀ ਲਾਈਨ ਵਰਗਾ ਇੰਡੈਂਟ ਰੱਖੋ</string>
+    <string name="auto_capitals">ਵਾਕ ਵੱਡੇ ਅੱਖਰ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="suggestions">ਸ਼ਬਦ ਸੁਝਾਓ ਅਤੇ ਠੀਕ ਕਰੋ</string>
+    <string name="line_spacing">ਲਾਈਨਾਂ ਵਿਚਲੀ ਵਿੱਥ</string>
+    <string name="line_spacing_tight">ਘੱਟ</string>
+    <string name="line_spacing_normal">ਸਧਾਰਨ</string>
+    <string name="line_spacing_wide">ਵੱਧ</string>
+
+    <!-- Sync -->
+    <string name="sync_now">ਹੁਣੇ ਸਿੰਕ ਕਰੋ</string>
+    <string name="never_synced">ਹਾਲੇ ਸਿੰਕ ਨਹੀਂ ਹੋਇਆ</string>
+    <string name="last_success">ਪਿਛਲਾ ਸਫਲ ਸਿੰਕ: %1$s</string>
+    <string name="needs_attention">ਧਿਆਨ ਦੇਣ ਦੀ ਲੋੜ ਹੈ</string>
+    <string name="activity">ਸਰਗਰਮੀ</string>
+    <string name="no_activity">ਹਾਲੇ ਕੁਝ ਨਹੀਂ ਹੋਇਆ।</string>
+    <string name="result_finished">ਬਿਨਾਂ ਕਿਸੇ ਸਮੱਸਿਆ ਦੇ ਪੂਰਾ ਹੋਇਆ</string>
+    <string name="result_no_folder">Google Drive ਦਾ ਕੋਈ ਫੋਲਡਰ ਕਨੈਕਟ ਨਹੀਂ ਹੈ। ਨੋਟ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ ਹਨ।</string>
+    <string name="result_already_running">ਇੱਕ ਹੋਰ ਸਿੰਕ ਹਾਲੇ ਚੱਲ ਰਿਹਾ ਸੀ।</string>
+    <string name="result_cancelled">ਸਿੰਕ ਵਿੱਚ ਰੁਕਾਵਟ ਆਈ। ਅਗਲਾ ਸਿੰਕ ਇਸ ਨੂੰ ਜਾਰੀ ਰੱਖੇਗਾ।</string>
+    <string name="result_folder_unavailable">ਫੋਲਡਰ Drive ਵਿੱਚ ਉਪਲਬਧ ਨਹੀਂ ਹੈ ਜਾਂ ਉੱਥੋਂ ਦੀ ਰੱਦੀ ਵਿੱਚ ਹੈ। ਇਸ ਕਰਕੇ ਕੋਈ ਨੋਟ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ।</string>
+    <string name="result_sign_in_needed">Google ਤੁਹਾਨੂੰ ਦੁਬਾਰਾ ਸਾਈਨ-ਇਨ ਕਰਨ ਲਈ ਕਹਿ ਰਿਹਾ ਹੈ। ਉਦੋਂ ਤੱਕ ਤਬਦੀਲੀਆਂ ਫ਼ੋਨ ’ਤੇ ਹੀ ਰਹਿਣਗੀਆਂ।</string>
+    <string name="result_drive_error">Google Drive ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ ਜਾਂ ਉਸ ਨੇ ਬੇਨਤੀ ਅਸਵੀਕਾਰ ਕਰ ਦਿੱਤੀ। ਤਬਦੀਲੀਆਂ ਫ਼ੋਨ ’ਤੇ ਹੀ ਰਹਿਣਗੀਆਂ ਅਤੇ ਬਾਅਦ ਵਿੱਚ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ।</string>
+    <string name="database_unreadable">ਇਸ ਫ਼ੋਨ ’ਤੇ ਮੌਜੂਦ ਨੋਟ ਪੜ੍ਹੇ ਨਹੀਂ ਜਾ ਸਕਦੇ। ਐਪ ਨੇ ਨਾ ਕੁਝ ਬਦਲਿਆ ਹੈ ਅਤੇ ਨਾ ਹੀ ਕੁਝ ਮਿਟਾਇਆ ਹੈ। ਐਪ ਬੰਦ ਕਰਕੇ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ। ਜੇ ਤੁਸੀਂ ਕੋਈ ਪੁਰਾਣਾ ਵਰਜਨ ਸਥਾਪਤ ਕੀਤਾ ਹੈ, ਤਾਂ ਨਵਾਂ ਵਰਜਨ ਦੁਬਾਰਾ ਸਥਾਪਤ ਕਰੋ।</string>
+    <string name="result_storage_error">ਫ਼ੋਨ ਨੋਟ ਰੱਖਿਅਤ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਖਾਲੀ ਜਗ੍ਹਾ ਹੈ ਜਾਂ ਨਹੀਂ।</string>
+    <string name="not_in_drive_explanation">ਫ਼ਾਈਲ ਨੂੰ ਹਮੇਸ਼ਾਂ ਲਈ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ ਜਾਂ ਐਪ ਕੋਲ ਹੁਣ ਇਸ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੈ। ਨੋਟ ਹਾਲੇ ਵੀ ਇਸ ਫ਼ੋਨ ’ਤੇ ਹੈ।</string>
+    <string name="delete_from_phone">ਫ਼ੋਨ ਤੋਂ ਮਿਟਾਓ</string>
+    <string name="upload_again">Drive ’ਤੇ ਦੁਬਾਰਾ ਅੱਪਲੋਡ ਕਰੋ</string>
+    <string name="removals_explanation">ਉਹ ਹਾਲੇ ਵੀ ਇਸ ਫ਼ੋਨ ’ਤੇ ਹਨ। ਕੀ ਉਨ੍ਹਾਂ ਨੂੰ ਜਾਣ-ਬੁੱਝ ਕੇ ਹਟਾਇਆ ਗਿਆ ਸੀ?</string>
+    <string name="remove_from_phone">ਹਾਂ, ਰੱਦੀ ਵਿੱਚ ਲਿਜਾਓ</string>
+    <string name="keep_and_upload">ਨਹੀਂ, ਦੁਬਾਰਾ ਅੱਪਲੋਡ ਕਰੋ</string>
+    <string name="event_uploaded">ਅੱਪਲੋਡ ਕੀਤਾ ਗਿਆ</string>
+    <string name="event_downloaded">ਡਾਊਨਲੋਡ ਕੀਤਾ ਗਿਆ</string>
+    <string name="event_created">Drive ਵਿੱਚ ਬਣਾਇਆ ਗਿਆ</string>
+    <string name="event_trashed">Drive ਦੀ ਰੱਦੀ ਵਿੱਚ ਲਿਜਾਇਆ ਗਿਆ</string>
+    <string name="event_removed">ਇਸ ਫ਼ੋਨ ਦੀ ਰੱਦੀ ਵਿੱਚ ਲਿਜਾਇਆ ਗਿਆ</string>
+    <string name="event_deletion_cancelled">ਮਿਟਾਉਣਾ ਰੱਦ ਕੀਤਾ ਗਿਆ, ਨੋਟ Drive ਵਿੱਚ ਬਦਲਿਆ ਸੀ</string>
+    <string name="event_conflict">ਟਕਰਾਅ, ਦੋਵੇਂ ਵਰਜਨ ਰੱਖੇ ਗਏ</string>
+    <string name="event_recovered">ਓਵਰਰਾਈਟ ਹੋਈ ਲਿਖਤ ਬਚਾਈ ਗਈ</string>
+    <string name="event_renamed">Drive ਵਿੱਚ ਨਾਮ ਬਦਲਿਆ ਗਿਆ</string>
+    <string name="event_name_replaced">ਨਾਮ ਦੋਵੇਂ ਪਾਸੇ ਬਦਲਿਆ ਗਿਆ, Drive ਵਾਲਾ ਨਾਮ ਰੱਖਿਆ ਗਿਆ</string>
+    <string name="event_previous_name">ਫ਼ੋਨ ’ਤੇ ਨਾਮ: %1$s</string>
+    <string name="event_not_in_drive">Drive ਵਿੱਚ ਨਹੀਂ ਮਿਲਿਆ</string>
+    <string name="event_history_unavailable">ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕੀ ਕਿ ਕੋਈ ਸੰਪਾਦਨ ਓਵਰਰਾਈਟ ਹੋਇਆ ਜਾਂ ਨਹੀਂ</string>
+    <string name="event_failed">ਸਿੰਕ ਨਹੀਂ ਹੋਇਆ</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">ਨੋਟ ਇਸ ਰੱਦੀ ਵਿੱਚ 30 ਦਿਨਾਂ ਤੱਕ ਰਹਿੰਦੇ ਹਨ।</string>
+    <string name="trash_empty">ਰੱਦੀ ਖਾਲੀ ਹੈ। ਮਿਟਾਏ ਗਏ ਨੋਟ ਇੱਥੇ 30 ਦਿਨਾਂ ਤੱਕ ਰਹਿੰਦੇ ਹਨ।</string>
+    <string name="versions_hint">ਜਿਨ੍ਹਾਂ ਲਿਖਤਾਂ ਦੀ ਥਾਂ ਸਿੰਕ ਨੇ ਦੂਜੀ ਲਿਖਤ ਰੱਖੀ ਅਤੇ ਜੋ ਤਬਦੀਲੀਆਂ ਤੁਸੀਂ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀਆਂ, ਉਹ ਇੱਥੇ 30 ਦਿਨਾਂ ਤੱਕ ਰਹਿੰਦੀਆਂ ਹਨ। “ਮੁੜ-ਬਹਾਲ ਕਰੋ” ’ਤੇ ਟੈਪ ਕਰਨ ਨਾਲ ਨਵਾਂ ਨੋਟ ਬਣਦਾ ਹੈ।</string>
+    <string name="versions_empty">ਕੋਈ ਪਿਛਲਾ ਵਰਜਨ ਨਹੀਂ ਹੈ। ਜਿਨ੍ਹਾਂ ਲਿਖਤਾਂ ਦੀ ਥਾਂ ਸਿੰਕ ਦੂਜੀ ਲਿਖਤ ਰੱਖਦਾ ਹੈ ਅਤੇ ਜੋ ਤਬਦੀਲੀਆਂ ਤੁਸੀਂ ਰੱਖਿਅਤ ਨਹੀਂ ਕਰਦੇ, ਉਹ ਇੱਥੇ 30 ਦਿਨਾਂ ਤੱਕ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
+    <string name="reason_deleted_on_phone">ਇਸ ਫ਼ੋਨ ’ਤੇ ਮਿਟਾਇਆ ਗਿਆ</string>
+    <string name="reason_removed_in_drive">Drive ਵਿੱਚ ਮਿਟਾਇਆ ਜਾਂ ਕਿਤੇ ਹੋਰ ਲਿਜਾਇਆ ਗਿਆ</string>
+    <string name="reason_folder_changed">Drive ਫੋਲਡਰ ਜਾਂ ਖਾਤਾ ਬਦਲਿਆ ਗਿਆ</string>
+    <string name="reason_previous_version">ਇਸ ਦੀ ਥਾਂ Drive ਵਾਲਾ ਵਰਜਨ ਰੱਖਿਆ ਗਿਆ</string>
+    <string name="reason_overwritten">Drive ਵਿੱਚ ਇੱਕ ਅੱਪਲੋਡ ਨੇ ਓਵਰਰਾਈਟ ਕੀਤਾ</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">ਲਿਖਤ ਦੇਖੋ</string>
+    <string name="saved_damaged">ਇਹ ਲਿਖਤ ਫ਼ੋਨ ’ਤੇ ਖਰਾਬ ਹੋ ਗਈ ਹੈ ਅਤੇ ਦਿਖਾਈ ਨਹੀਂ ਜਾ ਸਕਦੀ।</string>
+    <string name="saved_missing">ਇਹ ਆਈਟਮ ਹੁਣ ਰੱਦੀ ਵਿੱਚ ਨਹੀਂ ਹੈ।</string>
+
+    <!-- Settings -->
+    <string name="settings">ਸੈਟਿੰਗਾਂ</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">ਇਸ ਤੋਂ ਬਿਨਾਂ ਨੋਟ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ ਰਹਿੰਦੇ ਹਨ</string>
+    <string name="account">ਖਾਤਾ</string>
+    <string name="folder">ਫੋਲਡਰ</string>
+    <string name="no_folder">ਹਾਲੇ ਚੁਣਿਆ ਨਹੀਂ ਗਿਆ</string>
+    <string name="sign_out_explanation">ਐਪ ਪਹਿਲਾਂ ਦਿਖਾਏਗੀ ਕਿ ਨੋਟਾਂ ਦਾ ਕੀ ਹੋਵੇਗਾ</string>
+    <string name="theme">ਥੀਮ</string>
+    <string name="theme_system">ਸਿਸਟਮ ਮੁਤਾਬਕ</string>
+    <string name="theme_light">ਹਲਕਾ</string>
+    <string name="theme_dark">ਗੂੜ੍ਹਾ</string>
+    <string name="typeface_monospace">ਸਿਸਟਮ ਦਾ ਮੋਨੋਸਪੇਸ</string>
+    <string name="typeface_sans">ਸੈਨਜ਼ ਸੈਰਿਫ਼</string>
+    <string name="wrap_lines">ਲੰਬੀਆਂ ਲਾਈਨਾਂ ਰੈਪ ਕਰੋ</string>
+    <string name="font_size">ਫੌਂਟ ਦਾ ਆਕਾਰ</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] ਬੂਟਿਆਂ ਨੂੰ ਪਾਣੀ ਦੇਣਾ</string>
+    <string name="lists">ਸੂਚੀਆਂ</string>
+    <string name="density_comfortable">ਖੁੱਲ੍ਹੀ</string>
+    <string name="density_compact">ਸੰਖੇਪ, ਸਕ੍ਰੀਨ ’ਤੇ ਵੱਧ ਨੋਟ</string>
+    <string name="show_previews">ਲਿਖਤ ਦਾ ਸ਼ੁਰੂਆਤੀ ਹਿੱਸਾ ਦਿਖਾਓ</string>
+    <string name="about">ਐਪ ਬਾਰੇ</string>
+    <string name="licenses">ਲਾਇਸੰਸ</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">ਐਪ ਤੁਹਾਡੇ ਨੋਟਾਂ ਨੂੰ ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ Google Drive ਫੋਲਡਰ ਵਿੱਚ ਆਮ .md ਅਤੇ .txt ਫ਼ਾਈਲਾਂ ਵਜੋਂ ਰੱਖਦੀ ਹੈ।</string>
+    <string name="sign_in_privacy">Google ਤੁਹਾਡੇ ਤੋਂ Google Drive ਤੱਕ ਪਹੁੰਚ ਮੰਗੇਗਾ। ਨੋਟ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ਅਤੇ Google Drive ਵਿਚਕਾਰ ਹੀ ਆਉਂਦੇ-ਜਾਂਦੇ ਹਨ।</string>
+    <string name="sign_in_google">Google ਨਾਲ ਸਾਈਨ-ਇਨ ਕਰੋ</string>
+    <string name="sign_in_refused">ਪਹੁੰਚ ਨਹੀਂ ਦਿੱਤੀ ਗਈ। ਇਸ ਤੋਂ ਬਿਨਾਂ ਸਿੰਕ ਕੰਮ ਨਹੀਂ ਕਰ ਸਕਦਾ।</string>
+    <string name="drive_unreachable">Google Drive ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
+    <string name="my_drive">ਮੇਰੀ ਡਰਾਈਵ</string>
+    <string name="folder_explanation">ਆਪਣੇ ਨੋਟਾਂ ਵਾਲਾ ਫੋਲਡਰ ਖੋਲ੍ਹੋ। ਇਸ ਦੀਆਂ .md ਅਤੇ .txt ਫ਼ਾਈਲਾਂ ਸਿੰਕ ਹੁੰਦੀਆਂ ਹਨ, ਉਪ-ਫੋਲਡਰ ਸਿੰਕ ਨਹੀਂ ਹੁੰਦੇ।</string>
+    <string name="no_subfolders">ਇੱਥੇ ਕੋਈ ਉਪ-ਫੋਲਡਰ ਨਹੀਂ ਹੈ</string>
+    <string name="use_this_folder">ਇਹ ਫੋਲਡਰ ਵਰਤੋ</string>
+    <string name="connect_folder">ਫੋਲਡਰ ਕਨੈਕਟ ਕਰੋ</string>
+    <string name="change_folder">ਫੋਲਡਰ ਬਦਲੋ</string>
+    <string name="new_folder">ਨਵਾਂ ਫੋਲਡਰ: %1$s</string>
+    <string name="old_folder">ਮੌਜੂਦਾ ਫੋਲਡਰ: %1$s</string>
+    <string name="checking_notes">ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ ਕਿ ਕਿਹੜੇ ਨੋਟ Drive ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹਨ…</string>
+    <string name="changing_folder">ਅਧੂਰੇ ਅੱਪਲੋਡਾਂ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ ਅਤੇ ਕਨੈਕਸ਼ਨ ਬਦਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
+    <string name="no_notes_affected">ਇਸ ਫ਼ੋਨ ’ਤੇ ਕੋਈ ਨੋਟ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇੱਥੇ ਕੁਝ ਨਹੀਂ ਬਦਲੇਗਾ।</string>
+    <string name="confirmed_explanation">ਉਹ ਇਸ ਫ਼ੋਨ ਤੋਂ ਐਪ ਦੀ ਰੱਦੀ ਵਿੱਚ ਚਲੇ ਜਾਣਗੇ ਅਤੇ ਉੱਥੇ 30 ਦਿਨਾਂ ਤੱਕ ਰਹਿਣਗੇ। Drive ਵਿਚਲੀਆਂ ਫ਼ਾਈਲਾਂ ਨਹੀਂ ਬਦਲਣਗੀਆਂ।</string>
+    <string name="others_explanation">ਉਨ੍ਹਾਂ ਦੀ ਲਿਖਤ Drive ਵਿੱਚ ਨਹੀਂ ਹੈ ਜਾਂ ਇਸ ਦੀ ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਉਨ੍ਹਾਂ ਦੀ ਇੱਕੋ-ਇੱਕ ਕਾਪੀ ਸ਼ਾਇਦ ਇਸ ਫ਼ੋਨ ’ਤੇ ਹੀ ਹੈ।</string>
+    <string name="others_keep">ਉਨ੍ਹਾਂ ਨੂੰ ਰੱਖੋ ਅਤੇ ਨਵੇਂ ਫੋਲਡਰ ਵਿੱਚ ਅੱਪਲੋਡ ਕਰੋ</string>
+    <string name="others_keep_sign_out">ਉਨ੍ਹਾਂ ਨੂੰ ਇਸ ਫ਼ੋਨ ’ਤੇ ਰੱਖੋ</string>
+    <string name="others_trash">ਉਨ੍ਹਾਂ ਨੂੰ 30 ਦਿਨਾਂ ਲਈ ਐਪ ਦੀ ਰੱਦੀ ਵਿੱਚ ਲਿਜਾਓ</string>
+    <string name="change_unsaved">ਇੱਕ ਖੁੱਲ੍ਹੇ ਨੋਟ ਦੀ ਲਿਖਤ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ। ਪਹਿਲਾਂ ਉਸ ਨੋਟ ’ਤੇ ਵਾਪਸ ਜਾਓ।</string>
+    <string name="change_unreachable">ਇੱਕ ਅਧੂਰੇ ਅੱਪਲੋਡ ਦੀ ਜਾਂਚ ਕਰਨ ਲਈ Google Drive ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ। ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਹੋਣ ’ਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="change_sign_in_title">ਪਹਿਲਾਂ ਪੁਰਾਣੇ ਖਾਤੇ ਵਿੱਚ ਸਾਈਨ-ਇਨ ਕਰੋ</string>
+    <string name="change_sign_in">ਇੱਕ ਅੱਪਲੋਡ ਵਿੱਚ ਰੁਕਾਵਟ ਆਈ ਸੀ। ਐਪ ਨੂੰ Drive ਵਿੱਚ ਜਾਂਚ ਕਰਨੀ ਪਵੇਗੀ ਕਿ ਉਸ ਨੇ ਕਿਸੇ ਹੋਰ ਡੀਵਾਈਸ ਦਾ ਸੰਪਾਦਨ ਓਵਰਰਾਈਟ ਕੀਤਾ ਜਾਂ ਨਹੀਂ। ਹਾਲੇ ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</string>
+    <string name="skip_check_explanation">ਜੇ ਤੁਸੀਂ ਹੁਣ ਉਸ ਖਾਤੇ ਵਿੱਚ ਸਾਈਨ-ਇਨ ਨਹੀਂ ਕਰ ਸਕਦੇ, ਤਾਂ ਤੁਸੀਂ ਜਾਂਚ ਤੋਂ ਬਿਨਾਂ ਜਾਰੀ ਰੱਖ ਸਕਦੇ ਹੋ। ਇਸ ਫ਼ੋਨ ’ਤੇ ਤੁਹਾਡੇ ਨੋਟਾਂ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪਵੇਗਾ, ਪਰ ਜੇ ਕਿਸੇ ਹੋਰ ਡੀਵਾਈਸ ਦਾ ਸੰਪਾਦਨ ਓਵਰਰਾਈਟ ਹੋ ਗਿਆ ਸੀ, ਤਾਂ ਐਪ ਉਸ ਨੂੰ ਬਚਾ ਨਹੀਂ ਸਕੇਗੀ।</string>
+    <string name="skip_check">ਜਾਂਚ ਤੋਂ ਬਿਨਾਂ ਜਾਰੀ ਰੱਖੋ</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">ਸਿੰਕ, %1$d ਨੋਟ ’ਤੇ ਧਿਆਨ ਦੇਣ ਦੀ ਲੋੜ ਹੈ</item>
+        <item quantity="other">ਸਿੰਕ, %1$d ਨੋਟਾਂ ’ਤੇ ਧਿਆਨ ਦੇਣ ਦੀ ਲੋੜ ਹੈ</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive ਫੋਲਡਰ ਵਿੱਚੋਂ %1$d ਨੋਟ ਗਾਇਬ ਹੋ ਗਿਆ ਹੈ। ਕੀ ਉਸ ਨੂੰ ਜਾਣ-ਬੁੱਝ ਕੇ ਹਟਾਇਆ ਗਿਆ ਸੀ?</item>
+        <item quantity="other">Drive ਫੋਲਡਰ ਵਿੱਚੋਂ %1$d ਨੋਟ ਗਾਇਬ ਹੋ ਗਏ ਹਨ। ਕੀ ਉਨ੍ਹਾਂ ਨੂੰ ਜਾਣ-ਬੁੱਝ ਕੇ ਹਟਾਇਆ ਗਿਆ ਸੀ?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive ਫੋਲਡਰ ਵਿੱਚੋਂ %1$d ਨੋਟ ਗਾਇਬ ਹੋ ਗਿਆ ਹੈ</item>
+        <item quantity="other">Drive ਫੋਲਡਰ ਵਿੱਚੋਂ %1$d ਨੋਟ ਗਾਇਬ ਹੋ ਗਏ ਹਨ</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d ਨੋਟ ਸਿੰਕ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਅਗਲਾ ਸਿੰਕ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੇਗਾ।</item>
+        <item quantity="other">%1$d ਨੋਟ ਸਿੰਕ ਨਹੀਂ ਹੋ ਸਕੇ। ਅਗਲਾ ਸਿੰਕ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੇਗਾ।</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d ਦਿਨ ਬਾਕੀ</item>
+        <item quantity="other">%1$d ਦਿਨ ਬਾਕੀ</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">ਇਸ ਫ਼ੋਨ ਦਾ %1$d ਨੋਟ ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਅੱਪਲੋਡ ਕੀਤਾ ਜਾਵੇਗਾ। ਫੋਲਡਰ ਵਿਚਲੇ ਨੋਟ ਡਾਊਨਲੋਡ ਕੀਤੇ ਜਾਣਗੇ। ਕੁਝ ਵੀ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾਵੇਗਾ।</item>
+        <item quantity="other">ਇਸ ਫ਼ੋਨ ਦੇ %1$d ਨੋਟ ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਅੱਪਲੋਡ ਕੀਤੇ ਜਾਣਗੇ। ਫੋਲਡਰ ਵਿਚਲੇ ਨੋਟ ਡਾਊਨਲੋਡ ਕੀਤੇ ਜਾਣਗੇ। ਕੁਝ ਵੀ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾਵੇਗਾ।</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d ਨੋਟ Drive ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ</item>
+        <item quantity="other">%1$d ਨੋਟ Drive ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹਨ</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d ਨੋਟ ਸ਼ਾਇਦ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ ਹੈ</item>
+        <item quantity="other">%1$d ਨੋਟ ਸ਼ਾਇਦ ਸਿਰਫ਼ ਇਸ ਫ਼ੋਨ ’ਤੇ ਹਨ</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">ਸਭ ਤੋਂ ਉੱਪਰ ਪਿੰਨ ਕਰੋ</string>
+    <string name="unpin">ਅਨਪਿੰਨ ਕਰੋ</string>
+    <string name="pinned">ਪਿੰਨ ਕੀਤਾ ਹੋਇਆ</string>
+    <string name="share">ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="share_empty">ਸਾਂਝੀ ਕਰਨ ਲਈ ਕੋਈ ਲਿਖਤ ਨਹੀਂ ਹੈ</string>
+    <string name="share_too_long">ਇਹ ਨੋਟ ਇੰਨਾ ਲੰਬਾ ਹੈ ਕਿ Android ਇਸ ਨੂੰ ਕਿਸੇ ਹੋਰ ਐਪ ਨੂੰ ਨਹੀਂ ਭੇਜ ਸਕਦਾ</string>
+    <string name="received_empty">ਕੁਝ ਵੀ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਗਿਆ: ਇਸ ਵਿੱਚ ਕੋਈ ਲਿਖਤ ਨਹੀਂ ਸੀ</string>
+    <string name="received_not_saved">ਸਾਂਝੀ ਕੀਤੀ ਲਿਖਤ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ। ਸ਼ਾਇਦ ਖਾਲੀ ਜਗ੍ਹਾ ਨਹੀਂ ਹੈ। ਐਪ ਬੰਦ ਨਾ ਕਰੋ, ਇਹ ਲਗਾਤਾਰ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੀ ਹੈ।</string>
+    <string name="behaviour">ਐਪ</string>
+    <string name="app_lock">ਐਪ ਲਾਕ</string>
+    <string name="app_lock_explanation">ਐਪ ਖੋਲ੍ਹਣ ’ਤੇ ਫ਼ੋਨ ਦਾ ਫਿੰਗਰਪ੍ਰਿੰਟ, ਚਿਹਰਾ ਜਾਂ PIN ਮੰਗਦਾ ਹੈ। ਜੇ ਤੁਹਾਡਾ ਅਣਲਾਕ ਕੀਤਾ ਫ਼ੋਨ ਕਿਸੇ ਹੋਰ ਦੇ ਹੱਥ ਵਿੱਚ ਹੈ, ਤਾਂ ਇਹ ਉਸ ਤੋਂ ਨੋਟ ਲੁਕਾਉਂਦਾ ਹੈ। ਇਹ ਨੋਟਾਂ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਨਹੀਂ ਕਰਦਾ।</string>
+    <string name="open_last">ਪਿਛਲਾ ਨੋਟ ਖੋਲ੍ਹੋ</string>
+    <string name="open_last_explanation">ਉਸ ਨੋਟ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ ਜੋ ਐਪ ਛੱਡਣ ਵੇਲੇ ਖੁੱਲ੍ਹਾ ਸੀ</string>
+    <string name="language">ਭਾਸ਼ਾ</string>
+    <string name="language_explanation">ਇਸ ਐਪ ਲਈ ਫ਼ੋਨ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ</string>
+    <string name="version">ਵਰਜਨ %1$s</string>
+    <string name="source_code">ਸਰੋਤ ਕੋਡ</string>
+    <string name="locked">ਤੁਹਾਡੇ ਨੋਟ ਲਾਕ ਹਨ</string>
+    <string name="unlock">ਅਣਲਾਕ ਕਰੋ</string>
+    <string name="unlock_title">ਆਪਣੇ ਨੋਟ ਅਣਲਾਕ ਕਰੋ</string>
+    <string name="lock_on_title">ਐਪ ਲਾਕ ਚਾਲੂ ਕਰੋ</string>
+    <string name="lock_off_title">ਐਪ ਲਾਕ ਬੰਦ ਕਰੋ</string>
+    <string name="message_no_screen_lock">ਪਹਿਲਾਂ ਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ PIN, ਪੈਟਰਨ ਜਾਂ ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ। ਐਪ ਲਾਕ ਇਸੇ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ।</string>
+    <string name="message_lock_off">ਐਪ ਲਾਕ ਹੁਣ ਬੰਦ ਹੈ, ਕਿਉਂਕਿ ਫ਼ੋਨ ’ਤੇ ਹੁਣ ਸਕ੍ਰੀਨ ਲਾਕ ਨਹੀਂ ਹੈ</string>
+    <string name="symbol_row">ਕੀ-ਬੋਰਡ ਦੇ ਉੱਪਰ ਚਿੰਨ੍ਹਾਂ ਦੀ ਕਤਾਰ</string>
+    <string name="symbol_task">ਚੈੱਕਬਾਕਸ</string>
+    <string name="symbol_list">ਸੂਚੀ ਦੀ ਆਈਟਮ</string>
+    <string name="symbol_heading">ਸਿਰਲੇਖ</string>
+    <string name="symbol_outdent">ਇੰਡੈਂਟ ਘਟਾਓ</string>
+    <string name="symbol_indent">ਇੰਡੈਂਟ ਵਧਾਓ</string>
+    <string name="symbol_bold">ਬੋਲਡ</string>
+    <string name="symbol_italic">ਇਟੈਲਿਕ</string>
+    <string name="symbol_code">ਕੋਡ</string>
+    <string name="symbol_quote">ਹਵਾਲਾ</string>
+    <string name="symbol_link">ਲਿੰਕ</string>
+    <string name="symbol_strike">ਸਟ੍ਰਾਈਕਥਰੂ</string>
+    <string name="full_screen">ਪੂਰੀ ਸਕ੍ਰੀਨ</string>
+    <string name="leave_full_screen">ਪੂਰੀ ਸਕ੍ਰੀਨ ਤੋਂ ਬਾਹਰ ਜਾਓ</string>
+    <string name="copy_as_utf8">ਸੰਪਾਦਨਯੋਗ ਕਾਪੀ ਬਣਾਓ</string>
+    <string name="widget_description">ਨਵਾਂ ਨੋਟ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">ਤੁਲਨਾ ਕਰੋ</string>
+    <string name="compare_with_other">ਦੂਜੇ ਵਰਜਨ ਨਾਲ ਤੁਲਨਾ ਕਰੋ</string>
+    <string name="compare_from_drive">Drive ਤੋਂ</string>
+    <string name="compare_from_phone">ਇਸ ਫ਼ੋਨ ਤੋਂ</string>
+    <string name="compare_from_device">“%1$s” ਤੋਂ</string>
+    <string name="compare_original">ਮੂਲ ਨੋਟ</string>
+    <string name="compare_copy">ਟਕਰਾਅ ਵਾਲੀ ਕਾਪੀ</string>
+    <string name="compare_previous">ਪਿਛਲਾ ਵਰਜਨ</string>
+    <string name="compare_current">ਮੌਜੂਦਾ ਲਿਖਤ</string>
+    <string name="compare_choose">“%1$s” ਦੇ ਹੋਰ ਕਈ ਵਰਜਨ ਹਨ। ਤੁਸੀਂ ਇਸ ਦੀ ਤੁਲਨਾ ਕਿਸ ਵਰਜਨ ਨਾਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
+    <string name="compare_nothing">ਇਸ ਨੋਟ ਦਾ ਹੁਣ ਕੋਈ ਹੋਰ ਵਰਜਨ ਨਹੀਂ ਹੈ। ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਉਸ ਦਾ ਨਾਮ ਬਦਲਿਆ ਗਿਆ ਹੋਵੇ, ਉਸ ਨੂੰ ਕਿਤੇ ਹੋਰ ਲਿਜਾਇਆ ਗਿਆ ਹੋਵੇ ਜਾਂ ਮਿਟਾਇਆ ਗਿਆ ਹੋਵੇ।</string>
+    <string name="compare_gone">“%1$s” ਹੁਣ ਮੌਜੂਦ ਨਹੀਂ ਹੈ। ਰੱਦੀ ਵਿੱਚ ਦੇਖੋ।</string>
+    <string name="compare_damaged">“%1$s” ਦੀ ਲਿਖਤ ਇਸ ਫ਼ੋਨ ’ਤੇ ਖਰਾਬ ਹੋ ਗਈ ਹੈ, ਇਸ ਲਈ ਇਸ ਦੀ ਤੁਲਨਾ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।</string>
+    <string name="compare_open">“%1$s” ਖੋਲ੍ਹੋ</string>
+    <string name="compare_same">ਦੋਵੇਂ ਲਿਖਤਾਂ ਇੱਕੋ ਜਿਹੀਆਂ ਹਨ।</string>
+    <string name="compare_same_line_breaks">ਦੋਵੇਂ ਲਿਖਤਾਂ ਇੱਕੋ ਜਿਹੀਆਂ ਹਨ। ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਸਿਰਫ਼ ਲਾਈਨ ਬ੍ਰੇਕ ਸਟੋਰ ਕਰਨ ਦੇ ਤਰੀਕੇ ਦਾ ਫ਼ਰਕ ਹੈ: Windows ਵਾਂਗ ਜਾਂ ਹੋਰ ਸਿਸਟਮਾਂ ਵਾਂਗ।</string>
+    <string name="compare_same_mark">ਦੋਵੇਂ ਲਿਖਤਾਂ ਇੱਕੋ ਜਿਹੀਆਂ ਹਨ। ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਸਿਰਫ਼ ਲਾਈਨ ਬ੍ਰੇਕ ਸਟੋਰ ਕਰਨ ਦੇ ਤਰੀਕੇ ਦਾ ਜਾਂ ਸ਼ੁਰੂ ਵਿੱਚ ਇੱਕ ਅਦਿੱਖ ਨਿਸ਼ਾਨ ਦਾ ਫ਼ਰਕ ਹੈ।</string>
+    <string name="compare_same_unreadable">ਜੋ ਦਿਖਾਇਆ ਜਾ ਸਕਦਾ ਹੈ ਉਹ ਇੱਕੋ ਜਿਹਾ ਹੈ, ਪਰ ਫ਼ਾਈਲਾਂ ਇੱਕੋ ਜਿਹੀਆਂ ਨਹੀਂ ਹਨ। ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ UTF-8 ਵਿੱਚ ਨਹੀਂ ਹੈ।</string>
+    <string name="compare_rough">ਇਹ ਲਿਖਤਾਂ ਬਹੁਤ ਵੱਖਰੀਆਂ ਹਨ, ਇਸ ਲਈ ਦੋਵਾਂ ਵਿੱਚ ਮੌਜੂਦ ਕੁਝ ਲਾਈਨਾਂ ਬਦਲੀਆਂ ਹੋਈਆਂ ਦਿਖਾਈਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ।</string>
+    <string name="compare_not_utf8">UTF-8 ਨਹੀਂ ਹੈ, ਕੁਝ ਅੱਖਰ ਗਲਤ ਹੋ ਸਕਦੇ ਹਨ</string>
+    <string name="compare_unsaved">ਹਾਲੇ ਰੱਖਿਅਤ ਨਹੀਂ ਹੋਇਆ। ਰੱਖਿਅਤ ਹੋਣ ਤੱਕ ਦੋਵੇਂ ਵਰਜਨ ਰੱਖਣੇ ਜ਼ਰੂਰੀ ਹਨ।</string>
+    <string name="compare_with_current">ਮੌਜੂਦਾ ਲਿਖਤ ਨਾਲ ਤੁਲਨਾ ਕਰੋ</string>
+    <string name="compare_removed_lines">ਹਟਾਈਆਂ ਗਈਆਂ ਲਾਈਨਾਂ ਇਸ ਵਰਜਨ ਦੀਆਂ ਹਨ:</string>
+    <string name="compare_added_lines">ਜੋੜੀਆਂ ਗਈਆਂ ਲਾਈਨਾਂ ਇਸ ਵਰਜਨ ਦੀਆਂ ਹਨ:</string>
+    <string name="compare_removed_line">ਹਟਾਈ ਗਈ: %1$s</string>
+    <string name="compare_added_line">ਜੋੜੀ ਗਈ: %1$s</string>
+    <string name="compare_empty_line">ਖਾਲੀ ਲਾਈਨ</string>
+    <string name="compare_unfold">ਇਹ ਲਾਈਨਾਂ ਦਿਖਾਓ</string>
+    <string name="compare_keep">ਇਹ ਵਰਜਨ ਰੱਖੋ</string>
+    <string name="compare_keep_title">ਕੀ ਸਿਰਫ਼ ਇੱਕ ਵਰਜਨ ਰੱਖਣਾ ਹੈ?</string>
+    <string name="compare_keep_text">“%1$s” ਰੱਦੀ ਵਿੱਚ ਚਲਾ ਜਾਵੇਗਾ, ਜਿੱਥੋਂ ਤੁਸੀਂ ਇਸ ਨੂੰ 30 ਦਿਨਾਂ ਤੱਕ ਮੁੜ-ਬਹਾਲ ਕਰ ਸਕਦੇ ਹੋ।\n\n“%2$s” ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਹੀ ਰਹੇਗਾ।</string>
+    <string name="compare_move_to_trash">ਰੱਦੀ ਵਿੱਚ ਲਿਜਾਓ</string>
+    <string name="compare_changed">ਨੋਟਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੁਣੇ-ਹੁਣੇ ਬਦਲਿਆ ਹੈ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਰੱਦੀ ਵਿੱਚ ਨਹੀਂ ਲਿਜਾਇਆ ਗਿਆ। ਤੁਲਨਾ ਦੁਬਾਰਾ ਦੇਖੋ।</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d ਲਾਈਨ ਸਿਰਫ਼ ਇਸ ਵਰਜਨ ਵਿੱਚ ਹੈ</item>
+        <item quantity="other">%1$d ਲਾਈਨਾਂ ਸਿਰਫ਼ ਇਸ ਵਰਜਨ ਵਿੱਚ ਹਨ</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d ਲਾਈਨ ਨਹੀਂ ਬਦਲੀ</item>
+        <item quantity="other">%1$d ਲਾਈਨਾਂ ਨਹੀਂ ਬਦਲੀਆਂ</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">ਪੜ੍ਹੋ</string>
+    <string name="edit_note">ਸੰਪਾਦਨ ਕਰੋ</string>
+    <string name="typeface_serif">ਸੈਰਿਫ਼</string>
+    <string name="font">ਫੌਂਟ</string>
+    <string name="list_font">ਨੋਟ ਸੂਚੀ ਦਾ ਫੌਂਟ</string>
+    <string name="show_sizes">ਫ਼ਾਈਲ ਦਾ ਆਕਾਰ ਦਿਖਾਓ</string>
+    <string name="open_links">ਲਿੰਕ: ਹੇਠਾਂ ਲਾਈਨ ਲਗਾਓ ਅਤੇ ਟੈਪ ਕਰਨ ’ਤੇ ਖੋਲ੍ਹੋ</string>
+    <string name="licenses_explanation">ਫੌਂਟ ਅਤੇ ਫਾਰਮੈਟ ਕੀਤੀ ਲਿਖਤ ਲਈ ਲਾਇਬ੍ਰੇਰੀਆਂ</string>
+    <string name="save">ਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="do_not_save">ਰੱਖਿਅਤ ਨਾ ਕਰੋ</string>
+    <string name="save_question">ਕੀ ਤਬਦੀਲੀਆਂ ਰੱਖਿਅਤ ਕਰਨੀਆਂ ਹਨ?</string>
+    <string name="save_question_text">ਜੇ ਤੁਸੀਂ ਰੱਖਿਅਤ ਨਹੀਂ ਕਰਦੇ, ਤਾਂ ਨੋਟ ਵਿੱਚ ਪਹਿਲਾਂ ਵਾਲੀ ਲਿਖਤ ਵਾਪਸ ਆ ਜਾਵੇਗੀ। ਤੁਸੀਂ ਜੋ ਟਾਈਪ ਕੀਤਾ ਹੈ, ਉਹ “ਪਿਛਲੇ ਵਰਜਨ” ਵਿੱਚ 30 ਦਿਨਾਂ ਤੱਕ ਰਹੇਗਾ।</string>
+    <string name="save_question_new">ਜੇ ਤੁਸੀਂ ਰੱਖਿਅਤ ਨਹੀਂ ਕਰਦੇ, ਤਾਂ ਨਵਾਂ ਨੋਟ ਰੱਦੀ ਵਿੱਚ ਚਲਾ ਜਾਵੇਗਾ ਅਤੇ ਉੱਥੇ 30 ਦਿਨਾਂ ਤੱਕ ਰਹੇਗਾ।</string>
+    <string name="message_discarded">ਤਬਦੀਲੀਆਂ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀਆਂ ਗਈਆਂ</string>
+    <string name="reason_discarded">ਨੋਟ ਬੰਦ ਕਰਨ ਵੇਲੇ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਗਿਆ</string>
+    <string name="confirm_changes">ਬਦਲਿਆ ਹੋਇਆ ਨੋਟ ਬੰਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੁੱਛੋ</string>
+    <string name="confirm_changes_explanation">“ਰੱਖਿਅਤ ਕਰੋ” ’ਤੇ ਟੈਪ ਕਰਨ ਤੋਂ ਬਾਅਦ ਨਹੀਂ ਪੁੱਛਿਆ ਜਾਂਦਾ। ਟਾਈਪ ਕਰਨ ਵੇਲੇ ਲਿਖਤ ਆਪਣੇ-ਆਪ ਵੀ ਰੱਖਿਅਤ ਹੁੰਦੀ ਹੈ, ਇਸ ਲਈ ਐਪ ਬੰਦ ਹੋ ਜਾਣ ’ਤੇ ਵੀ ਕੁਝ ਨਹੀਂ ਗੁਆਚਦਾ।</string>
+    <string name="separators">ਨੋਟਾਂ ਵਿਚਕਾਰ ਲਕੀਰਾਂ</string>
+    <string name="sign_in_other_account">ਤੁਹਾਡੇ ਨੋਟਾਂ ਵਾਲਾ ਫੋਲਡਰ ਇਸ ਖਾਤੇ ਦਾ ਨਹੀਂ ਹੈ। ਉਸ ਫੋਲਡਰ ਵਾਲਾ ਖਾਤਾ ਚੁਣੋ ਜਾਂ ਪਹਿਲਾਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸਾਈਨ-ਆਊਟ ਕਰੋ।</string>
+    <string name="sign_in_not_available">Google ਇਸ ਫ਼ੋਨ ’ਤੇ ਜਾਂ ਐਪ ਦੇ ਇਸ ਵਰਜਨ ਲਈ ਸਾਈਨ-ਇਨ ਕਰਨ ਦੀ ਆਗਿਆ ਨਹੀਂ ਦਿੰਦਾ। ਇਸ ਲਈ Google Play ਸੇਵਾਵਾਂ ਦੀ ਲੋੜ ਹੈ। ਤੁਹਾਡੇ ਨੋਟ ਫ਼ੋਨ ’ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ।</string>
+    <string name="message_setting_failed">ਸੈਟਿੰਗ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ। ਕੀ ਫ਼ੋਨ ਦੀ ਸਟੋਰੇਜ ਭਰ ਗਈ ਹੈ?</string>
+</resources>
