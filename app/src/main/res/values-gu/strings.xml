@@ -345,7 +345,7 @@
     <string name="message_discarded">ફેરફારો સાચવ્યા નથી</string>
     <string name="reason_discarded">નોંધ બંધ કરતી વખતે સાચવ્યું નહોતું</string>
     <string name="confirm_changes">બદલાયેલી નોંધ બંધ કરતાં પહેલાં પૂછો</string>
-    <string name="confirm_changes_explanation">“સાચવો” પર ટૅપ કર્યા પછી પૂછતું નથી. તમે ટાઇપ કરો ત્યારે પણ લખાણ આપમેળે સચવાય છે, તેથી ઍપ બંધ થઈ જાય તો પણ કશું ગુમાવશો નહીં.</string>
+    <string name="confirm_changes_explanation">“સાચવો” પર ટૅપ કર્યા પછી પૂછતું નથી. તમે ટાઇપ કરો ત્યારે પણ લખાણ આપમેળે સચવાય છે, તેથી ઍપ બંધ થઈ જાય તો પણ કશું ખોવાતું નથી.</string>
     <string name="separators">નોંધો વચ્ચે લીટીઓ</string>
     <string name="sign_in_other_account">તમારી નોંધોનું ફોલ્ડર આ એકાઉન્ટનું નથી. તે ફોલ્ડરવાળું એકાઉન્ટ પસંદ કરો અથવા પહેલાં સેટિંગમાં સાઇન આઉટ કરો.</string>
     <string name="sign_in_not_available">Google આ ફોન પર અથવા ઍપના આ વર્ઝન માટે સાઇન ઇન કરવાની મંજૂરી આપતું નથી. તેના માટે Google Play સેવાઓ જરૂરી છે. તમારી નોંધો ફોન પર જ રહે છે.</string>
