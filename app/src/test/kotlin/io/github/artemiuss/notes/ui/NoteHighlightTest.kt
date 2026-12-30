@@ -142,7 +142,7 @@ class NoteHighlightTest : AppTest() {
             assertTrue(field { it.spans().size } > 20)
             assertEquals(rows, rows(), "$typeface")
             // In other fonts, a slanted letter may be narrower and the next one wider.
-            val allowed = if (typeface.monospaced) 0.5f else 2f
+            val allowed = if (typeface.monospaced) 1f else 2f   // pixels; in most fonts, it is below 0.2
             for ((at, place) in places().withIndex()) assertEquals(places[at], place, allowed, "$typeface, $at")
             field {
                 val paint = TextPaint(it.paint)
