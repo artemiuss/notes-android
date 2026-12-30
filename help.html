@@ -46,8 +46,8 @@
   <p>To make sure that the file is genuine, see <a href="https://github.com/artemiuss/notes-android#install">"Is the APK genuine?" in the README</a>. This check needs a computer.</p>
 
   <h3 id="update">Updates</h3>
-  <!-- Version 0.4: describe the check for new versions here. -->
-  <p>Notes does not update itself. There are two ways:</p>
+  <p>From version 0.4 on, open <strong>Settings</strong>, tap <strong>Check for a new version</strong>, then <strong>Update</strong>. The first time, Android asks you to allow Notes to install apps. Turn this on and go back; the update goes on by itself. Your notes are saved first. Android closes the app for the update, so open it again afterwards. To be told about new versions, switch on <strong>Check once a day</strong>.</p>
+  <p>If you have an older version, or prefer another way:</p>
   <ul>
     <li>Download the newer file from the same page and install it over the old app.</li>
     <li>Or use <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>, a free app that looks for new versions. Add this address to it: <code>https://github.com/artemiuss/notes-android</code></li>
@@ -62,15 +62,14 @@
   <ul>
     <li><strong>The warning is correct.</strong> Google checks apps that ask for access to Drive, if the developer requests it. We have not requested it, so Google has not checked Notes. The warning does not mean that Google found something bad, and it does not mean that the app is harmless.</li>
     <li><strong>The app gets access to your whole Drive.</strong> Google's list says: "See, edit, create, and delete all of your Google Drive files". There is a narrower permission, but with it the app cannot see files that you add from a computer.</li>
-    <li><strong>What the app does with the access:</strong> it shows your folders so that you can choose one, and then works only with the <code>.md</code> and <code>.txt</code> files in that folder. If one of these files is moved elsewhere, the app checks where it went. It moves files to the Drive trash, but never deletes them permanently. It also reads the e-mail address of the account, to show it to you and to sign in again. Nothing is sent to us. See the <a href="privacy.html">privacy policy</a>.</li>
+    <li><strong>What the app does with the access:</strong> it shows your folders so that you can choose one, creates a new folder if you ask for it, and then works only with the <code>.md</code> and <code>.txt</code> files in that folder. If one of these files is moved elsewhere, the app checks where it went. It moves files to the Drive trash, but never deletes them permanently. It also reads the e-mail address of the account, to show it to you and to sign in again. Nothing is sent to us. See the <a href="privacy.html">privacy policy</a>.</li>
     <li><strong>This is a question of trust.</strong> Google does not limit the app to one folder; the app limits itself. The <a href="https://github.com/artemiuss/notes-android">source code</a> is public, so anyone who can read code can check it.</li>
   </ul>
   <p>If you are not comfortable with this, do not connect Drive. You could also use a separate Google account that has only your notes.</p>
 
   <h3 id="connect">Step by step</h3>
-  <!-- Version 0.4: a folder can be created in the app. Change steps 1 and 6. -->
   <ol>
-    <li>In Google Drive, create a folder for your notes, or choose one that you have. It must be in My Drive. The app cannot create it.</li>
+    <li>Decide which folder to use. It must be in My Drive. You can choose one that you have, or create a new one in the app in step 6.</li>
     <li>In Notes, tap <strong>Connect Google Drive</strong>, then <strong>Sign in with Google</strong>.</li>
     <li>Choose your Google account.
       <img src="help-account.png" width="600" height="535" loading="lazy" alt="Google's window &quot;Choose an account&quot;. It says that Notes is requesting access to your Google Account and lists the accounts on the phone."></li>
@@ -78,7 +77,7 @@
       <img src="help-warning.png" width="600" height="966" loading="lazy" alt="Google's warning &quot;Google hasn't verified this app&quot;. A red box says to continue only if you understand the risks and trust the developer. In it is the link &quot;Go to Notes (unsafe)&quot;. Below is the blue button &quot;Back to safety&quot;."></li>
     <li>Google shows what the app will be able to do. To agree, scroll down to the end and tap <strong>Continue</strong>.
       <img src="help-access.png" width="600" height="1292" loading="lazy" alt="Google's page &quot;Notes wants access to your Google Account&quot;. It says that Notes will be able to see, edit, create, and delete all of your Google Drive files. A round button with an arrow scrolls down."></li>
-    <li>Notes shows the folders in My Drive. Open your folder and tap <strong>Use this folder</strong>.</li>
+    <li>Notes shows the folders in My Drive. Open your folder, or tap <strong>New folder</strong> to create one; it opens by itself. Then tap <strong>Use this folder</strong>.</li>
     <li>Read what will happen to your notes and tap <strong>Connect the folder</strong>. Notes from the phone are uploaded to the folder, and the <code>.md</code> and <code>.txt</code> files in it are downloaded. Nothing is deleted.</li>
   </ol>
   <p>The app is young. Keep a backup of important notes, or try it first with a copy of your folder.</p>
@@ -102,6 +101,9 @@
     <li><strong>Save.</strong> The app saves your text by itself every few seconds. The <strong>Save</strong> button, a floppy disk at the top, means "I want to keep this".</li>
     <li><strong>The question "Save the changes?"</strong> appears when you close a changed note without tapping <strong>Save</strong>. <strong>Don’t save</strong> brings the earlier text back. A new note goes to the trash instead. Changes can reach Drive before you answer, for example if you leave the app; <strong>Don’t save</strong> then puts the earlier text back there too. To switch the question off, open <strong>Settings</strong>, <strong>Ask before closing a changed note</strong>.</li>
     <li><strong>Previous versions.</strong> Touch and hold a note in the list, then tap <strong>Previous versions</strong>. For 30 days, you find there the texts that sync replaced and the changes that you did not save. <strong>Restore</strong> makes a new note from the old text.</li>
+    <li><strong>Replace.</strong> In a note, open <strong>More options</strong>, then <strong>Replace in the note</strong>.</li>
+    <li><strong>Boxes.</strong> If a note has check boxes, <strong>More options</strong> has <strong>Boxes</strong>: move the done entries to the end, uncheck all, or delete the done ones. An entry with something open inside is not deleted.</li>
+    <li><strong>A note on the home screen.</strong> Touch and hold a free place on the home screen, open the widgets, and choose <strong>Note</strong> from this app. Then choose the note. Tap a box to tick it, or the text to open the note.</li>
     <li><strong>Trash.</strong> Open <strong>More options</strong> above the list, then <strong>Trash</strong>. Deleted notes stay there for 30 days, and <strong>Restore</strong> brings them back. If you delete a synced note, its file goes to the trash in Google Drive too.</li>
   </ul>
 
