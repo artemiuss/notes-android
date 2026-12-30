@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Тэмдэглэл</string>
+    <string name="back">Буцах</string>
+    <string name="cancel">Цуцлах</string>
+    <string name="clear">Арилгах</string>
+    <string name="connect">Google Drive-г холбох</string>
+    <string name="connect_short">Холбох</string>
+    <string name="choose_folder">Фолдер сонгох</string>
+    <string name="decide">Шийдэх</string>
+    <string name="delete">Устгах</string>
+    <string name="got_it">Ойлголоо</string>
+    <string name="more_options">Нэмэлт сонголтууд</string>
+    <string name="name">Нэр</string>
+    <string name="open">Нээх</string>
+    <string name="previous_versions">Өмнөх хувилбарууд</string>
+    <string name="rename">Нэр өөрчлөх</string>
+    <string name="restore">Сэргээх</string>
+    <string name="sort_selected">Сонгосон</string>
+    <string name="sign_in">Нэвтрэх</string>
+    <string name="sign_out">Гарах</string>
+    <string name="sync">Синк</string>
+    <string name="syncing">Синк хийж байна…</string>
+    <string name="trash">Хогийн сав</string>
+    <string name="try_again">Дахин оролдох</string>
+    <string name="undo">Буцаах</string>
+    <string name="yesterday">Өчигдөр</string>
+    <string name="last_sync">Синк хийсэн: %1$s</string>
+    <string name="note_text">Тэмдэглэлийн текст</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Хогийн сав руу зөөсөн</string>
+    <string name="message_connect_first">Тэмдэглэлээ синк хийхийн тулд Google Drive-г холбоно уу</string>
+    <string name="message_failed">Амжилтгүй боллоо. Юу ч өөрчлөгдөөгүй.</string>
+    <string name="message_folder">“%1$s” фолдерыг холбосон</string>
+    <string name="message_restored">“%1$s” нэрээр сэргээсэн</string>
+    <string name="message_signed_out">Бүртгэлээс гарсан</string>
+    <string name="message_settings_lost">Тохиргоо гэмтсэн байсан тул өгөгдмөл утга руу буцаасан. Тэмдэглэлүүд бэхэлгээгүй болсон ч агуулга нь өөрчлөгдөөгүй.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Зөрчил: Drive дахь хувилбар</string>
+    <string name="state_conflict_phone">Зөрчил: утсан дахь хувилбар</string>
+    <string name="state_damaged">Энэ утсан дээр гэмтсэн</string>
+    <string name="state_not_in_drive">Drive-д байхгүй</string>
+    <string name="state_only_on_phone">Зөвхөн энэ утсан дээр</string>
+    <string name="state_recovered">Сэргээсэн текст</string>
+    <string name="state_removal_approved">Дараагийн синкээр хасна</string>
+    <string name="state_removal_asked">Drive-аас хассан уу?</string>
+    <string name="state_synced">Синк хийсэн</string>
+    <string name="state_waiting">Байршуулахыг хүлээж байна</string>
+
+    <!-- Note list -->
+    <string name="notes">Тэмдэглэл</string>
+    <string name="new_note">Шинэ тэмдэглэл</string>
+    <string name="new_note_name">Шинэ тэмдэглэл.md</string>
+    <string name="no_notes">Одоогоор тэмдэглэл алга. Эхнийхийг бичихийн тулд + дээр товшино уу.</string>
+    <string name="date">Огноо</string>
+    <string name="sorted">Эрэмбэ: %1$s</string>
+    <string name="sort_newest">Шинэ нь эхэнд</string>
+    <string name="sort_oldest">Хуучин нь эхэнд</string>
+    <string name="sort_a_z">Нэр, А-аас Я</string>
+    <string name="sort_z_a">Нэр, Я-аас А</string>
+    <string name="search">Хайх</string>
+    <string name="search_hint">Нэр болон текстээс хайх</string>
+    <string name="close_search">Хайлтыг хаах</string>
+    <string name="nothing_found">“%1$s” хайлтаар юу ч олдсонгүй</string>
+    <string name="banner_unsaved">“%1$s” тэмдэглэлийн текстийг хадгалж чадсангүй. Аппыг битгий хаагаарай, дахин оролдсоор байна.</string>
+    <string name="banner_sign_in">Синк зогссон: Google таныг дахин нэвтрэхийг хүсэж байна. Таны тэмдэглэлүүд энэ утсан дээр аюулгүй байна.</string>
+    <string name="banner_not_connected">Таны тэмдэглэлүүд зөвхөн энэ утсан дээр байна. Синк хийхийн тулд Google Drive-г холбоно уу.</string>
+    <string name="banner_no_folder">Google Drive дахь тэмдэглэлүүдтэй фолдероо сонгоно уу.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Хадгалаагүй</string>
+    <string name="editor_saving">Хадгалж байна…</string>
+    <string name="editor_waiting">Утсанд хадгалсан, байршуулахыг хүлээж байна</string>
+    <string name="save_failed">Текстийг утсанд хадгалж чадсангүй. Сул зай байхгүй байж магадгүй. Текст энд хэвээр байгаа бөгөөд апп дахин оролдсоор байна. Аппыг битгий хаагаарай.</string>
+    <string name="notice_conflict_copy">Таныг бичиж байх үед энэ тэмдэглэл Drive дээр өөрчлөгдсөн. Таны текст одоо энэ тусдаа хуулбарт байна. Эх тэмдэглэлд Drive дахь хувилбар байна.</string>
+    <string name="notice_new_note">Таныг бичиж байх үед эх тэмдэглэлийг хассан. Таны текстийг “%1$s” нэртэй шинэ тэмдэглэл болгон хадгалсан.</string>
+    <string name="notice_removed">Энэ тэмдэглэлийг хассан бөгөөд хогийн саванд байна. Хэрэв та текстийг өөрчилбөл энэ нь шинэ тэмдэглэл болно.</string>
+    <string name="mark_conflict_phone">Тэмдэглэлийг энэ утсан дээр ч, Drive дээр ч өөрчилсөн. Энэ хуулбарт энэ утасны хувилбар байгаа, харин эх тэмдэглэлд Drive дахь хувилбар байгаа. Хоёуланг нь хадгалсан.</string>
+    <string name="mark_conflict_drive">Тэмдэглэлийг энэ утсан дээр ч, Drive дээр ч өөрчилсөн. Энэ бол Drive дахь хувилбар, харин энэ утасны хувилбар тусдаа хуулбарт байгаа. Хоёуланг нь хадгалсан.</string>
+    <string name="mark_recovered">Энэ текстийг өөр төхөөрөмж дээр бичсэн бөгөөд байршуулах үед дээр нь өөр текст дарж бичигдсэн. Апп үүнийг тусдаа тэмдэглэл болгон хадгалсан.</string>
+    <string name="mark_recovered_several">Байршуулах үед өөр төхөөрөмжийн текстүүд дээр дарж бичигдсэн байж магадгүй. Тэдгээр нь энэ тэмдэглэлийн өмнөх хувилбаруудын дунд 30 хоног байна.</string>
+    <string name="mark_removal_asked">Drive дахь фолдероос олон тэмдэглэл нэг дор алга болсон бөгөөд энэ нь тэдний нэг юм.</string>
+    <string name="read_only_not_utf8">Энэ файл UTF-8 биш тул энд зөвхөн унших боломжтой. Зарим тэмдэгт буруу байж магадгүй. UTF-8 хуулбарыг нь засах боломжтой бөгөөд файл өөрөө хэвээр үлдэнэ.</string>
+    <string name="read_only_too_large">Энэ файл 2 МБ-аас том тул энд зөвхөн унших боломжтой.</string>
+    <string name="damaged_explanation">Энэ тэмдэглэлийн текст энэ утсан дээр гэмтсэн. Хэрэв тэмдэглэл Drive-д байгаа бол дараагийн синкээр дахин татна. Өмнөх хувилбаруудыг нь мөн үзээрэй.</string>
+    <string name="note_missing">Энэ тэмдэглэл байхгүй болсон. Хогийн савнаас хайна уу.</string>
+    <string name="redo">Дахин хийх</string>
+    <string name="find_in_note">Тэмдэглэлээс олох</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">Өмнөх илэрц</string>
+    <string name="find_next">Дараагийн илэрц</string>
+    <string name="line_numbers">Мөрийн дугаар</string>
+    <string name="current_line">Одоогийн мөрийг тодруулах</string>
+    <string name="highlight">Markdown-г тодруулах</string>
+    <string name="auto_indent">Шинэ мөрийг өмнөхтэй нь ижил догол мөрөөр эхлүүлэх</string>
+    <string name="auto_capitals">Өгүүлбэрийг том үсгээр эхлүүлэх</string>
+    <string name="suggestions">Үг санал болгох, засах</string>
+    <string name="line_spacing">Мөр хоорондын зай</string>
+    <string name="line_spacing_tight">Нарийн</string>
+    <string name="line_spacing_normal">Энгийн</string>
+    <string name="line_spacing_wide">Өргөн</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Одоо синк хийх</string>
+    <string name="never_synced">Одоогоор синк хийгээгүй</string>
+    <string name="last_success">Хамгийн сүүлд амжилттай синк хийсэн: %1$s</string>
+    <string name="needs_attention">Анхаарах шаардлагатай</string>
+    <string name="activity">Үйл ажиллагаа</string>
+    <string name="no_activity">Одоогоор юу ч болоогүй байна.</string>
+    <string name="result_finished">Асуудалгүй дууссан</string>
+    <string name="result_no_folder">Google Drive-н фолдер холбоогүй байна. Тэмдэглэлүүд зөвхөн энэ утсан дээр байна.</string>
+    <string name="result_already_running">Өөр синк явагдаж байсан.</string>
+    <string name="result_cancelled">Синк тасалдсан. Дараагийн синк үргэлжлүүлнэ.</string>
+    <string name="result_folder_unavailable">Фолдер Drive-д боломжгүй эсвэл тэндхийн хогийн саванд байна. Үүнээс болж ямар ч тэмдэглэл өөрчлөгдөөгүй.</string>
+    <string name="result_sign_in_needed">Google таныг дахин нэвтрэхийг хүсэж байна. Тэр хүртэл өөрчлөлтүүд утсан дээр үлдэнэ.</string>
+    <string name="result_drive_error">Google Drive-тай холбогдож чадаагүй эсвэл хүсэлтээс татгалзсан. Өөрчлөлтүүд утсан дээр үлдэх бөгөөд дараа нь байршуулна.</string>
+    <string name="database_unreadable">Энэ утсан дахь тэмдэглэлүүдийг унших боломжгүй байна. Апп юуг ч өөрчлөөгүй, устгаагүй. Аппыг хаагаад дахин нээнэ үү. Хэрэв та хуучин хувилбар суулгасан бол шинэ хувилбарыг нь дахин суулгана уу.</string>
+    <string name="result_storage_error">Тэмдэглэлүүдийг утсанд хадгалж чадсангүй. Сул зайг шалгана уу.</string>
+    <string name="not_in_drive_explanation">Файлыг бүрмөсөн устгасан эсвэл апп түүнд хандах эрхээ алдсан. Тэмдэглэл энэ утсан дээр хэвээр байна.</string>
+    <string name="delete_from_phone">Утаснаас устгах</string>
+    <string name="upload_again">Drive-д дахин байршуулах</string>
+    <string name="removals_explanation">Тэдгээр нь энэ утсан дээр хэвээр байна. Санаатайгаар хассан уу?</string>
+    <string name="remove_from_phone">Тийм, хогийн сав руу зөөх</string>
+    <string name="keep_and_upload">Үгүй, дахин байршуулах</string>
+    <string name="event_uploaded">Байршуулсан</string>
+    <string name="event_downloaded">Татсан</string>
+    <string name="event_created">Drive-д үүсгэсэн</string>
+    <string name="event_trashed">Drive дахь хогийн сав руу зөөсөн</string>
+    <string name="event_removed">Энэ утсан дахь хогийн сав руу зөөсөн</string>
+    <string name="event_deletion_cancelled">Устгахыг цуцалсан, тэмдэглэлийг Drive дээр өөрчилсөн байна</string>
+    <string name="event_conflict">Зөрчил, хоёр хувилбарыг хоёуланг нь хадгалсан</string>
+    <string name="event_recovered">Дарж бичигдсэн текстийг сэргээсэн</string>
+    <string name="event_renamed">Нэрийг Drive дээр өөрчилсөн</string>
+    <string name="event_name_replaced">Нэрийг хоёр талд өөрчилсөн, Drive дахь нэрийг үлдээсэн</string>
+    <string name="event_previous_name">Утсан дахь нэр: %1$s</string>
+    <string name="event_not_in_drive">Drive-аас олдсонгүй</string>
+    <string name="event_history_unavailable">Засвар дээр дарж бичсэн эсэхийг шалгаж чадсангүй</string>
+    <string name="event_failed">Синк хийгээгүй</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Тэмдэглэлүүд энэ хогийн саванд 30 хоног хадгалагдана.</string>
+    <string name="trash_empty">Хогийн сав хоосон байна. Устгасан тэмдэглэлүүд энд 30 хоног хадгалагдана.</string>
+    <string name="versions_hint">Синкээр сольсон текстүүд болон таны хадгалаагүй өөрчлөлтүүд энд 30 хоног байна. Сэргээхэд шинэ тэмдэглэл үүснэ.</string>
+    <string name="versions_empty">Өмнөх хувилбар алга. Синкээр сольсон текстүүд болон таны хадгалаагүй өөрчлөлтүүд энд 30 хоног байна.</string>
+    <string name="reason_deleted_on_phone">Энэ утсан дээр устгасан</string>
+    <string name="reason_removed_in_drive">Drive дээр устгасан эсвэл зөөсөн</string>
+    <string name="reason_folder_changed">Drive-н фолдер эсвэл бүртгэлийг сольсон</string>
+    <string name="reason_previous_version">Drive дахь хувилбараар сольсон</string>
+    <string name="reason_overwritten">Байршуулах үед Drive дээр дарж бичигдсэн</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Текстийг харах</string>
+    <string name="saved_damaged">Энэ текст утсан дээр гэмтсэн тул харуулах боломжгүй.</string>
+    <string name="saved_missing">Энэ зүйл хогийн саванд байхгүй болсон.</string>
+
+    <!-- Settings -->
+    <string name="settings">Тохиргоо</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Үүнгүйгээр тэмдэглэлүүд зөвхөн энэ утсан дээр үлдэнэ</string>
+    <string name="account">Бүртгэл</string>
+    <string name="folder">Фолдер</string>
+    <string name="no_folder">Одоогоор сонгоогүй</string>
+    <string name="sign_out_explanation">Апп эхлээд тэмдэглэлүүд яах вэ гэдгийг харуулна</string>
+    <string name="theme">Загвар</string>
+    <string name="theme_system">Системийнхтэй адил</string>
+    <string name="theme_light">Цайвар</string>
+    <string name="theme_dark">Бараан</string>
+    <string name="typeface_monospace">Системийн тэгш өргөнтэй фонт</string>
+    <string name="typeface_sans">Серифгүй</string>
+    <string name="wrap_lines">Урт мөрийг дараагийн мөрөнд шилжүүлэх</string>
+    <string name="font_size">Фонтын хэмжээ</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Цэцэг услах</string>
+    <string name="lists">Жагсаалт</string>
+    <string name="density_comfortable">Уужим</string>
+    <string name="density_compact">Шахмал, дэлгэцэд илүү олон тэмдэглэл</string>
+    <string name="show_previews">Текстийн эхлэлийг харуулах</string>
+    <string name="about">Аппын тухай</string>
+    <string name="licenses">Лиценз</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Апп таны тэмдэглэлүүдийг таны сонгосон Google Drive-н фолдерт энгийн .md болон .txt файл хэлбэрээр хадгална.</string>
+    <string name="sign_in_privacy">Google танаас Google Drive-д хандах зөвшөөрөл хүснэ. Тэмдэглэлүүд зөвхөн энэ утас болон Google Drive-н хооронд дамжина.</string>
+    <string name="sign_in_google">Google-ээр нэвтрэх</string>
+    <string name="sign_in_refused">Хандах зөвшөөрөл өгөөгүй. Үүнгүйгээр синк ажиллах боломжгүй.</string>
+    <string name="drive_unreachable">Google Drive-тай холбогдож чадсангүй. Холболтоо шалгана уу.</string>
+    <string name="my_drive">Миний Драйв</string>
+    <string name="folder_explanation">Тэмдэглэлүүдтэй фолдероо нээнэ үү. Доторх .md болон .txt файлуудыг нь синк хийнэ, харин дэд фолдеруудыг синк хийхгүй.</string>
+    <string name="no_subfolders">Энд дэд фолдер алга</string>
+    <string name="use_this_folder">Энэ фолдерыг ашиглах</string>
+    <string name="connect_folder">Фолдерыг холбох</string>
+    <string name="change_folder">Фолдерыг солих</string>
+    <string name="new_folder">Шинэ фолдер: %1$s</string>
+    <string name="old_folder">Одоогийн фолдер: %1$s</string>
+    <string name="checking_notes">Аль тэмдэглэлүүд Drive-д аюулгүй байгааг шалгаж байна…</string>
+    <string name="changing_folder">Дуусаагүй байршуулалтыг шалгаж, холболтыг сольж байна…</string>
+    <string name="no_notes_affected">Энэ утсан дээр тэмдэглэл байхгүй тул энд юу ч өөрчлөгдөхгүй.</string>
+    <string name="confirmed_explanation">Тэдгээр нь энэ утаснаас аппын хогийн сав руу зөөгдөж, тэнд 30 хоног хадгалагдана. Drive дахь файлууд өөрчлөгдөхгүй.</string>
+    <string name="others_explanation">Тэдгээрийн текст Drive-д байхгүй эсвэл үүнийг шалгаж чадаагүй. Цорын ганц хуулбар нь энэ утсан дээр байж магадгүй.</string>
+    <string name="others_keep">Тэднийг үлдээж, шинэ фолдерт байршуулах</string>
+    <string name="others_keep_sign_out">Тэднийг энэ утсан дээр үлдээх</string>
+    <string name="others_trash">Тэднийг аппын хогийн сав руу 30 хоног зөөх</string>
+    <string name="change_unsaved">Нээлттэй тэмдэглэлийн текстийг хадгалж чадсангүй. Эхлээд тэр тэмдэглэл рүү буцна уу.</string>
+    <string name="change_unreachable">Google Drive-тай холбогдож чадаагүй тул дуусаагүй байршуулалтыг шалгаж чадсангүй. Юу ч өөрчлөгдөөгүй. Холболттой үедээ дахин оролдоно уу.</string>
+    <string name="change_sign_in_title">Эхлээд хуучин бүртгэлдээ нэвтэрнэ үү</string>
+    <string name="change_sign_in">Байршуулалт тасалдсан. Энэ байршуулалт өөр төхөөрөмж дээр хийсэн засвар дээр дарж бичсэн эсэхийг апп Drive-аас шалгах ёстой. Одоогоор юу ч өөрчлөгдөөгүй.</string>
+    <string name="skip_check_explanation">Хэрэв та тэр бүртгэлд нэвтрэх боломжгүй болсон бол шалгалгүйгээр үргэлжлүүлж болно. Энэ утсан дахь тэмдэглэлүүд тань өөрчлөгдөхгүй, гэхдээ өөр төхөөрөмж дээр хийсэн засвар дээр дарж бичсэн байвал апп түүнийг сэргээх боломжгүй болно.</string>
+    <string name="skip_check">Шалгалгүй үргэлжлүүлэх</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Синк, %1$d тэмдэглэлд анхаарах шаардлагатай</item>
+        <item quantity="other">Синк, %1$d тэмдэглэлд анхаарах шаардлагатай</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive дахь фолдероос %1$d тэмдэглэл алга болсон. Санаатайгаар хассан уу?</item>
+        <item quantity="other">Drive дахь фолдероос %1$d тэмдэглэл алга болсон. Санаатайгаар хассан уу?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive дахь фолдероос %1$d тэмдэглэл алга болсон</item>
+        <item quantity="other">Drive дахь фолдероос %1$d тэмдэглэл алга болсон</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d тэмдэглэлийг синк хийж чадсангүй. Дараагийн синкээр дахин оролдоно.</item>
+        <item quantity="other">%1$d тэмдэглэлийг синк хийж чадсангүй. Дараагийн синкээр дахин оролдоно.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d хоног үлдсэн</item>
+        <item quantity="other">%1$d хоног үлдсэн</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">Энэ утасны %1$d тэмдэглэлийг энэ фолдерт байршуулна. Фолдер дахь тэмдэглэлүүдийг татна. Юуг ч устгахгүй.</item>
+        <item quantity="other">Энэ утасны %1$d тэмдэглэлийг энэ фолдерт байршуулна. Фолдер дахь тэмдэглэлүүдийг татна. Юуг ч устгахгүй.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d тэмдэглэл Drive-д аюулгүй байна</item>
+        <item quantity="other">%1$d тэмдэглэл Drive-д аюулгүй байна</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d тэмдэглэл зөвхөн энэ утсан дээр байж магадгүй</item>
+        <item quantity="other">%1$d тэмдэглэл зөвхөн энэ утсан дээр байж магадгүй</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Дээр нь бэхлэх</string>
+    <string name="unpin">Бэхэлснийг болиулах</string>
+    <string name="pinned">Бэхэлсэн</string>
+    <string name="share">Хуваалцах</string>
+    <string name="share_empty">Хуваалцах текст алга</string>
+    <string name="share_too_long">Энэ тэмдэглэл хэт урт тул Android өөр апп руу дамжуулах боломжгүй</string>
+    <string name="received_empty">Юу ч хадгалаагүй: текст байгаагүй</string>
+    <string name="received_not_saved">Хуваалцсан текстийг хадгалж чадсангүй. Сул зай байхгүй байж магадгүй. Аппыг битгий хаагаарай, дахин оролдсоор байна.</string>
+    <string name="behaviour">Апп</string>
+    <string name="app_lock">Аппын түгжээ</string>
+    <string name="app_lock_explanation">Таныг аппыг нээхэд утасны хурууны хээ, царай эсвэл ПИН-г асууна. Энэ нь таны түгжээгүй утсыг барьж буй хүнээс тэмдэглэлүүдийг нууна. Тэмдэглэлүүдийг шифрлэхгүй.</string>
+    <string name="open_last">Сүүлийн тэмдэглэлийг нээх</string>
+    <string name="open_last_explanation">Аппаас гарахад нээлттэй байсан тэмдэглэлээс эхлэх</string>
+    <string name="language">Хэл</string>
+    <string name="language_explanation">Утасны энэ аппад зориулсан тохиргоог нээнэ</string>
+    <string name="version">Хувилбар %1$s</string>
+    <string name="source_code">Эх код</string>
+    <string name="locked">Таны тэмдэглэлүүд түгжээтэй байна</string>
+    <string name="unlock">Түгжээг тайлах</string>
+    <string name="unlock_title">Тэмдэглэлийнхээ түгжээг тайлна уу</string>
+    <string name="lock_on_title">Аппын түгжээг асаах</string>
+    <string name="lock_off_title">Аппын түгжээг унтраах</string>
+    <string name="message_no_screen_lock">Эхлээд утасныхаа тохиргоонд ПИН, хээ эсвэл нууц үг тохируулна уу. Аппын түгжээ үүнийг ашигладаг.</string>
+    <string name="message_lock_off">Утсан дээр дэлгэцийн түгжээ байхгүй болсон тул аппын түгжээг унтраасан</string>
+    <string name="symbol_row">Гарын дээрх тэмдэгтийн мөр</string>
+    <string name="symbol_task">Тэмдэглэх нүд</string>
+    <string name="symbol_list">Жагсаалтын зүйл</string>
+    <string name="symbol_heading">Гарчиг</string>
+    <string name="symbol_outdent">Догол мөрийг багасгах</string>
+    <string name="symbol_indent">Догол мөрийг нэмэгдүүлэх</string>
+    <string name="symbol_bold">Тод</string>
+    <string name="symbol_italic">Налуу</string>
+    <string name="symbol_code">Код</string>
+    <string name="symbol_quote">Ишлэл</string>
+    <string name="symbol_link">Холбоос</string>
+    <string name="symbol_strike">Дундуур зураастай</string>
+    <string name="full_screen">Бүтэн дэлгэц</string>
+    <string name="leave_full_screen">Бүтэн дэлгэцээс гарах</string>
+    <string name="copy_as_utf8">Засах боломжтой хуулбар үүсгэх</string>
+    <string name="widget_description">Шинэ тэмдэглэл эхлүүлнэ</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Харьцуулах</string>
+    <string name="compare_with_other">Нөгөө хувилбартай харьцуулах</string>
+    <string name="compare_from_drive">Drive-аас</string>
+    <string name="compare_from_phone">Энэ утаснаас</string>
+    <string name="compare_from_device">“%1$s” төхөөрөмжөөс</string>
+    <string name="compare_original">Эх тэмдэглэл</string>
+    <string name="compare_copy">Зөрчлийн улмаас үүссэн хуулбар</string>
+    <string name="compare_previous">Өмнөх хувилбар</string>
+    <string name="compare_current">Одоогийн текст</string>
+    <string name="compare_choose">“%1$s” тэмдэглэл өөр хэд хэдэн хувилбартай. Алинтай нь харьцуулах вэ?</string>
+    <string name="compare_nothing">Энэ тэмдэглэлийн өөр хувилбар байхгүй болсон. Нэрийг нь өөрчилсөн, зөөсөн эсвэл устгасан байж магадгүй.</string>
+    <string name="compare_gone">“%1$s” тэмдэглэл байхгүй болсон. Хогийн савнаас хайна уу.</string>
+    <string name="compare_damaged">“%1$s” тэмдэглэлийн текст энэ утсан дээр гэмтсэн тул харьцуулах боломжгүй.</string>
+    <string name="compare_open">“%1$s” тэмдэглэлийг нээх</string>
+    <string name="compare_same">Текстүүд ижил байна.</string>
+    <string name="compare_same_line_breaks">Текстүүд ижил байна. Файлууд зөвхөн мөр таслалтыг хадгалсан байдлаараа ялгаатай: Windows шиг эсвэл бусад систем шиг.</string>
+    <string name="compare_same_mark">Текстүүд ижил байна. Файлууд зөвхөн мөр таслалтыг хадгалсан байдал эсвэл эхэнд байгаа үл үзэгдэх тэмдгээр ялгаатай.</string>
+    <string name="compare_same_unreadable">Харуулах боломжтой хэсэг нь ижил боловч файлууд нь ижил биш. Дор хаяж нэг нь UTF-8 биш байна.</string>
+    <string name="compare_rough">Эдгээр текст маш өөр тул хоёуланд нь байгаа зарим мөрийг өөрчлөгдсөн гэж харуулж магадгүй.</string>
+    <string name="compare_not_utf8">UTF-8 биш, зарим тэмдэгт буруу байж магадгүй</string>
+    <string name="compare_unsaved">Одоогоор хадгалаагүй. Хадгалах хүртэл хоёр хувилбар хоёулаа үлдэх ёстой.</string>
+    <string name="compare_with_current">Одоогийн тексттэй харьцуулах</string>
+    <string name="compare_removed_lines">Хассан мөрүүд нь энэ хувилбарынх:</string>
+    <string name="compare_added_lines">Нэмсэн мөрүүд нь энэ хувилбарынх:</string>
+    <string name="compare_removed_line">Хассан: %1$s</string>
+    <string name="compare_added_line">Нэмсэн: %1$s</string>
+    <string name="compare_empty_line">хоосон мөр</string>
+    <string name="compare_unfold">Эдгээр мөрийг харуулах</string>
+    <string name="compare_keep">Энэ хувилбарыг үлдээх</string>
+    <string name="compare_keep_title">Зөвхөн нэг хувилбарыг үлдээх үү?</string>
+    <string name="compare_keep_text">“%1$s” хогийн сав руу зөөгдөх бөгөөд тэндээс 30 хоногийн дотор сэргээх боломжтой.\n\n“%2$s” хэвээр үлдэнэ.</string>
+    <string name="compare_move_to_trash">Хогийн сав руу зөөх</string>
+    <string name="compare_changed">Тэмдэглэлүүдийн нэг нь дөнгөж сая өөрчлөгдсөн тул юуг ч зөөгөөгүй. Харьцуулалтыг дахин харна уу.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d мөр зөвхөн энэ хувилбарт байна</item>
+        <item quantity="other">%1$d мөр зөвхөн энэ хувилбарт байна</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">Өөрчлөгдөөгүй %1$d мөр</item>
+        <item quantity="other">Өөрчлөгдөөгүй %1$d мөр</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Унших</string>
+    <string name="edit_note">Засах</string>
+    <string name="typeface_serif">Серифтэй</string>
+    <string name="font">Фонт</string>
+    <string name="list_font">Тэмдэглэлийн жагсаалтын фонт</string>
+    <string name="show_sizes">Файлын хэмжээг харуулах</string>
+    <string name="open_links">Холбоос: доогуур нь зурж, товшиход нээх</string>
+    <string name="licenses_explanation">Фонтууд болон форматтай текстийн сангууд</string>
+    <string name="save">Хадгалах</string>
+    <string name="do_not_save">Хадгалахгүй</string>
+    <string name="save_question">Өөрчлөлтийг хадгалах уу?</string>
+    <string name="save_question_text">Хэрэв та хадгалахгүй бол тэмдэглэл өмнөх текстээ буцааж авна. Таны бичсэн зүйл “Өмнөх хувилбарууд” хэсэгт 30 хоног байна.</string>
+    <string name="save_question_new">Хэрэв та хадгалахгүй бол шинэ тэмдэглэл хогийн сав руу зөөгдөж, тэнд 30 хоног хадгалагдана.</string>
+    <string name="message_discarded">Өөрчлөлтийг хадгалаагүй</string>
+    <string name="reason_discarded">Тэмдэглэлийг хаахад хадгалаагүй</string>
+    <string name="confirm_changes">Өөрчилсөн тэмдэглэлийг хаахаас өмнө асуух</string>
+    <string name="confirm_changes_explanation">“Хадгалах” дээр товшсоны дараа асуухгүй. Таныг бичих явцад текст автоматаар мөн хадгалагддаг тул апп зогссон ч юу ч алдагдахгүй.</string>
+    <string name="separators">Тэмдэглэл хоорондын зураас</string>
+    <string name="sign_in_other_account">Тэмдэглэлүүдийн тань фолдер өөр бүртгэлд харьяалагддаг. Тэр бүртгэлийг сонгох эсвэл эхлээд тохиргооноос бүртгэлээсээ гарна уу.</string>
+    <string name="sign_in_not_available">Google энэ утсан дээр эсвэл аппын энэ хувилбарт нэвтрэхийг зөвшөөрөхгүй байна. Google Play үйлчилгээ шаардлагатай. Таны тэмдэглэлүүд утсан дээр үлдэнэ.</string>
+    <string name="message_setting_failed">Тохиргоог хадгалж чадсангүй. Утасны хадгалах сан дүүрсэн үү?</string>
+</resources>
