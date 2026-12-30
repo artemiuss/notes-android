@@ -389,7 +389,7 @@ internal class SyncPass(
         val bytes = download(file) ?: return
         notes.commit(bytes) { text ->
             val current = expect(note, sameText = true) ?: return@commit
-            with(notes) { newNote(conflictName(current.name), current.text, Mark.CONFLICT_PHONE) }
+            with(notes) { newNote(conflictName(current.name), current.text, Mark.CONFLICT_PHONE, current.editedAt) }
             put(current.withDriveText(text, file).copy(mark = Mark.CONFLICT_DRIVE))
             log(Event.Kind.CONFLICT, current.name)
         }
@@ -397,7 +397,7 @@ internal class SyncPass(
 
     private fun Note.withDriveText(text: TextHash, file: RemoteFile) = copy(
         text = text,
-        editedAt = notes.environment.now(),
+        editedAt = file.modifiedAt ?: notes.environment.now(),
         link = link!!.copy(base = Base(link.base.name, text, file.revisionId)),
     )
 
@@ -458,7 +458,8 @@ internal class SyncPass(
         val bytes = download(file) ?: return
         notes.commit(bytes) { text ->
             if (notes().any { it.trackedFileId() == file.id }) return@commit
-            val note = with(notes) { newNote(file.name, text) }
+            val editedAt = file.modifiedAt ?: notes.environment.now()
+            val note = with(notes) { newNote(file.name, text, editedAt = editedAt) }
             put(note.copy(link = Link(file.id, Base(file.name, text, file.revisionId))))
             log(Event.Kind.DOWNLOADED, file.name)
         }

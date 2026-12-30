@@ -222,6 +222,16 @@ class ReviewFindingsTest {
         assertEquals("one", String(notes.open("note-1")!!.bytes))
     }
 
+    @Test
+    fun `a downloaded note shows when the file was changed, not when it was downloaded`() {
+        drive.add("A.md", "one")
+        val dated = object : Drive by drive {
+            override fun list(folderId: String) = drive.list(folderId).map { it.copy(modifiedAt = 12345) }
+        }
+        SyncEngine(notes, dated).run()
+        assertEquals(12345, world.noteNamed("A.md").editedAt)
+    }
+
     // --- names and the editor ----------------------------------------------------------------------------------------
 
     @Test

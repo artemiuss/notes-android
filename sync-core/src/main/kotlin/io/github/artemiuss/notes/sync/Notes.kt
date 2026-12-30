@@ -154,8 +154,12 @@ public class Notes(
 
     internal fun Tx.visibleNames(): List<String> = notes().filter { !it.deleted }.map { it.name }
 
-    internal fun Tx.newNote(name: String, text: TextHash, mark: Mark? = null): Note =
-        Note(environment.newId(), name, text, environment.now(), mark = mark).also { put(it) }
+    internal fun Tx.newNote(
+        name: String,
+        text: TextHash,
+        mark: Mark? = null,
+        editedAt: Long = environment.now(),
+    ): Note = Note(environment.newId(), name, text, editedAt, mark = mark).also { put(it) }
 
     internal fun Tx.conflictName(name: String): String =
         uniqueName(nameWith(name, "conflict", environment.deviceName, environment.timeForName()), visibleNames())

@@ -58,6 +58,8 @@ public data class RemoteFile(
     /** Also true when only a parent folder was trashed. */
     val trashed: Boolean = false,
     val explicitlyTrashed: Boolean = false,
+    /** Only shown to the user. Never used in decisions. */
+    val modifiedAt: Long? = null,
 )
 
 public data class RemoteRevision(val id: String, val text: TextHash?)
