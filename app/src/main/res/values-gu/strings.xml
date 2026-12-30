@@ -95,7 +95,7 @@
     <string name="line_numbers">લાઇન નંબર</string>
     <string name="current_line">વર્તમાન લાઇન હાઇલાઇટ કરો</string>
     <string name="highlight">Markdown હાઇલાઇટ કરો</string>
-    <string name="auto_indent">નવી લાઇનમાં આગળની લાઇન જેવું ઇન્ડેન્ટ રાખો</string>
+    <string name="auto_indent">નવી લાઇનમાં પાછલી લાઇન જેવું ઇન્ડેન્ટ રાખો</string>
     <string name="auto_capitals">વાક્યનો પહેલો અક્ષર કેપિટલ કરો</string>
     <string name="suggestions">શબ્દો સૂચવો અને સુધારો</string>
     <string name="line_spacing">લાઇન વચ્ચેનું અંતર</string>
