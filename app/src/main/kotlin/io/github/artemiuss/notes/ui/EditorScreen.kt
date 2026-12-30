@@ -3,6 +3,7 @@ package io.github.artemiuss.notes.ui
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -136,6 +137,7 @@ internal fun EditorScreen(
     val state by session.state.collectAsStateWithLifecycle()
     val connection by model.services.connection.state.collectAsStateWithLifecycle()
     var renaming by rememberSaveable { mutableStateOf(false) }
+    val tools = NoteTools.remember()
 
     val view = LocalView.current
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
@@ -147,6 +149,8 @@ internal fun EditorScreen(
 
     val editable = state.content == EditorContent.Editable
     val noteId = state.note?.id
+    val finding = editable && tools.find.open
+    BackHandler(finding, tools::stopFinding)
     Scaffold(
         topBar = {
             TopAppBar(
@@ -176,9 +180,15 @@ internal fun EditorScreen(
                 actions = {
                     var open by remember { mutableStateOf(false) }
                     val close = { action: () -> Unit -> open = false; action() }
+                    if (editable) UndoButtons(session, tools)
                     Box {
                         IconAction(R.drawable.ic_more, stringResource(R.string.more_options)) { open = true }
                         DropdownMenu(open, { open = false }) {
+                            DropdownMenuItem(
+                                { Text(stringResource(R.string.find_in_note)) },
+                                { close(tools::startFinding) },
+                                enabled = editable,
+                            )
                             DropdownMenuItem(
                                 { Text(stringResource(R.string.rename)) },
                                 { close { renaming = true } },
@@ -227,11 +237,12 @@ internal fun EditorScreen(
         containerColor = MaterialTheme.colorScheme.surface,
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
+            if (finding) FindBar(tools)
             Banners(model, session, state, onVersions, onSync)
             Box(Modifier.weight(1f), Alignment.TopStart) {
                 when (val content = state.content) {
                     EditorContent.Loading -> {}
-                    EditorContent.Editable -> NoteTextField(session, settings, focus = remember { editor.isNew })
+                    EditorContent.Editable -> NoteTextField(session, settings, focus = remember { editor.isNew }, tools)
                     is EditorContent.ReadOnly -> ReadOnlyText(content.text, settings)
                     EditorContent.Damaged -> CenteredHint(stringResource(R.string.damaged_explanation))
                     EditorContent.Missing -> CenteredHint(stringResource(R.string.note_missing))

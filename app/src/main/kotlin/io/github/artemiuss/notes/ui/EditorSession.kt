@@ -92,6 +92,9 @@ class EditorSession(
 
     /** The position in the text that is at the top of the screen. */
     var top: Int = 0
+
+    /** Here and not in the screen, so that a rotation after a deletion does not make it final. */
+    internal val history = TextHistory()
     private var version = Version(null, "", TextFormat())
     private var screen: Screen? = null
 
@@ -295,6 +298,7 @@ class EditorSession(
             selectionEnd = end
             top = line
             text = new
+            history.clear()   // undoing must not bring back the text before a sync
             screen?.show(new, start, end)
         }
         version = Version(hash, new, format)

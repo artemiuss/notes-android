@@ -10,11 +10,22 @@
         <item name="android:colorAccent">@color/primary_light</item>
         <item name="android:colorControlActivated">@color/primary_light</item>
         <item name="android:textColorHighlight">@color/selection_light</item>
+        <item name="android:editTextStyle">@style/Notes.EditText.Light</item>
     </style>
 
     <style name="Theme.Notes.Editor.Dark" parent="android:Theme.Material.NoActionBar">
         <item name="android:colorAccent">@color/primary_dark</item>
         <item name="android:colorControlActivated">@color/primary_dark</item>
         <item name="android:textColorHighlight">@color/selection_dark</item>
+        <item name="android:editTextStyle">@style/Notes.EditText.Dark</item>
+    </style>
+
+    <!-- The editor has its own undo history. The one of Android keeps copies of the whole text. -->
+    <style name="Notes.EditText.Light" parent="android:Widget.Material.Light.EditText">
+        <item name="android:allowUndo">false</item>
+    </style>
+
+    <style name="Notes.EditText.Dark" parent="android:Widget.Material.EditText">
+        <item name="android:allowUndo">false</item>
     </style>
 </resources>

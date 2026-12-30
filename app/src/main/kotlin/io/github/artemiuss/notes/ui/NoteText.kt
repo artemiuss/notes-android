@@ -39,9 +39,6 @@ import io.github.artemiuss.notes.R
 
 // How the text of a note looks: the same in the editor, which is a platform view, and in the read-only views.
 
-/** 23 px for 14 px in the mockup. */
-internal const val LINE_HEIGHT = 23f / 14
-
 /** Every character of the file must be visible as it is, so `->` or `fi` must not become one sign. */
 internal const val NO_LIGATURES = "'liga' 0, 'clig' 0, 'calt' 0"
 
@@ -76,7 +73,7 @@ internal class TabStop(private val position: Int) : TabStopSpan {
 internal fun Settings.noteTextStyle() = TextStyle(
     color = MaterialTheme.colorScheme.onSurface,
     fontSize = fontSize.sp,
-    lineHeight = (fontSize * LINE_HEIGHT).sp,
+    lineHeight = (fontSize * lineSpacing.factor).sp,
     fontFamily = typeface.family,
     fontFeatureSettings = NO_LIGATURES,
 )

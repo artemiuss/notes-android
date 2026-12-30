@@ -84,6 +84,24 @@ internal fun SettingsScreen(
             family = { it.family },
         ) { typeface -> model.changeSettings { it.copy(typeface = typeface) } }
         SwitchRow(R.string.wrap_lines, settings.wrapLines) { on -> model.changeSettings { it.copy(wrapLines = on) } }
+        SwitchRow(R.string.line_numbers, settings.lineNumbers) { on -> model.changeSettings { it.copy(lineNumbers = on) } }
+        SwitchRow(R.string.current_line, settings.currentLine) { on -> model.changeSettings { it.copy(currentLine = on) } }
+        SwitchRow(R.string.auto_indent, settings.autoIndent) { on -> model.changeSettings { it.copy(autoIndent = on) } }
+        SwitchRow(R.string.auto_capitals, settings.autoCapitals) { on -> model.changeSettings { it.copy(autoCapitals = on) } }
+        SwitchRow(R.string.suggestions, settings.suggestions) { on -> model.changeSettings { it.copy(suggestions = on) } }
+        Text(
+            stringResource(R.string.line_spacing),
+            section.padding(top = 12.dp, bottom = 4.dp),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Choice(
+            listOf(
+                LineSpacing.TIGHT to R.string.line_spacing_tight,
+                LineSpacing.NORMAL to R.string.line_spacing_normal,
+                LineSpacing.WIDE to R.string.line_spacing_wide,
+            ),
+            settings.lineSpacing,
+        ) { spacing -> model.changeSettings { it.copy(lineSpacing = spacing) } }
         FontSize(settings) { size -> model.changeSettings { it.copy(fontSize = size) } }
 
         SectionTitle(R.string.lists, section)

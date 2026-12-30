@@ -57,7 +57,11 @@ android {
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
     }
 
-    testOptions.unitTests.isIncludeAndroidResources = true
+    testOptions.unitTests {
+        isIncludeAndroidResources = true
+        // Each process needs about 1 GB.
+        all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() / 4).coerceIn(1, 2) }
+    }
 }
 
 kotlin {

@@ -86,6 +86,20 @@
     <string name="read_only_too_large">Этот файл больше 2 МБ, поэтому его можно только читать.</string>
     <string name="damaged_explanation">Текст этой заметки на телефоне повреждён. Если она есть на Диске, следующая синхронизация скачает её снова. Посмотрите также прежние версии.</string>
     <string name="note_missing">Этой заметки больше нет. Поищите её в корзине.</string>
+    <string name="redo">Повторить</string>
+    <string name="find_in_note">Найти в заметке</string>
+    <string name="find_position">%1$d из %2$d</string>
+    <string name="find_previous">Предыдущее совпадение</string>
+    <string name="find_next">Следующее совпадение</string>
+    <string name="line_numbers">Номера строк</string>
+    <string name="current_line">Выделять текущую строку</string>
+    <string name="auto_indent">Новая строка с тем же отступом</string>
+    <string name="auto_capitals">Предложения с заглавной буквы</string>
+    <string name="suggestions">Подсказки слов на клавиатуре</string>
+    <string name="line_spacing">Межстрочный интервал</string>
+    <string name="line_spacing_tight">Плотный</string>
+    <string name="line_spacing_normal">Обычный</string>
+    <string name="line_spacing_wide">Широкий</string>
 
     <!-- Sync -->
     <string name="sync_now">Запустить</string>

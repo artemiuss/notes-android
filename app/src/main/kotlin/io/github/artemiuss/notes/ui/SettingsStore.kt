@@ -22,6 +22,15 @@ enum class Theme { SYSTEM, LIGHT, DARK }
 
 enum class NoteTypeface { MONOSPACE, JETBRAINS_MONO, SANS }
 
+/** The height of a line of the note text, as a multiple of the font size. */
+enum class LineSpacing(val factor: Float) {
+    TIGHT(1.35f),
+
+    /** 23 px for 14 px in the mockup. */
+    NORMAL(23f / 14),
+    WIDE(2f),
+}
+
 /** How much space the entries of a list take. */
 enum class ListDensity { COMFORTABLE, COMPACT }
 
@@ -34,6 +43,14 @@ data class Settings(
     val typeface: NoteTypeface = NoteTypeface.MONOSPACE,
     /** Without it, long lines go beyond the edge of the screen and the text scrolls sideways. */
     val wrapLines: Boolean = true,
+    val lineNumbers: Boolean = true,
+    val currentLine: Boolean = true,
+    val lineSpacing: LineSpacing = LineSpacing.NORMAL,
+    /** Whether a new line begins like the one before. Lists go on in either case. */
+    val autoIndent: Boolean = true,
+    val autoCapitals: Boolean = false,
+    /** The word suggestions of the keyboard, which also correct words. */
+    val suggestions: Boolean = false,
     val previews: Boolean = true,
     val density: ListDensity = ListDensity.COMFORTABLE,
     val sortBy: SortBy = SortBy.DATE,
@@ -72,6 +89,12 @@ class SettingsStore(private val store: DataStore<Preferences>) {
                 preferences[FONT_SIZE] = new.fontSize
                 preferences[TYPEFACE] = new.typeface.name
                 preferences[WRAP_LINES] = new.wrapLines
+                preferences[LINE_NUMBERS] = new.lineNumbers
+                preferences[CURRENT_LINE] = new.currentLine
+                preferences[LINE_SPACING] = new.lineSpacing.name
+                preferences[AUTO_INDENT] = new.autoIndent
+                preferences[AUTO_CAPITALS] = new.autoCapitals
+                preferences[SUGGESTIONS] = new.suggestions
                 preferences[PREVIEWS] = new.previews
                 preferences[DENSITY] = new.density.name
                 preferences[SORT_BY] = new.sortBy.name
@@ -92,6 +115,12 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             fontSize = (preferences[FONT_SIZE] ?: default.fontSize).coerceIn(Settings.FONT_SIZES),
             typeface = NoteTypeface.entries.find { it.name == preferences[TYPEFACE] } ?: default.typeface,
             wrapLines = preferences[WRAP_LINES] ?: default.wrapLines,
+            lineNumbers = preferences[LINE_NUMBERS] ?: default.lineNumbers,
+            currentLine = preferences[CURRENT_LINE] ?: default.currentLine,
+            lineSpacing = LineSpacing.entries.find { it.name == preferences[LINE_SPACING] } ?: default.lineSpacing,
+            autoIndent = preferences[AUTO_INDENT] ?: default.autoIndent,
+            autoCapitals = preferences[AUTO_CAPITALS] ?: default.autoCapitals,
+            suggestions = preferences[SUGGESTIONS] ?: default.suggestions,
             previews = preferences[PREVIEWS] ?: default.previews,
             density = ListDensity.entries.find { it.name == preferences[DENSITY] } ?: default.density,
             sortBy = SortBy.entries.find { it.name == preferences[SORT_BY] } ?: default.sortBy,
@@ -108,6 +137,12 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val FONT_SIZE = intPreferencesKey("font_size")
         val TYPEFACE = stringPreferencesKey("typeface")
         val WRAP_LINES = booleanPreferencesKey("wrap_lines")
+        val LINE_NUMBERS = booleanPreferencesKey("line_numbers")
+        val CURRENT_LINE = booleanPreferencesKey("current_line")
+        val LINE_SPACING = stringPreferencesKey("line_spacing")
+        val AUTO_INDENT = booleanPreferencesKey("auto_indent")
+        val AUTO_CAPITALS = booleanPreferencesKey("auto_capitals")
+        val SUGGESTIONS = booleanPreferencesKey("suggestions")
         val PREVIEWS = booleanPreferencesKey("previews")
         val DENSITY = stringPreferencesKey("density")
         val SORT_BY = stringPreferencesKey("sort_by")

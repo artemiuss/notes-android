@@ -86,6 +86,20 @@
     <string name="read_only_too_large">This file is larger than 2 MB, so it can only be read here.</string>
     <string name="damaged_explanation">The text of this note is damaged on this phone. If the note is in Drive, the next sync downloads it again. Look at the previous versions as well.</string>
     <string name="note_missing">This note does not exist any more. Look in the trash.</string>
+    <string name="redo">Redo</string>
+    <string name="find_in_note">Find in the note</string>
+    <string name="find_position">%1$d of %2$d</string>
+    <string name="find_previous">Previous match</string>
+    <string name="find_next">Next match</string>
+    <string name="line_numbers">Line numbers</string>
+    <string name="current_line">Highlight the current line</string>
+    <string name="auto_indent">Indent new lines like the one before</string>
+    <string name="auto_capitals">Start sentences with a capital letter</string>
+    <string name="suggestions">Word suggestions of the keyboard</string>
+    <string name="line_spacing">Line spacing</string>
+    <string name="line_spacing_tight">Tight</string>
+    <string name="line_spacing_normal">Normal</string>
+    <string name="line_spacing_wide">Wide</string>
 
     <!-- Sync -->
     <string name="sync_now">Sync now</string>

@@ -2,7 +2,9 @@ package io.github.artemiuss.notes.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.Rect
+import android.os.Build
 import android.text.Editable
 import android.text.InputFilter
 import android.text.InputType
@@ -13,28 +15,39 @@ import android.text.TextWatcher
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.SoundEffectConstants
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
+import android.view.inputmethod.InputConnectionWrapper
+import android.view.inputmethod.InputMethodManager
+import android.view.inputmethod.TextAttribute
 import android.widget.EditText
 import android.widget.OverScroller
 import android.widget.ScrollView
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.graphics.withClip
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
 import androidx.core.view.doOnNextLayout
+import androidx.core.view.doOnPreDraw
 import io.github.artemiuss.notes.R
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -45,20 +58,35 @@ import kotlin.math.roundToInt
  * field of Compose lays out the whole text after every keystroke, which is too slow for the longest notes.
  */
 @Composable
-internal fun NoteTextField(session: EditorSession, settings: Settings, focus: Boolean, modifier: Modifier = Modifier) {
+internal fun NoteTextField(
+    session: EditorSession,
+    settings: Settings,
+    focus: Boolean,
+    tools: NoteTools,
+    modifier: Modifier = Modifier,
+) {
     val colors = MaterialTheme.colorScheme
     val dark = colors.surface.luminance() < 0.5f
     key(session, dark) {
         AndroidView(
-            factory = { NoteEditText(it, dark, session, focus) },
-            modifier = modifier.fillMaxSize(),
+            factory = { NoteEditText(it, dark, session, tools.find, focus).also { view -> tools.field = view } },
+            // Compose does not clip a view, and the scrolled text would be drawn over what is above the field.
+            modifier = modifier.fillMaxSize().clipToBounds(),
             update = {
                 it.look = NoteEditText.Look(
                     settings.fontSize, settings.typeface, settings.wrapLines,
                     colors.onSurface.toArgb(), colors.onSurfaceVariant.toArgb(),
+                    settings.lineSpacing, settings.autoIndent, inputType(settings.autoCapitals, settings.suggestions),
+                    NoteBackdrop.Look(
+                        settings.lineNumbers, settings.currentLine, colors.outline.toArgb(), colors.surfaceContainer.toArgb(),
+                        colors.tertiaryContainer.toArgb(), colors.primary.copy(alpha = 0.35f).toArgb(), colors.primary.toArgb(),
+                    ),
                 )
             },
-            onRelease = { it.release() },
+            onRelease = {
+                it.release()
+                if (tools.field === it) tools.field = null
+            },
         )
     }
 }
@@ -68,20 +96,36 @@ internal class NoteEditText(
     context: Context,
     dark: Boolean,
     private val session: EditorSession,
+    private val find: NoteFind,
     isNew: Boolean,
 ) : ScrollView(ContextThemeWrapper(context, if (dark) R.style.Theme_Notes_Editor_Dark else R.style.Theme_Notes_Editor_Light)),
     EditorSession.Screen {
 
-    data class Look(val fontSize: Int, val typeface: NoteTypeface, val wrap: Boolean, val color: Int, val hintColor: Int)
+    data class Look(
+        val fontSize: Int, val typeface: NoteTypeface, val wrap: Boolean, val color: Int, val hintColor: Int,
+        val spacing: LineSpacing, val indent: Boolean, val inputType: Int, val backdrop: NoteBackdrop.Look,
+    )
 
     /** True while the text on the screen is replaced by the app and not by the user. */
     private var showing = false
+
+    /** True while a step of the undo history is taken back or made again. */
+    private var replaying = false
+
+    /** True while the app changes something for the user, which is a step of its own in the undo history. */
+    private var helping = false
 
     /** The field gets the focus if it had it before the activity was recreated, for example by a rotation. */
     private val focusAtStart = isNew || session.focused
     private var keyboardAtStart = isNew || session.focused && session.keyboard
 
     val field = Field(this.context)
+    private val backdrop = NoteBackdrop(field, find)
+
+    val text: String get() = session.text
+
+    /** Where the user is: at the cursor, or without one at the top of the screen. */
+    fun place(): Int = if (field.isFocused) field.selectionStart else session.top
 
     /** None of this touches the text, so nothing counts as typed. */
     var look: Look? = null
@@ -102,10 +146,21 @@ internal class NoteEditText(
         addView(field, LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         session.attach(this)
         field.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(text: CharSequence, start: Int, count: Int, after: Int) = Unit
-            override fun onTextChanged(text: CharSequence, start: Int, before: Int, count: Int) = Unit
+            private var removed = ""
+
+            override fun beforeTextChanged(text: CharSequence, start: Int, count: Int, after: Int) {
+                removed = if (showing || replaying) "" else text.substring(start, start + count)
+            }
+
+            override fun onTextChanged(text: CharSequence, start: Int, before: Int, count: Int) {
+                if (showing || replaying) return
+                session.history.record(start, removed, text.substring(start, start + count), alone = helping)
+            }
+
             override fun afterTextChanged(text: Editable) {
-                if (!showing) session.typed(text.toString())
+                if (showing) return
+                session.typed(text.toString())
+                textChanged()
             }
         })
         val top = session.top
@@ -126,12 +181,19 @@ internal class NoteEditText(
         field.setSelection(start, end)   // taking the focus can move the cursor
     }
 
-    /** Uses setText, because it also clears the undo history: undoing must not bring back the text before a sync. */
+    private fun textChanged() {
+        backdrop.text = session.text
+        find.textChanged(session.text)
+        invalidate()
+    }
+
+    /** The undo history belongs to the session, which clears it when a sync has changed the text. */
     override fun show(text: String, selectionStart: Int, selectionEnd: Int) {
         showing = true
         field.setText(SpannableString(text).also(::addTabStops))
         field.setSelection(selectionStart.coerceIn(0, text.length), selectionEnd.coerceIn(0, text.length))
         showing = false
+        textChanged()
         if (isLaidOut) keepTop()
     }
 
@@ -140,7 +202,12 @@ internal class NoteEditText(
         field.setHintTextColor(look.hintColor)
         field.setTextSize(TypedValue.COMPLEX_UNIT_SP, look.fontSize.toFloat())
         field.typeface = look.typeface.load(context)
-        field.setLineSpacing(field.textSize * LINE_HEIGHT - field.paint.getFontMetricsInt(null), 1f)
+        field.setLineSpacing(field.textSize * look.spacing.factor - field.paint.getFontMetricsInt(null), 1f)
+        // Restarts the keyboard, so only when it is needed.
+        if (field.inputType != look.inputType) field.inputType = look.inputType
+        backdrop.look = look.backdrop
+        fitGutter()
+        invalidate()
         addTabStops(field.text)
         // Not a HorizontalScrollView: with it, the whole text would be laid out again after every keystroke. This way
         // the field has one very wide layout, of which only the changed line is updated.
@@ -155,6 +222,107 @@ internal class NoteEditText(
         for (i in 1..TAB_STOPS) {
             text.setSpan(TabStop(ceil(width * i).toInt()), 0, text.length, Spanned.SPAN_INCLUSIVE_INCLUSIVE)
         }
+    }
+
+    /** Returns true if the line numbers need another width than before. */
+    private fun fitGutter(): Boolean {
+        val width = backdrop.gutter()
+        if (width == field.paddingLeft) return false
+        field.setPadding(width, field.paddingTop, field.paddingRight, field.paddingBottom)
+        return true
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        if (fitGutter() && isLaidOut) keepTop()
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+    }
+
+    override fun dispatchDraw(canvas: Canvas) {
+        backdrop.draw(canvas, scrollY, height)
+        super.dispatchDraw(canvas)
+    }
+
+    // --- changes for the user ------------------------------------------------------------------------------------
+
+    fun undo() = replay(session.history.undo(field.text))
+
+    fun redo() = replay(session.history.redo(field.text))
+
+    private fun replay(edit: Edit?) {
+        if (edit == null) return
+        val end = edit.start + edit.text.length
+        withoutKeyboard {
+            replaying = true
+            change(edit)
+            replaying = false
+            field.setSelection(end)
+        }
+        reveal(end, end)
+    }
+
+    private fun help(edit: Edit) {
+        helping = true
+        change(edit)
+        helping = false
+    }
+
+    /** The text watcher reports this like something typed, so it is saved. */
+    private fun change(edit: Edit) {
+        field.text.replace(edit.start, edit.end, edit.text)
+    }
+
+    /** The keyboard must not go on with a word that the app has changed. */
+    private inline fun withoutKeyboard(change: () -> Unit) {
+        field.clearComposingText()
+        change()
+        context.getSystemService(InputMethodManager::class.java).restartInput(field)
+    }
+
+    /** After the user has typed a line break. */
+    private fun continueLine() {
+        val cursor = field.selectionStart
+        if (cursor != field.selectionEnd) return
+        val edit = continueLine(field.text, cursor, look?.indent == true) ?: return
+        help(edit)
+        field.setSelection(edit.start + edit.text.length)
+    }
+
+    // --- search --------------------------------------------------------------------------------------------------
+
+    fun showMatch() {
+        invalidate()
+        val start = find.matches.getOrNull(find.current) ?: return
+        reveal(start, start + find.length)
+    }
+
+    fun stopFinding(cursor: Int?, focus: Boolean) {
+        invalidate()
+        if (focus) field.requestFocus()
+        if (cursor != null) field.setSelection(cursor)
+    }
+
+    /** Unlike the scrolling of Android, this also works while something else has the focus. */
+    private fun reveal(start: Int, end: Int) = doOnLayout {
+        val layout = field.layout ?: return@doOnLayout
+        val last = layout.text.length
+        val row = layout.getLineForOffset(start.coerceAtMost(last))
+        val (top, bottom) = layout.getLineTop(row) + field.totalPaddingTop to layout.getLineBottom(row) + field.totalPaddingTop
+        if (top < scrollY || bottom > scrollY + height) scrollTo(0, top - height / 3)
+        if (look?.wrap != false) return@doOnLayout
+        val visible = field.width - field.totalPaddingLeft - field.totalPaddingRight
+        val x = layout.getPrimaryHorizontal(start.coerceAtMost(last))
+        val x1 = layout.getPrimaryHorizontal(end.coerceAtMost(last))
+        if (x < field.scrollX || x1 > field.scrollX + visible) {
+            val longest = ceil(layout.getLineRight(row)).toInt() - visible
+            field.scrollTo((x.roundToInt() - visible / 3).coerceIn(0, maxOf(0, longest)), 0)
+        }
+    }
+
+    override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
+        super.onSizeChanged(width, height, oldWidth, oldHeight)
+        field.scrolled()
+        // The keyboard has come up and may hide the match.
+        if (find.open && !field.isFocused && oldHeight > height) post { showMatch() }
     }
 
     // --- scrolling -----------------------------------------------------------------------------------------------
@@ -176,6 +344,7 @@ internal class NoteEditText(
 
     override fun onScrollChanged(left: Int, top: Int, oldLeft: Int, oldTop: Int) {
         super.onScrollChanged(left, top, oldLeft, oldTop)
+        field.scrolled()
         val layout = field.layout ?: return
         session.top = layout.getLineStart(layout.getLineForVertical(top - field.totalPaddingTop))
     }
@@ -292,6 +461,14 @@ internal class NoteEditText(
         /** False while the constructor of the superclass runs, which already reports a selection. */
         private val ready = true
 
+        /** The place of the pressed box, or -1. */
+        private var pressed = -1
+        private var pressedX = 0f
+        private var pressedY = 0f
+
+        /** Android scrolls to the cursor after every change of the text. True while it must not, until the cursor moves. */
+        private var still = false
+
         init {
             id = R.id.note_text
             isSaveEnabled = false
@@ -300,15 +477,14 @@ internal class NoteEditText(
             setPadding(16.dp, 12.dp, 16.dp, 12.dp)
             setHint(R.string.note_text)
             fontFeatureSettings = NO_LIGATURES
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or
-                InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or InputType.TYPE_TEXT_FLAG_AUTO_CORRECT
+            inputType = inputType(capitals = false, suggestions = false)
             imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
             // The editor works with LF. Another filter result than null would disturb the keyboard, so only a paste
-            // gets one.
+            // gets one. A text with such line breaks in it, from a file with CR CR LF, has to stay as it is.
             filters = arrayOf(
                 InputFilter { source, start, end, _, _, _ ->
                     val added = source.subSequence(start, end).toString()
-                    if ("\r\n" in added) added.replace("\r\n", "\n") else null
+                    if ("\r\n" in added && !showing && !replaying) added.replace("\r\n", "\n") else null
                 },
             )
         }
@@ -320,17 +496,154 @@ internal class NoteEditText(
             if (!ready || showing) return
             session.selectionStart = start
             session.selectionEnd = end
+            still = false
+            this@NoteEditText.invalidate()
         }
 
         override fun onFocusChanged(focused: Boolean, direction: Int, previous: Rect?) {
             super.onFocusChanged(focused, direction, previous)
             // A view also loses the focus when it is taken off the screen. That must not count.
+            this@NoteEditText.invalidate()
             if (focused) session.focused = true else post { if (isAttachedToWindow && !isFocused) session.focused = false }
         }
 
-        /** Fonts and colours of a pasted text would be visible but never saved. */
-        override fun onTextContextMenuItem(id: Int): Boolean =
-            super.onTextContextMenuItem(if (id == android.R.id.paste) android.R.id.pasteAsPlainText else id)
+        override fun onTextContextMenuItem(id: Int): Boolean {
+            when (id) {
+                android.R.id.undo -> undo()
+                android.R.id.redo -> redo()
+                // Fonts and colours of a pasted text would be visible but never saved.
+                android.R.id.paste -> return super.onTextContextMenuItem(android.R.id.pasteAsPlainText)
+                else -> return super.onTextContextMenuItem(id)
+            }
+            return true
+        }
+
+        /** Android would first ask its own undo history, which is switched off. */
+        override fun onKeyShortcut(keyCode: Int, event: KeyEvent): Boolean {
+            val control = event.hasModifiers(KeyEvent.META_CTRL_ON)
+            val shift = event.hasModifiers(KeyEvent.META_CTRL_ON or KeyEvent.META_SHIFT_ON)
+            return when {
+                keyCode == KeyEvent.KEYCODE_Z && control -> onTextContextMenuItem(android.R.id.undo)
+                keyCode == KeyEvent.KEYCODE_Z && shift || keyCode == KeyEvent.KEYCODE_Y && control ->
+                    onTextContextMenuItem(android.R.id.redo)
+                else -> super.onKeyShortcut(keyCode, event)
+            }
+        }
+
+        // A line break is looked for where the keyboard delivers it. Seen from the text, a pasted one is the same.
+        override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+            if (keyCode != KeyEvent.KEYCODE_ENTER && keyCode != KeyEvent.KEYCODE_NUMPAD_ENTER) return super.onKeyDown(keyCode, event)
+            val before = session.text
+            val handled = super.onKeyDown(keyCode, event)
+            if (session.text != before) continueLine()
+            return handled
+        }
+
+        override fun onCreateInputConnection(info: EditorInfo): InputConnection? =
+            super.onCreateInputConnection(info)?.let(::Keyboard)
+
+        private inner class Keyboard(connection: InputConnection) : InputConnectionWrapper(connection, false) {
+            override fun commitText(text: CharSequence, cursor: Int): Boolean =
+                commit(text) { super.commitText(text, cursor) }
+
+            @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+            override fun commitText(text: CharSequence, cursor: Int, attribute: TextAttribute?): Boolean =
+                commit(text) { super.commitText(text, cursor, attribute) }
+
+            private inline fun commit(text: CharSequence, commit: () -> Boolean): Boolean {
+                // The line break can come together with the word before it, which was not finished yet.
+                val composing = BaseInputConnection.getComposingSpanStart(field.text) >= 0
+                val lineBreak = text.isNotEmpty() && text.indexOf('\n') == text.lastIndex && (text.length == 1 || composing)
+                if (!lineBreak) return commit()
+                beginBatchEdit()
+                val done = commit()
+                if (done) continueLine()
+                endBatchEdit()
+                return done
+            }
+        }
+
+        // --- boxes -----------------------------------------------------------------------------------------------
+
+        /**
+         * A tap on a box ends as a cancelled touch for the text field, which would otherwise take the focus, open the
+         * keyboard and move the cursor.
+         */
+        @SuppressLint("ClickableViewAccessibility")   // all other clicks go to the superclass
+        override fun onTouchEvent(event: MotionEvent): Boolean {
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    pressed = if (hasSelection()) -1 else boxAt(event.x, event.y)
+                    pressedX = event.x
+                    pressedY = event.y
+                }
+                MotionEvent.ACTION_MOVE ->
+                    if (abs(event.x - pressedX) > slop || abs(event.y - pressedY) > slop) pressed = -1
+                MotionEvent.ACTION_UP -> {
+                    val edit = if (pressed < 0) null else toggleTask(text, pressed)
+                    pressed = -1
+                    if (edit != null && event.eventTime - event.downTime < ViewConfiguration.getLongPressTimeout()) {
+                        val cancel = MotionEvent.obtain(event).also { it.action = MotionEvent.ACTION_CANCEL }
+                        super.onTouchEvent(cancel)
+                        cancel.recycle()
+                        toggle(edit)
+                        return true
+                    }
+                }
+                else -> pressed = -1
+            }
+            return super.onTouchEvent(event)
+        }
+
+        /** Where the box at this point of the view begins, or -1. The marker and the space around it belong to it. */
+        private fun boxAt(x: Float, y: Float): Int {
+            val layout = layout ?: return -1
+            val textY = y - totalPaddingTop
+            if (textY < 0 || textY >= layout.height) return -1
+            val row = layout.getLineForVertical(textY.toInt())
+            val line = backdrop.lines.run { at(layout.getLineStart(row)).let { start(it) until end(it) } }
+            val box = line.firstOrNull { text[it] == '[' } ?: return -1
+            if (layout.getLineForOffset(box) != row || toggleTask(text, box) == null) return -1
+            val left = layout.getPrimaryHorizontal(box)
+            val right = left + paint.measureText(text, box, box + 3) + paint.measureText(" ")
+            val textX = x - totalPaddingLeft + scrollX
+            return if (textX >= minOf(left, right - 48.dp) && textX < right) box else -1
+        }
+
+        /** The cursor and the visible part of the text stay as they are. */
+        private fun toggle(edit: Edit) = withoutKeyboard {
+            val (start, end) = selectionStart to selectionEnd
+            still = true
+            help(edit)
+            if (start >= 0) setSelection(start, end)
+            still = true
+            this@NoteEditText.doOnPreDraw { still = false }
+            this@NoteEditText.invalidate()
+            playSoundEffect(SoundEffectConstants.CLICK)
+        }
+
+        /** The part of the field that was drawn last, from top to bottom. */
+        private var drawn = 0..-1
+
+        private fun visible() = this@NoteEditText.run { scrollY..scrollY + height }
+
+        /**
+         * The field is as high as the whole text, and Android would prepare all of it for drawing after every letter.
+         * One screen more on both sides is enough for a while of scrolling.
+         */
+        override fun onDraw(canvas: Canvas) {
+            val visible = visible()
+            val more = visible.last - visible.first
+            drawn = visible.first - more..visible.last + more
+            canvas.withClip(scrollX, drawn.first, scrollX + width, drawn.last) { super.onDraw(canvas) }
+        }
+
+        fun scrolled() {
+            val visible = visible()
+            if (visible.first < drawn.first || visible.last > drawn.last) invalidate()
+        }
+
+        override fun bringPointIntoView(offset: Int): Boolean = !still && super.bringPointIntoView(offset)
     }
 
     private companion object {
@@ -338,3 +651,8 @@ internal class NoteEditText(
         const val TAB_STOPS = 50
     }
 }
+
+private fun inputType(capitals: Boolean, suggestions: Boolean): Int =
+    InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or
+        (if (capitals) InputType.TYPE_TEXT_FLAG_CAP_SENTENCES else 0) or
+        if (suggestions) InputType.TYPE_TEXT_FLAG_AUTO_CORRECT else InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS

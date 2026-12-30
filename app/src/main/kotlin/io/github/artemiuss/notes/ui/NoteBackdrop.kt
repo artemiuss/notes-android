@@ -1,0 +1,173 @@
+package io.github.artemiuss.notes.ui
+
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.text.Layout
+import android.widget.EditText
+import androidx.core.graphics.withClip
+import kotlin.math.ceil
+import kotlin.math.roundToInt
+
+/** Where the lines of the file begin. Wrapping has no influence on them. */
+internal class TextLines(text: String) {
+    private val starts: IntArray
+    private val length = text.length
+
+    init {
+        var found = IntArray(64)
+        var count = 1
+        var at = text.indexOf('\n')
+        while (at >= 0) {
+            if (count == found.size) found = found.copyOf(2 * count)
+            found[count++] = at + 1
+            at = text.indexOf('\n', at + 1)
+        }
+        starts = found.copyOf(count)
+    }
+
+    val count: Int get() = starts.size
+
+    fun start(line: Int): Int = starts[line]
+
+    /** Without the line break. */
+    fun end(line: Int): Int = if (line == starts.lastIndex) length else starts[line + 1] - 1
+
+    /** The line that has the character or the cursor at [position]. */
+    fun at(position: Int): Int = starts.binarySearch(position).let { if (it >= 0) it else -it - 2 }
+}
+
+/**
+ * What is drawn behind the text: line numbers, the current line and the matches of a search. Nothing here is a span or
+ * a part of the text, so it cannot get into the note, the clipboard or the undo history.
+ */
+internal class NoteBackdrop(private val field: EditText, private val find: NoteFind) {
+    data class Look(
+        val numbers: Boolean, val currentLine: Boolean, val numberColor: Int, val currentLineColor: Int,
+        val matchColor: Int, val currentMatchColor: Int, val currentMatchEdge: Int,
+    )
+
+    var look: Look? = null
+        set(value) {
+            field = value
+            if (value != null) numberPaint.color = value.numberColor
+        }
+
+    /** The text of the field. The lines are counted when they are needed. */
+    var text: String = ""
+        set(value) {
+            if (field === value) return
+            field = value
+            counted = null
+        }
+    private var counted: TextLines? = null
+    val lines: TextLines get() = counted ?: TextLines(text).also { counted = it }
+
+    private val density = field.resources.displayMetrics.density
+    private val numberPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.RIGHT }
+    private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 1.5f * density
+    }
+
+    /** The space that the field has to leave free on its left side. */
+    fun gutter(): Int {
+        if (look?.numbers != true) return (16 * density).roundToInt()
+        numberPaint.typeface = field.typeface
+        numberPaint.textSize = field.textSize * NUMBER_SIZE
+        val digits = maxOf(2, lines.count.toString().length)
+        return ceil(digits * numberPaint.measureText("0") + (NUMBER_START + NUMBER_END) * density).toInt()
+    }
+
+    /** Draws only what is visible: [height] pixels from [top]. */
+    fun draw(canvas: Canvas, top: Int, height: Int) {
+        val look = look ?: return
+        val layout = field.layout ?: return
+        if (layout.text.length != text.length) return
+        val rows = Rows(layout)
+        val first = layout.getLineForVertical(top - rows.offset)
+        val last = layout.getLineForVertical(top + height - rows.offset)
+        if (look.currentLine) drawCurrentLine(canvas, rows, first, last, look)
+        if (find.matches.isNotEmpty()) drawMatches(canvas, rows, first, last, look)
+        if (look.numbers) drawNumbers(canvas, rows, first, last)
+    }
+
+    /** Rows are lines of the layout. The space between them is below the letters, but looks better around them. */
+    private inner class Rows(val layout: Layout) {
+        val offset = field.totalPaddingTop
+        private val metrics = field.paint.fontMetrics
+        private val margin = maxOf(0f, field.lineHeight - (metrics.descent - metrics.ascent)) / 2
+
+        fun textTop(row: Int) = offset + layout.getLineBaseline(row) + metrics.ascent
+        fun textBottom(row: Int) = offset + layout.getLineBaseline(row) + metrics.descent
+        fun top(row: Int) = textTop(row) - margin
+        fun bottom(row: Int) = textBottom(row) + margin
+    }
+
+    private fun drawCurrentLine(canvas: Canvas, rows: Rows, first: Int, last: Int, look: Look) {
+        val cursor = field.selectionStart
+        if (!field.isFocused || cursor < 0 || cursor != field.selectionEnd) return
+        val line = lines.at(cursor)
+        val from = rows.layout.getLineForOffset(lines.start(line))
+        val to = rows.layout.getLineForOffset(lines.end(line))
+        if (to < first || from > last) return
+        fill.color = look.currentLineColor
+        canvas.drawRect(0f, rows.top(from), field.width.toFloat(), rows.bottom(to), fill)
+    }
+
+    private fun drawNumbers(canvas: Canvas, rows: Rows, first: Int, last: Int) {
+        val x = field.totalPaddingLeft - NUMBER_END * density
+        for (line in lines.at(rows.layout.getLineStart(first)) until lines.count) {
+            val row = rows.layout.getLineForOffset(lines.start(line))
+            if (row > last) break
+            if (row < first) continue   // the rest of a wrapped line
+            canvas.drawText((line + 1).toString(), x, (rows.offset + rows.layout.getLineBaseline(row)).toFloat(), numberPaint)
+        }
+    }
+
+    private fun drawMatches(canvas: Canvas, rows: Rows, first: Int, last: Int, look: Look) {
+        val layout = rows.layout
+        val left = field.totalPaddingLeft
+        val right = field.width - field.totalPaddingRight
+        val shift = left - field.scrollX
+        val round = 2 * density
+        canvas.withClip(left - round, 0f, right + round, Float.MAX_VALUE) {
+            for (row in first..last) {
+                var from = layout.getLineStart(row)
+                var to = layout.getLineVisibleEnd(row)
+                val end = to
+                if (to - from > LONG_ROW) {   // without wrapping
+                    from = layout.getOffsetForHorizontal(row, field.scrollX.toFloat())
+                    to = layout.getOffsetForHorizontal(row, (field.scrollX + right - left).toFloat())
+                }
+                for (match in find.firstEndingAfter(from) until find.matches.size) {
+                    val start = find.matches[match]
+                    if (start > to) break
+                    val matchStart = maxOf(start, layout.getLineStart(row))
+                    val matchEnd = minOf(start + find.length, end)
+                    if (matchStart >= matchEnd) continue
+                    val a = shift + layout.getPrimaryHorizontal(matchStart)
+                    // The position at the end of a row belongs to the next one.
+                    val b = shift + if (matchEnd < layout.getLineEnd(row)) layout.getPrimaryHorizontal(matchEnd) else layout.getLineRight(row)
+                    val current = match == find.current
+                    fill.color = if (current) look.currentMatchColor else look.matchColor
+                    val (x0, x1) = minOf(a, b) to maxOf(a, b)
+                    canvas.drawRoundRect(x0, rows.textTop(row), x1, rows.textBottom(row), round, round, fill)
+                    if (!current) continue
+                    edge.color = look.currentMatchEdge
+                    canvas.drawRoundRect(x0, rows.textTop(row), x1, rows.textBottom(row), round, round, edge)
+                }
+            }
+        }
+    }
+
+    private companion object {
+        const val NUMBER_SIZE = 0.8f
+
+        // In dp, before and after the numbers.
+        const val NUMBER_START = 6
+        const val NUMBER_END = 10
+
+        const val LONG_ROW = 1_000
+    }
+}
