@@ -136,7 +136,7 @@ The scripts did not check saves from the owner's own editor.
 - **E1:** a separate External project in Testing mode. Authorization expires after 7 days there, which does not matter for a test.
 - **E2:** the project of the personal version. Personal mode allows the `drive` scope with a Desktop client.
 - **Personal build:** the project of E2 in Personal mode. Only the owner's account can sign in.
-- **Public build:** an External project with the status "In production" that Google has not verified. Users see a warning at sign-in, and at most 100 people can connect Drive over the lifetime of the project. [Setup](google-cloud-setup.md).
+- **Public build:** an External project with the status "In production" that Google has not verified. Users see a warning at sign-in, and at most 100 people can connect Drive over the lifetime of the project. On 2026-12-30 the project did not exist yet, and the sign-in of this build had not been tried. [Setup](google-cloud-setup.md).
 - **Google Play:** postponed. It needs the verification. A Personal project cannot be converted later.
 
 Google accepts an app ID with a signing key in one project only, and both builds are signed with the same key. They therefore have different app IDs:
@@ -332,7 +332,7 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 
 - By default, the app asks "Save the changes?" when a note is closed whose text differs from the one the user last agreed to. That is the text from when the note was opened, from the last tap on "Save", or from the last sync that changed the open note.
 - "Don't save" gives the note that text and its date back. The discarded text is kept under "Previous versions" for 30 days, and the message offers to undo the choice. A new note that was never saved with the button goes to the app trash instead. If the discarded text cannot be kept, nothing changes and the note stays open.
-- The question controls the text of the note, not what Drive may see. Changes are not sent at once while the answer is open, but a sync that runs for another reason uploads what has been saved by itself, and leaving the app sends it too. After "Don't save", the text from before is uploaded again.
+- The question controls the text of the note, not what Drive may see. Changes are not sent at once while the answer is open, but a sync that runs for another reason uploads what has been saved by itself, and leaving the app sends it too. If the changes had already reached Drive, "Don't save" uploads the text from before again.
 - If the app is stopped in the meantime, the text that was saved by itself stays, and there is no question the next time.
 
 - Undo goes back to the last sync that changed the open note, not further. Otherwise it could bring back a text that Drive has already replaced.

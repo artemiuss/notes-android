@@ -1,6 +1,6 @@
 # Google Cloud project for the public app
 
-For the owner. The public app needs a Google Cloud project of its own, or nobody can connect Google Drive. The names of pages and buttons come from Google's help pages, read on 2026-12-30. They have not been tried in the console, and Google changes them often.
+For the owner. The public app needs a Google Cloud project of its own, or nobody can connect Google Drive. The names of pages and buttons come from Google's help pages, read on 2026-12-30. They have not been tried in the console, and Google changes them often. If a link below does not lead to the right page, use the menu path.
 
 > [!WARNING]
 > **If a page demands a verified domain, a home page or a verification before you can go on: stop, leave everything as it is, and write down what the page says.** Do not press **Verify Branding** or **Prepare for verification**, and do not enter an address only to get past the page. The app works without Drive in the meantime.
@@ -42,7 +42,7 @@ Open the [Google Drive API](https://console.cloud.google.com/apis/library/drive.
 
 ### 4. Permission for Drive
 
-1. Open [Data Access](https://console.cloud.google.com/auth/scopes) and click **Add or Remove Scopes**.
+1. Open [Data Access](https://console.cloud.google.com/auth/scopes) (Menu > **Google Auth platform** > **Data Access**) and click **Add or Remove Scopes**.
 2. Find this scope in the table, or enter it under **Manually add scopes**:
 
    ```
@@ -56,7 +56,7 @@ The page may ask for a justification and a video. They belong to the verificatio
 
 ### 5. Android client
 
-1. Open [Clients](https://console.cloud.google.com/auth/clients) and click **Create Client**.
+1. Open [Clients](https://console.cloud.google.com/auth/clients) (Menu > **Google Auth platform** > **Clients**) and click **Create Client**.
 2. **Application type:** **Android**. **Name:** for example `Notes APK`.
 3. **Package name:**
 
@@ -74,7 +74,7 @@ If the console says that these values are already in use, they are registered in
 
 ### 6. In production
 
-1. Open [Audience](https://console.cloud.google.com/auth/audience). **User type** must be **External**.
+1. Open [Audience](https://console.cloud.google.com/auth/audience) (Menu > **Google Auth platform** > **Audience**). **User type** must be **External**.
 2. Under **Publishing status**, click **Publish app** and confirm. What the confirmation says is not described in Google's help.
 3. The status must now be **In production**. If it stays **Testing**, only listed test users can sign in, and only for 7 days at a time.
 
