@@ -22,6 +22,9 @@ interface AppServices {
 
     /** Outlives the screens. Saving a note runs here, so that leaving the editor cannot cancel it. */
     val appScope: CoroutineScope
+
+    /** A note came back from the trash under another ID. */
+    fun noteReturned(oldId: String, newId: String) {}
 }
 
 /** The database as it changes. Every flow emits the current state first. */

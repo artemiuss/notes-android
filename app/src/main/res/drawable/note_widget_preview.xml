@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For the list of widgets before Android 12. Later, it shows the layout with the same name. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="160dp"
+    android:viewportWidth="180"
+    android:viewportHeight="160">
+    <path
+        android:fillColor="@color/widget_background"
+        android:pathData="M24 0h132a24 24 0 0 1 24 24v112a24 24 0 0 1-24 24H24a24 24 0 0 1-24-24V24a24 24 0 0 1 24-24z" />
+    <path
+        android:pathData="M20 30h80M52 66h70M52 98h48M52 130h84"
+        android:strokeColor="@color/widget_text"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M154 22v16M146 30h16M20 58h16v16h-16zM20 90h16v16h-16zM20 122h16v16h-16z"
+        android:strokeColor="@color/widget_accent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+</vector>

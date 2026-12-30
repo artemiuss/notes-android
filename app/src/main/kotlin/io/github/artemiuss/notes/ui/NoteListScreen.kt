@@ -254,7 +254,7 @@ private fun ListBar(attention: Int, onSearch: () -> Unit, onSync: () -> Unit, on
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SearchBar(query: TextFieldState, onClose: () -> Unit) {
+internal fun SearchBar(query: TextFieldState, onClose: () -> Unit) {
     val focus = remember { FocusRequester() }
     var focused by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {

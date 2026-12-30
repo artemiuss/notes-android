@@ -3,4 +3,6 @@
     <color name="surface">#0E1513</color>
     <color name="widget_background">#1A211F</color>
     <color name="widget_text">#DEE4E0</color>
+    <color name="widget_muted">#9AA5A1</color>
+    <color name="widget_accent">#84D6C2</color>
 </resources>

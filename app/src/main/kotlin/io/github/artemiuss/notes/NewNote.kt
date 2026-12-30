@@ -31,7 +31,7 @@ class NewNoteActivity : Activity() {
 internal fun openNotes(context: Context): Intent = Intent.makeMainActivity(ComponentName(context, MainActivity::class.java))
     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 
-/** Two buttons and no notes: a widget is visible to everybody who sees the phone, whether the app is locked or not. */
+/** Two buttons and no notes, so it is the same whether the app is locked or not. For a note, see NoteWidget. */
 class NewNoteWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val views = RemoteViews(context.packageName, R.layout.widget)

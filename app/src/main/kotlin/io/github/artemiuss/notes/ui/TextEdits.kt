@@ -5,7 +5,7 @@ data class Edit(val start: Int, val end: Int, val text: String)
 
 private val LIST_ITEM = Regex("""([ \t]*)(?:([-*+])|(\d{1,9})([.)]))([ \t]+)(\[[ xX]][ \t]+)?""")
 internal val RULE = Regex("""[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*""")
-private val TASK = Regex("""[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+\[([ xX])](?=[ \t]|$)""")
+internal val TASK = Regex("""[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+\[([ xX])](?=[ \t]|$)""")
 
 /**
  * What the app adds after the user has typed a line break that ends at [cursor]: the next marker of a list, or the
@@ -43,6 +43,37 @@ fun toggleTask(text: CharSequence, position: Int): Edit? {
     val at = lineStart + mark.range.first
     if (position !in at - 1..at + 2) return null
     return Edit(at, at + 1, if (mark.value == " ") "x" else " ")
+}
+
+/**
+ * For a tap on a box in a text that may be older than [now], as in a widget: gives the box the state that the user wanted
+ * when they saw [seen]. [at] is the character between the brackets there. So the second of two taps on the same box changes
+ * nothing. Returns null if it is not certain which box of [now] that is.
+ */
+fun tickSeen(seen: String, at: Int, now: String): Edit? {
+    val wanted = toggleTask(seen, at)?.takeIf { it.start == at }?.text ?: return null
+    val (old, new) = seen.split('\n') to now.split('\n')
+    val lineStart = seen.lastIndexOf('\n', at) + 1
+    val line = seen.substring(0, lineStart).count { it == '\n' }
+    // Other boxes may have been ticked in the meantime. That does not make a line another one.
+    fun same(a: String, b: String) = a == b || withoutTick(a) == withoutTick(b)
+    val shorter = minOf(old.size, new.size)
+    var above = 0
+    while (above < shorter && same(old[above], new[above])) above++
+    var below = 0
+    while (below < shorter - above && same(old[old.size - 1 - below], new[new.size - 1 - below])) below++
+    val place = when {
+        line < above -> line
+        line >= old.size - below -> line + new.size - old.size
+        else -> return null
+    }
+    val start = (0 until place).sumOf { new[it].length + 1 } + at - lineStart
+    return Edit(start, start + 1, wanted)
+}
+
+private fun withoutTick(line: String): String {
+    val mark = TASK.matchAt(line, 0)?.groups?.get(1) ?: return line
+    return line.replaceRange(mark.range, " ")
 }
 
 /** Where [query] starts in [text] after [from]. Upper and lower case are the same, and the matches do not overlap. */

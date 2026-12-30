@@ -72,6 +72,13 @@ class TextHistory(private val capacity: Int = CAPACITY) {
         else -> null
     }
 
+    /** The caller has taken the last step back, and it must not be offered again. */
+    fun forget() {
+        size -= done.removeLastOrNull()?.size ?: return
+        open = false
+        update()
+    }
+
     /** The change that takes back the last step. The caller has to make it. */
     fun undo(text: CharSequence): Edit? = move(text, done, undone) { Edit(it.start, it.start + it.inserted.length, it.removed) }
 

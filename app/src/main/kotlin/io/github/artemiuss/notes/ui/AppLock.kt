@@ -55,6 +55,8 @@ interface ScreenLock {
 class AppLock(
     private val settings: SettingsStore,
     private val scope: CoroutineScope,
+    /** Runs the change that switches the lock on, and first hides what others see of the notes. */
+    private val whileHidden: suspend (change: suspend () -> Unit) -> Unit = { it() },
     /** Goes on while the phone sleeps, and nobody can set it. */
     private val now: () -> Long = SystemClock::elapsedRealtime,
 ) {
@@ -125,7 +127,8 @@ class AppLock(
     }
 
     private fun set(on: Boolean) {
-        scope.launch { settings.update { it.copy(appLock = on) } }
+        val change: suspend () -> Unit = { settings.update { it.copy(appLock = on) } }
+        scope.launch { if (on) whileHidden(change) else change() }
     }
 
     companion object {

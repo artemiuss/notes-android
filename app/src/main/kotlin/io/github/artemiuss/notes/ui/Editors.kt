@@ -2,6 +2,7 @@ package io.github.artemiuss.notes.ui
 
 import io.github.artemiuss.notes.AppServices
 import io.github.artemiuss.notes.sync.Note
+import io.github.artemiuss.notes.sync.TextHash
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -57,6 +58,16 @@ class Editors(
         mutableReceived.update { it + session }
     }
 
+    private val mutableRequested = MutableStateFlow<String?>(null)
+
+    /** The ID of a note that the user has tapped outside of the app and that no screen has shown yet. */
+    val requested: StateFlow<String?> = mutableRequested.asStateFlow()
+
+    /** Lets the next screen open the note. Null when that has happened. */
+    fun request(noteId: String?) {
+        mutableRequested.value = noteId
+    }
+
     /** [key] finds a session that has no note yet. [newName] is for a new note. Call [close] when the screen is gone. */
     fun open(noteId: String?, key: String? = null, newName: String = ""): EditorSession {
         val entry = find(noteId, key)
@@ -100,6 +111,20 @@ class Editors(
 
     /** For changes that need the current text of every note. Returns false if a text cannot be saved. */
     suspend fun saveAll(): Boolean = withContext(main) { entries.toList().map { it.session.save() }.all { it } }
+
+    /** A tap on a box outside of the app. [seen] is the text that was shown there, and [at] the place of the mark in it. */
+    internal suspend fun tick(noteId: String, seen: TextHash, at: Int): Ticked = scope.async {
+        val text = attempt { TextFormat.read(services.notes.bytes(seen)) } ?: return@async Ticked.CHANGED
+        val entry = find(noteId, null)
+            ?: Entry(EditorSession(services, noteId, "", main, io)).also { entries += it }
+        entry.screens++
+        try {
+            entry.session.refresh()
+            entry.session.tick(text, at)
+        } finally {
+            close(entry.session)
+        }
+    }.await()
 
     /** Returns null if that failed. */
     suspend fun delete(note: Note): Deleted? = scope.async {

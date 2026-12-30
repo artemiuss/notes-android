@@ -1,4 +1,6 @@
 package io.github.artemiuss.notes.ui
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -10,6 +12,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.test.core.app.ActivityScenario
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import io.github.artemiuss.notes.DriveFolder
@@ -121,6 +124,16 @@ class ScreenshotTest(private val language: String, private val dark: Boolean, pr
         shoot("settings-end")
         tap(R.string.licenses)
         shoot("licenses")
+    }
+
+    @Test
+    fun widgetNote() {
+        services.fill()
+        scenario = ActivityScenario.launch(ComponentActivity::class.java)
+        scenario.onActivity { it.setContent { ChooseNote(services, settings, lock, screenLock, onClose = {}) { _, _ -> } } }
+        waitFor("Serves 4")
+        waitFor("Помидоры")
+        shoot("widget-note")
     }
 
     @Test

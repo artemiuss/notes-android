@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Leave full screen</string>
     <string name="copy_as_utf8">Make an editable copy</string>
     <string name="widget_description">Starts a new note</string>
+    <string name="widget_note">Note</string>
+    <string name="widget_note_description">Shows one of your notes. Its boxes can be ticked.</string>
+    <string name="widget_choose">Tap to choose a note</string>
+    <string name="widget_choose_title">Choose a note</string>
+    <string name="widget_no_notes">No notes yet. Write one in the app first.</string>
+    <string name="widget_gone">This note is not on the phone any more. Tap to choose another one.</string>
+    <string name="widget_unreadable">The notes cannot be read. Tap to open the app.</string>
+    <string name="widget_empty">The note is empty</string>
+    <string name="widget_end">The note goes on in the app</string>
+    <string name="widget_locked">Locked</string>
+    <string name="widget_changed">The note was changed. Look again.</string>
+    <string name="widget_not_saved">Not saved. Try again.</string>
+    <string name="widget_box_open">Not done</string>
+    <string name="widget_box_done">Done</string>
+    <string name="widget_sample_name">Shopping list</string>
+    <string name="widget_sample_1">Milk</string>
+    <string name="widget_sample_2">Bread</string>
+    <string name="widget_sample_3">Apples</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Compare</string>
