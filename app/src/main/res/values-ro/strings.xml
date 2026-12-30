@@ -246,9 +246,9 @@
         <item quantity="other">%1$d de note sunt în siguranță în Drive</item>
     </plurals>
     <plurals name="others_title">
-        <item quantity="one">%1$d notă este posibil să fie doar pe acest telefon</item>
-        <item quantity="few">%1$d note este posibil să fie doar pe acest telefon</item>
-        <item quantity="other">%1$d de note este posibil să fie doar pe acest telefon</item>
+        <item quantity="one">Este posibil ca %1$d notă să fie doar pe acest telefon</item>
+        <item quantity="few">Este posibil ca %1$d note să fie doar pe acest telefon</item>
+        <item quantity="other">Este posibil ca %1$d de note să fie doar pe acest telefon</item>
     </plurals>
 
     <!-- Pins, sharing, the app lock and other settings of the app -->
@@ -355,7 +355,7 @@
     <string name="message_discarded">Modificările nu au fost salvate</string>
     <string name="reason_discarded">Nesalvat la închiderea notei</string>
     <string name="confirm_changes">Întreabă înainte de a închide o notă modificată</string>
-    <string name="confirm_changes_explanation">Nu și după ce atingi „Salvează”. Textul se salvează și singur în timp ce scrii, așa că nu se pierde nimic dacă aplicația se oprește.</string>
+    <string name="confirm_changes_explanation">Nu întreabă după ce atingi „Salvează”. Textul se salvează și singur în timp ce scrii, așa că nu se pierde nimic dacă aplicația se oprește.</string>
     <string name="separators">Linii între note</string>
     <string name="sign_in_other_account">Dosarul cu notele tale nu aparține acestui cont. Alege contul căruia îi aparține sau deconectează-te mai întâi din setări.</string>
     <string name="sign_in_not_available">Google nu permite conectarea pe acest telefon sau pentru această versiune a aplicației. Sunt necesare serviciile Google Play. Notele tale rămân pe telefon.</string>

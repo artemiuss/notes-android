@@ -365,7 +365,7 @@
     <string name="message_discarded">Pakeitimai neišsaugoti</string>
     <string name="reason_discarded">Neišsaugota uždarant užrašą</string>
     <string name="confirm_changes">Klausti prieš uždarant pakeistą užrašą</string>
-    <string name="confirm_changes_explanation">Ne tada, kai jau paliesta „Išsaugoti“. Tekstas ir pats išsaugomas, kol rašote, todėl nieko neprarandama, jei programa sustoja.</string>
+    <string name="confirm_changes_explanation">Palietus „Išsaugoti“, neklausiama. Tekstas ir pats išsaugomas, kol rašote, todėl nieko neprarandama, jei programa sustoja.</string>
     <string name="separators">Linijos tarp užrašų</string>
     <string name="sign_in_other_account">Aplankas su jūsų užrašais priklauso ne šiai paskyrai. Pasirinkite paskyrą, kuriai jis priklauso, arba pirmiausia atsijunkite nustatymuose.</string>
     <string name="sign_in_not_available">„Google“ neleidžia prisijungti šiame telefone arba naudojant šią programos versiją. Reikalingos „Google Play“ paslaugos. Jūsų užrašai lieka telefone.</string>

@@ -45,7 +45,7 @@
     <string name="state_not_in_drive">Nincs a Drive-ban</string>
     <string name="state_only_on_phone">Csak ezen a telefonon</string>
     <string name="state_recovered">Megmentett szöveg</string>
-    <string name="state_removal_approved">A következő szinkronizáláskor eltávolítjuk</string>
+    <string name="state_removal_approved">Eltávolítás a következő szinkronizáláskor</string>
     <string name="state_removal_asked">Eltávolították a Drive-ból?</string>
     <string name="state_synced">Szinkronizálva</string>
     <string name="state_waiting">Feltöltésre vár</string>
@@ -184,7 +184,7 @@
     <string name="sign_in_explanation">Az alkalmazás a jegyzeteit közönséges .md és .txt fájlként tárolja az Ön által választott Google Drive-mappában.</string>
     <string name="sign_in_privacy">A Google engedélyt kér a Google Drive eléréséhez. A jegyzetek csak e telefon és a Google Drive között közlekednek.</string>
     <string name="sign_in_google">Bejelentkezés Google-fiókkal</string>
-    <string name="sign_in_refused">Nem kapott hozzáférést az alkalmazás. Enélkül a szinkronizálás nem működhet.</string>
+    <string name="sign_in_refused">Az alkalmazás nem kapott hozzáférést. Enélkül a szinkronizálás nem működhet.</string>
     <string name="drive_unreachable">A Google Drive nem érhető el. Ellenőrizze a kapcsolatot.</string>
     <string name="my_drive">Saját meghajtó</string>
     <string name="folder_explanation">Nyissa meg a jegyzeteit tartalmazó mappát. A benne lévő .md és .txt fájlok szinkronizálódnak, az almappák nem.</string>
@@ -345,7 +345,7 @@
     <string name="message_discarded">A módosítások nem lettek mentve</string>
     <string name="reason_discarded">Nem lett mentve a jegyzet bezárásakor</string>
     <string name="confirm_changes">Kérdezzen rá a módosított jegyzet bezárása előtt</string>
-    <string name="confirm_changes_explanation">A „Mentés” gomb megnyomása után nem. A szöveg gépelés közben magától is mentődik, így semmi sem vész el, ha az alkalmazás leáll.</string>
+    <string name="confirm_changes_explanation">A „Mentés” gomb megnyomása után nem kérdez. A szöveg gépelés közben magától is mentődik, így semmi sem vész el, ha az alkalmazás leáll.</string>
     <string name="separators">Vonalak a jegyzetek között</string>
     <string name="sign_in_other_account">A jegyzetei mappája nem ehhez a fiókhoz tartozik. Válassza azt a fiókot, amelyikhez tartozik, vagy előbb jelentkezzen ki a beállításokban.</string>
     <string name="sign_in_not_available">A Google nem engedélyezi a bejelentkezést ezen a telefonon vagy az alkalmazás e verziójában. Ehhez Google Play-szolgáltatások szükségesek. A jegyzetei a telefonon maradnak.</string>

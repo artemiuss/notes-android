@@ -32,7 +32,7 @@
     <!-- Messages -->
     <string name="message_deleted">Flyttet til papirkurven</string>
     <string name="message_connect_first">Koble til Google Disk for å synkronisere notatene</string>
-    <string name="message_failed">Det gikk ikke. Ingenting er endret.</string>
+    <string name="message_failed">Det fungerte ikke. Ingenting er endret.</string>
     <string name="message_folder">Tilkoblet mappe: «%1$s»</string>
     <string name="message_restored">Gjenopprettet som «%1$s»</string>
     <string name="message_signed_out">Du er logget av</string>
@@ -345,7 +345,7 @@
     <string name="message_discarded">Endringene ble ikke lagret</string>
     <string name="reason_discarded">Ikke lagret da notatet ble lukket</string>
     <string name="confirm_changes">Spør før et endret notat lukkes</string>
-    <string name="confirm_changes_explanation">Ikke etter et trykk på «Lagre». Teksten lagres også av seg selv mens du skriver, så ingenting går tapt hvis appen stopper.</string>
+    <string name="confirm_changes_explanation">Spør ikke etter et trykk på «Lagre». Teksten lagres også av seg selv mens du skriver, så ingenting går tapt hvis appen stopper.</string>
     <string name="separators">Linjer mellom notater</string>
     <string name="sign_in_other_account">Dette er ikke kontoen som mappen med notatene dine tilhører. Velg den kontoen, eller logg av i innstillingene først.</string>
     <string name="sign_in_not_available">Google tillater ikke pålogging på denne telefonen eller for denne versjonen av appen. Det krever Google Play-tjenester. Notatene dine blir på telefonen.</string>

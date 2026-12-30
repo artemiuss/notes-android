@@ -345,7 +345,7 @@
     <string name="message_discarded">Ändringarna sparades inte</string>
     <string name="reason_discarded">Inte sparat när anteckningen stängdes</string>
     <string name="confirm_changes">Fråga innan en ändrad anteckning stängs</string>
-    <string name="confirm_changes_explanation">Inte efter ett tryck på ”Spara”. Texten sparas också av sig själv medan du skriver, så inget går förlorat om appen avslutas.</string>
+    <string name="confirm_changes_explanation">Frågar inte efter ett tryck på ”Spara”. Texten sparas också av sig själv medan du skriver, så inget går förlorat om appen avslutas.</string>
     <string name="separators">Linjer mellan anteckningar</string>
     <string name="sign_in_other_account">Det här är inte kontot som mappen med dina anteckningar tillhör. Välj det kontot eller logga först ut i inställningarna.</string>
     <string name="sign_in_not_available">Google tillåter inte inloggning på den här telefonen eller för den här versionen av appen. Google Play-tjänsterna krävs. Dina anteckningar finns kvar på telefonen.</string>

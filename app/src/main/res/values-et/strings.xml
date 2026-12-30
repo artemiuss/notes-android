@@ -122,7 +122,7 @@
     <string name="not_in_drive_explanation">Fail kustutati jäädavalt või rakendus kaotas sellele juurdepääsu. Märge on endiselt selles telefonis.</string>
     <string name="delete_from_phone">Kustuta telefonist</string>
     <string name="upload_again">Laadi uuesti Drive\'i</string>
-    <string name="removals_explanation">Need on endiselt selles telefonis. Kas need eemaldati meelega?</string>
+    <string name="removals_explanation">Need on endiselt selles telefonis. Kas need eemaldati tahtlikult?</string>
     <string name="remove_from_phone">Jah, teisalda prügikasti</string>
     <string name="keep_and_upload">Ei, laadi uuesti üles</string>
     <string name="event_uploaded">Üles laaditud</string>
@@ -204,7 +204,7 @@
     <string name="others_trash">Teisalda 30 päevaks rakenduse prügikasti</string>
     <string name="change_unsaved">Avatud märkme teksti ei õnnestunud salvestada. Minge kõigepealt selle juurde tagasi.</string>
     <string name="change_unreachable">Google Drive\'iga ei saadud ühendust, et pooleli üleslaadimist kontrollida. Midagi ei muudetud. Proovige uuesti, kui ühendus on olemas.</string>
-    <string name="change_sign_in_title">Logige kõigepealt sisse vanale kontole</string>
+    <string name="change_sign_in_title">Logige kõigepealt vanale kontole sisse</string>
     <string name="change_sign_in">Üks üleslaadimine katkes. Rakendus peab Drive\'ist kontrollima, kas see kirjutas üle teises seadmes tehtud muudatuse. Midagi pole veel muudetud.</string>
     <string name="skip_check_explanation">Kui te ei saa sellele kontole enam sisse logida, võite jätkata ilma kontrollita. See ei mõjuta teie märkmeid selles telefonis, aga kui teises seadmes tehtud muudatus kirjutati üle, ei saa rakendus seda päästa.</string>
     <string name="skip_check">Jätka ilma kontrollita</string>
@@ -215,8 +215,8 @@
         <item quantity="other">Sünkroonimine, %1$d märget vajab tähelepanu</item>
     </plurals>
     <plurals name="banner_removals">
-        <item quantity="one">%1$d märge on Drive\'i kaustast kadunud. Kas see eemaldati meelega?</item>
-        <item quantity="other">%1$d märget on Drive\'i kaustast kadunud. Kas need eemaldati meelega?</item>
+        <item quantity="one">%1$d märge on Drive\'i kaustast kadunud. Kas see eemaldati tahtlikult?</item>
+        <item quantity="other">%1$d märget on Drive\'i kaustast kadunud. Kas need eemaldati tahtlikult?</item>
     </plurals>
     <plurals name="removals_title">
         <item quantity="one">%1$d märge on Drive\'i kaustast kadunud</item>
@@ -345,7 +345,7 @@
     <string name="message_discarded">Muudatusi ei salvestatud</string>
     <string name="reason_discarded">Märkme sulgemisel salvestamata</string>
     <string name="confirm_changes">Küsi enne muudetud märkme sulgemist</string>
-    <string name="confirm_changes_explanation">Mitte pärast valiku „Salvesta“ puudutamist. Tekst salvestub kirjutamise ajal ka ise, seega ei lähe midagi kaotsi, kui rakendus seiskub.</string>
+    <string name="confirm_changes_explanation">Pärast valiku „Salvesta“ puudutamist ei küsita. Tekst salvestub kirjutamise ajal ka ise, seega ei lähe midagi kaotsi, kui rakendus seiskub.</string>
     <string name="separators">Jooned märkmete vahel</string>
     <string name="sign_in_other_account">Teie märkmete kaust ei kuulu sellele kontole. Valige konto, millele see kuulub, või logige kõigepealt seadetes välja.</string>
     <string name="sign_in_not_available">Google ei luba selles telefonis või selle rakenduse versiooniga sisse logida. Selleks on vaja Google Play teenuseid. Teie märkmed jäävad telefoni.</string>

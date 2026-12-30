@@ -59,8 +59,8 @@
     <string name="sorted">Ordre: %1$s</string>
     <string name="sort_newest">Les més noves primer</string>
     <string name="sort_oldest">Les més antigues primer</string>
-    <string name="sort_a_z">Nom, de la A a la Z</string>
-    <string name="sort_z_a">Nom, de la Z a la A</string>
+    <string name="sort_a_z">Nom, A–Z</string>
+    <string name="sort_z_a">Nom, Z–A</string>
     <string name="search">Cerca</string>
     <string name="search_hint">Cerca en noms i textos</string>
     <string name="close_search">Tanca la cerca</string>

@@ -36,7 +36,7 @@
     <string name="message_folder">Povezana mapa: „%1$s”</string>
     <string name="message_restored">Vraćeno kao „%1$s”</string>
     <string name="message_signed_out">Odjavljeni ste</string>
-    <string name="message_settings_lost">Postavke su bile oštećene i vraćene su na zadane vrijednosti. Prikvačivanja su izgubljena, a bilješke nisu zahvaćene.</string>
+    <string name="message_settings_lost">Postavke su bile oštećene i vraćene su na zadane vrijednosti. Prikvačivanja su izgubljena, ali to ne utječe na bilješke.</string>
 
     <!-- States of a note -->
     <string name="state_conflict_drive">Sukob: verzija s Diska</string>
@@ -125,8 +125,8 @@
     <string name="removals_explanation">I dalje su na ovom telefonu. Jesu li uklonjene namjerno?</string>
     <string name="remove_from_phone">Da, premjesti u smeće</string>
     <string name="keep_and_upload">Ne, ponovno prenesi</string>
-    <string name="event_uploaded">Prenesena</string>
-    <string name="event_downloaded">Preuzeta</string>
+    <string name="event_uploaded">Prenesena na Disk</string>
+    <string name="event_downloaded">Preuzeta s Diska</string>
     <string name="event_created">Izrađena na Disku</string>
     <string name="event_trashed">Premještena u smeće na Disku</string>
     <string name="event_removed">Premještena u smeće na ovom telefonu</string>
@@ -206,7 +206,7 @@
     <string name="change_unreachable">Google disk nije dostupan, pa nije bilo moguće provjeriti nedovršeni prijenos. Ništa nije promijenjeno. Pokušajte ponovno kad budete imali vezu.</string>
     <string name="change_sign_in_title">Najprije se prijavite na stari račun</string>
     <string name="change_sign_in">Jedan je prijenos prekinut. Aplikacija mora na Disku provjeriti je li pritom prebrisana izmjena s drugog uređaja. Zasad ništa nije promijenjeno.</string>
-    <string name="skip_check_explanation">Ako se više ne možete prijaviti na taj račun, možete nastaviti bez provjere. Bilješke na ovom telefonu nisu zahvaćene, ali ako je prebrisana izmjena s drugog uređaja, aplikacija je neće moći spasiti.</string>
+    <string name="skip_check_explanation">Ako se više ne možete prijaviti na taj račun, možete nastaviti bez provjere. To ne utječe na bilješke na ovom telefonu, ali ako je prebrisana izmjena s drugog uređaja, aplikacija je neće moći spasiti.</string>
     <string name="skip_check">Nastavi bez provjere</string>
 
     <!-- With numbers -->
@@ -355,7 +355,7 @@
     <string name="message_discarded">Promjene nisu spremljene</string>
     <string name="reason_discarded">Nije spremljeno pri zatvaranju bilješke</string>
     <string name="confirm_changes">Pitaj prije zatvaranja promijenjene bilješke</string>
-    <string name="confirm_changes_explanation">Ne nakon dodira na „Spremi”. Tekst se i sam sprema dok pišete, pa se ništa ne gubi ako se aplikacija zaustavi.</string>
+    <string name="confirm_changes_explanation">Nakon dodira na „Spremi” ne pita. Tekst se i sam sprema dok pišete, pa se ništa ne gubi ako se aplikacija zaustavi.</string>
     <string name="separators">Crte između bilježaka</string>
     <string name="sign_in_other_account">Mapa s vašim bilješkama ne pripada ovom računu. Odaberite račun kojem pripada ili se najprije odjavite u postavkama.</string>
     <string name="sign_in_not_available">Google ne dopušta prijavu na ovom telefonu ili za ovu verziju aplikacije. Potrebne su usluge Google Playa. Vaše bilješke ostaju na telefonu.</string>

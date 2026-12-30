@@ -73,10 +73,10 @@
     <!-- Editor -->
     <string name="editor_not_saved">Ei tallennettu</string>
     <string name="editor_saving">Tallennetaan…</string>
-    <string name="editor_waiting">Tallennettu puhelimeen, odottaa lähetystä</string>
+    <string name="editor_waiting">Tallennettu puhelimeen, odottaa lähetystä Driveen</string>
     <string name="save_failed">Tekstiä ei voitu tallentaa puhelimeen. Vapaa tila on ehkä loppunut. Teksti on yhä tässä, ja sovellus yrittää edelleen. Älä sulje sovellusta.</string>
-    <string name="notice_conflict_copy">Tämä muistiinpano muuttui Drivessa, kun kirjoitit. Tekstisi on nyt tässä erillisessä kopiossa. Alkuperäisessä muistiinpanossa on Driven versio.</string>
-    <string name="notice_new_note">Alkuperäinen muistiinpano poistettiin, kun kirjoitit. Tekstisi tallennettiin uutena muistiinpanona ”%1$s”.</string>
+    <string name="notice_conflict_copy">Tämä muistiinpano muuttui Drivessa kirjoittaessasi. Tekstisi on nyt tässä erillisessä kopiossa. Alkuperäisessä muistiinpanossa on Driven versio.</string>
+    <string name="notice_new_note">Alkuperäinen muistiinpano poistettiin kirjoittaessasi. Tekstisi tallennettiin uutena muistiinpanona ”%1$s”.</string>
     <string name="notice_removed">Tämä muistiinpano on poistettu, ja se on roskakorissa. Jos muutat tekstiä, siitä tulee uusi muistiinpano.</string>
     <string name="mark_conflict_phone">Muistiinpanoa on muutettu sekä tässä puhelimessa että Drivessa. Tässä kopiossa on tämän puhelimen versio ja alkuperäisessä muistiinpanossa Driven versio. Molemmat on säilytetty.</string>
     <string name="mark_conflict_drive">Muistiinpanoa on muutettu sekä tässä puhelimessa että Drivessa. Tämä on Driven versio. Tämän puhelimen versio on erillisessä kopiossa. Molemmat on säilytetty.</string>
@@ -125,8 +125,8 @@
     <string name="removals_explanation">Ne ovat yhä tässä puhelimessa. Poistettiinko ne tarkoituksella?</string>
     <string name="remove_from_phone">Kyllä, siirrä roskakoriin</string>
     <string name="keep_and_upload">Ei, lähetä uudelleen</string>
-    <string name="event_uploaded">Lähetetty</string>
-    <string name="event_downloaded">Ladattu</string>
+    <string name="event_uploaded">Lähetetty Driveen</string>
+    <string name="event_downloaded">Ladattu Drivesta</string>
     <string name="event_created">Luotu Driveen</string>
     <string name="event_trashed">Siirretty Driven roskakoriin</string>
     <string name="event_removed">Siirretty tämän puhelimen roskakoriin</string>

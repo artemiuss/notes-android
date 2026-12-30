@@ -36,7 +36,7 @@
     <string name="message_folder">Povezana mapa: »%1$s«</string>
     <string name="message_restored">Obnovljeno kot »%1$s«</string>
     <string name="message_signed_out">Odjavljeni ste</string>
-    <string name="message_settings_lost">Nastavitve so bile poškodovane in so spet privzete. Pripenjanja so izgubljena, zapiski niso prizadeti.</string>
+    <string name="message_settings_lost">Nastavitve so bile poškodovane in so spet privzete. Pripenjanja so izgubljena, na zapiske pa to ne vpliva.</string>
 
     <!-- States of a note -->
     <string name="state_conflict_drive">Spor: različica iz Driva</string>
@@ -334,7 +334,7 @@
     <string name="compare_keep_title">Obdržati samo eno različico?</string>
     <string name="compare_keep_text">Zapisek »%1$s« se premakne v koš, od koder ga lahko obnovite še 30 dni.\n\nZapisek »%2$s« ostane tak, kot je.</string>
     <string name="compare_move_to_trash">Premakni v koš</string>
-    <string name="compare_changed">Eden od zapiskov se je pravkar spremenil, zato ni bilo premaknjeno nič. Znova si oglejte primerjavo.</string>
+    <string name="compare_changed">Eden od zapiskov se je pravkar spremenil, zato ni bilo nič premaknjeno. Znova si oglejte primerjavo.</string>
     <plurals name="compare_only_here">
         <item quantity="one">%1$d vrstica je samo v tej različici</item>
         <item quantity="two">%1$d vrstici sta samo v tej različici</item>
@@ -365,7 +365,7 @@
     <string name="message_discarded">Spremembe niso bile shranjene</string>
     <string name="reason_discarded">Ni shranjeno ob zaprtju zapiska</string>
     <string name="confirm_changes">Vprašaj pred zaprtjem spremenjenega zapiska</string>
-    <string name="confirm_changes_explanation">Ne po dotiku možnosti »Shrani«. Besedilo se med pisanjem shranjuje tudi samo, zato se nič ne izgubi, če se aplikacija ustavi.</string>
+    <string name="confirm_changes_explanation">Po dotiku možnosti »Shrani« ne vpraša. Besedilo se med pisanjem shranjuje tudi samo, zato se nič ne izgubi, če se aplikacija ustavi.</string>
     <string name="separators">Črte med zapiski</string>
     <string name="sign_in_other_account">Mapa z vašimi zapiski ne pripada temu računu. Izberite račun, ki mu pripada, ali se najprej odjavite v nastavitvah.</string>
     <string name="sign_in_not_available">Google ne dovoli prijave v tem telefonu ali za to različico aplikacije. Potrebne so storitve Google Play. Vaši zapiski ostanejo v telefonu.</string>

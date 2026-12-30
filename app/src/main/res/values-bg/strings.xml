@@ -267,7 +267,7 @@
     <string name="lock_on_title">Включване на заключването</string>
     <string name="lock_off_title">Изключване на заключването</string>
     <string name="message_no_screen_lock">Първо задайте ПИН код, фигура или парола в настройките на телефона. Заключването на приложението ги използва.</string>
-    <string name="message_lock_off">Заключването на приложението вече е изключено, защото телефонът няма заключване на екрана</string>
+    <string name="message_lock_off">Заключването на приложението е изключено, защото телефонът вече няма заключване на екрана</string>
     <string name="symbol_row">Ред със символи над клавиатурата</string>
     <string name="symbol_task">Квадратче за отметка</string>
     <string name="symbol_list">Елемент от списък</string>
@@ -345,7 +345,7 @@
     <string name="message_discarded">Промените не са запазени</string>
     <string name="reason_discarded">Не е запазено при затварянето на бележката</string>
     <string name="confirm_changes">Въпрос преди затваряне на променена бележка</string>
-    <string name="confirm_changes_explanation">Не и след докосване на „Запазване“. Текстът се запазва и сам, докато пишете, така че нищо не се губи, ако приложението спре.</string>
+    <string name="confirm_changes_explanation">След докосване на „Запазване“ не пита. Текстът се запазва и сам, докато пишете, така че нищо не се губи, ако приложението спре.</string>
     <string name="separators">Линии между бележките</string>
     <string name="sign_in_other_account">Папката с бележките ви не принадлежи на този профил. Изберете профила, на който принадлежи, или първо излезте от профила в настройките.</string>
     <string name="sign_in_not_available">Google не разрешава влизането на този телефон или за тази версия на приложението. Нужни са услугите за Google Play. Бележките ви остават на телефона.</string>

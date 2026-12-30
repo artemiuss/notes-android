@@ -355,7 +355,7 @@
     <string name="message_discarded">Izmaiņas netika saglabātas</string>
     <string name="reason_discarded">Netika saglabāts, aizverot piezīmi</string>
     <string name="confirm_changes">Jautāt pirms mainītas piezīmes aizvēršanas</string>
-    <string name="confirm_changes_explanation">Ne pēc pieskāriena pogai „Saglabāt”. Teksts rakstīšanas laikā tiek saglabāts arī automātiski, tāpēc nekas nepazūd, ja lietotne pārstāj darboties.</string>
+    <string name="confirm_changes_explanation">Pēc pieskāriena pogai „Saglabāt” netiek jautāts. Teksts rakstīšanas laikā tiek saglabāts arī automātiski, tāpēc nekas nepazūd, ja lietotne pārstāj darboties.</string>
     <string name="separators">Līnijas starp piezīmēm</string>
     <string name="sign_in_other_account">Mape ar jūsu piezīmēm nepieder šim kontam. Izvēlieties kontu, kuram tā pieder, vai vispirms izrakstieties iestatījumos.</string>
     <string name="sign_in_not_available">Google neļauj pierakstīties šajā tālrunī vai šajā lietotnes versijā. Ir nepieciešami Google Play pakalpojumi. Jūsu piezīmes paliek tālrunī.</string>

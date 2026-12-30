@@ -206,7 +206,7 @@
     <string name="change_unreachable">Disk Google nie je dostupný, nedokončené nahrávanie sa preto nedalo overiť. Nič sa nezmenilo. Skúste to znova, keď budete pripojení.</string>
     <string name="change_sign_in_title">Najprv sa prihláste do pôvodného účtu</string>
     <string name="change_sign_in">Jedno nahrávanie bolo prerušené. Aplikácia musí na Disku overiť, či neprepísalo úpravu z iného zariadenia. Zatiaľ sa nič nezmenilo.</string>
-    <string name="skip_check_explanation">Ak sa do tohto účtu už nemôžete prihlásiť, dá sa pokračovať bez overenia. Poznámok v tomto telefóne sa to netýka, ale ak bola prepísaná úprava z iného zariadenia, aplikácia ju nebude môcť zachrániť.</string>
+    <string name="skip_check_explanation">Ak sa do toho účtu už nemôžete prihlásiť, dá sa pokračovať bez overenia. Poznámok v tomto telefóne sa to netýka, ale ak bola prepísaná úprava z iného zariadenia, aplikácia ju nebude môcť zachrániť.</string>
     <string name="skip_check">Pokračovať bez overenia</string>
 
     <!-- With numbers -->
@@ -365,7 +365,7 @@
     <string name="message_discarded">Zmeny neboli uložené</string>
     <string name="reason_discarded">Neuložené pri zatvorení poznámky</string>
     <string name="confirm_changes">Pýtať sa pred zatvorením zmenenej poznámky</string>
-    <string name="confirm_changes_explanation">Nie po klepnutí na „Uložiť“. Text sa ukladá aj sám, kým píšete, takže sa nič nestratí, keď sa aplikácia ukončí.</string>
+    <string name="confirm_changes_explanation">Po klepnutí na „Uložiť“ sa už nepýta. Text sa ukladá aj sám, kým píšete, takže sa nič nestratí, keď sa aplikácia ukončí.</string>
     <string name="separators">Čiary medzi poznámkami</string>
     <string name="sign_in_other_account">Priečinok s vašimi poznámkami nepatrí k tomuto účtu. Vyberte účet, ku ktorému patrí, alebo sa najprv odhláste v nastaveniach.</string>
     <string name="sign_in_not_available">Google v tomto telefóne alebo pre túto verziu aplikácie prihlásenie nepovoľuje. Sú naň potrebné služby Google Play. Poznámky zostávajú v telefóne.</string>

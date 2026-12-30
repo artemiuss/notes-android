@@ -355,7 +355,7 @@
     <string name="message_discarded">Промене нису сачуване</string>
     <string name="reason_discarded">Није сачувано при затварању белешке</string>
     <string name="confirm_changes">Питај пре затварања промењене белешке</string>
-    <string name="confirm_changes_explanation">Не после додира на „Сачувај“. Текст се и сам чува док пишете, па се ништа не губи ако се апликација заустави.</string>
+    <string name="confirm_changes_explanation">После додира на „Сачувај“ не пита. Текст се и сам чува док пишете, па се ништа не губи ако се апликација заустави.</string>
     <string name="separators">Линије између бележака</string>
     <string name="sign_in_other_account">Фолдер са вашим белешкама не припада овом налогу. Изаберите налог коме припада или се прво одјавите у подешавањима.</string>
     <string name="sign_in_not_available">Google не дозвољава пријаву на овом телефону или за ову верзију апликације. Потребне су Google Play услуге. Ваше белешке остају на телефону.</string>

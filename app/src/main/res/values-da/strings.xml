@@ -345,7 +345,7 @@
     <string name="message_discarded">Ændringerne blev ikke gemt</string>
     <string name="reason_discarded">Ikke gemt, da noten blev lukket</string>
     <string name="confirm_changes">Spørg, før en ændret note lukkes</string>
-    <string name="confirm_changes_explanation">Ikke efter et tryk på ”Gem”. Teksten gemmes også af sig selv, mens du skriver, så intet går tabt, hvis appen stopper.</string>
+    <string name="confirm_changes_explanation">Spørger ikke efter et tryk på ”Gem”. Teksten gemmes også af sig selv, mens du skriver, så intet går tabt, hvis appen stopper.</string>
     <string name="separators">Linjer mellem noter</string>
     <string name="sign_in_other_account">Dette er ikke den konto, som mappen med dine noter tilhører. Vælg den konto, eller log først ud i indstillingerne.</string>
     <string name="sign_in_not_available">Google tillader ikke login på denne telefon eller for denne version af appen. Det kræver Google Play-tjenester. Dine noter bliver på telefonen.</string>

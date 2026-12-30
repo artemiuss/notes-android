@@ -132,7 +132,7 @@
     <string name="event_removed">Movida para o lixo deste telemóvel</string>
     <string name="event_deletion_cancelled">Eliminação cancelada, a nota foi alterada no Drive</string>
     <string name="event_conflict">Conflito, ambas as versões mantidas</string>
-    <string name="event_recovered">Texto substituído recuperado</string>
+    <string name="event_recovered">Recuperado texto que tinha sido substituído</string>
     <string name="event_renamed">Nome alterado no Drive</string>
     <string name="event_name_replaced">Nome alterado nos dois lados, foi mantido o nome do Drive</string>
     <string name="event_previous_name">Nome no telemóvel: %1$s</string>
