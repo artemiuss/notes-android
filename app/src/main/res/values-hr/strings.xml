@@ -22,7 +22,7 @@
     <string name="sign_out">Odjavi se</string>
     <string name="sync">Sinkronizacija</string>
     <string name="syncing">Sinkronizacija…</string>
-    <string name="trash">Smeće</string>
+    <string name="trash">Otpad</string>
     <string name="try_again">Pokušaj ponovno</string>
     <string name="undo">Poništi</string>
     <string name="yesterday">Jučer</string>
@@ -30,7 +30,7 @@
     <string name="note_text">Tekst bilješke</string>
 
     <!-- Messages -->
-    <string name="message_deleted">Premješteno u smeće</string>
+    <string name="message_deleted">Premješteno u otpad</string>
     <string name="message_connect_first">Povežite Google disk da biste sinkronizirali bilješke</string>
     <string name="message_failed">Nije uspjelo. Ništa nije promijenjeno.</string>
     <string name="message_folder">Povezana mapa: „%1$s”</string>
@@ -77,7 +77,7 @@
     <string name="save_failed">Tekst nije moguće spremiti na telefon. Možda nema slobodnog prostora. Tekst je i dalje ovdje, a aplikacija i dalje pokušava. Nemojte je zatvarati.</string>
     <string name="notice_conflict_copy">Dok ste pisali, ova se bilješka promijenila na Disku. Vaš je tekst sada u ovoj zasebnoj kopiji. U izvornoj je bilješci verzija s Diska.</string>
     <string name="notice_new_note">Dok ste pisali, izvorna je bilješka uklonjena. Vaš je tekst spremljen kao nova bilješka „%1$s”.</string>
-    <string name="notice_removed">Ova je bilješka uklonjena i nalazi se u smeću. Ako promijenite tekst, postat će nova bilješka.</string>
+    <string name="notice_removed">Ova je bilješka uklonjena i nalazi se u otpadu. Ako promijenite tekst, postat će nova bilješka.</string>
     <string name="mark_conflict_phone">Bilješka je promijenjena i na ovom telefonu i na Disku. U ovoj je kopiji verzija s ovog telefona, a u izvornoj je bilješci verzija s Diska. Obje su sačuvane.</string>
     <string name="mark_conflict_drive">Bilješka je promijenjena i na ovom telefonu i na Disku. Ovo je verzija s Diska, a verzija s ovog telefona u zasebnoj je kopiji. Obje su sačuvane.</string>
     <string name="mark_recovered">Ovaj je tekst napisan na drugom uređaju i prebrisan je pri prijenosu. Aplikacija ga je spremila kao zasebnu bilješku.</string>
@@ -86,7 +86,7 @@
     <string name="read_only_not_utf8">Ova datoteka nije u UTF-8 formatu, pa se ovdje može samo čitati. Neki znakovi mogu biti pogrešni. Kopija u UTF-8 formatu može se uređivati, a datoteka ostaje kakva jest.</string>
     <string name="read_only_too_large">Ova je datoteka veća od 2 MB, pa se ovdje može samo čitati.</string>
     <string name="damaged_explanation">Tekst ove bilješke oštećen je na ovom telefonu. Ako je bilješka na Disku, sljedeća će je sinkronizacija ponovno preuzeti. Pogledajte i prethodne verzije.</string>
-    <string name="note_missing">Ova bilješka više ne postoji. Pogledajte u smeće.</string>
+    <string name="note_missing">Ova bilješka više ne postoji. Pogledajte u otpad.</string>
     <string name="redo">Ponovi</string>
     <string name="find_in_note">Pronađi u bilješci</string>
     <string name="find_position">%1$d od %2$d</string>
@@ -114,7 +114,7 @@
     <string name="result_no_folder">Nije povezana nijedna mapa na Google disku. Bilješke su samo na ovom telefonu.</string>
     <string name="result_already_running">Druga je sinkronizacija još bila u tijeku.</string>
     <string name="result_cancelled">Sinkronizacija je prekinuta. Sljedeća će je nastaviti.</string>
-    <string name="result_folder_unavailable">Mapa nije dostupna na Disku ili je ondje u smeću. Nijedna bilješka nije zbog toga promijenjena.</string>
+    <string name="result_folder_unavailable">Mapa nije dostupna na Disku ili je ondje u otpadu. Nijedna bilješka nije zbog toga promijenjena.</string>
     <string name="result_sign_in_needed">Google traži da se ponovno prijavite. Do tada promjene ostaju na telefonu.</string>
     <string name="result_drive_error">Google disk nije dostupan ili je odbio zahtjev. Promjene ostaju na telefonu i poslat će se kasnije.</string>
     <string name="database_unreadable">Bilješke na ovom telefonu nije moguće pročitati. Aplikacija nije ništa promijenila ni izbrisala. Zatvorite je i ponovno otvorite. Ako ste instalirali stariju verziju, ponovno instalirajte noviju.</string>
@@ -123,13 +123,13 @@
     <string name="delete_from_phone">Izbriši s telefona</string>
     <string name="upload_again">Ponovno prenesi na Disk</string>
     <string name="removals_explanation">I dalje su na ovom telefonu. Jesu li uklonjene namjerno?</string>
-    <string name="remove_from_phone">Da, premjesti u smeće</string>
+    <string name="remove_from_phone">Da, premjesti u otpad</string>
     <string name="keep_and_upload">Ne, ponovno prenesi</string>
     <string name="event_uploaded">Prenesena na Disk</string>
     <string name="event_downloaded">Preuzeta s Diska</string>
     <string name="event_created">Izrađena na Disku</string>
-    <string name="event_trashed">Premještena u smeće na Disku</string>
-    <string name="event_removed">Premještena u smeće na ovom telefonu</string>
+    <string name="event_trashed">Premještena u otpad na Disku</string>
+    <string name="event_removed">Premještena u otpad na ovom telefonu</string>
     <string name="event_deletion_cancelled">Brisanje je otkazano, bilješka je promijenjena na Disku</string>
     <string name="event_conflict">Sukob, sačuvane su obje verzije</string>
     <string name="event_recovered">Prebrisani tekst je spašen</string>
@@ -141,8 +141,8 @@
     <string name="event_failed">Nije sinkronizirana</string>
 
     <!-- Trash and versions -->
-    <string name="trash_hint">Bilješke ostaju u ovom smeću 30 dana.</string>
-    <string name="trash_empty">Smeće je prazno. Izbrisane bilješke ostaju ovdje 30 dana.</string>
+    <string name="trash_hint">Bilješke ostaju u ovom otpadu 30 dana.</string>
+    <string name="trash_empty">Otpad je prazan. Izbrisane bilješke ostaju ovdje 30 dana.</string>
     <string name="versions_hint">Tekstovi koje je sinkronizacija zamijenila i promjene koje niste spremili ostaju ovdje 30 dana. Opcija „Vrati” stvara novu bilješku.</string>
     <string name="versions_empty">Nema prethodnih verzija. Tekstovi koje sinkronizacija zamijeni i promjene koje ne spremite ostaju ovdje 30 dana.</string>
     <string name="reason_deleted_on_phone">Izbrisana na ovom telefonu</string>
@@ -153,7 +153,7 @@
     <string name="reason_and_time">%1$s · %2$s</string>
     <string name="view_text">Prikaži tekst</string>
     <string name="saved_damaged">Ovaj je tekst oštećen na telefonu i ne može se prikazati.</string>
-    <string name="saved_missing">Ova stavka više nije u smeću.</string>
+    <string name="saved_missing">Ova stavka više nije u otpadu.</string>
 
     <!-- Settings -->
     <string name="settings">Postavke</string>
@@ -197,11 +197,11 @@
     <string name="checking_notes">Provjerava se koje su bilješke sigurne na Disku…</string>
     <string name="changing_folder">Provjeravaju se nedovršeni prijenosi i mijenja se veza…</string>
     <string name="no_notes_affected">Na ovom telefonu nema bilježaka, pa se ovdje ništa ne mijenja.</string>
-    <string name="confirmed_explanation">Premještaju se s ovog telefona u smeće aplikacije, gdje ostaju 30 dana. Datoteke na Disku ne mijenjaju se.</string>
+    <string name="confirmed_explanation">Premještaju se s ovog telefona u otpad aplikacije, gdje ostaju 30 dana. Datoteke na Disku ne mijenjaju se.</string>
     <string name="others_explanation">Njihov tekst nije na Disku ili to nije bilo moguće provjeriti. Možda je jedina kopija na ovom telefonu.</string>
     <string name="others_keep">Zadrži ih i prenesi u novu mapu</string>
     <string name="others_keep_sign_out">Zadrži ih na ovom telefonu</string>
-    <string name="others_trash">Premjesti ih u smeće aplikacije na 30 dana</string>
+    <string name="others_trash">Premjesti ih u otpad aplikacije na 30 dana</string>
     <string name="change_unsaved">Tekst otvorene bilješke nije moguće spremiti. Najprije se vratite na nju.</string>
     <string name="change_unreachable">Google disk nije dostupan, pa nije bilo moguće provjeriti nedovršeni prijenos. Ništa nije promijenjeno. Pokušajte ponovno kad budete imali vezu.</string>
     <string name="change_sign_in_title">Najprije se prijavite na stari račun</string>
@@ -305,7 +305,7 @@
     <string name="compare_current">Trenutačni tekst</string>
     <string name="compare_choose">„%1$s” ima nekoliko drugih verzija. S kojom je želite usporediti?</string>
     <string name="compare_nothing">Više nema druge verzije ove bilješke. Možda je preimenovana, premještena ili izbrisana.</string>
-    <string name="compare_gone">„%1$s” više ne postoji. Pogledajte u smeće.</string>
+    <string name="compare_gone">„%1$s” više ne postoji. Pogledajte u otpad.</string>
     <string name="compare_damaged">Tekst bilješke „%1$s” oštećen je na ovom telefonu, pa se ne može usporediti.</string>
     <string name="compare_open">Otvori „%1$s”</string>
     <string name="compare_same">Tekstovi su isti.</string>
@@ -324,8 +324,8 @@
     <string name="compare_unfold">Prikaži ove retke</string>
     <string name="compare_keep">Zadrži ovu verziju</string>
     <string name="compare_keep_title">Zadržati samo jednu verziju?</string>
-    <string name="compare_keep_text">„%1$s” premješta se u smeće, odakle se može vratiti tijekom 30 dana.\n\n„%2$s” ostaje kakva jest.</string>
-    <string name="compare_move_to_trash">Premjesti u smeće</string>
+    <string name="compare_keep_text">„%1$s” premješta se u otpad, odakle se može vratiti tijekom 30 dana.\n\n„%2$s” ostaje kakva jest.</string>
+    <string name="compare_move_to_trash">Premjesti u otpad</string>
     <string name="compare_changed">Jedna se od bilježaka upravo promijenila, pa ništa nije premješteno. Ponovno pogledajte usporedbu.</string>
     <plurals name="compare_only_here">
         <item quantity="one">%1$d redak je samo u ovoj verziji</item>
@@ -351,7 +351,7 @@
     <string name="do_not_save">Nemoj spremiti</string>
     <string name="save_question">Spremiti promjene?</string>
     <string name="save_question_text">Ako ih ne spremite, bilješci se vraća prethodni tekst. Ono što ste napisali ostaje 30 dana u odjeljku „Prethodne verzije”.</string>
-    <string name="save_question_new">Ako je ne spremite, nova bilješka premješta se u smeće, gdje ostaje 30 dana.</string>
+    <string name="save_question_new">Ako je ne spremite, nova bilješka premješta se u otpad, gdje ostaje 30 dana.</string>
     <string name="message_discarded">Promjene nisu spremljene</string>
     <string name="reason_discarded">Nije spremljeno pri zatvaranju bilješke</string>
     <string name="confirm_changes">Pitaj prije zatvaranja promijenjene bilješke</string>
