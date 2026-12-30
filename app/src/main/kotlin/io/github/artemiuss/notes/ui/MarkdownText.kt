@@ -182,6 +182,7 @@ private class RowMeter(context: Context, private val fontSize: Int, codeTypeface
         fontFeatureSettings = NO_LIGATURES
     }
 
+    private val screen = context.resources.displayMetrics.widthPixels
     private val normal = paint(Typeface.SANS_SERIF)
     private val bold = paint(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD))
     private val code = paint(codeTypeface.load(context))
@@ -191,7 +192,8 @@ private class RowMeter(context: Context, private val fontSize: Int, codeTypeface
         with(density) { longestLine(block.pieces, code).coerceAtMost(MAX_WIDTH).toDp() } + CODE_PADDING * 2
 
     fun columns(table: MarkdownRow.Table): List<Dp> {
-        val widest = with(density) { (fontSize * 18).sp.toPx() }
+        // With a large font, a line of a cell should still fit the screen.
+        val widest = minOf(normal.textSize * 18, screen * 0.7f)
         return table.alignments.indices.map { column ->
             var width = 0f
             table.rows.forEachIndexed { index, row -> width = maxOf(width, measure(row[column], header = index == 0)) }

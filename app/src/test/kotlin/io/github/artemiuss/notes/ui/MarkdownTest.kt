@@ -282,6 +282,8 @@ class MarkdownTest {
             assertTrue(rows.all { it.containers.size <= 50 }, name)
             // The text that is shown if the conversion fails would also pass everything else.
             if (name == "quotes") assertEquals(50, rows.single().containers.size)
+            // A list and its item count separately.
+            if (name == "lists in a line") assertEquals(25, rows.first().containers.size)
             if (name == "bold") assertTrue(rows.any { row -> (row.content as Paragraph).text.spans.isNotEmpty() })
         }
     }
