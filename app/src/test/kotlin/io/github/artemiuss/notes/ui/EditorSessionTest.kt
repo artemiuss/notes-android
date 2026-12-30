@@ -1,0 +1,586 @@
+package io.github.artemiuss.notes.ui
+
+import io.github.artemiuss.notes.sync.Mark
+import io.github.artemiuss.notes.sync.Note
+import io.github.artemiuss.notes.sync.Saved
+import io.github.artemiuss.notes.sync.SyncEngine
+import io.github.artemiuss.notes.sync.textHash
+import kotlin.random.Random
+import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Runnable
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlin.coroutines.CoroutineContext
+import org.junit.Test
+
+/** The real Notes in memory, and an [EditorSession] on virtual time. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class EditorSessionTest {
+    /** An editor on the screen: it has its own copy of the text, like a text field. */
+    private class Screen(val session: EditorSession) : EditorSession.Screen {
+        var text = ""
+        var cursor = 0
+        var shown = 0
+
+        init {
+            session.attach(this)
+        }
+
+        override fun show(text: String, selectionStart: Int, selectionEnd: Int) {
+            this.text = text
+            cursor = selectionEnd
+            shown++
+        }
+
+        fun type(typed: String, at: Int = text.length) = replace(at, at, typed)
+
+        fun replace(start: Int, end: Int, typed: String) {
+            text = text.replaceRange(start, end, typed)
+            cursor = start + typed.length
+            session.selectionStart = cursor
+            session.selectionEnd = cursor
+            session.typed(text)
+        }
+    }
+
+    private class Env(test: TestScope, slowIo: Random? = null) {
+        private val main = StandardTestDispatcher(test.testScheduler)
+        private val scope = CoroutineScope(SupervisorJob() + main)
+
+        /** Storage that takes a different time for every call, so that the user can type before and after it. */
+        private val io: CoroutineDispatcher = if (slowIo == null) main else object : CoroutineDispatcher() {
+            override fun dispatch(context: CoroutineContext, block: Runnable) {
+                scope.launch {
+                    delay(slowIo.nextLong(0, 400))
+                    block.run()
+                }
+            }
+        }
+        val services = FakeServices(scope)
+        val storage get() = services.storage
+        val notes get() = services.notes
+        val editors = Editors(services, main, io)
+
+        val drive = InMemoryDrive()
+        private val engine = SyncEngine(notes, drive)
+
+        fun sync() = engine.run()
+
+        fun selectFolder() = storage.transaction { folderId = InMemoryDrive.FOLDER }
+
+        /** What a download does: the replaced text is kept, and the note gets the new one. */
+        fun download(noteId: String, text: String) {
+            val bytes = text.encodeToByteArray()
+            storage.put(textHash(bytes), bytes)
+            storage.transaction {
+                val note = note(noteId)!!
+                put(Saved(storage.newId(), Saved.Kind.PREVIOUS_VERSION, noteId, note.name, note.text, 0))
+                put(note.copy(text = textHash(bytes)))
+            }
+        }
+
+        /** What a deletion in Drive does. */
+        fun remove(noteId: String) = storage.transaction {
+            val note = note(noteId)!!
+            put(Saved(storage.newId(), Saved.Kind.REMOVED_IN_DRIVE, noteId, note.name, note.text, 0))
+            removeNote(noteId)
+        }
+
+        fun note(id: String): Note = notes.list().single { it.id == id }
+        fun text(id: String) = notes.bytes(note(id).text).decodeToString()
+        fun all(): Map<String, String> = notes.list().associate { it.name to notes.bytes(it.text).decodeToString() }
+
+        fun end() = scope.cancel()
+    }
+
+    private fun test(slowIo: Random? = null, block: suspend TestScope.(Env) -> Unit) = runTest {
+        val env = Env(this, slowIo)
+        try {
+            block(env)
+        } finally {
+            env.end()
+        }
+    }
+
+    private fun Env.create(text: String, name: String = "Note.md") = notes.create(name, text.encodeToByteArray())
+
+    private fun TestScope.open(env: Env, noteId: String?): Screen {
+        val session = env.editors.open(noteId, newName = "New note.md")
+        runCurrent()
+        return Screen(session)
+    }
+
+    // --- when it saves -------------------------------------------------------------------------------------------
+
+    @Test
+    fun `a note that is only opened is never saved`() = test { env ->
+        val bytes = "\uFEFFa\r\nb\nc".encodeToByteArray()
+        val note = env.notes.create("Note.md", bytes)
+        val puts = env.storage.puts
+        val screen = open(env, note.id)
+        advanceTimeBy(60_000)
+        assertTrue(screen.session.save())
+        env.editors.close(screen.session)
+        advanceTimeBy(60_000)
+        assertEquals("a\nb\nc", screen.text)
+        assertEquals(puts, env.storage.puts)
+        assertEquals(note, env.note(note.id))
+        assertContentEquals(bytes, env.notes.bytes(note.text))
+        assertEquals(0, env.services.sync.changes)
+    }
+
+    @Test
+    fun `a change that was taken back is not saved, so mixed line endings stay as they were`() = test { env ->
+        val note = env.create("a\r\nb\nc")
+        val puts = env.storage.puts
+        val screen = open(env, note.id)
+        screen.type("x")
+        assertTrue(screen.session.state.value.unsaved)
+        screen.replace(screen.text.length - 1, screen.text.length, "")
+        assertFalse(screen.session.state.value.unsaved)
+        advanceTimeBy(60_000)
+        assertEquals(puts, env.storage.puts)
+        assertEquals("a\r\nb\nc", env.text(note.id))
+    }
+
+    @Test
+    fun `a text is saved one second after the last keystroke`() = test { env ->
+        val note = env.create("a")
+        val puts = env.storage.puts
+        val screen = open(env, note.id)
+        screen.type("b")
+        advanceTimeBy(900)
+        screen.type("c")
+        advanceTimeBy(999)
+        assertEquals(puts, env.storage.puts)
+        advanceTimeBy(2)
+        assertEquals(puts + 1, env.storage.puts)
+        assertEquals("abc", env.text(note.id))
+        assertFalse(screen.session.state.value.unsaved)
+        assertEquals(1, env.services.sync.changes)
+    }
+
+    @Test
+    fun `typing without a pause is saved every 5 seconds`() = test { env ->
+        val note = env.create("")
+        val puts = env.storage.puts
+        val screen = open(env, note.id)
+        repeat(100) {
+            screen.type("x")
+            advanceTimeBy(200)
+        }
+        assertTrue(env.text(note.id).length >= 75)
+        assertTrue(env.storage.puts - puts in 3..4)
+    }
+
+    @Test
+    fun `line endings and BOM are kept when the text is saved`() = test { env ->
+        val note = env.create("\uFEFFa\r\nb")
+        val screen = open(env, note.id)
+        screen.type("\nc")
+        assertTrue(screen.session.save())
+        assertEquals("\uFEFFa\r\nb\r\nc", env.text(note.id))
+    }
+
+    @Test
+    fun `closing the editor saves at once`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.type("b")
+        env.editors.close(screen.session)
+        runCurrent()
+        assertEquals("ab", env.text(note.id))
+        assertNotEquals(screen.session, env.editors.open(note.id), "the old session has ended")
+    }
+
+    @Test
+    fun `saves run one after another, also when storage is slow`() = test(Random(5)) { env ->
+        val note = env.create("")
+        val screen = open(env, note.id)
+        advanceTimeBy(2_000)
+        repeat(20) {
+            screen.type("$it ")
+            launch { screen.session.save() }
+            advanceTimeBy(50)
+        }
+        assertTrue(screen.session.save())
+        assertEquals(screen.text, env.text(note.id))
+        assertEquals(1, env.notes.list().size, "no conflict copies")
+    }
+
+    // --- new notes -----------------------------------------------------------------------------------------------
+
+    @Test
+    fun `a new note is created with the first save and only once`() = test { env ->
+        val screen = open(env, null)
+        advanceTimeBy(5_000)
+        assertEquals(emptyMap(), env.all())
+        screen.type("a")
+        advanceTimeBy(1_001)
+        screen.type("b")
+        advanceTimeBy(1_001)
+        assertEquals(mapOf("New note.md" to "ab"), env.all())
+        assertEquals(env.notes.list().single().id, screen.session.noteId)
+    }
+
+    @Test
+    fun `an empty new note leaves nothing behind`() = test { env ->
+        val screen = open(env, null)
+        assertEquals(Deleted(null), screen.session.delete())
+        env.editors.close(screen.session)
+        runCurrent()
+        assertEquals(emptyMap(), env.all())
+        assertEquals(0, env.storage.puts)
+    }
+
+    @Test
+    fun `a new note can get its name before anything is typed`() = test { env ->
+        val screen = open(env, null)
+        assertTrue(screen.session.rename("Plan.md"))
+        assertEquals(emptyMap(), env.all())
+        screen.type("a")
+        screen.session.save()
+        assertEquals(mapOf("Plan.md" to "a"), env.all())
+    }
+
+    // --- rename and delete ---------------------------------------------------------------------------------------
+
+    @Test
+    fun `the text is saved before the note is renamed or deleted`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.type("b")
+        assertTrue(screen.session.rename("Plan.md"))
+        assertEquals(mapOf("Plan.md" to "ab"), env.all())
+        assertEquals("Plan.md", screen.session.state.value.name)
+
+        screen.type("c")
+        val deleted = assertNotNull(screen.session.delete())
+        assertEquals(emptyMap(), env.all())
+        env.notes.restore(assertNotNull(deleted.savedId))
+        assertEquals(mapOf("Plan.md" to "abc"), env.all())
+    }
+
+    @Test
+    fun `a note is not deleted or renamed when its text cannot be saved`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.type("b")
+        env.storage.diskFull = true
+        assertNull(screen.session.delete())
+        assertFalse(screen.session.rename("Plan.md"))
+        assertEquals("Note.md", env.note(note.id).name)
+        assertEquals("ab", screen.text)
+    }
+
+    @Test
+    fun `a deleted note does not come back when the editor closes`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.type("b")
+        screen.session.delete()
+        env.editors.close(screen.session)
+        advanceTimeBy(60_000)
+        assertEquals(emptyMap(), env.all())
+    }
+
+    @Test
+    fun `a text typed after the deletion becomes a new note`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.session.delete()
+        screen.type("b")
+        env.editors.close(screen.session)
+        runCurrent()
+        assertEquals(mapOf("Note.md" to "ab"), env.all())
+    }
+
+    @Test
+    fun `a note deleted or renamed in the list takes the unsaved text of its editor along`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.type("b")
+        assertEquals("Plan.md", env.editors.rename(note, "Plan.md"))
+        assertEquals(mapOf("Plan.md" to "ab"), env.all())
+        screen.type("c")
+        env.notes.restore(assertNotNull(env.editors.delete(note)?.savedId))
+        assertEquals(mapOf("Plan.md" to "abc"), env.all())
+    }
+
+    // --- changes by sync -----------------------------------------------------------------------------------------
+
+    @Test
+    fun `a new text from sync is shown when nothing is unsaved`() = test { env ->
+        val note = env.create("one two")
+        val screen = open(env, note.id)
+        screen.session.selectionStart = 7
+        screen.session.selectionEnd = 7
+        env.download(note.id, "zero one two")
+        runCurrent()
+        assertEquals("zero one two", screen.text)
+        assertEquals(12, screen.cursor)
+        screen.type("!")
+        screen.session.save()
+        assertEquals(mapOf("Note.md" to "zero one two!"), env.all())
+    }
+
+    @Test
+    fun `an own save is not shown again`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        val shown = screen.shown
+        screen.type("b")
+        screen.session.save()
+        screen.type("c")
+        advanceTimeBy(5_000)
+        assertEquals(shown, screen.shown)
+    }
+
+    @Test
+    fun `a change by sync under an unsaved text makes a conflict copy, and the editor continues there`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.type(" phone")
+        env.download(note.id, "a drive")
+        advanceTimeBy(1_001)
+        val copy = "Note (conflict, Pixel 8, 2026-12-29 14-03).md"
+        assertEquals(mapOf("Note.md" to "a drive", copy to "a phone"), env.all())
+        val state = screen.session.state.value
+        assertEquals(copy, state.name)
+        assertEquals(EditorNotice.CONTINUES_IN_CONFLICT_COPY, state.notice)
+        assertEquals(Mark.CONFLICT_PHONE, state.note?.mark)
+
+        screen.type("!")
+        screen.session.save()
+        assertEquals(mapOf("Note.md" to "a drive", copy to "a phone!"), env.all())
+    }
+
+    @Test
+    fun `a change by sync is shown after the unsaved change was taken back`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.type("x")
+        env.download(note.id, "drive")
+        runCurrent()
+        assertEquals("ax", screen.text)
+        screen.replace(1, 2, "")
+        runCurrent()
+        assertEquals("drive", screen.text)
+        advanceTimeBy(5_000)
+        assertEquals(mapOf("Note.md" to "drive"), env.all())
+    }
+
+    @Test
+    fun `text typed while a new version is being read is not replaced`() = test(Random(3)) { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        advanceTimeBy(2_000)
+        env.download(note.id, "drive")
+        runCurrent()   // the editor has started to read
+        screen.type(" phone")
+        advanceTimeBy(5_000)
+        assertEquals("a phone", screen.text)
+        assertEquals(setOf("drive", "a phone"), env.all().values.toSet())
+    }
+
+    @Test
+    fun `unsaved text survives the removal of the note as a new note`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.type("b")
+        env.remove(note.id)
+        advanceTimeBy(1_001)
+        assertEquals(mapOf("Note.md" to "ab"), env.all())
+        assertNotEquals(note.id, screen.session.noteId)
+        assertEquals(EditorNotice.CONTINUES_IN_NEW_NOTE, screen.session.state.value.notice)
+    }
+
+    @Test
+    fun `a removed note stays on the screen but is saved only when something is typed`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        env.remove(note.id)
+        advanceTimeBy(5_000)
+        assertTrue(screen.session.state.value.removed)
+        assertEquals("a", screen.text)
+        assertEquals(emptyMap(), env.all())
+        screen.type("b")
+        advanceTimeBy(1_001)
+        assertEquals(mapOf("Note.md" to "ab"), env.all())
+        assertFalse(screen.session.state.value.removed)
+    }
+
+    @Test
+    fun `a rename by sync is shown`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        env.storage.transaction { put(note.copy(name = "Plan.md")) }
+        runCurrent()
+        assertEquals("Plan.md", screen.session.state.value.name)
+    }
+
+    // --- problems ------------------------------------------------------------------------------------------------
+
+    @Test
+    fun `a failed save keeps the text, says so and is tried again`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        env.storage.diskFull = true
+        screen.type("b")
+        advanceTimeBy(1_001)
+        assertTrue(screen.session.state.value.saveFailed)
+        assertTrue(screen.session.state.value.unsaved)
+        assertEquals("ab", screen.text)
+        assertEquals("a", env.text(note.id))
+        env.storage.diskFull = false
+        advanceTimeBy(30_001)
+        assertFalse(screen.session.state.value.saveFailed)
+        assertEquals("ab", env.text(note.id))
+    }
+
+    @Test
+    fun `a text that could not be saved waits after the editor is closed`() = test { env ->
+        val screen = open(env, null)
+        screen.type("important")
+        env.storage.diskFull = true
+        env.editors.close(screen.session)
+        runCurrent()
+        assertEquals(listOf(screen.session), env.editors.stranded.value)
+
+        val again = env.editors.open(null, screen.session.key)
+        assertEquals(screen.session, again)
+        assertEquals("important", again.text)
+        assertEquals(emptyList(), env.editors.stranded.value)
+
+        env.editors.close(again)
+        env.storage.diskFull = false
+        advanceTimeBy(60_000)
+        assertEquals(mapOf("New note.md" to "important"), env.all())
+        assertEquals(emptyList(), env.editors.stranded.value)
+    }
+
+    @Test
+    fun `a damaged text is not editable and appears once sync has repaired it`() = test { env ->
+        val note = env.create("text")
+        env.storage.texts[note.text] = "tex".encodeToByteArray()
+        val screen = open(env, note.id)
+        assertEquals(EditorContent.Damaged, screen.session.state.value.content)
+        assertEquals("Note.md", screen.session.state.value.name)
+
+        env.storage.texts[note.text] = "text".encodeToByteArray()
+        env.services.sync.status.value = env.services.sync.status.value.copy(lastRunAt = 1)
+        runCurrent()
+        assertEquals(EditorContent.Editable, screen.session.state.value.content)
+        assertEquals("text", screen.text)
+    }
+
+    @Test
+    fun `text typed over a version that turned out to be damaged is saved`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        env.storage.texts[note.text] = byteArrayOf(1)
+        screen.type("b")
+        assertTrue(screen.session.save())
+        assertEquals("ab", env.text(note.id))
+    }
+
+    @Test
+    fun `files that cannot be edited are only shown`() = test { env ->
+        val note = env.notes.create("Old.txt", "привет".toByteArray(charset("windows-1251")))
+        val state = open(env, note.id).session.state.value
+        assertEquals(TextFormat.Reason.NOT_UTF8, (state.content as EditorContent.ReadOnly).reason)
+    }
+
+    @Test
+    fun `a note that does not exist is missing`() = test { env ->
+        assertEquals(EditorContent.Missing, open(env, "nothing").session.state.value.content)
+    }
+
+    // --- everything together -------------------------------------------------------------------------------------
+
+    /**
+     * The real sync engine, slow storage, another device and a user who never deletes a word. Every word typed on
+     * either side must be in a note, in the app trash or in Drive at the end.
+     */
+    @Test
+    fun `no typed word disappears`() {
+        var conflicts = 0
+        var removals = 0
+        var failures = 0
+        for (seed in 1..400) {
+            val random = Random(seed)
+            test(Random(seed)) { env ->
+                env.selectFolder()
+                val words = mutableListOf<String>()
+                fun word(side: String) = "$side${words.size} ".also { words += it }
+                fun String.insert(word: String) = split(" ").toMutableList()
+                    .also { it.add(random.nextInt(it.size), word.trim()) }.joinToString(" ")
+
+                val note = env.create(word("start"))
+                env.sync()
+                var screen = open(env, note.id)
+                advanceTimeBy(1_000)
+                repeat(60) {
+                    when (random.nextInt(12)) {
+                        in 0..4 -> if (screen.session.state.value.content == EditorContent.Editable) {
+                            val new = screen.text.insert(word("phone"))
+                            screen.text = new
+                            screen.session.typed(new)
+                        }
+                        5 -> env.sync()
+                        6 -> env.drive.ids.randomOrNull(random)?.let { env.drive.write(it, env.drive.text(it).insert(word("drive"))) }
+                        7 -> if (random.nextInt(4) == 0) {
+                            env.drive.ids.randomOrNull(random)?.let { env.drive.trash(it) }
+                            removals++
+                        }
+                        8 -> env.storage.diskFull = !env.storage.diskFull && random.nextBoolean()
+                        9 -> env.drive.offline = !env.drive.offline
+                        10 -> if (random.nextInt(3) == 0) {
+                            val id = screen.session.noteId
+                            env.editors.close(screen.session)
+                            if (random.nextBoolean()) advanceTimeBy(500)
+                            screen = open(env, id)
+                        }
+                        11 -> if (random.nextInt(4) == 0) screen.session.rename("Name $it.md")
+                    }
+                    if (screen.session.state.value.saveFailed) failures++
+                    advanceTimeBy(random.nextLong(0, 1500))
+                    if (screen.session.state.value.content == EditorContent.Editable) {
+                        assertEquals(screen.session.text, screen.text, "seed $seed: the screen shows what is saved")
+                    }
+                }
+                env.storage.diskFull = false
+                env.drive.offline = false
+                env.editors.close(screen.session)
+                advanceTimeBy(120_000)
+                assertEquals(emptyList(), env.editors.stranded.value)
+
+                val rows = env.storage.rows.value
+                conflicts += rows.notes.values.count { it.mark == Mark.CONFLICT_PHONE }
+                val texts = (env.notes.list().map { it.text } + env.notes.saved().map { it.text }).toSet()
+                val everything = (texts.map { env.notes.bytes(it).decodeToString() } + env.drive.all)
+                    .flatMapTo(HashSet()) { it.split(" ") }
+                val missing = words.map { it.trim() }.filter { it !in everything }
+                assertEquals(emptyList(), missing, "seed $seed")
+            }
+        }
+        println("conflict copies: $conflicts, files trashed: $removals, steps with a failed save: $failures")
+        assertTrue(conflicts > 100 && removals > 100 && failures > 100)
+    }
+}

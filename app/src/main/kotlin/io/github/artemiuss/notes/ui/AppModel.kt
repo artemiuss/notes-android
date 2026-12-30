@@ -1,0 +1,121 @@
+package io.github.artemiuss.notes.ui
+
+import androidx.annotation.StringRes
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import io.github.artemiuss.notes.AppServices
+import io.github.artemiuss.notes.R
+import io.github.artemiuss.notes.sync.Event
+import io.github.artemiuss.notes.sync.Mark
+import io.github.artemiuss.notes.sync.Note
+import io.github.artemiuss.notes.sync.Saved
+import java.io.IOException
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** Shown at the bottom of the screen, whichever screen that is. */
+class Message(@param:StringRes val text: Int, val argument: String? = null, @param:StringRes val action: Int? = null, val onAction: () -> Unit = {})
+
+/** What the screens share. The flows keep their last value, so that going back shows the list at once. */
+class AppModel(
+    val services: AppServices,
+    private val store: SettingsStore,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+) : ViewModel() {
+    val editors = Editors.of(services)
+    val texts = TextCache(services.notes, io)
+
+    val settings: StateFlow<Settings?> = store.settings.keep()
+
+    /** Null until loaded. */
+    val notes: StateFlow<List<Note>?> = services.feed.notes.reported().keep()
+    val saved: StateFlow<List<Saved>?> = services.feed.saved.reported().keep()
+    val events: StateFlow<List<Event>?> = services.feed.events.reported().keep()
+
+    private val mutableUnreadable = MutableStateFlow(false)
+
+    /** The database cannot be read. It is not repaired or replaced, so this needs another start or another version. */
+    val unreadable: StateFlow<Boolean> = mutableUnreadable.asStateFlow()
+
+    private val channel = Channel<Message>(Channel.UNLIMITED)
+    val messages: Flow<Message> = channel.receiveAsFlow()
+
+    private fun <T> Flow<T>.reported(): Flow<T> = catch {
+        if (it !is IOException) throw it
+        mutableUnreadable.value = true
+    }
+
+    private fun <T> Flow<T>.keep(): StateFlow<T?> =
+        stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun show(message: Message) {
+        channel.trySend(message)
+    }
+
+    fun changeSettings(change: (Settings) -> Settings) {
+        viewModelScope.launch { store.update(change) }
+    }
+
+    /** Runs in the scope of the app, because an answer must not get lost when the screen closes. */
+    private fun change(block: suspend () -> Unit) {
+        services.appScope.launch {
+            try {
+                withContext(io) { block() }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                show(Message(R.string.message_failed))
+            }
+        }
+    }
+
+    fun delete(note: Note) = change { deleted(editors.delete(note)) }
+
+    /** [deleted] is what the editor or the list got. Null means that nothing was deleted. */
+    fun deleted(deleted: Deleted?) {
+        when {
+            deleted == null -> show(Message(R.string.message_failed))
+            deleted.savedId != null ->
+                show(Message(R.string.message_deleted, action = R.string.undo) { restore(deleted.savedId, quiet = true) })
+        }
+    }
+
+    fun rename(note: Note, name: String) = change {
+        if (editors.rename(note, name) == null) show(Message(R.string.message_failed))
+    }
+
+    fun restore(savedId: String, quiet: Boolean = false, open: (Note) -> Unit = {}) = change {
+        val note = services.notes.restore(savedId) ?: return@change
+        services.sync.noteChanged()
+        if (!quiet) show(Message(R.string.message_restored, note.name, R.string.open) { open(note) })
+    }
+
+    fun markSeen(noteId: String) = change { services.notes.markSeen(noteId) }
+
+    fun uploadAgain(note: Note) = change {
+        services.notes.uploadAgain(note.id)
+        services.sync.noteChanged()
+    }
+
+    /** [notes] are exactly those that the user was shown. */
+    fun answerRemovals(notes: List<Note>, remove: Boolean) = change {
+        services.notes.answerRemovals(notes.mapTo(HashSet()) { it.id }, remove)
+        services.sync.noteChanged()
+    }
+
+    companion object {
+        fun List<Note>.removalsAsked() = filter { it.mark == Mark.REMOVAL_ASKED }
+    }
+}

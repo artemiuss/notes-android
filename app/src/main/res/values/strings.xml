@@ -1,1 +1,232 @@
-<resources><string name="app_name">Notes</string></resources>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Notes</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="clear">Clear</string>
+    <string name="connect">Connect Google Drive</string>
+    <string name="connect_short">Connect</string>
+    <string name="choose_folder">Choose a folder</string>
+    <string name="decide">Decide</string>
+    <string name="delete">Delete</string>
+    <string name="got_it">Got it</string>
+    <string name="more_options">More options</string>
+    <string name="name">Name</string>
+    <string name="open">Open</string>
+    <string name="previous_versions">Previous versions</string>
+    <string name="rename">Rename</string>
+    <string name="restore">Restore</string>
+    <string name="sort_selected">Selected</string>
+    <string name="sign_in">Sign in</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sync">Sync</string>
+    <string name="syncing">Syncing…</string>
+    <string name="trash">Trash</string>
+    <string name="try_again">Try again</string>
+    <string name="undo">Undo</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="last_sync">Last sync %1$s</string>
+    <string name="note_text">Note text</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Moved to the trash</string>
+    <string name="message_connect_first">Connect Google Drive to sync the notes</string>
+    <string name="message_failed">That did not work. Nothing was changed.</string>
+    <string name="message_folder">Connected to the folder “%1$s”</string>
+    <string name="message_restored">Restored as “%1$s”</string>
+    <string name="message_signed_out">Signed out</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Conflict: Drive version</string>
+    <string name="state_conflict_phone">Conflict: phone version</string>
+    <string name="state_damaged">Damaged on this phone</string>
+    <string name="state_not_in_drive">Not in Drive</string>
+    <string name="state_only_on_phone">Only on this phone</string>
+    <string name="state_recovered">Recovered text</string>
+    <string name="state_removal_approved">Will be removed at the next sync</string>
+    <string name="state_removal_asked">Removed in Drive?</string>
+    <string name="state_synced">Synced</string>
+    <string name="state_waiting">Waiting to upload</string>
+
+    <!-- Note list -->
+    <string name="notes">Notes</string>
+    <string name="new_note">New note</string>
+    <string name="new_note_name">New note.md</string>
+    <string name="no_notes">No notes yet. Tap + to write the first one.</string>
+    <string name="date">Date</string>
+    <string name="sorted">Sorted: %1$s</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_a_z">Name, A to Z</string>
+    <string name="sort_z_a">Name, Z to A</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Search in names and texts</string>
+    <string name="close_search">Close the search</string>
+    <string name="nothing_found">Nothing found for “%1$s”</string>
+    <string name="banner_unsaved">The text of “%1$s” could not be saved. Do not close the app; it keeps trying.</string>
+    <string name="banner_sign_in">Sync has stopped: Google asks you to sign in again. Your notes are safe on this phone.</string>
+    <string name="banner_not_connected">Your notes are only on this phone. Connect Google Drive to sync them.</string>
+    <string name="banner_no_folder">Choose the Google Drive folder with your notes.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Not saved</string>
+    <string name="editor_saving">Saving…</string>
+    <string name="editor_waiting">Saved on phone, waiting to upload</string>
+    <string name="save_failed">The text could not be saved on the phone. There may be no free space. It is still here, and the app keeps trying. Do not close the app.</string>
+    <string name="notice_conflict_copy">This note changed in Drive while you were typing. Your text is now in this separate copy. The original note has the version from Drive.</string>
+    <string name="notice_new_note">The original note was removed while you were typing. Your text was saved as the new note “%1$s”.</string>
+    <string name="notice_removed">This note was removed and is in the trash. If you change the text, it becomes a new note.</string>
+    <string name="mark_conflict_phone">The note was changed on this phone and in Drive. This copy has the version from this phone; the original note has the one from Drive. Both are kept.</string>
+    <string name="mark_conflict_drive">The note was changed on this phone and in Drive. This is the version from Drive; the one from this phone is in a separate copy. Both are kept.</string>
+    <string name="mark_recovered">This text was written on another device and was overwritten by an upload. The app saved it as a separate note.</string>
+    <string name="mark_recovered_several">An upload may have overwritten texts from another device. They are among the previous versions of this note for 30 days.</string>
+    <string name="mark_removal_asked">Many notes have disappeared from the Drive folder at once, and this is one of them.</string>
+    <string name="read_only_not_utf8">This file is not UTF-8, so it can only be read here. Some characters may be wrong.</string>
+    <string name="read_only_too_large">This file is larger than 2 MB, so it can only be read here.</string>
+    <string name="damaged_explanation">The text of this note is damaged on this phone. If the note is in Drive, the next sync downloads it again. Look at the previous versions as well.</string>
+    <string name="note_missing">This note does not exist any more. Look in the trash.</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sync now</string>
+    <string name="never_synced">Not synced yet</string>
+    <string name="last_success">Last successful sync: %1$s</string>
+    <string name="needs_attention">Needs attention</string>
+    <string name="activity">Activity</string>
+    <string name="no_activity">Nothing has happened yet.</string>
+    <string name="result_finished">Finished without problems</string>
+    <string name="result_no_folder">No Google Drive folder is connected. The notes are only on this phone.</string>
+    <string name="result_already_running">Another sync was still running.</string>
+    <string name="result_cancelled">The sync was interrupted. The next one continues.</string>
+    <string name="result_folder_unavailable">The folder is not available in Drive or is in the trash there. No notes were changed because of this.</string>
+    <string name="result_sign_in_needed">Google asks you to sign in again. Until then, changes stay on the phone.</string>
+    <string name="result_drive_error">Google Drive could not be reached or refused the request. Changes stay on the phone and are sent later.</string>
+    <string name="database_unreadable">The notes on this phone cannot be read. The app has not changed or deleted anything. Close the app and open it again. If you installed an older version, install the newer one again.</string>
+    <string name="result_storage_error">The phone could not store the notes. Check the free space.</string>
+    <string name="not_in_drive_explanation">The file was permanently deleted, or the app lost access to it. The note is still on this phone.</string>
+    <string name="delete_from_phone">Delete from phone</string>
+    <string name="upload_again">Upload to Drive again</string>
+    <string name="removals_explanation">They are still on this phone. Were they removed on purpose?</string>
+    <string name="remove_from_phone">Yes, move to the trash</string>
+    <string name="keep_and_upload">No, upload again</string>
+    <string name="event_uploaded">Uploaded</string>
+    <string name="event_downloaded">Downloaded</string>
+    <string name="event_created">Created in Drive</string>
+    <string name="event_trashed">Moved to the trash in Drive</string>
+    <string name="event_removed">Moved to the trash on this phone</string>
+    <string name="event_deletion_cancelled">Deletion cancelled, the note was changed in Drive</string>
+    <string name="event_conflict">Conflict, both versions kept</string>
+    <string name="event_recovered">Overwritten text recovered</string>
+    <string name="event_renamed">Renamed in Drive</string>
+    <string name="event_name_replaced">Renamed on both sides, the name from Drive was kept</string>
+    <string name="event_previous_name">Name on the phone: %1$s</string>
+    <string name="event_not_in_drive">Not found in Drive</string>
+    <string name="event_history_unavailable">Could not check whether an edit was overwritten</string>
+    <string name="event_failed">Not synced</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Notes stay in this trash for 30 days.</string>
+    <string name="trash_empty">The trash is empty. Deleted notes stay here for 30 days.</string>
+    <string name="versions_hint">Texts that sync replaced are kept for 30 days. Restore makes a new note.</string>
+    <string name="versions_empty">No previous versions. When sync replaces the text of this note, the old text stays here for 30 days.</string>
+    <string name="reason_deleted_on_phone">Deleted on this phone</string>
+    <string name="reason_removed_in_drive">Deleted or moved in Drive</string>
+    <string name="reason_folder_changed">Drive folder or account changed</string>
+    <string name="reason_previous_version">Replaced by the version from Drive</string>
+    <string name="reason_overwritten">Overwritten in Drive by an upload</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">View the text</string>
+    <string name="saved_damaged">This text is damaged on the phone and cannot be shown.</string>
+    <string name="saved_missing">This entry is not in the trash any more.</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Without it, the notes stay on this phone only</string>
+    <string name="account">Account</string>
+    <string name="folder">Folder</string>
+    <string name="no_folder">Not chosen yet</string>
+    <string name="sign_out_explanation">The app shows first what happens to the notes</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Like the system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="typeface_monospace">System monospace</string>
+    <string name="typeface_jetbrains_mono">JetBrains Mono</string>
+    <string name="typeface_sans">Sans serif</string>
+    <string name="wrap_lines">Wrap long lines</string>
+    <string name="font_size">Font size</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Water the plants</string>
+    <string name="lists">Lists</string>
+    <string name="density_comfortable">Comfortable</string>
+    <string name="density_compact">Compact, more notes on the screen</string>
+    <string name="show_previews">Show the beginning of the text</string>
+    <string name="about">About</string>
+    <string name="licenses">Licenses</string>
+    <string name="licenses_explanation">The font JetBrains Mono</string>
+    <string name="licenses_font">JetBrains Mono, SIL Open Font License 1.1</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">The app keeps your notes as ordinary .md and .txt files in a Google Drive folder of your choice.</string>
+    <string name="sign_in_privacy">Google will ask for access to Google Drive. Notes travel only between this phone and Google Drive.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_in_refused">Access was not granted. Without it, sync cannot work.</string>
+    <string name="drive_unreachable">Google Drive could not be reached. Check the connection.</string>
+    <string name="my_drive">My Drive</string>
+    <string name="folder_explanation">Open the folder with your notes. Its .md and .txt files are synced; subfolders are not.</string>
+    <string name="no_subfolders">No subfolders here</string>
+    <string name="use_this_folder">Use this folder</string>
+    <string name="connect_folder">Connect the folder</string>
+    <string name="change_folder">Change the folder</string>
+    <string name="new_folder">New folder: %1$s</string>
+    <string name="old_folder">Current folder: %1$s</string>
+    <string name="checking_notes">Checking which notes are safe in Drive…</string>
+    <string name="changing_folder">Checking unfinished uploads and changing the link…</string>
+    <string name="no_notes_affected">There are no notes on this phone, so nothing changes here.</string>
+    <string name="confirmed_explanation">They move from this phone to the app trash, where they stay for 30 days. The files in Drive are not touched.</string>
+    <string name="others_explanation">Their text is not in Drive, or that could not be checked. This phone may have the only copy.</string>
+    <string name="others_keep">Keep them and upload them to the new folder</string>
+    <string name="others_keep_sign_out">Keep them on this phone</string>
+    <string name="others_trash">Move them to the app trash for 30 days</string>
+    <string name="change_unsaved">The text of an open note could not be saved. Go back to it first.</string>
+    <string name="change_unreachable">Google Drive could not be reached to check an unfinished upload. Nothing was changed. Try again with a connection.</string>
+    <string name="change_sign_in_title">Sign in to the old account first</string>
+    <string name="change_sign_in">An upload was interrupted. The app must check in Drive whether it overwrote an edit from another device. Nothing has been changed yet.</string>
+    <string name="skip_check_explanation">If you cannot sign in to that account any more, you can continue without the check. Your notes on this phone are not affected, but if an edit from another device was overwritten, the app will not be able to recover it.</string>
+    <string name="skip_check">Continue without the check</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sync, %1$d note needs attention</item>
+        <item quantity="other">Sync, %1$d notes need attention</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d note has disappeared from the Drive folder. Was it removed on purpose?</item>
+        <item quantity="other">%1$d notes have disappeared from the Drive folder. Were they removed on purpose?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d note has disappeared from the Drive folder</item>
+        <item quantity="other">%1$d notes have disappeared from the Drive folder</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d note could not be synced. The next sync tries again.</item>
+        <item quantity="other">%1$d notes could not be synced. The next sync tries again.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d note from this phone will be uploaded to this folder. Notes from the folder will be downloaded. Nothing is deleted.</item>
+        <item quantity="other">%1$d notes from this phone will be uploaded to this folder. Notes from the folder will be downloaded. Nothing is deleted.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d note is safe in Drive</item>
+        <item quantity="other">%1$d notes are safe in Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d note may be only on this phone</item>
+        <item quantity="other">%1$d notes may be only on this phone</item>
+    </plurals>
+</resources>

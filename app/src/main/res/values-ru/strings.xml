@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Заметки</string>
+    <string name="back">Назад</string>
+    <string name="cancel">Отмена</string>
+    <string name="clear">Очистить</string>
+    <string name="connect">Подключить Google Диск</string>
+    <string name="connect_short">Подключить</string>
+    <string name="choose_folder">Выбрать папку</string>
+    <string name="decide">Решить</string>
+    <string name="delete">Удалить</string>
+    <string name="got_it">Понятно</string>
+    <string name="more_options">Ещё</string>
+    <string name="name">Название</string>
+    <string name="open">Открыть</string>
+    <string name="previous_versions">Прежние версии</string>
+    <string name="rename">Переименовать</string>
+    <string name="restore">Восстановить</string>
+    <string name="sort_selected">Выбрано</string>
+    <string name="sign_in">Войти</string>
+    <string name="sign_out">Выйти из аккаунта</string>
+    <string name="sync">Синхронизация</string>
+    <string name="syncing">Синхронизация…</string>
+    <string name="trash">Корзина</string>
+    <string name="try_again">Повторить</string>
+    <string name="undo">Отменить</string>
+    <string name="yesterday">Вчера</string>
+    <string name="last_sync">Синхронизация: %1$s</string>
+    <string name="note_text">Текст заметки</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Перемещено в корзину</string>
+    <string name="message_connect_first">Чтобы синхронизировать заметки, подключите Google Диск</string>
+    <string name="message_failed">Не получилось. Ничего не изменено.</string>
+    <string name="message_folder">Подключена папка «%1$s»</string>
+    <string name="message_restored">Восстановлено: «%1$s»</string>
+    <string name="message_signed_out">Вы вышли из аккаунта</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Конфликт: версия с Диска</string>
+    <string name="state_conflict_phone">Конфликт: версия с телефона</string>
+    <string name="state_damaged">Повреждена на телефоне</string>
+    <string name="state_not_in_drive">Нет на Диске</string>
+    <string name="state_only_on_phone">Только на телефоне</string>
+    <string name="state_recovered">Восстановленный текст</string>
+    <string name="state_removal_approved">Будет убрана при синхронизации</string>
+    <string name="state_removal_asked">Удалена с Диска?</string>
+    <string name="state_synced">Синхронизирована</string>
+    <string name="state_waiting">Ожидает отправки</string>
+
+    <!-- Note list -->
+    <string name="notes">Заметки</string>
+    <string name="new_note">Новая заметка</string>
+    <string name="new_note_name">Новая заметка.md</string>
+    <string name="no_notes">Заметок пока нет. Нажмите +, чтобы написать первую.</string>
+    <string name="date">Дата</string>
+    <string name="sorted">Порядок: %1$s</string>
+    <string name="sort_newest">Сначала новые</string>
+    <string name="sort_oldest">Сначала старые</string>
+    <string name="sort_a_z">По названию, от А до Я</string>
+    <string name="sort_z_a">По названию, от Я до А</string>
+    <string name="search">Поиск</string>
+    <string name="search_hint">Поиск по названиям и текстам</string>
+    <string name="close_search">Закрыть поиск</string>
+    <string name="nothing_found">По запросу «%1$s» ничего не найдено</string>
+    <string name="banner_unsaved">Не удалось сохранить текст «%1$s». Не закрывайте приложение, оно повторяет попытки.</string>
+    <string name="banner_sign_in">Синхронизация остановлена: Google просит войти снова. Заметки в сохранности на этом телефоне.</string>
+    <string name="banner_not_connected">Заметки есть только на этом телефоне. Подключите Google Диск, чтобы их синхронизировать.</string>
+    <string name="banner_no_folder">Выберите папку с заметками на Google Диске.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Не сохранено</string>
+    <string name="editor_saving">Сохранение…</string>
+    <string name="editor_waiting">Сохранено на телефоне, ожидает отправки</string>
+    <string name="save_failed">Не удалось сохранить текст на телефоне. Возможно, закончилось место. Текст пока на экране, приложение повторяет попытки. Не закрывайте его.</string>
+    <string name="notice_conflict_copy">Пока вы печатали, заметка изменилась на Диске. Ваш текст теперь в этой отдельной копии, а в исходной заметке — версия с Диска.</string>
+    <string name="notice_new_note">Пока вы печатали, исходная заметка была удалена. Ваш текст сохранён в новой заметке «%1$s».</string>
+    <string name="notice_removed">Эта заметка удалена и лежит в корзине. Если изменить текст, он станет новой заметкой.</string>
+    <string name="mark_conflict_phone">Заметка изменилась и на телефоне, и на Диске. В этой копии — версия с телефона, в исходной заметке — версия с Диска. Обе сохранены.</string>
+    <string name="mark_conflict_drive">Заметка изменилась и на телефоне, и на Диске. Здесь версия с Диска, а версия с телефона — в отдельной копии. Обе сохранены.</string>
+    <string name="mark_recovered">Этот текст написан на другом устройстве и был заменён при отправке. Приложение сохранило его отдельной заметкой.</string>
+    <string name="mark_recovered_several">При отправке могли быть заменены тексты с другого устройства. 30 дней они доступны в прежних версиях этой заметки.</string>
+    <string name="mark_removal_asked">Из папки на Диске пропало сразу много заметок, в том числе эта.</string>
+    <string name="read_only_not_utf8">Этот файл не в кодировке UTF-8, поэтому его можно только читать. Некоторые символы могут отображаться неверно.</string>
+    <string name="read_only_too_large">Этот файл больше 2 МБ, поэтому его можно только читать.</string>
+    <string name="damaged_explanation">Текст этой заметки на телефоне повреждён. Если она есть на Диске, следующая синхронизация скачает её снова. Посмотрите также прежние версии.</string>
+    <string name="note_missing">Этой заметки больше нет. Поищите её в корзине.</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Запустить</string>
+    <string name="never_synced">Ещё не выполнялась</string>
+    <string name="last_success">Последняя успешная: %1$s</string>
+    <string name="needs_attention">Требуют внимания</string>
+    <string name="activity">Журнал</string>
+    <string name="no_activity">Пока ничего не происходило.</string>
+    <string name="result_finished">Завершена без ошибок</string>
+    <string name="result_no_folder">Папка на Google Диске не подключена. Заметки есть только на этом телефоне.</string>
+    <string name="result_already_running">В это время ещё шла другая синхронизация.</string>
+    <string name="result_cancelled">Синхронизация была прервана. Следующая продолжит работу.</string>
+    <string name="result_folder_unavailable">Папка на Диске недоступна или находится в корзине. Заметки из-за этого не изменены.</string>
+    <string name="result_sign_in_needed">Google просит войти снова. До этого изменения остаются на телефоне.</string>
+    <string name="result_drive_error">Google Диск недоступен или отклонил запрос. Изменения остаются на телефоне и будут отправлены позже.</string>
+    <string name="database_unreadable">Не удаётся прочитать заметки на телефоне. Приложение ничего не изменило и не удалило. Закройте его и откройте снова. Если вы установили более старую версию, верните новую.</string>
+    <string name="result_storage_error">Не удалось записать заметки на телефон. Проверьте свободное место.</string>
+    <string name="not_in_drive_explanation">Файл удалён окончательно, или приложение потеряло к нему доступ. Заметка пока есть на этом телефоне.</string>
+    <string name="delete_from_phone">Удалить с телефона</string>
+    <string name="upload_again">Снова отправить на Диск</string>
+    <string name="removals_explanation">На телефоне они пока есть. Их удалили намеренно?</string>
+    <string name="remove_from_phone">Да, переместить в корзину</string>
+    <string name="keep_and_upload">Нет, отправить снова</string>
+    <string name="event_uploaded">Отправлена</string>
+    <string name="event_downloaded">Скачана</string>
+    <string name="event_created">Создана на Диске</string>
+    <string name="event_trashed">Перемещена в корзину на Диске</string>
+    <string name="event_removed">Перемещена в корзину на телефоне</string>
+    <string name="event_deletion_cancelled">Удаление отменено: заметка изменилась на Диске</string>
+    <string name="event_conflict">Конфликт, сохранены обе версии</string>
+    <string name="event_recovered">Восстановлен заменённый текст</string>
+    <string name="event_renamed">Переименована на Диске</string>
+    <string name="event_name_replaced">Переименована с двух сторон, оставлено название с Диска</string>
+    <string name="event_previous_name">Название на телефоне: %1$s</string>
+    <string name="event_not_in_drive">Не найдена на Диске</string>
+    <string name="event_history_unavailable">Не удалось проверить, не заменена ли чужая правка</string>
+    <string name="event_failed">Не синхронизирована</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Заметки хранятся в этой корзине 30 дней.</string>
+    <string name="trash_empty">Корзина пуста. Удалённые заметки хранятся здесь 30 дней.</string>
+    <string name="versions_hint">Тексты, заменённые при синхронизации, хранятся 30 дней. Восстановленный текст станет новой заметкой.</string>
+    <string name="versions_empty">Прежних версий нет. Когда синхронизация заменит текст этой заметки, старый текст будет храниться здесь 30 дней.</string>
+    <string name="reason_deleted_on_phone">Удалена на этом телефоне</string>
+    <string name="reason_removed_in_drive">Удалена или перемещена на Диске</string>
+    <string name="reason_folder_changed">Сменили папку или аккаунт</string>
+    <string name="reason_previous_version">Заменена версией с Диска</string>
+    <string name="reason_overwritten">Заменена на Диске при отправке</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Посмотреть текст</string>
+    <string name="saved_damaged">Этот текст на телефоне повреждён, показать его нельзя.</string>
+    <string name="saved_missing">Этой записи в корзине больше нет.</string>
+
+    <!-- Settings -->
+    <string name="settings">Настройки</string>
+    <string name="google_drive">Google Диск</string>
+    <string name="connect_explanation">Без него заметки остаются только на этом телефоне</string>
+    <string name="account">Аккаунт</string>
+    <string name="folder">Папка</string>
+    <string name="no_folder">Ещё не выбрана</string>
+    <string name="sign_out_explanation">Сначала приложение покажет, что будет с заметками</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="typeface_monospace">Системный моноширинный</string>
+    <string name="typeface_jetbrains_mono">JetBrains Mono</string>
+    <string name="typeface_sans">Без засечек</string>
+    <string name="wrap_lines">Переносить длинные строки</string>
+    <string name="font_size">Размер шрифта</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Полить цветы</string>
+    <string name="lists">Списки</string>
+    <string name="density_comfortable">Просторно</string>
+    <string name="density_compact">Компактно, больше заметок на экране</string>
+    <string name="show_previews">Показывать начало текста</string>
+    <string name="about">О приложении</string>
+    <string name="licenses">Лицензии</string>
+    <string name="licenses_explanation">Шрифт JetBrains Mono</string>
+    <string name="licenses_font">JetBrains Mono, SIL Open Font License 1.1</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Приложение хранит заметки как обычные файлы .md и .txt в выбранной вами папке на Google Диске.</string>
+    <string name="sign_in_privacy">Google попросит разрешить доступ к Google Диску. Заметки передаются только между телефоном и Google Диском.</string>
+    <string name="sign_in_google">Войти через Google</string>
+    <string name="sign_in_refused">Доступ не предоставлен. Без него синхронизация невозможна.</string>
+    <string name="drive_unreachable">Google Диск недоступен. Проверьте подключение.</string>
+    <string name="my_drive">Мой диск</string>
+    <string name="folder_explanation">Откройте папку с заметками. Синхронизируются файлы .md и .txt в ней, без вложенных папок.</string>
+    <string name="no_subfolders">Вложенных папок нет</string>
+    <string name="use_this_folder">Использовать эту папку</string>
+    <string name="connect_folder">Подключить папку</string>
+    <string name="change_folder">Сменить папку</string>
+    <string name="new_folder">Новая папка: %1$s</string>
+    <string name="old_folder">Сейчас подключена: %1$s</string>
+    <string name="checking_notes">Проверяем, какие заметки есть на Диске…</string>
+    <string name="changing_folder">Проверяем незавершённые отправки и меняем подключение…</string>
+    <string name="no_notes_affected">На этом телефоне нет заметок, поэтому здесь ничего не изменится.</string>
+    <string name="confirmed_explanation">Они переместятся с телефона в корзину приложения и будут храниться там 30 дней. Файлы на Диске не изменятся.</string>
+    <string name="others_explanation">Их текста нет на Диске, или это не удалось проверить. Возможно, единственная копия — на этом телефоне.</string>
+    <string name="others_keep">Оставить и отправить в новую папку</string>
+    <string name="others_keep_sign_out">Оставить на этом телефоне</string>
+    <string name="others_trash">Переместить в корзину приложения на 30 дней</string>
+    <string name="change_unsaved">Не удалось сохранить текст открытой заметки. Сначала вернитесь к ней.</string>
+    <string name="change_unreachable">Google Диск недоступен, проверить незавершённую отправку не удалось. Ничего не изменено. Повторите попытку, когда появится связь.</string>
+    <string name="change_sign_in_title">Сначала войдите в прежний аккаунт</string>
+    <string name="change_sign_in">Одна из отправок прервалась. Нужно проверить на Диске, не заменила ли она правку с другого устройства. Пока ничего не изменено.</string>
+    <string name="skip_check_explanation">Если войти в тот аккаунт больше нельзя, можно продолжить без проверки. Заметки на этом телефоне не пострадают, но если правка с другого устройства была заменена, приложение не сможет её восстановить.</string>
+    <string name="skip_check">Продолжить без проверки</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Синхронизация, %1$d заметка требует внимания</item>
+        <item quantity="few">Синхронизация, %1$d заметки требуют внимания</item>
+        <item quantity="many">Синхронизация, %1$d заметок требуют внимания</item>
+        <item quantity="other">Синхронизация, %1$d заметки требуют внимания</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Из папки на Диске пропала %1$d заметка. Её удалили намеренно?</item>
+        <item quantity="few">Из папки на Диске пропали %1$d заметки. Их удалили намеренно?</item>
+        <item quantity="many">Из папки на Диске пропали %1$d заметок. Их удалили намеренно?</item>
+        <item quantity="other">Из папки на Диске пропали %1$d заметки. Их удалили намеренно?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Из папки на Диске пропала %1$d заметка</item>
+        <item quantity="few">Из папки на Диске пропали %1$d заметки</item>
+        <item quantity="many">Из папки на Диске пропали %1$d заметок</item>
+        <item quantity="other">Из папки на Диске пропали %1$d заметки</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">Не удалось синхронизировать %1$d заметку. Следующая синхронизация повторит попытку.</item>
+        <item quantity="few">Не удалось синхронизировать %1$d заметки. Следующая синхронизация повторит попытку.</item>
+        <item quantity="many">Не удалось синхронизировать %1$d заметок. Следующая синхронизация повторит попытку.</item>
+        <item quantity="other">Не удалось синхронизировать %1$d заметки. Следующая синхронизация повторит попытку.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Остался %1$d день</item>
+        <item quantity="few">Осталось %1$d дня</item>
+        <item quantity="many">Осталось %1$d дней</item>
+        <item quantity="other">Осталось %1$d дня</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d заметка с этого телефона будет отправлена в папку, а заметки из папки — скачаны. Ничего не удаляется.</item>
+        <item quantity="few">%1$d заметки с этого телефона будут отправлены в папку, а заметки из папки — скачаны. Ничего не удаляется.</item>
+        <item quantity="many">%1$d заметок с этого телефона будут отправлены в папку, а заметки из папки — скачаны. Ничего не удаляется.</item>
+        <item quantity="other">%1$d заметки с этого телефона будут отправлены в папку, а заметки из папки — скачаны. Ничего не удаляется.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d заметка есть на Диске</item>
+        <item quantity="few">%1$d заметки есть на Диске</item>
+        <item quantity="many">%1$d заметок есть на Диске</item>
+        <item quantity="other">%1$d заметки есть на Диске</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d заметка, возможно, есть только на телефоне</item>
+        <item quantity="few">%1$d заметки, возможно, есть только на телефоне</item>
+        <item quantity="many">%1$d заметок, возможно, есть только на телефоне</item>
+        <item quantity="other">%1$d заметки, возможно, есть только на телефоне</item>
+    </plurals>
+</resources>

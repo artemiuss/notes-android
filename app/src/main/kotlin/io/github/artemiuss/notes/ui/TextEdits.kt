@@ -1,0 +1,54 @@
+package io.github.artemiuss.notes.ui
+
+/** Replaces the text from [start] until [end]. */
+data class Edit(val start: Int, val end: Int, val text: String)
+
+private val LIST_ITEM = Regex("""([ \t]*)(?:([-*+])|(\d{1,9})([.)]))([ \t]+)(\[[ xX]][ \t]+)?""")
+private val RULE = Regex("""[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*""")
+private val TASK = Regex("""[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+\[([ xX])](?=[ \t]|$)""")
+
+/**
+ * What the app adds after the user has typed a line break that ends at [cursor]: the next marker of a list, or the
+ * indentation of the line before. A line break in an empty list item ends the list instead.
+ */
+fun continueLine(text: CharSequence, cursor: Int, indent: Boolean): Edit? {
+    val lineEnd = cursor - 1
+    if (lineEnd !in text.indices || text[lineEnd] != '\n') return null
+    val lineStart = text.lastIndexOf('\n', lineEnd - 1) + 1
+    val line = text.substring(lineStart, lineEnd)
+    val item = LIST_ITEM.matchAt(line, 0)
+    if (item != null && !RULE.matches(line)) {
+        val (space, bullet, number, dot, gap, box) = item.destructured
+        if (line.substring(item.value.length).isBlank()) {
+            // Text after the cursor means that an item was split at its beginning.
+            val atEnd = cursor == text.length || text[cursor] == '\n'
+            // Without an item before it, this may be something else, such as a year.
+            val inList = lineStart > 0 &&
+                LIST_ITEM.matchesAt(text.substring(text.lastIndexOf('\n', lineStart - 2) + 1, lineStart - 1), 0)
+            return if (atEnd && inList) Edit(lineStart, cursor, "") else null
+        }
+        val marker = bullet.ifEmpty { "${number.toLong() + 1}$dot" }
+        return Edit(cursor, cursor, space + marker + gap + if (box.isEmpty()) "" else "[ ]" + box.drop(3))
+    }
+    val spaces = line.takeWhile { it == ' ' || it == '\t' }
+    return if (indent && spaces.isNotEmpty()) Edit(cursor, cursor, spaces) else null
+}
+
+/** Ticks or unticks the box of a task (`- [ ]`) if [position] is inside it. */
+fun toggleTask(text: CharSequence, position: Int): Edit? {
+    if (position !in 0..text.length) return null
+    val lineStart = if (position == 0) 0 else text.lastIndexOf('\n', position - 1) + 1
+    val lineEnd = text.indexOf('\n', position).let { if (it < 0) text.length else it }
+    val mark = TASK.matchAt(text.substring(lineStart, lineEnd), 0)?.groups?.get(1) ?: return null
+    val at = lineStart + mark.range.first
+    if (position !in at - 1..at + 2) return null
+    return Edit(at, at + 1, if (mark.value == " ") "x" else " ")
+}
+
+/** Where [query] starts in [text]. Upper and lower case are the same, and the matches do not overlap. */
+fun findAll(text: CharSequence, query: String): List<Int> {
+    if (query.isEmpty()) return emptyList()
+    return generateSequence(text.indexOf(query, 0, ignoreCase = true)) {
+        text.indexOf(query, it + query.length, ignoreCase = true)
+    }.takeWhile { it >= 0 }.toList()
+}

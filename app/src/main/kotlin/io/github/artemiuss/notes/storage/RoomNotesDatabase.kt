@@ -2,6 +2,7 @@ package io.github.artemiuss.notes.storage
 
 import android.content.Context
 import android.database.SQLException
+import android.os.Looper
 import io.github.artemiuss.notes.DriveFolder
 import io.github.artemiuss.notes.NotesFeed
 import io.github.artemiuss.notes.sync.Database
@@ -55,12 +56,16 @@ class RoomNotesDatabase(context: Context, name: String = "notes.db") : Database,
 
     private fun <T> exclusive(block: (RoomTx) -> T): T {
         check(!lock.isHeldByCurrentThread) { "A transaction was started inside another one" }
+        check(Looper.myLooper() != Looper.getMainLooper()) { "The database was used on the main thread" }
         return lock.withLock {
             val tx = RoomTx(dao)
             try {
                 room.runInTransaction(Callable { tx.run(block) })
             } catch (e: SQLException) {
                 throw IOException("The database could not be read or changed", tx.failure ?: e)
+            } catch (e: IllegalStateException) {
+                // Room could not open the database, for example because a newer version of the app has written it.
+                throw if (tx.started) e else IOException("The database could not be opened", e)
             }
         }
     }
@@ -68,7 +73,11 @@ class RoomNotesDatabase(context: Context, name: String = "notes.db") : Database,
     private fun <R, T> feed(rows: Flow<List<R>>, convert: (R) -> T): Flow<List<T>> = rows
         .map { list -> list.map(convert) }
         .distinctUntilChanged()
-        .catch { throw if (it is SQLException) IOException("The database could not be read", it) else it }
+        .catch {
+            // Room reports a database that it cannot open with the second one.
+            throw if (it is SQLException || it is IllegalStateException) IOException("The database could not be read", it)
+            else it
+        }
 }
 
 private class RoomTx(private val dao: NotesDao) : Tx {
@@ -82,7 +91,11 @@ private class RoomTx(private val dao: NotesDao) : Tx {
     var failure: Exception? = null
         private set
 
+    var started = false
+        private set
+
     fun <T> run(block: (RoomTx) -> T): T = try {
+        started = true
         block(this).also { failure?.let { throw it } }
     } finally {
         open = false

@@ -1,0 +1,192 @@
+package io.github.artemiuss.notes.ui
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.artemiuss.notes.R
+import kotlin.math.roundToInt
+
+@Composable
+internal fun SettingsScreen(
+    model: AppModel,
+    settings: Settings,
+    snackbar: SnackbarHostState,
+    onBack: () -> Unit,
+    onConnect: (onlySignIn: Boolean) -> Unit,
+    onSignOut: () -> Unit,
+    onLicenses: () -> Unit,
+) = BackScreen(stringResource(R.string.settings), onBack, snackbar) { padding ->
+    val connection by model.services.connection.state.collectAsStateWithLifecycle()
+    val section = Modifier.padding(horizontal = 16.dp)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(padding).padding(bottom = 16.dp)) {
+        SectionTitle(R.string.google_drive, section)
+        val account = connection.account
+        val folder = connection.folder
+        if (account == null) {
+            ActionRow(stringResource(R.string.connect), stringResource(R.string.connect_explanation)) { onConnect(false) }
+        } else {
+            ActionRow(stringResource(R.string.account), account) { onConnect(true) }
+            ActionRow(
+                stringResource(R.string.folder),
+                folder?.name ?: stringResource(R.string.no_folder),
+            ) { onConnect(false) }
+            ActionRow(stringResource(R.string.sign_out), stringResource(R.string.sign_out_explanation), onSignOut)
+        }
+
+        SectionTitle(R.string.theme, section)
+        Choice(
+            listOf(Theme.SYSTEM to R.string.theme_system, Theme.LIGHT to R.string.theme_light, Theme.DARK to R.string.theme_dark),
+            settings.theme,
+        ) { theme -> model.changeSettings { it.copy(theme = theme) } }
+
+        SectionTitle(R.string.note_text, section)
+        Choice(
+            listOf(
+                NoteTypeface.MONOSPACE to R.string.typeface_monospace,
+                NoteTypeface.JETBRAINS_MONO to R.string.typeface_jetbrains_mono,
+                NoteTypeface.SANS to R.string.typeface_sans,
+            ),
+            settings.typeface,
+            family = { it.family },
+        ) { typeface -> model.changeSettings { it.copy(typeface = typeface) } }
+        SwitchRow(R.string.wrap_lines, settings.wrapLines) { on -> model.changeSettings { it.copy(wrapLines = on) } }
+        FontSize(settings) { size -> model.changeSettings { it.copy(fontSize = size) } }
+
+        SectionTitle(R.string.lists, section)
+        Choice(
+            listOf(ListDensity.COMFORTABLE to R.string.density_comfortable, ListDensity.COMPACT to R.string.density_compact),
+            settings.density,
+        ) { density -> model.changeSettings { it.copy(density = density) } }
+        SwitchRow(R.string.show_previews, settings.previews) { on -> model.changeSettings { it.copy(previews = on) } }
+
+        SectionTitle(R.string.about, section)
+        ActionRow(stringResource(R.string.licenses), stringResource(R.string.licenses_explanation), onLicenses)
+    }
+}
+
+@Composable
+private fun SwitchRow(@StringRes label: Int, on: Boolean, onChange: (Boolean) -> Unit) = Row(
+    Modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = onChange)
+        .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+    Arrangement.spacedBy(16.dp),
+    Alignment.CenterVertically,
+) {
+    Text(stringResource(label), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+    Switch(on, onCheckedChange = null)
+}
+
+/** The file has lines of 80 characters, which fit no phone. Those after headings and rulers stay. */
+private val LINE_BREAK = Regex("(?<![A-Z\\n-])\n(?![\\n-])")
+
+/** The license of the font asks to be distributed together with it. */
+@Composable
+internal fun LicensesScreen(settings: Settings, snackbar: SnackbarHostState, onBack: () -> Unit) =
+    BackScreen(stringResource(R.string.licenses), onBack, snackbar) { padding ->
+        val resources = LocalResources.current
+        val text = remember(resources) {
+            resources.openRawResource(R.raw.jetbrains_mono_license).use { it.readBytes().decodeToString() }
+                .replace(LINE_BREAK, " ")
+        }
+        Column(Modifier.padding(padding)) {
+            Text(
+                stringResource(R.string.licenses_font),
+                Modifier.padding(horizontal = 16.dp),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            ReadOnlyText(text, settings.copy(typeface = NoteTypeface.SANS, fontSize = 14, wrapLines = true))
+        }
+    }
+
+@Composable
+private fun ActionRow(title: String, text: String, onClick: () -> Unit) = Column(
+    Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+    Arrangement.Center,
+) {
+    Text(title, style = MaterialTheme.typography.bodyLarge)
+    Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+}
+
+@Composable
+private fun <T> Choice(
+    options: List<Pair<T, Int>>,
+    selected: T,
+    family: (T) -> FontFamily? = { null },
+    onSelect: (T) -> Unit,
+) = Column(Modifier.selectableGroup()) {
+    for ((option, label) in options) RadioRow(label, option == selected, family = family(option)) { onSelect(option) }
+}
+
+@Composable
+internal fun RadioRow(
+    @StringRes label: Int,
+    selected: Boolean,
+    inset: Dp = 16.dp,
+    family: FontFamily? = null,
+    onSelect: () -> Unit,
+) = Row(
+    Modifier.fillMaxWidth().selectable(selected, role = Role.RadioButton, onClick = onSelect)
+        .heightIn(min = 48.dp).padding(horizontal = inset, vertical = 4.dp),
+    Arrangement.spacedBy(16.dp),
+    Alignment.CenterVertically,
+) {
+    RadioButton(selected, onClick = null)
+    Text(stringResource(label), fontFamily = family, style = MaterialTheme.typography.bodyLarge)
+}
+
+@Composable
+private fun FontSize(settings: Settings, onChange: (Int) -> Unit) = Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+    val sizes = Settings.FONT_SIZES
+    val slider = rememberSliderState(
+        settings.fontSize.toFloat(),
+        steps = sizes.count() - 2,
+        trackRange = sizes.first.toFloat()..sizes.last.toFloat(),
+    )
+    // Shown at once, stored when the finger is lifted.
+    val size = slider.value.roundToInt()
+    val label = stringResource(R.string.font_size)
+    val value = stringResource(R.string.font_size_value, size)
+    Text("$label: $value", style = MaterialTheme.typography.bodyLarge)
+    Slider(
+        slider,
+        { slider.value = it },
+        Modifier.semantics {
+            contentDescription = label
+            stateDescription = value
+        },
+        onValueChangeFinished = { onChange(slider.value.roundToInt()) },
+    )
+    Text(stringResource(R.string.font_sample), style = settings.copy(fontSize = size).noteTextStyle())
+}

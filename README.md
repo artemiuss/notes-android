@@ -5,7 +5,7 @@
 ![Design mockup: note list, editor, sync screen and a conflict where both versions are kept](docs/images/overview.png)
 
 > [!NOTE]
-> **There is nothing to install yet.** The specification is approved and the app is not written. The images are design mockups, not screenshots. `notes-android` is a working name.
+> **There is no release yet.** The app is being tested on a copy of real notes. You can build it yourself, but Google sign-in needs your own Google Cloud project. `notes-android` is a working name.
 
 ## The idea
 
@@ -62,15 +62,17 @@ The sources are in [`design/mockups`](design/mockups).
 | [`docs/SPEC.md`](docs/SPEC.md) | what the app does and how sync works |
 | [`sync-core/`](sync-core) | notes and sync logic in plain Kotlin, with the simulation |
 | [`drive/`](drive) | Google Drive client |
+| [`app/`](app) | the Android app: storage, Google sign-in, background sync and screens |
 | [`experiments/`](experiments/README.md) | scripts that check how Google Drive really behaves |
 | [`design/mockups/`](design/mockups) | HTML sources of the mockups |
 
 ## Build and test
 
-JDK 21 or newer is needed.
+JDK 21 or newer and the Android SDK are needed.
 
 ```sh
 ./gradlew check                                      # all tests, with 20,000 random sync runs
+./gradlew :app:assembleDebug                         # the app
 ./gradlew :sync-core:test -Psimulation.runs=600000   # a longer simulation
 ./gradlew :sync-core:test -Psimulation.seed=1889     # one run again, with a log if it fails
 ```

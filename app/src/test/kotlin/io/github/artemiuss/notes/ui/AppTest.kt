@@ -1,0 +1,140 @@
+package io.github.artemiuss.notes.ui
+import android.app.Application
+import android.content.res.Resources
+import android.os.Looper
+import android.provider.Settings.System
+import android.widget.EditText
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.test.core.app.ActivityScenario
+import io.github.artemiuss.notes.R
+import java.time.Duration
+import java.util.TimeZone
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import org.junit.After
+import org.junit.Before
+import org.junit.Rule
+import org.junit.rules.TemporaryFolder
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** The whole app in an activity, with the real Notes in memory and a fake Drive connection. */
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(application = Application::class, sdk = [36], qualifiers = "w411dp-h914dp-420dpi")
+abstract class AppTest {
+    @get:Rule
+    val compose = createEmptyComposeRule()
+
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val services = FakeServices(scope, Samples.NOW)
+    val settings by lazy {
+        SettingsStore(PreferenceDataStoreFactory.create(scope = scope) { folder.root.resolve("settings.preferences_pb") })
+    }
+    lateinit var scenario: ActivityScenario<ComponentActivity>
+    val resources: Resources get() = RuntimeEnvironment.getApplication().resources
+
+    @Before
+    fun fixTheTime() {
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
+        System.putString(RuntimeEnvironment.getApplication().contentResolver, System.TIME_12_24, "24")
+    }
+
+    @After
+    fun end() {
+        if (::scenario.isInitialized) scenario.close()
+        scope.cancel()
+    }
+
+    fun start() {
+        scenario = ActivityScenario.launch(ComponentActivity::class.java)
+        show()
+    }
+
+    /** What MainActivity.onCreate does. */
+    fun show() {
+        scenario.onActivity {
+            it.enableEdgeToEdge()
+            it.setContent { CompositionLocalProvider(LocalNow provides { Samples.NOW }) { NotesApp(services, settings) } }
+        }
+    }
+
+    fun text(@StringRes id: Int, vararg arguments: Any): String = resources.getString(id, *arguments)
+
+    fun waitFor(text: String) = compose.waitUntil(WAIT) {
+        compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    /** Also runs what other threads have posted to the main thread, which only happens by itself on a phone. */
+    fun waitUntil(condition: () -> Boolean) = compose.waitUntil(WAIT) {
+        shadowOf(Looper.getMainLooper()).idle()
+        condition()
+    }
+
+    fun node(text: String): SemanticsNodeInteraction {
+        waitFor(text)
+        return compose.onNodeWithText(text)
+    }
+
+    fun tap(text: String) {
+        node(text).performClick()
+        compose.waitForIdle()
+    }
+
+    fun tap(@StringRes id: Int) = tap(text(id))
+
+    fun tapIcon(description: String) {
+        compose.waitUntil(WAIT) { compose.onAllNodes(hasContentDescription(description)).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription(description).performClick()
+        compose.waitForIdle()
+    }
+
+    fun tapIcon(@StringRes id: Int) = tapIcon(text(id))
+
+    fun isShown(text: String) = compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty()
+
+    /** The text field of the editor, which is not a part of Compose. */
+    fun <T> field(block: (EditText) -> T): T {
+        var result: Result<T>? = null
+        compose.waitUntil(WAIT) {
+            scenario.onActivity { activity ->
+                activity.findViewById<EditText>(R.id.note_text)?.let { result = Result.success(block(it)) }
+            }
+            result != null
+        }
+        compose.waitForIdle()
+        return result!!.getOrThrow()
+    }
+
+    /** For what the app does after a pause: the clock of the main thread stands still in tests. */
+    fun pause(millis: Long) {
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(millis))
+        compose.waitForIdle()
+    }
+
+    fun texts(): Map<String, String> =
+        services.notes.list().associate { it.name to services.notes.bytes(it.text).decodeToString() }
+
+    private companion object {
+        const val WAIT = 10_000L
+    }
+}

@@ -1,0 +1,101 @@
+package io.github.artemiuss.notes.ui
+import android.app.Application
+import android.provider.Settings.System
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import java.io.File
+import java.time.ZoneOffset
+import java.util.Locale
+import javax.xml.parsers.DocumentBuilderFactory
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.w3c.dom.Element
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class)
+class ResourcesTest {
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    /** Name to all its texts: one for a string, several for a plural. */
+    private fun read(directory: String): Map<String, List<String>> {
+        val file = File("src/main/res/$directory/strings.xml")
+        val root = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).documentElement
+        val children = root.childNodes
+        return (0 until children.length).mapNotNull { children.item(it) as? Element }.associate { element ->
+            val items = element.getElementsByTagName("item")
+            element.getAttribute("name") to
+                if (element.tagName == "string") listOf(element.textContent)
+                else (0 until items.length).map { items.item(it).textContent }
+        }
+    }
+
+    @Test
+    fun `both languages have the same texts with the same arguments`() {
+        val (english, russian) = read("values") to read("values-ru")
+        assertEquals(english.keys, russian.keys)
+        val argument = Regex("""%\d\$[ds]""")
+        for ((name, texts) in english) {
+            val arguments = (texts + russian.getValue(name)).map { text -> argument.findAll(text).map { it.value }.toSet() }
+            assertEquals(1, arguments.toSet().size, name)
+            assertTrue((texts + russian.getValue(name)).none { it.isBlank() }, name)
+        }
+        assertTrue(russian.filterKeys { read("values").getValue(it).size > 1 }.values.all { it.size == 4 })
+    }
+
+    @Test
+    fun `dates depend on the day and the language`() {
+        val context = RuntimeEnvironment.getApplication()
+        System.putString(context.contentResolver, System.TIME_12_24, "24")
+        fun format(locale: String, time: String) =
+            formatWhen(context, Locale.forLanguageTag(locale), Samples.at(time), Samples.NOW, ZoneOffset.UTC)
+        assertEquals("14:03", format("en-GB", "2026-12-29T14:03:00Z"))
+        assertEquals("Yesterday", format("en-GB", "2026-12-28T23:59:00Z"))
+        assertEquals("27 Dec", format("en-GB", "2026-12-27T00:00:00Z"))
+        assertEquals("27 дек.", format("ru", "2026-12-27T00:00:00Z"))
+        assertTrue("2025" in format("ru", "2025-12-27T00:00:00Z"))
+        assertEquals("30 Dec", format("en-GB", "2026-12-30T00:00:00Z"), "a wrong clock")
+    }
+
+    @Test
+    fun `settings are kept, and unknown values become the default`() = runTest {
+        val file = folder.root.resolve("settings.preferences_pb")
+        val store = SettingsStore(PreferenceDataStoreFactory.create(scope = backgroundScope) { file })
+        assertEquals(Settings(), store.settings.first())
+        val changed = Settings(Theme.DARK, 18, NoteTypeface.JETBRAINS_MONO, wrapLines = false, previews = false, ListDensity.COMPACT, SortBy.NAME, ascending = true)
+        store.update { changed }
+        assertEquals(changed, store.settings.first())
+        store.update { it.copy(fontSize = 99) }
+        assertEquals(28, store.settings.first().fontSize)
+    }
+
+    @Test
+    fun `pieces of a long text make up the text again`() {
+        val lines = "a\n\nbb\n" + "x".repeat(25) + "\n😀😀😀😀😀😀\nend\n"
+        assertEquals(lines.replace("\n", ""), pieces(lines, 10).joinToString("").replace("\n", ""))
+        assertEquals(listOf("a\n\nbb"), pieces("a\n\nbb", 10))
+        assertEquals(emptyList(), pieces("", 10))
+        assertTrue(pieces("😀".repeat(20), 5).none { it.first().isLowSurrogate() || it.last().isHighSurrogate() })
+    }
+
+    @Test
+    fun `excerpts show the match`() {
+        fun match(text: String, query: String): String {
+            val at = text.indexOf(query, ignoreCase = true)
+            return TextCache.excerpt(text, at, at + query.length).run { this.text.substring(start, end) }
+        }
+        assertEquals("Match", match("Match at the start", "match"))
+        assertEquals("a b", match("one two three four five six seven\n\n  a\n\nb  ", "a\n\nb"))
+        assertEquals("ё", match("Много слов до нужного места, где стоит ё", "Ё"))
+        assertEquals("a # b", TextCache.beginning("\n\n  a\n# b\n"))
+        assertEquals("", TextCache.beginning(" \n "))
+    }
+}

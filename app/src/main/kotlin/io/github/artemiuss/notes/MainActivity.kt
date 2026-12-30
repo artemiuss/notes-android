@@ -4,12 +4,19 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.Text
+import io.github.artemiuss.notes.ui.NotesApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { Text("Notes") }
+        val app = application as App
+        setContent { NotesApp(app, app.settings) }
+    }
+
+    /** Coming back to the app also shows what has changed in Drive. */
+    override fun onStart() {
+        super.onStart()
+        (application as App).sync.syncNow()
     }
 }

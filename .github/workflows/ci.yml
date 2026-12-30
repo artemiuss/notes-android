@@ -20,7 +20,7 @@ jobs:
         run: python3 -m unittest discover -s experiments/tests -v
 
   jvm:
-    name: Kotlin modules
+    name: App and Kotlin modules
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -34,4 +34,5 @@ jobs:
           java-version: 21
           cache: gradle
       - name: Build and run all tests
-        run: ./gradlew check --console=plain
+        # AGP downloads the Android platform it needs; the licenses are accepted on the runner image.
+        run: ./gradlew check :app:assembleDebug :app:assembleRelease --console=plain

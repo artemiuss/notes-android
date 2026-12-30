@@ -1,0 +1,94 @@
+package io.github.artemiuss.notes.ui
+
+import io.github.artemiuss.notes.AppServices
+import io.github.artemiuss.notes.sync.Note
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.plus
+import kotlinx.coroutines.withContext
+
+/**
+ * All sessions with a text that may not be saved yet. A session stays here after its screen is closed until the text
+ * is saved, and a screen opened for the same note gets the same session. Used on the main thread only.
+ */
+class Editors(
+    private val services: AppServices,
+    private val main: CoroutineDispatcher = Dispatchers.Main.immediate,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+) {
+    private class Entry(val session: EditorSession, var screens: Int = 0)
+
+    private val entries = mutableListOf<Entry>()
+    private val scope = services.appScope + main
+    private val mutableStranded = MutableStateFlow(emptyList<EditorSession>())
+
+    /** Closed editors whose text could not be saved. The user must be able to get back to them. */
+    val stranded: StateFlow<List<EditorSession>> = mutableStranded.asStateFlow()
+
+    /** [key] finds a session that has no note yet. [newName] is for a new note. Call [close] when the screen is gone. */
+    fun open(noteId: String?, key: String? = null, newName: String = ""): EditorSession {
+        val entry = find(noteId, key)
+            ?: Entry(EditorSession(services, noteId, newName, main, io)).also { entries += it }
+        if (entry.screens++ == 0) entry.session.focused = false
+        mutableStranded.update { it - entry.session }
+        return entry.session
+    }
+
+    fun exists(key: String?): Boolean = key != null && find(null, key) != null
+
+    private fun find(noteId: String?, key: String?) =
+        entries.find { key != null && it.session.key == key || noteId != null && it.session.noteId == noteId }
+
+    fun close(session: EditorSession) {
+        val entry = entries.find { it.session === session } ?: return
+        entry.screens--
+        scope.launch {
+            if (!session.save() && entry.screens == 0) mutableStranded.update { it - session + session }
+            session.state.first { !it.unsaved }
+            if (entry.screens > 0) return@launch
+            entries -= entry
+            mutableStranded.update { it - session }
+            session.end()
+        }
+    }
+
+    /** For changes that need the current text of every note. Returns false if a text cannot be saved. */
+    suspend fun saveAll(): Boolean = withContext(main) { entries.toList().map { it.session.save() }.all { it } }
+
+    /** Returns null if that failed. */
+    suspend fun delete(note: Note): Deleted? = scope.async {
+        find(note.id, null)?.session?.delete() ?: attempt { services.notes.deleteForUndo(note.id) }
+            ?.also { services.sync.noteChanged() }
+    }.await()
+
+    /** Returns null if that failed. */
+    suspend fun rename(note: Note, name: String): String? = scope.async {
+        val session = find(note.id, null)?.session
+        if (session != null) (if (session.rename(name)) session.state.value.name else null)
+        else attempt { services.notes.rename(note.id, name)?.name ?: name }?.also { services.sync.noteChanged() }
+    }.await()
+
+    private suspend fun <T> attempt(block: () -> T): T? = try {
+        withContext(io) { block() }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        null
+    }
+
+    companion object {
+        private var instance: Editors? = null
+
+        /** One per process, like [services]: unsaved texts must outlive the activity. */
+        fun of(services: AppServices): Editors =
+            instance?.takeIf { it.services === services } ?: Editors(services).also { instance = it }
+    }
+}

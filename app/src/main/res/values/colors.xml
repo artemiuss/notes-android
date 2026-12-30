@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what is needed outside Compose. The colours are the ones in Theme.kt. -->
+<resources>
+    <color name="surface">#F5FBF7</color>
+    <color name="primary_light">#076B5B</color>
+    <color name="primary_dark">#84D6C2</color>
+    <color name="selection_light">#66076B5B</color>
+    <color name="selection_dark">#6684D6C2</color>
+</resources>

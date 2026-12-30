@@ -350,7 +350,8 @@ class RoomNotesDatabaseTest {
         sql("PRAGMA user_version = 2")
         background { database.close() }
         open()
-        assertFailsWith<IllegalStateException> { tx { notes() } }
+        assertFailsWith<IOException> { tx { notes() } }
+        assertFailsWith<IOException> { runBlocking(Dispatchers.IO) { database.notes.first() } }
         background { database.close() }
         SQLiteDatabase.openDatabase(
             context.getDatabasePath("notes.db").path, null, SQLiteDatabase.OPEN_READWRITE,

@@ -1,0 +1,336 @@
+package io.github.artemiuss.notes.google
+
+import android.content.Intent
+import io.github.artemiuss.notes.ConnectionState
+import io.github.artemiuss.notes.DriveFolder
+import io.github.artemiuss.notes.background.FakeScheduler
+import io.github.artemiuss.notes.background.SyncController
+import io.github.artemiuss.notes.background.SyncHistory
+import io.github.artemiuss.notes.background.dataStore
+import io.github.artemiuss.notes.sync.Base
+import io.github.artemiuss.notes.sync.DriveException
+import io.github.artemiuss.notes.sync.Link
+import io.github.artemiuss.notes.sync.Note
+import io.github.artemiuss.notes.sync.Notes
+import io.github.artemiuss.notes.sync.Pending
+import io.github.artemiuss.notes.sync.RemoteFile
+import io.github.artemiuss.notes.sync.SyncEngine
+import io.github.artemiuss.notes.sync.SyncResult
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertSame
+import kotlin.test.assertTrue
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+private const val ONE = "one@example.com"
+private const val TWO = "two@example.com"
+
+/** With the real sync engine, a database in memory and fakes for Google. */
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+class GoogleDriveConnectionTest {
+    @get:Rule
+    val files = TemporaryFolder()
+
+    private val google = FakeGoogle()
+    private val drive = FakeDrive()
+    private val database = FakeDatabase()
+    private val notes = Notes(database, FakeTexts(), FakeEnvironment())
+    private val names = object : FolderNames {
+        val all = HashMap<String, String>()
+
+        override fun name(folderId: String) = all[folderId]
+
+        var onSetName: () -> Unit = {}
+
+        override fun setName(folderId: String, name: String) {
+            onSetName()
+            all[folderId] = name
+        }
+    }
+
+    private inner class Process(test: TestScope, storeDispatcher: CoroutineDispatcher? = null) {
+        private val dispatcher = StandardTestDispatcher(test.testScheduler)
+        private val job = Job()
+
+        /** Ends last, because a run records its result even when it is cancelled. */
+        private val storeJob = Job()
+        val scope = CoroutineScope(dispatcher + job)
+        private val storeScope = CoroutineScope((storeDispatcher ?: dispatcher) + storeJob)
+        private val store = dataStore(files.root.resolve("app.preferences_pb"), storeScope)
+        val account = SavedAccount(store)
+        val tokens = GoogleTokens(google, account::readBlocking)
+        val scheduler = FakeScheduler()
+        val engine = SyncEngine(notes, drive)
+        var runs = 0
+        var emailFailure: DriveException? = null
+        var subfolders: (String?) -> List<RemoteFile> = { emptyList() }
+        val sync = SyncController(
+            run = {
+                runs++
+                SyncResult.Finished(0)
+            },
+            cleanUp = {},
+            hasFolder = { database.folder != null },
+            history = SyncHistory(store),
+            scheduler = scheduler,
+            scope = scope,
+            io = dispatcher,
+        )
+        val connection = GoogleDriveConnection(
+            google, account, { token -> emailFailure?.let { throw it } ?: emailOf(token) }, { subfolders(it) },
+            engine, database, names, sync, dispatcher,
+        )
+        val state get() = connection.state.value
+
+        suspend fun end() {
+            job.cancelAndJoin()
+            storeJob.cancelAndJoin()
+        }
+    }
+
+    private fun test(block: suspend TestScope.(Process) -> Unit) = runTest {
+        val process = Process(this)
+        block(process)
+        process.end()
+    }
+
+    private suspend fun Process.signInAs(account: String) {
+        assertSame(google.screen, connection.signIn())
+        assertTrue(connection.finishSignIn(google.choose(account)))
+    }
+
+    private suspend fun Process.link(id: String = "folder-1", name: String = "notes") =
+        connection.changeFolder(connection.planFolderChange(), DriveFolder(id, name), keepOthers = true)
+
+    /** A note whose text is in Drive. */
+    private fun syncedNote(pending: Pending? = null): Note {
+        val note = notes.create("A.md", "text".toByteArray())
+        val linked = note.copy(link = Link("file-1", Base(note.name, note.text, "rev-1")), pending = pending)
+        database.notes[note.id] = linked
+        drive.files["file-1"] = RemoteFile("file-1", note.name, note.text, "rev-1", setOf("folder-1"))
+        return linked
+    }
+
+    // --- sign-in -------------------------------------------------------------------------------------------------
+
+    @Test
+    fun `the first sign-in lets the user choose and remembers the account`() = runTest {
+        val app = Process(this)
+        app.connection.load()
+        assertEquals(ConnectionState(null, null), app.state)
+        app.signInAs(TWO)
+        assertEquals(listOf(null, TWO), google.asked)
+        assertEquals(ConnectionState(TWO, null), app.state)
+        assertEquals("$TWO 1", app.tokens.current())
+        app.end()
+
+        // A worker needs a token before anything has loaded the state. Waiting for it blocks the thread of the test.
+        val restarted = Process(this, Dispatchers.IO)
+        assertNull(restarted.state.account)
+        assertEquals("$TWO 1", restarted.tokens.current())
+        restarted.connection.load()
+        assertEquals(TWO, restarted.state.account)
+        restarted.end()
+    }
+
+    @Test
+    fun `the user can refuse`() = test { app ->
+        assertFalse(app.connection.finishSignIn(null))
+        assertFalse(app.connection.finishSignIn(Intent()))
+        assertNull(app.state.account)
+        assertNull(app.tokens.current())
+    }
+
+    @Test
+    fun `a token without access to Drive counts as a refusal`() = test { app ->
+        app.emailFailure = DriveException("403", signInNeeded = true)
+        assertFalse(app.connection.finishSignIn(google.choose(ONE)))
+        assertEquals(listOf("$ONE 1"), google.cleared)
+        assertNull(app.state.account)
+    }
+
+    @Test
+    fun `an account that cannot be identified is not used`() = test { app ->
+        app.emailFailure = DriveException("offline")
+        assertFailsWith<DriveException> { app.connection.finishSignIn(google.choose(ONE)) }
+        assertNull(app.state.account)
+        google.offline = true
+        assertFailsWith<DriveException> { app.connection.signIn() }
+    }
+
+    @Test
+    fun `an account that Google does not know by its address is refused at once`() = test { app ->
+        app.signInAs(ONE)
+        val alias = google.choose("alias@example.com")
+        assertFailsWith<DriveException> { app.connection.finishSignIn(alias) }
+        assertEquals(ONE, app.state.account)
+    }
+
+    @Test
+    fun `signing in again uses the same account and needs no screen`() = test { app ->
+        app.signInAs(ONE)
+        app.link()
+        runCurrent()
+        val before = app.runs
+        assertNull(app.connection.signIn())
+        runCurrent()
+        assertEquals(ONE, google.asked.last())
+        assertEquals(before + 1, app.runs)
+    }
+
+    @Test
+    fun `another account cannot take over a linked folder`() = test { app ->
+        app.signInAs(ONE)
+        app.link()
+        val note = syncedNote()
+        runCurrent()
+        google.agreed -= ONE
+        assertSame(google.screen, app.connection.signIn())
+
+        val e = assertFailsWith<DriveException> { app.connection.finishSignIn(google.choose(TWO)) }
+        assertIs<OtherAccountException>(e.cause)
+        assertFalse("example.com" in e.stackTraceToString())
+        runCurrent()
+        assertEquals(ConnectionState(ONE, DriveFolder("folder-1", "notes")), app.state)
+        assertEquals(note, database.notes[note.id])
+        assertNull(app.tokens.current())   // not a token of the other account
+        assertTrue(app.connection.finishSignIn(google.choose(ONE.uppercase())))
+        assertEquals(ONE, app.state.account)
+    }
+
+    @Test
+    fun `without a folder another account may be chosen`() = test { app ->
+        app.signInAs(ONE)
+        google.agreed -= ONE
+        app.signInAs(TWO)
+        assertEquals(TWO, app.state.account)
+    }
+
+    @Test
+    fun `an account removed from the phone can be added again`() = test { app ->
+        app.signInAs(ONE)
+        google.accounts -= ONE
+        assertNull(app.tokens.current())
+        assertSame(google.screen, app.connection.signIn())
+        assertEquals(listOf(ONE, null), google.asked.takeLast(2))
+    }
+
+    // --- folder --------------------------------------------------------------------------------------------------
+
+    @Test
+    fun `folders are sorted by name`() = test { app ->
+        app.subfolders = { parent ->
+            assertEquals("parent-1", parent)
+            listOf("b", "Яблоко", "a", "C").map { RemoteFile(it, it, null, null, emptySet()) }
+        }
+        val ids = app.connection.folders("parent-1").map { it.id }
+        assertEquals(listOf("a", "b", "C", "Яблоко"), ids)
+    }
+
+    @Test
+    fun `a selected folder is linked, synced and remembered`() = runTest {
+        val app = Process(this)
+        app.signInAs(ONE)
+        app.link()
+        runCurrent()
+        assertEquals("folder-1", database.folder)
+        assertEquals(1, app.runs)
+        assertTrue(app.scheduler.periodic)
+        app.end()
+
+        val restarted = Process(this)
+        restarted.connection.load()
+        assertEquals(ConnectionState(ONE, DriveFolder("folder-1", "notes")), restarted.state)
+        restarted.end()
+    }
+
+    @Test
+    fun `selecting the same folder again keeps the notes`() = test { app ->
+        app.signInAs(ONE)
+        app.link()
+        val note = syncedNote()
+        app.link(name = "renamed")
+        assertEquals(note, database.notes[note.id])
+        assertEquals("renamed", app.state.folder!!.name)
+        app.link("folder-2")
+        assertEquals(emptyMap(), database.notes)
+        assertEquals(1, database.saved.size)
+    }
+
+    @Test
+    fun `leaving the screen does not cut a folder change in half`() = test { app ->
+        app.signInAs(ONE)
+        val plan = app.connection.planFolderChange()
+        lateinit var screen: Job
+        names.onSetName = { screen.cancel() }
+        screen = app.scope.launch {
+            app.connection.changeFolder(plan, DriveFolder("folder-1", "notes"), keepOthers = true)
+        }
+        runCurrent()
+        assertTrue(screen.isCancelled)
+        assertEquals("folder-1", database.folder)
+        assertEquals("folder-1", app.state.folder?.id)
+        assertTrue(app.scheduler.periodic)
+    }
+
+    // --- sign-out ------------------------------------------------------------------------------------------------
+
+    @Test
+    fun `after signing out the user is asked for an account again`() = test { app ->
+        app.signInAs(ONE)
+        app.link()
+        syncedNote()
+        app.connection.signOut(app.connection.planFolderChange(), keepOthers = true)
+        runCurrent()
+        assertEquals(ConnectionState(null, null), app.state)
+        assertEquals(emptyMap(), database.notes)
+        assertFalse(app.scheduler.periodic)
+        assertNull(app.tokens.current())
+
+        // Google still has the old access and must not use it without asking.
+        assertTrue(ONE in google.agreed)
+        google.asked.clear()
+        app.signInAs(TWO)
+        assertNull(google.asked.first())
+        assertEquals(TWO, app.state.account)
+        assertNull(app.state.folder)
+    }
+
+    @Test
+    fun `signing out works when the old account cannot be reached`() = test { app ->
+        app.signInAs(ONE)
+        app.link()
+        val note = syncedNote(Pending.Update(listOf("sent"), setOf("rev-1")))
+        google.offline = true
+        drive.offline = true
+        val plan = app.connection.planFolderChange()
+        assertEquals(listOf(note), plan.others)
+
+        assertFailsWith<DriveException> { app.connection.signOut(plan, keepOthers = true) }
+        assertEquals(ConnectionState(ONE, DriveFolder("folder-1", "notes")), app.state)
+        assertEquals(note, database.notes[note.id])
+
+        app.connection.signOut(plan, keepOthers = true, skipCheck = true)
+        assertEquals(ConnectionState(null, null), app.state)
+        assertEquals(note.copy(link = null, pending = null), database.notes[note.id])
+    }
+}
