@@ -102,6 +102,32 @@ class AppModel(
         if (!quiet) show(Message(R.string.message_restored, note.name, R.string.open) { open(note) })
     }
 
+    /** The note that was open when the app was closed, if the user wants to go on there and it still exists. */
+    suspend fun lastNote(): String? {
+        val id = settings.value?.takeIf { it.openLast }?.lastNote ?: return null
+        return try {
+            withContext(io) { services.notes.list() }.find { it.id == id }?.id
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null   // the list reports that by itself
+        }
+    }
+
+    /** Null means that the user is back in the list. */
+    fun rememberOpen(noteId: String?) {
+        // Not compared with the current value: a change just before this one may still be on its way.
+        if (settings.value?.openLast == true) changeSettings { it.copy(lastNote = noteId) }
+    }
+
+    fun setPinned(note: Note, pinned: Boolean) = change {
+        val existing = services.notes.list().mapTo(HashSet()) { it.id }
+        services.notes.saved().mapTo(existing) { it.noteId }   // a note can come back from the trash
+        store.update {
+            it.copy(pinned = (if (pinned) it.pinned + note.id else it.pinned - note.id).intersect(existing))
+        }
+    }
+
     fun markSeen(noteId: String) = change { services.notes.markSeen(noteId) }
 
     fun uploadAgain(note: Note) = change {

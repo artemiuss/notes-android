@@ -16,7 +16,8 @@ class TextCache(private val notes: Notes, private val io: CoroutineDispatcher = 
         data object Damaged : Preview
     }
 
-    data class Found(val note: Note, val excerpt: Excerpt?)
+    /** [name] is where the match is in the name. */
+    data class Found(val note: Note, val excerpt: Excerpt?, val name: IntRange? = null)
 
     /** The part of a text around a match, and where the match is in it. */
     data class Excerpt(val text: String, val start: Int, val end: Int)
@@ -33,18 +34,23 @@ class TextCache(private val notes: Notes, private val io: CoroutineDispatcher = 
         Preview.Text(beginning(text)).also { previews[hash] = it }
     }
 
-    /** Notes with [query] in the name or the text, in the given order. Upper and lower case are the same. */
+    /**
+     * Notes with [query] in the name, then those with it only in the text, both in the given order. Upper and lower
+     * case are the same.
+     */
     suspend fun search(notes: List<Note>, query: String): List<Found> = withContext(io) {
         notes.mapNotNull { note ->
             ensureActive()
             val text = texts[note.text] ?: read(note.text)?.also { texts[note.text] = it }
             val at = text?.indexOf(query, ignoreCase = true) ?: -1
+            val excerpt = if (at >= 0) excerpt(text!!, at, at + query.length) else null
+            val inName = note.name.indexOf(query, ignoreCase = true)
             when {
-                at >= 0 -> Found(note, excerpt(text!!, at, at + query.length))
-                note.name.contains(query, ignoreCase = true) -> Found(note, null)
+                inName >= 0 -> Found(note, excerpt, inName..<inName + query.length)
+                excerpt != null -> Found(note, excerpt)
                 else -> null
             }
-        }
+        }.sortedBy { it.name == null }
     }
 
     private fun read(hash: TextHash): String? = try {

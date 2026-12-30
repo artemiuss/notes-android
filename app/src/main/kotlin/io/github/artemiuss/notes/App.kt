@@ -26,6 +26,7 @@ import io.github.artemiuss.notes.storage.RoomNotesDatabase
 import io.github.artemiuss.notes.sync.DriveException
 import io.github.artemiuss.notes.sync.Notes
 import io.github.artemiuss.notes.sync.SyncEngine
+import io.github.artemiuss.notes.ui.AppLock
 import io.github.artemiuss.notes.ui.SettingsStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -82,6 +83,7 @@ class App : Application(), Configuration.Provider, AppServices {
     }
 
     val settings by lazy { SettingsStore(this) }
+    val lock by lazy { AppLock(settings, appScope) }
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setWorkerFactory(SyncWorkerFactory { sync }).build()

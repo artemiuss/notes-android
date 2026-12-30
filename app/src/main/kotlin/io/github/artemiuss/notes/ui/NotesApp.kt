@@ -1,5 +1,6 @@
 package io.github.artemiuss.notes.ui
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -11,8 +12,10 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -66,8 +69,9 @@ internal data class ChangeFolderRoute(val folderId: String? = null, val folderNa
 
 /** All screens. [services] and [settings] must be the same objects for the whole life of the process. */
 @Composable
-fun NotesApp(services: AppServices, settings: SettingsStore) {
+fun NotesApp(services: AppServices, settings: SettingsStore, lock: AppLock, screenLock: ScreenLock) {
     val model = viewModel { AppModel(services, settings) }
+    WatchLock(lock) { model.settings.value?.appLock == true }
     val current by model.settings.collectAsStateWithLifecycle()
     // The settings are there within a few milliseconds. Before that, the window shows its own background.
     val loaded = current ?: return
@@ -79,18 +83,26 @@ fun NotesApp(services: AppServices, settings: SettingsStore) {
     NotesTheme(dark) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
             CompositionLocalProvider(LocalCompact provides (loaded.density == ListDensity.COMPACT)) {
+                val activity = LocalActivity.current
+                SideEffect { activity?.hideInRecents(loaded.appLock) }
                 val unreadable by model.unreadable.collectAsStateWithLifecycle()
                 val notes by model.notes.collectAsStateWithLifecycle()
+                // Both outlive the lock screen, and with them the open screens and their state.
+                val navigation = rememberNavController()
+                val states = rememberSaveableStateHolder()
+                if (loaded.appLock && !lock.unlocked) LockScreen(model, lock, screenLock)
                 // If it happens later, the screens stay, because the editor may still have an unsaved text.
-                if (unreadable && notes == null) CenteredHint(stringResource(R.string.database_unreadable))
-                else Screens(model, loaded, rememberNavController())
+                else if (unreadable && notes == null) CenteredHint(stringResource(R.string.database_unreadable))
+                else states.SaveableStateProvider("screens") {
+                    Screens(model, loaded, navigation) { model.turnLock(it, lock, screenLock) }
+                }
             }
         }
     }
 }
 
 @Composable
-internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostController) {
+internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostController, onAppLock: (Boolean) -> Unit) {
     val snackbar = remember { SnackbarHostState() }
     val resources = LocalResources.current
     LaunchedEffect(model, resources) {
@@ -112,6 +124,7 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
     val back = { ifResumed { navigation.popBackStack() } }
     val openNote = { noteId: String -> open(EditorRoute(noteId)) }
 
+    OpenNotes(model, navigation)
     NavHost(navigation, startDestination = NoteListRoute) {
         composable<NoteListRoute> {
             NoteListScreen(
@@ -130,6 +143,7 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
             val route = entry.toRoute<EditorRoute>()
             val newName = resources.getString(R.string.new_note_name)
             val editor = viewModel { EditorViewModel(model.editors, createSavedStateHandle(), route, newName) }
+            RememberOpenNote(model, editor.session) { navigation.currentBackStackEntry == entry }
             EditorScreen(
                 model, editor, settings, snackbar,
                 onBack = back,
@@ -175,6 +189,7 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
                 onConnect = { open(ConnectRoute(onlySignIn = it)) },
                 onSignOut = { open(ChangeFolderRoute()) },
                 onLicenses = { open(LicensesRoute) },
+                onAppLock = onAppLock,
             )
         }
         composable<LicensesRoute> { LicensesScreen(settings, snackbar, onBack = back) }

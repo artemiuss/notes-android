@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
@@ -37,6 +38,12 @@ data class Settings(
     val density: ListDensity = ListDensity.COMFORTABLE,
     val sortBy: SortBy = SortBy.DATE,
     val ascending: Boolean = false,
+    /** IDs of the notes at the top of the list. Only this phone knows them. */
+    val pinned: Set<String> = emptySet(),
+    val appLock: Boolean = false,
+    val openLast: Boolean = false,
+    /** The ID of the note that is open. Null while the list is on the screen. Only kept if [openLast] is on. */
+    val lastNote: String? = null,
 ) {
     companion object {
         val FONT_SIZES = 10..28
@@ -69,6 +76,10 @@ class SettingsStore(private val store: DataStore<Preferences>) {
                 preferences[DENSITY] = new.density.name
                 preferences[SORT_BY] = new.sortBy.name
                 preferences[ASCENDING] = new.ascending
+                preferences[PINNED] = new.pinned
+                preferences[APP_LOCK] = new.appLock
+                preferences[OPEN_LAST] = new.openLast
+                if (new.lastNote == null) preferences.remove(LAST_NOTE) else preferences[LAST_NOTE] = new.lastNote
             }
         } catch (_: IOException) {
         }
@@ -85,6 +96,10 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             density = ListDensity.entries.find { it.name == preferences[DENSITY] } ?: default.density,
             sortBy = SortBy.entries.find { it.name == preferences[SORT_BY] } ?: default.sortBy,
             ascending = preferences[ASCENDING] ?: default.ascending,
+            pinned = preferences[PINNED] ?: default.pinned,
+            appLock = preferences[APP_LOCK] ?: default.appLock,
+            openLast = preferences[OPEN_LAST] ?: default.openLast,
+            lastNote = preferences[LAST_NOTE],
         )
     }
 
@@ -97,5 +112,9 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val DENSITY = stringPreferencesKey("density")
         val SORT_BY = stringPreferencesKey("sort_by")
         val ASCENDING = booleanPreferencesKey("ascending")
+        val PINNED = stringSetPreferencesKey("pinned")
+        val APP_LOCK = booleanPreferencesKey("app_lock")
+        val OPEN_LAST = booleanPreferencesKey("open_last")
+        val LAST_NOTE = stringPreferencesKey("last_note")
     }
 }

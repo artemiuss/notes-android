@@ -33,11 +33,26 @@ class Editors(
     /** Closed editors whose text could not be saved. The user must be able to get back to them. */
     val stranded: StateFlow<List<EditorSession>> = mutableStranded.asStateFlow()
 
+    private val mutableReceived = MutableStateFlow(emptyList<EditorSession>())
+
+    /** New notes with a text from another app that no screen has shown yet. */
+    val received: StateFlow<List<EditorSession>> = mutableReceived.asStateFlow()
+
+    /** Saves [text] as a new note at once. The note stays in [received] until the first screen opens it. */
+    fun receive(name: String, text: String) {
+        val session = open(null, newName = name)
+        mutableReceived.update { it + session }
+        session.typed(text)
+        session.saveSoon()
+    }
+
     /** [key] finds a session that has no note yet. [newName] is for a new note. Call [close] when the screen is gone. */
     fun open(noteId: String?, key: String? = null, newName: String = ""): EditorSession {
         val entry = find(noteId, key)
             ?: Entry(EditorSession(services, noteId, newName, main, io)).also { entries += it }
-        if (entry.screens++ == 0) entry.session.focused = false
+        // For a received text, the place of the first screen is already counted.
+        if (entry.session in received.value) mutableReceived.update { it - entry.session }
+        else if (entry.screens++ == 0) entry.session.focused = false
         mutableStranded.update { it - entry.session }
         return entry.session
     }
@@ -74,6 +89,12 @@ class Editors(
         val session = find(note.id, null)?.session
         if (session != null) (if (session.rename(name)) session.state.value.name else null)
         else attempt { services.notes.rename(note.id, name)?.name ?: name }?.also { services.sync.noteChanged() }
+    }.await()
+
+    /** The current text of the note, with what has not been saved yet. Returns null if it cannot be read. */
+    suspend fun text(note: Note): String? = scope.async {
+        find(note.id, null)?.session?.takeIf { it.unsaved }?.text
+            ?: attempt { services.notes.open(note.id)?.let { TextFormat.read(it.bytes) } }
     }.await()
 
     private suspend fun <T> attempt(block: () -> T): T? = try {

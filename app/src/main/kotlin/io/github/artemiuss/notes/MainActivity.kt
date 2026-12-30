@@ -11,7 +11,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val app = application as App
-        setContent { NotesApp(app, app.settings) }
+        val screenLock = PhoneScreenLock(this, app.lock::answered)
+        setContent { NotesApp(app, app.settings, app.lock, screenLock) }
     }
 
     /** Coming back to the app also shows what has changed in Drive. */

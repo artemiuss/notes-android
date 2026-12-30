@@ -48,6 +48,7 @@ internal fun SettingsScreen(
     onConnect: (onlySignIn: Boolean) -> Unit,
     onSignOut: () -> Unit,
     onLicenses: () -> Unit,
+    onAppLock: (Boolean) -> Unit,
 ) = BackScreen(stringResource(R.string.settings), onBack, snackbar) { padding ->
     val connection by model.services.connection.state.collectAsStateWithLifecycle()
     val section = Modifier.padding(horizontal = 16.dp)
@@ -92,7 +93,11 @@ internal fun SettingsScreen(
         ) { density -> model.changeSettings { it.copy(density = density) } }
         SwitchRow(R.string.show_previews, settings.previews) { on -> model.changeSettings { it.copy(previews = on) } }
 
+        SectionTitle(R.string.behaviour, section)
+        BehaviourSettings(model, settings, onAppLock)
+
         SectionTitle(R.string.about, section)
+        AboutApp(model)
         ActionRow(stringResource(R.string.licenses), stringResource(R.string.licenses_explanation), onLicenses)
     }
 }
@@ -131,7 +136,7 @@ internal fun LicensesScreen(settings: Settings, snackbar: SnackbarHostState, onB
     }
 
 @Composable
-private fun ActionRow(title: String, text: String, onClick: () -> Unit) = Column(
+internal fun ActionRow(title: String, text: String, onClick: () -> Unit) = Column(
     Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
     Arrangement.Center,
 ) {

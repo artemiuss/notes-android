@@ -2,9 +2,11 @@ package io.github.artemiuss.notes.ui
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import io.github.artemiuss.notes.DriveFolder
@@ -55,7 +57,7 @@ class ScreenshotTest(private val language: String, private val dark: Boolean, pr
         shoot("list")
         tapIcon(R.string.search)
         compose.onNode(hasSetTextAction()).performTextInput(if (language == "ru") "ОГОРОД" else "DAYS")
-        compose.waitUntil { !isShown("Lentil soup.md") }
+        compose.waitUntil { !isShown("Lentil soup.md") && isShown(if (language == "ru") "План огорода.md" else "Packing list.md") }
         shoot("search")
         tapIcon(R.string.close_search)
 
@@ -208,6 +210,46 @@ class ScreenshotTest(private val language: String, private val dark: Boolean, pr
         waitFor(text(R.string.skip_check))
         node(text(R.string.skip_check)).performScrollTo()
         shoot("change-folder-sign-in")
+    }
+
+    @Test
+    fun pinsAndSettings() {
+        services.fill()
+        services.connected()
+        runBlocking { settings.update { it.copy(pinned = setOf("books", Samples.COPY)) } }
+        start()
+        waitFor("Serves 4")
+        waitFor("Kitchen 120")
+        shoot("list-pinned")
+        node("Lentil soup.md").performTouchInput { longClick() }
+        shoot("list-menu")
+        tap(R.string.pin)
+        waitUntil { !isShown(text(R.string.pin)) }
+        tapIcon(R.string.search)
+        compose.onNode(hasSetTextAction()).performTextInput("pack")
+        waitUntil { !isShown("Lentil soup.md") && isShown("Packing list.md") }
+        shoot("search-names")
+        tapIcon(R.string.close_search)
+        runBlocking { settings.update { it.copy(density = ListDensity.COMPACT) } }
+        waitUntil { !isShown(text(R.string.state_synced)) }
+        shoot("compact-list-pinned")
+        tapIcon(R.string.more_options)
+        tap(R.string.settings)
+        node(text(R.string.app_lock)).performScrollTo()
+        shoot("settings-app")
+        screenLock.isSet = false
+        node(text(R.string.source_code)).performScrollTo()
+        tap(R.string.app_lock)
+        shoot("settings-no-screen-lock")
+    }
+
+    @Test
+    fun locked() {
+        services.fill()
+        runBlocking { settings.update { it.copy(appLock = true) } }
+        start()
+        waitFor(text(R.string.unlock))
+        shoot("locked")
     }
 
     companion object {

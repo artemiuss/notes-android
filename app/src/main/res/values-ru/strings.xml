@@ -245,4 +245,29 @@
         <item quantity="many">%1$d заметок, возможно, есть только на телефоне</item>
         <item quantity="other">%1$d заметки, возможно, есть только на телефоне</item>
     </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Закрепить вверху</string>
+    <string name="unpin">Открепить</string>
+    <string name="pinned">Закреплена</string>
+    <string name="share">Поделиться</string>
+    <string name="share_empty">В заметке нет текста</string>
+    <string name="share_too_long">Заметка слишком длинная: Android не может передать её другому приложению</string>
+    <string name="received_empty">Ничего не сохранено: текста не было</string>
+    <string name="behaviour">Приложение</string>
+    <string name="app_lock">Блокировка приложения</string>
+    <string name="app_lock_explanation">При входе нужно подтвердить личность отпечатком, лицом или PIN-кодом телефона. Это скроет заметки от того, кто держит в руках ваш разблокированный телефон. Сами заметки не шифруются.</string>
+    <string name="open_last">Открывать последнюю заметку</string>
+    <string name="open_last_explanation">Начинать с заметки, которая была открыта при выходе</string>
+    <string name="language">Язык</string>
+    <string name="language_explanation">Откроются настройки телефона для этого приложения</string>
+    <string name="version">Версия %1$s</string>
+    <string name="source_code">Исходный код</string>
+    <string name="locked">Заметки заблокированы</string>
+    <string name="unlock">Разблокировать</string>
+    <string name="unlock_title">Разблокируйте заметки</string>
+    <string name="lock_on_title">Включить блокировку приложения</string>
+    <string name="lock_off_title">Выключить блокировку приложения</string>
+    <string name="message_no_screen_lock">Сначала задайте PIN-код, графический ключ или пароль в настройках телефона: блокировка приложения использует их.</string>
+    <string name="message_lock_off">Блокировка приложения выключена: на телефоне больше нет блокировки экрана</string>
 </resources>

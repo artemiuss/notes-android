@@ -21,8 +21,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 
 /** The real [Notes] in memory. Drive and sync only record what the screens ask for. */
-class FakeServices(override val appScope: CoroutineScope, now: Long = 0) : AppServices {
-    val storage = InMemoryStorage(now)
+class FakeServices(
+    override val appScope: CoroutineScope,
+    now: Long = 0,
+    val storage: InMemoryStorage = InMemoryStorage(now),
+) : AppServices {
     override val notes = Notes(storage, storage, storage)
     override val connection = FakeConnection()
     override val sync = FakeSync()

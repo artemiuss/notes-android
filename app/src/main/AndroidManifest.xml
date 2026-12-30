@@ -27,6 +27,20 @@
             </intent-filter>
         </activity>
 
+        <!-- Not a part of the task with the notes, and not in the list of recent apps: see the class. -->
+        <activity
+            android:name=".ShareActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
         <!-- App.workManagerConfiguration replaces the default start of WorkManager. -->
         <provider
             android:name="androidx.startup.InitializationProvider"

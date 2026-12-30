@@ -32,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -182,6 +183,12 @@ internal fun EditorScreen(
                                 { Text(stringResource(R.string.rename)) },
                                 { close { renaming = true } },
                                 enabled = !state.removed,
+                            )
+                            val context = LocalContext.current
+                            DropdownMenuItem(
+                                { Text(stringResource(R.string.share)) },
+                                { close { model.share(context, state.name, session.shownText()) } },
+                                enabled = session.shownText() != null,
                             )
                             DropdownMenuItem(
                                 { Text(stringResource(R.string.previous_versions)) },

@@ -229,4 +229,29 @@
         <item quantity="one">%1$d note may be only on this phone</item>
         <item quantity="other">%1$d notes may be only on this phone</item>
     </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Pin to the top</string>
+    <string name="unpin">Unpin</string>
+    <string name="pinned">Pinned</string>
+    <string name="share">Share</string>
+    <string name="share_empty">There is no text to share</string>
+    <string name="share_too_long">This note is too long for Android to pass it to another app</string>
+    <string name="received_empty">Nothing was saved: there was no text in it</string>
+    <string name="behaviour">App</string>
+    <string name="app_lock">App lock</string>
+    <string name="app_lock_explanation">Asks for the fingerprint, face or PIN of the phone when you open the app. This hides the notes from someone who is holding your unlocked phone. It does not encrypt them.</string>
+    <string name="open_last">Open the last note</string>
+    <string name="open_last_explanation">Start with the note that was open when you left the app</string>
+    <string name="language">Language</string>
+    <string name="language_explanation">Opens the phone settings for this app</string>
+    <string name="version">Version %1$s</string>
+    <string name="source_code">Source code</string>
+    <string name="locked">Your notes are locked</string>
+    <string name="unlock">Unlock</string>
+    <string name="unlock_title">Unlock your notes</string>
+    <string name="lock_on_title">Turn on the app lock</string>
+    <string name="lock_off_title">Turn off the app lock</string>
+    <string name="message_no_screen_lock">First set a PIN, pattern or password in the settings of the phone. The app lock uses it.</string>
+    <string name="message_lock_off">The app lock is off now, because the phone has no screen lock any more</string>
 </resources>

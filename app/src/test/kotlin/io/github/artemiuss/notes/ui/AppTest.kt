@@ -50,6 +50,11 @@ abstract class AppTest {
     val settings by lazy {
         SettingsStore(PreferenceDataStoreFactory.create(scope = scope) { folder.root.resolve("settings.preferences_pb") })
     }
+    val screenLock = FakeScreenLock()
+
+    /** What the app lock takes for the time since the phone was started. */
+    var elapsed = 0L
+    val lock by lazy { AppLock(settings, scope) { elapsed } }
     lateinit var scenario: ActivityScenario<ComponentActivity>
     val resources: Resources get() = RuntimeEnvironment.getApplication().resources
 
@@ -74,7 +79,7 @@ abstract class AppTest {
     fun show() {
         scenario.onActivity {
             it.enableEdgeToEdge()
-            it.setContent { CompositionLocalProvider(LocalNow provides { Samples.NOW }) { NotesApp(services, settings) } }
+            it.setContent { CompositionLocalProvider(LocalNow provides { Samples.NOW }) { NotesApp(services, settings, lock, screenLock) } }
         }
     }
 
@@ -136,5 +141,15 @@ abstract class AppTest {
 
     private companion object {
         const val WAIT = 10_000L
+    }
+}
+
+/** Only records the questions. The test answers with [AppLock.answered]. */
+class FakeScreenLock : ScreenLock {
+    override var isSet = true
+    val questions = mutableListOf<Int>()
+
+    override fun ask(title: Int) {
+        questions += title
     }
 }

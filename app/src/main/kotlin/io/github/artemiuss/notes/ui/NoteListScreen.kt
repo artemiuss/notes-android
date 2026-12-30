@@ -41,6 +41,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,6 +55,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -105,6 +107,7 @@ internal fun NoteListScreen(
 
     val locale = LocalConfiguration.current.locales[0]
     val sorted = remember(notes, settings.sortBy, settings.ascending, locale) { notes?.let { sort(it, settings, locale) } }
+    val listed = remember(sorted, settings.pinned) { sorted?.sortedByDescending { it.id in settings.pinned } }
     val text = if (searching) query.text.toString().trim() else ""
     val found by produceState<Pair<String, List<TextCache.Found>>?>(null, sorted, text) {
         if (text.isEmpty() || sorted == null) {
@@ -160,7 +163,7 @@ internal fun NoteListScreen(
             }
             val results = found
             val shown: List<TextCache.Found>? = when {
-                text.isEmpty() -> remember(sorted) { sorted?.map { TextCache.Found(it, null) } }
+                text.isEmpty() -> remember(listed) { listed?.map { TextCache.Found(it, null) } }
                 else -> results?.second
             }
             PullToSync(model, onConnect, enabled = !searching) {
@@ -181,6 +184,14 @@ internal fun NoteListScreen(
                             if (order.isNotEmpty() && order != newOrder) listState.scrollToItem(0)
                             order = newOrder
                         }
+                        // The list keeps the first visible note in its place. At the top, a note pinned just now would
+                        // appear above it, out of sight.
+                        DisposableEffect(settings.pinned) {
+                            if (listState.firstVisibleItemIndex == 0) {
+                                listState.requestScrollToItem(0, listState.firstVisibleItemScrollOffset)
+                            }
+                            onDispose {}
+                        }
                         LazyColumn(
                             Modifier.fillMaxSize().imePadding(),
                             listState,
@@ -189,7 +200,7 @@ internal fun NoteListScreen(
                         ) {
                             itemsIndexed(shown, { _, it -> it.note.id }) { index, item ->
                                 NoteRow(
-                                    model, item, settings.previews, connection.folder != null, sync.lastRunAt,
+                                    model, item, item.note.id in settings.pinned, settings.previews, connection.folder != null, sync.lastRunAt,
                                     onOpen = { onOpen(item.note.id) },
                                     onVersions = { onVersions(item.note.id) },
                                     Modifier.animateItem(),
@@ -348,6 +359,7 @@ private fun Count(number: Int) = Badge {
 private fun NoteRow(
     model: AppModel,
     item: TextCache.Found,
+    pinned: Boolean,
     previews: Boolean,
     hasFolder: Boolean,
     lastSync: Long?,
@@ -361,6 +373,8 @@ private fun NoteRow(
     var menu by remember { mutableStateOf(false) }
     var renaming by rememberSaveable { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
+    val match = SpanStyle(colors.primary, fontWeight = FontWeight.Medium)
+    val context = LocalContext.current
     val compact = LocalCompact.current
     val state = note.state(hasFolder, preview == TextCache.Preview.Damaged)
     Box(modifier) {
@@ -376,7 +390,22 @@ private fun NoteRow(
             Arrangement.Center,
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 16.dp)) {
-                Text(note.name, Modifier.weight(1f).alignByBaseline(), style = MaterialTheme.typography.titleMedium)
+                Row(Modifier.weight(1f).alignByBaseline(), Arrangement.spacedBy(6.dp)) {
+                    if (pinned) Icon(
+                        painterResource(R.drawable.ic_pin),
+                        stringResource(R.string.pinned),
+                        Modifier.alignBy { it.measuredHeight * 4 / 5 }.size(16.dp),
+                        colors.primary,
+                    )
+                    Text(
+                        buildAnnotatedString {
+                            append(note.name)
+                            item.name?.let { addStyle(match.copy(fontWeight = FontWeight.Bold), it.first, it.last + 1) }
+                        },
+                        Modifier.alignByBaseline(),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
                 if (compact && state.isQuiet) Icon(
                     painterResource(state.icon),
                     stringResource(state.text),
@@ -395,7 +424,7 @@ private fun NoteRow(
             val text = when {
                 excerpt != null -> buildAnnotatedString {
                     append(excerpt.text)
-                    addStyle(SpanStyle(colors.primary, fontWeight = FontWeight.Medium), excerpt.start, excerpt.end)
+                    addStyle(match, excerpt.start, excerpt.end)
                 }
                 previews -> buildAnnotatedString { append((preview as? TextCache.Preview.Text)?.text.orEmpty()) }
                 else -> null
@@ -412,6 +441,11 @@ private fun NoteRow(
             if (!compact || !state.isQuiet) StateLabel(state, Modifier.padding(top = if (compact) 2.dp else 4.dp))
         }
         DropdownMenu(menu, { menu = false }) {
+            DropdownMenuItem(
+                { Text(stringResource(if (pinned) R.string.unpin else R.string.pin)) },
+                { menu = false; model.setPinned(note, !pinned) },
+            )
+            DropdownMenuItem({ Text(stringResource(R.string.share)) }, { menu = false; model.share(context, note) })
             DropdownMenuItem({ Text(stringResource(R.string.rename)) }, { menu = false; renaming = true })
             DropdownMenuItem({ Text(stringResource(R.string.previous_versions)) }, { menu = false; onVersions() })
             DropdownMenuItem({ Text(stringResource(R.string.delete)) }, { menu = false; model.delete(note) })
