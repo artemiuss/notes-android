@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">الملاحظات</string>
+    <string name="back">رجوع</string>
+    <string name="cancel">إلغاء</string>
+    <string name="clear">محو</string>
+    <string name="connect">ربط Google Drive</string>
+    <string name="connect_short">ربط</string>
+    <string name="choose_folder">اختيار مجلد</string>
+    <string name="decide">اتخاذ قرار</string>
+    <string name="delete">حذف</string>
+    <string name="got_it">حسنًا</string>
+    <string name="more_options">المزيد من الخيارات</string>
+    <string name="name">الاسم</string>
+    <string name="open">فتح</string>
+    <string name="previous_versions">الإصدارات السابقة</string>
+    <string name="rename">إعادة التسمية</string>
+    <string name="restore">استعادة</string>
+    <string name="sort_selected">محدَّد</string>
+    <string name="sign_in">تسجيل الدخول</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="sync">المزامنة</string>
+    <string name="syncing">جارٍ المزامنة…</string>
+    <string name="trash">المهملات</string>
+    <string name="try_again">إعادة المحاولة</string>
+    <string name="undo">تراجع</string>
+    <string name="yesterday">أمس</string>
+    <string name="last_sync">آخر مزامنة: %1$s</string>
+    <string name="note_text">نص الملاحظة</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">تم النقل إلى المهملات</string>
+    <string name="message_connect_first">لمزامنة الملاحظات، يجب ربط Google Drive</string>
+    <string name="message_failed">تعذّر تنفيذ الإجراء. لم يتغيّر أي شيء.</string>
+    <string name="message_folder">تم الربط بالمجلد «\u2068%1$s\u2069»</string>
+    <string name="message_restored">تمت الاستعادة باسم «\u2068%1$s\u2069»</string>
+    <string name="message_signed_out">تم تسجيل الخروج</string>
+    <string name="message_settings_lost">كانت الإعدادات تالفة وتمت إعادة ضبطها على القيم التلقائية. أُلغي تثبيت الملاحظات، لكن الملاحظات نفسها لم تتأثر.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">تعارض: إصدار Drive</string>
+    <string name="state_conflict_phone">تعارض: إصدار الهاتف</string>
+    <string name="state_damaged">تالفة على هذا الهاتف</string>
+    <string name="state_not_in_drive">غير موجودة في Drive</string>
+    <string name="state_only_on_phone">على هذا الهاتف فقط</string>
+    <string name="state_recovered">نص مسترجَع</string>
+    <string name="state_removal_approved">ستُزال عند المزامنة التالية</string>
+    <string name="state_removal_asked">هل أُزيلت من Drive؟</string>
+    <string name="state_synced">تمت المزامنة</string>
+    <string name="state_waiting">في انتظار الرفع</string>
+
+    <!-- Note list -->
+    <string name="notes">الملاحظات</string>
+    <string name="new_note">ملاحظة جديدة</string>
+    <string name="new_note_name">ملاحظة جديدة.md</string>
+    <string name="no_notes">لا توجد ملاحظات بعد. انقر على + لكتابة أول ملاحظة.</string>
+    <string name="date">التاريخ</string>
+    <string name="sorted">الترتيب: %1$s</string>
+    <string name="sort_newest">الأحدث أولًا</string>
+    <string name="sort_oldest">الأقدم أولًا</string>
+    <string name="sort_a_z">الاسم، تصاعديًا</string>
+    <string name="sort_z_a">الاسم، تنازليًا</string>
+    <string name="search">بحث</string>
+    <string name="search_hint">البحث في الأسماء والنصوص</string>
+    <string name="close_search">إغلاق البحث</string>
+    <string name="nothing_found">لا توجد نتائج للبحث عن «\u2068%1$s\u2069»</string>
+    <string name="banner_unsaved">تعذّر حفظ نص «\u2068%1$s\u2069». لا تُغلق التطبيق، فهو يواصل المحاولة.</string>
+    <string name="banner_sign_in">توقّفت المزامنة: يطلب منك Google تسجيل الدخول مرة أخرى. ملاحظاتك محفوظة بأمان على هذا الهاتف.</string>
+    <string name="banner_not_connected">ملاحظاتك موجودة على هذا الهاتف فقط. لمزامنتها، يجب ربط Google Drive.</string>
+    <string name="banner_no_folder">اختَر مجلد Google Drive الذي يحتوي على ملاحظاتك.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">غير محفوظ</string>
+    <string name="editor_saving">جارٍ الحفظ…</string>
+    <string name="editor_waiting">محفوظة على الهاتف، في انتظار الرفع</string>
+    <string name="save_failed">تعذّر حفظ النص على الهاتف. قد لا تكون هناك مساحة فارغة. لا يزال النص هنا، والتطبيق يواصل المحاولة. لا تُغلق التطبيق.</string>
+    <string name="notice_conflict_copy">تغيّرت هذه الملاحظة في Drive أثناء الكتابة. أصبح النص الذي كتبته الآن في هذه النسخة المنفصلة، وتحتوي الملاحظة الأصلية على الإصدار من Drive.</string>
+    <string name="notice_new_note">أُزيلت الملاحظة الأصلية أثناء الكتابة. تم حفظ النص الذي كتبته في الملاحظة الجديدة «\u2068%1$s\u2069».</string>
+    <string name="notice_removed">أُزيلت هذه الملاحظة وهي الآن في المهملات. إذا غيّرت النص، ستصبح ملاحظة جديدة.</string>
+    <string name="mark_conflict_phone">تم تغيير الملاحظة على هذا الهاتف وفي Drive. تحتوي هذه النسخة على الإصدار من هذا الهاتف، وتحتوي الملاحظة الأصلية على الإصدار من Drive. تم الاحتفاظ بالإصدارَين.</string>
+    <string name="mark_conflict_drive">تم تغيير الملاحظة على هذا الهاتف وفي Drive. هذا هو الإصدار من Drive، أما الإصدار من هذا الهاتف فهو في نسخة منفصلة. تم الاحتفاظ بالإصدارَين.</string>
+    <string name="mark_recovered">كُتب هذا النص على جهاز آخر، ثم حلّ محلّه نص آخر بسبب عملية رفع. حفظه التطبيق كملاحظة منفصلة.</string>
+    <string name="mark_recovered_several">ربما تم استبدال نصوص من جهاز آخر بسبب عملية رفع. ستجدها ضمن الإصدارات السابقة لهذه الملاحظة لمدة 30 يومًا.</string>
+    <string name="mark_removal_asked">اختفت ملاحظات كثيرة من مجلد Drive دفعة واحدة، وهذه إحداها.</string>
+    <string name="read_only_not_utf8">ترميز هذا الملف ليس UTF-8، لذا يمكن قراءته فقط هنا. قد تظهر بعض الأحرف بشكل خاطئ. يمكن تعديل نسخة منه بترميز UTF-8، ويبقى الملف كما هو.</string>
+    <string name="read_only_too_large">حجم هذا الملف أكبر من 2 ميغابايت، لذا يمكن قراءته فقط هنا.</string>
+    <string name="damaged_explanation">نص هذه الملاحظة تالف على هذا الهاتف. إذا كانت الملاحظة في Drive، ستنزّلها المزامنة التالية مرة أخرى. راجِع الإصدارات السابقة أيضًا.</string>
+    <string name="note_missing">لم تعُد هذه الملاحظة موجودة. ابحث عنها في المهملات.</string>
+    <string name="redo">إعادة</string>
+    <string name="find_in_note">البحث في الملاحظة</string>
+    <string name="find_position">%1$d من %2$d</string>
+    <string name="find_previous">النتيجة السابقة</string>
+    <string name="find_next">النتيجة التالية</string>
+    <string name="line_numbers">أرقام الأسطر</string>
+    <string name="current_line">تمييز السطر الحالي</string>
+    <string name="highlight">تمييز Markdown</string>
+    <string name="auto_indent">مسافة بادئة للسطر الجديد مثل السطر السابق</string>
+    <string name="auto_capitals">بدء الجمل بحرف كبير (للغات اللاتينية)</string>
+    <string name="suggestions">اقتراح الكلمات وتصحيحها</string>
+    <string name="line_spacing">تباعد الأسطر</string>
+    <string name="line_spacing_tight">ضيّق</string>
+    <string name="line_spacing_normal">عادي</string>
+    <string name="line_spacing_wide">واسع</string>
+
+    <!-- Sync -->
+    <string name="sync_now">المزامنة الآن</string>
+    <string name="never_synced">لم تتم المزامنة بعد</string>
+    <string name="last_success">آخر مزامنة ناجحة: %1$s</string>
+    <string name="needs_attention">بحاجة إلى انتباهك</string>
+    <string name="activity">النشاط</string>
+    <string name="no_activity">لا يوجد أي نشاط بعد.</string>
+    <string name="result_finished">اكتملت بدون مشاكل</string>
+    <string name="result_no_folder">لم يتم ربط أي مجلد من Google Drive. الملاحظات موجودة على هذا الهاتف فقط.</string>
+    <string name="result_already_running">كانت هناك مزامنة أخرى لا تزال جارية.</string>
+    <string name="result_cancelled">انقطعت المزامنة. ستُكملها المزامنة التالية.</string>
+    <string name="result_folder_unavailable">المجلد غير متاح في Drive أو موجود في المهملات هناك. لم تتغيّر أي ملاحظات بسبب ذلك.</string>
+    <string name="result_sign_in_needed">يطلب منك Google تسجيل الدخول مرة أخرى. حتى ذلك الحين، تبقى التغييرات على الهاتف.</string>
+    <string name="result_drive_error">تعذّر الوصول إلى Google Drive أو تم رفض الطلب. تبقى التغييرات على الهاتف وسيتم إرسالها لاحقًا.</string>
+    <string name="database_unreadable">تعذّرت قراءة الملاحظات على هذا الهاتف. لم يغيّر التطبيق أي شيء ولم يحذف أي شيء. أغلِق التطبيق وافتحه مرة أخرى. إذا ثبّتّ إصدارًا أقدم من التطبيق، أعِد تثبيت الإصدار الأحدث.</string>
+    <string name="result_storage_error">تعذّر على الهاتف تخزين الملاحظات. تحقَّق من المساحة الفارغة.</string>
+    <string name="not_in_drive_explanation">تم حذف الملف نهائيًا، أو فقد التطبيق إمكانية الوصول إليه. لا تزال الملاحظة على هذا الهاتف.</string>
+    <string name="delete_from_phone">حذف من الهاتف</string>
+    <string name="upload_again">رفع إلى Drive مرة أخرى</string>
+    <string name="removals_explanation">لا تزال هذه الملاحظات على هذا الهاتف. هل أُزيلت عن قصد؟</string>
+    <string name="remove_from_phone">نعم، نقل إلى المهملات</string>
+    <string name="keep_and_upload">لا، رفعها مرة أخرى</string>
+    <string name="event_uploaded">تم الرفع</string>
+    <string name="event_downloaded">تم التنزيل</string>
+    <string name="event_created">تم الإنشاء في Drive</string>
+    <string name="event_trashed">تم النقل إلى المهملات في Drive</string>
+    <string name="event_removed">تم النقل إلى المهملات على هذا الهاتف</string>
+    <string name="event_deletion_cancelled">أُلغي الحذف لأن الملاحظة تغيّرت في Drive</string>
+    <string name="event_conflict">تعارض، تم الاحتفاظ بالإصدارَين</string>
+    <string name="event_recovered">تم استرجاع نص مُستبدَل</string>
+    <string name="event_renamed">تمت إعادة التسمية في Drive</string>
+    <string name="event_name_replaced">تغيّر الاسم في الجهتين، وتم الاحتفاظ بالاسم من Drive</string>
+    <string name="event_previous_name">الاسم على الهاتف: \u2068%1$s\u2069</string>
+    <string name="event_not_in_drive">لم يتم العثور عليها في Drive</string>
+    <string name="event_history_unavailable">تعذّر التحقّق مما إذا تم استبدال تعديل من جهاز آخر</string>
+    <string name="event_failed">لم تتم المزامنة</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">تبقى الملاحظات في هذه المهملات لمدة 30 يومًا.</string>
+    <string name="trash_empty">المهملات فارغة. تبقى الملاحظات المحذوفة هنا لمدة 30 يومًا.</string>
+    <string name="versions_hint">تبقى هنا لمدة 30 يومًا النصوص التي استبدلتها المزامنة والتغييرات التي لم تحفظها. النقر على «استعادة» يُنشئ ملاحظة جديدة.</string>
+    <string name="versions_empty">لا توجد إصدارات سابقة. تبقى هنا لمدة 30 يومًا النصوص التي تستبدلها المزامنة والتغييرات التي لا تحفظها.</string>
+    <string name="reason_deleted_on_phone">حُذفت على هذا الهاتف</string>
+    <string name="reason_removed_in_drive">حُذفت أو نُقلت في Drive</string>
+    <string name="reason_folder_changed">تم تغيير مجلد Drive أو الحساب</string>
+    <string name="reason_previous_version">حلّ محلها الإصدار من Drive</string>
+    <string name="reason_overwritten">تم استبدالها في Drive بسبب عملية رفع</string>
+    <string name="reason_and_time">\u2068%1$s\u2069 · \u2068%2$s\u2069</string>
+    <string name="view_text">عرض النص</string>
+    <string name="saved_damaged">هذا النص تالف على الهاتف ولا يمكن عرضه.</string>
+    <string name="saved_missing">لم يعُد هذا العنصر في المهملات.</string>
+
+    <!-- Settings -->
+    <string name="settings">الإعدادات</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">بدون الربط، تبقى الملاحظات على هذا الهاتف فقط</string>
+    <string name="account">الحساب</string>
+    <string name="folder">المجلد</string>
+    <string name="no_folder">لم يتم الاختيار بعد</string>
+    <string name="sign_out_explanation">يعرض التطبيق أولًا ما سيحدث للملاحظات</string>
+    <string name="theme">المظهر</string>
+    <string name="theme_system">حسب إعدادات النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="typeface_monospace">خط النظام الثابت العرض</string>
+    <string name="typeface_sans">بدون زوائد (Sans serif)</string>
+    <string name="wrap_lines">التفاف الأسطر الطويلة</string>
+    <string name="font_size">حجم الخط</string>
+    <string name="font_size_value">\u2066%1$d sp\u2069</string>
+    <string name="font_sample">- [ ] سقي النباتات</string>
+    <string name="lists">القوائم</string>
+    <string name="density_comfortable">مريح</string>
+    <string name="density_compact">مضغوط، ملاحظات أكثر على الشاشة</string>
+    <string name="show_previews">عرض بداية النص</string>
+    <string name="about">لمحة عن التطبيق</string>
+    <string name="licenses">التراخيص</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">يحتفظ التطبيق بملاحظاتك كملفات عادية بتنسيق \u2066.md\u2069 و\u2066.txt\u2069 في مجلد Google Drive الذي تختاره.</string>
+    <string name="sign_in_privacy">سيطلب Google إذن الوصول إلى Google Drive. لا تنتقل الملاحظات إلا بين هذا الهاتف وGoogle Drive.</string>
+    <string name="sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="sign_in_refused">لم يتم منح إذن الوصول. لا يمكن أن تعمل المزامنة بدونه.</string>
+    <string name="drive_unreachable">تعذّر الوصول إلى Google Drive. تحقَّق من الاتصال بالإنترنت.</string>
+    <string name="my_drive">ملفاتي</string>
+    <string name="folder_explanation">افتح المجلد الذي يحتوي على ملاحظاتك. تتم مزامنة ملفات \u2066.md\u2069 و\u2066.txt\u2069 الموجودة فيه، ولا تتم مزامنة المجلدات الفرعية.</string>
+    <string name="no_subfolders">لا توجد مجلدات فرعية هنا</string>
+    <string name="use_this_folder">استخدام هذا المجلد</string>
+    <string name="connect_folder">ربط المجلد</string>
+    <string name="change_folder">تغيير المجلد</string>
+    <string name="new_folder">المجلد الجديد: \u2068%1$s\u2069</string>
+    <string name="old_folder">المجلد الحالي: \u2068%1$s\u2069</string>
+    <string name="checking_notes">جارٍ التحقّق من الملاحظات المحفوظة بأمان في Drive…</string>
+    <string name="changing_folder">جارٍ التحقّق من عمليات الرفع غير المكتملة وتغيير الربط…</string>
+    <string name="no_notes_affected">لا توجد ملاحظات على هذا الهاتف، لذا لن يتغيّر أي شيء هنا.</string>
+    <string name="confirmed_explanation">ستُنقل من هذا الهاتف إلى مهملات التطبيق، حيث تبقى لمدة 30 يومًا. لن تتأثر الملفات في Drive.</string>
+    <string name="others_explanation">نصها غير موجود في Drive، أو تعذّر التحقّق من ذلك. قد تكون النسخة الوحيدة على هذا الهاتف.</string>
+    <string name="others_keep">الاحتفاظ بها ورفعها إلى المجلد الجديد</string>
+    <string name="others_keep_sign_out">الاحتفاظ بها على هذا الهاتف</string>
+    <string name="others_trash">نقلها إلى مهملات التطبيق لمدة 30 يومًا</string>
+    <string name="change_unsaved">تعذّر حفظ نص ملاحظة مفتوحة. ارجع إليها أولًا.</string>
+    <string name="change_unreachable">تعذّر الوصول إلى Google Drive للتحقّق من عملية رفع غير مكتملة. لم يتغيّر أي شيء. أعِد المحاولة عند توفّر اتصال بالإنترنت.</string>
+    <string name="change_sign_in_title">سجِّل الدخول إلى الحساب القديم أولًا</string>
+    <string name="change_sign_in">انقطعت إحدى عمليات الرفع. يجب أن يتحقّق التطبيق في Drive مما إذا كانت قد استبدلت تعديلًا من جهاز آخر. لم يتغيّر أي شيء حتى الآن.</string>
+    <string name="skip_check_explanation">إذا لم يعُد بإمكانك تسجيل الدخول إلى ذلك الحساب، يمكنك المتابعة بدون التحقّق. لن تتأثر ملاحظاتك على هذا الهاتف، ولكن إذا تم استبدال تعديل من جهاز آخر، لن يتمكن التطبيق من استرجاعه.</string>
+    <string name="skip_check">المتابعة بدون التحقّق</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="zero">المزامنة، %1$d ملاحظات بحاجة إلى انتباهك</item>
+        <item quantity="one">المزامنة، ملاحظة واحدة (%1$d) بحاجة إلى انتباهك</item>
+        <item quantity="two">المزامنة، ملاحظتان (%1$d) بحاجة إلى انتباهك</item>
+        <item quantity="few">المزامنة، %1$d ملاحظات بحاجة إلى انتباهك</item>
+        <item quantity="many">المزامنة، %1$d ملاحظة بحاجة إلى انتباهك</item>
+        <item quantity="other">المزامنة، %1$d ملاحظة بحاجة إلى انتباهك</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="zero">اختفت %1$d ملاحظات من مجلد Drive. هل أُزيلت عن قصد؟</item>
+        <item quantity="one">اختفت ملاحظة واحدة (%1$d) من مجلد Drive. هل أُزيلت عن قصد؟</item>
+        <item quantity="two">اختفت ملاحظتان (%1$d) من مجلد Drive. هل أُزيلتا عن قصد؟</item>
+        <item quantity="few">اختفت %1$d ملاحظات من مجلد Drive. هل أُزيلت عن قصد؟</item>
+        <item quantity="many">اختفت %1$d ملاحظة من مجلد Drive. هل أُزيلت عن قصد؟</item>
+        <item quantity="other">اختفت %1$d ملاحظة من مجلد Drive. هل أُزيلت عن قصد؟</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="zero">اختفت %1$d ملاحظات من مجلد Drive</item>
+        <item quantity="one">اختفت ملاحظة واحدة (%1$d) من مجلد Drive</item>
+        <item quantity="two">اختفت ملاحظتان (%1$d) من مجلد Drive</item>
+        <item quantity="few">اختفت %1$d ملاحظات من مجلد Drive</item>
+        <item quantity="many">اختفت %1$d ملاحظة من مجلد Drive</item>
+        <item quantity="other">اختفت %1$d ملاحظة من مجلد Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="zero">تعذّرت مزامنة %1$d ملاحظات. ستعيد المزامنة التالية المحاولة.</item>
+        <item quantity="one">تعذّرت مزامنة ملاحظة واحدة (%1$d). ستعيد المزامنة التالية المحاولة.</item>
+        <item quantity="two">تعذّرت مزامنة ملاحظتين (%1$d). ستعيد المزامنة التالية المحاولة.</item>
+        <item quantity="few">تعذّرت مزامنة %1$d ملاحظات. ستعيد المزامنة التالية المحاولة.</item>
+        <item quantity="many">تعذّرت مزامنة %1$d ملاحظة. ستعيد المزامنة التالية المحاولة.</item>
+        <item quantity="other">تعذّرت مزامنة %1$d ملاحظة. ستعيد المزامنة التالية المحاولة.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="zero">المتبقي: %1$d يوم</item>
+        <item quantity="one">المتبقي: يوم واحد (%1$d)</item>
+        <item quantity="two">المتبقي: يومان (%1$d)</item>
+        <item quantity="few">المتبقي: %1$d أيام</item>
+        <item quantity="many">المتبقي: %1$d يومًا</item>
+        <item quantity="other">المتبقي: %1$d يوم</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="zero">سيتم رفع %1$d ملاحظات من هذا الهاتف إلى هذا المجلد، وتنزيل الملاحظات الموجودة في المجلد. لن يُحذف أي شيء.</item>
+        <item quantity="one">سيتم رفع ملاحظة واحدة (%1$d) من هذا الهاتف إلى هذا المجلد، وتنزيل الملاحظات الموجودة في المجلد. لن يُحذف أي شيء.</item>
+        <item quantity="two">سيتم رفع ملاحظتين (%1$d) من هذا الهاتف إلى هذا المجلد، وتنزيل الملاحظات الموجودة في المجلد. لن يُحذف أي شيء.</item>
+        <item quantity="few">سيتم رفع %1$d ملاحظات من هذا الهاتف إلى هذا المجلد، وتنزيل الملاحظات الموجودة في المجلد. لن يُحذف أي شيء.</item>
+        <item quantity="many">سيتم رفع %1$d ملاحظة من هذا الهاتف إلى هذا المجلد، وتنزيل الملاحظات الموجودة في المجلد. لن يُحذف أي شيء.</item>
+        <item quantity="other">سيتم رفع %1$d ملاحظة من هذا الهاتف إلى هذا المجلد، وتنزيل الملاحظات الموجودة في المجلد. لن يُحذف أي شيء.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="zero">هناك %1$d ملاحظات محفوظة بأمان في Drive</item>
+        <item quantity="one">هناك ملاحظة واحدة (%1$d) محفوظة بأمان في Drive</item>
+        <item quantity="two">هناك ملاحظتان (%1$d) محفوظتان بأمان في Drive</item>
+        <item quantity="few">هناك %1$d ملاحظات محفوظة بأمان في Drive</item>
+        <item quantity="many">هناك %1$d ملاحظة محفوظة بأمان في Drive</item>
+        <item quantity="other">هناك %1$d ملاحظة محفوظة بأمان في Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="zero">هناك %1$d ملاحظات قد تكون على هذا الهاتف فقط</item>
+        <item quantity="one">هناك ملاحظة واحدة (%1$d) قد تكون على هذا الهاتف فقط</item>
+        <item quantity="two">هناك ملاحظتان (%1$d) قد تكونان على هذا الهاتف فقط</item>
+        <item quantity="few">هناك %1$d ملاحظات قد تكون على هذا الهاتف فقط</item>
+        <item quantity="many">هناك %1$d ملاحظة قد تكون على هذا الهاتف فقط</item>
+        <item quantity="other">هناك %1$d ملاحظة قد تكون على هذا الهاتف فقط</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">تثبيت في الأعلى</string>
+    <string name="unpin">إلغاء التثبيت</string>
+    <string name="pinned">مثبَّتة</string>
+    <string name="share">مشاركة</string>
+    <string name="share_empty">لا يوجد نص لمشاركته</string>
+    <string name="share_too_long">هذه الملاحظة أطول من أن ينقلها Android إلى تطبيق آخر</string>
+    <string name="received_empty">لم يُحفظ أي شيء: لم يكن هناك نص</string>
+    <string name="received_not_saved">تعذّر حفظ النص الذي تمت مشاركته. قد لا تكون هناك مساحة فارغة. لا تُغلق التطبيق، فهو يواصل المحاولة.</string>
+    <string name="behaviour">التطبيق</string>
+    <string name="app_lock">قفل التطبيق</string>
+    <string name="app_lock_explanation">يُطلب عند فتح التطبيق استخدام بصمة الإصبع أو الوجه أو رمز PIN للهاتف. يُخفي ذلك الملاحظات عن أي شخص يمسك هاتفك وهو غير مقفل، ولكنه لا يشفّرها.</string>
+    <string name="open_last">فتح آخر ملاحظة</string>
+    <string name="open_last_explanation">البدء بالملاحظة التي كانت مفتوحة عند مغادرة التطبيق</string>
+    <string name="language">اللغة</string>
+    <string name="language_explanation">يفتح إعدادات الهاتف الخاصة بهذا التطبيق</string>
+    <string name="version">الإصدار %1$s</string>
+    <string name="source_code">الرمز المصدر</string>
+    <string name="locked">ملاحظاتك مقفلة</string>
+    <string name="unlock">فتح القفل</string>
+    <string name="unlock_title">فتح قفل ملاحظاتك</string>
+    <string name="lock_on_title">تفعيل قفل التطبيق</string>
+    <string name="lock_off_title">إيقاف قفل التطبيق</string>
+    <string name="message_no_screen_lock">اضبط أولًا رمز PIN أو نقشًا أو كلمة مرور في إعدادات الهاتف. يستخدمها قفل التطبيق.</string>
+    <string name="message_lock_off">تم إيقاف قفل التطبيق لأن الهاتف لم يعُد به قفل شاشة</string>
+    <string name="symbol_row">صف الرموز فوق لوحة المفاتيح</string>
+    <string name="symbol_task">مربّع اختيار</string>
+    <string name="symbol_list">عنصر قائمة</string>
+    <string name="symbol_heading">عنوان</string>
+    <string name="symbol_outdent">تقليل المسافة البادئة</string>
+    <string name="symbol_indent">زيادة المسافة البادئة</string>
+    <string name="symbol_bold">غامق</string>
+    <string name="symbol_italic">مائل</string>
+    <string name="symbol_code">رمز برمجي</string>
+    <string name="symbol_quote">اقتباس</string>
+    <string name="symbol_link">رابط</string>
+    <string name="symbol_strike">يتوسطه خط</string>
+    <string name="full_screen">ملء الشاشة</string>
+    <string name="leave_full_screen">الخروج من وضع ملء الشاشة</string>
+    <string name="copy_as_utf8">إنشاء نسخة قابلة للتعديل</string>
+    <string name="widget_description">لبدء ملاحظة جديدة</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">مقارنة</string>
+    <string name="compare_with_other">مقارنة بالإصدار الآخر</string>
+    <string name="compare_from_drive">من Drive</string>
+    <string name="compare_from_phone">من هذا الهاتف</string>
+    <string name="compare_from_device">من «\u2068%1$s\u2069»</string>
+    <string name="compare_original">الملاحظة الأصلية</string>
+    <string name="compare_copy">نسخة التعارض</string>
+    <string name="compare_previous">إصدار سابق</string>
+    <string name="compare_current">النص الحالي</string>
+    <string name="compare_choose">للملاحظة «\u2068%1$s\u2069» عدة إصدارات أخرى. ما الإصدار الذي تريد مقارنتها به؟</string>
+    <string name="compare_nothing">لم يعُد هناك إصدار آخر لهذه الملاحظة. ربما تمت إعادة تسميته أو نقله أو حذفه.</string>
+    <string name="compare_gone">لم تعُد «\u2068%1$s\u2069» موجودة. ابحث عنها في المهملات.</string>
+    <string name="compare_damaged">نص «\u2068%1$s\u2069» تالف على هذا الهاتف، لذا لا يمكن مقارنته.</string>
+    <string name="compare_open">فتح «\u2068%1$s\u2069»</string>
+    <string name="compare_same">النصان متطابقان.</string>
+    <string name="compare_same_line_breaks">النصان متطابقان. لا يختلف الملفان إلا في طريقة تخزين فواصل الأسطر: كما في Windows أو كما في الأنظمة الأخرى.</string>
+    <string name="compare_same_mark">النصان متطابقان. لا يختلف الملفان إلا في طريقة تخزين فواصل الأسطر أو في علامة غير مرئية في البداية.</string>
+    <string name="compare_same_unreadable">ما يمكن عرضه متطابق، لكن الملفين غير متطابقين. ترميز أحدهما على الأقل ليس UTF-8.</string>
+    <string name="compare_rough">هذان النصان مختلفان جدًا، لذا قد تظهر بعض الأسطر الموجودة في كليهما على أنها متغيّرة.</string>
+    <string name="compare_not_utf8">الترميز ليس UTF-8، قد تكون بعض الأحرف خاطئة</string>
+    <string name="compare_unsaved">لم يُحفظ بعد. حتى يتم حفظه، يجب أن يبقى الإصداران.</string>
+    <string name="compare_with_current">مقارنة بالنص الحالي</string>
+    <string name="compare_removed_lines">الأسطر المُزالة من هذا الإصدار:</string>
+    <string name="compare_added_lines">الأسطر المُضافة من هذا الإصدار:</string>
+    <string name="compare_removed_line">مُزال: %1$s</string>
+    <string name="compare_added_line">مُضاف: %1$s</string>
+    <string name="compare_empty_line">سطر فارغ</string>
+    <string name="compare_unfold">إظهار هذه الأسطر</string>
+    <string name="compare_keep">الاحتفاظ بهذا الإصدار</string>
+    <string name="compare_keep_title">هل تريد الاحتفاظ بإصدار واحد فقط؟</string>
+    <string name="compare_keep_text">ستُنقل «\u2068%1$s\u2069» إلى المهملات، ويمكنك استعادتها منها خلال 30 يومًا.\n\nستبقى «\u2068%2$s\u2069» كما هي.</string>
+    <string name="compare_move_to_trash">نقل إلى المهملات</string>
+    <string name="compare_changed">تغيّرت إحدى الملاحظتين للتو، لذا لم يتم نقل أي شيء. راجِع المقارنة مرة أخرى.</string>
+    <plurals name="compare_only_here">
+        <item quantity="zero">الأسطر الموجودة في هذا الإصدار فقط: %1$d</item>
+        <item quantity="one">سطر واحد (%1$d) موجود في هذا الإصدار فقط</item>
+        <item quantity="two">سطران (%1$d) موجودان في هذا الإصدار فقط</item>
+        <item quantity="few">هناك %1$d أسطر موجودة في هذا الإصدار فقط</item>
+        <item quantity="many">هناك %1$d سطرًا موجودًا في هذا الإصدار فقط</item>
+        <item quantity="other">هناك %1$d سطر موجود في هذا الإصدار فقط</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="zero">الأسطر غير المتغيّرة: %1$d</item>
+        <item quantity="one">سطر واحد (%1$d) بدون تغيير</item>
+        <item quantity="two">سطران (%1$d) بدون تغيير</item>
+        <item quantity="few">%1$d أسطر بدون تغيير</item>
+        <item quantity="many">%1$d سطرًا بدون تغيير</item>
+        <item quantity="other">%1$d سطر بدون تغيير</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">قراءة</string>
+    <string name="edit_note">تعديل</string>
+    <string name="typeface_serif">بزوائد (Serif)</string>
+    <string name="font">الخط</string>
+    <string name="list_font">خط قائمة الملاحظات</string>
+    <string name="show_sizes">عرض حجم الملف</string>
+    <string name="open_links">الروابط: وضع خط تحتها وفتحها بالنقر</string>
+    <string name="licenses_explanation">الخطوط والمكتبات المستخدَمة للنص المنسَّق</string>
+    <string name="save">حفظ</string>
+    <string name="do_not_save">عدم الحفظ</string>
+    <string name="save_question">هل تريد حفظ التغييرات؟</string>
+    <string name="save_question_text">إذا لم تحفظ، سيعود النص السابق إلى الملاحظة. يبقى ما كتبته ضمن «الإصدارات السابقة» لمدة 30 يومًا.</string>
+    <string name="save_question_new">إذا لم تحفظ، ستُنقل الملاحظة الجديدة إلى المهملات، حيث تبقى لمدة 30 يومًا.</string>
+    <string name="message_discarded">لم يتم حفظ التغييرات</string>
+    <string name="reason_discarded">لم يُحفظ عند إغلاق الملاحظة</string>
+    <string name="confirm_changes">السؤال قبل إغلاق ملاحظة تم تغييرها</string>
+    <string name="confirm_changes_explanation">لا يظهر السؤال بعد النقر على «حفظ». يُحفظ النص تلقائيًا أيضًا أثناء الكتابة، لذا لن يضيع أي شيء إذا توقّف التطبيق.</string>
+    <string name="separators">خطوط بين الملاحظات</string>
+    <string name="sign_in_other_account">هذا ليس الحساب الذي ينتمي إليه مجلد ملاحظاتك. اختَر ذلك الحساب، أو سجِّل الخروج أولًا من الإعدادات.</string>
+    <string name="sign_in_not_available">لا يسمح Google بتسجيل الدخول على هذا الهاتف أو لهذا الإصدار من التطبيق. يتطلب ذلك خدمات Google Play. تبقى ملاحظاتك على الهاتف.</string>
+    <string name="message_setting_failed">تعذّر حفظ الإعداد. هل مساحة تخزين الهاتف ممتلئة؟</string>
+</resources>
