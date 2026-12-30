@@ -1,14 +1,19 @@
 package io.github.artemiuss.notes.ui
 import android.app.Application
 import android.provider.Settings.System
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStoreFile
 import java.io.File
+import java.io.IOException
 import java.time.ZoneOffset
 import java.util.Locale
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
@@ -76,6 +81,22 @@ class ResourcesTest {
         assertEquals(changed, store.settings.first())
         store.update { it.copy(fontSize = 99) }
         assertEquals(28, store.settings.first().fontSize)
+    }
+
+    @Test
+    fun `settings that cannot be read lock the app, because the lock may have been on`() = runTest {
+        val broken = object : DataStore<Preferences> {
+            override val data = flow<Preferences> { throw IOException("read error") }
+            override suspend fun updateData(transform: suspend (Preferences) -> Preferences) = throw IOException("read error")
+        }
+        assertEquals(Settings(appLock = true), SettingsStore(broken).settings.first())
+
+        val context = RuntimeEnvironment.getApplication()
+        context.preferencesDataStoreFile("settings").apply { parentFile!!.mkdirs() }.writeText("damaged")
+        val store = SettingsStore(context)
+        assertEquals(Settings(appLock = true), store.settings.first())
+        store.update { it.copy(appLock = false) }
+        assertEquals(Settings(), store.settings.first())
     }
 
     @Test

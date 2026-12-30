@@ -7,8 +7,8 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
@@ -70,13 +70,13 @@ data class Settings(
 /** What the user has chosen for the screens. There must be only one instance per process. */
 class SettingsStore(private val store: DataStore<Preferences>) {
     constructor(context: Context) : this(
-        PreferenceDataStoreFactory.create(ReplaceFileCorruptionHandler { emptyPreferences() }) {
+        PreferenceDataStoreFactory.create(ReplaceFileCorruptionHandler { unreadable }) {
             context.applicationContext.preferencesDataStoreFile("settings")
         },
     )
 
     val settings: Flow<Settings> = store.data
-        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+        .catch { if (it is IOException) emit(unreadable) else throw it }
         .map(::read)
         .distinctUntilChanged()
 
@@ -151,5 +151,11 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val APP_LOCK = booleanPreferencesKey("app_lock")
         val OPEN_LAST = booleanPreferencesKey("open_last")
         val LAST_NOTE = stringPreferencesKey("last_note")
+
+        /**
+         * The defaults, but locked: nobody knows any more whether the lock was on. It keeps no owner out, because the
+         * phone's own unlock opens it.
+         */
+        val unreadable = preferencesOf(APP_LOCK to true)
     }
 }

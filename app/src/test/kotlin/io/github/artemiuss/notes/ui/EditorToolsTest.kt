@@ -125,6 +125,21 @@ class EditorToolsTest : AppTest() {
     }
 
     @Test
+    fun `undo without the focus shows its place, also when the line numbers get narrower`() {
+        open(List(99) { "line $it" }.joinToString("\n"))
+        field { it.text.insert(it.length(), "\nlast") }
+        pause(500)
+        field { it.scroller().scrollTo(0, 0) }
+        tapIcon(R.string.undo)
+        pause(500)
+        field {
+            assertFalse(it.isFocused)
+            val row = it.layout.getLineTop(it.layout.lineCount - 1)
+            assertTrue(row in it.scroller().scrollY..it.scroller().scrollY + it.scroller().height)
+        }
+    }
+
+    @Test
     fun `undo and redo with a keyboard that has a control key`() {
         open("Milk")
         keyboard(4) { commitText("!", 1) }
@@ -315,6 +330,22 @@ class EditorToolsTest : AppTest() {
         touch(at = 5, shiftX = 300f)
         assertEquals("- [ ]\ntext", shown)
         assertEquals(5, field { it.selectionStart })
+    }
+
+    @Test
+    fun `a sync that moves the text under the finger ticks nothing`() {
+        open("- [ ] a\n- [ ] b")
+        val start = SystemClock.uptimeMillis()
+        fun touch(action: Int, time: Long) = field {
+            val x = it.totalPaddingLeft + it.layout.getPrimaryHorizontal(10) + 5f
+            val y = it.totalPaddingTop + it.layout.getLineBaseline(1) - 5f
+            MotionEvent.obtain(start, start + time, action, x, y, 0).also(it::onTouchEvent).recycle()
+        }
+        touch(MotionEvent.ACTION_DOWN, 0)
+        services.note("n", "Note.md", "- [ ] 0\n- [ ] a\n- [ ] b", "2026-12-29T14:19:00Z")
+        waitUntil { shown.startsWith("- [ ] 0") }
+        touch(MotionEvent.ACTION_UP, 100)
+        assertEquals("- [ ] 0\n- [ ] a\n- [ ] b", shown)
     }
 
     @Test

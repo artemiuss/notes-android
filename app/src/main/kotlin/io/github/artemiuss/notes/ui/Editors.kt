@@ -38,12 +38,15 @@ class Editors(
     /** New notes with a text from another app that no screen has shown yet. */
     val received: StateFlow<List<EditorSession>> = mutableReceived.asStateFlow()
 
-    /** Saves [text] as a new note at once. The note stays in [received] until the first screen opens it. */
-    fun receive(name: String, text: String) {
+    /**
+     * Saves [text] as a new note at once. The note stays in [received] until the first screen opens it. [onFailure] is
+     * for the case that it cannot be saved yet, because there may be no screen that says so.
+     */
+    fun receive(name: String, text: String, onFailure: () -> Unit = {}) {
         val session = open(null, newName = name)
         mutableReceived.update { it + session }
         session.typed(text)
-        session.saveSoon()
+        scope.launch { if (!session.save()) onFailure() }
     }
 
     /** [key] finds a session that has no note yet. [newName] is for a new note. Call [close] when the screen is gone. */

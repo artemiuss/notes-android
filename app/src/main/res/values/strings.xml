@@ -252,6 +252,7 @@
     <string name="share_empty">There is no text to share</string>
     <string name="share_too_long">This note is too long for Android to pass it to another app</string>
     <string name="received_empty">Nothing was saved: there was no text in it</string>
+    <string name="received_not_saved">The shared text could not be saved. There may be no free space. Do not close the app; it keeps trying.</string>
     <string name="behaviour">App</string>
     <string name="app_lock">App lock</string>
     <string name="app_lock_explanation">Asks for the fingerprint, face or PIN of the phone when you open the app. This hides the notes from someone who is holding your unlocked phone. It does not encrypt them.</string>

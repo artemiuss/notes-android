@@ -228,6 +228,16 @@ class ListTest : AppTest() {
         }
     }
 
+    @Test
+    @Config(sdk = [29])
+    fun `before Android 11 the copy takes two bytes for a character`() {
+        services.note("n", "Latin.md", "x".repeat(140_000), "2026-12-29T10:00:00Z")
+        start()
+        longTap("Latin.md", R.string.share)
+        waitFor(text(R.string.share_too_long))
+        assertNull(sent())
+    }
+
     // --- the last note -------------------------------------------------------------------------------------------
 
     /** The app is closed and opened again from the launcher. */

@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Parcel
 import android.os.TransactionTooLargeException
 import androidx.lifecycle.viewModelScope
@@ -93,8 +94,10 @@ private fun sizeOf(send: Intent): Int {
     val parcel = Parcel.obtain()
     try {
         send.writeToParcel(parcel, 0)
-        // In UTF-8, as in ClipData.
-        return parcel.dataSize() + text.toString().encodeToByteArray().size
+        // Android 11 and newer write the copy in UTF-8, older versions with two bytes for a character.
+        val copy = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) text.toString().encodeToByteArray().size
+        else 2 * (text?.length ?: 0)
+        return parcel.dataSize() + copy
     } finally {
         parcel.recycle()
     }

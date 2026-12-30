@@ -272,6 +272,22 @@ class AppLockTest : AppTest() {
         assertEquals(1, texts().values.count { it == "from the browser" })
     }
 
+    @Test
+    fun `a shared text that cannot be saved is reported and saved later`() {
+        services.fill()
+        turnOn()
+        start()
+        assertLocked()
+        services.storage.diskFull = true
+        var failures = 0
+        scenario.onActivity { editors().receive("Shared", "only here") { failures++ } }
+        waitUntil { failures == 1 }
+        services.storage.diskFull = false
+        pause(60_000)
+        waitUntil { texts()["Shared.md"] == "only here" }
+        assertEquals(1, failures)
+    }
+
     // --- the switch ----------------------------------------------------------------------------------------------
 
     private fun settingsScreen() {

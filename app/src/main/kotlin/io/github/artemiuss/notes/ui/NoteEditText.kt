@@ -182,6 +182,7 @@ internal class NoteEditText(
     }
 
     private fun textChanged() {
+        field.pressed = -1   // the place may belong to another box now
         backdrop.text = session.text
         find.textChanged(session.text)
         invalidate()
@@ -233,7 +234,10 @@ internal class NoteEditText(
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        if (fitGutter() && isLaidOut) keepTop()
+        if (fitGutter() && isLaidOut) {
+            keepTop()
+            revealing?.let { (start, end) -> reveal(start, end) }   // once more, after that
+        }
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
     }
 
@@ -301,14 +305,25 @@ internal class NoteEditText(
         if (cursor != null) field.setSelection(cursor)
     }
 
+    /** The part of the text that comes into view with the next layout. */
+    private var revealing: Pair<Int, Int>? = null
+
     /** Unlike the scrolling of Android, this also works while something else has the focus. */
-    private fun reveal(start: Int, end: Int) = doOnLayout {
-        val layout = field.layout ?: return@doOnLayout
+    private fun reveal(start: Int, end: Int) {
+        revealing = start to end
+        doOnLayout {
+            revealing = null
+            showPart(start, end)
+        }
+    }
+
+    private fun showPart(start: Int, end: Int) {
+        val layout = field.layout ?: return
         val last = layout.text.length
         val row = layout.getLineForOffset(start.coerceAtMost(last))
         val (top, bottom) = layout.getLineTop(row) + field.totalPaddingTop to layout.getLineBottom(row) + field.totalPaddingTop
         if (top < scrollY || bottom > scrollY + height) scrollTo(0, top - height / 3)
-        if (look?.wrap != false) return@doOnLayout
+        if (look?.wrap != false) return
         val visible = field.width - field.totalPaddingLeft - field.totalPaddingRight
         val x = layout.getPrimaryHorizontal(start.coerceAtMost(last))
         val x1 = layout.getPrimaryHorizontal(end.coerceAtMost(last))
@@ -462,7 +477,7 @@ internal class NoteEditText(
         private val ready = true
 
         /** The place of the pressed box, or -1. */
-        private var pressed = -1
+        var pressed = -1
         private var pressedX = 0f
         private var pressedY = 0f
 

@@ -26,7 +26,10 @@ class ShareActivity : Activity() {
                 Toast.makeText(this, R.string.received_empty, Toast.LENGTH_LONG).show()
                 return
             }
-            Editors.of(application as App).receive(shared.name ?: getString(R.string.new_note_name), shared.text)
+            val app = application as App
+            Editors.of(app).receive(shared.name ?: getString(R.string.new_note_name), shared.text) {
+                Toast.makeText(app, R.string.received_not_saved, Toast.LENGTH_LONG).show()
+            }
         }
         // The same intent as from the launcher, so that Android recognises the task.
         startActivity(

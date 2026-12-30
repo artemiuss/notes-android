@@ -268,6 +268,7 @@
     <string name="share_empty">В заметке нет текста</string>
     <string name="share_too_long">Заметка слишком длинная: Android не может передать её другому приложению</string>
     <string name="received_empty">Ничего не сохранено: текста не было</string>
+    <string name="received_not_saved">Не удалось сохранить полученный текст. Возможно, закончилось место. Не закрывайте приложение, оно повторяет попытки.</string>
     <string name="behaviour">Приложение</string>
     <string name="app_lock">Блокировка приложения</string>
     <string name="app_lock_explanation">При входе нужно подтвердить личность отпечатком, лицом или PIN-кодом телефона. Это скроет заметки от того, кто держит в руках ваш разблокированный телефон. Сами заметки не шифруются.</string>
