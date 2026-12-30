@@ -53,9 +53,15 @@ class NewNoteTest : RealAppTest() {
         assertEquals(1, Editors.of(app).received.value.size)
         val activity = start()
         waitForText(activity, "")
+        begin()   // the empty note is still open
+        assertEquals(0, Editors.of(app).received.value.size)
+        tapIcon(R.string.back)
+        waitUntil { field(activity) == null }
         begin(state = Bundle())
         begin(flags = Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY)
         assertEquals(0, Editors.of(app).received.value.size)
+        begin()
+        waitForText(activity, "")
     }
 
     @Test

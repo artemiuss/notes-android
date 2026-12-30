@@ -49,9 +49,12 @@ class Editors(
         scope.launch { if (!session.save()) onFailure() }
     }
 
-    /** Lets the next screen show a new, empty note. Asking twice before that still makes one. */
+    /**
+     * Lets the next screen show a new, empty note. If there is one already, it is enough: nothing leads from it to
+     * another screen, so it is what the user sees when the app comes to the front.
+     */
     fun begin(name: String) {
-        if (received.value.any { it.noteId == null && it.text.isEmpty() }) return
+        if (entries.any { it.screens > 0 && it.session.noteId == null && it.session.text.isEmpty() }) return
         val session = open(null, newName = name)
         mutableReceived.update { it + session }
     }
