@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Белешке</string>
+    <string name="back">Назад</string>
+    <string name="cancel">Откажи</string>
+    <string name="clear">Обриши текст</string>
+    <string name="connect">Повежи Google диск</string>
+    <string name="connect_short">Повежи</string>
+    <string name="choose_folder">Изабери фолдер</string>
+    <string name="decide">Одлучи</string>
+    <string name="delete">Избриши</string>
+    <string name="got_it">Важи</string>
+    <string name="more_options">Још опција</string>
+    <string name="name">Назив</string>
+    <string name="open">Отвори</string>
+    <string name="previous_versions">Претходне верзије</string>
+    <string name="rename">Преименуј</string>
+    <string name="restore">Врати</string>
+    <string name="sort_selected">Изабрано</string>
+    <string name="sign_in">Пријави ме</string>
+    <string name="sign_out">Одјави ме</string>
+    <string name="sync">Синхронизација</string>
+    <string name="syncing">Синхронизује се…</string>
+    <string name="trash">Отпад</string>
+    <string name="try_again">Пробај поново</string>
+    <string name="undo">Опозови</string>
+    <string name="yesterday">Јуче</string>
+    <string name="last_sync">Синхронизација: %1$s</string>
+    <string name="note_text">Текст белешке</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Премештено у отпад</string>
+    <string name="message_connect_first">Повежите Google диск да бисте синхронизовали белешке</string>
+    <string name="message_failed">Није успело. Ништа није промењено.</string>
+    <string name="message_folder">Повезани фолдер: „%1$s“</string>
+    <string name="message_restored">Враћено као „%1$s“</string>
+    <string name="message_signed_out">Одјављени сте</string>
+    <string name="message_settings_lost">Подешавања су била оштећена и враћена су на подразумевана. Качења су изгубљена, а белешке нису измењене.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Сукоб: верзија са Диска</string>
+    <string name="state_conflict_phone">Сукоб: верзија са телефона</string>
+    <string name="state_damaged">Оштећена на овом телефону</string>
+    <string name="state_not_in_drive">Није на Диску</string>
+    <string name="state_only_on_phone">Само на овом телефону</string>
+    <string name="state_recovered">Спасени текст</string>
+    <string name="state_removal_approved">Биће уклоњена при синхронизацији</string>
+    <string name="state_removal_asked">Уклоњена са Диска?</string>
+    <string name="state_synced">Синхронизована</string>
+    <string name="state_waiting">Чека отпремање</string>
+
+    <!-- Note list -->
+    <string name="notes">Белешке</string>
+    <string name="new_note">Нова белешка</string>
+    <string name="new_note_name">Нова белешка.md</string>
+    <string name="no_notes">Још нема бележака. Додирните + да бисте написали прву.</string>
+    <string name="date">Датум</string>
+    <string name="sorted">Редослед: %1$s</string>
+    <string name="sort_newest">Прво најновије</string>
+    <string name="sort_oldest">Прво најстарије</string>
+    <string name="sort_a_z">Назив, од А до Ш</string>
+    <string name="sort_z_a">Назив, од Ш до А</string>
+    <string name="search">Претражи</string>
+    <string name="search_hint">Претражи називе и текстове</string>
+    <string name="close_search">Затвори претрагу</string>
+    <string name="nothing_found">Нема резултата за „%1$s“</string>
+    <string name="banner_unsaved">Чување текста белешке „%1$s“ није успело. Не затварајте апликацију, она наставља да покушава.</string>
+    <string name="banner_sign_in">Синхронизација је заустављена: Google тражи да се поново пријавите. Ваше белешке су безбедне на овом телефону.</string>
+    <string name="banner_not_connected">Ваше белешке су само на овом телефону. Повежите Google диск да бисте их синхронизовали.</string>
+    <string name="banner_no_folder">Изаберите фолдер на Google диску у ком су ваше белешке.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Није сачувано</string>
+    <string name="editor_saving">Чува се…</string>
+    <string name="editor_waiting">Сачувано на телефону, чека отпремање</string>
+    <string name="save_failed">Чување текста на телефону није успело. Можда нема слободног простора. Текст је и даље овде, а апликација наставља да покушава. Не затварајте је.</string>
+    <string name="notice_conflict_copy">Док сте писали, ова белешка се променила на Диску. Ваш текст је сада у овој засебној копији. У првобитној белешци је верзија са Диска.</string>
+    <string name="notice_new_note">Док сте писали, првобитна белешка је уклоњена. Ваш текст је сачуван као нова белешка „%1$s“.</string>
+    <string name="notice_removed">Ова белешка је уклоњена и налази се у отпаду. Ако промените текст, постаће нова белешка.</string>
+    <string name="mark_conflict_phone">Белешка је промењена и на овом телефону и на Диску. У овој копији је верзија са овог телефона, а у првобитној белешци је верзија са Диска. Обе су сачуване.</string>
+    <string name="mark_conflict_drive">Белешка је промењена и на овом телефону и на Диску. Ово је верзија са Диска, а верзија са овог телефона је у засебној копији. Обе су сачуване.</string>
+    <string name="mark_recovered">Овај текст је написан на другом уређају и замењен је при отпремању. Апликација га је сачувала као засебну белешку.</string>
+    <string name="mark_recovered_several">При отпремању су можда замењени текстови са другог уређаја. Налазе се међу претходним верзијама ове белешке 30 дана.</string>
+    <string name="mark_removal_asked">Много бележака је одједном нестало из фолдера на Диску, а ово је једна од њих.</string>
+    <string name="read_only_not_utf8">Овај фајл није у формату UTF-8, па овде може само да се чита. Неки знакови могу да буду погрешни. Копија у формату UTF-8 може да се мења, а фајл остаје какав јесте.</string>
+    <string name="read_only_too_large">Овај фајл је већи од 2 MB, па овде може само да се чита.</string>
+    <string name="damaged_explanation">Текст ове белешке је оштећен на овом телефону. Ако је белешка на Диску, следећа синхронизација ће је поново преузети. Погледајте и претходне верзије.</string>
+    <string name="note_missing">Ова белешка више не постоји. Погледајте у отпаду.</string>
+    <string name="redo">Понови</string>
+    <string name="find_in_note">Пронађи у белешци</string>
+    <string name="find_position">%1$d од %2$d</string>
+    <string name="find_previous">Претходни резултат</string>
+    <string name="find_next">Следећи резултат</string>
+    <string name="line_numbers">Бројеви редова</string>
+    <string name="current_line">Истакни тренутни ред</string>
+    <string name="highlight">Истакни Markdown</string>
+    <string name="auto_indent">Увуци нови ред као претходни</string>
+    <string name="auto_capitals">Почни реченице великим словом</string>
+    <string name="suggestions">Предлажи и исправљај речи</string>
+    <string name="line_spacing">Проред</string>
+    <string name="line_spacing_tight">Узак</string>
+    <string name="line_spacing_normal">Уобичајен</string>
+    <string name="line_spacing_wide">Широк</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Синхронизуј</string>
+    <string name="never_synced">Још није синхронизовано</string>
+    <string name="last_success">Последња успешна синхронизација: %1$s</string>
+    <string name="needs_attention">Захтева пажњу</string>
+    <string name="activity">Активности</string>
+    <string name="no_activity">Још се ништа није догодило.</string>
+    <string name="result_finished">Завршено без проблема</string>
+    <string name="result_no_folder">Ниједан фолдер на Google диску није повезан. Белешке су само на овом телефону.</string>
+    <string name="result_already_running">Друга синхронизација је још била у току.</string>
+    <string name="result_cancelled">Синхронизација је прекинута. Следећа ће је наставити.</string>
+    <string name="result_folder_unavailable">Фолдер није доступан на Диску или је тамо у отпаду. Ниједна белешка није промењена због тога.</string>
+    <string name="result_sign_in_needed">Google тражи да се поново пријавите. До тада промене остају на телефону.</string>
+    <string name="result_drive_error">Google диск није доступан или је одбио захтев. Промене остају на телефону и биће послате касније.</string>
+    <string name="database_unreadable">Белешке на овом телефону не могу да се прочитају. Апликација није ништа променила ни избрисала. Затворите је и поново отворите. Ако сте инсталирали старију верзију, поново инсталирајте новију.</string>
+    <string name="result_storage_error">Телефон није могао да сачува белешке. Проверите слободан простор.</string>
+    <string name="not_in_drive_explanation">Фајл је трајно избрисан или је апликација изгубила приступ њему. Белешка је и даље на овом телефону.</string>
+    <string name="delete_from_phone">Избриши са телефона</string>
+    <string name="upload_again">Поново отпреми на Диск</string>
+    <string name="removals_explanation">И даље су на овом телефону. Да ли су намерно уклоњене?</string>
+    <string name="remove_from_phone">Да, премести у отпад</string>
+    <string name="keep_and_upload">Не, поново отпреми</string>
+    <string name="event_uploaded">Отпремљена</string>
+    <string name="event_downloaded">Преузета</string>
+    <string name="event_created">Направљена на Диску</string>
+    <string name="event_trashed">Премештена у отпад на Диску</string>
+    <string name="event_removed">Премештена у отпад на овом телефону</string>
+    <string name="event_deletion_cancelled">Брисање је отказано, белешка је промењена на Диску</string>
+    <string name="event_conflict">Сукоб, сачуване су обе верзије</string>
+    <string name="event_recovered">Замењени текст је спасен</string>
+    <string name="event_renamed">Преименована на Диску</string>
+    <string name="event_name_replaced">Преименована на оба места, задржан је назив са Диска</string>
+    <string name="event_previous_name">Назив на телефону: %1$s</string>
+    <string name="event_not_in_drive">Није пронађена на Диску</string>
+    <string name="event_history_unavailable">Није могуће проверити да ли је замењена нека друга измена</string>
+    <string name="event_failed">Није синхронизована</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Белешке остају у овом отпаду 30 дана.</string>
+    <string name="trash_empty">Отпад је празан. Избрисане белешке остају овде 30 дана.</string>
+    <string name="versions_hint">Текстови које је синхронизација заменила и промене које нисте сачували остају овде 30 дана. Опција „Врати“ прави нову белешку.</string>
+    <string name="versions_empty">Нема претходних верзија. Текстови које синхронизација замени и промене које не сачувате остају овде 30 дана.</string>
+    <string name="reason_deleted_on_phone">Избрисана на овом телефону</string>
+    <string name="reason_removed_in_drive">Избрисана или премештена на Диску</string>
+    <string name="reason_folder_changed">Промењен је фолдер на Диску или налог</string>
+    <string name="reason_previous_version">Замењена верзијом са Диска</string>
+    <string name="reason_overwritten">Замењена на Диску при отпремању</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Прикажи текст</string>
+    <string name="saved_damaged">Овај текст је оштећен на телефону и не може да се прикаже.</string>
+    <string name="saved_missing">Ова ставка више није у отпаду.</string>
+
+    <!-- Settings -->
+    <string name="settings">Подешавања</string>
+    <string name="google_drive">Google диск</string>
+    <string name="connect_explanation">Без њега белешке остају само на овом телефону</string>
+    <string name="account">Налог</string>
+    <string name="folder">Фолдер</string>
+    <string name="no_folder">Још није изабран</string>
+    <string name="sign_out_explanation">Апликација прво показује шта ће бити са белешкама</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Као у систему</string>
+    <string name="theme_light">Светла</string>
+    <string name="theme_dark">Тамна</string>
+    <string name="typeface_monospace">Системски, једнаке ширине</string>
+    <string name="typeface_sans">Без серифа</string>
+    <string name="wrap_lines">Преломи дуге редове</string>
+    <string name="font_size">Величина фонта</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Залити цвеће</string>
+    <string name="lists">Листе</string>
+    <string name="density_comfortable">Пространо</string>
+    <string name="density_compact">Збијено, више бележака на екрану</string>
+    <string name="show_previews">Прикажи почетак текста</string>
+    <string name="about">О апликацији</string>
+    <string name="licenses">Лиценце</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Апликација чува ваше белешке као обичне .md и .txt фајлове у фолдеру на Google диску који изаберете.</string>
+    <string name="sign_in_privacy">Google ће тражити приступ Google диску. Белешке се преносе само између овог телефона и Google диска.</string>
+    <string name="sign_in_google">Пријави ме преко Google-а</string>
+    <string name="sign_in_refused">Приступ није одобрен. Без њега синхронизација не може да ради.</string>
+    <string name="drive_unreachable">Google диск није доступан. Проверите везу.</string>
+    <string name="my_drive">Мој диск</string>
+    <string name="folder_explanation">Отворите фолдер са својим белешкама. Синхронизују се .md и .txt фајлови у њему, а потфолдери се не синхронизују.</string>
+    <string name="no_subfolders">Овде нема потфолдера</string>
+    <string name="use_this_folder">Користи овај фолдер</string>
+    <string name="connect_folder">Повежи фолдер</string>
+    <string name="change_folder">Промени фолдер</string>
+    <string name="new_folder">Нови фолдер: %1$s</string>
+    <string name="old_folder">Тренутни фолдер: %1$s</string>
+    <string name="checking_notes">Проверава се које белешке су безбедне на Диску…</string>
+    <string name="changing_folder">Проверавају се незавршена отпремања и мења се веза…</string>
+    <string name="no_notes_affected">На овом телефону нема бележака, па се овде ништа не мења.</string>
+    <string name="confirmed_explanation">Премештају се са овог телефона у отпад апликације, где остају 30 дана. Фајлови на Диску се не мењају.</string>
+    <string name="others_explanation">Њихов текст није на Диску или то није могло да се провери. Можда је једина копија на овом телефону.</string>
+    <string name="others_keep">Задржи их и отпреми у нови фолдер</string>
+    <string name="others_keep_sign_out">Задржи их на овом телефону</string>
+    <string name="others_trash">Премести их у отпад апликације на 30 дана</string>
+    <string name="change_unsaved">Чување текста отворене белешке није успело. Прво се вратите на њу.</string>
+    <string name="change_unreachable">Google диск није доступан, па незавршено отпремање није могло да се провери. Ништа није промењено. Пробајте поново када будете имали везу.</string>
+    <string name="change_sign_in_title">Прво се пријавите на стари налог</string>
+    <string name="change_sign_in">Једно отпремање је прекинуто. Апликација мора на Диску да провери да ли је при томе замењена измена са другог уређаја. За сада ништа није промењено.</string>
+    <string name="skip_check_explanation">Ако више не можете да се пријавите на тај налог, можете да наставите без провере. То не утиче на белешке на овом телефону, али ако је замењена измена са другог уређаја, апликација неће моћи да је спасе.</string>
+    <string name="skip_check">Настави без провере</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Синхронизација, %1$d белешка захтева пажњу</item>
+        <item quantity="few">Синхронизација, %1$d белешке захтевају пажњу</item>
+        <item quantity="other">Синхронизација, %1$d бележака захтева пажњу</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d белешка је нестала из фолдера на Диску. Да ли је намерно уклоњена?</item>
+        <item quantity="few">%1$d белешке су нестале из фолдера на Диску. Да ли су намерно уклоњене?</item>
+        <item quantity="other">%1$d бележака је нестало из фолдера на Диску. Да ли су намерно уклоњене?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d белешка је нестала из фолдера на Диску</item>
+        <item quantity="few">%1$d белешке су нестале из фолдера на Диску</item>
+        <item quantity="other">%1$d бележака је нестало из фолдера на Диску</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d белешка није синхронизована. Следећа синхронизација ће покушати поново.</item>
+        <item quantity="few">%1$d белешке нису синхронизоване. Следећа синхронизација ће покушати поново.</item>
+        <item quantity="other">%1$d бележака није синхронизовано. Следећа синхронизација ће покушати поново.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Још %1$d дан</item>
+        <item quantity="few">Још %1$d дана</item>
+        <item quantity="other">Још %1$d дана</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d белешка са овог телефона биће отпремљена у овај фолдер. Белешке из фолдера биће преузете. Ништа се не брише.</item>
+        <item quantity="few">%1$d белешке са овог телефона биће отпремљене у овај фолдер. Белешке из фолдера биће преузете. Ништа се не брише.</item>
+        <item quantity="other">%1$d бележака са овог телефона биће отпремљено у овај фолдер. Белешке из фолдера биће преузете. Ништа се не брише.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d белешка је безбедна на Диску</item>
+        <item quantity="few">%1$d белешке су безбедне на Диску</item>
+        <item quantity="other">%1$d бележака је безбедно на Диску</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d белешка је можда само на овом телефону</item>
+        <item quantity="few">%1$d белешке су можда само на овом телефону</item>
+        <item quantity="other">%1$d бележака је можда само на овом телефону</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Закачи на врх</string>
+    <string name="unpin">Откачи</string>
+    <string name="pinned">Закачена</string>
+    <string name="share">Дели</string>
+    <string name="share_empty">Нема текста за дељење</string>
+    <string name="share_too_long">Ова белешка је предугачка да би је Android проследио другој апликацији</string>
+    <string name="received_empty">Ништа није сачувано: није било текста</string>
+    <string name="received_not_saved">Чување примљеног текста није успело. Можда нема слободног простора. Не затварајте апликацију, она наставља да покушава.</string>
+    <string name="behaviour">Апликација</string>
+    <string name="app_lock">Закључавање апликације</string>
+    <string name="app_lock_explanation">При отварању апликације тражи се отисак прста, лице или PIN телефона. Тако су белешке скривене од некога ко држи ваш откључани телефон. Белешке се тиме не шифрују.</string>
+    <string name="open_last">Отвори последњу белешку</string>
+    <string name="open_last_explanation">Почни од белешке која је била отворена када сте изашли из апликације</string>
+    <string name="language">Језик</string>
+    <string name="language_explanation">Отвара подешавања телефона за ову апликацију</string>
+    <string name="version">Верзија %1$s</string>
+    <string name="source_code">Изворни кôд</string>
+    <string name="locked">Ваше белешке су закључане</string>
+    <string name="unlock">Откључај</string>
+    <string name="unlock_title">Откључајте своје белешке</string>
+    <string name="lock_on_title">Укључи закључавање апликације</string>
+    <string name="lock_off_title">Искључи закључавање апликације</string>
+    <string name="message_no_screen_lock">Прво поставите PIN, шаблон или лозинку у подешавањима телефона. Закључавање апликације их користи.</string>
+    <string name="message_lock_off">Закључавање апликације је сада искључено јер телефон више нема закључавање екрана</string>
+    <string name="symbol_row">Ред симбола изнад тастатуре</string>
+    <string name="symbol_task">Поље за потврду</string>
+    <string name="symbol_list">Ставка листе</string>
+    <string name="symbol_heading">Наслов</string>
+    <string name="symbol_outdent">Смањи увлачење</string>
+    <string name="symbol_indent">Повећај увлачење</string>
+    <string name="symbol_bold">Подебљано</string>
+    <string name="symbol_italic">Курзив</string>
+    <string name="symbol_code">Кôд</string>
+    <string name="symbol_quote">Цитат</string>
+    <string name="symbol_link">Линк</string>
+    <string name="symbol_strike">Прецртано</string>
+    <string name="full_screen">Цео екран</string>
+    <string name="leave_full_screen">Изађи из целог екрана</string>
+    <string name="copy_as_utf8">Направи копију за измене</string>
+    <string name="widget_description">Започиње нову белешку</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Упореди</string>
+    <string name="compare_with_other">Упореди са другом верзијом</string>
+    <string name="compare_from_drive">Са Диска</string>
+    <string name="compare_from_phone">Са овог телефона</string>
+    <string name="compare_from_device">Са уређаја „%1$s“</string>
+    <string name="compare_original">Првобитна белешка</string>
+    <string name="compare_copy">Копија због сукоба</string>
+    <string name="compare_previous">Претходна верзија</string>
+    <string name="compare_current">Тренутни текст</string>
+    <string name="compare_choose">„%1$s“ има неколико других верзија. Са којом желите да је упоредите?</string>
+    <string name="compare_nothing">Више нема друге верзије ове белешке. Можда је преименована, премештена или избрисана.</string>
+    <string name="compare_gone">„%1$s“ више не постоји. Погледајте у отпаду.</string>
+    <string name="compare_damaged">Текст белешке „%1$s“ је оштећен на овом телефону, па не може да се упореди.</string>
+    <string name="compare_open">Отвори „%1$s“</string>
+    <string name="compare_same">Текстови су исти.</string>
+    <string name="compare_same_line_breaks">Текстови су исти. Фајлови се разликују само по томе како су сачувани преломи редова: као у систему Windows или као у другим системима.</string>
+    <string name="compare_same_mark">Текстови су исти. Фајлови се разликују само по томе како су сачувани преломи редова или по невидљивој ознаци на почетку.</string>
+    <string name="compare_same_unreadable">Оно што може да се прикаже је исто, али фајлови нису. Бар један од њих није у формату UTF-8.</string>
+    <string name="compare_rough">Ови текстови су веома различити, па неки редови који су у оба могу да буду приказани као промењени.</string>
+    <string name="compare_not_utf8">Није UTF-8, неки знакови могу да буду погрешни</string>
+    <string name="compare_unsaved">Још није сачувано. До тада морају да остану обе верзије.</string>
+    <string name="compare_with_current">Упореди са тренутним текстом</string>
+    <string name="compare_removed_lines">Уклоњени редови су из ове верзије:</string>
+    <string name="compare_added_lines">Додати редови су из ове верзије:</string>
+    <string name="compare_removed_line">Уклоњено: %1$s</string>
+    <string name="compare_added_line">Додато: %1$s</string>
+    <string name="compare_empty_line">празан ред</string>
+    <string name="compare_unfold">Прикажи ове редове</string>
+    <string name="compare_keep">Задржи ову верзију</string>
+    <string name="compare_keep_title">Да ли да остане само једна верзија?</string>
+    <string name="compare_keep_text">„%1$s“ се премешта у отпад, одакле може да се врати током 30 дана.\n\n„%2$s“ остаје каква јесте.</string>
+    <string name="compare_move_to_trash">Премести у отпад</string>
+    <string name="compare_changed">Једна од бележака се управо променила, па ништа није премештено. Поново погледајте поређење.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d ред је само у овој верзији</item>
+        <item quantity="few">%1$d реда су само у овој верзији</item>
+        <item quantity="other">%1$d редова је само у овој верзији</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d непромењен ред</item>
+        <item quantity="few">%1$d непромењена реда</item>
+        <item quantity="other">%1$d непромењених редова</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Читај</string>
+    <string name="edit_note">Измени</string>
+    <string name="typeface_serif">Са серифима</string>
+    <string name="font">Фонт</string>
+    <string name="list_font">Фонт листе бележака</string>
+    <string name="show_sizes">Прикажи величину фајла</string>
+    <string name="open_links">Линкови: подвуци и отвори додиром</string>
+    <string name="licenses_explanation">Фонтови и библиотеке за форматирани текст</string>
+    <string name="save">Сачувај</string>
+    <string name="do_not_save">Не чувај</string>
+    <string name="save_question">Желите ли да сачувате промене?</string>
+    <string name="save_question_text">Ако их не сачувате, белешци се враћа претходни текст. Оно што сте написали остаје 30 дана у одељку „Претходне верзије“.</string>
+    <string name="save_question_new">Ако је не сачувате, нова белешка се премешта у отпад, где остаје 30 дана.</string>
+    <string name="message_discarded">Промене нису сачуване</string>
+    <string name="reason_discarded">Није сачувано при затварању белешке</string>
+    <string name="confirm_changes">Питај пре затварања промењене белешке</string>
+    <string name="confirm_changes_explanation">Не после додира на „Сачувај“. Текст се и сам чува док пишете, па се ништа не губи ако се апликација заустави.</string>
+    <string name="separators">Линије између бележака</string>
+    <string name="sign_in_other_account">Фолдер са вашим белешкама не припада овом налогу. Изаберите налог коме припада или се прво одјавите у подешавањима.</string>
+    <string name="sign_in_not_available">Google не дозвољава пријаву на овом телефону или за ову верзију апликације. Потребне су Google Play услуге. Ваше белешке остају на телефону.</string>
+    <string name="message_setting_failed">Подешавање није могло да се сачува. Да ли је меморијски простор телефона пун?</string>
+</resources>
