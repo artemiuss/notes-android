@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Poznámky</string>
+    <string name="back">Zpět</string>
+    <string name="cancel">Zrušit</string>
+    <string name="clear">Vymazat</string>
+    <string name="connect">Připojit Disk Google</string>
+    <string name="connect_short">Připojit</string>
+    <string name="choose_folder">Vybrat složku</string>
+    <string name="decide">Rozhodnout</string>
+    <string name="delete">Smazat</string>
+    <string name="got_it">Rozumím</string>
+    <string name="more_options">Další možnosti</string>
+    <string name="name">Název</string>
+    <string name="open">Otevřít</string>
+    <string name="previous_versions">Předchozí verze</string>
+    <string name="rename">Přejmenovat</string>
+    <string name="restore">Obnovit</string>
+    <string name="sort_selected">Vybráno</string>
+    <string name="sign_in">Přihlásit se</string>
+    <string name="sign_out">Odhlásit se</string>
+    <string name="sync">Synchronizace</string>
+    <string name="syncing">Synchronizace…</string>
+    <string name="trash">Koš</string>
+    <string name="try_again">Zkusit znovu</string>
+    <string name="undo">Vrátit zpět</string>
+    <string name="yesterday">Včera</string>
+    <string name="last_sync">Synchronizace: %1$s</string>
+    <string name="note_text">Text poznámky</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Přesunuto do koše</string>
+    <string name="message_connect_first">Chcete-li poznámky synchronizovat, připojte Disk Google</string>
+    <string name="message_failed">Nepodařilo se. Nic se nezměnilo.</string>
+    <string name="message_folder">Připojená složka: „%1$s“</string>
+    <string name="message_restored">Obnoveno jako „%1$s“</string>
+    <string name="message_signed_out">Jste odhlášeni</string>
+    <string name="message_settings_lost">Nastavení bylo poškozené a vrátilo se na výchozí hodnoty. Připnutí se ztratila, poznámek se to netýká.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflikt: verze z Disku</string>
+    <string name="state_conflict_phone">Konflikt: verze z telefonu</string>
+    <string name="state_damaged">Poškozená v telefonu</string>
+    <string name="state_not_in_drive">Není na Disku</string>
+    <string name="state_only_on_phone">Jen v tomto telefonu</string>
+    <string name="state_recovered">Zachráněný text</string>
+    <string name="state_removal_approved">Při příští synchronizaci se odstraní</string>
+    <string name="state_removal_asked">Odstraněna z Disku?</string>
+    <string name="state_synced">Synchronizovaná</string>
+    <string name="state_waiting">Čeká na nahrání</string>
+
+    <!-- Note list -->
+    <string name="notes">Poznámky</string>
+    <string name="new_note">Nová poznámka</string>
+    <string name="new_note_name">Nová poznámka.md</string>
+    <string name="no_notes">Zatím žádné poznámky. První napíšete klepnutím na +.</string>
+    <string name="date">Datum</string>
+    <string name="sorted">Řazení: %1$s</string>
+    <string name="sort_newest">Od nejnovějších</string>
+    <string name="sort_oldest">Od nejstarších</string>
+    <string name="sort_a_z">Název, A až Z</string>
+    <string name="sort_z_a">Název, Z až A</string>
+    <string name="search">Hledat</string>
+    <string name="search_hint">Hledat v názvech a textech</string>
+    <string name="close_search">Zavřít hledání</string>
+    <string name="nothing_found">Pro „%1$s“ se nic nenašlo</string>
+    <string name="banner_unsaved">Text poznámky „%1$s“ se nepodařilo uložit. Nezavírejte aplikaci, zkouší to dál.</string>
+    <string name="banner_sign_in">Synchronizace se zastavila: Google žádá, abyste se znovu přihlásili. Poznámky jsou v tomto telefonu v bezpečí.</string>
+    <string name="banner_not_connected">Poznámky jsou jen v tomto telefonu. Chcete-li je synchronizovat, připojte Disk Google.</string>
+    <string name="banner_no_folder">Vyberte na Disku Google složku se svými poznámkami.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Neuloženo</string>
+    <string name="editor_saving">Ukládání…</string>
+    <string name="editor_waiting">Uloženo v telefonu, čeká na nahrání</string>
+    <string name="save_failed">Text se nepodařilo uložit do telefonu. Možná už není volné místo. Text je stále zde a aplikace to zkouší dál. Nezavírejte ji.</string>
+    <string name="notice_conflict_copy">Zatímco jste psali, poznámka se na Disku změnila. Váš text je teď v této samostatné kopii. V původní poznámce je verze z Disku.</string>
+    <string name="notice_new_note">Zatímco jste psali, původní poznámka byla odstraněna. Váš text je uložen jako nová poznámka „%1$s“.</string>
+    <string name="notice_removed">Tato poznámka byla odstraněna a je v koši. Pokud text změníte, stane se z něj nová poznámka.</string>
+    <string name="mark_conflict_phone">Poznámka se změnila v tomto telefonu i na Disku. V této kopii je verze z tohoto telefonu, v původní poznámce je verze z Disku. Obě jsou zachované.</string>
+    <string name="mark_conflict_drive">Poznámka se změnila v tomto telefonu i na Disku. Toto je verze z Disku, verze z tohoto telefonu je v samostatné kopii. Obě jsou zachované.</string>
+    <string name="mark_recovered">Tento text byl napsán na jiném zařízení a při nahrávání byl přepsán. Aplikace ho uložila jako samostatnou poznámku.</string>
+    <string name="mark_recovered_several">Při nahrávání mohly být přepsány texty z jiného zařízení. Po dobu 30 dnů je najdete mezi předchozími verzemi této poznámky.</string>
+    <string name="mark_removal_asked">Ze složky na Disku zmizelo najednou mnoho poznámek a tato je jednou z nich.</string>
+    <string name="read_only_not_utf8">Tento soubor není v kódování UTF-8, proto se tu dá jen číst. Některé znaky mohou být chybné. Kopii v UTF-8 lze upravovat a samotný soubor zůstane beze změny.</string>
+    <string name="read_only_too_large">Tento soubor je větší než 2 MB, proto se tu dá jen číst.</string>
+    <string name="damaged_explanation">Text této poznámky je v telefonu poškozený. Pokud je poznámka na Disku, příští synchronizace ji znovu stáhne. Podívejte se také na předchozí verze.</string>
+    <string name="note_missing">Tato poznámka už neexistuje. Podívejte se do koše.</string>
+    <string name="redo">Opakovat</string>
+    <string name="find_in_note">Najít v poznámce</string>
+    <string name="find_position">%1$d z %2$d</string>
+    <string name="find_previous">Předchozí výskyt</string>
+    <string name="find_next">Další výskyt</string>
+    <string name="line_numbers">Čísla řádků</string>
+    <string name="current_line">Zvýraznit aktuální řádek</string>
+    <string name="highlight">Zvýraznit Markdown</string>
+    <string name="auto_indent">Odsadit nový řádek jako předchozí</string>
+    <string name="auto_capitals">Začínat věty velkým písmenem</string>
+    <string name="suggestions">Navrhovat a opravovat slova</string>
+    <string name="line_spacing">Řádkování</string>
+    <string name="line_spacing_tight">Těsné</string>
+    <string name="line_spacing_normal">Normální</string>
+    <string name="line_spacing_wide">Široké</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Synchronizovat</string>
+    <string name="never_synced">Zatím nesynchronizováno</string>
+    <string name="last_success">Poslední úspěšná synchronizace: %1$s</string>
+    <string name="needs_attention">Vyžaduje pozornost</string>
+    <string name="activity">Aktivita</string>
+    <string name="no_activity">Zatím se nic nestalo.</string>
+    <string name="result_finished">Dokončeno bez problémů</string>
+    <string name="result_no_folder">Není připojena žádná složka na Disku Google. Poznámky jsou jen v tomto telefonu.</string>
+    <string name="result_already_running">Ještě probíhala jiná synchronizace.</string>
+    <string name="result_cancelled">Synchronizace byla přerušena. Příští bude pokračovat.</string>
+    <string name="result_folder_unavailable">Složka na Disku není dostupná nebo je tam v koši. Žádné poznámky se kvůli tomu nezměnily.</string>
+    <string name="result_sign_in_needed">Google žádá, abyste se znovu přihlásili. Do té doby zůstávají změny v telefonu.</string>
+    <string name="result_drive_error">Disk Google není dostupný nebo požadavek odmítl. Změny zůstávají v telefonu a odešlou se později.</string>
+    <string name="database_unreadable">Poznámky v tomto telefonu nelze přečíst. Aplikace nic nezměnila ani nesmazala. Zavřete ji a znovu otevřete. Pokud jste nainstalovali starší verzi, nainstalujte znovu novější.</string>
+    <string name="result_storage_error">Telefon nemohl poznámky uložit. Zkontrolujte volné místo.</string>
+    <string name="not_in_drive_explanation">Soubor byl trvale smazán nebo k němu aplikace ztratila přístup. Poznámka je stále v tomto telefonu.</string>
+    <string name="delete_from_phone">Smazat z telefonu</string>
+    <string name="upload_again">Znovu nahrát na Disk</string>
+    <string name="removals_explanation">V tomto telefonu stále jsou. Byly odstraněny záměrně?</string>
+    <string name="remove_from_phone">Ano, přesunout do koše</string>
+    <string name="keep_and_upload">Ne, znovu nahrát</string>
+    <string name="event_uploaded">Nahrána</string>
+    <string name="event_downloaded">Stažena</string>
+    <string name="event_created">Vytvořena na Disku</string>
+    <string name="event_trashed">Přesunuta do koše na Disku</string>
+    <string name="event_removed">Přesunuta do koše v tomto telefonu</string>
+    <string name="event_deletion_cancelled">Smazání zrušeno, poznámka se na Disku změnila</string>
+    <string name="event_conflict">Konflikt, obě verze zachovány</string>
+    <string name="event_recovered">Přepsaný text zachráněn</string>
+    <string name="event_renamed">Přejmenována na Disku</string>
+    <string name="event_name_replaced">Přejmenována na obou místech, zůstal název z Disku</string>
+    <string name="event_previous_name">Název v telefonu: %1$s</string>
+    <string name="event_not_in_drive">Nenalezena na Disku</string>
+    <string name="event_history_unavailable">Nepodařilo se ověřit, zda nebyla přepsána jiná úprava</string>
+    <string name="event_failed">Nesynchronizována</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Poznámky zůstávají v tomto koši 30 dní.</string>
+    <string name="trash_empty">Koš je prázdný. Smazané poznámky tu zůstávají 30 dní.</string>
+    <string name="versions_hint">Texty, které synchronizace nahradila, a změny, které jste neuložili, tu zůstávají 30 dní. Volba „Obnovit“ vytvoří novou poznámku.</string>
+    <string name="versions_empty">Žádné předchozí verze. Texty, které synchronizace nahradí, a změny, které neuložíte, tu zůstávají 30 dní.</string>
+    <string name="reason_deleted_on_phone">Smazána v tomto telefonu</string>
+    <string name="reason_removed_in_drive">Smazána nebo přesunuta na Disku</string>
+    <string name="reason_folder_changed">Změna složky na Disku nebo účtu</string>
+    <string name="reason_previous_version">Nahrazena verzí z Disku</string>
+    <string name="reason_overwritten">Přepsána na Disku při nahrávání</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Zobrazit text</string>
+    <string name="saved_damaged">Tento text je v telefonu poškozený a nelze ho zobrazit.</string>
+    <string name="saved_missing">Tato položka už v koši není.</string>
+
+    <!-- Settings -->
+    <string name="settings">Nastavení</string>
+    <string name="google_drive">Disk Google</string>
+    <string name="connect_explanation">Bez něj zůstávají poznámky jen v tomto telefonu</string>
+    <string name="account">Účet</string>
+    <string name="folder">Složka</string>
+    <string name="no_folder">Zatím nevybrána</string>
+    <string name="sign_out_explanation">Aplikace nejdřív ukáže, co se stane s poznámkami</string>
+    <string name="theme">Motiv</string>
+    <string name="theme_system">Podle systému</string>
+    <string name="theme_light">Světlý</string>
+    <string name="theme_dark">Tmavý</string>
+    <string name="typeface_monospace">Systémové neproporcionální</string>
+    <string name="typeface_sans">Bezpatkové</string>
+    <string name="wrap_lines">Zalamovat dlouhé řádky</string>
+    <string name="font_size">Velikost písma</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Zalít květiny</string>
+    <string name="lists">Seznamy</string>
+    <string name="density_comfortable">Vzdušně</string>
+    <string name="density_compact">Kompaktně, víc poznámek na obrazovce</string>
+    <string name="show_previews">Zobrazovat začátek textu</string>
+    <string name="about">O aplikaci</string>
+    <string name="licenses">Licence</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Aplikace uchovává poznámky jako běžné soubory .md a .txt ve složce na Disku Google, kterou si vyberete.</string>
+    <string name="sign_in_privacy">Google požádá o přístup k Disku Google. Poznámky se přenášejí jen mezi tímto telefonem a Diskem Google.</string>
+    <string name="sign_in_google">Přihlásit se přes Google</string>
+    <string name="sign_in_refused">Přístup nebyl udělen. Bez něj synchronizace nemůže fungovat.</string>
+    <string name="drive_unreachable">Disk Google není dostupný. Zkontrolujte připojení.</string>
+    <string name="my_drive">Můj disk</string>
+    <string name="folder_explanation">Otevřete složku se svými poznámkami. Synchronizují se soubory .md a .txt přímo v ní, podsložky ne.</string>
+    <string name="no_subfolders">Nejsou tu žádné podsložky</string>
+    <string name="use_this_folder">Použít tuto složku</string>
+    <string name="connect_folder">Připojit složku</string>
+    <string name="change_folder">Změnit složku</string>
+    <string name="new_folder">Nová složka: %1$s</string>
+    <string name="old_folder">Současná složka: %1$s</string>
+    <string name="checking_notes">Ověřuje se, které poznámky jsou bezpečně na Disku…</string>
+    <string name="changing_folder">Ověřují se nedokončená nahrávání a mění se připojení…</string>
+    <string name="no_notes_affected">V tomto telefonu nejsou žádné poznámky, takže se tu nic nezmění.</string>
+    <string name="confirmed_explanation">Přesunou se z telefonu do koše aplikace, kde zůstanou 30 dní. Soubory na Disku se nezmění.</string>
+    <string name="others_explanation">Jejich text není na Disku nebo se to nepodařilo ověřit. Jediná kopie může být v tomto telefonu.</string>
+    <string name="others_keep">Ponechat a nahrát do nové složky</string>
+    <string name="others_keep_sign_out">Ponechat v tomto telefonu</string>
+    <string name="others_trash">Přesunout na 30 dní do koše aplikace</string>
+    <string name="change_unsaved">Text otevřené poznámky se nepodařilo uložit. Nejdřív se k ní vraťte.</string>
+    <string name="change_unreachable">Disk Google není dostupný, nedokončené nahrávání proto nešlo ověřit. Nic se nezměnilo. Zkuste to znovu, až budete připojeni.</string>
+    <string name="change_sign_in_title">Nejdřív se přihlaste k původnímu účtu</string>
+    <string name="change_sign_in">Jedno nahrávání bylo přerušeno. Aplikace musí na Disku ověřit, zda nepřepsalo úpravu z jiného zařízení. Zatím se nic nezměnilo.</string>
+    <string name="skip_check_explanation">Pokud se k tomu účtu už přihlásit nemůžete, lze pokračovat bez ověření. Poznámek v tomto telefonu se to netýká, ale pokud byla přepsána úprava z jiného zařízení, aplikace ji nebude moci zachránit.</string>
+    <string name="skip_check">Pokračovat bez ověření</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Synchronizace, %1$d poznámka vyžaduje pozornost</item>
+        <item quantity="few">Synchronizace, %1$d poznámky vyžadují pozornost</item>
+        <item quantity="many">Synchronizace, %1$d poznámky vyžaduje pozornost</item>
+        <item quantity="other">Synchronizace, %1$d poznámek vyžaduje pozornost</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Ze složky na Disku zmizela %1$d poznámka. Byla odstraněna záměrně?</item>
+        <item quantity="few">Ze složky na Disku zmizely %1$d poznámky. Byly odstraněny záměrně?</item>
+        <item quantity="many">Ze složky na Disku zmizelo %1$d poznámky. Bylo to záměrně?</item>
+        <item quantity="other">Ze složky na Disku zmizelo %1$d poznámek. Byly odstraněny záměrně?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Ze složky na Disku zmizela %1$d poznámka</item>
+        <item quantity="few">Ze složky na Disku zmizely %1$d poznámky</item>
+        <item quantity="many">Ze složky na Disku zmizelo %1$d poznámky</item>
+        <item quantity="other">Ze složky na Disku zmizelo %1$d poznámek</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">Nepodařilo se synchronizovat %1$d poznámku. Příští synchronizace to zkusí znovu.</item>
+        <item quantity="few">Nepodařilo se synchronizovat %1$d poznámky. Příští synchronizace to zkusí znovu.</item>
+        <item quantity="many">Nepodařilo se synchronizovat %1$d poznámky. Příští synchronizace to zkusí znovu.</item>
+        <item quantity="other">Nepodařilo se synchronizovat %1$d poznámek. Příští synchronizace to zkusí znovu.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Zbývá %1$d den</item>
+        <item quantity="few">Zbývají %1$d dny</item>
+        <item quantity="many">Zbývá %1$d dne</item>
+        <item quantity="other">Zbývá %1$d dní</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d poznámka z tohoto telefonu se nahraje do této složky. Poznámky ze složky se stáhnou. Nic se nesmaže.</item>
+        <item quantity="few">%1$d poznámky z tohoto telefonu se nahrají do této složky. Poznámky ze složky se stáhnou. Nic se nesmaže.</item>
+        <item quantity="many">%1$d poznámky z tohoto telefonu se nahraje do této složky. Poznámky ze složky se stáhnou. Nic se nesmaže.</item>
+        <item quantity="other">%1$d poznámek z tohoto telefonu se nahraje do této složky. Poznámky ze složky se stáhnou. Nic se nesmaže.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d poznámka je bezpečně na Disku</item>
+        <item quantity="few">%1$d poznámky jsou bezpečně na Disku</item>
+        <item quantity="many">%1$d poznámky je bezpečně na Disku</item>
+        <item quantity="other">%1$d poznámek je bezpečně na Disku</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d poznámka je možná jen v tomto telefonu</item>
+        <item quantity="few">%1$d poznámky jsou možná jen v tomto telefonu</item>
+        <item quantity="many">%1$d poznámky je možná jen v tomto telefonu</item>
+        <item quantity="other">%1$d poznámek je možná jen v tomto telefonu</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Připnout nahoru</string>
+    <string name="unpin">Odepnout</string>
+    <string name="pinned">Připnutá</string>
+    <string name="share">Sdílet</string>
+    <string name="share_empty">Není tu žádný text ke sdílení</string>
+    <string name="share_too_long">Poznámka je příliš dlouhá, Android ji nemůže předat jiné aplikaci</string>
+    <string name="received_empty">Nic se neuložilo: nebyl v tom žádný text</string>
+    <string name="received_not_saved">Sdílený text se nepodařilo uložit. Možná už není volné místo. Nezavírejte aplikaci, zkouší to dál.</string>
+    <string name="behaviour">Aplikace</string>
+    <string name="app_lock">Zámek aplikace</string>
+    <string name="app_lock_explanation">Při otevření aplikace se vyžaduje otisk prstu, obličej nebo PIN telefonu. Skryje to poznámky před tím, kdo drží váš odemčený telefon. Poznámky se tím nešifrují.</string>
+    <string name="open_last">Otevírat poslední poznámku</string>
+    <string name="open_last_explanation">Začít poznámkou, která byla otevřená, když jste aplikaci opustili</string>
+    <string name="language">Jazyk</string>
+    <string name="language_explanation">Otevře nastavení telefonu pro tuto aplikaci</string>
+    <string name="version">Verze %1$s</string>
+    <string name="source_code">Zdrojový kód</string>
+    <string name="locked">Poznámky jsou zamčené</string>
+    <string name="unlock">Odemknout</string>
+    <string name="unlock_title">Odemkněte své poznámky</string>
+    <string name="lock_on_title">Zapnout zámek aplikace</string>
+    <string name="lock_off_title">Vypnout zámek aplikace</string>
+    <string name="message_no_screen_lock">Nejdřív v nastavení telefonu nastavte PIN, gesto nebo heslo. Zámek aplikace je používá.</string>
+    <string name="message_lock_off">Zámek aplikace je teď vypnutý, protože telefon už nemá zámek obrazovky</string>
+    <string name="symbol_row">Řádek symbolů nad klávesnicí</string>
+    <string name="symbol_task">Zaškrtávací políčko</string>
+    <string name="symbol_list">Položka seznamu</string>
+    <string name="symbol_heading">Nadpis</string>
+    <string name="symbol_outdent">Zmenšit odsazení</string>
+    <string name="symbol_indent">Zvětšit odsazení</string>
+    <string name="symbol_bold">Tučné</string>
+    <string name="symbol_italic">Kurzíva</string>
+    <string name="symbol_code">Kód</string>
+    <string name="symbol_quote">Citace</string>
+    <string name="symbol_link">Odkaz</string>
+    <string name="symbol_strike">Přeškrtnuté</string>
+    <string name="full_screen">Celá obrazovka</string>
+    <string name="leave_full_screen">Ukončit celou obrazovku</string>
+    <string name="copy_as_utf8">Vytvořit kopii k úpravám</string>
+    <string name="widget_description">Založí novou poznámku</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Porovnat</string>
+    <string name="compare_with_other">Porovnat s druhou verzí</string>
+    <string name="compare_from_drive">Z Disku</string>
+    <string name="compare_from_phone">Z tohoto telefonu</string>
+    <string name="compare_from_device">Ze zařízení „%1$s“</string>
+    <string name="compare_original">Původní poznámka</string>
+    <string name="compare_copy">Kopie kvůli konfliktu</string>
+    <string name="compare_previous">Předchozí verze</string>
+    <string name="compare_current">Aktuální text</string>
+    <string name="compare_choose">Poznámka „%1$s“ má několik dalších verzí. Se kterou ji chcete porovnat?</string>
+    <string name="compare_nothing">Žádná další verze této poznámky už neexistuje. Možná byla přejmenována, přesunuta nebo smazána.</string>
+    <string name="compare_gone">Poznámka „%1$s“ už neexistuje. Podívejte se do koše.</string>
+    <string name="compare_damaged">Text poznámky „%1$s“ je v tomto telefonu poškozený, proto ho nelze porovnat.</string>
+    <string name="compare_open">Otevřít „%1$s“</string>
+    <string name="compare_same">Texty jsou stejné.</string>
+    <string name="compare_same_line_breaks">Texty jsou stejné. Soubory se liší jen tím, jak jsou uloženy konce řádků: jako ve Windows, nebo jako v jiných systémech.</string>
+    <string name="compare_same_mark">Texty jsou stejné. Soubory se liší jen tím, jak jsou uloženy konce řádků, nebo neviditelnou značkou na začátku.</string>
+    <string name="compare_same_unreadable">Vše, co lze zobrazit, je stejné, ale soubory stejné nejsou. Alespoň jeden z nich není v UTF-8.</string>
+    <string name="compare_rough">Tyto texty se velmi liší, proto se některé řádky, které jsou v obou, mohou zobrazit jako změněné.</string>
+    <string name="compare_not_utf8">Není v UTF-8, některé znaky mohou být chybné</string>
+    <string name="compare_unsaved">Zatím neuloženo. Do té doby musí zůstat obě verze.</string>
+    <string name="compare_with_current">Porovnat s aktuálním textem</string>
+    <string name="compare_removed_lines">Odebrané řádky jsou z této verze:</string>
+    <string name="compare_added_lines">Přidané řádky jsou z této verze:</string>
+    <string name="compare_removed_line">Odebráno: %1$s</string>
+    <string name="compare_added_line">Přidáno: %1$s</string>
+    <string name="compare_empty_line">prázdný řádek</string>
+    <string name="compare_unfold">Zobrazit tyto řádky</string>
+    <string name="compare_keep">Ponechat tuto verzi</string>
+    <string name="compare_keep_title">Ponechat jen jednu verzi?</string>
+    <string name="compare_keep_text">„%1$s“ se přesune do koše, odkud ji můžete 30 dní obnovit.\n\n„%2$s“ zůstane beze změny.</string>
+    <string name="compare_move_to_trash">Přesunout do koše</string>
+    <string name="compare_changed">Jedna z poznámek se právě změnila, proto se nic nepřesunulo. Podívejte se na porovnání znovu.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d řádek je jen v této verzi</item>
+        <item quantity="few">%1$d řádky jsou jen v této verzi</item>
+        <item quantity="many">%1$d řádku je jen v této verzi</item>
+        <item quantity="other">%1$d řádků je jen v této verzi</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d řádek beze změny</item>
+        <item quantity="few">%1$d řádky beze změny</item>
+        <item quantity="many">%1$d řádku beze změny</item>
+        <item quantity="other">%1$d řádků beze změny</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Číst</string>
+    <string name="edit_note">Upravit</string>
+    <string name="typeface_serif">Patkové</string>
+    <string name="font">Písmo</string>
+    <string name="list_font">Písmo seznamu poznámek</string>
+    <string name="show_sizes">Zobrazovat velikost souboru</string>
+    <string name="open_links">Odkazy: podtrhávat a otevírat klepnutím</string>
+    <string name="licenses_explanation">Písma a knihovny pro formátovaný text</string>
+    <string name="save">Uložit</string>
+    <string name="do_not_save">Neukládat</string>
+    <string name="save_question">Uložit změny?</string>
+    <string name="save_question_text">Pokud změny neuložíte, vrátí se poznámce předchozí text. To, co jste napsali, zůstane 30 dní v části „Předchozí verze“.</string>
+    <string name="save_question_new">Pokud ji neuložíte, nová poznámka se přesune do koše, kde zůstane 30 dní.</string>
+    <string name="message_discarded">Změny nebyly uloženy</string>
+    <string name="reason_discarded">Neuloženo při zavření poznámky</string>
+    <string name="confirm_changes">Ptát se před zavřením změněné poznámky</string>
+    <string name="confirm_changes_explanation">Ne po klepnutí na „Uložit“. Text se také ukládá sám, zatímco píšete, takže se nic neztratí, když se aplikace ukončí.</string>
+    <string name="separators">Čáry mezi poznámkami</string>
+    <string name="sign_in_other_account">Složka s vašimi poznámkami nepatří k tomuto účtu. Vyberte účet, ke kterému patří, nebo se nejdřív odhlaste v nastavení.</string>
+    <string name="sign_in_not_available">Google na tomto telefonu nebo pro tuto verzi aplikace přihlášení nepovoluje. Jsou k němu potřeba služby Google Play. Poznámky zůstávají v telefonu.</string>
+    <string name="message_setting_failed">Nastavení se nepodařilo uložit. Není úložiště telefonu plné?</string>
+</resources>
