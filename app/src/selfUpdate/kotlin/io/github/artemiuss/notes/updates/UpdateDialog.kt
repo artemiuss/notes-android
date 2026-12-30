@@ -96,7 +96,7 @@ internal fun UpdateDialog(model: AppModel) {
         State.Asking -> stringResource(R.string.updates_checking)
         is State.Metered -> stringResource(R.string.update_metered, current.release.version, size(current.release))
         is State.Downloading -> stringResource(R.string.update_downloading, current.release.version, size(current.release))
-        is State.Ready, is State.Installing -> stringResource(R.string.update_installing)
+        is State.Ready, is State.Installing, State.Stopping -> stringResource(R.string.update_installing)
         is State.Confirming -> stringResource(R.string.update_confirming)
         is State.Failed -> stringResource(current.problem.text)
     }
@@ -109,7 +109,7 @@ internal fun UpdateDialog(model: AppModel) {
                 Text(text)
                 when (current) {
                     is State.Downloading -> LinearProgressIndicator({ current.percent / 100f }, Modifier.fillMaxWidth())
-                    State.Asking, is State.Ready, is State.Installing -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                    State.Asking, is State.Ready, is State.Installing, State.Stopping -> LinearProgressIndicator(Modifier.fillMaxWidth())
                     else -> {}
                 }
             }
@@ -117,7 +117,7 @@ internal fun UpdateDialog(model: AppModel) {
         confirmButton = {
             // They wrap when the font is large.
             Actions {
-                TextButton(update::cancel) { ButtonText(if (current is State.Failed) R.string.update_close else R.string.cancel) }
+                if (current != State.Stopping) TextButton(update::cancel) { ButtonText(if (current is State.Failed) R.string.update_close else R.string.cancel) }
                 when (current) {
                     State.NotAllowed -> Button({
                         model.start(context, Intent(ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:${context.packageName}".toUri()))

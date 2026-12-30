@@ -421,10 +421,9 @@ class EditorSession(
      * A tap on a box outside of the editor, where the user saw the text [seen]; see [tickSeen]. The tap is an answer in
      * itself, so nobody is asked about it: "Don't save" takes back what was typed, but not this.
      */
-    internal suspend fun tick(seen: String, at: Int): Ticked = locked {
-        val id = noteId
+    internal suspend fun tick(id: String, seen: String, at: Int): Ticked = locked {
         if (!saveAll() || state.value.content == EditorContent.Loading) return@locked Ticked.FAILED
-        // A text without its note would be saved as a new one.
+        // The text may have moved to a conflict copy. A text without its note would be saved as a new one.
         if (noteId != id || state.value.note == null || state.value.content != EditorContent.Editable) return@locked Ticked.CHANGED
         val edit = tickSeen(seen, at, text) ?: return@locked Ticked.CHANGED
         val (before, old, oldFile) = Triple(text, accepted, acceptedFile)
@@ -438,11 +437,18 @@ class EditorSession(
             mutableState.update { it.copy(unsaved = unsaved, changed = changed) }
             screen?.show(new, selectionStart, selectionEnd)
         }
-        set(ticked, old?.let { text -> tickSeen(seen, at, text)?.let { text.replaceRange(it.start, it.end, it.text) } ?: text }, null)
+        val agreed = old?.let { text -> tickOlder(seen, at, text)?.let { text.replaceRange(it.start, it.end, it.text) } ?: text }
+        set(ticked, agreed, null)
         if (!saveOnce()) {
-            // Whoever tapped is told that it did not work, so it must not happen later. If something was typed since
-            // then, the editor is on the screen and takes care of everything.
-            if (text == ticked) {
+            // Whoever tapped is told that it did not work, so it must not happen later. If something was typed or undone
+            // since then, the editor is on the screen and takes care of the text.
+            if (text != ticked) {
+                if (accepted == agreed) {
+                    accepted = old
+                    acceptedFile = oldFile
+                    mutableState.update { it.copy(changed = changed) }
+                }
+            } else {
                 history.forget()
                 retry?.cancel()
                 set(before, old, oldFile)

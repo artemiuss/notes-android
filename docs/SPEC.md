@@ -407,7 +407,7 @@ The widget shows the name and the text of one note with light formatting. A tap 
 - The home screen can show an older text than the note has. The tap therefore says which text the user saw and where the box was in it. The app looks for that line in the current text: everything above it or everything below it must be the same, apart from ticks. If the line cannot be found with certainty, nothing is ticked, and the widget shows the current text and says that the note was changed.
 - A tap sets the state that the user wanted and does not switch the box back and forth, so the second of two quick taps on one box changes nothing.
 - The widget shows a tick only when it is saved. If that fails, for example because the disk is full, the box stays as it was, the widget says so, and nothing is saved later by itself.
-- Nobody is asked about a tick, and "Don't save" in an open editor does not take it back. The undo button of that editor does.
+- Nobody is asked about a tick, and "Don't save" in an open editor does not take it back. The undo button of that editor does. Only if the entry itself was written or changed since the last answer, "Don't save" gives it back as it was before, without the tick, or removes it.
 - If the note was deleted, a tap does not bring it back. A note restored from the app trash returns to its widget, even if it gets a new ID.
 - Files that the app must not write can be read in the widget, but not ticked.
 

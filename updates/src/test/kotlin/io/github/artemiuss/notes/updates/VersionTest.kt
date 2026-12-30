@@ -33,6 +33,7 @@ class VersionTest {
             assertNull(Version.parse(text), "'$text'")
             assertNull(Release.of("v$text"), "'$text'")
         }
+        assertNull(Release.of("0.4.0"), "a tag begins with v")
     }
 
     @Test

@@ -108,6 +108,8 @@ class AndroidUpdatePhone(private val context: Context) : UpdatePhone {
         }
     }
 
+    override fun isOpen(session: Int) = installer.getSessionInfo(session) != null
+
     override fun abandonOld() {
         // Without this field, a session that waits for the user would be hit as well. Android removes old ones after a day.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return

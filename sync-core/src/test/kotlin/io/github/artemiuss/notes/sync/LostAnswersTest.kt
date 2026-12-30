@@ -74,4 +74,25 @@ class LostAnswersTest {
         engine.changeFolder(before, TABLE_ELSEWHERE, keepOthers = true)
         assertEquals(listOf(tableHash("one")), world.notes.list().map { it.text })
     }
+
+    @Test
+    fun `the folder goes to the trash while the notes are checked`() {
+        val world = TableWorld()
+        world.synced("A.md", "one")
+        world.synced("B.md", "two")
+        var armed = false
+        val late = object : Drive by world.drive {
+            override fun get(fileId: String): RemoteFile? {
+                if (fileId == TABLE_FOLDER) return world.drive.get(fileId)
+                val file = world.drive.get(fileId)?.copy(trashed = false)
+                if (armed) world.drive.folders[TABLE_FOLDER] = true
+                return file
+            }
+        }
+        val engine = SyncEngine(world.notes, late)
+        val plan = engine.planFolderChange()
+        armed = true
+        engine.changeFolder(plan, TABLE_ELSEWHERE, keepOthers = true)
+        assertEquals(setOf(tableHash("one"), tableHash("two")), world.notes.list().map { it.text }.toSet())
+    }
 }

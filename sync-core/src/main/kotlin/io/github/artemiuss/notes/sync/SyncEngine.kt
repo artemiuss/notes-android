@@ -63,11 +63,7 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
 
     /** Checks every note in Drive before the folder or account is changed. Changes nothing. */
     public fun planFolderChange(): FolderChange = lock.withLock {
-        var unreachable = try {
-            !folderExists()
-        } catch (_: DriveException) {
-            true
-        }
+        var unreachable = !isFolderThere()
         val (confirmed, others) = notes.list().partition { note ->
             try {
                 !unreachable && isInDrive(note)
@@ -77,7 +73,14 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
                 false
             }
         }
-        FolderChange(confirmed, others)
+        // Also after the files, because the folder may have gone to the trash since the first look.
+        if (confirmed.isEmpty() || isFolderThere()) FolderChange(confirmed, others) else FolderChange(emptyList(), confirmed + others)
+    }
+
+    private fun isFolderThere(): Boolean = try {
+        folderExists()
+    } catch (_: DriveException) {
+        false
     }
 
     /** The files of a folder that was just moved to the trash may still look as if they were there. */
@@ -125,7 +128,9 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
                 false
             }
         }
-        val leaving = (confirmed + (if (keepOthers) emptyList() else plan.others) + synced).associateBy { it.id }
+        // Again after the files: the folder may have gone to the trash since the first look.
+        val inDrive = if (skipCheck || (confirmed + synced).isEmpty() || folderExists()) confirmed + synced else emptyList()
+        val leaving = (inDrive + if (keepOthers) emptyList() else plan.others).associateBy { it.id }
         notes.read {
             for (note in notes()) {
                 if (skipCheck && note.pending is Pending.Update) {

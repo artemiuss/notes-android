@@ -12,8 +12,9 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,7 +23,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** What an update needs from Android. The methods block. */
 interface UpdatePhone {
@@ -39,7 +43,11 @@ interface UpdatePhone {
     /** The answers come to [SelfUpdate.answered]. Android ends this process before it reports a success. */
     fun commit(session: Int)
 
+    /** Does nothing if Android has begun with the installation. */
     fun abandon(session: Int)
+
+    /** Whether Android still has the session. It may be about to install it. */
+    fun isOpen(session: Int): Boolean
 
     /** Sessions that an earlier process did not get to install. */
     fun abandonOld()
@@ -91,6 +99,9 @@ class SelfUpdate(
 
         /** Android wants a confirmation from the user. */
         data class Confirming(val screen: Intent, val wasShown: Boolean = false) : State
+
+        /** The user does not want it any more, but Android may have begun. Nobody can type until that is known. */
+        data object Stopping : State
         data class Failed(val problem: Problem) : State
     }
 
@@ -102,6 +113,12 @@ class SelfUpdate(
         private set
     private var work: Job? = null
     private var session: Int? = null
+
+    /** Android has the session and may end the app at any moment. */
+    private var committed = false
+
+    /** One after another. What was cancelled may still wait for the network, and at its end it deletes the file. */
+    private val oneAtATime = Mutex()
 
     /** Android reports these as failures, but nobody waits for them any more. */
     private val abandoned = HashSet<Int>()
@@ -205,6 +222,7 @@ class SelfUpdate(
             session = new
             // Right before the end of the process, not earlier.
             if (!saveTexts()) return@run fail(Problem.NOT_SAVED)
+            committed = true
             try {
                 withContext(io) { phone.commit(new) }
             } catch (e: UpdateException) {
@@ -218,6 +236,9 @@ class SelfUpdate(
         if (session in abandoned) return
         // This process may be a new one that knows nothing about the session.
         this.session = session.takeIf { confirmation != null }
+        committed = confirmation != null
+        // The question comes too late. [cancel] is already giving up the session.
+        if (state.value == State.Stopping && confirmation != null) return
         mutableState.value = when {
             confirmation != null -> State.Confirming(confirmation)
             problem != null -> State.Failed(problem)
@@ -231,14 +252,22 @@ class SelfUpdate(
     }
 
     fun cancel() {
-        val before = work
+        if (state.value == State.Stopping) return
+        work?.cancel()
+        val given = session.takeIf { committed }
+        mutableState.value = if (given == null) State.Idle else State.Stopping
         work = scope.launch(main) {
-            before?.cancelAndJoin()
-            abandon()
-            withContext(io) { file.delete() }
-            wish(null)
+            oneAtATime.withLock {
+                withContext(NonCancellable) {
+                    abandon()
+                    withContext(io) { file.delete() }
+                    wish(null)
+                }
+                if (given == null) return@launch
+                withTimeoutOrNull(STOPPING_LASTS) { while (withContext(io) { phone.isOpen(given) }) delay(200) }
+                mutableState.compareAndSet(State.Stopping, State.Idle)
+            }
         }
-        mutableState.value = State.Idle
     }
 
     private suspend fun fail(problem: Problem) {
@@ -249,6 +278,7 @@ class SelfUpdate(
     private suspend fun abandon() {
         val old = session
         session = null
+        committed = false
         if (old != null) abandoned += old
         withContext(io) {
             if (old != null) phone.abandon(old)
@@ -256,13 +286,8 @@ class SelfUpdate(
         }
     }
 
-    /** One after another. What was cancelled may still wait for the network. */
     private fun run(block: suspend () -> Unit) {
-        val before = work
-        work = scope.launch(main) {
-            before?.join()
-            block()
-        }
+        work = scope.launch(main) { oneAtATime.withLock { block() } }
     }
 
     private suspend fun wishedAt(): Long? = try {
@@ -282,6 +307,9 @@ class SelfUpdate(
     private companion object {
         /** Later, a download would come as a surprise. */
         const val WISH_LASTS = 10L * 60 * 1000
+
+        /** Far longer than an installation. The app must not stay blocked if Android never ends the session. */
+        const val STOPPING_LASTS = 2L * 60 * 1000
         val WISHED_AT = longPreferencesKey("update_wished_at")
     }
 }

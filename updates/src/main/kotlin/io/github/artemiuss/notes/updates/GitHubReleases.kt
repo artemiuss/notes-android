@@ -58,7 +58,7 @@ public class Release private constructor(
         internal fun apkName(tag: String) = "notes-${tag.removePrefix("v")}.apk"
 
         private fun of(tag: String, apk: Apk?): Release? =
-            Version.parse(tag.removePrefix("v"))?.let { Release(tag, it, apk) }
+            if (tag.startsWith("v")) Version.parse(tag.drop(1))?.let { Release(tag, it, apk) } else null
 
         private val SHA256 = Regex("[0-9a-f]{64}")
 

@@ -71,6 +71,24 @@ fun tickSeen(seen: String, at: Int, now: String): Edit? {
     return Edit(start, start + 1, wanted)
 }
 
+/**
+ * The same box in [older], a text from before the user typed what is in [seen], maybe in several places. Null if the line
+ * itself is new or was changed.
+ */
+fun tickOlder(seen: String, at: Int, older: String): Edit? {
+    tickSeen(seen, at, older)?.let { return it }
+    val wanted = toggleTask(seen, at)?.takeIf { it.start == at }?.text ?: return null
+    val lineStart = seen.lastIndexOf('\n', at) + 1
+    val number = seen.substring(0, lineStart).count { it == '\n' }
+    val (lines, before) = listOf(seen, older).map { text -> text.split('\n').map(::withoutTick) }
+    fun List<String>.alike() = indices.filter { this[it] == lines[number] }
+    val (now, then) = lines.alike() to before.alike()
+    if (now.size != then.size) return null
+    val place = then[now.indexOf(number)]
+    val start = older.split('\n').take(place).sumOf { it.length + 1 } + at - lineStart
+    return Edit(start, start + 1, wanted)
+}
+
 private fun withoutTick(line: String): String {
     val mark = TASK.matchAt(line, 0)?.groups?.get(1) ?: return line
     return line.replaceRange(mark.range, " ")

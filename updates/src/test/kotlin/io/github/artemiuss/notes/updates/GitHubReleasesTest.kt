@@ -49,7 +49,7 @@ class GitHubReleasesTest {
         val found = check() as Check.Newer
         assertEquals("0.4.0", found.release.version)
         assertEquals("https://github.com/artemiuss/notes-android/releases/tag/v0.4.0", found.release.page)
-        for ((tag, installed) in listOf("v0.10.0" to "0.9.1", "0.4.0" to "0.4.0-rc.1", "v1.0" to "0.99.99")) {
+        for ((tag, installed) in listOf("v0.10.0" to "0.9.1", "v0.4.0" to "0.4.0-rc.1", "v1.0" to "0.99.99")) {
             answer(release(tag))
             assertEquals(newer(tag), check(installed))
         }

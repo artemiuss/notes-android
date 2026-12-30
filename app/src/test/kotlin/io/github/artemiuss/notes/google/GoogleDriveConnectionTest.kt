@@ -444,6 +444,16 @@ class GoogleDriveConnectionTest {
         assertNull(app.attempts.read(TWO, "root"))
     }
 
+    @Test
+    fun `a folder that was moved away is not taken for a new one here`() = test { app ->
+        app.signInAs(ONE)
+        folders.add("a", "Archive", "my-drive")
+        assertEquals(created("new-1", "Notes"), app.connection.createFolder(null, "Notes"))
+        folders.all["new-1"] = folders.all.getValue("new-1").copy(parents = setOf("a"))   // moved in Drive
+        val answers = List(2) { app.connection.createFolder(null, "Notes") }
+        assertEquals(listOf("Archive", "Notes"), folders.names(), "$answers")
+    }
+
     // --- sign-out ------------------------------------------------------------------------------------------------
 
     @Test

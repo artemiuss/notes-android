@@ -852,6 +852,76 @@ class EditorSessionTest {
     }
 
     @Test
+    fun `a tick survives when changes in several places are discarded`() = test { env ->
+        val note = env.create("- [ ] milk\n- [ ] eggs\n- [ ] tea\n- [ ] eggs")
+        val screen = open(env, note.id)
+        screen.session.asks = true
+        screen.type("Shop\n", at = 0)
+        screen.type("\n- [ ] new")
+        assertTrue(screen.session.save())
+        for (entry in listOf("tea", "eggs", "new")) assertEquals(Ticked.DONE, env.tick(note, screen.text, entry))
+        assertEquals("Shop\n- [ ] milk\n- [x] eggs\n- [x] tea\n- [ ] eggs\n- [x] new", env.text(note.id))
+        assertNotNull(screen.session.discard())
+        assertEquals("- [ ] milk\n- [x] eggs\n- [x] tea\n- [ ] eggs", env.text(note.id))
+    }
+
+    @Test
+    fun `a changed entry gets its text from before without the tick`() = test { env ->
+        val note = env.create("- [ ] milk\n- [ ] eggs")
+        val screen = open(env, note.id)
+        screen.session.asks = true
+        screen.type(" 2 l", at = 10)
+        assertTrue(screen.session.save())
+        assertEquals(Ticked.DONE, env.tick(note, screen.text, "milk"))
+        assertNotNull(screen.session.discard())
+        assertEquals("- [ ] milk\n- [ ] eggs", env.text(note.id))
+    }
+
+    @Test
+    fun `a tap while the editor moves to a conflict copy never says that it worked`() {
+        var moved = 0
+        for (seed in 0 until 100) test(Random(seed)) { env ->
+            val seen = "- [ ] a\n- [ ] b"
+            val note = env.create(seen)
+            val screen = open(env, note.id)
+            advanceTimeBy(2_000)
+            screen.type(" mine")
+            env.download(note.id, "$seen\n- [ ] theirs")
+            screen.session.saveSoon()
+            advanceTimeBy(Random(seed).nextLong(0, 400))
+            val answer = env.tick(note, seen, "a")
+            if (answer == Ticked.CHANGED) moved++
+            assertEquals(answer == Ticked.DONE, env.text(note.id).startsWith("- [x] a"), "seed $seed: $answer")
+        }
+        assertTrue(moved > 0)
+    }
+
+    @Test
+    fun `a tick that failed does not come back after an undo`() {
+        var undone = 0
+        for (seed in 0 until 30) test(Random(seed)) { env ->
+            val note = env.create("- [ ] a")
+            val screen = open(env, note.id)
+            screen.session.asks = true
+            advanceTimeBy(2_000)
+            env.storage.diskFull = true
+            val tap = async { env.editors.tick(note.id, note.text, 3) }
+            while (screen.text != "- [x] a" && !tap.isCompleted) advanceTimeBy(1)
+            if (screen.text == "- [x] a") {
+                val undo = assertNotNull(screen.session.history.undo(screen.text))
+                screen.replace(undo.start, undo.end, undo.text)
+                undone++
+            }
+            assertEquals(Ticked.FAILED, tap.await())
+            env.storage.diskFull = false
+            advanceTimeBy(120_000)
+            assertFalse(screen.session.state.value.run { unsaved || saveFailed || changed }, "seed $seed")
+            assertEquals("- [ ] a", env.text(note.id))
+        }
+        assertTrue(undone > 0)
+    }
+
+    @Test
     fun `with a full disk nothing changes, now or later`() = test { env ->
         val note = env.create("- [ ] a")
         env.storage.put(textHash("- [ ] a".encodeToByteArray()), "- [ ] a".encodeToByteArray())

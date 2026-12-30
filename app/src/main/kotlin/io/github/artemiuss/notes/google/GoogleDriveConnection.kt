@@ -170,18 +170,19 @@ class GoogleDriveConnection(
 
         // A list may be a little behind. If the last folder is known to exist, another name means another folder.
         var id = last?.takeIf { !it.done || it.name == name }?.id
+        // The answers have the ID of My Drive as the parent, not "root". A real ID is also what realDriveCheck tests.
+        val realParentId = if (parentId == MY_DRIVE) myDriveId() else parentId
         repeat(2) {
             val current = FolderAttempt(account, parentId, id ?: folders.newId(), name)
             attempts.write(current)
-            // The answer has the ID of My Drive as the parent, not "root". A real ID is also what realDriveCheck tests.
-            val created = folders.create(if (parentId == MY_DRIVE) myDriveId() else parentId, current.id, name)
-            val folder = created ?: folders.get(current.id)?.takeIf { !it.trashed }
+            val created = folders.create(realParentId, current.id, name)
+            val folder = created ?: folders.get(current.id)?.takeIf { !it.trashed && realParentId in it.parents }
             if (folder != null) {
                 val answer = if (created != null) NewFolder.Created(folder.toFolder()) else answer(folder, name)
                 if (answer is NewFolder.Created) attempts.write(current.copy(done = true)) else attempts.remove(current)
                 return answer
             }
-            id = null   // the user has deleted the folder in the meantime
+            id = null   // the user has deleted or moved the folder in the meantime
         }
         throw DriveException("Drive did not create the folder")
     }

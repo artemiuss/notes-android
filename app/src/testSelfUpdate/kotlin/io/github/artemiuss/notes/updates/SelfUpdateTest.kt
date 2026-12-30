@@ -60,6 +60,11 @@ class FakePhone : UpdatePhone {
         abandoned += session
     }
 
+    /** Those that Android goes on with, whatever the app says. */
+    val open = mutableSetOf<Int>()
+
+    override fun isOpen(session: Int) = session in open
+
     override fun abandonOld() = Unit
 }
 
@@ -274,7 +279,7 @@ class SelfUpdateTest : RealAppTest() {
         update.cancel()
         waitUntil { phone.abandoned == listOf(1) }
         update.answered(1, Problem.DECLINED, null)
-        assertEquals(State.Idle, update.state.value)
+        update.waitFor(State.Idle)
 
         val restarted = process()
         restarted.answered(1, null, question)
@@ -316,5 +321,59 @@ class SelfUpdateTest : RealAppTest() {
         waitUntil { isShown("typed just now") }
         assertEquals(listOf("typed just now"), texts())
         close(again)
+    }
+
+    /** Up to Android 11, abandonSession does nothing after the user has agreed. Newer ones do not promise more. */
+    @Test
+    fun `nobody can type while Android may still end the app`() {
+        val update = process()
+        update.start()
+        update.waitFor(State.Ready(newRelease()))
+        update.install()
+        waitUntil { phone.committed == listOf(1) }
+        update.answered(1, null, Intent("confirm"))
+        update.confirmationShown()
+        phone.open += 1
+        update.cancel()   // "Cancel" or Back, after "Install" in the question of Android
+        waitUntil { phone.abandoned == listOf(1) }
+        repeat(5) { pause(300); update.cancel(); assertEquals(State.Stopping, update.state.value) }
+        update.answered(1, Problem.REFUSED, null)
+        phone.open -= 1
+        waitUntil { pause(300); update.state.value == State.Idle }
+        assertEquals(listOf(1), phone.abandoned)
+    }
+
+    /** The download deletes its file when it ends with an exception, and the end of a cancelled one gives up its session. */
+    @Test
+    fun `a download that was cancelled long ago does not touch the next one`() {
+        val gate = CountDownLatch(1)
+        val update = SelfUpdate(
+            phone, { check }, { _, file, onProgress ->
+                if (++downloads == 1) try {
+                    check(gate.await(20, TimeUnit.SECONDS))   // a read that waits for the network
+                    onProgress(1)
+                } finally {
+                    file.delete()
+                }
+                file.writeText(APK_BYTES)
+                Download.DONE
+            }, directory, { true }, store, scope, now = { now },
+        )
+        update.start()
+        waitUntil { downloads == 1 }
+        repeat(2) {
+            update.cancel()
+            assertEquals(State.Idle, update.state.value)
+            update.start()
+        }
+        pause(300)
+        assertEquals(State.Asking, update.state.value)
+        assertEquals(1, downloads)
+        gate.countDown()
+        update.waitFor(State.Ready(newRelease()))
+        assertTrue(directory.resolve("update.apk").exists())
+        update.install()
+        waitUntil { phone.committed == listOf(1) }
+        assertEquals(emptyList(), phone.abandoned)
     }
 }

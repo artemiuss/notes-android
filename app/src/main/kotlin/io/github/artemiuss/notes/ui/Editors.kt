@@ -120,7 +120,7 @@ class Editors(
         entry.screens++
         try {
             entry.session.refresh()
-            entry.session.tick(text, at)
+            entry.session.tick(noteId, text, at)
         } finally {
             close(entry.session)
         }
