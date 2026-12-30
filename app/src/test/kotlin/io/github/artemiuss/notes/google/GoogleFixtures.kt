@@ -131,7 +131,7 @@ class FakeEnvironment : Environment {
 
 /** Answers only [get], from [files]. */
 class FakeDrive : Drive {
-    val files = HashMap<String, RemoteFile>()
+    val files = listOf("folder-1", "folder-2").associateWithTo(HashMap()) { RemoteFile(it, "notes", null, null, emptySet()) }
     var offline = false
 
     override fun get(fileId: String): RemoteFile? {
