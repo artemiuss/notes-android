@@ -9,6 +9,7 @@ import io.github.artemiuss.notes.sync.Event
 import io.github.artemiuss.notes.sync.Mark
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Saved
+import io.github.artemiuss.notes.updates.Release
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -49,6 +50,9 @@ class AppModel(
     val notes: StateFlow<List<Note>?> = services.feed.notes.reported().keep()
     val saved: StateFlow<List<Saved>?> = services.feed.saved.reported().keep()
     val events: StateFlow<List<Event>?> = services.feed.events.reported().keep()
+
+    /** A new version of the app that the daily check has found. */
+    val update: StateFlow<Release?> = services.updates.notice.keep()
 
     private val mutableUnreadable = MutableStateFlow(false)
 
@@ -158,6 +162,10 @@ class AppModel(
         val copy = services.notes.create(name, TextFormat.toUtf8(services.notes.bytes(note.text)))
         services.sync.noteChanged()
         withContext(Dispatchers.Main) { open(copy) }
+    }
+
+    fun updateSeen(release: Release) {
+        services.appScope.launch { services.updates.seen(release) }
     }
 
     fun markSeen(noteId: String) = change { services.notes.markSeen(noteId) }

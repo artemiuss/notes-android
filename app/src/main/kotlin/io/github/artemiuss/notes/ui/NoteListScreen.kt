@@ -77,6 +77,7 @@ import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.SyncResult
 import io.github.artemiuss.notes.ui.AppModel.Companion.removalsAsked
+import io.github.artemiuss.notes.updates.Release
 import java.text.Collator
 import java.util.Locale
 import kotlinx.coroutines.delay
@@ -99,6 +100,7 @@ internal fun NoteListScreen(
     val notes by model.notes.collectAsStateWithLifecycle()
     val connection by model.services.connection.state.collectAsStateWithLifecycle()
     val sync by model.services.sync.status.collectAsStateWithLifecycle()
+    val update by model.update.collectAsStateWithLifecycle()
     val stranded by model.editors.stranded.collectAsStateWithLifecycle()
     var searching by rememberSaveable { mutableStateOf(false) }
     val query = rememberTextFieldState()
@@ -147,9 +149,10 @@ internal fun NoteListScreen(
                     unsaved = stranded.firstOrNull(),
                     removals = notes.orEmpty().removalsAsked().size,
                     signInNeeded = (sync.lastResult as? SyncResult.Stopped)?.reason == SyncResult.Reason.SIGN_IN_NEEDED,
+                    update = update?.takeIf { settings.dailyCheck },
                     signedIn = connection.account != null,
                     hasFolder = connection.folder != null,
-                    onUnsaved, onSync, onConnect,
+                    onUnsaved, onSync, model, onConnect,
                 )
                 SortBar(settings, model::changeSettings) {
                     val last = sync.lastRunAt
@@ -291,10 +294,12 @@ private fun ListBanner(
     unsaved: EditorSession?,
     removals: Int,
     signInNeeded: Boolean,
+    update: Release?,
     signedIn: Boolean,
     hasFolder: Boolean,
     onUnsaved: (EditorSession) -> Unit,
     onSync: () -> Unit,
+    model: AppModel,
     onConnect: (onlySignIn: Boolean) -> Unit,
 ) = when {
     unsaved != null -> Banner(
@@ -307,6 +312,8 @@ private fun ListBanner(
     signInNeeded -> Banner(R.drawable.ic_warning, stringResource(R.string.banner_sign_in)) {
         BannerButton(R.string.sign_in) { onConnect(true) }
     }
+    // Goes away for good after a tap, while the next ones stay for as long as somebody uses the app without Drive.
+    update != null -> UpdateBanner(model, update)
     !signedIn -> Banner(R.drawable.ic_phone, stringResource(R.string.banner_not_connected)) {
         BannerButton(R.string.connect) { onConnect(false) }
     }

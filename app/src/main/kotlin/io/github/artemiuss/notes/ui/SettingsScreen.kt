@@ -125,6 +125,7 @@ internal fun SettingsScreen(
 
         SectionTitle(R.string.about, section)
         AboutApp(model)
+        UpdateSettings(model, settings)
         ActionRow(stringResource(R.string.licenses), stringResource(R.string.licenses_explanation), onLicenses)
     }
 }

@@ -8,6 +8,8 @@ import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Notes
 import io.github.artemiuss.notes.sync.Saved
 import io.github.artemiuss.notes.sync.SyncResult
+import io.github.artemiuss.notes.updates.UpdateInstaller
+import io.github.artemiuss.notes.updates.Updates
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,6 +21,10 @@ interface AppServices {
     val feed: NotesFeed
     val connection: DriveConnection
     val sync: SyncControl
+    val updates: Updates
+
+    /** Null in a build that cannot update itself. */
+    val installer: UpdateInstaller?
 
     /** Outlives the screens. Saving a note runs here, so that leaving the editor cannot cancel it. */
     val appScope: CoroutineScope
@@ -48,6 +54,19 @@ data class ConnectionState(
     val folder: DriveFolder?,
 )
 
+/** The answer to the wish for a new folder. */
+sealed interface NewFolder {
+    val folder: DriveFolder
+
+    data class Created(override val folder: DriveFolder) : NewFolder
+
+    /**
+     * Nothing was created. There is a folder with this name already, or an earlier attempt without an answer made one
+     * under another name.
+     */
+    data class Exists(override val folder: DriveFolder) : NewFolder
+}
+
 /** The Google account and the folder. Methods throw DriveException if Drive cannot be reached or refuses. */
 interface DriveConnection {
     val state: StateFlow<ConnectionState>
@@ -60,6 +79,12 @@ interface DriveConnection {
 
     /** The subfolders of a folder, sorted by name. Null means the root of My Drive. */
     suspend fun folders(parentId: String?): List<DriveFolder>
+
+    /**
+     * Creates a folder in another one, or in My Drive itself for null. After an exception, the folder may exist or not.
+     * The same call again then finds or creates it, but never makes a second one, also after a restart of the app.
+     */
+    suspend fun createFolder(parentId: String?, name: String): NewFolder
 
     /** Looks up what [changeFolder] would do with the notes that belong to the current folder. */
     suspend fun planFolderChange(): FolderChange

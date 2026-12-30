@@ -11,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ActivityScenario
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
@@ -27,6 +28,8 @@ import io.github.artemiuss.notes.ui.Samples.fill
 import io.github.artemiuss.notes.ui.Samples.note
 import io.github.artemiuss.notes.ui.Samples.removals
 import io.github.artemiuss.notes.ui.Samples.saved
+import io.github.artemiuss.notes.updates.Check
+import io.github.artemiuss.notes.updates.Release
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Test
@@ -242,6 +245,53 @@ class ScreenshotTest(private val language: String, private val dark: Boolean, pr
         waitFor(text(R.string.skip_check))
         node(text(R.string.skip_check)).performScrollTo()
         shoot("change-folder-sign-in")
+    }
+
+    @Test
+    fun newFolder() {
+        val name = resources.getString(R.string.create_folder_name)
+        services.connected()
+        services.connection.folders = mapOf(null to listOf(DriveFolder("a", "Documents"), DriveFolder("b", name)))
+        start()
+        tapIcon(R.string.more_options)
+        tap(R.string.settings)
+        tap(R.string.folder)
+        waitFor("Documents")
+        tap(R.string.create_folder)
+        shoot("new-folder")
+        tap(R.string.create)
+        waitFor(text(R.string.create_folder_exists, name))
+        shoot("new-folder-exists")
+        services.connection.createFailure = DriveException("offline")
+        compose.onNode(hasSetTextAction()).performTextReplacement("Mine")
+        tap(R.string.create)
+        waitFor(text(R.string.create_folder_failed))
+        shoot("new-folder-failed")
+        services.connection.createFailure = null
+        tap(R.string.create)
+        waitFor(text(R.string.no_subfolders))
+        shoot("new-folder-open")
+    }
+
+    @Test
+    fun updates() {
+        services.fill()
+        services.connected()
+        services.latest = Check.Newer(Release.of("v0.4.0")!!)
+        runBlocking { settings.update { it.copy(dailyCheck = true) } }
+        start()
+        waitFor("Serves 4")
+        services.updates.appOpened()
+        waitFor(text(R.string.updates_open))
+        shoot("list-update")
+        tapIcon(R.string.more_options)
+        tap(R.string.settings)
+        node(text(R.string.licenses)).performScrollTo()
+        shoot("settings-updates")
+        tap(R.string.updates_check)
+        waitFor(text(R.string.updates_open))
+        node(text(R.string.licenses)).performScrollTo()
+        shoot("settings-updates-found")
     }
 
     @Test

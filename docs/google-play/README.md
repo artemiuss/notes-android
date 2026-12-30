@@ -35,7 +35,7 @@ The Personal project of the owner's build cannot be converted. The APK on GitHub
 
 The form and a link to a privacy policy are required for every app, also for one that collects nothing ([help](https://support.google.com/googleplay/android-developer/answer/10787469)). For Google, "collect" means sending data off the device. The app sends the notes to the user's own Google Drive and nowhere else. Whether that has to be declared as collection of user files is **not settled** and has to be checked against the wording in the Play Console before the form is filled in.
 
-Facts for the answers: no server of our own, no analytics, no advertising, no crash reporting. Requests go to Google only, over HTTPS. The notes and the e-mail address of the account are stored on the phone. Notes can be deleted in the app, in Drive, and by uninstalling it.
+Facts for the answers: no server of our own, no analytics, no advertising, no crash reporting. Requests go to Google over HTTPS and, only if the user checks for a new version or updates the app, to GitHub, without any data about the user. **A version for Google Play must be built with `-Pnotes.noSelfUpdate`,** because Google Play forbids apps that update themselves. This leaves out the look at GitHub, the update and its two permissions. The notes and the e-mail address of the account are stored on the phone. Notes can be deleted in the app, in Drive, and by uninstalling it.
 
 ## Recommended order
 

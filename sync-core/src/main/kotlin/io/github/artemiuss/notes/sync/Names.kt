@@ -19,6 +19,18 @@ internal fun cleanName(entered: String, extension: String = ".md"): String {
     return stem.trim().trimEnd('.').ifEmpty { "Untitled" } + own.ifEmpty { extension.ifEmpty { ".md" } }
 }
 
+/**
+ * A name entered for a folder, made valid on Windows as well, because Google Drive puts the folder there too. Empty if
+ * nothing is left of it.
+ */
+public fun cleanFolderName(entered: String): String {
+    val name = entered.replace(FORBIDDEN, "-").trim()
+    val end = if (name.length > MAX_FOLDER_NAME && name[MAX_FOLDER_NAME - 1].isHighSurrogate()) MAX_FOLDER_NAME - 1 else MAX_FOLDER_NAME
+    return name.take(end).trimEnd { it == '.' || it.isWhitespace() }
+}
+
+private const val MAX_FOLDER_NAME = 100
+
 /** `Name (conflict, Pixel 8, 2026-12-29 14-03).md` */
 internal fun nameWith(name: String, vararg details: String): String {
     val (stem, extension) = splitName(name).let { it.first to it.second.ifEmpty { ".md" } }

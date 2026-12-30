@@ -17,6 +17,7 @@ dependencyResolutionManagement {
 rootProject.name = "notes-android"
 include(":sync-core")
 include(":drive")
+include(":updates")
 include(":app")
 
 // A home screen for the tests on an emulator. Not a part of the app.

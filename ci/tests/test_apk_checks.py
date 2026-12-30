@@ -25,12 +25,13 @@ def element(depth, tag, /, **attributes):
     return "\n".join(lines)
 
 
-def manifest(app=APP, application=(), permissions=(), components=()):
+def manifest(app=APP, application=(), permissions=(), components=(), updates=True):
+    known = check_apk.PERMISSIONS | (check_apk.UPDATE_PERMISSIONS if updates else set())
     parts = [
         "N: android=http://schemas.android.com/apk/res/android (line=2)",
         f'  E: manifest (line=2)\n    A: package="{app}" (Raw: "{app}")',
         element(2, "uses-sdk", minSdkVersion="26"),
-        *(element(2, "uses-permission", name=name.format(app=app)) for name in [*check_apk.PERMISSIONS, *permissions]),
+        *(element(2, "uses-permission", name=name.format(app=app)) for name in [*known, *permissions]),
         element(2, "application", allowBackup="false", **dict(application)),
         element(3, "activity", name=f"{check_apk.CODE}.MainActivity", exported="true"),
         element(4, "meta-data", name="android.app.shortcuts", resource="@0x7f140002"),
@@ -64,11 +65,16 @@ class CheckApkTest(unittest.TestCase):
     def test_as_expected(self):
         self.assertEqual([], self.problems())
         personal = check_apk.APP_IDS["personal"]
-        self.assertEqual([], self.problems("personal", personal, app=personal))
+        self.assertEqual([], self.problems("personal", personal, app=personal, updates=False))
 
     def test_the_shortcut_of_0_3_2(self):
         problem, = self.problems(package="@0x7f110024")
         self.assertIn("A launcher cannot start the shortcut new_note", problem)
+
+    def test_only_the_public_version_can_update_itself(self):
+        personal = check_apk.APP_IDS["personal"]
+        self.assertEqual([f"New permission: {name}" for name in sorted(check_apk.UPDATE_PERMISSIONS)], self.problems("personal", personal, app=personal))
+        self.assertEqual([f"Missing permission: {name}" for name in sorted(check_apk.UPDATE_PERMISSIONS)], self.problems(updates=False))
 
     def test_the_wrong_build(self):
         self.assertIn("App ID: expected io.github.artemiuss.notes, but it is io.github.artemiuss.mdnotes", self.problems("personal"))
@@ -80,7 +86,7 @@ class CheckApkTest(unittest.TestCase):
         self.assertEqual(["Newly exported, so other apps can start it: x.Open"], self.problems(components=[opened]))
         forgotten = element(3, "receiver", name="x.Old") + "\n" + element(4, "intent-filter")
         self.assertEqual(["Newly exported, so other apps can start it: x.Old"], self.problems(components=[forgotten]))
-        self.assertEqual(1, len(self.problems(size=8_000_000)))
+        self.assertEqual(1, len(self.problems(size=9_000_000)))
 
     def test_the_newest_tools_are_used(self):
         with tempfile.TemporaryDirectory() as sdk, mock.patch.dict("os.environ", ANDROID_HOME=sdk):

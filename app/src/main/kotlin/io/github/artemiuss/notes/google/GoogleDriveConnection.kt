@@ -5,7 +5,10 @@ import android.content.IntentSender
 import io.github.artemiuss.notes.ConnectionState
 import io.github.artemiuss.notes.DriveConnection
 import io.github.artemiuss.notes.DriveFolder
+import io.github.artemiuss.notes.NewFolder
 import io.github.artemiuss.notes.background.SyncController
+import io.github.artemiuss.notes.drive.GoogleDrive
+import io.github.artemiuss.notes.drive.MY_DRIVE
 import io.github.artemiuss.notes.sync.Database
 import io.github.artemiuss.notes.sync.DriveException
 import io.github.artemiuss.notes.sync.FolderChange
@@ -13,6 +16,7 @@ import io.github.artemiuss.notes.sync.RemoteFile
 import io.github.artemiuss.notes.sync.SyncEngine
 import java.io.IOException
 import java.text.Collator
+import java.text.Normalizer
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -30,6 +34,27 @@ interface FolderNames {
     fun setName(folderId: String, name: String)
 }
 
+/** The folders in Drive to choose from. The methods block and are described in [GoogleDrive]. */
+interface DriveFolders {
+    fun folders(parentId: String): List<RemoteFile>
+
+    fun get(id: String): RemoteFile?
+
+    fun newId(): String
+
+    fun create(parentId: String, id: String, name: String): RemoteFile?
+}
+
+class GoogleDriveFolders(private val drive: GoogleDrive) : DriveFolders {
+    override fun folders(parentId: String) = drive.folders(parentId)
+
+    override fun get(id: String) = drive.get(id)
+
+    override fun newId() = drive.newFileId()
+
+    override fun create(parentId: String, id: String, name: String) = drive.createFolder(parentId, id, name)
+}
+
 /**
  * The cause of the [DriveException] from a sign-in with another account while a folder of the first one is linked.
  * To change the account, the user has to sign out first, because that decides what happens to the notes.
@@ -38,13 +63,13 @@ class OtherAccountException : Exception("Another account was chosen")
 
 /**
  * @param emailOf the address of the account that a new token belongs to
- * @param subfolders the subfolders of a folder, or of the root of My Drive for null
  */
 class GoogleDriveConnection(
     private val authorization: GoogleAuthorization,
     private val account: SavedAccount,
     private val emailOf: (token: String) -> String,
-    private val subfolders: (parentId: String?) -> List<RemoteFile>,
+    private val folders: DriveFolders,
+    private val attempts: SavedFolderAttempts,
     private val engine: SyncEngine,
     private val database: Database,
     private val folderNames: FolderNames,
@@ -55,6 +80,9 @@ class GoogleDriveConnection(
     override val state: StateFlow<ConnectionState> = mutableState.asStateFlow()
 
     private val oneAtATime = Mutex()
+
+    /** Not [oneAtATime]: a new folder has nothing to do with the state, and Drive may take minutes to answer. */
+    private val oneFolderAtATime = Mutex()
 
     /** Reads the saved state. Until then, [state] looks like the one before the first sign-in. */
     suspend fun load() = exclusive { }
@@ -111,7 +139,63 @@ class GoogleDriveConnection(
 
     override suspend fun folders(parentId: String?): List<DriveFolder> = withContext(io) {
         val order = Collator.getInstance()
-        subfolders(parentId).map { DriveFolder(it.id, it.name) }.sortedWith { a, b -> order.compare(a.name, b.name) }
+        folders.folders(parentId ?: MY_DRIVE).map { it.toFolder() }.sortedWith { a, b -> order.compare(a.name, b.name) }
+    }
+
+    private fun RemoteFile.toFolder() = DriveFolder(id, name)
+
+    /** Cannot be cancelled either, so that a second tap after leaving the screen waits for the answer to the first. */
+    override suspend fun createFolder(parentId: String?, name: String): NewFolder = oneFolderAtATime.withLock {
+        withContext(NonCancellable + io) {
+            try {
+                findOrCreate(parentId ?: MY_DRIVE, name)
+            } catch (e: IOException) {
+                throw DriveException("Failed: ${e.javaClass.simpleName}", cause = e)
+            }
+        }
+    }
+
+    private suspend fun findOrCreate(parentId: String, name: String): NewFolder {
+        val account = account.read() ?: throw DriveException("Sign-in is needed", signInNeeded = true)
+        val present = folders.folders(parentId)
+        var last = attempts.read(account, parentId)
+        val arrived = present.find { it.id == last?.id }
+        if (last != null && arrived != null) {
+            attempts.remove(last)
+            if (!last.done) return answer(arrived, name)
+            last = null
+        }
+        // Drive would allow a second folder with the same name.
+        present.find { isSameName(it.name, name) }?.let { return NewFolder.Exists(it.toFolder()) }
+
+        // A list may be a little behind. If the last folder is known to exist, another name means another folder.
+        var id = last?.takeIf { !it.done || it.name == name }?.id
+        repeat(2) {
+            val current = FolderAttempt(account, parentId, id ?: folders.newId(), name)
+            attempts.write(current)
+            // The answer has the ID of My Drive as the parent, not "root". A real ID is also what realDriveCheck tests.
+            val created = folders.create(if (parentId == MY_DRIVE) myDriveId() else parentId, current.id, name)
+            val folder = created ?: folders.get(current.id)?.takeIf { !it.trashed }
+            if (folder != null) {
+                val answer = if (created != null) NewFolder.Created(folder.toFolder()) else answer(folder, name)
+                if (answer is NewFolder.Created) attempts.write(current.copy(done = true)) else attempts.remove(current)
+                return answer
+            }
+            id = null   // the user has deleted the folder in the meantime
+        }
+        throw DriveException("Drive did not create the folder")
+    }
+
+    /** For a folder made by an earlier attempt. The user may have asked for another name since then. */
+    private fun answer(folder: RemoteFile, name: String): NewFolder =
+        if (folder.name == name) NewFolder.Created(folder.toFolder()) else NewFolder.Exists(folder.toFolder())
+
+    private fun myDriveId() = folders.get(MY_DRIVE)?.id ?: throw DriveException("My Drive was not found")
+
+    /** Upper and lower case are the same name, as on Windows. Some systems store й as two characters. */
+    private fun isSameName(a: String, b: String): Boolean {
+        fun normal(name: String) = Normalizer.normalize(name.trim(), Normalizer.Form.NFC)
+        return normal(a).equals(normal(b), ignoreCase = true)
     }
 
     override suspend fun planFolderChange(): FolderChange = exclusive {
@@ -137,6 +221,7 @@ class GoogleDriveConnection(
     override suspend fun signOut(plan: FolderChange, keepOthers: Boolean, skipCheck: Boolean) = exclusive {
         changeFolder(plan, null, keepOthers, skipCheck)
         account.write(null)
+        attempts.clear()
     }
 
     private suspend fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean, skipCheck: Boolean) =

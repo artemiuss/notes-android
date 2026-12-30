@@ -33,8 +33,10 @@ class ResourcesTest {
     val folder = TemporaryFolder()
 
     /** Name to all its texts: one for a string, several for a plural. */
-    private fun read(directory: String): Map<String, List<String>> {
-        val file = File("src/main/res/$directory/strings.xml")
+    private fun read(directory: String): Map<String, List<String>> =
+        read(File("src/main/res/$directory/strings.xml")) + read(File("src/selfUpdate/res/$directory/strings.xml"))
+
+    private fun read(file: File): Map<String, List<String>> {
         val root = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).documentElement
         val children = root.childNodes
         return (0 until children.length).mapNotNull { children.item(it) as? Element }.associate { element ->
@@ -113,9 +115,10 @@ class ResourcesTest {
         val file = folder.root.resolve("settings.preferences_pb")
         val store = SettingsStore(PreferenceDataStoreFactory.create(scope = backgroundScope) { file })
         assertEquals(Settings(), store.settings.first())
+        assertFalse(Settings().dailyCheck, "the app promises to talk to Google only")
         val changed = Settings(Theme.DARK, 18, NoteTypeface.JETBRAINS_MONO, wrapLines = false, lineNumbers = false, currentLine = false, highlight = false, LineSpacing.WIDE,
             autoIndent = false, autoCapitals = true, suggestions = true, symbolRow = false, links = false, previews = false, sizes = false, separators = true, NoteTypeface.PT_SERIF, ListDensity.COMPACT, SortBy.NAME,
-            ascending = true, confirmChanges = false)
+            ascending = true, confirmChanges = false, dailyCheck = true)
         store.update { changed }
         assertEquals(changed, store.settings.first())
         store.update { it.copy(fontSize = 99) }

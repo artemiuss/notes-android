@@ -33,6 +33,7 @@ import androidx.navigation.toRoute
 import io.github.artemiuss.notes.AppServices
 import io.github.artemiuss.notes.DriveFolder
 import io.github.artemiuss.notes.R
+import io.github.artemiuss.notes.updates.UpdateDialog
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -99,6 +100,7 @@ fun NotesApp(services: AppServices, settings: SettingsStore, lock: AppLock, scre
                 else if (unreadable && notes == null) CenteredHint(stringResource(R.string.database_unreadable))
                 else states.SaveableStateProvider("screens") {
                     Screens(model, loaded, navigation) { model.turnLock(it, lock, screenLock) }
+                    UpdateDialog(model)
                 }
             }
         }

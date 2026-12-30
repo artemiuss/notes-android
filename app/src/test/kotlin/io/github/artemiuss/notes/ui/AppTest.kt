@@ -23,6 +23,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.core.app.ActivityScenario
 import io.github.artemiuss.notes.R
+import io.github.artemiuss.notes.updates.UpdateSource
 import java.time.Duration
 import java.util.TimeZone
 import kotlinx.coroutines.CoroutineScope
@@ -49,7 +50,9 @@ abstract class AppTest {
     val folder = TemporaryFolder()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val services = FakeServices(scope, Samples.NOW)
+
+    protected open val source = UpdateSource.GITHUB
+    val services by lazy { FakeServices(scope, Samples.NOW, source = source) }
     val settings by lazy {
         SettingsStore(PreferenceDataStoreFactory.create(scope = scope) { folder.root.resolve("settings.preferences_pb") })
     }

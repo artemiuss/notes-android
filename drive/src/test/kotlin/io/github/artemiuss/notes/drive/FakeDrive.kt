@@ -28,6 +28,9 @@ class FakeDrive : Dispatcher() {
     val changes = ArrayList<Pair<String, String>>()
     private var count = 0
 
+    /** Like the real Drive, it answers with this ID, also to requests that call it `root`. */
+    val myDrive = add("My Drive", null, "application/vnd.google-apps.folder", id = "my-drive")
+
     @Synchronized
     fun add(name: String, parent: String?, type: String, bytes: ByteArray? = null, id: String = next("file")): File =
         File(id, name, parent, type).also { file ->
@@ -53,7 +56,7 @@ class FakeDrive : Dispatcher() {
         val upload = path.startsWith("/upload")
         val segments = path.substringAfter("/drive/v3/files").split("/").drop(1)
         if (segments.isEmpty()) return (if (request.method == "GET") list(request) else create(request, upload)).bytes()
-        val file = files[segments[0]] ?: throw Refused(404, "notFound")
+        val file = files[realId(segments[0])] ?: throw Refused(404, "notFound")
         val media = request.url.queryParameter("alt") == "media"
         return when {
             request.method == "PATCH" -> {
@@ -76,11 +79,11 @@ class FakeDrive : Dispatcher() {
     }
 
     private fun list(request: RecordedRequest): JsonObject {
-        val query = request.url.queryParameter("q")!!
+        val query = request.url.queryParameter("q")!!.replace("'root' in", "'${myDrive.id}' in")
         val found = files.values.filter {
             val matches = "'${it.parent}' in parents" in query ||
                 "name = '${it.name}' and mimeType = '${it.type}'" in query
-            matches && !isTrashed(it)
+            matches && !isTrashed(it) && ("mimeType = " !in query || "mimeType = '${it.type}'" in query)
         }
         return page("files", request, found.map(::json))
     }
@@ -97,7 +100,7 @@ class FakeDrive : Dispatcher() {
         val metadata = parseJson((if (upload) body.split("\r\n")[3] else body).toByteArray())!!
         val id = metadata.text("id") ?: next("folder")
         if (id in files) throw Refused(409, "fileIdInUse")
-        val parent = metadata.array("parents").single().asString()
+        val parent = realId(metadata.array("parents").single().asString())
         val media = if (upload) body.split("\r\n\r\n", limit = 3)[2].substringBeforeLast("\r\n--") else null
         changes += "POST" to parent
         return json(add(metadata.string("name"), parent, metadata.string("mimeType"), media?.toByteArray(), id))
@@ -115,6 +118,8 @@ class FakeDrive : Dispatcher() {
         }
         return json(file)
     }
+
+    private fun realId(id: String) = if (id == "root") myDrive.id else id
 
     private fun isTrashed(file: File): Boolean = file.trashed || files[file.parent]?.let(::isTrashed) == true
 

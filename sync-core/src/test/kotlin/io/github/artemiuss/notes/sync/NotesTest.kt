@@ -311,6 +311,17 @@ class NotesTest {
     }
 
     @Test
+    fun `the name of a folder is valid on Windows too, or empty`() {
+        assertEquals("Notes", cleanFolderName("  Notes. "))
+        assertEquals("Заметки 🙂", cleanFolderName("Заметки 🙂"))
+        assertEquals("a-b-c", cleanFolderName("a/b\\c"))
+        assertEquals("Notes.md", cleanFolderName("Notes.md"))
+        for (empty in listOf("", "   ", ".", "..", " . . ")) assertEquals("", cleanFolderName(empty), "'$empty'")
+        assertEquals("x".repeat(100), cleanFolderName("x".repeat(5_000)))
+        assertEquals("x".repeat(99), cleanFolderName("x".repeat(99) + "🙂"), "half a character")
+    }
+
+    @Test
     fun `a taken name gets the first free number before the extension`() {
         assertEquals("A.md", uniqueName("A.md", listOf("B.md", "A.txt")))
         assertEquals("A (2).md", uniqueName("A.md", listOf("a.MD")))

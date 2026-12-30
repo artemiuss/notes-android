@@ -132,6 +132,18 @@ class GoogleDriveTest : ServerTest() {
     }
 
     @Test
+    fun `createFolder sends the ID, the exact name and the parent`() {
+        answer(fileJson("new-1", name = "Заметки", md5 = null))
+        val odd = "a\\b/\"c\" 🙂"
+        assertEquals("Заметки", drive.createFolder("folder-1", "new-1", odd)!!.name)
+        val request = request()
+        request.assertIs("POST", "/drive/v3/files", "fields" to FIELDS)
+        assertEquals("application/json; charset=UTF-8", request.headers["Content-Type"])
+        val expected = """{"id":"new-1","name":"a\\b/\"c\" 🙂","mimeType":"application/vnd.google-apps.folder","parents":["folder-1"]}"""
+        assertEquals(Json.parseToJsonElement(expected), Json.parseToJsonElement(request.body!!.utf8()))
+    }
+
+    @Test
     fun `accountEmail asks only for the address`() {
         answer("""{"user":{"emailAddress":"someone@example.com"}}""")
         assertEquals("someone@example.com", drive.accountEmail())

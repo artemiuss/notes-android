@@ -129,6 +129,65 @@ class FakeEnvironment : Environment {
     override fun timeForName() = "2026-12-29 14-03"
 }
 
+/** Folders in Drive. Like the real one, it answers with the ID of My Drive also to requests that call it `root`. */
+class FakeFolders : DriveFolders {
+    val all = LinkedHashMap<String, RemoteFile>()
+    var offline = false
+
+    /** The next creation is carried out, but its answer is lost. */
+    var loseAnswer = false
+
+    /** New folders are not in the lists yet. */
+    var listsAreBehind = false
+    var refusal: DriveException? = null
+    var creations = 0
+    private var last = 0
+
+    init {
+        add("my-drive", "My Drive", null)
+    }
+
+    fun add(id: String, name: String, parent: String?): RemoteFile =
+        RemoteFile(id, name, null, null, setOfNotNull(parent)).also { all[id] = it }
+
+    fun names(parent: String = "my-drive") = all.values.filter { parent in it.parents && !it.trashed }.map { it.name }
+
+    private fun real(id: String) = if (id == "root") "my-drive" else id
+
+    private fun answer() {
+        if (offline) throw DriveException("offline")
+    }
+
+    override fun folders(parentId: String): List<RemoteFile> {
+        answer()
+        return all.values.filter { real(parentId) in it.parents && !it.trashed && !(listsAreBehind && it.id.startsWith("new-")) }
+    }
+
+    override fun get(id: String): RemoteFile? {
+        answer()
+        return all[real(id)]
+    }
+
+    override fun newId(): String {
+        answer()
+        return "new-${++last}"
+    }
+
+    override fun create(parentId: String, id: String, name: String): RemoteFile? {
+        answer()
+        creations++
+        refusal?.let { throw it }
+        check(parentId in all) { "Not a real ID: $parentId" }
+        if (id in all) return null
+        val folder = add(id, name, parentId)
+        if (loseAnswer) {
+            loseAnswer = false
+            throw DriveException("the answer was lost")
+        }
+        return folder
+    }
+}
+
 /** Answers only [get], from [files]. */
 class FakeDrive : Drive {
     val files = listOf("folder-1", "folder-2").associateWithTo(HashMap()) { RemoteFile(it, "notes", null, null, emptySet()) }

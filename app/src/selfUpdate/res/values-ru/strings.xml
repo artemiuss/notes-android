@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Обновить</string>
+    <string name="update_allow">Открыть настройки</string>
+    <string name="update_blocked">Android не разрешает эту установку. Возможно, на телефоне есть ограничение. Ничего не изменилось.</string>
+    <string name="update_close">Закрыть</string>
+    <string name="update_confirming">Android спрашивает, обновить ли приложение. Заметки сохранены. После обновления откройте приложение снова.</string>
+    <string name="update_continue">Продолжить</string>
+    <string name="update_declined">Обновление не установлено. Ничего не изменилось.</string>
+    <string name="update_download">Скачать</string>
+    <string name="update_downloading">Скачивается версия %1$s, %2$s</string>
+    <string name="update_incompatible">Эта версия не работает на этом телефоне. Ничего не изменилось.</string>
+    <string name="update_installing">Установка. Заметки сохранены. Сейчас Android закроет приложение; откройте его снова после обновления.</string>
+    <string name="update_metered">В этой сети трафик может быть платным. Размер версии %1$s — %2$s.</string>
+    <string name="update_no_space">На телефоне не хватает места. Ничего не изменилось.</string>
+    <string name="update_not_allowed">Сначала Android просит вашего разрешения. Включите его для этого приложения в настройках телефона и вернитесь. Обновление продолжится само.</string>
+    <string name="update_not_saved">Не удалось сохранить текст открытой заметки, поэтому обновление остановлено. Сначала вернитесь к этой заметке.</string>
+    <string name="update_refused">Android не смог установить обновление. Ничего не изменилось.</string>
+    <string name="update_unreadable">GitHub ответил не так, как ожидалось. Посмотрите страницу выпуска.</string>
+    <string name="update_wrong_file">Скачанный файл — не то обновление, которое ожидалось. Он удалён, ничего не изменилось.</string>
+    <string name="update_wrong_key">Обновление подписано не ключом этого приложения, поэтому не установлено. Ничего не изменилось.</string>
+    <string name="update_title">Обновление приложения</string>
+</resources>

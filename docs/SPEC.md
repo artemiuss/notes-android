@@ -69,7 +69,9 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 **Added in 0.4:**
 - replacing in a note: one match or all of them, see section 7;
 - tools for the boxes of a note: move done entries to the end of their list, uncheck all, delete done entries, see section 7;
-- a widget that shows one chosen note, with boxes that can be ticked on the home screen, see section 7. There can be several, with the same or different notes.
+- a widget that shows one chosen note, with boxes that can be ticked on the home screen, see section 7. There can be several, with the same or different notes;
+- a new folder in Google Drive from the choice of the folder, also in My Drive itself, see section 4;
+- a check for a new version on GitHub, by a button or, if switched on, once a day, and an update from within the app, see section 8.
 
 **Not included:** subfolders, attachments and images, Google Docs, automatic conflict merging, other cloud services.
 
@@ -137,6 +139,18 @@ E2 needs `drive` access, so it uses a different project from E1. The script only
 
 The scripts did not check saves from the owner's own editor.
 
+### A new folder
+
+The choice of the folder can also create one, in the folder that is shown or in My Drive itself. The new folder is then opened, but only "Use this folder" connects it.
+
+- **Never two folders.** Like a new note (6.6), a folder gets its ID in advance. The account, the parent folder, the ID and the name are saved before the request. After a lost answer or a restart, the next attempt in the same place uses the same ID, for which Drive makes one folder at most: a 409 means that it is there. If the user has changed the name in the meantime, the folder that was made is offered first.
+- **Same name.** Drive would allow it. The app looks at the list right before the creation and offers to open the existing folder. Upper and lower case count as the same, as on Windows.
+- **Names** are cleaned like the names of notes, because Google Drive puts the folder on the computer as well.
+- **My Drive** is asked for its real ID, which is then used as the parent.
+- **Nothing happens by itself:** a request that was running when the app was stopped is not sent again until the user taps "Create". The app does not rename or delete folders, so one that is not needed has to be removed in Drive.
+
+`./gradlew :drive:realDriveCheck` checks this in the test folder: the creation, the second one with the same ID, the list, and the ID of My Drive, which it only reads. This part has not run against the real Drive yet.
+
 ### Google Cloud projects
 
 - **E1:** a separate External project in Testing mode. Authorization expires after 7 days there, which does not matter for a test.
@@ -160,9 +174,10 @@ For Android these are two apps. They can be installed side by side, each with it
 |---|---|---|
 | `sync-core` | sync decisions and the order in which they are carried out | not needed |
 | `drive` | Drive REST API v3 requests | not needed |
+| `updates` | asks GitHub for the latest release and downloads it | not needed |
 | `app` | UI, database, files, sign-in, background work | needed |
 
-`app` connects the other two modules; `sync-core` depends on neither of them.
+`app` connects the other modules; `sync-core` depends on none of them. `updates` depends on none of them either, so the code that talks to GitHub cannot see the notes, the account or the token for Drive.
 
 ```mermaid
 flowchart LR
@@ -172,7 +187,11 @@ flowchart LR
         drive["drive<br/>Drive REST API requests"]
         app --> core
         app --> drive
+        updates["updates<br/>new versions"]
+        app --> updates
     end
+    github["GitHub releases"]
+    updates -->|"only if the user wants it"| github
     folder[("Google Drive folder<br/>.md and .txt files")]
     subgraph pc["Computer"]
         desktop["Google Drive<br/>for Windows"]
@@ -387,7 +406,27 @@ Which widget shows which note is stored only on this phone and is not in the bac
 
 ## 8. Privacy
 
-Data moves only between the phone and Google Drive. There is no server of our own, no analytics and no advertising. A tap on a link hands its address to the browser or the e-mail app. A widget with a note hands the name and the text of that note to Android and to the app that shows the home screen; without such a widget, neither gets anything. The [privacy policy](https://artemiuss.github.io/notes-android/privacy.html) says this for users. Texts, note names and tokens are never written to the system log.
+Notes move only between the phone and Google Drive. The only other requests go to GitHub, and only if the user checks for a new version or updates the app. There is no server of our own, no analytics and no advertising. A tap on a link hands its address to the browser or the e-mail app. A widget with a note hands the name and the text of that note to Android and to the app that shows the home screen; without such a widget, neither gets anything. The [privacy policy](https://artemiuss.github.io/notes-android/privacy.html) says this for users. Texts, note names and tokens are never written to the system log.
+
+### New versions
+
+"Check for a new version" asks `https://api.github.com/repos/artemiuss/notes-android/releases/latest`. "Check once a day" does the same when the app is opened, at most once in 24 hours; without a connection it tries again the next time. It is off by default, and it does not run in the background.
+
+- **What GitHub gets:** the IP address, the fixed user agent `notes-android` and nothing about the installed version, the phone or the user. The versions are compared on the phone. There are no cookies, no redirects and no account.
+- **What the app takes from the answer:** the tag, and the size and checksum of the APK. The tag must be `v` and a version, and the addresses of the release page and of the APK are made from it. Numbers are compared as numbers, a pre-release is not offered, and any other answer is reported as unexpected.
+- **What happens then:** the app shows the version, a button "Update" and one that opens the page in the browser. Without a tap on "Update", nothing is downloaded. After the daily check, the list shows the version until the user taps one of the two buttons, and not again for this version.
+- **The personal build** has another app ID, so a release cannot update it. It says so and never asks GitHub.
+
+### Update from within the app
+
+1. **Permission.** Android wants to know from the user whether this app may install apps. If not, the app leads to that setting before it downloads anything, and goes on when the user comes back. Some Android versions end the process at that moment, so the wish is kept for 10 minutes.
+2. **Download.** GitHub is asked again for the latest release. The release must have exactly one file `notes-<version>.apk` with a SHA-256 checksum and at most 50 MB. On a network that may cost money, the app names the size and asks. Every address must be `github.com` or `release-assets.githubusercontent.com` over HTTPS, also after a redirect. An interrupted download starts again from the beginning; the file has about 6 MB.
+3. **Checks.** Size, checksum, app ID, version name, a higher version code, and the same signing certificate as the installed app. The checksum comes from the same place as the file, so it finds damage but not a stranger who controls the release. **The certificate protects against that,** and Android checks it once more. Any mismatch deletes the file.
+4. **Installation.** Android gets the file through `PackageInstaller`, and the copy in the cache is deleted. Then all open texts are saved; if that fails, the update stops. Android closes the app without a further word, so nothing may be left to do after this point. All this happens while a dialog covers the app: nobody can type any more. If the app is in the background or locked, it waits.
+5. **Confirmation.** Android 12 and newer may do without it for an app that updates itself. Whether they do is their decision, so the app is always ready to show the question. A refusal changes nothing.
+6. **Afterwards** the user opens the app again. Android does not allow it to open itself. Files and sessions that a crash has left behind are removed at the next start.
+
+The code, the texts and the permissions `REQUEST_INSTALL_PACKAGES` and `UPDATE_PACKAGES_WITHOUT_USER_ACTION` are in `app/src/selfUpdate`. `-Pnotes.noSelfUpdate` builds the app without them and without any look at GitHub, for Google Play. The personal build does not have them either.
 
 ## 9. Testing
 
@@ -398,7 +437,7 @@ Data moves only between the phone and Google Drive. There is no server of our ow
    - *Everything converges:* once edits and failures stop, all devices have the same state.
    - *No needless writes:* a repeated run without changes sends nothing.
 3. **Real Drive:** a separate test folder with copies of notes.
-4. **Phone:** sign-in, background work, offline mode, stopping the app during sync.
+4. **Phone:** sign-in, background work, offline mode, stopping the app during sync, and the update within the app ([steps](releases/README.md#try-the-update-within-the-app)).
 5. **Release build:** CI uses it on emulators like a person and updates to it from the last release. The note and the settings must still be there. [Details](testing.md).
 
 The real `notes` folder is connected only after a separate backup.
@@ -432,8 +471,10 @@ Stage 6 needs the app's own name and icon, a license, a privacy policy and a dev
 ## Sources
 
 - [Drive: scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), [files](https://developers.google.com/workspace/drive/api/reference/rest/v3/files), [files.list](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/list), [files.update](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/update)
-- [Drive: uploads and pre-generated IDs](https://developers.google.com/workspace/drive/api/guides/manage-uploads), [trash](https://developers.google.com/workspace/drive/api/guides/delete), [revisions](https://developers.google.com/workspace/drive/api/guides/change-overview), [downloading revisions](https://developers.google.com/workspace/drive/api/guides/manage-downloads)
+- [Drive: uploads and pre-generated IDs](https://developers.google.com/workspace/drive/api/guides/manage-uploads), [trash](https://developers.google.com/workspace/drive/api/guides/delete), [pre-generated IDs for folders](https://developers.google.com/workspace/drive/api/guides/create-file), [revisions](https://developers.google.com/workspace/drive/api/guides/change-overview), [downloading revisions](https://developers.google.com/workspace/drive/api/guides/manage-downloads)
 - [Google Picker for Android and desktop](https://developers.google.com/workspace/drive/picker/guides/desktop-mobile-picker)
 - [Authorization on Android](https://developer.android.com/identity/authorization), [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work)
 - [Personal mode and Testing](https://support.google.com/cloud/answer/15549945), [verification requirements](https://support.google.com/cloud/answer/13464321), [security assessment](https://support.google.com/cloud/answer/13465431)
+- [GitHub: latest release](https://docs.github.com/en/rest/releases/releases#get-the-latest-release), [rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+- Android: [PackageInstaller](https://developer.android.com/reference/android/content/pm/PackageInstaller), [updates without a confirmation](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setRequireUserAction(int))
 - [Google Play: targetSdk](https://support.google.com/googleplay/android-developer/answer/11926878), [closed testing](https://support.google.com/googleplay/android-developer/answer/14151465)

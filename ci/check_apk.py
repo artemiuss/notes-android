@@ -30,6 +30,12 @@ PERMISSIONS = {
     "{app}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
 }
 
+# The update from within the app. Only the public version is on GitHub, so the personal one cannot use it.
+UPDATE_PERMISSIONS = {
+    "android.permission.REQUEST_INSTALL_PACKAGES",
+    "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+}
+
 # What other apps can start, with the permission that they need for it.
 EXPORTED = {
     f"{CODE}.MainActivity": None,
@@ -44,8 +50,8 @@ EXPORTED = {
 
 SHORTCUTS = [("new_note", f"{CODE}.NewNoteActivity")]
 
-# Version 0.3.2 had 5.6 MB, most of it fonts.
-MAX_BYTES = 7_000_000
+# Version 0.3.2 had 5.6 MB, most of it fonts. In 0.4, about 60 languages came to it.
+MAX_BYTES = 8_000_000
 
 
 def problems(apk, build, max_bytes=MAX_BYTES):
@@ -66,7 +72,7 @@ def problems(apk, build, max_bytes=MAX_BYTES):
     compare("allowBackup", "false", apk.application.get("allowBackup"))
 
     permissions = {element.get("name") for name in ("uses-permission", "uses-permission-sdk-23") for element in apk.manifest.all(name)}
-    expected = {name.format(app=app) for name in PERMISSIONS}
+    expected = {name.format(app=app) for name in PERMISSIONS | (UPDATE_PERMISSIONS if build == "public" else set())}
     found += [f"New permission: {name}" for name in sorted(permissions - expected)]
     found += [f"Missing permission: {name}" for name in sorted(expected - permissions)]
 

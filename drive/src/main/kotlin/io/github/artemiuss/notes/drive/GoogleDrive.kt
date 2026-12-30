@@ -23,6 +23,9 @@ import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 
+/** Stands for My Drive itself wherever the ID of a folder is expected. */
+public const val MY_DRIVE: String = "root"
+
 /**
  * The folder in Google Drive, through the Drive REST API v3. Calls block the thread.
  *
@@ -102,9 +105,11 @@ public class GoogleDrive(
             change("POST", url, body),
             Repeat.RATE_LIMITED,
             Subject.NEW_FILE,
-            { it.status == 409 && "fileIdInUse" in it.reasons },
+            ::idInUse,
         ) { textFile(json(it)) }
     }
+
+    private fun idInUse(failure: Failure) = failure.status == 409 && "fileIdInUse" in failure.reasons
 
     override fun update(fileId: String, name: String, bytes: ByteArray): RemoteFile {
         checkSize(bytes)
@@ -141,9 +146,26 @@ public class GoogleDrive(
 
     // --- not needed for sync -------------------------------------------------------------------------------------
 
-    /** The subfolders that are not trashed, in no particular order. `root` is the ID of My Drive itself. */
-    public fun folders(parentId: String = "root"): List<RemoteFile> =
-        search("${isIn(parentId)} and mimeType = 'application/vnd.google-apps.folder'")
+    /** The subfolders that are not trashed, in no particular order. */
+    public fun folders(parentId: String = MY_DRIVE): List<RemoteFile> =
+        search("${isIn(parentId)} and mimeType = '$FOLDER'")
+
+    /**
+     * Creates an empty folder with an ID from [newFileId]. Like [create], it returns null if the ID is in use, so an
+     * attempt with a lost response can be made again with the same ID and never leads to a second folder.
+     */
+    public fun createFolder(parentId: String, folderId: String, name: String): RemoteFile? {
+        val metadata = json {
+            put("id", folderId)
+            put("name", name)
+            put("mimeType", FOLDER)
+            putJsonArray("parents") { add(parentId) }
+        }
+        val url = url(FILES) { addQueryParameter("fields", FILE_FIELDS) }
+        return requests.sendOrNull(change("POST", url, metadata), Repeat.RATE_LIMITED, Subject.NEW_FILE, ::idInUse) {
+            file(json(it))
+        }
+    }
 
     /** The e-mail address of the account that the access token belongs to. */
     public fun accountEmail(): String {
@@ -238,6 +260,7 @@ public class GoogleDrive(
     private companion object {
         const val FILES = "drive/v3/files"
         const val UPLOAD = "upload/"
+        const val FOLDER = "application/vnd.google-apps.folder"
         const val FILE_FIELDS = "id,name,md5Checksum,headRevisionId,trashed,explicitlyTrashed,parents,modifiedTime"
         const val PARTIAL_CONTENT = 206
 
