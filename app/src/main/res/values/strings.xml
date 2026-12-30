@@ -179,7 +179,7 @@
     <string name="show_previews">Show the beginning of the text</string>
     <string name="about">About</string>
     <string name="licenses">Licenses</string>
-    <string name="licenses_explanation">The font JetBrains Mono</string>
+    <string name="licenses_explanation">The font JetBrains Mono and the libraries for formatted text</string>
     <string name="licenses_font">JetBrains Mono, SIL Open Font License 1.1</string>
 
     <!-- Connecting and changing the folder -->
@@ -270,4 +270,8 @@
     <string name="lock_off_title">Turn off the app lock</string>
     <string name="message_no_screen_lock">First set a PIN, pattern or password in the settings of the phone. The app lock uses it.</string>
     <string name="message_lock_off">The app lock is off now, because the phone has no screen lock any more</string>
+
+    <!-- The reading view -->
+    <string name="licenses_commonmark">commonmark-java, BSD 2-Clause License</string>
+    <string name="licenses_autolink">autolink-java, MIT License</string>
 </resources>

@@ -179,7 +179,7 @@
     <string name="show_previews">Показывать начало текста</string>
     <string name="about">О приложении</string>
     <string name="licenses">Лицензии</string>
-    <string name="licenses_explanation">Шрифт JetBrains Mono</string>
+    <string name="licenses_explanation">Шрифт JetBrains Mono и библиотеки для форматированного текста</string>
     <string name="licenses_font">JetBrains Mono, SIL Open Font License 1.1</string>
 
     <!-- Connecting and changing the folder -->
@@ -286,4 +286,8 @@
     <string name="lock_off_title">Выключить блокировку приложения</string>
     <string name="message_no_screen_lock">Сначала задайте PIN-код, графический ключ или пароль в настройках телефона: блокировка приложения использует их.</string>
     <string name="message_lock_off">Блокировка приложения выключена: на телефоне больше нет блокировки экрана</string>
+
+    <!-- The reading view -->
+    <string name="licenses_commonmark">commonmark-java, BSD 2-Clause License</string>
+    <string name="licenses_autolink">autolink-java, MIT License</string>
 </resources>

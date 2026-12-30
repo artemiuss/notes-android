@@ -79,7 +79,7 @@ internal fun Settings.noteTextStyle() = TextStyle(
 )
 
 @Composable
-private fun rememberNotePaint(settings: Settings): Paint {
+internal fun rememberNotePaint(settings: Settings): Paint {
     val context = LocalContext.current
     val density = LocalDensity.current
     return remember(settings.typeface, settings.fontSize, density, context) {
@@ -121,7 +121,7 @@ internal fun ReadOnlyText(text: String, settings: Settings, modifier: Modifier =
 }
 
 @Composable
-private fun Piece(text: String, style: TextStyle, paint: Paint, density: Density, wrap: Boolean, modifier: Modifier) {
+internal fun Piece(text: String, style: TextStyle, paint: Paint, density: Density, wrap: Boolean, modifier: Modifier) {
     if ('\t' !in text) return Text(text, modifier, softWrap = wrap, style = style)
     val (shown, tabs) = remember(text, paint) { withTabs(text, paint, density) }
     Text(shown, modifier, softWrap = wrap, inlineContent = tabs, style = style)
@@ -163,7 +163,7 @@ private inline fun forEachCell(line: String, paint: Paint, action: (cell: String
     }
 }
 
-private fun longestLine(pieces: List<String>, paint: Paint): Float {
+internal fun longestLine(pieces: List<String>, paint: Paint): Float {
     var longest = 0f
     for (piece in pieces) for (line in piece.lineSequence()) {
         var width = 0f
