@@ -113,7 +113,10 @@ class SelfUpdateTest : RealAppTest() {
         assertEquals(listOf(APK_BYTES), phone.staged)
         assertEquals(listOf(1), phone.committed)
         assertNoFile()
-        assertEquals(State.Installing(newRelease()), update.state.value)
+        assertEquals(State.Installing(newRelease(), handedOver = true), update.state.value)
+        update.cancel()   // too late
+        assertEquals(State.Installing(newRelease(), handedOver = true), update.state.value)
+        assertEquals(emptyList(), phone.abandoned)
         assertEquals(1, downloads)
     }
 

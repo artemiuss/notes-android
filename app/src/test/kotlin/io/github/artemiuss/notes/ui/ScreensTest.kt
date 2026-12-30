@@ -400,12 +400,15 @@ class ScreensTest : AppTest() {
         services.note("long", "Long.md", List(300) { "line $it" }.joinToString("\n"), "2026-12-29T10:00:00Z")
         start()
         tap("Long.md")
+        field { }
+        pause(100)   // before it is drawn for the first time, it goes to the place from the last time
         fun scroll(it: EditText) = it.parent as NoteEditText
         field {
             it.requestFocus()
             it.setSelection(1_000, 1_010)
+            it.bringPointIntoView(1_010)   // on a phone, the next drawing does this
         }
-        waitUntil { field { scroll(it).scrollY } > 0 }   // to the cursor
+        waitUntil { field { scroll(it).scrollY } > 0 }
         pause(500)
         val place = field { scroll(it).scrollY }
         repeat(2) {

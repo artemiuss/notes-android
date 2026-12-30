@@ -117,7 +117,7 @@ internal fun UpdateDialog(model: AppModel) {
         confirmButton = {
             // They wrap when the font is large.
             Actions {
-                if (current != State.Stopping) TextButton(update::cancel) { ButtonText(if (current is State.Failed) R.string.update_close else R.string.cancel) }
+                if (current.canBeCancelled) TextButton(update::cancel) { ButtonText(if (current is State.Failed) R.string.update_close else R.string.cancel) }
                 when (current) {
                     State.NotAllowed -> Button({
                         model.start(context, Intent(ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:${context.packageName}".toUri()))

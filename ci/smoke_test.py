@@ -47,6 +47,7 @@ class Smoke:
     def write_and_save(self):
         self.again()
         self.phone.write_note("Milk and bread")
+        self.phone.expect_no_keyboard()
         self.phone.find(self.phone.strings["new_note_name"])
 
     def do_not_save(self):
@@ -55,6 +56,7 @@ class Smoke:
         self.phone.open_note("Water")
         self.phone.append(" and salt")
         self.phone.leave_note("do_not_save")
+        self.phone.expect_no_keyboard()
         self.phone.open_note("Water")
         self.phone.field("Water")
 

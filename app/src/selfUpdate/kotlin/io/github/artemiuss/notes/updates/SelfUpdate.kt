@@ -83,6 +83,8 @@ class SelfUpdate(
     }
 
     sealed interface State {
+        val canBeCancelled: Boolean get() = true
+
         data object Idle : State
 
         /** The user has to allow installations in the settings of the phone. */
@@ -95,13 +97,19 @@ class SelfUpdate(
 
         /** Downloaded and checked. Goes on when the screen says so with [install]. */
         data class Ready(val release: Release) : State
-        data class Installing(val release: Release) : State
+
+        /** With [handedOver], it is up to Android, which may end the app at any moment. Then it is too late to cancel. */
+        data class Installing(val release: Release, val handedOver: Boolean = false) : State {
+            override val canBeCancelled get() = !handedOver
+        }
 
         /** Android wants a confirmation from the user. */
         data class Confirming(val screen: Intent, val wasShown: Boolean = false) : State
 
         /** The user does not want it any more, but Android may have begun. Nobody can type until that is known. */
-        data object Stopping : State
+        data object Stopping : State {
+            override val canBeCancelled get() = false
+        }
         data class Failed(val problem: Problem) : State
     }
 
@@ -223,6 +231,7 @@ class SelfUpdate(
             // Right before the end of the process, not earlier.
             if (!saveTexts()) return@run fail(Problem.NOT_SAVED)
             committed = true
+            mutableState.value = State.Installing(release, handedOver = true)
             try {
                 withContext(io) { phone.commit(new) }
             } catch (e: UpdateException) {
@@ -252,7 +261,7 @@ class SelfUpdate(
     }
 
     fun cancel() {
-        if (state.value == State.Stopping) return
+        if (!state.value.canBeCancelled) return
         work?.cancel()
         val given = session.takeIf { committed }
         mutableState.value = if (given == null) State.Idle else State.Stopping
