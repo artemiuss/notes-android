@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">ჩანიშვნები</string>
+    <string name="back">უკან</string>
+    <string name="cancel">გაუქმება</string>
+    <string name="clear">გასუფთავება</string>
+    <string name="connect">Google Drive-ის დაკავშირება</string>
+    <string name="connect_short">დაკავშირება</string>
+    <string name="choose_folder">აირჩიეთ საქაღალდე</string>
+    <string name="decide">გადაწყვეტა</string>
+    <string name="delete">წაშლა</string>
+    <string name="got_it">გასაგებია</string>
+    <string name="more_options">სხვა ვარიანტები</string>
+    <string name="name">სახელი</string>
+    <string name="open">გახსნა</string>
+    <string name="previous_versions">წინა ვერსიები</string>
+    <string name="rename">გადარქმევა</string>
+    <string name="restore">აღდგენა</string>
+    <string name="sort_selected">არჩეულია</string>
+    <string name="sign_in">შესვლა</string>
+    <string name="sign_out">გასვლა</string>
+    <string name="sync">სინქრონიზაცია</string>
+    <string name="syncing">სინქრონიზდება…</string>
+    <string name="trash">წაშლილები</string>
+    <string name="try_again">ხელახლა ცდა</string>
+    <string name="undo">დაბრუნება</string>
+    <string name="yesterday">გუშინ</string>
+    <string name="last_sync">ბოლო სინქრონიზაცია: %1$s</string>
+    <string name="note_text">ჩანიშვნის ტექსტი</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">გადატანილია წაშლილებში</string>
+    <string name="message_connect_first">ჩანიშვნების სინქრონიზაციისთვის დააკავშირეთ Google Drive</string>
+    <string name="message_failed">ვერ მოხერხდა. არაფერი შეცვლილა.</string>
+    <string name="message_folder">დაკავშირებულია საქაღალდე „%1$s“</string>
+    <string name="message_restored">აღდგენილია სახელით „%1$s“</string>
+    <string name="message_signed_out">ანგარიშიდან გასული ხართ</string>
+    <string name="message_settings_lost">პარამეტრები დაზიანდა და დაუბრუნდა ნაგულისხმევ მნიშვნელობებს. ჩანიშვნები აღარ არის ჩამაგრებული, მაგრამ თავად ჩანიშვნები არ დაზიანებულა.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">კონფლიქტი: Drive-ის ვერსია</string>
+    <string name="state_conflict_phone">კონფლიქტი: ტელეფონის ვერსია</string>
+    <string name="state_damaged">დაზიანებულია ამ ტელეფონზე</string>
+    <string name="state_not_in_drive">არ არის Drive-ში</string>
+    <string name="state_only_on_phone">მხოლოდ ამ ტელეფონზეა</string>
+    <string name="state_recovered">აღდგენილი ტექსტი</string>
+    <string name="state_removal_approved">მოცილდება შემდეგი სინქრონიზაციისას</string>
+    <string name="state_removal_asked">მოცილებულია Drive-დან?</string>
+    <string name="state_synced">სინქრონიზებულია</string>
+    <string name="state_waiting">ატვირთვის მოლოდინში</string>
+
+    <!-- Note list -->
+    <string name="notes">ჩანიშვნები</string>
+    <string name="new_note">ახალი ჩანიშვნა</string>
+    <string name="new_note_name">ახალი ჩანიშვნა.md</string>
+    <string name="no_notes">ჩანიშვნები ჯერ არ არის. პირველი ჩანიშვნის დასაწერად შეეხეთ +-ს.</string>
+    <string name="date">თარიღი</string>
+    <string name="sorted">დალაგება: %1$s</string>
+    <string name="sort_newest">ჯერ უახლესი</string>
+    <string name="sort_oldest">ჯერ უძველესი</string>
+    <string name="sort_a_z">სახელი, A-დან Z-მდე</string>
+    <string name="sort_z_a">სახელი, Z-დან A-მდე</string>
+    <string name="search">ძიება</string>
+    <string name="search_hint">ძიება სახელებსა და ტექსტებში</string>
+    <string name="close_search">ძიების დახურვა</string>
+    <string name="nothing_found">„%1$s“ — ვერაფერი მოიძებნა</string>
+    <string name="banner_unsaved">„%1$s“ — ტექსტის შენახვა ვერ მოხერხდა. არ დახუროთ აპი, ის კვლავ ცდილობს შენახვას.</string>
+    <string name="banner_sign_in">სინქრონიზაცია შეჩერდა: Google გთხოვთ, ხელახლა შეხვიდეთ. თქვენი ჩანიშვნები უსაფრთხოდ არის ამ ტელეფონზე.</string>
+    <string name="banner_not_connected">თქვენი ჩანიშვნები მხოლოდ ამ ტელეფონზეა. მათი სინქრონიზაციისთვის დააკავშირეთ Google Drive.</string>
+    <string name="banner_no_folder">აირჩიეთ Google Drive-ის საქაღალდე, რომელშიც თქვენი ჩანიშვნებია.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">არ არის შენახული</string>
+    <string name="editor_saving">ინახება…</string>
+    <string name="editor_waiting">შენახულია ტელეფონზე, ელოდება ატვირთვას</string>
+    <string name="save_failed">ტექსტის შენახვა ტელეფონზე ვერ მოხერხდა. შესაძლოა, თავისუფალი ადგილი აღარ არის. ტექსტი ჯერ კიდევ აქ არის და აპი კვლავ ცდილობს შენახვას. არ დახუროთ აპი.</string>
+    <string name="notice_conflict_copy">სანამ წერდით, ეს ჩანიშვნა Drive-ში შეიცვალა. თქვენი ტექსტი ახლა ამ ცალკე ასლშია. თავდაპირველ ჩანიშვნაში Drive-ის ვერსიაა.</string>
+    <string name="notice_new_note">სანამ წერდით, თავდაპირველი ჩანიშვნა მოცილდა. თქვენი ტექსტი შენახულია ახალ ჩანიშვნად „%1$s“.</string>
+    <string name="notice_removed">ეს ჩანიშვნა მოცილებულია და წაშლილებშია. თუ ტექსტს შეცვლით, ის ახალ ჩანიშვნად იქცევა.</string>
+    <string name="mark_conflict_phone">ეს ჩანიშვნა შეიცვალა ამ ტელეფონზეც და Drive-შიც. ამ ასლში ამ ტელეფონის ვერსიაა, თავდაპირველ ჩანიშვნაში კი — Drive-ის ვერსია. ორივე შენარჩუნებულია.</string>
+    <string name="mark_conflict_drive">ეს ჩანიშვნა შეიცვალა ამ ტელეფონზეც და Drive-შიც. ეს არის Drive-ის ვერსია, ამ ტელეფონის ვერსია კი ცალკე ასლშია. ორივე შენარჩუნებულია.</string>
+    <string name="mark_recovered">ეს ტექსტი სხვა მოწყობილობაზე დაიწერა და ატვირთვისას სხვა ტექსტით ჩანაცვლდა. აპმა ის ცალკე ჩანიშვნად შეინახა.</string>
+    <string name="mark_recovered_several">შესაძლოა, ატვირთვისას სხვა მოწყობილობის ტექსტები სხვა ტექსტით ჩანაცვლდა. ისინი 30 დღის განმავლობაში ამ ჩანიშვნის წინა ვერსიებშია.</string>
+    <string name="mark_removal_asked">Drive-ის საქაღალდიდან ერთდროულად ბევრი ჩანიშვნა გაქრა და ეს ერთ-ერთი მათგანია.</string>
+    <string name="read_only_not_utf8">ეს ფაილი UTF-8 არ არის, ამიტომ აქ მისი მხოლოდ წაკითხვაა შესაძლებელი. ზოგი სიმბოლო შეიძლება არასწორი იყოს. UTF-8 ასლის რედაქტირება შესაძლებელია, თავად ეს ფაილი კი უცვლელი დარჩება.</string>
+    <string name="read_only_too_large">ეს ფაილი 2 MB-ზე დიდია, ამიტომ აქ მისი მხოლოდ წაკითხვაა შესაძლებელი.</string>
+    <string name="damaged_explanation">ამ ჩანიშვნის ტექსტი ამ ტელეფონზე დაზიანებულია. თუ ჩანიშვნა Drive-შია, შემდეგი სინქრონიზაცია მას ხელახლა ჩამოტვირთავს. ნახეთ წინა ვერსიებიც.</string>
+    <string name="note_missing">ეს ჩანიშვნა აღარ არსებობს. ნახეთ წაშლილებში.</string>
+    <string name="redo">გამეორება</string>
+    <string name="find_in_note">ჩანიშვნაში ძებნა</string>
+    <string name="find_position">%1$d / %2$d</string>
+    <string name="find_previous">წინა დამთხვევა</string>
+    <string name="find_next">შემდეგი დამთხვევა</string>
+    <string name="line_numbers">სტრიქონების ნომრები</string>
+    <string name="current_line">მიმდინარე სტრიქონის გამოყოფა</string>
+    <string name="highlight">Markdown-ის გამოყოფა</string>
+    <string name="auto_indent">ახალი სტრიქონი წინას მსგავსი შეწევით</string>
+    <string name="auto_capitals">წინადადების დაწყება დიდი ასოთი</string>
+    <string name="suggestions">სიტყვების შემოთავაზება და გასწორება</string>
+    <string name="line_spacing">სტრიქონებს შორის მანძილი</string>
+    <string name="line_spacing_tight">ვიწრო</string>
+    <string name="line_spacing_normal">ჩვეულებრივი</string>
+    <string name="line_spacing_wide">ფართო</string>
+
+    <!-- Sync -->
+    <string name="sync_now">სინქრონიზაცია ახლავე</string>
+    <string name="never_synced">ჯერ არ არის სინქრონიზებული</string>
+    <string name="last_success">ბოლო წარმატებული სინქრონიზაცია: %1$s</string>
+    <string name="needs_attention">საჭიროებს ყურადღებას</string>
+    <string name="activity">აქტივობა</string>
+    <string name="no_activity">ჯერ არაფერი მომხდარა.</string>
+    <string name="result_finished">დასრულდა უპრობლემოდ</string>
+    <string name="result_no_folder">Google Drive-ის საქაღალდე დაკავშირებული არ არის. ჩანიშვნები მხოლოდ ამ ტელეფონზეა.</string>
+    <string name="result_already_running">იმ დროს სხვა სინქრონიზაცია ჯერ კიდევ მიმდინარეობდა.</string>
+    <string name="result_cancelled">სინქრონიზაცია შეწყდა. შემდეგი სინქრონიზაცია გააგრძელებს.</string>
+    <string name="result_folder_unavailable">საქაღალდე Drive-ში მიუწვდომელია ან იქ წაშლილებშია. ამის გამო არცერთი ჩანიშვნა არ შეცვლილა.</string>
+    <string name="result_sign_in_needed">Google გთხოვთ, ხელახლა შეხვიდეთ. მანამდე ცვლილებები ტელეფონზე დარჩება.</string>
+    <string name="result_drive_error">Google Drive-თან დაკავშირება ვერ მოხერხდა ან მან მოთხოვნა უარყო. ცვლილებები ტელეფონზე დარჩება და მოგვიანებით გაიგზავნება.</string>
+    <string name="database_unreadable">ამ ტელეფონზე ჩანიშვნების წაკითხვა ვერ ხერხდება. აპს არაფერი შეუცვლია და არაფერი წაუშლია. დახურეთ აპი და ხელახლა გახსენით. თუ უფრო ძველი ვერსია დააინსტალირეთ, ხელახლა დააინსტალირეთ უფრო ახალი.</string>
+    <string name="result_storage_error">ტელეფონმა ჩანიშვნები ვერ შეინახა. შეამოწმეთ თავისუფალი ადგილი.</string>
+    <string name="not_in_drive_explanation">ფაილი სამუდამოდ წაიშალა ან აპმა მასზე წვდომა დაკარგა. ჩანიშვნა ჯერ კიდევ ამ ტელეფონზეა.</string>
+    <string name="delete_from_phone">ტელეფონიდან წაშლა</string>
+    <string name="upload_again">Drive-ში ხელახლა ატვირთვა</string>
+    <string name="removals_explanation">ისინი ჯერ კიდევ ამ ტელეფონზეა. განზრახ მოაცილეს?</string>
+    <string name="remove_from_phone">დიახ, წაშლილებში გადატანა</string>
+    <string name="keep_and_upload">არა, ხელახლა ატვირთვა</string>
+    <string name="event_uploaded">აიტვირთა</string>
+    <string name="event_downloaded">ჩამოიტვირთა</string>
+    <string name="event_created">შეიქმნა Drive-ში</string>
+    <string name="event_trashed">გადატანილია Drive-ის წაშლილებში</string>
+    <string name="event_removed">გადატანილია ამ ტელეფონის წაშლილებში</string>
+    <string name="event_deletion_cancelled">წაშლა გაუქმდა, ჩანიშვნა Drive-ში შეცვლილი იყო</string>
+    <string name="event_conflict">კონფლიქტი, ორივე ვერსია შენარჩუნებულია</string>
+    <string name="event_recovered">ჩანაცვლებული ტექსტი აღდგენილია</string>
+    <string name="event_renamed">სახელი შეიცვალა Drive-ში</string>
+    <string name="event_name_replaced">სახელი ორივე მხარეს შეიცვალა, დარჩა Drive-ის სახელი</string>
+    <string name="event_previous_name">სახელი ტელეფონზე: %1$s</string>
+    <string name="event_not_in_drive">Drive-ში ვერ მოიძებნა</string>
+    <string name="event_history_unavailable">ვერ შემოწმდა, ხომ არ ჩანაცვლდა რომელიმე ცვლილება</string>
+    <string name="event_failed">არ არის სინქრონიზებული</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">ჩანიშვნები აქ 30 დღის განმავლობაში რჩება.</string>
+    <string name="trash_empty">აქ ცარიელია. წაშლილი ჩანიშვნები აქ 30 დღის განმავლობაში რჩება.</string>
+    <string name="versions_hint">ტექსტები, რომლებიც სინქრონიზაციამ ჩაანაცვლა, და ცვლილებები, რომლებიც არ შეინახეთ, აქ 30 დღის განმავლობაში რჩება. აღდგენისას იქმნება ახალი ჩანიშვნა.</string>
+    <string name="versions_empty">წინა ვერსიები არ არის. ტექსტები, რომლებსაც სინქრონიზაცია ანაცვლებს, და ცვლილებები, რომლებსაც არ ინახავთ, აქ 30 დღის განმავლობაში რჩება.</string>
+    <string name="reason_deleted_on_phone">წაშლილია ამ ტელეფონზე</string>
+    <string name="reason_removed_in_drive">წაშლილია ან გადატანილია Drive-ში</string>
+    <string name="reason_folder_changed">შეიცვალა Drive-ის საქაღალდე ან ანგარიში</string>
+    <string name="reason_previous_version">ჩანაცვლდა Drive-ის ვერსიით</string>
+    <string name="reason_overwritten">ჩანაცვლდა Drive-ში ატვირთვისას</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">ტექსტის ნახვა</string>
+    <string name="saved_damaged">ეს ტექსტი ტელეფონზე დაზიანებულია და მისი ჩვენება შეუძლებელია.</string>
+    <string name="saved_missing">ეს ჩანაწერი წაშლილებში აღარ არის.</string>
+
+    <!-- Settings -->
+    <string name="settings">პარამეტრები</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">მის გარეშე ჩანიშვნები მხოლოდ ამ ტელეფონზე რჩება</string>
+    <string name="account">ანგარიში</string>
+    <string name="folder">საქაღალდე</string>
+    <string name="no_folder">ჯერ არ არის არჩეული</string>
+    <string name="sign_out_explanation">აპი ჯერ გაჩვენებთ, რა მოუვა ჩანიშვნებს</string>
+    <string name="theme">თემა</string>
+    <string name="theme_system">როგორც სისტემაში</string>
+    <string name="theme_light">ნათელი</string>
+    <string name="theme_dark">მუქი</string>
+    <string name="typeface_monospace">სისტემის მონოსივრცული</string>
+    <string name="typeface_sans">უსერიფო</string>
+    <string name="wrap_lines">გრძელი სტრიქონების გადატანა</string>
+    <string name="font_size">შრიფტის ზომა</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] მცენარეების მორწყვა</string>
+    <string name="lists">სიები</string>
+    <string name="density_comfortable">თავისუფალი</string>
+    <string name="density_compact">კომპაქტური, მეტი ჩანიშვნა ეკრანზე</string>
+    <string name="show_previews">ტექსტის დასაწყისის ჩვენება</string>
+    <string name="about">შესახებ</string>
+    <string name="licenses">ლიცენზიები</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">აპი თქვენს ჩანიშვნებს ჩვეულებრივ .md და .txt ფაილებად ინახავს Google Drive-ის იმ საქაღალდეში, რომელსაც თქვენ აირჩევთ.</string>
+    <string name="sign_in_privacy">Google მოგთხოვთ Google Drive-ზე წვდომის ნებართვას. ჩანიშვნები გადაიცემა მხოლოდ ამ ტელეფონსა და Google Drive-ს შორის.</string>
+    <string name="sign_in_google">Google-ით შესვლა</string>
+    <string name="sign_in_refused">წვდომა არ არის ნებადართული. ამის გარეშე სინქრონიზაცია ვერ იმუშავებს.</string>
+    <string name="drive_unreachable">Google Drive-თან დაკავშირება ვერ მოხერხდა. შეამოწმეთ ინტერნეტკავშირი.</string>
+    <string name="my_drive">ჩემი Drive</string>
+    <string name="folder_explanation">გახსენით საქაღალდე, რომელშიც თქვენი ჩანიშვნებია. სინქრონიზდება მისი .md და .txt ფაილები, ქვესაქაღალდეები კი — არა.</string>
+    <string name="no_subfolders">აქ ქვესაქაღალდეები არ არის</string>
+    <string name="use_this_folder">ამ საქაღალდის გამოყენება</string>
+    <string name="connect_folder">საქაღალდის დაკავშირება</string>
+    <string name="change_folder">საქაღალდის შეცვლა</string>
+    <string name="new_folder">ახალი საქაღალდე: %1$s</string>
+    <string name="old_folder">მიმდინარე საქაღალდე: %1$s</string>
+    <string name="checking_notes">მოწმდება, რომელი ჩანიშვნებია უსაფრთხოდ Drive-ში…</string>
+    <string name="changing_folder">მოწმდება დაუსრულებელი ატვირთვები და იცვლება კავშირი…</string>
+    <string name="no_notes_affected">ამ ტელეფონზე ჩანიშვნები არ არის, ამიტომ აქ არაფერი შეიცვლება.</string>
+    <string name="confirmed_explanation">ისინი ამ ტელეფონიდან აპის წაშლილებში გადავა და იქ 30 დღის განმავლობაში დარჩება. Drive-ში ფაილები არ შეიცვლება.</string>
+    <string name="others_explanation">მათი ტექსტი Drive-ში არ არის ან ამის შემოწმება ვერ მოხერხდა. შესაძლოა, ერთადერთი ასლი ამ ტელეფონზეა.</string>
+    <string name="others_keep">დატოვება და ახალ საქაღალდეში ატვირთვა</string>
+    <string name="others_keep_sign_out">ამ ტელეფონზე დატოვება</string>
+    <string name="others_trash">აპის წაშლილებში გადატანა 30 დღით</string>
+    <string name="change_unsaved">გახსნილი ჩანიშვნის ტექსტის შენახვა ვერ მოხერხდა. ჯერ დაუბრუნდით მას.</string>
+    <string name="change_unreachable">დაუსრულებელი ატვირთვის შესამოწმებლად Google Drive-თან დაკავშირება ვერ მოხერხდა. არაფერი შეცვლილა. სცადეთ ხელახლა, როცა კავშირი იქნება.</string>
+    <string name="change_sign_in_title">ჯერ შედით ძველ ანგარიშში</string>
+    <string name="change_sign_in">ატვირთვა შეწყდა. აპმა უნდა შეამოწმოს Drive-ში, ხომ არ ჩაანაცვლა ამ ატვირთვამ სხვა მოწყობილობაზე შეტანილი ცვლილება. ჯერ არაფერი შეცვლილა.</string>
+    <string name="skip_check_explanation">თუ იმ ანგარიშში შესვლა აღარ შეგიძლიათ, შეგიძლიათ შემოწმების გარეშე გააგრძელოთ. თქვენს ჩანიშვნებს ამ ტელეფონზე არაფერი მოუვა, მაგრამ თუ სხვა მოწყობილობაზე შეტანილი ცვლილება ჩანაცვლდა, აპი მის აღდგენას ვერ შეძლებს.</string>
+    <string name="skip_check">შემოწმების გარეშე გაგრძელება</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">სინქრონიზაცია, %1$d ჩანიშვნა საჭიროებს ყურადღებას</item>
+        <item quantity="other">სინქრონიზაცია, %1$d ჩანიშვნა საჭიროებს ყურადღებას</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive-ის საქაღალდიდან გაქრა %1$d ჩანიშვნა. ის განზრახ მოაცილეს?</item>
+        <item quantity="other">Drive-ის საქაღალდიდან გაქრა %1$d ჩანიშვნა. ისინი განზრახ მოაცილეს?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive-ის საქაღალდიდან გაქრა %1$d ჩანიშვნა</item>
+        <item quantity="other">Drive-ის საქაღალდიდან გაქრა %1$d ჩანიშვნა</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d ჩანიშვნის სინქრონიზაცია ვერ მოხერხდა. შემდეგი სინქრონიზაცია ხელახლა სცდის.</item>
+        <item quantity="other">%1$d ჩანიშვნის სინქრონიზაცია ვერ მოხერხდა. შემდეგი სინქრონიზაცია ხელახლა სცდის.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">დარჩა %1$d დღე</item>
+        <item quantity="other">დარჩა %1$d დღე</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">ამ ტელეფონიდან %1$d ჩანიშვნა ამ საქაღალდეში აიტვირთება. საქაღალდის ჩანიშვნები ჩამოიტვირთება. არაფერი წაიშლება.</item>
+        <item quantity="other">ამ ტელეფონიდან %1$d ჩანიშვნა ამ საქაღალდეში აიტვირთება. საქაღალდის ჩანიშვნები ჩამოიტვირთება. არაფერი წაიშლება.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d ჩანიშვნა უსაფრთხოდ არის Drive-ში</item>
+        <item quantity="other">%1$d ჩანიშვნა უსაფრთხოდ არის Drive-ში</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d ჩანიშვნა შესაძლოა მხოლოდ ამ ტელეფონზეა</item>
+        <item quantity="other">%1$d ჩანიშვნა შესაძლოა მხოლოდ ამ ტელეფონზეა</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">ზემოთ ჩამაგრება</string>
+    <string name="unpin">ჩამაგრების მოხსნა</string>
+    <string name="pinned">ჩამაგრებულია</string>
+    <string name="share">გაზიარება</string>
+    <string name="share_empty">გასაზიარებელი ტექსტი არ არის</string>
+    <string name="share_too_long">ეს ჩანიშვნა ძალიან გრძელია, ამიტომ Android მას სხვა აპს ვერ გადასცემს</string>
+    <string name="received_empty">არაფერი შენახულა: მასში ტექსტი არ იყო</string>
+    <string name="received_not_saved">გაზიარებული ტექსტის შენახვა ვერ მოხერხდა. შესაძლოა, თავისუფალი ადგილი აღარ არის. არ დახუროთ აპი, ის კვლავ ცდილობს შენახვას.</string>
+    <string name="behaviour">აპი</string>
+    <string name="app_lock">აპის დაბლოკვა</string>
+    <string name="app_lock_explanation">აპის გახსნისას მოითხოვს ტელეფონის თითის ანაბეჭდს, სახეს ან PIN-ს. ეს ჩანიშვნებს უმალავს იმას, ვისაც თქვენი განბლოკილი ტელეფონი უჭირავს. ის ჩანიშვნებს არ შიფრავს.</string>
+    <string name="open_last">ბოლო ჩანიშვნის გახსნა</string>
+    <string name="open_last_explanation">დაწყება იმ ჩანიშვნით, რომელიც აპიდან გასვლისას იყო გახსნილი</string>
+    <string name="language">ენა</string>
+    <string name="language_explanation">ხსნის ტელეფონში ამ აპის პარამეტრებს</string>
+    <string name="version">ვერსია %1$s</string>
+    <string name="source_code">საწყისი კოდი</string>
+    <string name="locked">თქვენი ჩანიშვნები დაბლოკილია</string>
+    <string name="unlock">განბლოკვა</string>
+    <string name="unlock_title">განბლოკეთ თქვენი ჩანიშვნები</string>
+    <string name="lock_on_title">აპის დაბლოკვის ჩართვა</string>
+    <string name="lock_off_title">აპის დაბლოკვის გამორთვა</string>
+    <string name="message_no_screen_lock">ჯერ ტელეფონის პარამეტრებში დააყენეთ PIN, ნიმუში ან პაროლი. აპის დაბლოკვა მას იყენებს.</string>
+    <string name="message_lock_off">აპის დაბლოკვა ახლა გამორთულია, რადგან ტელეფონს ეკრანის დაბლოკვა აღარ აქვს</string>
+    <string name="symbol_row">სიმბოლოების მწკრივი კლავიატურის ზემოთ</string>
+    <string name="symbol_task">მოსანიშნი ველი</string>
+    <string name="symbol_list">სიის ერთეული</string>
+    <string name="symbol_heading">სათაური</string>
+    <string name="symbol_outdent">შეწევის შემცირება</string>
+    <string name="symbol_indent">შეწევის გაზრდა</string>
+    <string name="symbol_bold">მუქი</string>
+    <string name="symbol_italic">დახრილი</string>
+    <string name="symbol_code">კოდი</string>
+    <string name="symbol_quote">ციტატა</string>
+    <string name="symbol_link">ბმული</string>
+    <string name="symbol_strike">გადახაზული</string>
+    <string name="full_screen">სრული ეკრანი</string>
+    <string name="leave_full_screen">სრული ეკრანიდან გასვლა</string>
+    <string name="copy_as_utf8">რედაქტირებადი ასლის შექმნა</string>
+    <string name="widget_description">იწყებს ახალ ჩანიშვნას</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">შედარება</string>
+    <string name="compare_with_other">სხვა ვერსიასთან შედარება</string>
+    <string name="compare_from_drive">Drive-დან</string>
+    <string name="compare_from_phone">ამ ტელეფონიდან</string>
+    <string name="compare_from_device">მოწყობილობიდან „%1$s“</string>
+    <string name="compare_original">თავდაპირველი ჩანიშვნა</string>
+    <string name="compare_copy">კონფლიქტის ასლი</string>
+    <string name="compare_previous">წინა ვერსია</string>
+    <string name="compare_current">მიმდინარე ტექსტი</string>
+    <string name="compare_choose">„%1$s“ — არსებობს რამდენიმე სხვა ვერსია. რომელთან გსურთ შედარება?</string>
+    <string name="compare_nothing">ამ ჩანიშვნის სხვა ვერსია აღარ არის. შესაძლოა, მას სახელი შეუცვალეს, გადაიტანეს ან წაშალეს.</string>
+    <string name="compare_gone">„%1$s“ აღარ არსებობს. ნახეთ წაშლილებში.</string>
+    <string name="compare_damaged">„%1$s“ — ტექსტი ამ ტელეფონზე დაზიანებულია, ამიტომ მისი შედარება შეუძლებელია.</string>
+    <string name="compare_open">„%1$s“ — გახსნა</string>
+    <string name="compare_same">ტექსტები ერთნაირია.</string>
+    <string name="compare_same_line_breaks">ტექსტები ერთნაირია. ფაილები განსხვავდება მხოლოდ იმით, როგორ ინახება სტრიქონის დაბოლოებები: როგორც Windows-ში ან როგორც სხვა სისტემებში.</string>
+    <string name="compare_same_mark">ტექსტები ერთნაირია. ფაილები განსხვავდება მხოლოდ იმით, როგორ ინახება სტრიქონის დაბოლოებები, ან უხილავი ნიშნით დასაწყისში.</string>
+    <string name="compare_same_unreadable">რისი ჩვენებაც შესაძლებელია, ერთნაირია, მაგრამ ფაილები განსხვავდება. მათგან ერთი მაინც არ არის UTF-8.</string>
+    <string name="compare_rough">ეს ტექსტები ძალიან განსხვავდება, ამიტომ ზოგი სტრიქონი, რომელიც ორივეშია, შეიძლება შეცვლილად იყოს ნაჩვენები.</string>
+    <string name="compare_not_utf8">არ არის UTF-8, ზოგი სიმბოლო შეიძლება არასწორი იყოს</string>
+    <string name="compare_unsaved">ჯერ არ არის შენახული. შენახვამდე ორივე ვერსია უნდა დარჩეს.</string>
+    <string name="compare_with_current">მიმდინარე ტექსტთან შედარება</string>
+    <string name="compare_removed_lines">სტრიქონები ნიშნით „მოცილებულია“ ამ ვერსიაშია:</string>
+    <string name="compare_added_lines">სტრიქონები ნიშნით „დამატებულია“ ამ ვერსიაშია:</string>
+    <string name="compare_removed_line">მოცილებულია: %1$s</string>
+    <string name="compare_added_line">დამატებულია: %1$s</string>
+    <string name="compare_empty_line">ცარიელი სტრიქონი</string>
+    <string name="compare_unfold">ამ სტრიქონების ჩვენება</string>
+    <string name="compare_keep">ამ ვერსიის დატოვება</string>
+    <string name="compare_keep_title">დარჩეს მხოლოდ ერთი ვერსია?</string>
+    <string name="compare_keep_text">„%1$s“ გადავა წაშლილებში, საიდანაც 30 დღის განმავლობაში შეგიძლიათ აღადგინოთ.\n\n„%2$s“ უცვლელი დარჩება.</string>
+    <string name="compare_move_to_trash">წაშლილებში გადატანა</string>
+    <string name="compare_changed">ერთ-ერთი ჩანიშვნა ახლახან შეიცვალა, ამიტომ არაფერი გადატანილა. ხელახლა ნახეთ შედარება.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d სტრიქონი მხოლოდ ამ ვერსიაშია</item>
+        <item quantity="other">%1$d სტრიქონი მხოლოდ ამ ვერსიაშია</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d უცვლელი სტრიქონი</item>
+        <item quantity="other">%1$d უცვლელი სტრიქონი</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">წაკითხვა</string>
+    <string name="edit_note">რედაქტირება</string>
+    <string name="typeface_serif">სერიფიანი</string>
+    <string name="font">შრიფტი</string>
+    <string name="list_font">ჩანიშვნების სიის შრიფტი</string>
+    <string name="show_sizes">ფაილის ზომის ჩვენება</string>
+    <string name="open_links">ბმულები: ხაზგასმა და შეხებით გახსნა</string>
+    <string name="licenses_explanation">შრიფტები და ბიბლიოთეკები ფორმატირებული ტექსტისთვის</string>
+    <string name="save">შენახვა</string>
+    <string name="do_not_save">შენახვის გარეშე</string>
+    <string name="save_question">გსურთ ცვლილებების შენახვა?</string>
+    <string name="save_question_text">თუ არ შეინახავთ, ჩანიშვნას წინანდელი ტექსტი დაუბრუნდება. რაც აკრიფეთ, 30 დღის განმავლობაში დარჩება განყოფილებაში „წინა ვერსიები“.</string>
+    <string name="save_question_new">თუ არ შეინახავთ, ახალი ჩანიშვნა წაშლილებში გადავა და იქ 30 დღის განმავლობაში დარჩება.</string>
+    <string name="message_discarded">ცვლილებები არ შენახულა</string>
+    <string name="reason_discarded">არ შენახულა ჩანიშვნის დახურვისას</string>
+    <string name="confirm_changes">შეკითხვა შეცვლილი ჩანიშვნის დახურვამდე</string>
+    <string name="confirm_changes_explanation">ღილაკზე „შენახვა“ შეხების შემდეგ შეკითხვა აღარ გამოჩნდება. ტექსტი წერისას თავისითაც ინახება, ამიტომ აპის შეჩერებისას არაფერი დაიკარგება.</string>
+    <string name="separators">ხაზები ჩანიშვნებს შორის</string>
+    <string name="sign_in_other_account">თქვენი ჩანიშვნების საქაღალდე ამ ანგარიშს არ ეკუთვნის. აირჩიეთ ანგარიში, რომელსაც ის ეკუთვნის, ან ჯერ პარამეტრებში გადით ანგარიშიდან.</string>
+    <string name="sign_in_not_available">Google არ იძლევა შესვლის ნებართვას ამ ტელეფონზე ან აპის ამ ვერსიაში. საჭიროა Google Play Services. თქვენი ჩანიშვნები ტელეფონზე დარჩება.</string>
+    <string name="message_setting_failed">პარამეტრის შენახვა ვერ მოხერხდა. ტელეფონის მეხსიერება სავსე ხომ არ არის?</string>
+</resources>
