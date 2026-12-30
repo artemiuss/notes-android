@@ -94,6 +94,7 @@
     <string name="find_next">Следующее совпадение</string>
     <string name="line_numbers">Номера строк</string>
     <string name="current_line">Выделять текущую строку</string>
+    <string name="highlight">Подсветка Markdown</string>
     <string name="auto_indent">Новая строка с тем же отступом</string>
     <string name="auto_capitals">Предложения с заглавной буквы</string>
     <string name="suggestions">Подсказывать и исправлять слова</string>

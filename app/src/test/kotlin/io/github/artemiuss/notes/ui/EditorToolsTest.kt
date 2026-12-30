@@ -963,4 +963,50 @@ class EditorToolsTest : AppTest() {
         assertTrue(maxOf(usual, full) < plain * 5 + 20_000, "$plain µs became $full µs")
         assertTrue(maxOf(enter, next, tick) < 50_000, "$enter, $next, $tick µs")
     }
+
+    @Test
+    @Config(sdk = [36])
+    fun `the longest note stays fast with Markdown highlighted`() {
+        val part = """
+            ## Shopping, part one
+
+            - [ ] **Їжак** купив 25 _яблук_ і `3` груші, потім пішов додому.
+            1. some *more* text, that is ~~not~~ long, with snake_case and 2 * 3 * 4
+
+            ```sh
+            echo "**not bold**"
+            ```
+
+        """.trimIndent()
+        val lines = part.repeat(980_000 / part.toByteArray().size)
+        val text = lines + "a **b** _c_ `d` ".repeat(5_000) + "\n" + lines   // 80 KB in one line
+        assertTrue(text.toByteArray().size in 2_000_000..TextFormat.MAX_BYTES)
+        open(text)
+        fun best(times: Int = 5, block: () -> Unit) = (1..times).minOf { measureNanoTime(block) } / 1_000
+        /** With all that Android does before the next drawing, and with the drawing of what is behind the text. */
+        fun frame(view: NoteEditText, change: () -> Unit) = best(20) {
+            change()
+            view.viewTreeObserver.dispatchOnPreDraw()
+            view.draw(Canvas(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)))
+        }
+        val times = listOf(false, true).map { on ->
+            runBlocking { settings.update { it.copy(highlight = on) } }
+            waitUntil { field { it.scroller().highlight != null } == on }
+            val typing = listOf(30, lines.length - 50, lines.length + 40_001, text.length - 200).map { cursor ->
+                field {
+                    it.requestFocus()
+                    it.setSelection(cursor)
+                }
+                pause(500)
+                field { frame(it.scroller()) { it.text.insert(cursor, "b") } }
+            }
+            val fence = field { frame(it.scroller()) { it.text.insert(0, "```\n") } }
+            var y = 0
+            val scroll = field { frame(it.scroller()) { it.scroller().scrollTo(0, ++y * it.scroller().height * 3 / 2) } }
+            println("2 MB, highlighted: $on, in µs: letter at the start, in the middle, in a long line and at the end $typing, new fence $fence, scrolling $scroll")
+            typing + fence + scroll
+        }
+        // The computer that runs this may be busy.
+        for ((plain, highlighted) in times[0] zip times[1]) assertTrue(highlighted < plain * 2 + 20_000, "$plain µs became $highlighted µs")
+    }
 }

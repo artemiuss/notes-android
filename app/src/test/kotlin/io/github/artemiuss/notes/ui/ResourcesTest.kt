@@ -75,7 +75,7 @@ class ResourcesTest {
         val file = folder.root.resolve("settings.preferences_pb")
         val store = SettingsStore(PreferenceDataStoreFactory.create(scope = backgroundScope) { file })
         assertEquals(Settings(), store.settings.first())
-        val changed = Settings(Theme.DARK, 18, NoteTypeface.JETBRAINS_MONO, wrapLines = false, lineNumbers = false, currentLine = false, LineSpacing.WIDE,
+        val changed = Settings(Theme.DARK, 18, NoteTypeface.JETBRAINS_MONO, wrapLines = false, lineNumbers = false, currentLine = false, highlight = false, LineSpacing.WIDE,
             autoIndent = false, autoCapitals = true, suggestions = true, symbolRow = false, links = false, previews = false, sizes = false, separators = true, NoteTypeface.PT_SERIF, ListDensity.COMPACT, SortBy.NAME,
             ascending = true, confirmChanges = false)
         store.update { changed }

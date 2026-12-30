@@ -94,6 +94,7 @@
     <string name="find_next">Next match</string>
     <string name="line_numbers">Line numbers</string>
     <string name="current_line">Highlight the current line</string>
+    <string name="highlight">Highlight Markdown</string>
     <string name="auto_indent">Indent new lines like the one before</string>
     <string name="auto_capitals">Start sentences with a capital letter</string>
     <string name="suggestions">Suggest and correct words</string>
