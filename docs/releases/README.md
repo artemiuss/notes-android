@@ -40,6 +40,6 @@ Only a real installation shows what Android does. The app asks nobody but GitHub
 5. Nothing may be left: `adb shell dumpsys package install-sessions` (or `dumpsys package` on older versions) shows no open session of the app.
 6. Refusals: repeat steps 1 to 3 and decline the question of Android; the app says that nothing has changed. Then build 0.0.1 with the debug key of another computer; the app must say that the key is wrong, and Android must not ask at all. Then switch the emulator to flight mode during the download and try again afterwards.
 
-Until 0.4 is published, the release that is found is 0.3.3. It cannot update itself, but shows that the installation works. From 0.4 on, install the released 0.4.0 itself and let it update to the next version.
+Until 0.4 is published, the release that is found is 0.3.3. It cannot update itself, but shows that the installation works. This is a step back in the code: if 0.4 has changed the database, 0.3.3 cannot open the notes afterwards. Then step 4 only counts when the release that is found is 0.4 or newer. From 0.4 on, install the released 0.4.0 itself and let it update to the next version.
 
 For the next version: raise `versionCode` and `versionName` in `app/build.gradle.kts`, and write its release notes here.
