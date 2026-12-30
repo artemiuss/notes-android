@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Նշումներ</string>
+    <string name="back">Հետ</string>
+    <string name="cancel">Չեղարկել</string>
+    <string name="clear">Մաքրել</string>
+    <string name="connect">Միացնել Google Drive-ը</string>
+    <string name="connect_short">Միացնել</string>
+    <string name="choose_folder">Ընտրել պանակ</string>
+    <string name="decide">Որոշել</string>
+    <string name="delete">Ջնջել</string>
+    <string name="got_it">Պարզ է</string>
+    <string name="more_options">Այլ ընտրանքներ</string>
+    <string name="name">Անուն</string>
+    <string name="open">Բացել</string>
+    <string name="previous_versions">Նախորդ տարբերակներ</string>
+    <string name="rename">Վերանվանել</string>
+    <string name="restore">Վերականգնել</string>
+    <string name="sort_selected">Ընտրված է</string>
+    <string name="sign_in">Մուտք գործել</string>
+    <string name="sign_out">Դուրս գալ</string>
+    <string name="sync">Համաժամացում</string>
+    <string name="syncing">Համաժամացվում է…</string>
+    <string name="trash">Աղբարկղ</string>
+    <string name="try_again">Նորից փորձել</string>
+    <string name="undo">Հետարկել</string>
+    <string name="yesterday">Երեկ</string>
+    <string name="last_sync">Վերջին համաժամացումը՝ %1$s</string>
+    <string name="note_text">Նշման տեքստ</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Տեղափոխվեց աղբարկղ</string>
+    <string name="message_connect_first">Նշումները համաժամացնելու համար միացրեք Google Drive-ը</string>
+    <string name="message_failed">Չհաջողվեց։ Ոչինչ չի փոխվել։</string>
+    <string name="message_folder">Միացված է «%1$s» պանակը</string>
+    <string name="message_restored">Վերականգնվեց «%1$s» անունով</string>
+    <string name="message_signed_out">Դուք դուրս եկաք հաշվից</string>
+    <string name="message_settings_lost">Կարգավորումները վնասվել էին և վերադարձվել են կանխադրված արժեքներին։ Նշումներն այլևս ամրացված չեն, բայց բուն նշումները չեն տուժել։</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Հակասություն՝ Drive-ի տարբերակ</string>
+    <string name="state_conflict_phone">Հակասություն՝ հեռախոսի տարբերակ</string>
+    <string name="state_damaged">Վնասված է այս հեռախոսում</string>
+    <string name="state_not_in_drive">Drive-ում չկա</string>
+    <string name="state_only_on_phone">Միայն այս հեռախոսում</string>
+    <string name="state_recovered">Վերականգնված տեքստ</string>
+    <string name="state_removal_approved">Կհեռացվի հաջորդ համաժամացման ժամանակ</string>
+    <string name="state_removal_asked">Հեռացվե՞լ է Drive-ից</string>
+    <string name="state_synced">Համաժամացված է</string>
+    <string name="state_waiting">Սպասում է վերբեռնման</string>
+
+    <!-- Note list -->
+    <string name="notes">Նշումներ</string>
+    <string name="new_note">Նոր նշում</string>
+    <string name="new_note_name">Նոր նշում.md</string>
+    <string name="no_notes">Դեռ նշումներ չկան։ Հպեք +-ին՝ առաջինը գրելու համար։</string>
+    <string name="date">Ամսաթիվ</string>
+    <string name="sorted">Դասավորություն՝ %1$s</string>
+    <string name="sort_newest">Սկզբում նորերը</string>
+    <string name="sort_oldest">Սկզբում հները</string>
+    <string name="sort_a_z">Անուն, A-ից Z</string>
+    <string name="sort_z_a">Անուն, Z-ից A</string>
+    <string name="search">Որոնել</string>
+    <string name="search_hint">Որոնել անուններում և տեքստերում</string>
+    <string name="close_search">Փակել որոնումը</string>
+    <string name="nothing_found">«%1$s» հարցմամբ ոչինչ չի գտնվել</string>
+    <string name="banner_unsaved">Չհաջողվեց պահել «%1$s» նշման տեքստը։ Մի՛ փակեք հավելվածը։ Այն շարունակում է փորձել։</string>
+    <string name="banner_sign_in">Համաժամացումը դադարել է։ Google-ը խնդրում է նորից մուտք գործել։ Ձեր նշումներն ապահով պահված են այս հեռախոսում։</string>
+    <string name="banner_not_connected">Ձեր նշումները միայն այս հեռախոսում են։ Միացրեք Google Drive-ը՝ դրանք համաժամացնելու համար։</string>
+    <string name="banner_no_folder">Ընտրեք Google Drive-ի այն պանակը, որտեղ ձեր նշումներն են։</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Պահված չէ</string>
+    <string name="editor_saving">Պահվում է…</string>
+    <string name="editor_waiting">Պահված է հեռախոսում, սպասում է վերբեռնման</string>
+    <string name="save_failed">Չհաջողվեց պահել տեքստը հեռախոսում։ Հնարավոր է՝ ազատ տեղ չկա։ Տեքստը դեռ այստեղ է, և հավելվածը շարունակում է փորձել։ Մի՛ փակեք հավելվածը։</string>
+    <string name="notice_conflict_copy">Մինչ դուք մուտքագրում էիք, այս նշումը փոխվեց Drive-ում։ Ձեր տեքստն այժմ այս առանձին պատճենում է։ Սկզբնական նշման մեջ Drive-ի տարբերակն է։</string>
+    <string name="notice_new_note">Մինչ դուք մուտքագրում էիք, սկզբնական նշումը հեռացվեց։ Ձեր տեքստը պահվել է որպես նոր նշում՝ «%1$s»։</string>
+    <string name="notice_removed">Այս նշումը հեռացվել է և գտնվում է աղբարկղում։ Եթե փոխեք տեքստը, այն կդառնա նոր նշում։</string>
+    <string name="mark_conflict_phone">Նշումը փոխվել է և՛ այս հեռախոսում, և՛ Drive-ում։ Այս պատճենում այս հեռախոսի տարբերակն է, իսկ սկզբնական նշման մեջ՝ Drive-ի տարբերակը։ Երկուսն էլ պահպանվել են։</string>
+    <string name="mark_conflict_drive">Նշումը փոխվել է և՛ այս հեռախոսում, և՛ Drive-ում։ Սա Drive-ի տարբերակն է, իսկ այս հեռախոսի տարբերակն առանձին պատճենում է։ Երկուսն էլ պահպանվել են։</string>
+    <string name="mark_recovered">Այս տեքստը գրվել էր մեկ այլ սարքում, և վերբեռնման ժամանակ դրա փոխարեն ուրիշ տեքստ էր գրվել։ Հավելվածն այն պահել է որպես առանձին նշում։</string>
+    <string name="mark_recovered_several">Հնարավոր է՝ վերբեռնման ժամանակ մեկ այլ սարքի տեքստերի փոխարեն ուրիշ տեքստ է գրվել։ Դրանք 30 օր կլինեն այս նշման նախորդ տարբերակներում։</string>
+    <string name="mark_removal_asked">Drive-ի պանակից միանգամից շատ նշումներ են անհետացել, և սա դրանցից մեկն է։</string>
+    <string name="read_only_not_utf8">Այս ֆայլը UTF-8 չէ, ուստի այստեղ այն կարելի է միայն կարդալ։ Որոշ նիշեր կարող են սխալ լինել։ UTF-8 պատճենը կարելի է փոփոխել, իսկ այս ֆայլը կմնա անփոփոխ։</string>
+    <string name="read_only_too_large">Այս ֆայլը 2 ՄԲ-ից մեծ է, ուստի այստեղ այն կարելի է միայն կարդալ։</string>
+    <string name="damaged_explanation">Այս նշման տեքստը վնասված է այս հեռախոսում։ Եթե նշումը Drive-ում կա, հաջորդ համաժամացումը նորից կներբեռնի այն։ Նայեք նաև նախորդ տարբերակները։</string>
+    <string name="note_missing">Այս նշումն այլևս գոյություն չունի։ Նայեք աղբարկղում։</string>
+    <string name="redo">Կրկնել</string>
+    <string name="find_in_note">Գտնել նշման մեջ</string>
+    <string name="find_position">%1$d / %2$d</string>
+    <string name="find_previous">Նախորդ համընկնումը</string>
+    <string name="find_next">Հաջորդ համընկնումը</string>
+    <string name="line_numbers">Տողերի համարներ</string>
+    <string name="current_line">Ընդգծել ընթացիկ տողը գույնով</string>
+    <string name="highlight">Գունավորել Markdown-ը</string>
+    <string name="auto_indent">Նոր տողը սկսել նախորդի նահանջով</string>
+    <string name="auto_capitals">Նախադասությունները սկսել մեծատառով</string>
+    <string name="suggestions">Առաջարկել և ուղղել բառերը</string>
+    <string name="line_spacing">Միջտողային տարածություն</string>
+    <string name="line_spacing_tight">Նեղ</string>
+    <string name="line_spacing_normal">Սովորական</string>
+    <string name="line_spacing_wide">Լայն</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Համաժամացնել հիմա</string>
+    <string name="never_synced">Դեռ չի համաժամացվել</string>
+    <string name="last_success">Վերջին հաջող համաժամացումը՝ %1$s</string>
+    <string name="needs_attention">Պահանջում են ուշադրություն</string>
+    <string name="activity">Գործողություններ</string>
+    <string name="no_activity">Դեռ ոչինչ տեղի չի ունեցել։</string>
+    <string name="result_finished">Ավարտվեց առանց խնդիրների</string>
+    <string name="result_no_folder">Google Drive-ի պանակ միացված չէ։ Նշումները միայն այս հեռախոսում են։</string>
+    <string name="result_already_running">Այդ պահին դեռ ընթանում էր մեկ այլ համաժամացում։</string>
+    <string name="result_cancelled">Համաժամացումն ընդհատվեց։ Հաջորդը կշարունակի այն։</string>
+    <string name="result_folder_unavailable">Պանակը Drive-ում հասանելի չէ կամ այնտեղ աղբարկղում է։ Այդ պատճառով ոչ մի նշում չի փոխվել։</string>
+    <string name="result_sign_in_needed">Google-ը խնդրում է նորից մուտք գործել։ Մինչ այդ փոփոխությունները մնում են հեռախոսում։</string>
+    <string name="result_drive_error">Չհաջողվեց կապվել Google Drive-ի հետ, կամ այն մերժեց հարցումը։ Փոփոխությունները մնում են հեռախոսում և կուղարկվեն ավելի ուշ։</string>
+    <string name="database_unreadable">Այս հեռախոսի նշումները հնարավոր չէ կարդալ։ Հավելվածը ոչինչ չի փոխել և չի ջնջել։ Փակեք հավելվածը և նորից բացեք։ Եթե ավելի հին տարբերակ եք տեղադրել, նորից տեղադրեք ավելի նորը։</string>
+    <string name="result_storage_error">Հեռախոսը չկարողացավ պահել նշումները։ Ստուգեք ազատ տեղը։</string>
+    <string name="not_in_drive_explanation">Ֆայլն ընդմիշտ ջնջվել է, կամ հավելվածը կորցրել է դրա հասանելիությունը։ Նշումը դեռ այս հեռախոսում է։</string>
+    <string name="delete_from_phone">Ջնջել հեռախոսից</string>
+    <string name="upload_again">Նորից վերբեռնել Drive</string>
+    <string name="removals_explanation">Դրանք դեռ այս հեռախոսում են։ Դիտավորյա՞լ են հեռացվել։</string>
+    <string name="remove_from_phone">Այո, տեղափոխել աղբարկղ</string>
+    <string name="keep_and_upload">Ոչ, նորից վերբեռնել</string>
+    <string name="event_uploaded">Վերբեռնվել է</string>
+    <string name="event_downloaded">Ներբեռնվել է</string>
+    <string name="event_created">Ստեղծվել է Drive-ում</string>
+    <string name="event_trashed">Տեղափոխվել է Drive-ի աղբարկղ</string>
+    <string name="event_removed">Տեղափոխվել է այս հեռախոսի աղբարկղ</string>
+    <string name="event_deletion_cancelled">Ջնջումը չեղարկվել է, քանի որ նշումը փոխվել էր Drive-ում</string>
+    <string name="event_conflict">Հակասություն, երկու տարբերակն էլ պահպանվել է</string>
+    <string name="event_recovered">Փոխարինված տեքստը վերականգնվել է</string>
+    <string name="event_renamed">Վերանվանվել է Drive-ում</string>
+    <string name="event_name_replaced">Վերանվանվել է երկու կողմում, պահպանվել է Drive-ի անունը</string>
+    <string name="event_previous_name">Անունը հեռախոսում՝ %1$s</string>
+    <string name="event_not_in_drive">Չի գտնվել Drive-ում</string>
+    <string name="event_history_unavailable">Չհաջողվեց ստուգել՝ արդյոք որևէ փոփոխություն կորել է</string>
+    <string name="event_failed">Չի համաժամացվել</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Նշումներն այս աղբարկղում մնում են 30 օր։</string>
+    <string name="trash_empty">Աղբարկղը դատարկ է։ Ջնջված նշումներն այստեղ մնում են 30 օր։</string>
+    <string name="versions_hint">Համաժամացման ժամանակ փոխարինված տեքստերը և ձեր չպահած փոփոխություններն այստեղ մնում են 30 օր։ Վերականգնելիս ստեղծվում է նոր նշում։</string>
+    <string name="versions_empty">Նախորդ տարբերակներ չկան։ Համաժամացման ժամանակ փոխարինված տեքստերը և ձեր չպահած փոփոխություններն այստեղ մնում են 30 օր։</string>
+    <string name="reason_deleted_on_phone">Ջնջվել է այս հեռախոսում</string>
+    <string name="reason_removed_in_drive">Ջնջվել կամ տեղափոխվել է Drive-ում</string>
+    <string name="reason_folder_changed">Փոխվել է Drive-ի պանակը կամ հաշիվը</string>
+    <string name="reason_previous_version">Փոխարինվել է Drive-ի տարբերակով</string>
+    <string name="reason_overwritten">Փոխարինվել է Drive-ում վերբեռնման ժամանակ</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Դիտել տեքստը</string>
+    <string name="saved_damaged">Այս տեքստը վնասված է հեռախոսում, և այն հնարավոր չէ ցույց տալ։</string>
+    <string name="saved_missing">Այս գրառումն այլևս աղբարկղում չէ։</string>
+
+    <!-- Settings -->
+    <string name="settings">Կարգավորումներ</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Առանց դրա նշումները մնում են միայն այս հեռախոսում</string>
+    <string name="account">Հաշիվ</string>
+    <string name="folder">Պանակ</string>
+    <string name="no_folder">Դեռ ընտրված չէ</string>
+    <string name="sign_out_explanation">Հավելվածը նախ ցույց կտա, թե ինչ կլինի նշումների հետ</string>
+    <string name="theme">Թեմա</string>
+    <string name="theme_system">Ինչպես համակարգում</string>
+    <string name="theme_light">Բաց</string>
+    <string name="theme_dark">Մուգ</string>
+    <string name="typeface_monospace">Համակարգի հավասարալայն</string>
+    <string name="typeface_sans">Առանց սերիֆների</string>
+    <string name="wrap_lines">Տողադարձել երկար տողերը</string>
+    <string name="font_size">Տառաչափ</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Ջրել բույսերը</string>
+    <string name="lists">Ցանկեր</string>
+    <string name="density_comfortable">Ազատ</string>
+    <string name="density_compact">Սեղմ, ավելի շատ նշումներ էկրանին</string>
+    <string name="show_previews">Ցույց տալ տեքստի սկիզբը</string>
+    <string name="about">Հավելվածի մասին</string>
+    <string name="licenses">Լիցենզիաներ</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Հավելվածը ձեր նշումները պահում է որպես սովորական .md և .txt ֆայլեր Google Drive-ի ձեր ընտրած պանակում։</string>
+    <string name="sign_in_privacy">Google-ը կխնդրի Google Drive-ի հասանելիություն։ Նշումները փոխանցվում են միայն այս հեռախոսի և Google Drive-ի միջև։</string>
+    <string name="sign_in_google">Մուտք գործել Google-ով</string>
+    <string name="sign_in_refused">Հասանելիություն չի տրվել։ Առանց դրա համաժամացումը չի կարող աշխատել։</string>
+    <string name="drive_unreachable">Չհաջողվեց կապվել Google Drive-ի հետ։ Ստուգեք կապը։</string>
+    <string name="my_drive">Իմ դրայվը</string>
+    <string name="folder_explanation">Բացեք այն պանակը, որտեղ ձեր նշումներն են։ Համաժամացվում են դրա .md և .txt ֆայլերը, իսկ ենթապանակները՝ ոչ։</string>
+    <string name="no_subfolders">Այստեղ ենթապանակներ չկան</string>
+    <string name="use_this_folder">Օգտագործել այս պանակը</string>
+    <string name="connect_folder">Միացնել պանակը</string>
+    <string name="change_folder">Փոխել պանակը</string>
+    <string name="new_folder">Նոր պանակը՝ %1$s</string>
+    <string name="old_folder">Ընթացիկ պանակը՝ %1$s</string>
+    <string name="checking_notes">Ստուգվում է, թե որ նշումներն են ապահով պահված Drive-ում…</string>
+    <string name="changing_folder">Ստուգվում են անավարտ վերբեռնումները, և փոխվում է կապը…</string>
+    <string name="no_notes_affected">Այս հեռախոսում նշումներ չկան, ուստի այստեղ ոչինչ չի փոխվի։</string>
+    <string name="confirmed_explanation">Դրանք այս հեռախոսից կտեղափոխվեն հավելվածի աղբարկղ, որտեղ կմնան 30 օր։ Drive-ի ֆայլերը չեն փոխվի։</string>
+    <string name="others_explanation">Դրանց տեքստը Drive-ում չկա, կամ դա հնարավոր չեղավ ստուգել։ Միակ օրինակը գուցե այս հեռախոսում է։</string>
+    <string name="others_keep">Թողնել և վերբեռնել նոր պանակ</string>
+    <string name="others_keep_sign_out">Թողնել այս հեռախոսում</string>
+    <string name="others_trash">Տեղափոխել հավելվածի աղբարկղ 30 օրով</string>
+    <string name="change_unsaved">Չհաջողվեց պահել բացված նշման տեքստը։ Նախ վերադարձեք այդ նշմանը։</string>
+    <string name="change_unreachable">Չհաջողվեց կապվել Google Drive-ի հետ՝ անավարտ վերբեռնումը ստուգելու համար։ Ոչինչ չի փոխվել։ Նորից փորձեք, երբ կապ լինի։</string>
+    <string name="change_sign_in_title">Նախ մուտք գործեք հին հաշիվ</string>
+    <string name="change_sign_in">Վերբեռնումներից մեկն ընդհատվել է։ Հավելվածը պետք է Drive-ում ստուգի՝ արդյոք դրա պատճառով կորել է մեկ այլ սարքում արված փոփոխություն։ Դեռ ոչինչ չի փոխվել։</string>
+    <string name="skip_check_explanation">Եթե այլևս չեք կարող մուտք գործել այդ հաշիվ, կարող եք շարունակել առանց ստուգման։ Այս հեռախոսի ձեր նշումները չեն տուժի, բայց եթե մեկ այլ սարքում արված փոփոխություն է կորել, հավելվածը չի կարողանա այն վերականգնել։</string>
+    <string name="skip_check">Շարունակել առանց ստուգման</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Համաժամացում, %1$d նշում պահանջում է ուշադրություն</item>
+        <item quantity="other">Համաժամացում, %1$d նշում պահանջում է ուշադրություն</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive-ի պանակից անհետացել է %1$d նշում։ Դիտավորյա՞լ է հեռացվել։</item>
+        <item quantity="other">Drive-ի պանակից անհետացել է %1$d նշում։ Դիտավորյա՞լ են հեռացվել։</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive-ի պանակից անհետացել է %1$d նշում</item>
+        <item quantity="other">Drive-ի պանակից անհետացել է %1$d նշում</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">Չհաջողվեց համաժամացնել %1$d նշում։ Հաջորդ համաժամացումը նորից կփորձի։</item>
+        <item quantity="other">Չհաջողվեց համաժամացնել %1$d նշում։ Հաջորդ համաժամացումը նորից կփորձի։</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Մնացել է %1$d օր</item>
+        <item quantity="other">Մնացել է %1$d օր</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">Այս հեռախոսից %1$d նշում կվերբեռնվի այս պանակ։ Պանակի նշումները կներբեռնվեն։ Ոչինչ չի ջնջվի։</item>
+        <item quantity="other">Այս հեռախոսից %1$d նշում կվերբեռնվի այս պանակ։ Պանակի նշումները կներբեռնվեն։ Ոչինչ չի ջնջվի։</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d նշում ապահով պահված է Drive-ում</item>
+        <item quantity="other">%1$d նշում ապահով պահված է Drive-ում</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d նշում գուցե միայն այս հեռախոսում է</item>
+        <item quantity="other">%1$d նշում գուցե միայն այս հեռախոսում է</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Ամրացնել վերևում</string>
+    <string name="unpin">Ապամրացնել</string>
+    <string name="pinned">Ամրացված է</string>
+    <string name="share">Կիսվել</string>
+    <string name="share_empty">Կիսվելու տեքստ չկա</string>
+    <string name="share_too_long">Այս նշումը չափազանց երկար է, Android-ը չի կարող այն փոխանցել այլ հավելվածի</string>
+    <string name="received_empty">Ոչինչ չի պահվել, քանի որ դրանում տեքստ չկար</string>
+    <string name="received_not_saved">Չհաջողվեց պահել ստացված տեքստը։ Հնարավոր է՝ ազատ տեղ չկա։ Մի՛ փակեք հավելվածը։ Այն շարունակում է փորձել։</string>
+    <string name="behaviour">Հավելված</string>
+    <string name="app_lock">Հավելվածի կողպում</string>
+    <string name="app_lock_explanation">Հավելվածը բացելիս պահանջում է հեռախոսի մատնահետքը, դեմքը կամ PIN կոդը։ Սա թաքցնում է նշումները նրանից, ով ձեռքին ունի ձեր ապակողպված հեռախոսը։ Նշումները չեն գաղտնագրվում։</string>
+    <string name="open_last">Բացել վերջին նշումը</string>
+    <string name="open_last_explanation">Սկսել այն նշումից, որը բաց էր հավելվածից դուրս գալիս</string>
+    <string name="language">Լեզու</string>
+    <string name="language_explanation">Բացում է այս հավելվածի կարգավորումները հեռախոսում</string>
+    <string name="version">Տարբերակ %1$s</string>
+    <string name="source_code">Սկզբնական կոդ</string>
+    <string name="locked">Ձեր նշումները կողպված են</string>
+    <string name="unlock">Ապակողպել</string>
+    <string name="unlock_title">Ապակողպեք ձեր նշումները</string>
+    <string name="lock_on_title">Միացնել հավելվածի կողպումը</string>
+    <string name="lock_off_title">Անջատել հավելվածի կողպումը</string>
+    <string name="message_no_screen_lock">Նախ հեռախոսի կարգավորումներում սահմանեք PIN կոդ, նախշ կամ գաղտնաբառ։ Հավելվածի կողպումն օգտագործում է այն։</string>
+    <string name="message_lock_off">Հավելվածի կողպումն այժմ անջատված է, քանի որ հեռախոսն այլևս էկրանի կողպում չունի</string>
+    <string name="symbol_row">Նշանների տող ստեղնաշարի վերևում</string>
+    <string name="symbol_task">Նշավանդակ</string>
+    <string name="symbol_list">Ցանկի տարր</string>
+    <string name="symbol_heading">Վերնագիր</string>
+    <string name="symbol_outdent">Փոքրացնել նահանջը</string>
+    <string name="symbol_indent">Մեծացնել նահանջը</string>
+    <string name="symbol_bold">Թավ</string>
+    <string name="symbol_italic">Շեղ</string>
+    <string name="symbol_code">Կոդ</string>
+    <string name="symbol_quote">Մեջբերում</string>
+    <string name="symbol_link">Հղում</string>
+    <string name="symbol_strike">Վրագծված</string>
+    <string name="full_screen">Լիաէկրան</string>
+    <string name="leave_full_screen">Դուրս գալ լիաէկրան ռեժիմից</string>
+    <string name="copy_as_utf8">Ստեղծել փոփոխելի պատճեն</string>
+    <string name="widget_description">Սկսում է նոր նշում</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Համեմատել</string>
+    <string name="compare_with_other">Համեմատել մյուս տարբերակի հետ</string>
+    <string name="compare_from_drive">Drive-ից</string>
+    <string name="compare_from_phone">Այս հեռախոսից</string>
+    <string name="compare_from_device">«%1$s» սարքից</string>
+    <string name="compare_original">Սկզբնական նշում</string>
+    <string name="compare_copy">Հակասության պատճեն</string>
+    <string name="compare_previous">Նախորդ տարբերակ</string>
+    <string name="compare_current">Ընթացիկ տեքստ</string>
+    <string name="compare_choose">«%1$s» նշումն ունի մի քանի այլ տարբերակ։ Որի՞ հետ եք ուզում համեմատել։</string>
+    <string name="compare_nothing">Այս նշման այլ տարբերակ այլևս չկա։ Հնարավոր է՝ այն վերանվանվել է, տեղափոխվել կամ ջնջվել։</string>
+    <string name="compare_gone">«%1$s» նշումն այլևս գոյություն չունի։ Նայեք աղբարկղում։</string>
+    <string name="compare_damaged">«%1$s» նշման տեքստը վնասված է այս հեռախոսում, ուստի հնարավոր չէ այն համեմատել։</string>
+    <string name="compare_open">Բացել «%1$s» նշումը</string>
+    <string name="compare_same">Տեքստերը նույնն են։</string>
+    <string name="compare_same_line_breaks">Տեքստերը նույնն են։ Ֆայլերը տարբերվում են միայն նրանով, թե ինչպես են պահված տողերի վերջերը՝ ինչպես Windows-ում կամ ինչպես այլ համակարգերում։</string>
+    <string name="compare_same_mark">Տեքստերը նույնն են։ Ֆայլերը տարբերվում են միայն նրանով, թե ինչպես են պահված տողերի վերջերը, կամ սկզբում գտնվող անտեսանելի նշանով։</string>
+    <string name="compare_same_unreadable">Այն, ինչ հնարավոր է ցույց տալ, նույնն է, բայց ֆայլերը նույնը չեն։ Դրանցից առնվազն մեկը UTF-8 չէ։</string>
+    <string name="compare_rough">Այս տեքստերը շատ տարբեր են, ուստի երկուսում էլ առկա որոշ տողեր կարող են ցուցադրվել որպես փոփոխված։</string>
+    <string name="compare_not_utf8">UTF-8 չէ, որոշ նիշեր կարող են սխալ լինել</string>
+    <string name="compare_unsaved">Դեռ պահված չէ։ Մինչև չպահվի, երկու տարբերակն էլ պետք է մնան։</string>
+    <string name="compare_with_current">Համեմատել ընթացիկ տեքստի հետ</string>
+    <string name="compare_removed_lines">«Հեռացված» նշումով տողերն այս տարբերակում են՝</string>
+    <string name="compare_added_lines">«Ավելացված» նշումով տողերն այս տարբերակում են՝</string>
+    <string name="compare_removed_line">Հեռացված՝ %1$s</string>
+    <string name="compare_added_line">Ավելացված՝ %1$s</string>
+    <string name="compare_empty_line">դատարկ տող</string>
+    <string name="compare_unfold">Ցույց տալ այս տողերը</string>
+    <string name="compare_keep">Թողնել այս տարբերակը</string>
+    <string name="compare_keep_title">Թողնե՞լ միայն մեկ տարբերակ</string>
+    <string name="compare_keep_text">«%1$s» նշումը կտեղափոխվի աղբարկղ, որտեղից այն կարող եք վերականգնել 30 օրվա ընթացքում։\n\n«%2$s» նշումը կմնա անփոփոխ։</string>
+    <string name="compare_move_to_trash">Տեղափոխել աղբարկղ</string>
+    <string name="compare_changed">Նշումներից մեկը հենց նոր փոխվեց, ուստի ոչինչ չի տեղափոխվել։ Նորից նայեք համեմատությունը։</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d տող կա միայն այս տարբերակում</item>
+        <item quantity="other">%1$d տող կա միայն այս տարբերակում</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d անփոփոխ տող</item>
+        <item quantity="other">%1$d անփոփոխ տող</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Կարդալ</string>
+    <string name="edit_note">Փոփոխել</string>
+    <string name="typeface_serif">Սերիֆներով</string>
+    <string name="font">Տառատեսակ</string>
+    <string name="list_font">Նշումների ցանկի տառատեսակ</string>
+    <string name="show_sizes">Ցույց տալ ֆայլի չափը</string>
+    <string name="open_links">Հղումներ՝ ընդգծել և բացել հպումով</string>
+    <string name="licenses_explanation">Տառատեսակներ և գրադարաններ ձևաչափված տեքստի համար</string>
+    <string name="save">Պահել</string>
+    <string name="do_not_save">Չպահել</string>
+    <string name="save_question">Պահե՞լ փոփոխությունները</string>
+    <string name="save_question_text">Եթե չպահեք, նշման մեջ կվերադառնա նախկին տեքստը։ Ձեր մուտքագրածը 30 օր կմնա «Նախորդ տարբերակներ» բաժնում։</string>
+    <string name="save_question_new">Եթե չպահեք, նոր նշումը կտեղափոխվի աղբարկղ, որտեղ կմնա 30 օր։</string>
+    <string name="message_discarded">Փոփոխությունները չեն պահվել</string>
+    <string name="reason_discarded">Չի պահվել նշումը փակելիս</string>
+    <string name="confirm_changes">Հարցնել փոփոխված նշումը փակելուց առաջ</string>
+    <string name="confirm_changes_explanation">«Պահել» կոճակին հպելուց հետո չի հարցնում։ Տեքստն ինքնաբերաբար նույնպես պահվում է մուտքագրելիս, ուստի հավելվածի կանգ առնելու դեպքում ոչինչ չի կորչի։</string>
+    <string name="separators">Գծեր նշումների միջև</string>
+    <string name="sign_in_other_account">Ձեր նշումների պանակն այս հաշվին չի պատկանում։ Ընտրեք այն հաշիվը, որին պատկանում է պանակը, կամ նախ դուրս եկեք հաշվից կարգավորումներում։</string>
+    <string name="sign_in_not_available">Google-ը թույլ չի տալիս մուտք գործել այս հեռախոսում կամ հավելվածի այս տարբերակում։ Դրա համար անհրաժեշտ են Google Play ծառայությունները։ Ձեր նշումները մնում են հեռախոսում։</string>
+    <string name="message_setting_failed">Չհաջողվեց պահել կարգավորումը։ Հեռախոսի հիշողությունը լի՞ն է։</string>
+</resources>
