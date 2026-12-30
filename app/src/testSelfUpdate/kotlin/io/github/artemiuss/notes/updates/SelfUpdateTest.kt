@@ -7,6 +7,8 @@ import io.github.artemiuss.notes.ui.MemoryPreferences
 import io.github.artemiuss.notes.updates.SelfUpdate.Problem
 import io.github.artemiuss.notes.updates.SelfUpdate.State
 import java.io.File
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.test.assertEquals
@@ -35,9 +37,9 @@ class FakePhone : UpdatePhone {
     override var isMetered = false
     var problem: Problem? = null
     var stageProblem: Problem? = null
-    val staged = mutableListOf<String>()
-    val committed = mutableListOf<Int>()
-    val abandoned = mutableListOf<Int>()
+    val staged = CopyOnWriteArrayList<String>()
+    val committed = CopyOnWriteArrayList<Int>()
+    val abandoned = CopyOnWriteArrayList<Int>()
     var onCommit: () -> Unit = {}
 
     override fun check(file: File, release: Release): Problem? {
@@ -61,7 +63,7 @@ class FakePhone : UpdatePhone {
     }
 
     /** Those that Android goes on with, whatever the app says. */
-    val open = mutableSetOf<Int>()
+    val open = CopyOnWriteArraySet<Int>()
 
     override fun isOpen(session: Int) = session in open
 
@@ -77,7 +79,7 @@ class SelfUpdateTest : RealAppTest() {
     private val phone = FakePhone()
     private var check: Check = Check.Newer(newRelease())
     private var result = Download.DONE
-    private var downloads = 0
+    @Volatile private var downloads = 0
     private var saved = true
     private var now = 1_000_000L
     private val store = MemoryPreferences()
