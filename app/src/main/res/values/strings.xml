@@ -350,4 +350,21 @@
     <string name="sign_in_other_account">This is not the account that the folder of your notes belongs to. Choose that account, or sign out in the settings first.</string>
     <string name="sign_in_not_available">Google does not allow the sign-in on this phone or for this version of the app. It needs Google Play services. Your notes stay on the phone.</string>
     <string name="message_setting_failed">The setting could not be stored. Is the storage of the phone full?</string>
+    <string name="replace_in_note">Replace in the note</string>
+    <string name="replace_with">Replace with</string>
+    <string name="replace">Replace</string>
+    <string name="replace_all_short">All</string>
+    <string name="replace_all">Replace all</string>
+    <string name="boxes">Boxes</string>
+    <string name="boxes_selected">Boxes in the selected lines</string>
+    <string name="boxes_everywhere">All boxes of the note</string>
+    <string name="boxes_move_done">Move done entries to the end</string>
+    <string name="boxes_uncheck">Uncheck all</string>
+    <string name="boxes_delete_done">Delete done entries</string>
+    <string name="message_replaced">Replaced: %1$s</string>
+    <string name="message_boxes_moved">Moved to the end: %1$s</string>
+    <string name="message_boxes_unchecked">Unchecked: %1$s</string>
+    <string name="message_boxes_deleted">Entries deleted: %1$s</string>
+    <string name="message_nothing_to_change">There is nothing to change</string>
+    <string name="message_too_large">The note would become larger than 2 MB. Nothing was changed.</string>
 </resources>

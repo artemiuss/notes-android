@@ -142,6 +142,8 @@ internal class NoteEditText(
 
     val text: String get() = session.text
 
+    fun fits(edit: Edit) = session.fits(edit)
+
     /** True while the soft keyboard is open. */
     var typing = false
 
@@ -338,6 +340,61 @@ internal class NoteEditText(
         withoutKeyboard {
             help(change.edit)
             field.setSelection(change.selectionStart, change.selectionEnd)
+        }
+    }
+
+    /** One match of the search. */
+    fun replace(edit: Edit) = withoutKeyboard { help(edit) }
+
+    /** The selection and the position at the top of the screen. */
+    class Place(val start: Int, val end: Int, val top: Int)
+
+    /** The selected lines, or nothing if the user does not see that something is selected. */
+    fun selection(): Pair<Int, Int> =
+        if (field.isFocused) field.run { minOf(selectionStart, selectionEnd) to maxOf(selectionStart, selectionEnd) } else 0 to 0
+
+    /** Returns how to take the change back. */
+    fun rewrite(change: Rewrite): TakeBack {
+        val before = Place(field.selectionStart, field.selectionEnd, session.top)
+        val (start, end) = change.move(before.start) to change.move(before.end)
+        // Lines that only got another order. The selected ones may not be together any more, and then something else would
+        // be selected. The screen stays at its place and does not follow a line.
+        val sameLength = change.edit.run { text.length == this.end - this.start }
+        val torn = sameLength && end - start != before.end - before.start
+        inPlace(Place(if (torn) end else start, end, if (sameLength) before.top else change.move(before.top))) { help(change.edit) }
+        return TakeBack(before)
+    }
+
+    /** Takes back the last change, with the cursor and the screen as they were [before]. */
+    inner class TakeBack(private val before: Place) {
+        private val step = session.history.last
+
+        /** False after any other change of the text. */
+        val possible: Boolean get() = session.history.last === step
+
+        operator fun invoke() {
+            if (!possible) return
+            val edit = session.history.undo(field.text) ?: return
+            inPlace(before) {
+                replaying = true
+                change(edit)
+                replaying = false
+            }
+        }
+    }
+
+    /** Android would scroll to the cursor. */
+    private fun inPlace(place: Place, change: () -> Unit) = withoutKeyboard {
+        val top = session.top
+        field.still = true
+        change()
+        if (place.start >= 0) field.setSelection(place.start, place.end)
+        field.still = true
+        doOnPreDraw { field.still = false }
+        invalidate()
+        if (place.top != top) doOnLayout {
+            session.top = place.top
+            scrollToTop()
         }
     }
 
@@ -551,7 +608,7 @@ internal class NoteEditText(
         private var pressedY = 0f
 
         /** Android scrolls to the cursor after every change of the text. True while it must not, until the cursor moves. */
-        private var still = false
+        var still = false
 
         init {
             id = R.id.note_text
@@ -724,14 +781,8 @@ internal class NoteEditText(
         }
 
         /** The cursor and the visible part of the text stay as they are. */
-        private fun toggle(edit: Edit) = withoutKeyboard {
-            val (start, end) = selectionStart to selectionEnd
-            still = true
-            help(edit)
-            if (start >= 0) setSelection(start, end)
-            still = true
-            this@NoteEditText.doOnPreDraw { still = false }
-            this@NoteEditText.invalidate()
+        private fun toggle(edit: Edit) {
+            inPlace(Place(selectionStart, selectionEnd, session.top)) { help(edit) }
             playSoundEffect(SoundEffectConstants.CLICK)
         }
 

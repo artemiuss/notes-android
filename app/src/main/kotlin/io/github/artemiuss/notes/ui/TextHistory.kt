@@ -10,7 +10,7 @@ import androidx.compose.runtime.setValue
  * Android has a history of its own, but apps cannot ask it whether there is something to undo, it keeps only the last
  * 20 steps, and it joins a change that follows typing, such as the next marker of a list, with what was typed.
  */
-class TextHistory(private val capacity: Int = 2_000_000) {
+class TextHistory(private val capacity: Int = CAPACITY) {
     /** At [start], [removed] became [inserted]. */
     private class Step(val start: Int, val removed: String, val inserted: String) {
         val size get() = removed.length + inserted.length + 32
@@ -26,6 +26,10 @@ class TextHistory(private val capacity: Int = 2_000_000) {
     var canUndo by mutableStateOf(false)
         private set
     var canRedo by mutableStateOf(false)
+        private set
+
+    /** The step that [undo] would take back. Only good for asking whether it is still the same one. */
+    var last: Any? by mutableStateOf(null)
         private set
 
     /** A change of the text. With [alone], it is a step of its own, whatever comes before and after it. */
@@ -100,9 +104,13 @@ class TextHistory(private val capacity: Int = 2_000_000) {
     private fun update() {
         canUndo = done.isNotEmpty()
         canRedo = undone.isNotEmpty()
+        last = done.lastOrNull()
     }
 
     private companion object {
+        /** The longest note has 2 million characters. A change of all of them must outlive the typing after it. */
+        const val CAPACITY = 5_000_000
+
         val WORD = Regex("""\s*\S*\s*""")
     }
 }

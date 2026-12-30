@@ -120,7 +120,7 @@ private fun convert(text: String): List<MarkdownRow> {
 }
 
 /** The nesting that is still understood. What is deeper stays visible as plain text. */
-private const val MAX_DEPTH = 50
+internal const val MAX_DEPTH = 50
 
 private const val MAX_CELLS = 50_000
 

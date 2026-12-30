@@ -17,6 +17,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -33,6 +34,8 @@ import io.github.artemiuss.notes.AppServices
 import io.github.artemiuss.notes.DriveFolder
 import io.github.artemiuss.notes.R
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -109,11 +112,20 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
     LaunchedEffect(model, resources) {
         model.messages.collectLatest {
             val text = if (it.argument == null) resources.getString(it.text) else resources.getString(it.text, it.argument)
-            val result = snackbar.showSnackbar(
-                text,
-                it.action?.let(resources::getString),
-                duration = if (it.action == null) SnackbarDuration.Short else SnackbarDuration.Long,
-            )
+            if (!it.holds()) return@collectLatest
+            val watching = launch {
+                snapshotFlow(it.holds).first { holds -> !holds }
+                snackbar.currentSnackbarData?.dismiss()
+            }
+            val result = try {
+                snackbar.showSnackbar(
+                    text,
+                    it.action?.let(resources::getString),
+                    duration = if (it.action == null) SnackbarDuration.Short else SnackbarDuration.Long,
+                )
+            } finally {
+                watching.cancel()
+            }
             if (result == SnackbarResult.ActionPerformed) it.onAction()
         }
     }

@@ -4,7 +4,7 @@ package io.github.artemiuss.notes.ui
 data class Edit(val start: Int, val end: Int, val text: String)
 
 private val LIST_ITEM = Regex("""([ \t]*)(?:([-*+])|(\d{1,9})([.)]))([ \t]+)(\[[ xX]][ \t]+)?""")
-private val RULE = Regex("""[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*""")
+internal val RULE = Regex("""[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*""")
 private val TASK = Regex("""[ \t]*(?:[-*+]|\d{1,9}[.)])[ \t]+\[([ xX])](?=[ \t]|$)""")
 
 /**
@@ -45,10 +45,11 @@ fun toggleTask(text: CharSequence, position: Int): Edit? {
     return Edit(at, at + 1, if (mark.value == " ") "x" else " ")
 }
 
-/** Where [query] starts in [text]. Upper and lower case are the same, and the matches do not overlap. */
-fun findAll(text: CharSequence, query: String): List<Int> {
-    if (query.isEmpty()) return emptyList()
-    return generateSequence(text.indexOf(query, 0, ignoreCase = true)) {
+/** Where [query] starts in [text] after [from]. Upper and lower case are the same, and the matches do not overlap. */
+fun findAll(text: CharSequence, query: String, from: Int = 0): List<Int> {
+    // Half of an emoji is not a match: without it, the other half could not be saved.
+    if (query.isEmpty() || query.first().isLowSurrogate() || query.last().isHighSurrogate()) return emptyList()
+    return generateSequence(text.indexOf(query, from, ignoreCase = true)) {
         text.indexOf(query, it + query.length, ignoreCase = true)
     }.takeWhile { it >= 0 }.toList()
 }

@@ -66,6 +66,10 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - a font for the note list, separate from the one for the text, and optional lines between the notes;
 - the size of the file, which can be switched off, and the full date and time of the last change in the list. A note that is synced, waits for the upload or is only on the phone has just an icon; other states are also written out.
 
+**Added in 0.4:**
+- replacing in a note: one match or all of them, see section 7;
+- tools for the boxes of a note: move done entries to the end of their list, uncheck all, delete done entries, see section 7.
+
 **Not included:** subfolders, attachments and images, Google Docs, automatic conflict merging, other cloud services.
 
 ## 4. Google Drive access
@@ -335,6 +339,24 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 - "Don't save" gives the note that text and its date back. The discarded text is kept under "Previous versions" for 30 days, and the message offers to undo the choice. A new note that was never saved with the button goes to the app trash instead. If the discarded text cannot be kept, nothing changes and the note stays open.
 - The question controls the text of the note, not what Drive may see. Changes are not sent at once while the answer is open, but a sync that runs for another reason uploads what has been saved by itself, and leaving the app sends it too. If the changes had already reached Drive, "Don't save" uploads the text from before again.
 - If the app is stopped in the meantime, the text that was saved by itself stays, and there is no question the next time.
+
+**Replacing.** "Replace in the note" in the menu opens a second row below the search.
+
+- What is found and replaced is what the search shows: upper and lower case are the same, and matches do not overlap. The replacement is inserted exactly as it was entered. There are no patterns.
+- New text is not searched again, neither by "All" nor when one match is replaced after the other. Both ways give the same text.
+- "All" is one step in the undo history. The message says how many places really changed and offers to undo it, as long as nothing else has changed the text.
+- A replacement that would make the note larger than 2 MB is refused, because the note could only be read after that.
+
+**Boxes.** If the note has boxes outside of code, the menu has tools for them. They work on the entries that begin in the selected lines, or on the whole note if nothing is selected. Each is one step in the undo history, and its message offers to undo it.
+
+- A box is what a tap can tick. Boxes in quotes and in fenced code are left alone. If the highlighting and the formatted view disagree about what is code, both are believed.
+- An entry includes the lines below it that are indented by at least two columns more than its marker. Directly below it, without a blank line, one column is enough for text. Text without indentation is not a part of it, although Markdown would join it with the entry: in a plain text it does not look like that, and "Delete" must not take it.
+- A list is a row of entries with the same indentation and the same kind of marker. Any other text ends it. So does a blank line, unless there is one between all entries.
+- "Move done entries to the end" changes only the order of whole entries. Nested lists are sorted in the same way, and each stays in its entry. Blank lines keep their places, and numbers are not changed.
+- "Delete done entries" also deletes what is inside of a done entry, even if it is not done. Of the blank lines around it, those on one side go too.
+- An entry with a block of code that does not end inside of it is neither moved nor deleted.
+
+**Other rules.**
 
 - Undo goes back to the last sync that changed the open note, not further. Otherwise it could bring back a text that Drive has already replaced.
 - Texts from other apps are saved as a new note at once, before the editor opens and even while the app is locked.

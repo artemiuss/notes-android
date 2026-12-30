@@ -1,6 +1,7 @@
 package io.github.artemiuss.notes.ui
 
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
@@ -83,6 +84,52 @@ class EditorScreenshotTest(private val language: String, private val dark: Boole
         tap(R.string.settings)
         node(text(R.string.line_spacing_wide)).performScrollTo()
         shoot("tools-settings")
+    }
+
+    @Test
+    fun changes() {
+        val list = "# Shopping\n- [x] Milk\n- [ ] Bread\n  - [x] with seeds\n- [x] Tea\n- [ ] Milk for the cat\n\nThe milk is in the fridge.\n"
+        services.note("s", "Shopping.md", list, "2026-12-29T14:18:20Z")
+        start()
+        tap("Shopping.md")
+        field { }
+        tapIcon(R.string.more_options)
+        shoot("tools-menu")
+        tap(R.string.boxes)
+        shoot("tools-boxes")
+        tap(R.string.boxes_move_done)
+        pause(500)
+        shoot("tools-boxes-moved")
+        fun replacing() {
+            tapIcon(R.string.more_options)
+            tap(R.string.replace_in_note)
+            compose.onNode(hasSetTextAction() and hasText(text(R.string.find_in_note))).performTextReplacement("milk")
+        }
+        replacing()
+        shoot("tools-replace-empty")
+        compose.onNode(hasSetTextAction() and hasText(text(R.string.replace_with))).performTextReplacement("oat milk")
+        shoot("tools-replace")
+        tapIcon(R.string.replace_all)
+        pause(500)
+        shoot("tools-replaced")
+        scenario.close()
+
+        // The smallest phone with the largest font, and a phone on its side.
+        for ((width, height) in if (large) listOf(320 to 640, 800 to 360) else emptyList()) {
+            RuntimeEnvironment.setQualifiers("+w${width}dp-h${height}dp-${if (width > height) "land" else "port"}")
+            RuntimeEnvironment.setFontScale(if (width > height) 1f else 2f)
+            start()
+            tap("Shopping.md")
+            tapIcon(R.string.more_options)
+            tap(R.string.find_in_note)
+            compose.onNode(hasSetTextAction()).performTextReplacement("milk")
+            shoot("tools-find-$width")
+            tapIcon(R.string.close_search)
+            replacing()
+            compose.onNode(hasSetTextAction() and hasText(text(R.string.replace_with))).performTextReplacement("oat milk")
+            shoot("tools-replace-$width")
+            scenario.close()
+        }
     }
 
     @Test

@@ -153,7 +153,7 @@ internal fun EditorScreen(
     var fullScreen by rememberSaveable { mutableStateOf(false) }
     var wantsToRead by rememberSaveable { mutableStateOf(false) }
     val readingPlace = rememberLazyListState()
-    val tools = NoteTools.remember()
+    val tools = NoteTools.remember(model::show)
 
     val view = LocalView.current
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
@@ -212,6 +212,7 @@ internal fun EditorScreen(
                     with(LocalDensity.current) { 24.sp.toDp() + 16.sp.toDp() * 2 + 12.dp }.coerceAtLeast(64.dp),
                 actions = {
                     var open by remember { mutableStateOf(false) }
+                    var boxes by remember { mutableStateOf(false) }
                     val close = { action: () -> Unit -> open = false; action() }
                     fun read() {
                         if (finding) tools.stopFinding()
@@ -232,16 +233,32 @@ internal fun EditorScreen(
                         }
                     }
                     Box {
-                        IconAction(R.drawable.ic_more, stringResource(R.string.more_options)) { open = true }
+                        IconAction(R.drawable.ic_more, stringResource(R.string.more_options)) {
+                            boxes = false
+                            open = true
+                        }
                         DropdownMenu(open, { open = false }) {
+                            if (boxes) {
+                                BoxMenu(tools) { close { tools.use(it) } }
+                                return@DropdownMenu
+                            }
                             if (narrow && readable && !reading) DropdownMenuItem(
                                 { Text(stringResource(R.string.read_note)) },
                                 { close(::read) },
                             )
                             DropdownMenuItem(
                                 { Text(stringResource(R.string.find_in_note)) },
-                                { close(tools::startFinding) },
+                                { close { tools.startFinding(replacing = false) } },
                                 enabled = editable && !reading,
+                            )
+                            DropdownMenuItem(
+                                { Text(stringResource(R.string.replace_in_note)) },
+                                { close { tools.startFinding(replacing = true) } },
+                                enabled = editable && !reading,
+                            )
+                            if (editable && !reading && remember { tickedBoxes(session.text) != null }) DropdownMenuItem(
+                                { Text(stringResource(R.string.boxes)) },
+                                { boxes = true },
                             )
                             DropdownMenuItem(
                                 { Text(stringResource(R.string.rename)) },
@@ -350,6 +367,25 @@ internal fun EditorScreen(
             onDismiss = { renaming = false },
         )
     }
+}
+
+/** Takes the place of the menu that it is opened from. */
+@Composable
+private fun BoxMenu(tools: NoteTools, onUse: (BoxTool) -> Unit) {
+    val field = tools.field ?: return
+    val selected = field.selection().run { first != second }
+    Text(
+        stringResource(if (selected) R.string.boxes_selected else R.string.boxes_everywhere),
+        Modifier.padding(horizontal = 12.dp, vertical = 8.dp).semantics { heading() },
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.labelLarge,
+    )
+    val ticked = remember { tickedBoxes(field.text) == true }
+    @Composable
+    fun item(text: Int, tool: BoxTool) = DropdownMenuItem({ Text(stringResource(text)) }, { onUse(tool) }, enabled = ticked)
+    item(R.string.boxes_move_done, BoxTool.MOVE_DONE)
+    item(R.string.boxes_uncheck, BoxTool.UNCHECK)
+    item(R.string.boxes_delete_done, BoxTool.DELETE_DONE)
 }
 
 @Composable

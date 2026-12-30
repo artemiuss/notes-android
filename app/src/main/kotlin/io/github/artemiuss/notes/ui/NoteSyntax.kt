@@ -95,7 +95,7 @@ private fun fenceIn(text: String, start: Int, end: Int): FenceLine? {
 }
 
 /** Where the marker of a list item at [at] ends, or -1 if there is none. */
-private fun markerEnd(text: String, at: Int, end: Int): Int {
+internal fun markerEnd(text: String, at: Int, end: Int): Int {
     var after = at
     while (after < end && after < at + 9 && text[after] in '0'..'9') after++
     val marks = if (after == at) "-*+" else ".)"
