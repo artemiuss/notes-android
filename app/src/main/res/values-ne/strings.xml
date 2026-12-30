@@ -244,7 +244,7 @@
     </plurals>
 
     <!-- Pins, sharing, the app lock and other settings of the app -->
-    <string name="pin">सिरानमा पिन गर्नुहोस्</string>
+    <string name="pin">सबैभन्दा माथि पिन गर्नुहोस्</string>
     <string name="unpin">अनपिन गर्नुहोस्</string>
     <string name="pinned">पिन गरिएको</string>
     <string name="share">सेयर गर्नुहोस्</string>
@@ -300,10 +300,10 @@
     <string name="compare_gone">“%1$s” अब छैन। ट्र्यासमा हेर्नुहोस्।</string>
     <string name="compare_damaged">“%1$s” को टेक्स्ट यस फोनमा बिग्रेको छ, त्यसैले यसलाई तुलना गर्न सकिँदैन।</string>
     <string name="compare_open">“%1$s” खोल्नुहोस्</string>
-    <string name="compare_same">दुवै टेक्स्ट उस्तै छन्।</string>
-    <string name="compare_same_line_breaks">दुवै टेक्स्ट उस्तै छन्। फाइलहरूमा लाइन ब्रेक भण्डारण गर्ने तरिका मात्र फरक छ: Windows मा जस्तै वा अन्य सिस्टममा जस्तै।</string>
-    <string name="compare_same_mark">दुवै टेक्स्ट उस्तै छन्। फाइलहरूमा लाइन ब्रेक भण्डारण गर्ने तरिका वा सुरुमा रहेको अदृश्य चिन्ह मात्र फरक छ।</string>
-    <string name="compare_same_unreadable">देखाउन सकिने कुरा उस्तै छ, तर फाइलहरू उस्तै छैनन्। तीमध्ये कम्तीमा एउटा UTF-8 मा छैन।</string>
+    <string name="compare_same">दुवै टेक्स्ट समान छन्।</string>
+    <string name="compare_same_line_breaks">दुवै टेक्स्ट समान छन्। फाइलहरूमा लाइन ब्रेक भण्डारण गर्ने तरिका मात्र फरक छ: Windows मा जस्तै वा अन्य सिस्टममा जस्तै।</string>
+    <string name="compare_same_mark">दुवै टेक्स्ट समान छन्। फाइलहरूमा लाइन ब्रेक भण्डारण गर्ने तरिका वा सुरुमा रहेको अदृश्य चिन्ह मात्र फरक छ।</string>
+    <string name="compare_same_unreadable">देखाउन सकिने कुरा समान छ, तर फाइलहरू समान छैनन्। तीमध्ये कम्तीमा एउटा UTF-8 मा छैन।</string>
     <string name="compare_rough">यी टेक्स्टहरू धेरै फरक छन्, त्यसैले दुवैमा भएका केही लाइन परिवर्तन भएका रूपमा देखाइन सक्छन्।</string>
     <string name="compare_not_utf8">UTF-8 होइन, केही अक्षरहरू गलत हुन सक्छन्</string>
     <string name="compare_unsaved">अझै सेभ भएको छैन। सेभ नहुन्जेल दुवै संस्करण राख्नु पर्छ।</string>
