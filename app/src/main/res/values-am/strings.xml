@@ -130,7 +130,7 @@
     <string name="event_created">Drive ላይ ተፈጥሯል</string>
     <string name="event_trashed">Drive ላይ ወዳለው መጣያ ተወስዷል</string>
     <string name="event_removed">በዚህ ስልክ ላይ ወዳለው መጣያ ተወስዷል</string>
-    <string name="event_deletion_cancelled">ስረዛው ተሰርዟል፣ ማስታወሻው Drive ላይ ተለውጦ ነበር</string>
+    <string name="event_deletion_cancelled">ማስታወሻው አልተሰረዘም፣ Drive ላይ ተለውጦ ነበር</string>
     <string name="event_conflict">ግጭት፣ ሁለቱም ስሪቶች ተጠብቀዋል</string>
     <string name="event_recovered">ተተክቶ የነበረው ጽሑፍ ተመልሷል</string>
     <string name="event_renamed">Drive ላይ ዳግም ተሰይሟል</string>
@@ -318,7 +318,7 @@
     <string name="compare_keep_title">አንድ ስሪት ብቻ ይቆይ?</string>
     <string name="compare_keep_text">“%1$s” ወደ መጣያ ይወሰዳል፣ ከዚያም ለ30 ቀናት ወደነበረበት ሊመልሱት ይችላሉ።\n\n“%2$s” እንዳለ ይቆያል።</string>
     <string name="compare_move_to_trash">ወደ መጣያ ውሰድ</string>
-    <string name="compare_changed">ከማስታወሻዎቹ አንዱ አሁን ገና ተለውጧል፣ ስለዚህ ምንም ነገር አልተወሰደም። ንጽጽሩን እንደገና ይመልከቱ።</string>
+    <string name="compare_changed">ከማስታወሻዎቹ አንዱ አሁን ገና ተለውጧል፣ ስለዚህ ምንም ነገር ወደ መጣያ አልተወሰደም። ንጽጽሩን እንደገና ይመልከቱ።</string>
     <plurals name="compare_only_here">
         <item quantity="one">%1$d መስመር በዚህ ስሪት ውስጥ ብቻ አለ</item>
         <item quantity="other">%1$d መስመሮች በዚህ ስሪት ውስጥ ብቻ አሉ</item>
