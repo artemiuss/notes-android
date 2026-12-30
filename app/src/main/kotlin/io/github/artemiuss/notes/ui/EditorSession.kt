@@ -436,7 +436,7 @@ class EditorSession(
             // Whoever tapped is told that it did not work, so it must not happen later. If something was typed since
             // then, the editor is on the screen and takes care of everything.
             if (text == ticked) {
-                history.undo(text)
+                history.forget()
                 retry?.cancel()
                 set(before, old, oldFile)
                 mutableState.update { it.copy(saveFailed = false) }

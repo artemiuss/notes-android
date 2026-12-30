@@ -867,6 +867,7 @@ class EditorSessionTest {
         assertEquals(Ticked.FAILED, env.editors.tick(note.id, note.text, 3))
         assertEquals("- [ ] a", screen.text)
         assertFalse(screen.session.state.value.run { unsaved || saveFailed || changed })
+        assertFalse(screen.session.history.run { canUndo || canRedo })
         screen.type("bc")
         assertEquals(Ticked.FAILED, env.editors.tick(note.id, note.text, 3))
         env.storage.diskFull = false
@@ -959,5 +960,8 @@ class EditorSessionTest {
         advanceTimeBy(10_000)
         assertEquals(listOf(received), env.editors.received.value)
         assertEquals("- [x] b", received.text)
+        // The screen that comes now gets the same session, and the next note can come after it.
+        assertEquals(received, env.editors.open(received.noteId, received.key))
+        assertEquals(emptyList(), env.editors.received.value)
     }
 }
