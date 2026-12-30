@@ -623,6 +623,83 @@ class EditorSessionTest {
         assertFalse(again.session.state.value.changed)
     }
 
+    @Test
+    fun `undo by hand after an autosave gives the file back`() = test { env ->
+        env.selectFolder()
+        val note = env.create("a\r\nb\nc\r\n")
+        env.sync()
+        val screen = open(env, note.id)
+        screen.session.asks = true
+        screen.type("x")
+        advanceTimeBy(2_000)
+        screen.replace(screen.text.length - 1, screen.text.length, "")
+        advanceTimeBy(2_000)
+        assertFalse(screen.session.state.value.changed)
+        env.editors.close(screen.session)
+        advanceTimeBy(2_000)
+        env.sync()
+        assertEquals("a\r\nb\nc\r\n", env.text(note.id), "file on phone")
+        assertEquals("a\r\nb\nc\r\n", env.drive.text(env.drive.ids.single()), "file in Drive")
+    }
+
+    @Test
+    fun `ctrl s without a change, then don't save`() = test { env ->
+        val note = env.create("a\r\nb\nc\r\n")
+        val screen = open(env, note.id)
+        assertTrue(screen.session.accept())
+        screen.type("x")
+        advanceTimeBy(2_000)
+        assertNotNull(screen.session.discard())
+        assertEquals("a\r\nb\nc\r\n", env.text(note.id))
+    }
+
+    @Test
+    fun `a key during don't save`() {
+        for (seed in 0..40) for (at in listOf(1L, 50L, 150L, 300L, 500L, 700L)) test(Random(seed)) { env ->
+            val note = env.create("old")
+            val screen = open(env, note.id)
+            advanceTimeBy(3_000)
+            screen.session.asks = true
+            screen.type(" phone")
+            advanceTimeBy(5_000)
+            val job = launch { screen.session.discard() }
+            advanceTimeBy(at)
+            screen.type("!")
+            advanceTimeBy(20_000)
+            job.join()
+            assertEquals(1, env.all().size, "seed $seed at $at: ${env.all()} screen=${screen.text}")
+        }
+    }
+
+    @Test
+    fun `a key that arrives before the field is gone`() = test { env ->
+        val note = env.create("old")
+        val screen = open(env, note.id)
+        val big = "x".repeat(TextFormat.MAX_BYTES + 1)
+        env.download(note.id, big)
+        runCurrent()
+        assertTrue(screen.session.state.value.content is EditorContent.ReadOnly)
+        screen.type("a")
+        advanceTimeBy(3_000)
+        assertEquals(big.length, env.text(note.id).length)
+    }
+
+    @Test
+    fun `try again does not send before the answer`() = test { env ->
+        val note = env.create("old")
+        val screen = open(env, note.id)
+        screen.session.asks = true
+        env.storage.diskFull = true
+        screen.type("x")
+        advanceTimeBy(1_500)
+        env.storage.diskFull = false
+        val before = env.services.sync.changes
+        screen.session.saveAgain()
+        advanceTimeBy(1_000)
+        assertTrue(screen.session.state.value.changed)
+        assertEquals(before, env.services.sync.changes)
+    }
+
     // --- everything together -------------------------------------------------------------------------------------
 
     /**

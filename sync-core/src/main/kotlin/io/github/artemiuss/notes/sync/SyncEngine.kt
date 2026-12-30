@@ -32,19 +32,19 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
 
     public fun run(isCancelled: () -> Boolean = { false }): SyncResult {
         if (lock.isHeldByCurrentThread || !lock.tryLock()) return stopped(SyncResult.Reason.ALREADY_RUNNING)
+        val failures = mutableSetOf<Pair<String, String?>>()
+        var pass: SyncPass? = null
         try {
             val folderId = notes.read { folderId } ?: return stopped(SyncResult.Reason.NO_FOLDER)
-            var pass: SyncPass
             var passes = 0
             var removed = 0
-            val failures = mutableSetOf<Pair<String, String?>>()
             do {
                 pass = SyncPass(notes, drive, folderId, isCancelled, removed, reported + failures)
                 pass.run()
                 removed = pass.removed
                 failures += pass.failures
             } while (pass.again && ++passes < MAX_PASSES)
-            reported = failures
+            reported = emptySet()   // what has worked by now is news if it fails again
             return SyncResult.Finished(pass.failed)
         } catch (_: CancelledException) {
             return stopped(SyncResult.Reason.CANCELLED)
@@ -56,6 +56,7 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
         } catch (e: IOException) {
             return stopped(SyncResult.Reason.STORAGE_ERROR, e.message)
         } finally {
+            reported += failures + pass?.failures.orEmpty()
             lock.unlock()
         }
     }

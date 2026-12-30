@@ -93,8 +93,7 @@ internal class SyncPass(
             } catch (e: DriveException) {
                 // Nothing is known about this file, so nothing is done with its note in this pass.
                 if (!e.onlyThisFile) throw e
-                failed++
-                notes.read { log(Event.Kind.FAILED, note.name, e.message) }
+                failed(note.name, e.message)
             }
         }
         checkFolder()
@@ -152,10 +151,13 @@ internal class SyncPass(
             is Remote.Moved -> state.file
         }
         val ours = file.text.takeIf { it in pending.sent }
-        // With another text in the file, the first one we sent is the base: a later one was never in Drive, and as the
-        // base it would make an unsent edit look like an unchanged note.
-        val base = Base(pending.name, ours ?: pending.sent.first(), file.revisionId.takeIf { ours != null })
-        change(note) { put(it.copy(link = Link(pending.fileId, base), pending = null)) }
+        change(note) {
+            // With another text in the file, nobody knows which of our requests arrived before it. As the base, the text
+            // of the note would make it look unchanged, and it would be replaced without a conflict copy.
+            val sent = ours ?: pending.sent.lastOrNull { text -> text != it.text } ?: pending.sent.last()
+            val base = Base(pending.name, sent, file.revisionId.takeIf { ours != null })
+            put(it.copy(link = Link(pending.fileId, base), pending = null))
+        }
     }
 
     /**
@@ -556,6 +558,10 @@ internal class SyncPass(
         } catch (e: DamagedTextException) {
             e.message
         }
+        failed(name, problem)
+    }
+
+    private fun failed(name: String, problem: String?) {
         failed++
         if (failures.add(name to problem) && name to problem !in reported) notes.read { log(Event.Kind.FAILED, name, problem) }
     }

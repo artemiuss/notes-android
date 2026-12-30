@@ -407,7 +407,7 @@ private fun Banners(
     fun compare() = onCompare?.let { BannerButton(R.string.compare, onClick = it) }
     if (state.saveFailed) {
         Banner(R.drawable.ic_warning, stringResource(R.string.save_failed), problem = true) {
-            BannerButton(R.string.try_again, problem = true) { session.saveSoon() }
+            BannerButton(R.string.try_again, problem = true) { session.saveAgain() }
         }
     }
     when (state.notice) {
