@@ -237,8 +237,8 @@ private fun FontRow(@StringRes label: Int, selected: NoteTypeface, onSelect: (No
         onDismissRequest = { open = false },
         title = { Text(stringResource(label)) },
         text = {
-            // Lazy, because loading all fonts at once takes half a second. The selected one is not the first row, so that
-            // it is clear that there are others above it.
+            // Lazy, so that only the fonts of visible rows are loaded. The selected one is not the first row, so that it is
+            // clear that there are others above it.
             LazyColumn(Modifier.selectableGroup(), rememberLazyListState(maxOf(0, selected.ordinal - 1))) {
                 items(NoteTypeface.entries) { typeface ->
                     RadioRow(typeface.name(), typeface == selected, 0.dp, typeface.family) {
