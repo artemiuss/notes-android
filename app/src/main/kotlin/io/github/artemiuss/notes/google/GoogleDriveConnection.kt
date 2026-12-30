@@ -69,7 +69,7 @@ class GoogleDriveConnection(
     private val account: SavedAccount,
     private val emailOf: (token: String) -> String,
     private val folders: DriveFolders,
-    private val attempt: SavedFolderAttempt,
+    private val attempts: SavedFolderAttempts,
     private val engine: SyncEngine,
     private val database: Database,
     private val folderNames: FolderNames,
@@ -158,11 +158,11 @@ class GoogleDriveConnection(
     private suspend fun findOrCreate(parentId: String, name: String): NewFolder {
         val account = account.read() ?: throw DriveException("Sign-in is needed", signInNeeded = true)
         val present = folders.folders(parentId)
-        var last = attempt.read()?.takeIf { it.account == account && it.parentId == parentId }
+        var last = attempts.read(account, parentId)
         val arrived = present.find { it.id == last?.id }
-        if (arrived != null) {
-            attempt.clear()
-            if (last?.done == false) return answer(arrived, name)
+        if (last != null && arrived != null) {
+            attempts.remove(last)
+            if (!last.done) return answer(arrived, name)
             last = null
         }
         // Drive would allow a second folder with the same name.
@@ -172,13 +172,13 @@ class GoogleDriveConnection(
         var id = last?.takeIf { !it.done || it.name == name }?.id
         repeat(2) {
             val current = FolderAttempt(account, parentId, id ?: folders.newId(), name)
-            attempt.write(current)
+            attempts.write(current)
             // The answer has the ID of My Drive as the parent, not "root". A real ID is also what realDriveCheck tests.
             val created = folders.create(if (parentId == MY_DRIVE) myDriveId() else parentId, current.id, name)
             val folder = created ?: folders.get(current.id)?.takeIf { !it.trashed }
             if (folder != null) {
                 val answer = if (created != null) NewFolder.Created(folder.toFolder()) else answer(folder, name)
-                if (answer is NewFolder.Created) attempt.write(current.copy(done = true)) else attempt.clear()
+                if (answer is NewFolder.Created) attempts.write(current.copy(done = true)) else attempts.remove(current)
                 return answer
             }
             id = null   // the user has deleted the folder in the meantime
@@ -221,7 +221,7 @@ class GoogleDriveConnection(
     override suspend fun signOut(plan: FolderChange, keepOthers: Boolean, skipCheck: Boolean) = exclusive {
         changeFolder(plan, null, keepOthers, skipCheck)
         account.write(null)
-        attempt.clear()
+        attempts.clear()
     }
 
     private suspend fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean, skipCheck: Boolean) =

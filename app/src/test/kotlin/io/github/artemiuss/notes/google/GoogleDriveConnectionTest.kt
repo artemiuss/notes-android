@@ -84,7 +84,7 @@ class GoogleDriveConnectionTest {
         val engine = SyncEngine(notes, drive)
         var runs = 0
         var emailFailure: DriveException? = null
-        val attempt = SavedFolderAttempt(store)
+        val attempts = SavedFolderAttempts(store)
         val sync = SyncController(
             run = {
                 runs++
@@ -99,7 +99,7 @@ class GoogleDriveConnectionTest {
         )
         val connection = GoogleDriveConnection(
             google, account, { token -> emailFailure?.let { throw it } ?: emailOf(token) }, folders,
-            attempt, engine, database, names, sync, dispatcher,
+            attempts, engine, database, names, sync, dispatcher,
         )
         val state get() = connection.state.value
 
@@ -353,6 +353,18 @@ class GoogleDriveConnectionTest {
     }
 
     @Test
+    fun `an attempt elsewhere in between does not make a second folder`() = test { app ->
+        app.signInAs(ONE)
+        folders.add("a", "Documents", "my-drive")
+        folders.listsAreBehind = true
+        folders.loseAnswer = true
+        assertFailsWith<DriveException> { app.connection.createFolder(null, "Notes") }
+        assertEquals(created("new-2", "Notes"), app.connection.createFolder("a", "Notes"))
+        assertEquals(created("new-1", "Notes"), app.connection.createFolder(null, "Notes"))
+        assertEquals(listOf("Documents", "Notes"), folders.names())
+    }
+
+    @Test
     fun `another name after a lost answer offers the folder that was made, and then makes a new one`() {
         for (behind in listOf(false, true)) test { app ->
             prepare(app, behind)
@@ -429,7 +441,7 @@ class GoogleDriveConnectionTest {
         app.signInAs(TWO)
         assertEquals(created("new-2", "A"), app.connection.createFolder(null, "A"))
         app.connection.signOut(app.connection.planFolderChange(), keepOthers = true)
-        assertNull(app.attempt.read())
+        assertNull(app.attempts.read(TWO, "root"))
     }
 
     // --- sign-out ------------------------------------------------------------------------------------------------

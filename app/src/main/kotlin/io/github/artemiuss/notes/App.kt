@@ -20,7 +20,7 @@ import io.github.artemiuss.notes.google.GoogleDriveFolders
 import io.github.artemiuss.notes.google.GoogleTokens
 import io.github.artemiuss.notes.google.PlayServicesAuthorization
 import io.github.artemiuss.notes.google.SavedAccount
-import io.github.artemiuss.notes.google.SavedFolderAttempt
+import io.github.artemiuss.notes.google.SavedFolderAttempts
 import io.github.artemiuss.notes.google.SingleToken
 import io.github.artemiuss.notes.storage.FileTextStore
 import io.github.artemiuss.notes.storage.PhoneEnvironment
@@ -84,7 +84,7 @@ class App : Application(), Configuration.Provider, AppServices {
             account = account,
             emailOf = { token -> GoogleDrive(http, SingleToken(token)).accountEmail() },
             folders = GoogleDriveFolders(drive),
-            attempt = SavedFolderAttempt(connectionStore),
+            attempts = SavedFolderAttempts(connectionStore),
             engine = engine,
             database = database,
             folderNames = object : FolderNames {
