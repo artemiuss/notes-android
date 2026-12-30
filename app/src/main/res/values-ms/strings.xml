@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Nota</string>
+    <string name="back">Kembali</string>
+    <string name="cancel">Batal</string>
+    <string name="clear">Kosongkan</string>
+    <string name="connect">Sambungkan Google Drive</string>
+    <string name="connect_short">Sambungkan</string>
+    <string name="choose_folder">Pilih folder</string>
+    <string name="decide">Tentukan</string>
+    <string name="delete">Padam</string>
+    <string name="got_it">Faham</string>
+    <string name="more_options">Lagi pilihan</string>
+    <string name="name">Nama</string>
+    <string name="open">Buka</string>
+    <string name="previous_versions">Versi terdahulu</string>
+    <string name="rename">Namakan semula</string>
+    <string name="restore">Pulihkan</string>
+    <string name="sort_selected">Dipilih</string>
+    <string name="sign_in">Log masuk</string>
+    <string name="sign_out">Log keluar</string>
+    <string name="sync">Penyegerakan</string>
+    <string name="syncing">Menyegerakkan…</string>
+    <string name="trash">Sampah</string>
+    <string name="try_again">Cuba lagi</string>
+    <string name="undo">Buat asal</string>
+    <string name="yesterday">Semalam</string>
+    <string name="last_sync">Disegerakkan: %1$s</string>
+    <string name="note_text">Teks nota</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Dialihkan ke sampah</string>
+    <string name="message_connect_first">Sambungkan Google Drive untuk menyegerakkan nota</string>
+    <string name="message_failed">Tindakan itu tidak berjaya. Tiada apa-apa yang diubah.</string>
+    <string name="message_folder">Disambungkan kepada folder “%1$s”</string>
+    <string name="message_restored">Dipulihkan sebagai “%1$s”</string>
+    <string name="message_signed_out">Telah log keluar</string>
+    <string name="message_settings_lost">Tetapan telah rosak dan ditetapkan semula kepada tetapan lalai. Semua pin telah hilang, tetapi nota tidak terjejas.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflik: versi Drive</string>
+    <string name="state_conflict_phone">Konflik: versi telefon</string>
+    <string name="state_damaged">Rosak pada telefon ini</string>
+    <string name="state_not_in_drive">Tiada dalam Drive</string>
+    <string name="state_only_on_phone">Pada telefon ini sahaja</string>
+    <string name="state_recovered">Teks yang diselamatkan</string>
+    <string name="state_removal_approved">Akan dialih keluar semasa penyegerakan seterusnya</string>
+    <string name="state_removal_asked">Dialih keluar daripada Drive?</string>
+    <string name="state_synced">Disegerakkan</string>
+    <string name="state_waiting">Menunggu muat naik</string>
+
+    <!-- Note list -->
+    <string name="notes">Nota</string>
+    <string name="new_note">Nota baharu</string>
+    <string name="new_note_name">Nota baharu.md</string>
+    <string name="no_notes">Belum ada nota. Ketik + untuk menulis nota pertama.</string>
+    <string name="date">Tarikh</string>
+    <string name="sorted">Isihan: %1$s</string>
+    <string name="sort_newest">Terbaharu dahulu</string>
+    <string name="sort_oldest">Terlama dahulu</string>
+    <string name="sort_a_z">Nama, A hingga Z</string>
+    <string name="sort_z_a">Nama, Z hingga A</string>
+    <string name="search">Cari</string>
+    <string name="search_hint">Cari dalam nama dan teks</string>
+    <string name="close_search">Tutup carian</string>
+    <string name="nothing_found">Tiada hasil untuk “%1$s”</string>
+    <string name="banner_unsaved">Teks “%1$s” tidak dapat disimpan. Jangan tutup apl; apl akan terus mencuba.</string>
+    <string name="banner_sign_in">Penyegerakan telah berhenti: Google meminta anda log masuk semula. Nota anda selamat pada telefon ini.</string>
+    <string name="banner_not_connected">Nota anda hanya ada pada telefon ini. Sambungkan Google Drive untuk menyegerakkannya.</string>
+    <string name="banner_no_folder">Pilih folder Google Drive yang mengandungi nota anda.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Belum disimpan</string>
+    <string name="editor_saving">Menyimpan…</string>
+    <string name="editor_waiting">Disimpan pada telefon, menunggu muat naik</string>
+    <string name="save_failed">Teks tidak dapat disimpan pada telefon. Mungkin tiada ruang kosong. Teks masih ada di sini dan apl akan terus mencuba. Jangan tutup apl.</string>
+    <string name="notice_conflict_copy">Nota ini berubah dalam Drive semasa anda menaip. Teks anda kini berada dalam salinan berasingan ini. Nota asal mengandungi versi daripada Drive.</string>
+    <string name="notice_new_note">Nota asal telah dialih keluar semasa anda menaip. Teks anda telah disimpan sebagai nota baharu “%1$s”.</string>
+    <string name="notice_removed">Nota ini telah dialih keluar dan berada dalam sampah. Jika anda mengubah teksnya, teks itu akan menjadi nota baharu.</string>
+    <string name="mark_conflict_phone">Nota ini telah diubah pada telefon ini dan juga dalam Drive. Salinan ini mengandungi versi daripada telefon ini; nota asal mengandungi versi daripada Drive. Kedua-duanya dikekalkan.</string>
+    <string name="mark_conflict_drive">Nota ini telah diubah pada telefon ini dan juga dalam Drive. Ini ialah versi daripada Drive; versi daripada telefon ini ada dalam salinan yang berasingan. Kedua-duanya dikekalkan.</string>
+    <string name="mark_recovered">Teks ini ditulis pada peranti lain dan telah ditimpa oleh muat naik. Apl telah menyimpannya sebagai nota yang berasingan.</string>
+    <string name="mark_recovered_several">Muat naik mungkin telah menimpa teks daripada peranti lain. Teks tersebut boleh didapati dalam versi terdahulu nota ini selama 30 hari.</string>
+    <string name="mark_removal_asked">Banyak nota telah hilang serentak daripada folder Drive dan nota ini ialah salah satu daripadanya.</string>
+    <string name="read_only_not_utf8">Fail ini bukan UTF-8, jadi fail ini hanya boleh dibaca di sini. Sesetengah aksara mungkin tidak betul. Salinan dalam UTF-8 boleh diedit dan fail ini kekal seperti sedia ada.</string>
+    <string name="read_only_too_large">Fail ini lebih besar daripada 2 MB, jadi fail ini hanya boleh dibaca di sini.</string>
+    <string name="damaged_explanation">Teks nota ini rosak pada telefon ini. Jika nota ini ada dalam Drive, penyegerakan seterusnya akan memuat turun nota ini semula. Lihat juga versi terdahulu.</string>
+    <string name="note_missing">Nota ini tidak wujud lagi. Cari dalam sampah.</string>
+    <string name="redo">Buat semula</string>
+    <string name="find_in_note">Cari dalam nota</string>
+    <string name="find_position">%1$d daripada %2$d</string>
+    <string name="find_previous">Padanan sebelumnya</string>
+    <string name="find_next">Padanan seterusnya</string>
+    <string name="line_numbers">Nombor baris</string>
+    <string name="current_line">Serlahkan baris semasa</string>
+    <string name="highlight">Serlahkan Markdown</string>
+    <string name="auto_indent">Engsotkan baris baharu seperti baris sebelumnya</string>
+    <string name="auto_capitals">Mulakan ayat dengan huruf besar</string>
+    <string name="suggestions">Cadangkan dan betulkan perkataan</string>
+    <string name="line_spacing">Jarak baris</string>
+    <string name="line_spacing_tight">Rapat</string>
+    <string name="line_spacing_normal">Biasa</string>
+    <string name="line_spacing_wide">Lebar</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Segerakkan sekarang</string>
+    <string name="never_synced">Belum disegerakkan</string>
+    <string name="last_success">Penyegerakan terakhir yang berjaya: %1$s</string>
+    <string name="needs_attention">Memerlukan perhatian</string>
+    <string name="activity">Aktiviti</string>
+    <string name="no_activity">Belum ada aktiviti.</string>
+    <string name="result_finished">Selesai tanpa masalah</string>
+    <string name="result_no_folder">Tiada folder Google Drive disambungkan. Nota hanya ada pada telefon ini.</string>
+    <string name="result_already_running">Penyegerakan lain masih berjalan ketika itu.</string>
+    <string name="result_cancelled">Penyegerakan telah terganggu. Penyegerakan seterusnya akan menyambungnya.</string>
+    <string name="result_folder_unavailable">Folder tidak tersedia dalam Drive atau berada dalam sampah Drive. Tiada nota yang diubah kerana hal ini.</string>
+    <string name="result_sign_in_needed">Google meminta anda log masuk semula. Sehingga itu, perubahan kekal pada telefon.</string>
+    <string name="result_drive_error">Google Drive tidak dapat dihubungi atau telah menolak permintaan. Perubahan kekal pada telefon dan akan dihantar kemudian.</string>
+    <string name="database_unreadable">Nota pada telefon ini tidak dapat dibaca. Apl tidak mengubah atau memadam apa-apa. Tutup apl dan buka semula. Jika anda telah memasang versi yang lebih lama, pasang semula versi yang lebih baharu.</string>
+    <string name="result_storage_error">Telefon tidak dapat menyimpan nota. Semak ruang kosong.</string>
+    <string name="not_in_drive_explanation">Fail telah dipadam secara kekal atau apl telah kehilangan akses kepada fail itu. Nota masih ada pada telefon ini.</string>
+    <string name="delete_from_phone">Padam daripada telefon</string>
+    <string name="upload_again">Muat naik ke Drive semula</string>
+    <string name="removals_explanation">Nota tersebut masih ada pada telefon ini. Adakah nota tersebut sengaja dialih keluar?</string>
+    <string name="remove_from_phone">Ya, alihkan ke sampah</string>
+    <string name="keep_and_upload">Tidak, muat naik semula</string>
+    <string name="event_uploaded">Dimuat naik</string>
+    <string name="event_downloaded">Dimuat turun</string>
+    <string name="event_created">Dibuat dalam Drive</string>
+    <string name="event_trashed">Dialihkan ke sampah dalam Drive</string>
+    <string name="event_removed">Dialihkan ke sampah pada telefon ini</string>
+    <string name="event_deletion_cancelled">Pemadaman dibatalkan, nota telah diubah dalam Drive</string>
+    <string name="event_conflict">Konflik, kedua-dua versi dikekalkan</string>
+    <string name="event_recovered">Teks yang ditimpa telah diselamatkan</string>
+    <string name="event_renamed">Dinamakan semula dalam Drive</string>
+    <string name="event_name_replaced">Dinamakan semula di kedua-dua tempat, nama daripada Drive dikekalkan</string>
+    <string name="event_previous_name">Nama pada telefon: %1$s</string>
+    <string name="event_not_in_drive">Tidak ditemukan dalam Drive</string>
+    <string name="event_history_unavailable">Tidak dapat menyemak sama ada suntingan telah ditimpa</string>
+    <string name="event_failed">Tidak disegerakkan</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Nota kekal dalam sampah ini selama 30 hari.</string>
+    <string name="trash_empty">Sampah kosong. Nota yang dipadam kekal di sini selama 30 hari.</string>
+    <string name="versions_hint">Teks yang digantikan oleh penyegerakan dan perubahan yang tidak anda simpan kekal di sini selama 30 hari. Tindakan memulihkan teks akan membuat nota baharu.</string>
+    <string name="versions_empty">Tiada versi terdahulu. Teks yang digantikan oleh penyegerakan dan perubahan yang tidak anda simpan kekal di sini selama 30 hari.</string>
+    <string name="reason_deleted_on_phone">Dipadam pada telefon ini</string>
+    <string name="reason_removed_in_drive">Dipadam atau dialihkan dalam Drive</string>
+    <string name="reason_folder_changed">Folder Drive atau akaun ditukar</string>
+    <string name="reason_previous_version">Digantikan dengan versi daripada Drive</string>
+    <string name="reason_overwritten">Ditimpa dalam Drive oleh muat naik</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Lihat teks</string>
+    <string name="saved_damaged">Teks ini rosak pada telefon dan tidak dapat ditunjukkan.</string>
+    <string name="saved_missing">Entri ini tiada lagi dalam sampah.</string>
+
+    <!-- Settings -->
+    <string name="settings">Tetapan</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Tanpa Google Drive, nota kekal pada telefon ini sahaja</string>
+    <string name="account">Akaun</string>
+    <string name="folder">Folder</string>
+    <string name="no_folder">Belum dipilih</string>
+    <string name="sign_out_explanation">Apl akan menunjukkan dahulu perkara yang akan berlaku pada nota</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Ikut sistem</string>
+    <string name="theme_light">Cerah</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="typeface_monospace">Monospace sistem</string>
+    <string name="typeface_sans">Sans serif</string>
+    <string name="wrap_lines">Balut baris yang panjang</string>
+    <string name="font_size">Saiz fon</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Siram pokok bunga</string>
+    <string name="lists">Senarai</string>
+    <string name="density_comfortable">Selesa</string>
+    <string name="density_compact">Padat, lebih banyak nota pada skrin</string>
+    <string name="show_previews">Tunjukkan permulaan teks</string>
+    <string name="about">Perihal</string>
+    <string name="licenses">Lesen</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Apl menyimpan nota anda sebagai fail .md dan .txt biasa dalam folder Google Drive pilihan anda.</string>
+    <string name="sign_in_privacy">Google akan meminta akses kepada Google Drive. Nota hanya dipindahkan antara telefon ini dengan Google Drive.</string>
+    <string name="sign_in_google">Log masuk dengan Google</string>
+    <string name="sign_in_refused">Akses tidak diberikan. Tanpa akses, penyegerakan tidak dapat berfungsi.</string>
+    <string name="drive_unreachable">Google Drive tidak dapat dihubungi. Semak sambungan internet.</string>
+    <string name="my_drive">Drive Saya</string>
+    <string name="folder_explanation">Buka folder yang mengandungi nota anda. Fail .md dan .txt di dalamnya disegerakkan; subfolder tidak disegerakkan.</string>
+    <string name="no_subfolders">Tiada subfolder di sini</string>
+    <string name="use_this_folder">Gunakan folder ini</string>
+    <string name="connect_folder">Sambungkan folder</string>
+    <string name="change_folder">Tukar folder</string>
+    <string name="new_folder">Folder baharu: %1$s</string>
+    <string name="old_folder">Folder semasa: %1$s</string>
+    <string name="checking_notes">Menyemak nota yang sudah selamat dalam Drive…</string>
+    <string name="changing_folder">Menyemak muat naik yang belum selesai dan menukar sambungan…</string>
+    <string name="no_notes_affected">Tiada nota pada telefon ini, jadi tiada apa-apa yang berubah di sini.</string>
+    <string name="confirmed_explanation">Nota ini akan dialihkan dari telefon ini ke sampah apl dan kekal di sana selama 30 hari. Fail dalam Drive tidak terjejas.</string>
+    <string name="others_explanation">Teks nota ini tiada dalam Drive, atau perkara itu tidak dapat disemak. Telefon ini mungkin mempunyai satu-satunya salinan.</string>
+    <string name="others_keep">Kekalkan dan muat naik ke folder baharu</string>
+    <string name="others_keep_sign_out">Kekalkan pada telefon ini</string>
+    <string name="others_trash">Alihkan ke sampah apl selama 30 hari</string>
+    <string name="change_unsaved">Teks nota yang terbuka tidak dapat disimpan. Kembali ke nota itu dahulu.</string>
+    <string name="change_unreachable">Google Drive tidak dapat dihubungi untuk menyemak muat naik yang belum selesai. Tiada apa-apa yang diubah. Cuba lagi apabila ada sambungan internet.</string>
+    <string name="change_sign_in_title">Log masuk ke akaun lama dahulu</string>
+    <string name="change_sign_in">Satu muat naik telah terganggu. Apl perlu menyemak dalam Drive sama ada muat naik itu telah menimpa suntingan daripada peranti lain. Belum ada apa-apa yang diubah.</string>
+    <string name="skip_check_explanation">Jika anda tidak dapat log masuk ke akaun itu lagi, anda boleh meneruskan tanpa semakan. Nota anda pada telefon ini tidak terjejas, tetapi jika suntingan daripada peranti lain telah ditimpa, apl tidak akan dapat menyelamatkannya.</string>
+    <string name="skip_check">Teruskan tanpa semakan</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="other">Penyegerakan, %1$d nota memerlukan perhatian</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="other">%1$d nota telah hilang daripada folder Drive. Adakah nota itu sengaja dialih keluar?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="other">%1$d nota telah hilang daripada folder Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="other">%1$d nota tidak dapat disegerakkan. Penyegerakan seterusnya akan mencuba lagi.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="other">%1$d hari lagi</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="other">%1$d nota daripada telefon ini akan dimuat naik ke folder ini. Nota daripada folder ini akan dimuat turun. Tiada apa-apa yang dipadam.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="other">%1$d nota selamat dalam Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="other">%1$d nota mungkin ada pada telefon ini sahaja</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Pinkan di atas</string>
+    <string name="unpin">Nyahpin</string>
+    <string name="pinned">Dipinkan</string>
+    <string name="share">Kongsi</string>
+    <string name="share_empty">Tiada teks untuk dikongsi</string>
+    <string name="share_too_long">Nota ini terlalu panjang untuk dihantar oleh Android ke apl lain</string>
+    <string name="received_empty">Tiada apa-apa yang disimpan: tiada teks di dalamnya</string>
+    <string name="received_not_saved">Teks yang dikongsi tidak dapat disimpan. Mungkin tiada ruang kosong. Jangan tutup apl; apl akan terus mencuba.</string>
+    <string name="behaviour">Apl</string>
+    <string name="app_lock">Kunci apl</string>
+    <string name="app_lock_explanation">Meminta cap jari, wajah atau PIN telefon apabila anda membuka apl. Ciri ini menyembunyikan nota daripada orang yang memegang telefon anda yang tidak berkunci. Ciri ini tidak menyulitkan nota.</string>
+    <string name="open_last">Buka nota terakhir</string>
+    <string name="open_last_explanation">Mulakan dengan nota yang terbuka semasa anda meninggalkan apl</string>
+    <string name="language">Bahasa</string>
+    <string name="language_explanation">Membuka tetapan telefon untuk apl ini</string>
+    <string name="version">Versi %1$s</string>
+    <string name="source_code">Kod sumber</string>
+    <string name="locked">Nota anda dikunci</string>
+    <string name="unlock">Buka kunci</string>
+    <string name="unlock_title">Buka kunci nota anda</string>
+    <string name="lock_on_title">Hidupkan kunci apl</string>
+    <string name="lock_off_title">Matikan kunci apl</string>
+    <string name="message_no_screen_lock">Tetapkan PIN, corak atau kata laluan dalam tetapan telefon dahulu. Kunci apl menggunakannya.</string>
+    <string name="message_lock_off">Kunci apl kini dimatikan kerana telefon tidak lagi mempunyai kunci skrin</string>
+    <string name="symbol_row">Baris simbol di atas papan kekunci</string>
+    <string name="symbol_task">Kotak semak</string>
+    <string name="symbol_list">Item senarai</string>
+    <string name="symbol_heading">Tajuk</string>
+    <string name="symbol_outdent">Kurangkan engsotan</string>
+    <string name="symbol_indent">Tambah engsotan</string>
+    <string name="symbol_bold">Huruf tebal</string>
+    <string name="symbol_italic">Huruf condong</string>
+    <string name="symbol_code">Kod</string>
+    <string name="symbol_quote">Petikan</string>
+    <string name="symbol_link">Pautan</string>
+    <string name="symbol_strike">Garis lorek</string>
+    <string name="full_screen">Skrin penuh</string>
+    <string name="leave_full_screen">Keluar daripada skrin penuh</string>
+    <string name="copy_as_utf8">Buat salinan yang boleh diedit</string>
+    <string name="widget_description">Memulakan nota baharu</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Bandingkan</string>
+    <string name="compare_with_other">Bandingkan dengan versi lain</string>
+    <string name="compare_from_drive">Daripada Drive</string>
+    <string name="compare_from_phone">Daripada telefon ini</string>
+    <string name="compare_from_device">Daripada “%1$s”</string>
+    <string name="compare_original">Nota asal</string>
+    <string name="compare_copy">Salinan konflik</string>
+    <string name="compare_previous">Versi terdahulu</string>
+    <string name="compare_current">Teks semasa</string>
+    <string name="compare_choose">“%1$s” mempunyai beberapa versi lain. Versi manakah yang mahu anda bandingkan dengannya?</string>
+    <string name="compare_nothing">Tiada lagi versi lain bagi nota ini. Versi itu mungkin telah dinamakan semula, dialihkan atau dipadam.</string>
+    <string name="compare_gone">“%1$s” tidak wujud lagi. Cari dalam sampah.</string>
+    <string name="compare_damaged">Teks “%1$s” rosak pada telefon ini, jadi teks itu tidak dapat dibandingkan.</string>
+    <string name="compare_open">Buka “%1$s”</string>
+    <string name="compare_same">Kedua-dua teks sama.</string>
+    <string name="compare_same_line_breaks">Kedua-dua teks sama. Fail hanya berbeza dari segi cara pemisah baris disimpan, iaitu seperti dalam Windows atau seperti dalam sistem lain.</string>
+    <string name="compare_same_mark">Kedua-dua teks sama. Fail hanya berbeza dari segi cara pemisah baris disimpan atau tanda halimunan pada permulaan fail.</string>
+    <string name="compare_same_unreadable">Kandungan yang dapat ditunjukkan adalah sama, tetapi fail tidak sama. Sekurang-kurangnya satu daripadanya bukan UTF-8.</string>
+    <string name="compare_rough">Kedua-dua teks ini sangat berbeza, jadi sesetengah baris yang ada dalam kedua-duanya mungkin ditunjukkan sebagai diubah.</string>
+    <string name="compare_not_utf8">Bukan UTF-8, sesetengah aksara mungkin tidak betul</string>
+    <string name="compare_unsaved">Belum disimpan. Sehingga disimpan, kedua-dua versi mesti kekal.</string>
+    <string name="compare_with_current">Bandingkan dengan teks semasa</string>
+    <string name="compare_removed_lines">Baris yang ditandai sebagai dialih keluar ada dalam versi ini:</string>
+    <string name="compare_added_lines">Baris yang ditandai sebagai ditambah ada dalam versi ini:</string>
+    <string name="compare_removed_line">Dialih keluar: %1$s</string>
+    <string name="compare_added_line">Ditambah: %1$s</string>
+    <string name="compare_empty_line">baris kosong</string>
+    <string name="compare_unfold">Tunjukkan baris ini</string>
+    <string name="compare_keep">Kekalkan versi ini</string>
+    <string name="compare_keep_title">Kekalkan satu versi sahaja?</string>
+    <string name="compare_keep_text">“%1$s” akan dialihkan ke sampah dan anda boleh memulihkannya dalam masa 30 hari.\n\n“%2$s” kekal seperti sedia ada.</string>
+    <string name="compare_move_to_trash">Alihkan ke sampah</string>
+    <string name="compare_changed">Salah satu nota baru sahaja berubah, jadi tiada apa-apa yang dialihkan. Lihat perbandingan sekali lagi.</string>
+    <plurals name="compare_only_here">
+        <item quantity="other">%1$d baris ada dalam versi ini sahaja</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="other">%1$d baris tidak berubah</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Baca</string>
+    <string name="edit_note">Edit</string>
+    <string name="typeface_serif">Serif</string>
+    <string name="font">Fon</string>
+    <string name="list_font">Fon senarai nota</string>
+    <string name="show_sizes">Tunjukkan saiz fail</string>
+    <string name="open_links">Pautan: garis bawah dan buka dengan satu ketikan</string>
+    <string name="licenses_explanation">Fon dan pustaka untuk teks berformat</string>
+    <string name="save">Simpan</string>
+    <string name="do_not_save">Jangan simpan</string>
+    <string name="save_question">Simpan perubahan?</string>
+    <string name="save_question_text">Jika anda tidak menyimpan, nota akan kembali kepada teks sebelumnya. Teks yang anda taip kekal dalam “Versi terdahulu” selama 30 hari.</string>
+    <string name="save_question_new">Jika anda tidak menyimpan, nota baharu akan dialihkan ke sampah dan kekal di sana selama 30 hari.</string>
+    <string name="message_discarded">Perubahan tidak disimpan</string>
+    <string name="reason_discarded">Tidak disimpan semasa nota ditutup</string>
+    <string name="confirm_changes">Tanya sebelum menutup nota yang diubah</string>
+    <string name="confirm_changes_explanation">Tidak ditanya jika anda telah mengetik “Simpan”. Teks juga disimpan secara automatik semasa anda menaip, jadi tiada apa-apa yang hilang jika apl terhenti.</string>
+    <string name="separators">Garisan antara nota</string>
+    <string name="sign_in_other_account">Ini bukan akaun yang memiliki folder nota anda. Pilih akaun tersebut, atau log keluar dalam tetapan dahulu.</string>
+    <string name="sign_in_not_available">Google tidak membenarkan log masuk pada telefon ini atau untuk versi apl ini. Log masuk memerlukan perkhidmatan Google Play. Nota anda kekal pada telefon.</string>
+    <string name="message_setting_failed">Tetapan tidak dapat disimpan. Adakah storan telefon penuh?</string>
+</resources>
