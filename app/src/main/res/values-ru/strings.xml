@@ -167,7 +167,6 @@
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
     <string name="typeface_monospace">Системный моноширинный</string>
-    <string name="typeface_jetbrains_mono">JetBrains Mono</string>
     <string name="typeface_sans">Без засечек</string>
     <string name="wrap_lines">Переносить длинные строки</string>
     <string name="font_size">Размер шрифта</string>
@@ -179,8 +178,6 @@
     <string name="show_previews">Показывать начало текста</string>
     <string name="about">О приложении</string>
     <string name="licenses">Лицензии</string>
-    <string name="licenses_explanation">Шрифт JetBrains Mono и библиотеки для форматированного текста</string>
-    <string name="licenses_font">JetBrains Mono, SIL Open Font License 1.1</string>
 
     <!-- Connecting and changing the folder -->
     <string name="sign_in_explanation">Приложение хранит заметки как обычные файлы .md и .txt в выбранной вами папке на Google Диске.</string>
@@ -353,6 +350,19 @@
     <!-- The reading view -->
     <string name="read_note">Читать</string>
     <string name="edit_note">Править</string>
-    <string name="licenses_commonmark">commonmark-java, BSD 2-Clause License</string>
-    <string name="licenses_autolink">autolink-java, MIT License</string>
+    <string name="typeface_serif">С засечками</string>
+    <string name="font">Шрифт</string>
+    <string name="list_font">Шрифт списка заметок</string>
+    <string name="show_sizes">Показывать размер файла</string>
+    <string name="open_links">Открывать ссылки касанием</string>
+    <string name="licenses_explanation">Шрифты и библиотеки для оформленного текста</string>
+    <string name="save">Сохранить</string>
+    <string name="do_not_save">Не сохранять</string>
+    <string name="save_question">Сохранить изменения?</string>
+    <string name="save_question_text">Если не сохранять, в заметке останется прежний текст. То, что вы набрали, 30 дней хранится в «Прежних версиях».</string>
+    <string name="save_question_new">Если не сохранять, новая заметка попадёт в корзину и будет храниться там 30 дней.</string>
+    <string name="message_discarded">Изменения не сохранены</string>
+    <string name="reason_discarded">Не сохранена при закрытии заметки</string>
+    <string name="confirm_changes">Спрашивать при закрытии изменённой заметки</string>
+    <string name="confirm_changes_explanation">Если вы уже нажали «Сохранить», вопроса не будет. Текст сохраняется и сам, пока вы пишете, чтобы ничего не пропало при сбое.</string>
 </resources>

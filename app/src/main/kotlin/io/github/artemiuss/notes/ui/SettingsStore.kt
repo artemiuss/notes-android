@@ -20,7 +20,22 @@ import kotlinx.coroutines.flow.map
 
 enum class Theme { SYSTEM, LIGHT, DARK }
 
-enum class NoteTypeface { MONOSPACE, JETBRAINS_MONO, SANS }
+/** The first ones have letters of the same width. [title] is the name of a font that comes with the app. */
+enum class NoteTypeface(val title: String? = null, val monospaced: Boolean = true) {
+    MONOSPACE,
+    JETBRAINS_MONO("JetBrains Mono"),
+    CASCADIA_MONO("Cascadia Mono"),
+    FIRA_MONO("Fira Mono"),
+    IBM_PLEX_MONO("IBM Plex Mono"),
+    PT_MONO("PT Mono"),
+    ROBOTO_MONO("Roboto Mono"),
+    SOURCE_CODE_PRO("Source Code Pro"),
+    UBUNTU_MONO("Ubuntu Mono"),
+    SANS(monospaced = false),
+    SERIF(monospaced = false),
+    PT_SANS("PT Sans", monospaced = false),
+    PT_SERIF("PT Serif", monospaced = false),
+}
 
 /** The height of a line of the note text, as a multiple of the font size. */
 enum class LineSpacing(val factor: Float) {
@@ -53,7 +68,12 @@ data class Settings(
     val suggestions: Boolean = false,
     /** Buttons with Markdown characters above the keyboard. */
     val symbolRow: Boolean = true,
+    /** A tap on an address opens it, unless the user is typing. */
+    val links: Boolean = true,
     val previews: Boolean = true,
+    val sizes: Boolean = true,
+    /** Of the names and texts in the list of notes. */
+    val listTypeface: NoteTypeface = NoteTypeface.SANS,
     val density: ListDensity = ListDensity.COMFORTABLE,
     val sortBy: SortBy = SortBy.DATE,
     val ascending: Boolean = false,
@@ -61,6 +81,8 @@ data class Settings(
     val pinned: Set<String> = emptySet(),
     val appLock: Boolean = false,
     val openLast: Boolean = false,
+    /** Whether the user is asked before the editor with a changed text closes. */
+    val confirmChanges: Boolean = true,
     /** The ID of the note that is open. Null while the list is on the screen. Only kept if [openLast] is on. */
     val lastNote: String? = null,
     /** The stored settings were damaged, and the user does not know yet that they are gone. */
@@ -100,7 +122,11 @@ class SettingsStore(private val store: DataStore<Preferences>) {
                 preferences[AUTO_CAPITALS] = new.autoCapitals
                 preferences[SUGGESTIONS] = new.suggestions
                 preferences[SYMBOL_ROW] = new.symbolRow
+                preferences[LINKS] = new.links
                 preferences[PREVIEWS] = new.previews
+                preferences[SIZES] = new.sizes
+                preferences[LIST_TYPEFACE] = new.listTypeface.name
+                preferences[CONFIRM_CHANGES] = new.confirmChanges
                 preferences[DENSITY] = new.density.name
                 preferences[SORT_BY] = new.sortBy.name
                 preferences[ASCENDING] = new.ascending
@@ -128,7 +154,11 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             autoCapitals = preferences[AUTO_CAPITALS] ?: default.autoCapitals,
             suggestions = preferences[SUGGESTIONS] ?: default.suggestions,
             symbolRow = preferences[SYMBOL_ROW] ?: default.symbolRow,
+            links = preferences[LINKS] ?: default.links,
             previews = preferences[PREVIEWS] ?: default.previews,
+            sizes = preferences[SIZES] ?: default.sizes,
+            listTypeface = NoteTypeface.entries.find { it.name == preferences[LIST_TYPEFACE] } ?: default.listTypeface,
+            confirmChanges = preferences[CONFIRM_CHANGES] ?: default.confirmChanges,
             density = ListDensity.entries.find { it.name == preferences[DENSITY] } ?: default.density,
             sortBy = SortBy.entries.find { it.name == preferences[SORT_BY] } ?: default.sortBy,
             ascending = preferences[ASCENDING] ?: default.ascending,
@@ -152,7 +182,11 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val AUTO_CAPITALS = booleanPreferencesKey("auto_capitals")
         val SUGGESTIONS = booleanPreferencesKey("suggestions")
         val SYMBOL_ROW = booleanPreferencesKey("symbol_row")
+        val LINKS = booleanPreferencesKey("links")
         val PREVIEWS = booleanPreferencesKey("previews")
+        val SIZES = booleanPreferencesKey("sizes")
+        val LIST_TYPEFACE = stringPreferencesKey("list_typeface")
+        val CONFIRM_CHANGES = booleanPreferencesKey("confirm_changes")
         val DENSITY = stringPreferencesKey("density")
         val SORT_BY = stringPreferencesKey("sort_by")
         val ASCENDING = booleanPreferencesKey("ascending")

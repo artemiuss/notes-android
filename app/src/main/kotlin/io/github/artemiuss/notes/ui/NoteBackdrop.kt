@@ -43,7 +43,7 @@ internal class TextLines(text: String) {
 internal class NoteBackdrop(private val field: EditText, private val find: NoteFind) {
     data class Look(
         val numbers: Boolean, val currentLine: Boolean, val numberColor: Int, val currentLineColor: Int,
-        val matchColor: Int, val currentMatchColor: Int, val currentMatchEdge: Int,
+        val matchColor: Int, val currentMatchColor: Int, val currentMatchEdge: Int, val links: Boolean, val linkColor: Int,
     )
 
     var look: Look? = null
@@ -58,9 +58,17 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
             if (field === value) return
             field = value
             counted = null
+            links.clear()
         }
     private var counted: TextLines? = null
+
+    /** By line. Only those that were visible since the last change of the text. */
+    private val links = HashMap<Int, List<NoteLink>>()
     val lines: TextLines get() = counted ?: TextLines(text).also { counted = it }
+
+    /** The links of a line, with places in the line. */
+    fun links(line: Int): List<NoteLink> =
+        links.getOrPut(line) { linksIn(text.substring(lines.start(line), minOf(lines.end(line), lines.start(line) + LONGEST_LINE + 1))) }
 
     private val density = field.resources.displayMetrics.density
     private val numberPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.RIGHT }
@@ -89,6 +97,7 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
         val last = layout.getLineForVertical(top + height - rows.offset)
         if (look.currentLine) drawCurrentLine(canvas, rows, first, last, look)
         if (find.matches.isNotEmpty()) drawMatches(canvas, rows, first, last, look)
+        if (look.links) drawLinks(canvas, rows, first, last, look)
         if (look.numbers) drawNumbers(canvas, rows, first, last)
     }
 
@@ -113,6 +122,34 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
         if (to < first || from > last) return
         fill.color = look.currentLineColor
         canvas.drawRect(0f, rows.top(from), field.width.toFloat(), rows.bottom(to), fill)
+    }
+
+    /** A line below every link, so that the user knows what a tap opens. */
+    private fun drawLinks(canvas: Canvas, rows: Rows, first: Int, last: Int, look: Look) {
+        val layout = rows.layout
+        val left = field.totalPaddingLeft
+        val right = field.width - field.totalPaddingRight
+        fill.color = look.linkColor
+        val thickness = density   // inside of withClip, "density" is the one of the canvas
+        canvas.withClip(left.toFloat(), 0f, right.toFloat(), Float.MAX_VALUE) {
+            for (line in lines.at(layout.getLineStart(first))..lines.at(layout.getLineStart(last))) for (link in links(line)) {
+                val (start, end) = lines.start(line) + link.start to lines.start(line) + link.end
+                for (row in layout.getLineForOffset(start)..layout.getLineForOffset(end - 1)) {
+                    if (row !in first..last) continue
+                    val (a, b) = part(layout, row, start, end)
+                    val y = rows.offset + layout.getLineBaseline(row) + 3 * thickness
+                    canvas.drawRect(left - field.scrollX + a, y, left - field.scrollX + b, y + thickness, fill)
+                }
+            }
+        }
+    }
+
+    /** From where to where the characters from [start] until [end] reach in a row, in pixels of the layout. */
+    fun part(layout: Layout, row: Int, start: Int, end: Int): Pair<Float, Float> {
+        val a = layout.getPrimaryHorizontal(maxOf(start, layout.getLineStart(row)))
+        // The position at the end of a row belongs to the next one.
+        val b = if (end < layout.getLineEnd(row)) layout.getPrimaryHorizontal(end) else layout.getLineRight(row)
+        return minOf(a, b) to maxOf(a, b)
     }
 
     private fun drawNumbers(canvas: Canvas, rows: Rows, first: Int, last: Int) {

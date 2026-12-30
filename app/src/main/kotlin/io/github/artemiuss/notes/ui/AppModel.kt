@@ -92,6 +92,19 @@ class AppModel(
         }
     }
 
+    /** [discarded] is what the editor got. Null means that the text stays as it is. */
+    fun discarded(discarded: EditorSession.Discarded?) {
+        if (discarded == null) return show(Message(R.string.message_failed))
+        discarded.deleted?.let { return deleted(it) }
+        val (id, text) = checkNotNull(discarded.savedId) to checkNotNull(discarded.text)
+        show(Message(R.string.message_discarded, action = R.string.undo) {
+            change {
+                services.notes.takeBack(id, text)
+                services.sync.noteChanged()
+            }
+        })
+    }
+
     fun rename(note: Note, name: String) = change {
         if (editors.rename(note, name) == null) show(Message(R.string.message_failed))
     }

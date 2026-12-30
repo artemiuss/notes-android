@@ -12,7 +12,8 @@ import kotlinx.coroutines.withContext
 /** Texts for the list and the search. A text never changes under its hash, so nothing here can become outdated. */
 class TextCache(private val notes: Notes, private val io: CoroutineDispatcher = Dispatchers.IO) {
     sealed interface Preview {
-        data class Text(val text: String) : Preview
+        /** [bytes] is the size of the file. */
+        data class Text(val text: String, val bytes: Int) : Preview
         data object Damaged : Preview
     }
 
@@ -30,8 +31,12 @@ class TextCache(private val notes: Notes, private val io: CoroutineDispatcher = 
 
     /** Damage is not remembered, because sync can repair a text. */
     suspend fun preview(hash: TextHash): Preview = previews[hash] ?: withContext(io) {
-        val text = read(hash) ?: return@withContext Preview.Damaged
-        Preview.Text(beginning(text)).also { previews[hash] = it }
+        val bytes = try {
+            notes.bytes(hash)
+        } catch (_: DamagedTextException) {
+            return@withContext Preview.Damaged
+        }
+        Preview.Text(beginning(TextFormat.read(bytes)), bytes.size).also { previews[hash] = it }
     }
 
     /**

@@ -167,7 +167,6 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="typeface_monospace">System monospace</string>
-    <string name="typeface_jetbrains_mono">JetBrains Mono</string>
     <string name="typeface_sans">Sans serif</string>
     <string name="wrap_lines">Wrap long lines</string>
     <string name="font_size">Font size</string>
@@ -179,8 +178,6 @@
     <string name="show_previews">Show the beginning of the text</string>
     <string name="about">About</string>
     <string name="licenses">Licenses</string>
-    <string name="licenses_explanation">The font JetBrains Mono and the libraries for formatted text</string>
-    <string name="licenses_font">JetBrains Mono, SIL Open Font License 1.1</string>
 
     <!-- Connecting and changing the folder -->
     <string name="sign_in_explanation">The app keeps your notes as ordinary .md and .txt files in a Google Drive folder of your choice.</string>
@@ -333,6 +330,19 @@
     <!-- The reading view -->
     <string name="read_note">Read</string>
     <string name="edit_note">Edit</string>
-    <string name="licenses_commonmark">commonmark-java, BSD 2-Clause License</string>
-    <string name="licenses_autolink">autolink-java, MIT License</string>
+    <string name="typeface_serif">Serif</string>
+    <string name="font">Font</string>
+    <string name="list_font">Font of the note list</string>
+    <string name="show_sizes">Show the file size</string>
+    <string name="open_links">Open links with a tap</string>
+    <string name="licenses_explanation">The fonts and the libraries for formatted text</string>
+    <string name="save">Save</string>
+    <string name="do_not_save">Don’t save</string>
+    <string name="save_question">Save the changes?</string>
+    <string name="save_question_text">If you don’t save, the note gets its text from before. What you have typed stays under “Previous versions” for 30 days.</string>
+    <string name="save_question_new">If you don’t save, the new note moves to the trash, where it stays for 30 days.</string>
+    <string name="message_discarded">The changes were not saved</string>
+    <string name="reason_discarded">Not saved when the note was closed</string>
+    <string name="confirm_changes">Ask before closing a changed note</string>
+    <string name="confirm_changes_explanation">Not after a tap on “Save”. The text is also saved by itself while you type, so nothing is lost if the app stops.</string>
 </resources>

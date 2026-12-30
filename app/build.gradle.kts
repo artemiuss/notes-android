@@ -108,6 +108,7 @@ dependencies {
     implementation("org.commonmark:commonmark-ext-gfm-strikethrough:$commonmark")
     implementation("org.commonmark:commonmark-ext-task-list-items:$commonmark")
     implementation("org.commonmark:commonmark-ext-autolink:$commonmark")
+    implementation("org.nibor.autolink:autolink:0.12.0")
 
     // Not Room 3: the sync engine needs plain blocking transactions, and Room 3 has only suspending ones.
     implementation("androidx.room:room-runtime:2.8.5")

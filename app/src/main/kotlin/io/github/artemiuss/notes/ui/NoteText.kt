@@ -45,20 +45,38 @@ internal const val NO_LIGATURES = "'liga' 0, 'clig' 0, 'calt' 0"
 /** As in Notepad and in a terminal. Android itself has tab stops that do not depend on the font. */
 private const val TAB_SIZE = 8
 
-/** The edition of JetBrains Mono without ligatures (NL). */
-private val JetBrainsMono = FontFamily(Font(R.font.jetbrains_mono))
-
-internal val NoteTypeface.family: FontFamily
+/** Null for the fonts of the system. JetBrains Mono is the edition without ligatures (NL). */
+private val NoteTypeface.file: Int?
     get() = when (this) {
-        NoteTypeface.MONOSPACE -> FontFamily.Monospace
-        NoteTypeface.JETBRAINS_MONO -> JetBrainsMono
-        NoteTypeface.SANS -> FontFamily.Default
+        NoteTypeface.MONOSPACE, NoteTypeface.SANS, NoteTypeface.SERIF -> null
+        NoteTypeface.JETBRAINS_MONO -> R.font.jetbrains_mono
+        NoteTypeface.CASCADIA_MONO -> R.font.cascadia_mono
+        NoteTypeface.FIRA_MONO -> R.font.fira_mono
+        NoteTypeface.IBM_PLEX_MONO -> R.font.ibm_plex_mono
+        NoteTypeface.PT_MONO -> R.font.pt_mono
+        NoteTypeface.ROBOTO_MONO -> R.font.roboto_mono
+        NoteTypeface.SOURCE_CODE_PRO -> R.font.source_code_pro
+        NoteTypeface.UBUNTU_MONO -> R.font.ubuntu_mono
+        NoteTypeface.PT_SANS -> R.font.pt_sans
+        NoteTypeface.PT_SERIF -> R.font.pt_serif
     }
+
+private val families = NoteTypeface.entries.associateWith { typeface ->
+    when (typeface) {
+        NoteTypeface.MONOSPACE -> FontFamily.Monospace
+        NoteTypeface.SANS -> FontFamily.Default
+        NoteTypeface.SERIF -> FontFamily.Serif
+        else -> FontFamily(Font(checkNotNull(typeface.file)))
+    }
+}
+
+internal val NoteTypeface.family: FontFamily get() = families.getValue(this)
 
 internal fun NoteTypeface.load(context: Context): Typeface = when (this) {
     NoteTypeface.MONOSPACE -> Typeface.MONOSPACE
-    NoteTypeface.JETBRAINS_MONO -> context.resources.getFont(R.font.jetbrains_mono)
     NoteTypeface.SANS -> Typeface.SANS_SERIF
+    NoteTypeface.SERIF -> Typeface.SERIF
+    else -> context.resources.getFont(checkNotNull(file))
 }
 
 /** The distance between tab stops, in pixels. */

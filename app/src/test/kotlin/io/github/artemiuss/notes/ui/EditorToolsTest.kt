@@ -19,11 +19,15 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.ui.Samples.note
 import java.time.Duration
@@ -37,6 +41,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
@@ -128,6 +133,129 @@ class EditorToolsTest : AppTest() {
         assertEquals("- a\r\n- b", shown)
         pause(1_100)
         waitUntil { saved == "- a\r\r\n- b" }
+    }
+
+    // --- links -------------------------------------------------------------------------------------------------------
+
+    private fun opened() = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity?.dataString
+
+    @Test
+    @Config(sdk = [36])
+    fun `a tap on a link opens it, but not while the keyboard is open`() {
+        open("a\nsee https://example.com/x now\n[map](http://m.org) - [ ] b")
+        touch(at = 12)
+        assertEquals("https://example.com/x", opened())
+        assertFalse(keyboardShown)
+        touch(at = 34)
+        assertEquals("http://m.org", opened())
+        touch(at = 3)   // beside the link
+        assertEquals(null, opened())
+        assertEquals(3, field { it.selectionStart })
+        showKeyboard()
+        touch(at = 12)
+        assertEquals(null, opened())
+        assertEquals(12, field { it.selectionStart })
+        assertEquals("a\nsee https://example.com/x now\n[map](http://m.org) - [ ] b", shown)
+    }
+
+    @Test
+    @Config(sdk = [36])
+    fun `links can be switched off`() {
+        runBlocking { settings.update { it.copy(links = false) } }
+        open("see https://example.com")
+        touch(at = 8)
+        assertEquals(null, opened())
+        assertEquals(8, field { it.selectionStart })
+        tapIcon(R.string.read_note)
+        waitFor("https://example.com")
+        compose.onNode(hasText("https://example.com", substring = true)).performTouchInput { click(center) }
+        assertEquals(null, opened())
+    }
+
+    // --- saving ------------------------------------------------------------------------------------------------------
+
+    private fun saveButton() = button(R.string.save)
+    private fun type(text: String) = field { it.append(text) }.also { compose.waitForIdle() }
+    private fun atList() = !isShown(text(R.string.save_question)) && scenario.let { var none = false; it.onActivity { a -> none = a.findViewById<EditText>(R.id.note_text) == null }; none }
+
+    @Test
+    @Config(sdk = [36])
+    fun `leaving a changed note asks, and saving keeps the change`() {
+        open("Milk")
+        saveButton().assertIsNotEnabled()
+        type(" and tea")
+        pause(3_000)   // saved by itself, which is not an answer
+        assertEquals("Milk and tea", saved)
+        saveButton().assertIsEnabled()
+        tapIcon(R.string.back)
+        waitFor(text(R.string.save_question))
+        tap(R.string.cancel)
+        assertEquals("Milk and tea", shown)
+        scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        waitFor(text(R.string.save_question))
+        tap(R.string.save)
+        waitUntil { atList() }
+        assertEquals("Milk and tea", saved)
+    }
+
+    @Test
+    @Config(sdk = [36])
+    fun `after a tap on save, nobody asks`() {
+        open("Milk")
+        type(" and tea")
+        saveButton().performClick()
+        waitUntil { saved == "Milk and tea" }
+        saveButton().assertIsNotEnabled()
+        tapIcon(R.string.back)
+        waitUntil { atList() }
+        assertEquals("Milk and tea", saved)
+    }
+
+    @Test
+    @Config(sdk = [36])
+    fun `without saving, the text from before comes back, and that can be undone`() {
+        open("Milk")
+        val before = services.notes.list().single()
+        type(" and tea")
+        pause(3_000)
+        type("!")
+        tapIcon(R.string.back)
+        tap(R.string.do_not_save)
+        waitUntil { atList() && saved == "Milk" }
+        assertEquals(before.editedAt, services.notes.list().single().editedAt)
+        assertEquals("Milk and tea!", services.notes.saved().single().let { services.notes.bytes(it.text).decodeToString() })
+        tap(R.string.undo)
+        waitUntil { saved == "Milk and tea!" }
+        assertEquals(emptyList(), services.notes.saved())
+    }
+
+    @Test
+    @Config(sdk = [36])
+    fun `a new note that is not saved goes to the trash`() {
+        start()
+        tapIcon(R.string.new_note)
+        type("Milk")
+        pause(3_000)
+        tapIcon(R.string.back)
+        waitFor(text(R.string.save_question_new))
+        tap(R.string.do_not_save)
+        waitUntil { services.notes.list().isEmpty() }
+        assertEquals("Milk", services.notes.saved().single().let { services.notes.bytes(it.text).decodeToString() })
+    }
+
+    @Test
+    @Config(sdk = [36])
+    fun `the question can be switched off, and a change taken back needs none`() {
+        open("Milk")
+        type("!")
+        tapIcon(R.string.undo)
+        tapIcon(R.string.back)
+        waitUntil { atList() }
+        runBlocking { settings.update { it.copy(confirmChanges = false) } }
+        tap("Note.md")
+        type(" and tea")
+        tapIcon(R.string.back)
+        waitUntil { atList() && saved == "Milk and tea" }
     }
 
     // --- reading -------------------------------------------------------------------------------------------------

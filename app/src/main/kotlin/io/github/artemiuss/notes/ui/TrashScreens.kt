@@ -37,7 +37,7 @@ import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private val VERSIONS = setOf(Saved.Kind.PREVIOUS_VERSION, Saved.Kind.OVERWRITTEN)
+private val VERSIONS = setOf(Saved.Kind.PREVIOUS_VERSION, Saved.Kind.OVERWRITTEN, Saved.Kind.DISCARDED)
 
 /** Versions of a note that still exists are on the screen of that note. */
 internal fun trash(saved: List<Saved>, notes: List<Note>): List<Saved> {
@@ -94,6 +94,7 @@ private fun Saved.Kind.reason(): Int = when (this) {
     Saved.Kind.FOLDER_CHANGED -> R.string.reason_folder_changed
     Saved.Kind.PREVIOUS_VERSION -> R.string.reason_previous_version
     Saved.Kind.OVERWRITTEN -> R.string.reason_overwritten
+    Saved.Kind.DISCARDED -> R.string.reason_discarded
 }
 
 @Composable

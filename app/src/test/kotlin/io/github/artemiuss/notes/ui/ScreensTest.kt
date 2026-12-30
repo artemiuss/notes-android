@@ -288,6 +288,7 @@ class ScreensTest : AppTest() {
             it.append("\nMore")
         }
         tapIcon(R.string.back)
+        tap(R.string.save)
         waitUntil { texts()["Lentil soup.md"] == Samples.SOUP_TEXT + "\nMore" }
     }
 

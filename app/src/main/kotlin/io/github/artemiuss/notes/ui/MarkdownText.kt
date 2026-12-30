@@ -108,13 +108,13 @@ internal fun MarkdownText(
             colors = MaterialTheme.colorScheme,
             // Half of the screen stays for the text.
             maxIndent = maxWidth / 2,
+            links = settings.links,
         )
         val scrolls = remember(shown) { HashMap<Any, ScrollState>() }
         val report by rememberUpdatedState(onProblem)
         val open = remember(context) {
             { address: String ->
-                // Android compares schemes with the case of the letters, and people write Https.
-                startOther(context, Intent(Intent.ACTION_VIEW, address.toUri().normalizeScheme()))?.let(report)
+                openAddress(context, address)?.let(report)
                 Unit
             }
         }
@@ -130,7 +130,7 @@ internal fun MarkdownText(
 
 /** Code always has a typeface with letters of the same width. */
 private fun Settings.forCode() =
-    if (typeface == NoteTypeface.SANS) copy(typeface = NoteTypeface.MONOSPACE) else this
+    if (typeface.monospaced) this else copy(typeface = NoteTypeface.MONOSPACE)
 
 /** Without it, the first and the last line are lower, and the cuts between the parts of a long text can be seen. */
 private val EVEN_LINES = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
@@ -141,6 +141,8 @@ private data class MarkdownLook(
     val codePaint: Paint,
     val colors: ColorScheme,
     val maxIndent: Dp,
+    /** Whether a tap opens a link. */
+    val links: Boolean,
 ) {
     /** From the first level to the last. */
     private val titleSizes = listOf(1.7f, 1.45f, 1.25f, 1.1f, 1f, 1f)
@@ -361,7 +363,8 @@ private fun RichText.styled(look: MarkdownLook, open: (String) -> Unit): Annotat
                 val address = span.address ?: continue
                 val shown = SpanStyle(look.colors.primary, textDecoration = TextDecoration.Underline)
                 // Not LinkAnnotation.Url: nothing but this function may open an address.
-                addLink(LinkAnnotation.Clickable(address, TextLinkStyles(shown)) { open(address) }, span.start, span.end)
+                if (look.links) addLink(LinkAnnotation.Clickable(address, TextLinkStyles(shown)) { open(address) }, span.start, span.end)
+                else addStyle(shown, span.start, span.end)
                 continue
             }
         }

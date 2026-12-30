@@ -53,6 +53,28 @@ class NotesTest {
     }
 
     @Test
+    fun `discard gives the old text back and keeps the new one, until it is taken back`() {
+        world.newNote("A.md", "new")
+        assertNull(notes.discard("note-1", tableHash("other"), "old".toByteArray(), 5), "the note has changed")
+        val saved = assertNotNull(notes.discard("note-1", tableHash("new"), "old".toByteArray(), 5))
+        assertEquals(tableHash("old") to 5L, notes.list().single().run { text to editedAt })
+        assertEquals(Saved.Kind.DISCARDED, notes.saved().single().kind)
+        assertEquals("note-1", notes.takeBack(saved, tableHash("old"))?.id)
+        assertEquals(tableHash("new"), notes.list().single().text)
+        assertEquals(emptyList(), notes.saved())
+        assertNull(notes.takeBack(saved, tableHash("new")))
+    }
+
+    @Test
+    fun `a discarded text becomes a new note if the note has changed since`() {
+        world.newNote("A.md", "new")
+        val saved = assertNotNull(notes.discard("note-1", tableHash("new"), "old".toByteArray(), 5))
+        notes.save("note-1", tableHash("old"), "newer".toByteArray(), "A.md")
+        assertEquals("A (2).md", notes.takeBack(saved, tableHash("old"))?.name)
+        assertEquals(setOf(tableHash("newer"), tableHash("new")), notes.list().map { it.text }.toSet())
+    }
+
+    @Test
     fun `save from a stale editor creates a marked conflict copy and keeps the note`() {
         world.newNote("A.md", "newer")
         val saved = notes.save("note-1", tableHash("one"), "mine".toByteArray(), "A.md")

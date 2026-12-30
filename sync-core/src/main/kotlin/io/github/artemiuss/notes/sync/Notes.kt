@@ -66,6 +66,26 @@ public class Notes(
         }
     }
 
+    /**
+     * Gives the note the text back that it had before the user edited it. The current text, which must still be
+     * [current], is kept for 30 days. Returns the ID of that entry, or null if the note is not the same any more.
+     */
+    public fun discard(noteId: String, current: TextHash, bytes: ByteArray, editedAt: Long): String? = commit(bytes) { text ->
+        val note = note(noteId)?.takeIf { !it.deleted && it.text == current } ?: return@commit null
+        val saved = keep(note, Saved.Kind.DISCARDED)
+        put(note.copy(text = text, editedAt = editedAt))
+        saved
+    }
+
+    /** Takes [discard] back. If the note does not have the text [expected] any more, the entry becomes a new note. */
+    public fun takeBack(savedId: String, expected: TextHash): Note? = database.transaction {
+        val saved = saved().firstOrNull { it.id == savedId } ?: return@transaction null
+        val note = note(saved.noteId)?.takeIf { !it.deleted && it.text == expected }
+        removeSaved(savedId)
+        if (note == null) newNote(uniqueName(saved.name, visibleNames()), saved.text)
+        else note.copy(text = saved.text, editedAt = environment.now()).also { put(it) }
+    }
+
     public fun rename(noteId: String, name: String): Note? = database.transaction {
         val note = note(noteId)?.takeIf { !it.deleted } ?: return@transaction null
         val others = notes().filter { !it.deleted && it.id != noteId }.map { it.name }
@@ -166,9 +186,11 @@ public class Notes(
     internal fun Tx.conflictName(name: String): String =
         uniqueName(nameWith(name, "conflict", environment.deviceName, environment.timeForName()), visibleNames())
 
-    /** Keeps the current text of the note for 30 days. */
-    internal fun Tx.keep(note: Note, kind: Saved.Kind) {
-        put(Saved(environment.newId(), kind, note.id, note.name, note.text, environment.now()))
+    /** Keeps the current text of the note for 30 days. Returns the ID of the entry. */
+    internal fun Tx.keep(note: Note, kind: Saved.Kind): String {
+        val id = environment.newId()
+        put(Saved(id, kind, note.id, note.name, note.text, environment.now()))
+        return id
     }
 
     internal fun event(kind: Event.Kind, name: String? = null, detail: String? = null) =

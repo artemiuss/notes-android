@@ -253,7 +253,7 @@ class Simulation(
                 if (phone.keepsOthers && saved.text !in item?.allTexts.orEmpty()) {
                     fail(Invariant.REMOVED_WITHOUT_EVIDENCE, "'${saved.name}' left ${phone.name}, but its text is not in Drive")
                 }
-            Saved.Kind.DELETED_ON_PHONE, Saved.Kind.PREVIOUS_VERSION, Saved.Kind.OVERWRITTEN -> {}
+            Saved.Kind.DELETED_ON_PHONE, Saved.Kind.PREVIOUS_VERSION, Saved.Kind.OVERWRITTEN, Saved.Kind.DISCARDED -> {}
         }
     }
 

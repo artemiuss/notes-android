@@ -53,6 +53,8 @@ data class EditorState(
     val removed: Boolean = false,
     val unsaved: Boolean = false,
     val saveFailed: Boolean = false,
+    /** The text is not the one that the user has last agreed to. See [EditorSession.accept]. */
+    val changed: Boolean = false,
     val notice: EditorNotice? = null,
 )
 
@@ -114,6 +116,22 @@ class EditorSession(
     /** Comparing texts and not remembering "something was typed" means that a change taken back is not a change. */
     val unsaved: Boolean get() = text != version.text
 
+    /**
+     * The text that the user gets back with "Don't save": from when the note was opened, or from the last tap on "Save".
+     * Saving by itself has no influence on it. Null until the note is read.
+     */
+    private var accepted: String? = if (noteId == null) "" else null
+    private var acceptedAt = 0L
+
+    /** True if the user has not agreed to a new note yet, so that "Don't save" removes it. */
+    private var acceptedNew = noteId == null
+    val isUnconfirmed: Boolean get() = acceptedNew
+    private val changed: Boolean get() = accepted.let { it != null && it != text }
+
+    /** Whether the user is asked about changes. Until the answer, they are not sent to Drive at once. */
+    var asks: Boolean = false
+    private var held = false
+
     /** A new note in which nothing has been typed yet. */
     val isBlank: Boolean get() = noteId == null && text.isEmpty()
 
@@ -142,7 +160,7 @@ class EditorSession(
 
     fun typed(newText: String) {
         text = newText
-        mutableState.update { it.copy(unsaved = unsaved) }
+        mutableState.update { it.copy(unsaved = unsaved, changed = changed) }
         pause?.cancel()
         if (!unsaved) {
             limit?.cancel()
@@ -176,7 +194,59 @@ class EditorSession(
 
     /** For callers that cannot wait. */
     fun saveSoon() {
-        scope.launch { save() }
+        scope.launch {
+            save()
+            send()
+        }
+    }
+
+    /** The user wants the text as it is. Returns false if it could not be saved. */
+    suspend fun accept(): Boolean = locked {
+        if (!saveAll()) return@locked false
+        accepted(text)
+        send()
+        true
+    }
+
+    private fun accepted(new: String) {
+        accepted = new
+        acceptedNew = noteId == null
+        acceptedAt = state.value.note?.editedAt ?: 0
+        mutableState.update { it.copy(changed = changed) }
+    }
+
+    /** Lets sync know about changes that it has not been told about, because the user was still to be asked. */
+    fun send() {
+        if (!held) return
+        held = false
+        services.sync.noteChanged()
+    }
+
+    /** What [discard] did: [deleted] for a new note, otherwise the entry with the discarded text. */
+    class Discarded(val savedId: String?, val text: TextHash?, val deleted: Deleted?)
+
+    /** The user does not want the changes. The discarded text can still be restored. Returns null if that failed. */
+    suspend fun discard(): Discarded? = locked {
+        val old = accepted
+        if (old == null || !saveAll()) return@locked null
+        val id = noteId
+        if (id == null || acceptedNew) return@locked deleteSaved()?.let { Discarded(null, null, it) }
+        val from = version
+        val (saved, hash) = try {
+            withContext(io) {
+                val bytes = from.format.encode(old)
+                services.notes.discard(id, checkNotNull(from.hash), bytes, acceptedAt) to textHash(bytes)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            return@locked null
+        }
+        if (saved == null) return@locked null
+        if (!unsaved) replaceText(hash, old, from.format, acceptedAt)
+        held = false
+        services.sync.noteChanged()
+        Discarded(saved, hash, null)
     }
 
     /** The work goes on in the scope of the app when the caller is cancelled. */
@@ -219,6 +289,7 @@ class EditorSession(
                     removed = false,
                     unsaved = unsaved,
                     saveFailed = false,
+                    changed = changed,
                     notice = when {
                         id == null || note.id == id -> it.notice
                         note.mark == Mark.CONFLICT_PHONE -> EditorNotice.CONTINUES_IN_CONFLICT_COPY
@@ -226,7 +297,10 @@ class EditorSession(
                     },
                 )
             }
-            services.sync.noteChanged()
+            // The text from before belongs to the other note, so there is nothing to go back to in this one.
+            if (id != null && note.id != id) accepted(sent)
+            held = true
+            if (!asks || !changed) send()
         }
         mutableState.update { it.copy(saveFailed = false) }
         return true
@@ -273,8 +347,8 @@ class EditorSession(
         }
         when (decoded) {
             null -> {}
-            is TextFormat.Editable -> replaceText(current.text, decoded.text, decoded.format)
-            is TextFormat.ReadOnly -> replaceText(current.text, "", TextFormat())
+            is TextFormat.Editable -> replaceText(current.text, decoded.text, decoded.format, current.editedAt)
+            is TextFormat.ReadOnly -> replaceText(current.text, "", TextFormat(), current.editedAt)
         }
         mutableState.update {
             it.copy(
@@ -290,7 +364,7 @@ class EditorSession(
         }
     }
 
-    private fun replaceText(hash: TextHash, new: String, format: TextFormat) {
+    private fun replaceText(hash: TextHash, new: String, format: TextFormat, editedAt: Long) {
         if (new != text) {
             // The positions for the first text may come from a saved state. There is nothing to move them by.
             val change = if (version.hash == null) null else TextChange.between(text, new)
@@ -305,6 +379,10 @@ class EditorSession(
             screen?.show(new, start, end)
         }
         version = Version(hash, new, format)
+        accepted = new
+        acceptedNew = false
+        acceptedAt = editedAt
+        mutableState.update { it.copy(changed = false) }
     }
 
     /** Returns false if that failed, or if the text could not be saved first. */
@@ -326,18 +404,21 @@ class EditorSession(
 
     /** Returns null if that failed, or if the text could not be saved first. Then the note is still there. */
     suspend fun delete(): Deleted? = locked {
-        if (!saveAll()) return@locked null
-        val id = noteId ?: return@locked Deleted(null)
+        if (saveAll()) deleteSaved() else null
+    }
+
+    private suspend fun deleteSaved(): Deleted? {
+        val id = noteId ?: return Deleted(null)
         val deleted = try {
             withContext(io) { services.notes.deleteForUndo(id) }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
-            return@locked null
+            return null
         }
         mutableState.update { it.copy(note = null, removed = true) }
         services.sync.noteChanged()
-        deleted
+        return deleted
     }
 
     fun dismissNotice() = mutableState.update { it.copy(notice = null) }

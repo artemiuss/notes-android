@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -28,10 +30,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -165,6 +169,15 @@ internal fun EditorScreen(
     val readable = editable && state.name.endsWith(".md", ignoreCase = true)
     val reading = readable && wantsToRead
     val finding = editable && !reading && tools.find.open
+    var asking by rememberSaveable { mutableStateOf(false) }
+    val mustAsk = settings.confirmChanges && editable && state.changed
+    val leave = { if (mustAsk) asking = true else onBack() }
+    SideEffect { session.asks = settings.confirmChanges }
+    val context = LocalContext.current
+    fun saveNow() {
+        model.viewModelScope.launch { if (!session.accept()) model.show(Message(R.string.save_failed)) }
+    }
+    BackHandler(mustAsk) { asking = true }
     BackHandler(fullScreen) { fullScreen = false }
     BackHandler(finding, tools::stopFinding)
     if (fullScreen) HideSystemBars()
@@ -190,7 +203,7 @@ internal fun EditorScreen(
                         Status(state, connection.folder != null)
                     }
                 },
-                navigationIcon = { IconAction(R.drawable.ic_back, stringResource(R.string.back), onBack) },
+                navigationIcon = { IconAction(R.drawable.ic_back, stringResource(R.string.back), leave) },
                 // Two or three lines have to fit, also with a large font.
                 expandedHeight =
                     with(LocalDensity.current) { 24.sp.toDp() + 16.sp.toDp() * 2 + 12.dp }.coerceAtLeast(64.dp),
@@ -207,7 +220,10 @@ internal fun EditorScreen(
                                 wantsToRead = true
                             }
                         }
-                        if (editable && !reading) UndoButtons(session, tools)
+                        if (editable && !reading) {
+                            UndoButtons(session, tools)
+                            ToolButton(R.drawable.ic_save, stringResource(R.string.save), state.changed || state.unsaved, ::saveNow)
+                        }
                     }
                     Box {
                         IconAction(R.drawable.ic_more, stringResource(R.string.more_options)) { open = true }
@@ -222,7 +238,6 @@ internal fun EditorScreen(
                                 { close { renaming = true } },
                                 enabled = !state.removed,
                             )
-                            val context = LocalContext.current
                             DropdownMenuItem(
                                 { Text(stringResource(R.string.share)) },
                                 { close { model.share(context, state.name, session.shownText()) } },
@@ -282,7 +297,10 @@ internal fun EditorScreen(
                     EditorContent.Loading -> {}
                     EditorContent.Editable ->
                         if (reading) MarkdownText(session.text, settings, { model.show(Message(it)) }, state = readingPlace)
-                        else NoteTextField(session, settings, focus = remember { editor.isNew }, tools)
+                        else NoteTextField(session, settings, focus = remember { editor.isNew }, tools, onLink = { address ->
+                            openAddress(context, address)?.let { model.show(Message(it)) }
+                        })
+
                     is EditorContent.ReadOnly -> ReadOnlyText(content.text, settings)
                     EditorContent.Damaged -> CenteredHint(stringResource(R.string.damaged_explanation))
                     EditorContent.Missing -> CenteredHint(stringResource(R.string.note_missing))
@@ -293,6 +311,25 @@ internal fun EditorScreen(
         }
     }
 
+    SideEffect { tools.field?.onSave = ::saveNow }
+    if (asking) SaveDialog(
+        isNew = session.isUnconfirmed,
+        onSave = {
+            asking = false
+            saveNow()
+            onBack()
+        },
+        onDiscard = {
+            asking = false
+            // The screen closes only when the text from before is back.
+            model.viewModelScope.launch {
+                val discarded = session.discard()
+                model.discarded(discarded)
+                if (discarded != null) onBack()
+            }
+        },
+        onDismiss = { asking = false },
+    )
     if (renaming && (editable || noteId != null)) {
         RenameDialog(
             state.name,
@@ -305,6 +342,18 @@ internal fun EditorScreen(
         )
     }
 }
+
+@Composable
+private fun SaveDialog(isNew: Boolean, onSave: () -> Unit, onDiscard: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text(stringResource(R.string.save_question)) },
+    text = { Text(stringResource(if (isNew) R.string.save_question_new else R.string.save_question_text)) },
+    confirmButton = { Button(onSave) { Text(stringResource(R.string.save)) } },
+    dismissButton = {
+        TextButton(onDiscard) { Text(stringResource(R.string.do_not_save)) }
+        TextButton(onDismiss) { Text(stringResource(R.string.cancel)) }
+    },
+)
 
 @Composable
 private fun Status(state: EditorState, hasFolder: Boolean) {

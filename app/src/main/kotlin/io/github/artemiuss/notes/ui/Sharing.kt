@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Parcel
 import android.os.TransactionTooLargeException
+import androidx.core.net.toUri
 import androidx.lifecycle.viewModelScope
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.ShareActivity
@@ -70,6 +71,11 @@ internal fun AppModel.share(context: Context, name: String, text: String?) {
     }
     if (problem != null) show(Message(problem))
 }
+
+/** Shows a web page or writes an e-mail. The caller has checked the address with [canOpen]. Returns the same as [startOther]. */
+internal fun openAddress(context: Context, address: String): Int? =
+    // Android compares schemes with the case of the letters, and people write Https.
+    startOther(context, Intent(Intent.ACTION_VIEW, address.toUri().normalizeScheme()))
 
 /** Starts a screen of another app. Returns the message for the user if that failed. */
 internal fun startOther(context: Context, intent: Intent): Int? = try {

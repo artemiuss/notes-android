@@ -82,7 +82,7 @@ public data class Saved(
     /** When [age] was last counted. */
     val agedAt: Long = savedAt,
 ) {
-    public enum class Kind { DELETED_ON_PHONE, REMOVED_IN_DRIVE, FOLDER_CHANGED, PREVIOUS_VERSION, OVERWRITTEN }
+    public enum class Kind { DELETED_ON_PHONE, REMOVED_IN_DRIVE, FOLDER_CHANGED, PREVIOUS_VERSION, OVERWRITTEN, DISCARDED }
 }
 
 /** An entry of the activity log. Contains no note text. */

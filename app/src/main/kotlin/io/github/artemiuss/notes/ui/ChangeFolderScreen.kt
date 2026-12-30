@@ -186,8 +186,8 @@ private fun Plan(change: ChangeFolderViewModel, plan: FolderChange, keepOthers: 
         Text(names(plan.others), Modifier.padding(vertical = 8.dp), style = style)
         Column(Modifier.selectableGroup()) {
             val keep = if (change.folder == null) R.string.others_keep_sign_out else R.string.others_keep
-            RadioRow(keep, keepOthers, inset = 0.dp) { change.keepOthers(true) }
-            RadioRow(R.string.others_trash, !keepOthers, inset = 0.dp) { change.keepOthers(false) }
+            RadioRow(stringResource(keep), keepOthers, inset = 0.dp) { change.keepOthers(true) }
+            RadioRow(stringResource(R.string.others_trash), !keepOthers, inset = 0.dp) { change.keepOthers(false) }
         }
     }
 }

@@ -89,6 +89,7 @@ class Editors(
         scope.launch {
             if (!session.save() && entry.screens == 0) mutableStranded.update { it - session + session }
             session.state.first { !it.unsaved }
+            session.send()
             if (entry.screens > 0) return@launch
             entries -= entry
             mutableStranded.update { it - session }

@@ -5,6 +5,7 @@ import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Saved
 import io.github.artemiuss.notes.sync.SyncEngine
 import io.github.artemiuss.notes.sync.textHash
+import kotlin.coroutines.CoroutineContext
 import kotlin.random.Random
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -26,7 +27,6 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import kotlin.coroutines.CoroutineContext
 import org.junit.Test
 
 /** The real Notes in memory, and an [EditorSession] on virtual time. */
@@ -512,6 +512,53 @@ class EditorSessionTest {
         assertEquals(EditorContent.Missing, open(env, "nothing").session.state.value.content)
     }
 
+    // --- "Save" and "Don't save" -------------------------------------------------------------------------------------
+
+    @Test
+    fun `don't save gives the note its text from the last tap on save`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.type("b")
+        assertTrue(screen.session.state.value.changed)
+        assertTrue(screen.session.accept())
+        assertFalse(screen.session.state.value.changed)
+        screen.type("c")
+        advanceTimeBy(5_000)
+        assertEquals("abc", env.text(note.id), "saved by itself")
+        assertTrue(screen.session.state.value.changed)
+        val discarded = assertNotNull(screen.session.discard())
+        assertEquals("ab", env.text(note.id))
+        assertEquals("ab", screen.text)
+        assertFalse(screen.session.state.value.changed)
+        env.notes.takeBack(discarded.savedId!!, discarded.text!!)
+        advanceTimeBy(1_000)
+        assertEquals("abc", env.text(note.id))
+    }
+
+    @Test
+    fun `a text from Drive is the one to go back to`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        env.download(note.id, "from Drive")
+        advanceTimeBy(1_000)
+        assertFalse(screen.session.state.value.changed)
+        screen.type("!")
+        assertNotNull(screen.session.discard())
+        assertEquals("from Drive", env.text(note.id))
+    }
+
+    @Test
+    fun `nothing is discarded if it cannot be kept`() = test { env ->
+        val note = env.create("a")
+        val screen = open(env, note.id)
+        screen.type("b")
+        env.storage.diskFull = true
+        assertEquals(null, screen.session.discard())
+        assertEquals("ab", screen.text)
+        assertFalse(screen.session.accept())
+        assertTrue(screen.session.state.value.changed)
+    }
+
     // --- everything together -------------------------------------------------------------------------------------
 
     /**
@@ -523,6 +570,7 @@ class EditorSessionTest {
         var conflicts = 0
         var removals = 0
         var failures = 0
+        var discarded = 0
         for (seed in 1..400) {
             val random = Random(seed)
             test(Random(seed)) { env ->
@@ -537,7 +585,7 @@ class EditorSessionTest {
                 var screen = open(env, note.id)
                 advanceTimeBy(1_000)
                 repeat(60) {
-                    when (random.nextInt(12)) {
+                    when (random.nextInt(15)) {
                         in 0..4 -> if (screen.session.state.value.content == EditorContent.Editable) {
                             val new = screen.text.insert(word("phone"))
                             screen.text = new
@@ -558,6 +606,13 @@ class EditorSessionTest {
                             screen = open(env, id)
                         }
                         11 -> if (random.nextInt(4) == 0) screen.session.rename("Name $it.md")
+                        12 -> screen.session.asks = random.nextBoolean()
+                        13 -> screen.session.accept()
+                        14 -> screen.session.discard()?.let {
+                            discarded++
+                            val (id, text) = it.savedId to it.text
+                            if (id != null && text != null && random.nextBoolean()) env.notes.takeBack(id, text)
+                        }
                     }
                     if (screen.session.state.value.saveFailed) failures++
                     advanceTimeBy(random.nextLong(0, 1500))
@@ -580,7 +635,7 @@ class EditorSessionTest {
                 assertEquals(emptyList(), missing, "seed $seed")
             }
         }
-        println("conflict copies: $conflicts, files trashed: $removals, steps with a failed save: $failures")
-        assertTrue(conflicts > 100 && removals > 100 && failures > 100)
+        println("conflict copies: $conflicts, files trashed: $removals, steps with a failed save: $failures, discarded: $discarded")
+        assertTrue(conflicts > 100 && removals > 100 && failures > 100 && discarded > 100)
     }
 }

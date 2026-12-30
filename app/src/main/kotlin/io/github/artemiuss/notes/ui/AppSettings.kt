@@ -33,6 +33,9 @@ internal fun BehaviourSettings(model: AppModel, settings: Settings, onAppLock: (
     ExplainedSwitchRow(R.string.open_last, R.string.open_last_explanation, settings.openLast) { on ->
         model.changeSettings { it.copy(openLast = on) }
     }
+    ExplainedSwitchRow(R.string.confirm_changes, R.string.confirm_changes_explanation, settings.confirmChanges) { on ->
+        model.changeSettings { it.copy(confirmChanges = on) }
+    }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         val context = LocalContext.current
         ActionRow(stringResource(R.string.language), stringResource(R.string.language_explanation)) {

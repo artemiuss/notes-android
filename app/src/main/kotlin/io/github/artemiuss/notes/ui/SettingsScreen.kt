@@ -18,16 +18,21 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
@@ -79,19 +84,12 @@ internal fun SettingsScreen(
         ) { theme -> model.changeSettings { it.copy(theme = theme) } }
 
         SectionTitle(R.string.note_text, section)
-        Choice(
-            listOf(
-                NoteTypeface.MONOSPACE to R.string.typeface_monospace,
-                NoteTypeface.JETBRAINS_MONO to R.string.typeface_jetbrains_mono,
-                NoteTypeface.SANS to R.string.typeface_sans,
-            ),
-            settings.typeface,
-            family = { it.family },
-        ) { typeface -> model.changeSettings { it.copy(typeface = typeface) } }
+        FontRow(R.string.font, settings.typeface) { typeface -> model.changeSettings { it.copy(typeface = typeface) } }
         SwitchRow(R.string.wrap_lines, settings.wrapLines) { on -> model.changeSettings { it.copy(wrapLines = on) } }
         SwitchRow(R.string.line_numbers, settings.lineNumbers) { on -> model.changeSettings { it.copy(lineNumbers = on) } }
         SwitchRow(R.string.current_line, settings.currentLine) { on -> model.changeSettings { it.copy(currentLine = on) } }
         SwitchRow(R.string.symbol_row, settings.symbolRow) { on -> model.changeSettings { it.copy(symbolRow = on) } }
+        SwitchRow(R.string.open_links, settings.links) { on -> model.changeSettings { it.copy(links = on) } }
         SwitchRow(R.string.auto_indent, settings.autoIndent) { on -> model.changeSettings { it.copy(autoIndent = on) } }
         SwitchRow(R.string.auto_capitals, settings.autoCapitals) { on -> model.changeSettings { it.copy(autoCapitals = on) } }
         SwitchRow(R.string.suggestions, settings.suggestions) { on -> model.changeSettings { it.copy(suggestions = on) } }
@@ -115,7 +113,9 @@ internal fun SettingsScreen(
             listOf(ListDensity.COMFORTABLE to R.string.density_comfortable, ListDensity.COMPACT to R.string.density_compact),
             settings.density,
         ) { density -> model.changeSettings { it.copy(density = density) } }
+        FontRow(R.string.list_font, settings.listTypeface) { typeface -> model.changeSettings { it.copy(listTypeface = typeface) } }
         SwitchRow(R.string.show_previews, settings.previews) { on -> model.changeSettings { it.copy(previews = on) } }
+        SwitchRow(R.string.show_sizes, settings.sizes) { on -> model.changeSettings { it.copy(sizes = on) } }
 
         SectionTitle(R.string.behaviour, section)
         BehaviourSettings(model, settings, onAppLock)
@@ -137,13 +137,22 @@ private fun SwitchRow(@StringRes label: Int, on: Boolean, onChange: (Boolean) ->
     Switch(on, onCheckedChange = null)
 }
 
-/** The license of the font has lines of 80 characters, which fit no phone. Those after headings and rulers stay. */
+/** The licenses of the fonts have lines of 80 characters, which fit no phone. Those after headings and rulers stay. */
 private val LINE_BREAK = Regex("(?<![A-Z\\n-])\n(?![\\n-])")
 
 private val LICENSES = listOf(
-    R.string.licenses_font to R.raw.jetbrains_mono_license,
-    R.string.licenses_commonmark to R.raw.commonmark_license,
-    R.string.licenses_autolink to R.raw.autolink_license,
+    "JetBrains Mono, SIL Open Font License 1.1" to R.raw.jetbrains_mono_license,
+    "Cascadia Mono, SIL Open Font License 1.1" to R.raw.cascadia_mono_license,
+    "Fira Mono, SIL Open Font License 1.1" to R.raw.fira_mono_license,
+    "IBM Plex Mono, SIL Open Font License 1.1" to R.raw.ibm_plex_mono_license,
+    "PT Mono, SIL Open Font License 1.1" to R.raw.pt_mono_license,
+    "PT Sans, SIL Open Font License 1.1" to R.raw.pt_sans_license,
+    "PT Serif, SIL Open Font License 1.1" to R.raw.pt_serif_license,
+    "Roboto Mono, SIL Open Font License 1.1" to R.raw.roboto_mono_license,
+    "Source Code Pro, SIL Open Font License 1.1" to R.raw.source_code_pro_license,
+    "Ubuntu Mono, Ubuntu Font Licence 1.0" to R.raw.ubuntu_mono_license,
+    "commonmark-java, BSD 2-Clause License" to R.raw.commonmark_license,
+    "autolink-java, MIT License" to R.raw.autolink_license,
 )
 
 /** The licenses ask to be distributed together with what they are for. */
@@ -162,7 +171,7 @@ internal fun LicensesScreen(settings: Settings, snackbar: SnackbarHostState, onB
                 LICENSES.forEachIndexed { index, (title, _) ->
                     item {
                         Text(
-                            stringResource(title),
+                            title,
                             Modifier.padding(top = if (index == 0) 0.dp else 32.dp, bottom = 12.dp).semantics { heading() },
                             style = MaterialTheme.typography.titleMedium,
                         )
@@ -183,18 +192,53 @@ internal fun ActionRow(title: String, text: String, onClick: () -> Unit) = Colum
 }
 
 @Composable
-private fun <T> Choice(
-    options: List<Pair<T, Int>>,
-    selected: T,
-    family: (T) -> FontFamily? = { null },
-    onSelect: (T) -> Unit,
-) = Column(Modifier.selectableGroup()) {
-    for ((option, label) in options) RadioRow(label, option == selected, family = family(option)) { onSelect(option) }
+private fun <T> Choice(options: List<Pair<T, Int>>, selected: T, onSelect: (T) -> Unit) = Column(Modifier.selectableGroup()) {
+    for ((option, label) in options) RadioRow(stringResource(label), option == selected) { onSelect(option) }
+}
+
+@Composable
+private fun NoteTypeface.name(): String = title ?: stringResource(
+    when (this) {
+        NoteTypeface.SANS -> R.string.typeface_sans
+        NoteTypeface.SERIF -> R.string.typeface_serif
+        else -> R.string.typeface_monospace
+    },
+)
+
+/** Shows the chosen font. A tap opens the list of all fonts, each with its name in the font itself. */
+@Composable
+private fun FontRow(@StringRes label: Int, selected: NoteTypeface, onSelect: (NoteTypeface) -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Column(
+        Modifier.fillMaxWidth().clickable { open = true }.heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+        Arrangement.Center,
+    ) {
+        Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
+        Text(
+            selected.name(),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontFamily = selected.family,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+    if (open) AlertDialog(
+        onDismissRequest = { open = false },
+        title = { Text(stringResource(label)) },
+        text = {
+            Column(Modifier.selectableGroup().verticalScroll(rememberScrollState())) {
+                for (typeface in NoteTypeface.entries) RadioRow(typeface.name(), typeface == selected, 0.dp, typeface.family) {
+                    open = false
+                    onSelect(typeface)
+                }
+            }
+        },
+        confirmButton = { TextButton({ open = false }) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable
 internal fun RadioRow(
-    @StringRes label: Int,
+    label: String,
     selected: Boolean,
     inset: Dp = 16.dp,
     family: FontFamily? = null,
@@ -206,7 +250,7 @@ internal fun RadioRow(
     Alignment.CenterVertically,
 ) {
     RadioButton(selected, onClick = null)
-    Text(stringResource(label), fontFamily = family, style = MaterialTheme.typography.bodyLarge)
+    Text(label, fontFamily = family, style = MaterialTheme.typography.bodyLarge)
 }
 
 @Composable

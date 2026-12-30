@@ -1,5 +1,6 @@
 package io.github.artemiuss.notes.ui
 
+import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -56,14 +57,15 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -200,7 +202,7 @@ internal fun NoteListScreen(
                         ) {
                             itemsIndexed(shown, { _, it -> it.note.id }) { index, item ->
                                 NoteRow(
-                                    model, item, item.note.id in settings.pinned, settings.previews, connection.folder != null, sync.lastRunAt,
+                                    model, item, settings, connection.folder != null, sync.lastRunAt,
                                     onOpen = { onOpen(item.note.id) },
                                     onVersions = { onVersions(item.note.id) },
                                     Modifier.animateItem(),
@@ -359,8 +361,7 @@ private fun Count(number: Int) = Badge {
 private fun NoteRow(
     model: AppModel,
     item: TextCache.Found,
-    pinned: Boolean,
-    previews: Boolean,
+    settings: Settings,
     hasFolder: Boolean,
     lastSync: Long?,
     onOpen: () -> Unit,
@@ -368,6 +369,8 @@ private fun NoteRow(
     modifier: Modifier = Modifier,
 ) {
     val note = item.note
+    val pinned = note.id in settings.pinned
+    val font = settings.listTypeface.family
     // Read even without previews, because damage must be visible. A new sync may have repaired it.
     val preview by produceState(model.texts.known(note.text), note.text, lastSync) { value = model.texts.preview(note.text) }
     var menu by remember { mutableStateOf(false) }
@@ -377,6 +380,35 @@ private fun NoteRow(
     val context = LocalContext.current
     val compact = LocalCompact.current
     val state = note.state(hasFolder, preview == TextCache.Preview.Damaged)
+    val bytes = (preview as? TextCache.Preview.Text)?.bytes?.takeIf { settings.sizes }
+    val size = bytes?.let { Formatter.formatShortFileSize(context, it.toLong()) }
+    val time = formatDateAndTime(context, LocalConfiguration.current.locales[0], note.editedAt)
+    val facts = listOfNotNull(size, time).joinToString(" · ")
+    val excerpt = item.excerpt
+    val text = when {
+        preview == TextCache.Preview.Damaged -> null
+        excerpt != null -> buildAnnotatedString {
+            append(excerpt.text)
+            addStyle(match, excerpt.start, excerpt.end)
+        }
+        settings.previews -> buildAnnotatedString { append((preview as? TextCache.Preview.Text)?.text.orEmpty()) }
+        else -> null
+    }
+
+    @Composable
+    fun Fact(text: String, modifier: Modifier = Modifier) =
+        Text(text, modifier, color = colors.onSurfaceVariant, maxLines = 1, style = MaterialTheme.typography.bodySmall)
+
+    @Composable
+    fun Beginning(text: AnnotatedString, modifier: Modifier = Modifier) = Text(
+        text,
+        modifier,
+        color = colors.onSurfaceVariant,
+        fontFamily = font,
+        overflow = TextOverflow.Ellipsis,
+        maxLines = 1,
+        style = MaterialTheme.typography.bodyMedium,
+    )
     Box(modifier) {
         Column(
             Modifier.fillMaxWidth()
@@ -403,42 +435,28 @@ private fun NoteRow(
                             item.name?.let { addStyle(match.copy(fontWeight = FontWeight.Bold), it.first, it.last + 1) }
                         },
                         Modifier.alignByBaseline(),
+                        fontFamily = font,
                         style = MaterialTheme.typography.titleMedium,
                     )
                 }
-                if (compact && state.isQuiet) Icon(
+                // With a text below, a compact entry has the size and the date on the right side of its two lines.
+                if (compact && text != null && size != null) Fact(size, Modifier.alignByBaseline())
+                if (state.isQuiet) Icon(
                     painterResource(state.icon),
                     stringResource(state.text),
-                    // In the middle of the digits of the date, whose size changes with the font.
-                    Modifier.alignBy { it.measuredHeight * 4 / 5 }.size(16.dp),
+                    // In the middle of the letters, whose size changes with the font.
+                    Modifier.alignBy { it.measuredHeight * 4 / 5 }.size(if (compact) 16.dp else 18.dp),
                     colors.onSurfaceVariant,
                 )
-                Text(
-                    formatWhen(note.editedAt),
-                    Modifier.alignByBaseline(),
-                    color = colors.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall,
-                )
             }
-            val excerpt = item.excerpt
-            val text = when {
-                excerpt != null -> buildAnnotatedString {
-                    append(excerpt.text)
-                    addStyle(match, excerpt.start, excerpt.end)
-                }
-                previews -> buildAnnotatedString { append((preview as? TextCache.Preview.Text)?.text.orEmpty()) }
-                else -> null
+            if (compact && text != null) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Beginning(text, Modifier.weight(1f).alignByBaseline())
+                Fact(time, Modifier.alignByBaseline())
+            } else {
+                Fact(facts, Modifier.padding(vertical = if (compact) 0.dp else 2.dp))
+                if (text != null) Beginning(text)
             }
-            if (text != null && preview != TextCache.Preview.Damaged) {
-                Text(
-                    text,
-                    color = colors.onSurfaceVariant,
-                    overflow = TextOverflow.Ellipsis,
-                    maxLines = 1,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            if (!compact || !state.isQuiet) StateLabel(state, Modifier.padding(top = if (compact) 2.dp else 4.dp))
+            if (!state.isQuiet) StateLabel(state, Modifier.padding(top = if (compact) 2.dp else 4.dp))
         }
         DropdownMenu(menu, { menu = false }) {
             DropdownMenuItem(

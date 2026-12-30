@@ -6,7 +6,7 @@ import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.sync.Mark
 import io.github.artemiuss.notes.sync.Note
 
-/** The state shown under the name of a note: always an icon and words. */
+/** The state of a note: an icon, and words if it is not [isQuiet]. */
 enum class NoteState(@param:DrawableRes val icon: Int, @param:StringRes val text: Int, val style: Style = Style.PLAIN) {
     SYNCED(R.drawable.ic_synced, R.string.state_synced),
     WAITING(R.drawable.ic_waiting, R.string.state_waiting),
@@ -41,8 +41,9 @@ fun Note.state(hasFolder: Boolean, damaged: Boolean = false): NoteState {
     }
 }
 
-/** The normal state of a note at rest. A compact list shows only its icon. */
-val NoteState.isQuiet: Boolean get() = this == NoteState.SYNCED || this == NoteState.ONLY_ON_PHONE
+/** Nothing that the user would have to know about or do. The list shows only the icon. */
+val NoteState.isQuiet: Boolean
+    get() = this == NoteState.SYNCED || this == NoteState.WAITING || this == NoteState.ONLY_ON_PHONE
 
 /** Counted in the badge and listed on the sync screen. */
 val Note.needsAttention: Boolean get() = mark != null && mark != Mark.REMOVAL_APPROVED

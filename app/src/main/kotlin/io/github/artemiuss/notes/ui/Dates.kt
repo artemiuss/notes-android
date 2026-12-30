@@ -34,6 +34,13 @@ fun formatWhen(context: Context, locale: Locale, at: Long, now: Long, zone: Zone
 fun formatWhen(at: Long): String =
     formatWhen(LocalContext.current, LocalConfiguration.current.locales[0], at, LocalNow.current())
 
+/** Always the whole date and the time. */
+fun formatDateAndTime(context: Context, locale: Locale, at: Long, zone: ZoneId = ZoneId.systemDefault()): String {
+    val skeleton = if (DateFormat.is24HourFormat(context)) "dMMMyHm" else "dMMMyhm"
+    return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
+        .format(Instant.ofEpochMilli(at).atZone(zone))
+}
+
 private const val DAY = 24L * 60 * 60 * 1000
 
 /** Notes.cleanUp keeps saved texts for 30 days, counted in [Saved.age]. */

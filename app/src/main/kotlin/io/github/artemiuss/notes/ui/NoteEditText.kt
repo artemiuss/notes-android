@@ -36,13 +36,16 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.withClip
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
@@ -63,13 +66,18 @@ internal fun NoteTextField(
     settings: Settings,
     focus: Boolean,
     tools: NoteTools,
+    onLink: (address: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val open by rememberUpdatedState(onLink)
     val colors = MaterialTheme.colorScheme
     val dark = colors.surface.luminance() < 0.5f
     key(session, dark) {
         AndroidView(
-            factory = { NoteEditText(it, dark, session, tools.find, focus).also { view -> tools.field = view } },
+            factory = { NoteEditText(it, dark, session, tools.find, focus).also { view ->
+                tools.field = view
+                view.onLink = { address -> open(address) }
+            } },
             // Compose does not clip a view, and the scrolled text would be drawn over what is above the field.
             modifier = modifier.fillMaxSize().clipToBounds(),
             update = {
@@ -80,6 +88,7 @@ internal fun NoteTextField(
                     NoteBackdrop.Look(
                         settings.lineNumbers, settings.currentLine, colors.outline.toArgb(), colors.surfaceContainer.toArgb(),
                         colors.tertiaryContainer.toArgb(), colors.primary.copy(alpha = 0.35f).toArgb(), colors.primary.toArgb(),
+                        settings.links, colors.primary.toArgb(),
                     ),
                 )
             },
@@ -123,6 +132,12 @@ internal class NoteEditText(
     private val backdrop = NoteBackdrop(field, find)
 
     val text: String get() = session.text
+
+    /** For a tap on a link. */
+    var onLink: (address: String) -> Unit = {}
+
+    /** For Ctrl+S. */
+    var onSave: () -> Unit = {}
 
     /** Where the user is: at the cursor, or without one at the top of the screen. */
     fun place(): Int = if (field.isFocused) field.selectionStart else session.top
@@ -494,6 +509,9 @@ internal class NoteEditText(
 
         /** The place of the pressed box, or -1. */
         var pressed = -1
+
+        /** The address of the pressed link. */
+        private var pressedLink: String? = null
         private var pressedX = 0f
         private var pressedY = 0f
 
@@ -554,6 +572,7 @@ internal class NoteEditText(
             val control = event.hasModifiers(KeyEvent.META_CTRL_ON)
             val shift = event.hasModifiers(KeyEvent.META_CTRL_ON or KeyEvent.META_SHIFT_ON)
             return when {
+                keyCode == KeyEvent.KEYCODE_S && control -> true.also { onSave() }
                 keyCode == KeyEvent.KEYCODE_Z && control -> onTextContextMenuItem(android.R.id.undo)
                 keyCode == KeyEvent.KEYCODE_Z && shift || keyCode == KeyEvent.KEYCODE_Y && control ->
                     onTextContextMenuItem(android.R.id.redo)
@@ -594,10 +613,10 @@ internal class NoteEditText(
             }
         }
 
-        // --- boxes -----------------------------------------------------------------------------------------------
+        // --- boxes and links -----------------------------------------------------------------------------------------------
 
         /**
-         * A tap on a box ends as a cancelled touch for the text field, which would otherwise take the focus, open the
+         * A tap on a box or a link ends as a cancelled touch for the text field, which would otherwise take the focus, open the
          * keyboard and move the cursor.
          */
         @SuppressLint("ClickableViewAccessibility")   // all other clicks go to the superclass
@@ -605,23 +624,33 @@ internal class NoteEditText(
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     pressed = if (hasSelection()) -1 else boxAt(event.x, event.y)
+                    pressedLink = if (hasSelection() || pressed >= 0) null else linkAt(event.x, event.y)
                     pressedX = event.x
                     pressedY = event.y
                 }
                 MotionEvent.ACTION_MOVE ->
-                    if (abs(event.x - pressedX) > slop || abs(event.y - pressedY) > slop) pressed = -1
+                    if (abs(event.x - pressedX) > slop || abs(event.y - pressedY) > slop) {
+                        pressed = -1
+                        pressedLink = null
+                    }
                 MotionEvent.ACTION_UP -> {
                     val edit = if (pressed < 0) null else toggleTask(text, pressed)
+                    val link = pressedLink
                     pressed = -1
-                    if (edit != null && event.eventTime - event.downTime < ViewConfiguration.getLongPressTimeout()) {
+                    pressedLink = null
+                    val short = event.eventTime - event.downTime < ViewConfiguration.getLongPressTimeout()
+                    if (short && (edit != null || link != null)) {
                         val cancel = MotionEvent.obtain(event).also { it.action = MotionEvent.ACTION_CANCEL }
                         super.onTouchEvent(cancel)
                         cancel.recycle()
-                        toggle(edit)
+                        if (edit != null) toggle(edit) else if (link != null) onLink(link)
                         return true
                     }
                 }
-                else -> pressed = -1
+                else -> {
+                    pressed = -1
+                    pressedLink = null
+                }
             }
             return super.onTouchEvent(event)
         }
@@ -639,6 +668,24 @@ internal class NoteEditText(
             val right = left + paint.measureText(text, box, box + 3) + paint.measureText(" ")
             val textX = x - totalPaddingLeft + scrollX
             return if (textX >= minOf(left, right - 48.dp) && textX < right) box else -1
+        }
+
+        /** The address of the link at this point. While the user types, a tap has to move the cursor, also in a link. */
+        private fun linkAt(x: Float, y: Float): String? {
+            if (look?.backdrop?.links != true) return null
+            if (ViewCompat.getRootWindowInsets(this)?.isVisible(WindowInsetsCompat.Type.ime()) == true) return null
+            val layout = layout ?: return null
+            val textY = y - totalPaddingTop
+            if (textY < 0 || textY >= layout.height) return null
+            val row = layout.getLineForVertical(textY.toInt())
+            val textX = x - totalPaddingLeft + scrollX
+            val line = backdrop.lines.at(layout.getLineStart(row))
+            return backdrop.links(line).firstOrNull {
+                val (start, end) = backdrop.lines.start(line) + it.start to backdrop.lines.start(line) + it.end
+                if (start >= layout.getLineEnd(row) || end <= layout.getLineStart(row)) return@firstOrNull false
+                val (left, right) = backdrop.part(layout, row, start, end)
+                textX >= left && textX < right
+            }?.address
         }
 
         /** The cursor and the visible part of the text stay as they are. */
