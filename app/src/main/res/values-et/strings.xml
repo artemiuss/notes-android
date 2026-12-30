@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Märkmed</string>
+    <string name="back">Tagasi</string>
+    <string name="cancel">Tühista</string>
+    <string name="clear">Tühjenda</string>
+    <string name="connect">Ühenda Google Drive</string>
+    <string name="connect_short">Ühenda</string>
+    <string name="choose_folder">Vali kaust</string>
+    <string name="decide">Otsusta</string>
+    <string name="delete">Kustuta</string>
+    <string name="got_it">Selge</string>
+    <string name="more_options">Rohkem valikuid</string>
+    <string name="name">Nimi</string>
+    <string name="open">Ava</string>
+    <string name="previous_versions">Varasemad versioonid</string>
+    <string name="rename">Nimeta ümber</string>
+    <string name="restore">Taasta</string>
+    <string name="sort_selected">Valitud</string>
+    <string name="sign_in">Logi sisse</string>
+    <string name="sign_out">Logi välja</string>
+    <string name="sync">Sünkroonimine</string>
+    <string name="syncing">Sünkroonimine…</string>
+    <string name="trash">Prügikast</string>
+    <string name="try_again">Proovi uuesti</string>
+    <string name="undo">Võta tagasi</string>
+    <string name="yesterday">Eile</string>
+    <string name="last_sync">Sünkroonimine: %1$s</string>
+    <string name="note_text">Märkme tekst</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Teisaldatud prügikasti</string>
+    <string name="message_connect_first">Märkmete sünkroonimiseks ühendage Google Drive</string>
+    <string name="message_failed">See ei õnnestunud. Midagi ei muudetud.</string>
+    <string name="message_folder">Ühendatud kaust: „%1$s“</string>
+    <string name="message_restored">Taastatud nimega „%1$s“</string>
+    <string name="message_signed_out">Olete välja logitud</string>
+    <string name="message_settings_lost">Seaded olid rikutud ja nüüd kehtivad taas vaikeseaded. Kinnitused on kadunud, märkmeid see ei mõjuta.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflikt: Drive\'i versioon</string>
+    <string name="state_conflict_phone">Konflikt: telefoni versioon</string>
+    <string name="state_damaged">Selles telefonis rikutud</string>
+    <string name="state_not_in_drive">Pole Drive\'is</string>
+    <string name="state_only_on_phone">Ainult selles telefonis</string>
+    <string name="state_recovered">Päästetud tekst</string>
+    <string name="state_removal_approved">Eemaldatakse järgmisel sünkroonimisel</string>
+    <string name="state_removal_asked">Drive\'ist eemaldatud?</string>
+    <string name="state_synced">Sünkroonitud</string>
+    <string name="state_waiting">Ootab üleslaadimist</string>
+
+    <!-- Note list -->
+    <string name="notes">Märkmed</string>
+    <string name="new_note">Uus märge</string>
+    <string name="new_note_name">Uus märge.md</string>
+    <string name="no_notes">Märkmeid veel pole. Esimese kirjutamiseks puudutage +.</string>
+    <string name="date">Kuupäev</string>
+    <string name="sorted">Järjestus: %1$s</string>
+    <string name="sort_newest">Uuemad eespool</string>
+    <string name="sort_oldest">Vanemad eespool</string>
+    <string name="sort_a_z">Nimi, A–Ü</string>
+    <string name="sort_z_a">Nimi, Ü–A</string>
+    <string name="search">Otsi</string>
+    <string name="search_hint">Otsi nimedest ja tekstidest</string>
+    <string name="close_search">Sule otsing</string>
+    <string name="nothing_found">Päringule „%1$s“ ei leitud vasteid</string>
+    <string name="banner_unsaved">Märkme „%1$s“ teksti ei õnnestunud salvestada. Ärge sulgege rakendust, see proovib edasi.</string>
+    <string name="banner_sign_in">Sünkroonimine on peatunud: Google palub teil uuesti sisse logida. Teie märkmed on selles telefonis kindlas kohas.</string>
+    <string name="banner_not_connected">Teie märkmed on ainult selles telefonis. Nende sünkroonimiseks ühendage Google Drive.</string>
+    <string name="banner_no_folder">Valige Google Drive\'is kaust, kus on teie märkmed.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Salvestamata</string>
+    <string name="editor_saving">Salvestamine…</string>
+    <string name="editor_waiting">Telefoni salvestatud, ootab üleslaadimist</string>
+    <string name="save_failed">Teksti ei õnnestunud telefoni salvestada. Võib-olla pole enam vaba ruumi. Tekst on endiselt siin ja rakendus proovib edasi. Ärge sulgege rakendust.</string>
+    <string name="notice_conflict_copy">See märge muutus Drive\'is, kui te kirjutasite. Teie tekst on nüüd selles eraldi koopias. Algses märkmes on Drive\'i versioon.</string>
+    <string name="notice_new_note">Algne märge eemaldati, kui te kirjutasite. Teie tekst salvestati uue märkmena „%1$s“.</string>
+    <string name="notice_removed">See märge on eemaldatud ja asub prügikastis. Kui muudate teksti, saab sellest uus märge.</string>
+    <string name="mark_conflict_phone">Märget muudeti nii selles telefonis kui ka Drive\'is. Selles koopias on selle telefoni versioon, algses märkmes on Drive\'i versioon. Mõlemad on alles.</string>
+    <string name="mark_conflict_drive">Märget muudeti nii selles telefonis kui ka Drive\'is. See on Drive\'i versioon, selle telefoni versioon on eraldi koopias. Mõlemad on alles.</string>
+    <string name="mark_recovered">See tekst kirjutati teises seadmes ja üleslaadimine kirjutas selle üle. Rakendus salvestas selle eraldi märkmena.</string>
+    <string name="mark_recovered_several">Üleslaadimine võis üle kirjutada teise seadme tekste. Need on 30 päeva selle märkme varasemate versioonide hulgas.</string>
+    <string name="mark_removal_asked">Drive\'i kaustast on korraga kadunud palju märkmeid ja see on üks neist.</string>
+    <string name="read_only_not_utf8">See fail pole UTF-8-vormingus, seega saab seda siin ainult lugeda. Mõned märgid võivad olla valed. UTF-8-vormingus koopiat saab muuta, fail ise jääb samaks.</string>
+    <string name="read_only_too_large">See fail on suurem kui 2 MB, seega saab seda siin ainult lugeda.</string>
+    <string name="damaged_explanation">Selle märkme tekst on selles telefonis rikutud. Kui märge on Drive\'is, laadib järgmine sünkroonimine selle uuesti alla. Vaadake ka varasemaid versioone.</string>
+    <string name="note_missing">Seda märget pole enam. Vaadake prügikastist.</string>
+    <string name="redo">Tee uuesti</string>
+    <string name="find_in_note">Otsi märkmest</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">Eelmine vaste</string>
+    <string name="find_next">Järgmine vaste</string>
+    <string name="line_numbers">Reanumbrid</string>
+    <string name="current_line">Tõsta praegune rida esile</string>
+    <string name="highlight">Tõsta Markdown esile</string>
+    <string name="auto_indent">Taanda uus rida nagu eelmine</string>
+    <string name="auto_capitals">Alusta lauseid suure tähega</string>
+    <string name="suggestions">Paku ja paranda sõnu</string>
+    <string name="line_spacing">Reavahe</string>
+    <string name="line_spacing_tight">Kitsas</string>
+    <string name="line_spacing_normal">Tavaline</string>
+    <string name="line_spacing_wide">Lai</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sünkrooni kohe</string>
+    <string name="never_synced">Veel sünkroonimata</string>
+    <string name="last_success">Viimane õnnestunud sünkroonimine: %1$s</string>
+    <string name="needs_attention">Vajab tähelepanu</string>
+    <string name="activity">Tegevused</string>
+    <string name="no_activity">Midagi pole veel toimunud.</string>
+    <string name="result_finished">Lõpetatud probleemideta</string>
+    <string name="result_no_folder">Ühtegi Google Drive\'i kausta pole ühendatud. Märkmed on ainult selles telefonis.</string>
+    <string name="result_already_running">Teine sünkroonimine oli veel pooleli.</string>
+    <string name="result_cancelled">Sünkroonimine katkes. Järgmine jätkab seda.</string>
+    <string name="result_folder_unavailable">Kaust pole Drive\'is saadaval või on seal prügikastis. Ühtegi märget selle tõttu ei muudetud.</string>
+    <string name="result_sign_in_needed">Google palub teil uuesti sisse logida. Seni jäävad muudatused telefoni.</string>
+    <string name="result_drive_error">Google Drive\'iga ei saadud ühendust või lükkas see päringu tagasi. Muudatused jäävad telefoni ja saadetakse hiljem.</string>
+    <string name="database_unreadable">Selle telefoni märkmeid ei saa lugeda. Rakendus pole midagi muutnud ega kustutanud. Sulgege rakendus ja avage see uuesti. Kui installisite vanema versiooni, installige uuesti uuem.</string>
+    <string name="result_storage_error">Telefon ei saanud märkmeid salvestada. Kontrollige vaba ruumi.</string>
+    <string name="not_in_drive_explanation">Fail kustutati jäädavalt või rakendus kaotas sellele juurdepääsu. Märge on endiselt selles telefonis.</string>
+    <string name="delete_from_phone">Kustuta telefonist</string>
+    <string name="upload_again">Laadi uuesti Drive\'i</string>
+    <string name="removals_explanation">Need on endiselt selles telefonis. Kas need eemaldati meelega?</string>
+    <string name="remove_from_phone">Jah, teisalda prügikasti</string>
+    <string name="keep_and_upload">Ei, laadi uuesti üles</string>
+    <string name="event_uploaded">Üles laaditud</string>
+    <string name="event_downloaded">Alla laaditud</string>
+    <string name="event_created">Drive\'is loodud</string>
+    <string name="event_trashed">Teisaldatud Drive\'i prügikasti</string>
+    <string name="event_removed">Teisaldatud selle telefoni prügikasti</string>
+    <string name="event_deletion_cancelled">Kustutamine tühistati, märget muudeti Drive\'is</string>
+    <string name="event_conflict">Konflikt, mõlemad versioonid on alles</string>
+    <string name="event_recovered">Ülekirjutatud tekst päästeti</string>
+    <string name="event_renamed">Drive\'is ümber nimetatud</string>
+    <string name="event_name_replaced">Mõlemas kohas ümber nimetatud, alles jäi Drive\'i nimi</string>
+    <string name="event_previous_name">Nimi telefonis: %1$s</string>
+    <string name="event_not_in_drive">Drive\'ist ei leitud</string>
+    <string name="event_history_unavailable">Ei saanud kontrollida, kas mõni teine muudatus kirjutati üle</string>
+    <string name="event_failed">Sünkroonimata</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Märkmed püsivad selles prügikastis 30 päeva.</string>
+    <string name="trash_empty">Prügikast on tühi. Kustutatud märkmed püsivad siin 30 päeva.</string>
+    <string name="versions_hint">Tekstid, mille sünkroonimine on asendanud, ja muudatused, mida te ei salvestanud, püsivad siin 30 päeva. Valik „Taasta“ loob uue märkme.</string>
+    <string name="versions_empty">Varasemaid versioone pole. Tekstid, mille sünkroonimine asendab, ja muudatused, mida te ei salvesta, püsivad siin 30 päeva.</string>
+    <string name="reason_deleted_on_phone">Kustutatud selles telefonis</string>
+    <string name="reason_removed_in_drive">Kustutatud või teisaldatud Drive\'is</string>
+    <string name="reason_folder_changed">Drive\'i kaust või konto vahetati</string>
+    <string name="reason_previous_version">Asendatud Drive\'i versiooniga</string>
+    <string name="reason_overwritten">Üleslaadimine kirjutas Drive\'is üle</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Kuva tekst</string>
+    <string name="saved_damaged">See tekst on telefonis rikutud ja seda ei saa kuvada.</string>
+    <string name="saved_missing">Seda kirjet pole enam prügikastis.</string>
+
+    <!-- Settings -->
+    <string name="settings">Seaded</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Ilma selleta jäävad märkmed ainult sellesse telefoni</string>
+    <string name="account">Konto</string>
+    <string name="folder">Kaust</string>
+    <string name="no_folder">Pole veel valitud</string>
+    <string name="sign_out_explanation">Rakendus näitab enne, mis märkmetega juhtub</string>
+    <string name="theme">Teema</string>
+    <string name="theme_system">Nagu süsteemis</string>
+    <string name="theme_light">Hele</string>
+    <string name="theme_dark">Tume</string>
+    <string name="typeface_monospace">Süsteemi püsisammuga</string>
+    <string name="typeface_sans">Seriifideta</string>
+    <string name="wrap_lines">Murra pikad read</string>
+    <string name="font_size">Fondi suurus</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Kasta lilli</string>
+    <string name="lists">Loendid</string>
+    <string name="density_comfortable">Avar</string>
+    <string name="density_compact">Tihe, ekraanil rohkem märkmeid</string>
+    <string name="show_previews">Kuva teksti algus</string>
+    <string name="about">Teave</string>
+    <string name="licenses">Litsentsid</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Rakendus hoiab teie märkmeid tavaliste .md- ja .txt-failidena teie valitud Google Drive\'i kaustas.</string>
+    <string name="sign_in_privacy">Google küsib juurdepääsu Google Drive\'ile. Märkmed liiguvad ainult selle telefoni ja Google Drive\'i vahel.</string>
+    <string name="sign_in_google">Logi sisse Google\'i kontoga</string>
+    <string name="sign_in_refused">Juurdepääsu ei antud. Ilma selleta ei saa sünkroonimine töötada.</string>
+    <string name="drive_unreachable">Google Drive\'iga ei saadud ühendust. Kontrollige ühendust.</string>
+    <string name="my_drive">Minu ketas</string>
+    <string name="folder_explanation">Avage oma märkmete kaust. Selle .md- ja .txt-failid sünkroonitakse, alamkaustu ei sünkroonita.</string>
+    <string name="no_subfolders">Siin pole alamkaustu</string>
+    <string name="use_this_folder">Kasuta seda kausta</string>
+    <string name="connect_folder">Ühenda kaust</string>
+    <string name="change_folder">Vaheta kausta</string>
+    <string name="new_folder">Uus kaust: %1$s</string>
+    <string name="old_folder">Praegune kaust: %1$s</string>
+    <string name="checking_notes">Kontrollitakse, millised märkmed on Drive\'is kindlas kohas…</string>
+    <string name="changing_folder">Kontrollitakse pooleli üleslaadimisi ja vahetatakse ühendust…</string>
+    <string name="no_notes_affected">Selles telefonis pole märkmeid, seega ei muutu siin midagi.</string>
+    <string name="confirmed_explanation">Need teisaldatakse sellest telefonist rakenduse prügikasti, kus need püsivad 30 päeva. Drive\'is olevaid faile ei muudeta.</string>
+    <string name="others_explanation">Nende teksti pole Drive\'is või ei õnnestunud seda kontrollida. Ainus koopia võib olla selles telefonis.</string>
+    <string name="others_keep">Jäta alles ja laadi uude kausta üles</string>
+    <string name="others_keep_sign_out">Jäta sellesse telefoni alles</string>
+    <string name="others_trash">Teisalda 30 päevaks rakenduse prügikasti</string>
+    <string name="change_unsaved">Avatud märkme teksti ei õnnestunud salvestada. Minge kõigepealt selle juurde tagasi.</string>
+    <string name="change_unreachable">Google Drive\'iga ei saadud ühendust, et pooleli üleslaadimist kontrollida. Midagi ei muudetud. Proovige uuesti, kui ühendus on olemas.</string>
+    <string name="change_sign_in_title">Logige kõigepealt sisse vanale kontole</string>
+    <string name="change_sign_in">Üks üleslaadimine katkes. Rakendus peab Drive\'ist kontrollima, kas see kirjutas üle teises seadmes tehtud muudatuse. Midagi pole veel muudetud.</string>
+    <string name="skip_check_explanation">Kui te ei saa sellele kontole enam sisse logida, võite jätkata ilma kontrollita. See ei mõjuta teie märkmeid selles telefonis, aga kui teises seadmes tehtud muudatus kirjutati üle, ei saa rakendus seda päästa.</string>
+    <string name="skip_check">Jätka ilma kontrollita</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sünkroonimine, %1$d märge vajab tähelepanu</item>
+        <item quantity="other">Sünkroonimine, %1$d märget vajab tähelepanu</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d märge on Drive\'i kaustast kadunud. Kas see eemaldati meelega?</item>
+        <item quantity="other">%1$d märget on Drive\'i kaustast kadunud. Kas need eemaldati meelega?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d märge on Drive\'i kaustast kadunud</item>
+        <item quantity="other">%1$d märget on Drive\'i kaustast kadunud</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d märget ei õnnestunud sünkroonida. Järgmine sünkroonimine proovib uuesti.</item>
+        <item quantity="other">%1$d märget ei õnnestunud sünkroonida. Järgmine sünkroonimine proovib uuesti.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d päev jäänud</item>
+        <item quantity="other">%1$d päeva jäänud</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d märge sellest telefonist laaditakse sellesse kausta üles. Kausta märkmed laaditakse telefoni alla. Midagi ei kustutata.</item>
+        <item quantity="other">%1$d märget sellest telefonist laaditakse sellesse kausta üles. Kausta märkmed laaditakse telefoni alla. Midagi ei kustutata.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d märge on Drive\'is kindlas kohas</item>
+        <item quantity="other">%1$d märget on Drive\'is kindlas kohas</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d märge võib olla ainult selles telefonis</item>
+        <item quantity="other">%1$d märget võib olla ainult selles telefonis</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Kinnita üles</string>
+    <string name="unpin">Vabasta</string>
+    <string name="pinned">Kinnitatud</string>
+    <string name="share">Jaga</string>
+    <string name="share_empty">Pole teksti, mida jagada</string>
+    <string name="share_too_long">See märge on liiga pikk, et Android saaks selle teisele rakendusele edastada</string>
+    <string name="received_empty">Midagi ei salvestatud: teksti polnud</string>
+    <string name="received_not_saved">Jagatud teksti ei õnnestunud salvestada. Võib-olla pole enam vaba ruumi. Ärge sulgege rakendust, see proovib edasi.</string>
+    <string name="behaviour">Rakendus</string>
+    <string name="app_lock">Rakenduse lukk</string>
+    <string name="app_lock_explanation">Rakenduse avamisel küsitakse telefoni sõrmejälge, nägu või PIN-koodi. See peidab märkmed inimese eest, kelle käes on teie avatud lukuga telefon. Märkmeid ei krüpteerita.</string>
+    <string name="open_last">Ava viimane märge</string>
+    <string name="open_last_explanation">Alusta märkmest, mis oli avatud, kui rakendusest lahkusite</string>
+    <string name="language">Keel</string>
+    <string name="language_explanation">Avab telefoni seaded selle rakenduse jaoks</string>
+    <string name="version">Versioon %1$s</string>
+    <string name="source_code">Lähtekood</string>
+    <string name="locked">Teie märkmed on lukus</string>
+    <string name="unlock">Ava lukk</string>
+    <string name="unlock_title">Avage märkmete lukk</string>
+    <string name="lock_on_title">Lülita rakenduse lukk sisse</string>
+    <string name="lock_off_title">Lülita rakenduse lukk välja</string>
+    <string name="message_no_screen_lock">Määrake kõigepealt telefoni seadetes PIN-kood, muster või parool. Rakenduse lukk kasutab seda.</string>
+    <string name="message_lock_off">Rakenduse lukk on nüüd välja lülitatud, sest telefonil pole enam ekraanilukku</string>
+    <string name="symbol_row">Sümbolite rida klaviatuuri kohal</string>
+    <string name="symbol_task">Märkeruut</string>
+    <string name="symbol_list">Loendi üksus</string>
+    <string name="symbol_heading">Pealkiri</string>
+    <string name="symbol_outdent">Vähenda taanet</string>
+    <string name="symbol_indent">Suurenda taanet</string>
+    <string name="symbol_bold">Rasvane kiri</string>
+    <string name="symbol_italic">Kaldkiri</string>
+    <string name="symbol_code">Kood</string>
+    <string name="symbol_quote">Tsitaat</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Läbikriipsutus</string>
+    <string name="full_screen">Täisekraan</string>
+    <string name="leave_full_screen">Välju täisekraanilt</string>
+    <string name="copy_as_utf8">Loo muudetav koopia</string>
+    <string name="widget_description">Alustab uut märget</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Võrdle</string>
+    <string name="compare_with_other">Võrdle teise versiooniga</string>
+    <string name="compare_from_drive">Drive\'ist</string>
+    <string name="compare_from_phone">Sellest telefonist</string>
+    <string name="compare_from_device">Seadmest „%1$s“</string>
+    <string name="compare_original">Algne märge</string>
+    <string name="compare_copy">Konflikti koopia</string>
+    <string name="compare_previous">Varasem versioon</string>
+    <string name="compare_current">Praegune tekst</string>
+    <string name="compare_choose">Märkmel „%1$s“ on mitu muud versiooni. Millisega soovite seda võrrelda?</string>
+    <string name="compare_nothing">Sellel märkmel pole enam teist versiooni. See võib olla ümber nimetatud, teisaldatud või kustutatud.</string>
+    <string name="compare_gone">Märget „%1$s“ pole enam. Vaadake prügikastist.</string>
+    <string name="compare_damaged">Märkme „%1$s“ tekst on selles telefonis rikutud, seega ei saa seda võrrelda.</string>
+    <string name="compare_open">Ava „%1$s“</string>
+    <string name="compare_same">Tekstid on ühesugused.</string>
+    <string name="compare_same_line_breaks">Tekstid on ühesugused. Failid erinevad ainult selle poolest, kuidas reavahetused on salvestatud: nagu Windowsis või nagu teistes süsteemides.</string>
+    <string name="compare_same_mark">Tekstid on ühesugused. Failid erinevad ainult selle poolest, kuidas reavahetused on salvestatud, või alguses oleva nähtamatu märgi poolest.</string>
+    <string name="compare_same_unreadable">See, mida saab kuvada, on ühesugune, aga failid pole. Vähemalt üks neist pole UTF-8-vormingus.</string>
+    <string name="compare_rough">Need tekstid on väga erinevad, seega võidakse mõned mõlemas olevad read kuvada muudetuna.</string>
+    <string name="compare_not_utf8">Pole UTF-8, mõned märgid võivad olla valed</string>
+    <string name="compare_unsaved">Veel salvestamata. Seni peavad mõlemad versioonid alles jääma.</string>
+    <string name="compare_with_current">Võrdle praeguse tekstiga</string>
+    <string name="compare_removed_lines">Eemaldatud read on sellest versioonist:</string>
+    <string name="compare_added_lines">Lisatud read on sellest versioonist:</string>
+    <string name="compare_removed_line">Eemaldatud: %1$s</string>
+    <string name="compare_added_line">Lisatud: %1$s</string>
+    <string name="compare_empty_line">tühi rida</string>
+    <string name="compare_unfold">Kuva need read</string>
+    <string name="compare_keep">Jäta see versioon alles</string>
+    <string name="compare_keep_title">Kas jätta alles ainult üks versioon?</string>
+    <string name="compare_keep_text">„%1$s“ teisaldatakse prügikasti, kust saate selle 30 päeva jooksul taastada.\n\n„%2$s“ jääb samaks.</string>
+    <string name="compare_move_to_trash">Teisalda prügikasti</string>
+    <string name="compare_changed">Üks märkmetest just muutus, seega ei teisaldatud midagi. Vaadake võrdlust uuesti.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d rida on ainult selles versioonis</item>
+        <item quantity="other">%1$d rida on ainult selles versioonis</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d muutmata rida</item>
+        <item quantity="other">%1$d muutmata rida</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Loe</string>
+    <string name="edit_note">Muuda</string>
+    <string name="typeface_serif">Seriifidega</string>
+    <string name="font">Font</string>
+    <string name="list_font">Märkmete loendi font</string>
+    <string name="show_sizes">Kuva faili suurus</string>
+    <string name="open_links">Lingid: jooni alla ja ava puudutusega</string>
+    <string name="licenses_explanation">Fondid ja vormindatud teksti teegid</string>
+    <string name="save">Salvesta</string>
+    <string name="do_not_save">Ära salvesta</string>
+    <string name="save_question">Kas salvestada muudatused?</string>
+    <string name="save_question_text">Kui te ei salvesta, saab märge tagasi oma varasema teksti. See, mille kirjutasite, püsib 30 päeva jaotises „Varasemad versioonid“.</string>
+    <string name="save_question_new">Kui te ei salvesta, teisaldatakse uus märge prügikasti, kus see püsib 30 päeva.</string>
+    <string name="message_discarded">Muudatusi ei salvestatud</string>
+    <string name="reason_discarded">Märkme sulgemisel salvestamata</string>
+    <string name="confirm_changes">Küsi enne muudetud märkme sulgemist</string>
+    <string name="confirm_changes_explanation">Mitte pärast valiku „Salvesta“ puudutamist. Tekst salvestub kirjutamise ajal ka ise, seega ei lähe midagi kaotsi, kui rakendus seiskub.</string>
+    <string name="separators">Jooned märkmete vahel</string>
+    <string name="sign_in_other_account">Teie märkmete kaust ei kuulu sellele kontole. Valige konto, millele see kuulub, või logige kõigepealt seadetes välja.</string>
+    <string name="sign_in_not_available">Google ei luba selles telefonis või selle rakenduse versiooniga sisse logida. Selleks on vaja Google Play teenuseid. Teie märkmed jäävad telefoni.</string>
+    <string name="message_setting_failed">Seadet ei õnnestunud salvestada. Kas telefoni salvestusruum on täis?</string>
+</resources>
