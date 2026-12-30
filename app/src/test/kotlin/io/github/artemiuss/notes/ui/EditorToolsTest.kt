@@ -11,6 +11,7 @@ import android.text.style.BackgroundColorSpan
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.ViewConfiguration
+import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
@@ -18,14 +19,19 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextReplacement
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.ui.Samples.note
 import java.time.Duration
 import kotlin.system.measureNanoTime
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
@@ -65,6 +71,99 @@ class EditorToolsTest : AppTest() {
     private fun InputConnection.compose(word: String) = word.indices.forEach { setComposingText(word.take(it + 1), 1) }
 
     private fun button(id: Int) = compose.onNodeWithContentDescription(text(id))
+
+    // --- the buttons above the keyboard --------------------------------------------------------------------------
+
+    private fun showKeyboard(visible: Boolean = true) {
+        scenario.onActivity {
+            val type = WindowInsetsCompat.Type.ime()
+            val insets = WindowInsetsCompat.Builder().setVisible(type, visible)
+                .setInsets(type, Insets.of(0, 0, 0, if (visible) 800 else 0)).build()
+            ViewCompat.dispatchApplyWindowInsets(it.window.decorView, insets)
+        }
+        compose.waitForIdle()
+    }
+
+    private fun hasRow() =
+        compose.onAllNodes(hasContentDescription(text(R.string.symbol_task))).fetchSemanticsNodes().isNotEmpty()
+
+    @Test
+    @Config(sdk = [36])   // before Android 11, the test cannot say that the keyboard is open
+    fun `the row of symbols comes with the keyboard, but not for a search`() {
+        open("Milk")
+        assertFalse(hasRow())
+        showKeyboard()
+        assertTrue(hasRow())
+        tapIcon(R.string.more_options)
+        tap(R.string.find_in_note)
+        assertFalse(hasRow())
+        tapIcon(R.string.close_search)
+        assertTrue(hasRow())
+        showKeyboard(false)
+        assertFalse(hasRow())
+        showKeyboard()
+        runBlocking { settings.update { it.copy(symbolRow = false) } }
+        waitUntil { !hasRow() }
+    }
+
+    @Test
+    @Config(sdk = [36])   // before Android 11, the test cannot say that the keyboard is open
+    fun `a symbol is one step to undo, is saved, and ends the word of the keyboard`() {
+        open("Milk")
+        showKeyboard()
+        keyboard(4) { compose(" and") }
+        tapIcon(R.string.symbol_task)
+        assertEquals("- [ ] Milk and", shown)
+        field {
+            assertEquals(-1, BaseInputConnection.getComposingSpanStart(it.text))
+            assertEquals(it.length(), it.selectionStart)
+            assertTrue(it.isFocused)
+        }
+        pause(1_100)
+        waitUntil { saved == "- [ ] Milk and" }
+        tapIcon(R.string.undo)
+        assertEquals("Milk and", shown)
+        field { it.setSelection(0, 4) }
+        tapIcon(R.string.symbol_bold)
+        assertEquals("**Milk** and", shown)
+        field { assertEquals(2 to 6, it.selectionStart to it.selectionEnd) }
+        tapIcon(R.string.symbol_bold)
+        assertEquals("Milk and", shown)
+    }
+
+    // --- full screen ---------------------------------------------------------------------------------------------
+
+    @Test
+    fun `full screen hides everything but the text, and Back leaves it`() {
+        open("Milk")
+        fun isFull() = compose.onAllNodes(hasContentDescription(text(R.string.more_options))).fetchSemanticsNodes().isEmpty()
+        repeat(2) {
+            tapIcon(R.string.more_options)
+            tap(R.string.full_screen)
+            assertTrue(isFull())
+            keyboard(0) { commitText("a", 1) }
+            if (it == 0) tapIcon(R.string.leave_full_screen)
+            else scenario.onActivity { activity -> activity.onBackPressedDispatcher.onBackPressed() }
+            compose.waitForIdle()
+            assertFalse(isFull())
+        }
+        assertEquals("aaMilk", shown)
+    }
+
+    @Test
+    fun `an old encoding is readable, and its copy can be edited`() {
+        val old = "Список\r\n- молоко".toByteArray(charset("windows-1251"))
+        services.notes.create("Old.TXT", old)
+        start()
+        tap("Old.TXT")
+        waitFor("Список")
+        tap(R.string.copy_as_utf8)
+        waitUntil { field { it.text.toString() } == "Список\n- молоко" }
+        keyboard(0) { commitText("!", 1) }
+        pause(1_100)
+        waitUntil { texts()["Old (UTF-8).TXT"] == "!Список\r\n- молоко" }
+        assertContentEquals(old, services.notes.list().single { it.name == "Old.TXT" }.let { services.notes.bytes(it.text) })
+    }
 
     // --- undo ----------------------------------------------------------------------------------------------------
 

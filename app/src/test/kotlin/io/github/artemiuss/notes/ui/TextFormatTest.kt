@@ -79,7 +79,35 @@ class TextFormatTest {
             "привет".encodeToByteArray().dropLast(1).toByteArray(),                      // cut in the middle
         )
         for (bytes in invalid) assertEquals(Reason.NOT_UTF8, assertIs<ReadOnly>(TextFormat.decode(bytes)).reason)
-        assertEquals("a\uFFFD\nb", TextFormat.read("a?\r\nb".encodeToByteArray().also { it[1] = 0xFF.toByte() }))
+    }
+
+    @Test
+    fun `old encodings are recognised, and the copy keeps the line breaks`() {
+        fun assertRead(text: String, encoding: String, mark: String = "") {
+            val bytes = (mark + text).toByteArray(charset(encoding))
+            assertEquals(Reason.NOT_UTF8, assertIs<ReadOnly>(TextFormat.decode(bytes)).reason, encoding)
+            assertEquals(text.replace("\r\n", "\n"), TextFormat.read(bytes))
+            assertEquals(text, TextFormat.toUtf8(bytes).decodeToString())
+        }
+        assertRead("Список:\r\n- молоко, ёжик № 5\r\n- «хлеб» и I am", "windows-1251")
+        assertRead("Я и ты\n", "windows-1251")
+        assertRead("Café “Müller”, 5 €\r\nnaïve", "windows-1252")
+        assertRead("Привет, 😀\r\n", "UTF-16LE", mark = "\uFEFF")
+        assertRead("Привет\n", "UTF-16BE", mark = "\uFEFF")
+    }
+
+    @Test
+    fun `a damaged UTF-8 file is still read as UTF-8`() {
+        val cut = "привет, мир".encodeToByteArray().dropLast(1).toByteArray()
+        assertEquals("привет, ми\uFFFD", TextFormat.read(cut))
+        val bom = byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte())
+        assertEquals("a\uFFFD", TextFormat.read(bom + byteArrayOf('a'.code.toByte(), 0xFF.toByte())))
+    }
+
+    @Test
+    fun `any bytes can be read`() {
+        val random = Random(3)
+        repeat(3000) { TextFormat.toUtf8(random.nextBytes(random.nextInt(0, 40))) }
     }
 
     @Test

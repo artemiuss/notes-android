@@ -154,6 +154,7 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
                 onBack = back,
                 onVersions = { open(VersionsRoute(it)) },
                 onSync = { open(SyncRoute) },
+                onOpen = openNote,
             )
         }
         composable<VersionsRoute> { entry ->

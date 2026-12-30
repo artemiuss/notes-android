@@ -83,7 +83,7 @@
     <string name="mark_recovered">Этот текст написан на другом устройстве и был заменён при отправке. Приложение сохранило его отдельной заметкой.</string>
     <string name="mark_recovered_several">При отправке могли быть заменены тексты с другого устройства. 30 дней они доступны в прежних версиях этой заметки.</string>
     <string name="mark_removal_asked">Из папки на Диске пропало сразу много заметок, в том числе эта.</string>
-    <string name="read_only_not_utf8">Этот файл не в кодировке UTF-8, поэтому его можно только читать. Некоторые символы могут отображаться неверно.</string>
+    <string name="read_only_not_utf8">Этот файл не в кодировке UTF-8, поэтому его можно только читать. Некоторые символы могут отображаться неверно. Копию в UTF-8 можно править, а сам файл не изменится.</string>
     <string name="read_only_too_large">Этот файл больше 2 МБ, поэтому его можно только читать.</string>
     <string name="damaged_explanation">Текст этой заметки на телефоне повреждён. Если она есть на Диске, следующая синхронизация скачает её снова. Посмотрите также прежние версии.</string>
     <string name="note_missing">Этой заметки больше нет. Поищите её в корзине.</string>
@@ -286,4 +286,20 @@
     <string name="lock_off_title">Выключить блокировку приложения</string>
     <string name="message_no_screen_lock">Сначала задайте PIN-код, графический ключ или пароль в настройках телефона: блокировка приложения использует их.</string>
     <string name="message_lock_off">Блокировка приложения выключена: на телефоне больше нет блокировки экрана</string>
+    <string name="symbol_row">Строка символов над клавиатурой</string>
+    <string name="symbol_task">Флажок</string>
+    <string name="symbol_list">Пункт списка</string>
+    <string name="symbol_heading">Заголовок</string>
+    <string name="symbol_outdent">Уменьшить отступ</string>
+    <string name="symbol_indent">Увеличить отступ</string>
+    <string name="symbol_bold">Полужирный</string>
+    <string name="symbol_italic">Курсив</string>
+    <string name="symbol_code">Код</string>
+    <string name="symbol_quote">Цитата</string>
+    <string name="symbol_link">Ссылка</string>
+    <string name="symbol_strike">Зачёркнутый</string>
+    <string name="full_screen">На весь экран</string>
+    <string name="leave_full_screen">Выйти из полноэкранного режима</string>
+    <string name="copy_as_utf8">Создать копию для правки</string>
+    <string name="widget_description">Создаёт новую заметку</string>
 </resources>

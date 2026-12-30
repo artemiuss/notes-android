@@ -86,6 +86,7 @@ internal fun SettingsScreen(
         SwitchRow(R.string.wrap_lines, settings.wrapLines) { on -> model.changeSettings { it.copy(wrapLines = on) } }
         SwitchRow(R.string.line_numbers, settings.lineNumbers) { on -> model.changeSettings { it.copy(lineNumbers = on) } }
         SwitchRow(R.string.current_line, settings.currentLine) { on -> model.changeSettings { it.copy(currentLine = on) } }
+        SwitchRow(R.string.symbol_row, settings.symbolRow) { on -> model.changeSettings { it.copy(symbolRow = on) } }
         SwitchRow(R.string.auto_indent, settings.autoIndent) { on -> model.changeSettings { it.copy(autoIndent = on) } }
         SwitchRow(R.string.auto_capitals, settings.autoCapitals) { on -> model.changeSettings { it.copy(autoCapitals = on) } }
         SwitchRow(R.string.suggestions, settings.suggestions) { on -> model.changeSettings { it.copy(suggestions = on) } }

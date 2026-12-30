@@ -76,7 +76,7 @@ class ResourcesTest {
         val store = SettingsStore(PreferenceDataStoreFactory.create(scope = backgroundScope) { file })
         assertEquals(Settings(), store.settings.first())
         val changed = Settings(Theme.DARK, 18, NoteTypeface.JETBRAINS_MONO, wrapLines = false, lineNumbers = false, currentLine = false, LineSpacing.WIDE,
-            autoIndent = false, autoCapitals = true, suggestions = true, previews = false, ListDensity.COMPACT, SortBy.NAME, ascending = true)
+            autoIndent = false, autoCapitals = true, suggestions = true, symbolRow = false, previews = false, ListDensity.COMPACT, SortBy.NAME, ascending = true)
         store.update { changed }
         assertEquals(changed, store.settings.first())
         store.update { it.copy(fontSize = 99) }

@@ -128,6 +128,15 @@ class AppModel(
         }
     }
 
+    /** For a file that is not UTF-8 and therefore cannot be edited. The file itself stays as it is. */
+    fun copyAsUtf8(note: Note, open: (Note) -> Unit) = change {
+        val extension = listOf(".md", ".txt").firstOrNull { note.name.endsWith(it, ignoreCase = true) }.orEmpty()
+        val name = note.name.dropLast(extension.length) + " (UTF-8)" + note.name.takeLast(extension.length)
+        val copy = services.notes.create(name, TextFormat.toUtf8(services.notes.bytes(note.text)))
+        services.sync.noteChanged()
+        withContext(Dispatchers.Main) { open(copy) }
+    }
+
     fun markSeen(noteId: String) = change { services.notes.markSeen(noteId) }
 
     fun uploadAgain(note: Note) = change {

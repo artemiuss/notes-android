@@ -6,4 +6,6 @@
     <color name="primary_dark">#84D6C2</color>
     <color name="selection_light">#66076B5B</color>
     <color name="selection_dark">#6684D6C2</color>
+    <color name="widget_background">#E3EDE8</color>
+    <color name="widget_text">#171D1B</color>
 </resources>

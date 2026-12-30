@@ -8,11 +8,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
@@ -122,7 +125,7 @@ internal class EditorViewModel(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 internal fun EditorScreen(
     model: AppModel,
@@ -132,11 +135,13 @@ internal fun EditorScreen(
     onBack: () -> Unit,
     onVersions: (String) -> Unit,
     onSync: () -> Unit,
+    onOpen: (String) -> Unit,
 ) {
     val session = editor.session
     val state by session.state.collectAsStateWithLifecycle()
     val connection by model.services.connection.state.collectAsStateWithLifecycle()
     var renaming by rememberSaveable { mutableStateOf(false) }
+    var fullScreen by rememberSaveable { mutableStateOf(false) }
     val tools = NoteTools.remember()
 
     val view = LocalView.current
@@ -150,10 +155,12 @@ internal fun EditorScreen(
     val editable = state.content == EditorContent.Editable
     val noteId = state.note?.id
     val finding = editable && tools.find.open
+    BackHandler(fullScreen) { fullScreen = false }
     BackHandler(finding, tools::stopFinding)
+    if (fullScreen) HideSystemBars()
     Scaffold(
         topBar = {
-            TopAppBar(
+            if (!fullScreen) TopAppBar(
                 title = {
                     Column(
                         Modifier.fillMaxWidth().heightIn(min = 48.dp)
@@ -215,6 +222,11 @@ internal fun EditorScreen(
                                 trailingIcon = { Checkbox(settings.wrapLines, onCheckedChange = null) },
                             )
                             DropdownMenuItem(
+                                { Text(stringResource(R.string.full_screen)) },
+                                { close { fullScreen = true } },
+                                enabled = session.shownText() != null,
+                            )
+                            DropdownMenuItem(
                                 { Text(stringResource(R.string.delete)) },
                                 {
                                     close {
@@ -238,7 +250,7 @@ internal fun EditorScreen(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
             if (finding) FindBar(tools)
-            Banners(model, session, state, onVersions, onSync)
+            Banners(model, session, state, onVersions, onSync, onOpen)
             Box(Modifier.weight(1f), Alignment.TopStart) {
                 when (val content = state.content) {
                     EditorContent.Loading -> {}
@@ -247,7 +259,9 @@ internal fun EditorScreen(
                     EditorContent.Damaged -> CenteredHint(stringResource(R.string.damaged_explanation))
                     EditorContent.Missing -> CenteredHint(stringResource(R.string.note_missing))
                 }
+                if (fullScreen) LeaveFullScreen { fullScreen = false }
             }
+            if (settings.symbolRow && editable && !finding && WindowInsets.isImeVisible) SymbolRow(tools)
         }
     }
 
@@ -294,6 +308,7 @@ private fun Banners(
     state: EditorState,
     onVersions: (String) -> Unit,
     onSync: () -> Unit,
+    onOpen: (String) -> Unit,
 ) {
     val note = state.note
     if (state.saveFailed) {
@@ -324,7 +339,10 @@ private fun Banners(
             TextFormat.Reason.NOT_UTF8 -> R.string.read_only_not_utf8
             TextFormat.Reason.TOO_LARGE -> R.string.read_only_too_large
         }
-        Banner(R.drawable.ic_info, stringResource(text))
+        val canCopy = note != null && content.reason == TextFormat.Reason.NOT_UTF8
+        Banner(R.drawable.ic_info, stringResource(text), actions = if (!canCopy) null else {
+            { BannerButton(R.string.copy_as_utf8) { model.copyAsUtf8(note) { onOpen(it.id) } } }
+        })
     }
     if (note == null || state.notice == EditorNotice.CONTINUES_IN_CONFLICT_COPY) return
     @Composable

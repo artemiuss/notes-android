@@ -83,7 +83,7 @@
     <string name="mark_recovered">This text was written on another device and was overwritten by an upload. The app saved it as a separate note.</string>
     <string name="mark_recovered_several">An upload may have overwritten texts from another device. They are among the previous versions of this note for 30 days.</string>
     <string name="mark_removal_asked">Many notes have disappeared from the Drive folder at once, and this is one of them.</string>
-    <string name="read_only_not_utf8">This file is not UTF-8, so it can only be read here. Some characters may be wrong.</string>
+    <string name="read_only_not_utf8">This file is not UTF-8, so it can only be read here. Some characters may be wrong. A copy in UTF-8 can be edited, and the file stays as it is.</string>
     <string name="read_only_too_large">This file is larger than 2 MB, so it can only be read here.</string>
     <string name="damaged_explanation">The text of this note is damaged on this phone. If the note is in Drive, the next sync downloads it again. Look at the previous versions as well.</string>
     <string name="note_missing">This note does not exist any more. Look in the trash.</string>
@@ -270,4 +270,20 @@
     <string name="lock_off_title">Turn off the app lock</string>
     <string name="message_no_screen_lock">First set a PIN, pattern or password in the settings of the phone. The app lock uses it.</string>
     <string name="message_lock_off">The app lock is off now, because the phone has no screen lock any more</string>
+    <string name="symbol_row">Row of symbols above the keyboard</string>
+    <string name="symbol_task">Box</string>
+    <string name="symbol_list">List item</string>
+    <string name="symbol_heading">Heading</string>
+    <string name="symbol_outdent">Less indentation</string>
+    <string name="symbol_indent">More indentation</string>
+    <string name="symbol_bold">Bold</string>
+    <string name="symbol_italic">Italic</string>
+    <string name="symbol_code">Code</string>
+    <string name="symbol_quote">Quote</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Strikethrough</string>
+    <string name="full_screen">Full screen</string>
+    <string name="leave_full_screen">Leave full screen</string>
+    <string name="copy_as_utf8">Make an editable copy</string>
+    <string name="widget_description">Starts a new note</string>
 </resources>

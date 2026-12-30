@@ -35,7 +35,7 @@ class Editors(
 
     private val mutableReceived = MutableStateFlow(emptyList<EditorSession>())
 
-    /** New notes with a text from another app that no screen has shown yet. */
+    /** New notes from outside the app, empty or with a text, that no screen has shown yet. */
     val received: StateFlow<List<EditorSession>> = mutableReceived.asStateFlow()
 
     /**
@@ -47,6 +47,13 @@ class Editors(
         mutableReceived.update { it + session }
         session.typed(text)
         scope.launch { if (!session.save()) onFailure() }
+    }
+
+    /** Lets the next screen show a new, empty note. Asking twice before that still makes one. */
+    fun begin(name: String) {
+        if (received.value.any { it.noteId == null && it.text.isEmpty() }) return
+        val session = open(null, newName = name)
+        mutableReceived.update { it + session }
     }
 
     /** [key] finds a session that has no note yet. [newName] is for a new note. Call [close] when the screen is gone. */

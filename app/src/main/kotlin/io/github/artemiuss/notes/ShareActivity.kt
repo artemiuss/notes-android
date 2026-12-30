@@ -1,7 +1,6 @@
 package io.github.artemiuss.notes
 
 import android.app.Activity
-import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -31,10 +30,6 @@ class ShareActivity : Activity() {
                 Toast.makeText(app, R.string.received_not_saved, Toast.LENGTH_LONG).show()
             }
         }
-        // The same intent as from the launcher, so that Android recognises the task.
-        startActivity(
-            Intent.makeMainActivity(ComponentName(this, MainActivity::class.java))
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
-        )
+        startActivity(openNotes(this))
     }
 }

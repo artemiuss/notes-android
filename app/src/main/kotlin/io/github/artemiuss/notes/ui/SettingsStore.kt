@@ -51,6 +51,8 @@ data class Settings(
     val autoCapitals: Boolean = false,
     /** The word suggestions of the keyboard, which also correct words. */
     val suggestions: Boolean = false,
+    /** Buttons with Markdown characters above the keyboard. */
+    val symbolRow: Boolean = true,
     val previews: Boolean = true,
     val density: ListDensity = ListDensity.COMFORTABLE,
     val sortBy: SortBy = SortBy.DATE,
@@ -97,6 +99,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
                 preferences[AUTO_INDENT] = new.autoIndent
                 preferences[AUTO_CAPITALS] = new.autoCapitals
                 preferences[SUGGESTIONS] = new.suggestions
+                preferences[SYMBOL_ROW] = new.symbolRow
                 preferences[PREVIEWS] = new.previews
                 preferences[DENSITY] = new.density.name
                 preferences[SORT_BY] = new.sortBy.name
@@ -124,6 +127,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             autoIndent = preferences[AUTO_INDENT] ?: default.autoIndent,
             autoCapitals = preferences[AUTO_CAPITALS] ?: default.autoCapitals,
             suggestions = preferences[SUGGESTIONS] ?: default.suggestions,
+            symbolRow = preferences[SYMBOL_ROW] ?: default.symbolRow,
             previews = preferences[PREVIEWS] ?: default.previews,
             density = ListDensity.entries.find { it.name == preferences[DENSITY] } ?: default.density,
             sortBy = SortBy.entries.find { it.name == preferences[SORT_BY] } ?: default.sortBy,
@@ -147,6 +151,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val AUTO_INDENT = booleanPreferencesKey("auto_indent")
         val AUTO_CAPITALS = booleanPreferencesKey("auto_capitals")
         val SUGGESTIONS = booleanPreferencesKey("suggestions")
+        val SYMBOL_ROW = booleanPreferencesKey("symbol_row")
         val PREVIEWS = booleanPreferencesKey("previews")
         val DENSITY = stringPreferencesKey("density")
         val SORT_BY = stringPreferencesKey("sort_by")

@@ -282,6 +282,17 @@ internal class NoteEditText(
         context.getSystemService(InputMethodManager::class.java).restartInput(field)
     }
 
+    /** For the buttons above the keyboard. */
+    fun use(symbol: Symbol) {
+        val (start, end) = field.selectionStart to field.selectionEnd
+        if (start < 0) return
+        val change = symbol.edit(session.text, minOf(start, end), maxOf(start, end)) ?: return
+        withoutKeyboard {
+            help(change.edit)
+            field.setSelection(change.selectionStart, change.selectionEnd)
+        }
+    }
+
     /** After the user has typed a line break. */
     private fun continueLine() {
         val cursor = field.selectionStart
