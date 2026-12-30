@@ -189,7 +189,7 @@
     <string name="my_drive">Мій диск</string>
     <string name="folder_explanation">Відкрийте папку зі своїми нотатками. Синхронізуються файли .md і .txt у ній, а вкладені папки — ні.</string>
     <string name="no_subfolders">Вкладених папок немає</string>
-    <string name="use_this_folder">Використовувати цю папку</string>
+    <string name="use_this_folder">Вибрати цю папку</string>
     <string name="connect_folder">Підключити папку</string>
     <string name="change_folder">Змінити папку</string>
     <string name="new_folder">Нова папка: %1$s</string>
@@ -298,7 +298,7 @@
     <string name="symbol_strike">Закреслений</string>
     <string name="full_screen">На весь екран</string>
     <string name="leave_full_screen">Вийти з повноекранного режиму</string>
-    <string name="copy_as_utf8">Створити копію для редагування</string>
+    <string name="copy_as_utf8">Створити копію</string>
     <string name="widget_description">Створює нову нотатку</string>
 
     <!-- Comparing two versions -->
@@ -369,5 +369,5 @@
     <string name="separators">Лінії між нотатками</string>
     <string name="sign_in_other_account">Папка з вашими нотатками належить іншому обліковому запису. Виберіть той запис або спершу вийдіть із нього в налаштуваннях.</string>
     <string name="sign_in_not_available">Google не дозволяє вхід на цьому телефоні або в цій версії застосунку. Потрібні сервіси Google Play. Ваші нотатки залишаються на телефоні.</string>
-    <string name="message_setting_failed">Не вдалося зберегти налаштування. Можливо, на телефоні закінчилося місце?</string>
+    <string name="message_setting_failed">Не вдалося зберегти налаштування. Можливо, на телефоні закінчилося місце.</string>
 </resources>

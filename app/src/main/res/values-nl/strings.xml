@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Notities</string>
+    <string name="back">Terug</string>
+    <string name="cancel">Annuleren</string>
+    <string name="clear">Wissen</string>
+    <string name="connect">Google Drive koppelen</string>
+    <string name="connect_short">Koppelen</string>
+    <string name="choose_folder">Map kiezen</string>
+    <string name="decide">Beslissen</string>
+    <string name="delete">Verwijderen</string>
+    <string name="got_it">OK</string>
+    <string name="more_options">Meer opties</string>
+    <string name="name">Naam</string>
+    <string name="open">Openen</string>
+    <string name="previous_versions">Eerdere versies</string>
+    <string name="rename">Naam wijzigen</string>
+    <string name="restore">Terugzetten</string>
+    <string name="sort_selected">Geselecteerd</string>
+    <string name="sign_in">Inloggen</string>
+    <string name="sign_out">Uitloggen</string>
+    <string name="sync">Synchronisatie</string>
+    <string name="syncing">Synchroniseren…</string>
+    <string name="trash">Prullenbak</string>
+    <string name="try_again">Opnieuw proberen</string>
+    <string name="undo">Ongedaan maken</string>
+    <string name="yesterday">Gisteren</string>
+    <string name="last_sync">Laatste synchronisatie: %1$s</string>
+    <string name="note_text">Tekst van de notitie</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Naar de prullenbak verplaatst</string>
+    <string name="message_connect_first">Koppel Google Drive om de notities te synchroniseren</string>
+    <string name="message_failed">Dat is niet gelukt. Er is niets gewijzigd.</string>
+    <string name="message_folder">Gekoppeld aan de map ‘%1$s’</string>
+    <string name="message_restored">Teruggezet als ‘%1$s’</string>
+    <string name="message_signed_out">Je bent uitgelogd</string>
+    <string name="message_settings_lost">De instellingen waren beschadigd en zijn teruggezet naar de standaardwaarden. Notities zijn niet meer vastgezet, maar de notities zelf zijn ongewijzigd.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Conflict: versie uit Drive</string>
+    <string name="state_conflict_phone">Conflict: versie van de telefoon</string>
+    <string name="state_damaged">Beschadigd op deze telefoon</string>
+    <string name="state_not_in_drive">Niet in Drive</string>
+    <string name="state_only_on_phone">Alleen op deze telefoon</string>
+    <string name="state_recovered">Herstelde tekst</string>
+    <string name="state_removal_approved">Wordt bij de volgende synchronisatie verwijderd</string>
+    <string name="state_removal_asked">Verwijderd uit Drive?</string>
+    <string name="state_synced">Gesynchroniseerd</string>
+    <string name="state_waiting">Wacht op uploaden</string>
+
+    <!-- Note list -->
+    <string name="notes">Notities</string>
+    <string name="new_note">Nieuwe notitie</string>
+    <string name="new_note_name">Nieuwe notitie.md</string>
+    <string name="no_notes">Nog geen notities. Tik op + om de eerste te schrijven.</string>
+    <string name="date">Datum</string>
+    <string name="sorted">Volgorde: %1$s</string>
+    <string name="sort_newest">Nieuwste eerst</string>
+    <string name="sort_oldest">Oudste eerst</string>
+    <string name="sort_a_z">Naam, A tot Z</string>
+    <string name="sort_z_a">Naam, Z tot A</string>
+    <string name="search">Zoeken</string>
+    <string name="search_hint">Zoeken in namen en teksten</string>
+    <string name="close_search">Zoeken sluiten</string>
+    <string name="nothing_found">Niets gevonden voor ‘%1$s’</string>
+    <string name="banner_unsaved">De tekst van ‘%1$s’ kan niet worden opgeslagen. Sluit de app niet, die blijft het proberen.</string>
+    <string name="banner_sign_in">De synchronisatie is gestopt: Google vraagt je opnieuw in te loggen. Je notities staan veilig op deze telefoon.</string>
+    <string name="banner_not_connected">Je notities staan alleen op deze telefoon. Koppel Google Drive om ze te synchroniseren.</string>
+    <string name="banner_no_folder">Kies de map in Google Drive met je notities.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Niet opgeslagen</string>
+    <string name="editor_saving">Opslaan…</string>
+    <string name="editor_waiting">Opgeslagen op telefoon, wacht op uploaden</string>
+    <string name="save_failed">De tekst kan niet op de telefoon worden opgeslagen. Misschien is er geen vrije ruimte. De tekst staat nog hier en de app blijft het proberen. Sluit de app niet.</string>
+    <string name="notice_conflict_copy">Deze notitie is in Drive gewijzigd terwijl je aan het typen was. Je tekst staat nu in deze aparte kopie. De oorspronkelijke notitie bevat de versie uit Drive.</string>
+    <string name="notice_new_note">De oorspronkelijke notitie is verwijderd terwijl je aan het typen was. Je tekst is opgeslagen als de nieuwe notitie ‘%1$s’.</string>
+    <string name="notice_removed">Deze notitie is verwijderd en staat in de prullenbak. Als je de tekst wijzigt, wordt het een nieuwe notitie.</string>
+    <string name="mark_conflict_phone">De notitie is op deze telefoon en in Drive gewijzigd. Deze kopie bevat de versie van deze telefoon, de oorspronkelijke notitie die uit Drive. Beide zijn bewaard.</string>
+    <string name="mark_conflict_drive">De notitie is op deze telefoon en in Drive gewijzigd. Dit is de versie uit Drive, die van deze telefoon staat in een aparte kopie. Beide zijn bewaard.</string>
+    <string name="mark_recovered">Deze tekst is op een ander apparaat geschreven en bij het uploaden overschreven. De app heeft de tekst als aparte notitie opgeslagen.</string>
+    <string name="mark_recovered_several">Bij het uploaden zijn misschien teksten van een ander apparaat overschreven. Ze staan 30 dagen tussen de eerdere versies van deze notitie.</string>
+    <string name="mark_removal_asked">Er zijn in één keer veel notities uit de Drive-map verdwenen, en dit is er een van.</string>
+    <string name="read_only_not_utf8">Dit bestand is niet in UTF-8 en kan hier daarom alleen worden gelezen. Sommige tekens kunnen verkeerd zijn. Een kopie in UTF-8 kun je bewerken, en het bestand zelf blijft zoals het is.</string>
+    <string name="read_only_too_large">Dit bestand is groter dan 2 MB en kan hier daarom alleen worden gelezen.</string>
+    <string name="damaged_explanation">De tekst van deze notitie is op deze telefoon beschadigd. Als de notitie in Drive staat, wordt die bij de volgende synchronisatie opnieuw gedownload. Kijk ook bij de eerdere versies.</string>
+    <string name="note_missing">Deze notitie bestaat niet meer. Kijk in de prullenbak.</string>
+    <string name="redo">Opnieuw</string>
+    <string name="find_in_note">Zoeken in de notitie</string>
+    <string name="find_position">%1$d van %2$d</string>
+    <string name="find_previous">Vorig resultaat</string>
+    <string name="find_next">Volgend resultaat</string>
+    <string name="line_numbers">Regelnummers</string>
+    <string name="current_line">Huidige regel markeren</string>
+    <string name="highlight">Markdown markeren</string>
+    <string name="auto_indent">Nieuwe regels inspringen zoals de vorige</string>
+    <string name="auto_capitals">Zinnen met een hoofdletter beginnen</string>
+    <string name="suggestions">Woorden voorstellen en corrigeren</string>
+    <string name="line_spacing">Regelafstand</string>
+    <string name="line_spacing_tight">Klein</string>
+    <string name="line_spacing_normal">Normaal</string>
+    <string name="line_spacing_wide">Groot</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Synchroniseren</string>
+    <string name="never_synced">Nog niet gesynchroniseerd</string>
+    <string name="last_success">Laatste geslaagde synchronisatie: %1$s</string>
+    <string name="needs_attention">Vraagt je aandacht</string>
+    <string name="activity">Activiteit</string>
+    <string name="no_activity">Er is nog niets gebeurd.</string>
+    <string name="result_finished">Voltooid zonder problemen</string>
+    <string name="result_no_folder">Er is geen map in Google Drive gekoppeld. De notities staan alleen op deze telefoon.</string>
+    <string name="result_already_running">Er was nog een andere synchronisatie bezig.</string>
+    <string name="result_cancelled">De synchronisatie is onderbroken. De volgende gaat verder.</string>
+    <string name="result_folder_unavailable">De map is niet beschikbaar in Drive of staat daar in de prullenbak. Daarom zijn er geen notities gewijzigd.</string>
+    <string name="result_sign_in_needed">Google vraagt je opnieuw in te loggen. Tot die tijd blijven wijzigingen op de telefoon.</string>
+    <string name="result_drive_error">Google Drive is niet bereikbaar of heeft het verzoek geweigerd. Wijzigingen blijven op de telefoon en worden later geüpload.</string>
+    <string name="database_unreadable">De notities op deze telefoon kunnen niet worden gelezen. De app heeft niets gewijzigd of verwijderd. Sluit de app en open die opnieuw. Als je een oudere versie hebt geïnstalleerd, installeer dan de nieuwere weer.</string>
+    <string name="result_storage_error">De notities kunnen niet op de telefoon worden opgeslagen. Controleer de vrije ruimte.</string>
+    <string name="not_in_drive_explanation">Het bestand is definitief verwijderd, of de app heeft er geen toegang meer toe. De notitie staat nog op deze telefoon.</string>
+    <string name="delete_from_phone">Van telefoon verwijderen</string>
+    <string name="upload_again">Opnieuw naar Drive uploaden</string>
+    <string name="removals_explanation">Ze staan nog op deze telefoon. Zijn ze met opzet verwijderd?</string>
+    <string name="remove_from_phone">Ja, naar de prullenbak</string>
+    <string name="keep_and_upload">Nee, opnieuw uploaden</string>
+    <string name="event_uploaded">Geüpload</string>
+    <string name="event_downloaded">Gedownload</string>
+    <string name="event_created">Gemaakt in Drive</string>
+    <string name="event_trashed">In Drive naar de prullenbak verplaatst</string>
+    <string name="event_removed">Op deze telefoon naar de prullenbak verplaatst</string>
+    <string name="event_deletion_cancelled">Verwijderen geannuleerd, de notitie is in Drive gewijzigd</string>
+    <string name="event_conflict">Conflict, beide versies bewaard</string>
+    <string name="event_recovered">Overschreven tekst hersteld</string>
+    <string name="event_renamed">Naam gewijzigd in Drive</string>
+    <string name="event_name_replaced">Naam aan beide kanten gewijzigd, de naam uit Drive is behouden</string>
+    <string name="event_previous_name">Naam op de telefoon: %1$s</string>
+    <string name="event_not_in_drive">Niet gevonden in Drive</string>
+    <string name="event_history_unavailable">Kan niet controleren of een wijziging is overschreven</string>
+    <string name="event_failed">Niet gesynchroniseerd</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Notities blijven 30 dagen in deze prullenbak.</string>
+    <string name="trash_empty">De prullenbak is leeg. Verwijderde notities blijven hier 30 dagen staan.</string>
+    <string name="versions_hint">Teksten die bij de synchronisatie zijn vervangen en wijzigingen die je niet hebt opgeslagen, blijven hier 30 dagen staan. Met Terugzetten maak je een nieuwe notitie.</string>
+    <string name="versions_empty">Geen eerdere versies. Teksten die bij de synchronisatie worden vervangen en wijzigingen die je niet opslaat, blijven hier 30 dagen staan.</string>
+    <string name="reason_deleted_on_phone">Verwijderd op deze telefoon</string>
+    <string name="reason_removed_in_drive">Verwijderd of verplaatst in Drive</string>
+    <string name="reason_folder_changed">Drive-map of account gewijzigd</string>
+    <string name="reason_previous_version">Vervangen door de versie uit Drive</string>
+    <string name="reason_overwritten">In Drive overschreven bij het uploaden</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Tekst bekijken</string>
+    <string name="saved_damaged">Deze tekst is op de telefoon beschadigd en kan niet worden getoond.</string>
+    <string name="saved_missing">Dit item staat niet meer in de prullenbak.</string>
+
+    <!-- Settings -->
+    <string name="settings">Instellingen</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Zonder Google Drive blijven de notities alleen op deze telefoon</string>
+    <string name="account">Account</string>
+    <string name="folder">Map</string>
+    <string name="no_folder">Nog niet gekozen</string>
+    <string name="sign_out_explanation">De app laat eerst zien wat er met de notities gebeurt</string>
+    <string name="theme">Thema</string>
+    <string name="theme_system">Zoals het systeem</string>
+    <string name="theme_light">Licht</string>
+    <string name="theme_dark">Donker</string>
+    <string name="typeface_monospace">Systeem, vaste breedte</string>
+    <string name="typeface_sans">Schreefloos</string>
+    <string name="wrap_lines">Lange regels afbreken</string>
+    <string name="font_size">Lettergrootte</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Planten water geven</string>
+    <string name="lists">Lijsten</string>
+    <string name="density_comfortable">Ruim</string>
+    <string name="density_compact">Compact, meer notities op het scherm</string>
+    <string name="show_previews">Begin van de tekst tonen</string>
+    <string name="about">Over de app</string>
+    <string name="licenses">Licenties</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">De app bewaart je notities als gewone .md- en .txt-bestanden in een map in Google Drive die je zelf kiest.</string>
+    <string name="sign_in_privacy">Google vraagt om toegang tot Google Drive. Notities gaan alleen heen en weer tussen deze telefoon en Google Drive.</string>
+    <string name="sign_in_google">Inloggen met Google</string>
+    <string name="sign_in_refused">Er is geen toegang verleend. Zonder toegang werkt de synchronisatie niet.</string>
+    <string name="drive_unreachable">Google Drive is niet bereikbaar. Controleer de verbinding.</string>
+    <string name="my_drive">Mijn Drive</string>
+    <string name="folder_explanation">Open de map met je notities. De .md- en .txt-bestanden erin worden gesynchroniseerd, submappen niet.</string>
+    <string name="no_subfolders">Geen submappen hier</string>
+    <string name="use_this_folder">Deze map gebruiken</string>
+    <string name="connect_folder">Map koppelen</string>
+    <string name="change_folder">Map wijzigen</string>
+    <string name="new_folder">Nieuwe map: %1$s</string>
+    <string name="old_folder">Huidige map: %1$s</string>
+    <string name="checking_notes">Controleren welke notities veilig in Drive staan…</string>
+    <string name="changing_folder">Onvoltooide uploads controleren en de koppeling wijzigen…</string>
+    <string name="no_notes_affected">Er staan geen notities op deze telefoon, dus hier verandert niets.</string>
+    <string name="confirmed_explanation">Ze gaan van deze telefoon naar de prullenbak van de app, waar ze 30 dagen blijven staan. De bestanden in Drive veranderen niet.</string>
+    <string name="others_explanation">Hun tekst staat niet in Drive, of dat kon niet worden gecontroleerd. De enige kopie staat misschien op deze telefoon.</string>
+    <string name="others_keep">Bewaren en naar de nieuwe map uploaden</string>
+    <string name="others_keep_sign_out">Bewaren op deze telefoon</string>
+    <string name="others_trash">30 dagen in de prullenbak van de app zetten</string>
+    <string name="change_unsaved">De tekst van een geopende notitie kan niet worden opgeslagen. Ga daar eerst naar terug.</string>
+    <string name="change_unreachable">Google Drive is niet bereikbaar, dus een onvoltooide upload kon niet worden gecontroleerd. Er is niets gewijzigd. Probeer het opnieuw als je verbinding hebt.</string>
+    <string name="change_sign_in_title">Log eerst in op het oude account</string>
+    <string name="change_sign_in">Een upload is onderbroken. De app moet in Drive controleren of daarbij een wijziging van een ander apparaat is overschreven. Er is nog niets gewijzigd.</string>
+    <string name="skip_check_explanation">Als je niet meer op dat account kunt inloggen, kun je doorgaan zonder de controle. Dit heeft geen gevolgen voor je notities op deze telefoon. Maar als een wijziging van een ander apparaat is overschreven, kan de app die niet herstellen.</string>
+    <string name="skip_check">Doorgaan zonder controle</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Synchronisatie, %1$d notitie vraagt je aandacht</item>
+        <item quantity="other">Synchronisatie, %1$d notities vragen je aandacht</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d notitie is uit de Drive-map verdwenen. Is die met opzet verwijderd?</item>
+        <item quantity="other">%1$d notities zijn uit de Drive-map verdwenen. Zijn ze met opzet verwijderd?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d notitie is uit de Drive-map verdwenen</item>
+        <item quantity="other">%1$d notities zijn uit de Drive-map verdwenen</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d notitie kon niet worden gesynchroniseerd. De volgende synchronisatie probeert het opnieuw.</item>
+        <item quantity="other">%1$d notities konden niet worden gesynchroniseerd. De volgende synchronisatie probeert het opnieuw.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Nog %1$d dag</item>
+        <item quantity="other">Nog %1$d dagen</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d notitie van deze telefoon wordt naar deze map geüpload. Notities uit de map worden gedownload. Er wordt niets verwijderd.</item>
+        <item quantity="other">%1$d notities van deze telefoon worden naar deze map geüpload. Notities uit de map worden gedownload. Er wordt niets verwijderd.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d notitie staat veilig in Drive</item>
+        <item quantity="other">%1$d notities staan veilig in Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d notitie staat misschien alleen op deze telefoon</item>
+        <item quantity="other">%1$d notities staan misschien alleen op deze telefoon</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Bovenaan vastzetten</string>
+    <string name="unpin">Losmaken</string>
+    <string name="pinned">Vastgezet</string>
+    <string name="share">Delen</string>
+    <string name="share_empty">Er is geen tekst om te delen</string>
+    <string name="share_too_long">Deze notitie is te lang. Android kan die niet aan een andere app doorgeven.</string>
+    <string name="received_empty">Er is niets opgeslagen: er was geen tekst</string>
+    <string name="received_not_saved">De gedeelde tekst kan niet worden opgeslagen. Misschien is er geen vrije ruimte. Sluit de app niet, die blijft het proberen.</string>
+    <string name="behaviour">App</string>
+    <string name="app_lock">App-vergrendeling</string>
+    <string name="app_lock_explanation">Vraagt om je vingerafdruk, je gezicht of de pincode van de telefoon als je de app opent. Zo zijn de notities verborgen voor iemand die je ontgrendelde telefoon in handen heeft. De notities worden niet versleuteld.</string>
+    <string name="open_last">Laatste notitie openen</string>
+    <string name="open_last_explanation">Beginnen met de notitie die open was toen je de app verliet</string>
+    <string name="language">Taal</string>
+    <string name="language_explanation">Opent de telefooninstellingen voor deze app</string>
+    <string name="version">Versie %1$s</string>
+    <string name="source_code">Broncode</string>
+    <string name="locked">Je notities zijn vergrendeld</string>
+    <string name="unlock">Ontgrendelen</string>
+    <string name="unlock_title">Ontgrendel je notities</string>
+    <string name="lock_on_title">App-vergrendeling aanzetten</string>
+    <string name="lock_off_title">App-vergrendeling uitzetten</string>
+    <string name="message_no_screen_lock">Stel eerst een pincode, patroon of wachtwoord in bij de instellingen van de telefoon. De app-vergrendeling gebruikt die.</string>
+    <string name="message_lock_off">De app-vergrendeling staat nu uit, omdat de telefoon geen schermvergrendeling meer heeft</string>
+    <string name="symbol_row">Rij met symbolen boven het toetsenbord</string>
+    <string name="symbol_task">Selectievakje</string>
+    <string name="symbol_list">Lijstitem</string>
+    <string name="symbol_heading">Kop</string>
+    <string name="symbol_outdent">Minder inspringen</string>
+    <string name="symbol_indent">Meer inspringen</string>
+    <string name="symbol_bold">Vet</string>
+    <string name="symbol_italic">Cursief</string>
+    <string name="symbol_code">Code</string>
+    <string name="symbol_quote">Citaat</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Doorgestreept</string>
+    <string name="full_screen">Volledig scherm</string>
+    <string name="leave_full_screen">Volledig scherm sluiten</string>
+    <string name="copy_as_utf8">Bewerkbare kopie maken</string>
+    <string name="widget_description">Maakt een nieuwe notitie</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Vergelijken</string>
+    <string name="compare_with_other">Vergelijken met de andere versie</string>
+    <string name="compare_from_drive">Uit Drive</string>
+    <string name="compare_from_phone">Van deze telefoon</string>
+    <string name="compare_from_device">Van ‘%1$s’</string>
+    <string name="compare_original">Oorspronkelijke notitie</string>
+    <string name="compare_copy">Kopie door conflict</string>
+    <string name="compare_previous">Eerdere versie</string>
+    <string name="compare_current">Huidige tekst</string>
+    <string name="compare_choose">Er zijn meerdere andere versies van ‘%1$s’. Met welke wil je vergelijken?</string>
+    <string name="compare_nothing">Er is geen andere versie van deze notitie meer. Misschien is de naam gewijzigd, of is die versie verplaatst of verwijderd.</string>
+    <string name="compare_gone">‘%1$s’ bestaat niet meer. Kijk in de prullenbak.</string>
+    <string name="compare_damaged">De tekst van ‘%1$s’ is op deze telefoon beschadigd en kan daarom niet worden vergeleken.</string>
+    <string name="compare_open">‘%1$s’ openen</string>
+    <string name="compare_same">De teksten zijn gelijk.</string>
+    <string name="compare_same_line_breaks">De teksten zijn gelijk. De bestanden verschillen alleen in hoe regeleinden zijn opgeslagen: zoals in Windows of zoals in andere systemen.</string>
+    <string name="compare_same_mark">De teksten zijn gelijk. De bestanden verschillen alleen in hoe regeleinden zijn opgeslagen of in een onzichtbaar teken aan het begin.</string>
+    <string name="compare_same_unreadable">Wat kan worden getoond, is gelijk, maar de bestanden zijn dat niet. Minstens een ervan is niet in UTF-8.</string>
+    <string name="compare_rough">Deze teksten verschillen sterk, dus sommige regels die in beide staan, worden misschien als gewijzigd getoond.</string>
+    <string name="compare_not_utf8">Niet in UTF-8, sommige tekens kunnen verkeerd zijn</string>
+    <string name="compare_unsaved">Nog niet opgeslagen. Tot dat is gebeurd, moeten beide versies blijven.</string>
+    <string name="compare_with_current">Vergelijken met de huidige tekst</string>
+    <string name="compare_removed_lines">De verwijderde regels komen uit deze versie:</string>
+    <string name="compare_added_lines">De toegevoegde regels komen uit deze versie:</string>
+    <string name="compare_removed_line">Verwijderd: %1$s</string>
+    <string name="compare_added_line">Toegevoegd: %1$s</string>
+    <string name="compare_empty_line">lege regel</string>
+    <string name="compare_unfold">Deze regels tonen</string>
+    <string name="compare_keep">Deze versie bewaren</string>
+    <string name="compare_keep_title">Maar één versie bewaren?</string>
+    <string name="compare_keep_text">‘%1$s’ gaat naar de prullenbak. Daar kun je deze versie 30 dagen terugzetten.\n\n‘%2$s’ blijft zoals die is.</string>
+    <string name="compare_move_to_trash">Naar de prullenbak</string>
+    <string name="compare_changed">Een van de notities is net gewijzigd, dus er is niets verplaatst. Bekijk de vergelijking opnieuw.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d regel staat alleen in deze versie</item>
+        <item quantity="other">%1$d regels staan alleen in deze versie</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d ongewijzigde regel</item>
+        <item quantity="other">%1$d ongewijzigde regels</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Lezen</string>
+    <string name="edit_note">Bewerken</string>
+    <string name="typeface_serif">Met schreef</string>
+    <string name="font">Lettertype</string>
+    <string name="list_font">Lettertype van de notitielijst</string>
+    <string name="show_sizes">Bestandsgrootte tonen</string>
+    <string name="open_links">Links onderstrepen en met een tik openen</string>
+    <string name="licenses_explanation">De lettertypen en de bibliotheken voor opgemaakte tekst</string>
+    <string name="save">Opslaan</string>
+    <string name="do_not_save">Niet opslaan</string>
+    <string name="save_question">Wijzigingen opslaan?</string>
+    <string name="save_question_text">Als je niet opslaat, krijgt de notitie de tekst van daarvoor terug. Wat je hebt getypt, blijft 30 dagen bij ‘Eerdere versies’ staan.</string>
+    <string name="save_question_new">Als je niet opslaat, gaat de nieuwe notitie naar de prullenbak, waar die 30 dagen blijft staan.</string>
+    <string name="message_discarded">De wijzigingen zijn niet opgeslagen</string>
+    <string name="reason_discarded">Niet opgeslagen bij het sluiten van de notitie</string>
+    <string name="confirm_changes">Vragen voor het sluiten van een gewijzigde notitie</string>
+    <string name="confirm_changes_explanation">Niet nadat je op ‘Opslaan’ hebt getikt. De tekst wordt tijdens het typen ook automatisch opgeslagen, dus er gaat niets verloren als de app stopt.</string>
+    <string name="separators">Lijnen tussen notities</string>
+    <string name="sign_in_other_account">De map met je notities hoort bij een ander account. Kies dat account of log eerst uit bij de instellingen.</string>
+    <string name="sign_in_not_available">Google staat inloggen op deze telefoon of met deze versie van de app niet toe. Daarvoor zijn Google Play-services nodig. Je notities blijven op de telefoon.</string>
+    <string name="message_setting_failed">De instelling kan niet worden opgeslagen. Is de opslag van de telefoon vol?</string>
+</resources>
