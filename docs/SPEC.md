@@ -1,6 +1,6 @@
 # Android notes with Google Drive sync: specification
 
-Status: approved 2026-12-29. Section 6 will be refined with the results of experiments E1 and E2. There is no app code yet.
+Status: approved 2026-12-29, section 6 revised after a design review the same day; two points in section 12 await the owner's decision. Section 6 will be refined with the results of experiments E1 and E2. There is no app code yet.
 `notes-android` is the working name of the repository, not the name of the app.
 
 ## 1. Goal
@@ -46,7 +46,7 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 | | Full (`drive`) | Selected folder (`drive.file` + Google Picker) |
 |---|---|---|
 | Google's classification | restricted | non-sensitive |
-| Personal use | works; no verification in Personal mode | depends on E1 |
+| Personal use | works; Personal mode needs no verification | depends on E1 |
 | Google Play | verification, own domain, privacy policy, demo video, probably a yearly security assessment | much simpler |
 | Sees files created on the computer | yes | **unknown, tested in E1** |
 
@@ -71,7 +71,7 @@ A false "yes" would be expensive, so:
 | Result | Decision |
 |---|---|
 | "Yes" to all three | use only `drive.file`, for personal use and for Google Play |
-| "No" to any | use `drive` for personal use; decide about verification separately before publishing |
+| "No" to any | use `drive` for personal use; before publishing, decide separately whether to go through verification |
 
 ### Experiment E2: how does the real Drive behave?
 
@@ -80,7 +80,8 @@ Section 6 depends on these facts, so they are checked before `sync-core` is writ
 - whether the file ID survives an edit in a desktop editor, or the file is replaced by a new one;
 - what a lookup by ID returns for a trashed, a moved and a permanently deleted file;
 - whether revisions can be listed, and an old one marked "keep forever" and downloaded;
-- what happens when a file is created twice with the same pre-generated ID.
+- what happens when a file is created twice with the same pre-generated ID;
+- what Google Drive for Windows does when an editor on the computer saves over a version that changed in Drive in the meantime.
 
 E2 needs `drive` access, so it uses a different project from E1. The script only works inside the test folder.
 
@@ -99,6 +100,27 @@ E2 needs `drive` access, so it uses a different project from E1. The script only
 | `drive` | Drive REST API v3 requests | not needed |
 | `app` | UI, database, files, sign-in, background work | needed |
 
+`app` connects the other two modules; `sync-core` depends on neither of them.
+
+```mermaid
+flowchart LR
+    subgraph phone["Android phone"]
+        app["app<br/>UI, database, files,<br/>sign-in, background work"]
+        core["sync-core<br/>sync decisions"]
+        drive["drive<br/>Drive REST API requests"]
+        app --> core
+        app --> drive
+    end
+    folder[("Google Drive folder<br/>.md and .txt files")]
+    subgraph pc["Computer"]
+        desktop["Google Drive<br/>for Windows"]
+        editor["Any text editor"]
+        desktop <--> editor
+    end
+    drive <--> folder
+    folder <--> desktop
+```
+
 The sync logic can be fully tested on a computer, without a phone or a network.
 
 Stack: Kotlin, Jetpack Compose, Room, WorkManager, DataStore, OkHttp. minSdk 26, targetSdk at least 36 (a Google Play requirement). Exact versions are pinned when the project is created.
@@ -111,8 +133,8 @@ Stack: Kotlin, Jetpack Compose, Room, WorkManager, DataStore, OkHttp. minSdk 26,
   - `noteId`, name, `driveFileId`, MD5 of the current text;
   - the **base**: name, MD5 and `headRevisionId` of the version on which the phone and Drive last agreed;
   - a mark that the user deleted the note;
-  - an unfinished upload: the pre-generated file ID and the MD5 of the text being sent.
-- The text MD5 in the database is only a cache. The file and the database are not written in one operation, so the MD5 is recomputed from the file before each sync.
+  - an unfinished upload: the file ID, the MD5 of the text being sent and, for an update, the `headRevisionId` it was based on. It is cleared only after the history check in 6.6.
+- The text MD5 in the database is only a cache. The file and the database are not written in one operation, so the MD5 is recomputed from the file before each run.
 - The database and the notes are excluded from Android backup, so that an old state does not reappear on a new phone.
 
 ## 6. Sync
@@ -133,26 +155,28 @@ Stack: Kotlin, Jetpack Compose, Room, WorkManager, DataStore, OkHttp. minSdk 26,
 1. Check that the folder is available and not in the trash.
 2. Get all pages of the list of non-trashed files in the folder.
 3. For each known note missing from the list, request the file by ID.
+4. Check the folder again. If it is now unavailable or in the trash, stop the run.
 
 | State | Evidence |
 |---|---|
 | Unchanged | the MD5 equals the base |
 | Changed | the MD5 differs from the base |
-| Trashed | `trashed = true` |
+| Trashed | `explicitlyTrashed = true` |
 | Moved | the file is available but is in another folder |
 | Unavailable | 404: the file was permanently deleted **or** access was lost |
 
-Any other response, including 401, 403, 429 and 5xx, is an error, not a state.
+Any other response, including 401, 403, 429 and 5xx, is an error, not a state. So is a file with `trashed = true` that was not trashed explicitly: its parent folder was trashed, and the run stops.
 
 New files are picked up by the `.md` or `.txt` extension, because the MIME type of `.md` depends on what uploaded the file. Google Docs, shortcuts and subfolders are skipped.
 
 ### 6.3. Decisions about text
 
-Three checks come first and remove false conflicts:
+Before the table is used, these checks run in this order:
 
-- The MD5 on the phone and in Drive are equal → update the base, do nothing else.
-- The MD5 in Drive equals the MD5 of an unfinished upload → this is our own upload whose response was lost; accept it as the base.
-- A known file is trashed or unavailable, and the folder has exactly one new file with the same name → the file was replaced (some desktop editors save this way); link the note to the new ID and treat it as changed in Drive.
+1. **Unfinished creation.** The file is matched by its saved ID. If it exists, the note is linked to it with the sent text as the base. A 404 for such an ID means "not created yet", not "unavailable".
+2. **Unfinished update.** The history check from 6.6 runs first. If the MD5 in Drive equals the MD5 that was sent, this is our own upload whose response was lost, and it becomes the base.
+3. **Same text.** If the note is not marked as deleted, the file is in the folder and both MD5s are equal, update the base; the text needs nothing else.
+4. **Replaced file.** Some desktop editors save by deleting a file and creating a new one. If a known file is trashed, exactly one known note had that name in its base, and the folder has exactly one new file with the same name, link the note to the new ID and treat it as changed in Drive. An unavailable file is never matched this way.
 
 | Phone ↓ / Drive → | Unchanged | Changed | Trashed or moved | Unavailable |
 |---|---|---|---|---|
@@ -160,44 +184,50 @@ Three checks come first and remove false conflicts:
 | **Changed** | upload | **conflict** | create again in the folder | keep, ask |
 | **Deleted** | move to the Drive trash | cancel the deletion, download | forget | forget |
 
-When the file exists on one side only, or the two sides are not linked yet:
+When a phone note and a Drive file are not linked yet:
 
 - a new note on the phone → create it in Drive;
 - a new file in Drive → download it;
 - new on both sides with the same name and text → link them;
-- the same name but different text → keep both, and the note from the phone gets a number.
+- new on both sides with the same name but different text → keep both; the note from the phone gets a number.
 
 Additional rules:
 
 - "Ask" means a mark on the note with the choice "delete from the phone" or "upload to Drive again". All other notes sync as usual.
-- If one run would remove 5 or more notes from the phone because of Drive, the app asks first.
+- If one run would remove 5 or more notes from the phone because of Drive, the app asks first. "No" keeps the notes and creates them in Drive again.
+- If a cancelled deletion is about to download a new text, and the deleted note had an edit that was never uploaded, that edit is first saved as a separate entry in the app trash.
+- Restoring a note from the app trash creates a new note without a link to the old file. If the deletion was never sent to Drive, restoring only clears the mark.
 
 ### 6.4. Conflicts
 
 The text changed on both sides and the results differ:
 
-1. The phone version is durably written as a new note, `Name (conflict, Pixel 8, 2026-12-29 14-03).md`. If a copy of this note with the same MD5 already exists because a run was interrupted, no second copy is created.
+1. The phone version is durably written as a new note, `Name (conflict, Pixel 8, 2026-12-29 14-03).md`. If a conflict copy of this note with the same MD5 already exists because a run was interrupted, no second copy is created.
 2. Only then does the original note get the Drive version.
-3. The new note is uploaded to Drive like any other new file.
-4. Both are marked in the list until the user has looked at them.
+3. The conflict copy is uploaded to Drive like any other new file.
+4. Both notes are marked in the list until the user has looked at them.
 
 A conflict never overwrites the file in Drive.
 
 ### 6.5. Names
 
-The name is compared with the base separately from the text. A change on one side is carried over to the other. If both sides changed it, Drive wins and the previous name is written to the activity log. Drive allows equal names, and the app shows both notes. The app itself does not create duplicates and adds a number instead.
+The name is compared with the base separately from the text. A change on one side is carried over to the other. If both sides changed it, Drive wins and the previous name is written to the activity log. Drive allows equal names, and the app shows both notes. The app itself does not create duplicate names: it adds a number instead. It also keeps the `.md` or `.txt` extension when a note is renamed.
 
 ### 6.6. Execution
 
-**Create.** The file ID is requested in advance and saved in the database before the upload. After an interruption, the retry uses the same ID. A 409 response means the file already exists: the app then requests it and compares the MD5.
+**Create.** The file ID is requested in advance and saved in the database before the upload. After an interruption, the retry uses the same ID. A 409 response means the file already exists. In that case the app requests the file and compares the MD5.
 
 **Upload a change.** Read the text and its MD5 → check the version in Drive → upload → compare the MD5 in the response → update the base. If the user kept typing in the meantime, the note stays changed and is uploaded next time.
 
 **Download.** To a temporary file → check the MD5 → make sure the note on the phone has not changed → replace.
 
-**Open editor.** All writes go through one place and require the MD5 of the version they started from. If the version is already different, the text from the editor is saved as a conflict copy.
+**Trash a file in Drive.** Check the version → trash → compare the MD5 in the response. If the file changed in between, take it out of the trash and treat it as changed.
 
-**Known window.** The Drive API has no "update only if unchanged". Between the check and the upload there is a fraction of a second in which someone else's edit can be overwritten. After the upload, the app checks the revision history: if another version appeared between the base and ours, the app saves it as a separate note. Drive usually keeps old revisions for 30 days, and such a revision can only be downloaded after it is marked "keep forever". E2 shows whether this works. If it does not, the window remains a known limitation, and it is decided separately before stage 1.
+**Open editor.** All writes go through one place and require the MD5 of the version they started from. If the version is already different, the text from the editor is saved as a conflict copy, and the editor continues in that copy. If the note has been moved to the app trash in the meantime, the text is saved as a new note, and the editor continues there.
+
+**Startup.** A text file without a database row, left by a crash, becomes a recovered note.
+
+**Known window.** The Drive API has no "update only if unchanged". Between the check and the upload there is a fraction of a second in which someone else's edit can be overwritten. After every upload, including one whose response was lost, the app checks the revision history: if another version appeared between the base and ours, the app saves it as a separate note, once per MD5. Drive usually keeps old revisions for 30 days, and such a revision can only be downloaded after it is marked "keep forever". E2 shows whether this works. If it does not, the window remains a known limitation, and what to do about it is decided separately before stage 1.
 
 ### 6.7. When sync runs
 
@@ -209,7 +239,7 @@ Only one run is active at a time. After 429 and 5xx, the pauses between attempts
 
 ### 6.8. Changing the folder or account
 
-Changing the folder or account is **never** treated as deleting notes. The old link is closed: synced notes are removed from the phone after confirmation, notes that were not uploaded stay, and the app asks what to do with them.
+Changing the folder or account is **never** treated as deleting notes. Notes always leave the phone through the app trash. The old link is closed: synced notes are removed from the phone after confirmation, notes that were not uploaded stay, and the app asks what to do with them.
 
 ## 7. Editor
 
@@ -227,6 +257,7 @@ Data moves only between the phone and Google Drive. There is no server of our ow
 1. **Decision table:** a test for every cell and every check in 6.3.
 2. **Simulation:** a fake Drive, two phones and a "computer" perform thousands of random actions. Failures: a lost connection before and after the response, the app stopped at every step, an incomplete listing, 404, 429, duplicate names.
    - *Nothing is lost:* every text the user saved is in a note, a conflict copy, the app trash or the Drive trash, unless an edit made on top of it replaced it. Drive revision history does not count, because it is purged and can be incomplete. The fake Drive reproduces these limits.
+   - *Review scenarios:* each problem found in the design review is a named test: a deletion over an unsent edit, a lost response to a creation or an update, a folder trashed during a run, a restore from the trash, a replaced file, equal names, and an editor open while its note changes or is trashed.
    - *Everything converges:* once edits and failures stop, all devices have the same state.
    - *No needless writes:* a repeated run without changes sends nothing.
 3. **Real Drive:** a separate test folder with copies of notes.
@@ -238,7 +269,7 @@ The real `notes` folder is connected only after stage 4 and a separate backup.
 
 | No. | What | Done when | Reasoning |
 |---|---|---|---|
-| 0 | Google Cloud projects, E1 and E2 | the kind of access is chosen, section 6 is corrected by the facts | high |
+| 0 | Google Cloud projects, E1 and E2 | the kind of access is chosen, section 6 is corrected to match the findings | high |
 | 1 | `sync-core` and the simulation | items 1 and 2 of section 9 pass | xhigh |
 | 2 | `drive` | `sync-core` works with a real test folder | high |
 | 3 | `app` | notes can be read, edited and synced on the phone | high |
@@ -248,14 +279,19 @@ The real `notes` folder is connected only after stage 4 and a separate backup.
 
 Stage 6 needs the app's own name and icon, a license, a privacy policy and a developer account. Personal accounts created after 13 November 2023 must run a closed test with at least 12 testers for 14 days in a row.
 
-**The owner:** creates the projects and OAuth clients in Google Cloud, grants access in the browser, tests the app on the phone.
+**What the owner does:** creates the projects and OAuth clients in Google Cloud, grants access in the browser, tests the app on the phone.
 
 ## 11. Agreed decisions
 
-1. **Conflict:** the Drive version stays under the original name, the phone version becomes a copy.
+1. **Conflict:** the Drive version stays under the original name, the phone version becomes a conflict copy.
 2. **Deleting an unchanged note in Drive** also removes it from the phone, into the app trash for 30 days.
 3. **Rendered Markdown** moves to version 1.1.
 4. **Subfolders** are not supported in the first version.
+
+## 12. Awaiting the owner's decision
+
+1. **Previous versions.** An editor on the computer that still has an old text open can save over an edit made on the phone. To the app, this looks like an ordinary change in Drive, so the phone downloads it and the earlier edit survives only in Drive's revision history. Proposal: whenever a download replaces a text, the app keeps the replaced text for 30 days as a previous version.
+2. **Changing the folder.** A note that was synced earlier may no longer exist in the old folder. Proposal: before removing notes from the phone, check each file in Drive. A note whose file cannot be confirmed is treated as not uploaded and stays.
 
 ## Sources
 

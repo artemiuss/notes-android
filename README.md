@@ -21,7 +21,20 @@
 - An incomplete answer from Drive stops the run instead of leading to a wrong decision.
 - Before any overwrite, the app checks that the file is still the version it expects.
 
-The full decision table and the known limits are in the [specification](docs/SPEC.md#6-sync).
+```mermaid
+flowchart TB
+    list["Read the state of the Drive folder"]
+    list -->|"error or incomplete"| stop["Stop, change nothing"]
+    list -->|"complete"| pre["Rule out false conflicts"]
+    pre --> table["Compare both sides with the last common version"]
+    table -->|"one side changed"| copy["Upload or download"]
+    table -->|"both changed"| conflict["Save a conflict copy,<br/>take the Drive version"]
+    table -->|"deleted, trashed<br/>or moved"| del["Keep changed text,<br/>trash unchanged"]
+    table -->|"unavailable"| ask["Keep the note, ask the user"]
+    copy & conflict & del --> check["Re-check the version, then apply"]
+```
+
+This is a simplified view. The full decision table and the known limits are in the [specification](docs/SPEC.md#6-sync).
 
 ## Mockups
 
