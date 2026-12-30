@@ -1,0 +1,122 @@
+package io.github.artemiuss.notes.sync
+
+import java.io.IOException
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
+
+public sealed interface SyncResult {
+    /** The run reached the end. [failed] counts notes that Drive refused; they are tried again next time. */
+    public data class Finished(val failed: Int) : SyncResult
+
+    /** Some or all notes were not synced. They keep their state and the next run continues. */
+    public data class Stopped(val reason: Reason, val message: String? = null) : SyncResult
+
+    public enum class Reason {
+        NO_FOLDER, ALREADY_RUNNING, CANCELLED, FOLDER_UNAVAILABLE, SIGN_IN_NEEDED, DRIVE_ERROR, STORAGE_ERROR,
+    }
+}
+
+/** What changing the folder would do. [confirmed] texts are in Drive now, [others] may exist only on the phone. */
+public data class FolderChange(val confirmed: List<Note>, val others: List<Note>)
+
+/**
+ * Brings the notes on the phone and the Drive folder together. The rules are in section 6 of docs/SPEC.md.
+ *
+ * There must be only one instance per database. All methods block, and the folder methods wait for a running sync.
+ */
+public class SyncEngine(private val notes: Notes, private val drive: Drive) {
+    private val lock = ReentrantLock()
+
+    public fun run(isCancelled: () -> Boolean = { false }): SyncResult {
+        if (lock.isHeldByCurrentThread || !lock.tryLock()) return stopped(SyncResult.Reason.ALREADY_RUNNING)
+        try {
+            val folderId = notes.read { folderId } ?: return stopped(SyncResult.Reason.NO_FOLDER)
+            var pass: SyncPass
+            var passes = 0
+            var removed = 0
+            do {
+                pass = SyncPass(notes, drive, folderId, isCancelled, removed)
+                pass.run()
+                removed = pass.removed
+            } while (pass.again && ++passes < MAX_PASSES)
+            return SyncResult.Finished(pass.failed)
+        } catch (_: CancelledException) {
+            return stopped(SyncResult.Reason.CANCELLED)
+        } catch (_: FolderUnavailableException) {
+            return stopped(SyncResult.Reason.FOLDER_UNAVAILABLE)
+        } catch (e: DriveException) {
+            val reason = if (e.signInNeeded) SyncResult.Reason.SIGN_IN_NEEDED else SyncResult.Reason.DRIVE_ERROR
+            return stopped(reason, e.message)
+        } catch (e: IOException) {
+            return stopped(SyncResult.Reason.STORAGE_ERROR, e.message)
+        } finally {
+            lock.unlock()
+        }
+    }
+
+    /** Checks every note in Drive before the folder or account is changed. Changes nothing. */
+    public fun planFolderChange(): FolderChange = lock.withLock {
+        val (confirmed, others) = notes.list().partition { note ->
+            val fileId = note.link?.fileId ?: return@partition false
+            try {
+                note.pending == null && drive.get(fileId)?.let { !it.trashed && it.text == note.text } == true
+            } catch (_: DriveException) {
+                false
+            }
+        }
+        FolderChange(confirmed, others)
+    }
+
+    /**
+     * Closes the old link and selects [folderId]. Confirmed notes leave the phone through the app trash. The others
+     * stay and are created in the new folder, or go to the app trash if [keepOthers] is false. A note changed after
+     * [plan] was made always stays.
+     *
+     * Throws [DriveException] and leaves the folder as it was if an unfinished upload cannot be checked yet: it may
+     * have overwritten a foreign edit, and after the change nothing would look for it. [skipCheck] is for a user who
+     * has been told this and cannot sign in to the old account any more.
+     */
+    public fun changeFolder(
+        plan: FolderChange,
+        folderId: String?,
+        keepOthers: Boolean,
+        skipCheck: Boolean = false,
+    ): Unit = lock.withLock {
+        val oldFolderId = notes.read { this.folderId }
+        if (oldFolderId != null && !skipCheck) SyncPass(notes, drive, oldFolderId).finishUploads()
+        val leaving = (if (keepOthers) plan.confirmed else plan.confirmed + plan.others).associateBy { it.id }
+        notes.read {
+            for (note in notes()) {
+                if (skipCheck && note.pending is Pending.Update) {
+                    log(notes.event(Event.Kind.HISTORY_UNAVAILABLE, note.name))
+                }
+                when {
+                    note.deleted -> removeNote(note.id)   // its text is already in the app trash
+                    leaving[note.id]?.let { it.text == note.text && it.link?.fileId == note.link?.fileId } == true -> {
+                        with(notes) { keep(note, Saved.Kind.FOLDER_CHANGED) }
+                        removeNote(note.id)
+                    }
+                    else -> put(note.copy(link = null, pending = null, mark = note.mark.withoutDriveState()))
+                }
+            }
+            this.folderId = folderId
+        }
+    }
+
+    private fun stopped(reason: SyncResult.Reason, message: String? = null) = SyncResult.Stopped(reason, message)
+
+    private companion object {
+        /** A pass that meets a change made in the meantime leaves it to the next pass. */
+        const val MAX_PASSES = 3
+    }
+}
+
+internal class CancelledException : Exception()
+
+internal class FolderUnavailableException : Exception()
+
+/** Removes marks that describe the Drive file. Marks about conflicts and recovered texts stay. */
+internal fun Mark?.withoutDriveState(): Mark? = when (this) {
+    Mark.NOT_IN_DRIVE, Mark.REMOVAL_ASKED, Mark.REMOVAL_APPROVED -> null
+    else -> this
+}

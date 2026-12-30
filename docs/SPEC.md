@@ -148,14 +148,14 @@ Stack: Kotlin, Jetpack Compose, Room, WorkManager, DataStore, OkHttp. minSdk 26,
 
 ### Storage on the phone
 
-- Text: the file `notes/<noteId>` in the app's private storage. The note name is kept in the database, so renaming does not touch the text and equal names do not collide.
-- Writing: temporary file, `fsync`, atomic replacement.
+- Texts are stored in the app's private storage as files named by the MD5 of their content. A stored text is never changed: an edit adds a new file. Notes, the app trash and previous versions refer to texts by MD5.
+- Saving: write the text to a temporary file, `fsync`, rename, then commit one database transaction that refers to it. The transaction is the moment at which a change is saved, so a crash can leave an unused text behind but never a half-made change. Unused texts are removed later.
+- When a text is read, its MD5 is checked. A damaged text is never uploaded.
 - For each note, the database keeps:
-  - `noteId`, name, `driveFileId`, MD5 of the current text;
-  - the **base**: name, MD5 and `headRevisionId` of the version on which the phone and Drive last agreed;
+  - `noteId`, name, MD5 of the current text;
+  - the Drive file ID and the **base**: name, MD5 and `headRevisionId` of the version on which the phone and Drive last agreed;
   - a mark that the user deleted the note;
-  - an unfinished upload: the file ID, the MD5 of the text being sent and, for an update, the `headRevisionId` it was based on and the revision IDs that existed before it. It is cleared only after the history check in 6.6.
-- The text MD5 in the database is only a cache. The file and the database are not written in one operation, so the MD5 is recomputed from the file before each run.
+  - an unfinished request: a creation (file ID and the MD5s sent), an update (the MD5 sent and the revision IDs that existed before it) or a move to the Drive trash. An update is cleared only after the history check in 6.6.
 - The database and the notes are excluded from Android backup, so that an old state does not reappear on a new phone.
 
 ## 6. Sync
@@ -186,7 +186,9 @@ Stack: Kotlin, Jetpack Compose, Room, WorkManager, DataStore, OkHttp. minSdk 26,
 | Moved | the file is available but is in another folder |
 | Unavailable | 404: the file was permanently deleted **or** access was lost |
 
-Any other response, including 401, 403, 429 and 5xx, is an error, not a state. So is a file with `trashed = true` that was not trashed explicitly: its parent folder was trashed, and the run stops.
+Any other response, including 401, 403, 429 and 5xx, is an error, not a state. A file in the folder with `trashed = true` that was not trashed explicitly means that the folder itself was trashed, and the run stops. A file that was moved elsewhere counts as moved, even if its new folder is in the trash.
+
+A known file that gets another extension in Drive keeps syncing under its new name; other phones do not pick it up.
 
 New files are picked up by the `.md` or `.txt` extension, because the MIME type of `.md` depends on what uploaded the file. Google Docs, shortcuts and subfolders are skipped.
 
@@ -195,9 +197,9 @@ New files are picked up by the `.md` or `.txt` extension, because the MIME type 
 Before the table is used, these checks run in this order:
 
 1. **Unfinished creation.** The file is matched by its saved ID. If it exists, the note is linked to it with the sent text as the base. A 404 for such an ID means "not created yet", not "unavailable".
-2. **Unfinished update.** The history check from 6.6 runs first. If the MD5 in Drive equals the MD5 that was sent, this is our own upload whose response was lost, and it becomes the base.
+2. **Unfinished update.** The history check from 6.6 runs first. If the MD5 in Drive equals the MD5 that was sent, this is our own upload whose response was lost, and it becomes the base. If the file has left the folder since, the base stays as it was: the edit counts as not uploaded, so the note stays on the phone.
 3. **Same text.** If the note is not marked as deleted, the file is in the folder and both MD5s are equal, update the base; the text needs nothing else.
-4. **Replaced file.** Some desktop editors save by deleting a file and creating a new one. If a known file is trashed, exactly one known note had that name in its base, and the folder has exactly one new file with the same name, link the note to the new ID and treat it as changed in Drive. An unavailable file is never matched this way.
+4. **Replaced file.** Some desktop editors save by deleting a file and creating a new one. If a known file is trashed, exactly one known note had that name in its base, and the folder has exactly one new file with the same name, link the note to the new ID and treat it as changed in Drive. An unavailable file is never matched this way, and neither is a note marked as deleted, because the deletion would then hit the new file.
 
 | Phone ↓ / Drive → | Unchanged | Changed | Trashed or moved | Unavailable |
 |---|---|---|---|---|
@@ -215,7 +217,7 @@ When a phone note and a Drive file are not linked yet:
 Additional rules:
 
 - "Ask" means a mark on the note with the choice "delete from the phone" or "upload to Drive again". All other notes sync as usual.
-- If one run would remove 5 or more notes from the phone because of Drive, the app asks first. "No" keeps the notes and creates them in Drive again.
+- If one run would remove 5 or more notes from the phone because of Drive, the app asks first. "No" keeps the notes and creates them in Drive again. The answer covers only the notes that were shown.
 - If a cancelled deletion is about to download a new text, and the deleted note had an edit that was never uploaded, that edit is first saved as a separate entry in the app trash.
 - Restoring a note from the app trash creates a new note without a link to the old file. If the deletion was never sent to Drive, restoring only clears the mark.
 
@@ -223,8 +225,8 @@ Additional rules:
 
 The text changed on both sides and the results differ:
 
-1. The phone version is durably written as a new note, `Name (conflict, Pixel 8, 2026-12-29 14-03).md`. If a conflict copy of this note with the same MD5 already exists because a run was interrupted, no second copy is created.
-2. Only then does the original note get the Drive version.
+1. The Drive version is downloaded and stored.
+2. In one transaction, the phone version becomes a new note, `Name (conflict, Pixel 8, 2026-12-29 14-03).md`, and the original note gets the Drive version. An interruption therefore leaves either both changes or neither, and never a second copy.
 3. The conflict copy is uploaded to Drive like any other new file.
 4. Both notes are marked in the list until the user has looked at them.
 
@@ -240,15 +242,22 @@ The name is compared with the base separately from the text. A change on one sid
 
 **Upload a change.** Read the text and its MD5 → check the version in Drive → upload → compare the MD5 in the response → update the base. If the user kept typing in the meantime, the note stays changed and is uploaded next time.
 
-**Download.** To a temporary file → check the MD5 → make sure the note on the phone has not changed → save the current text as a previous version → replace. Previous versions are kept on the phone for 30 days. This matters when an editor on the computer still has an old text open and saves over an edit made on the phone: to the app, that looks like an ordinary change in Drive.
+**Download.** To a temporary file → check the MD5 → make sure the note on the phone has not changed → save the current text as a previous version → replace. Previous versions are kept on the phone for 30 days, counted in days on which the app ran, so that a wrong clock cannot remove them early. The app trash works the same way. This matters when an editor on the computer still has an old text open and saves over an edit made on the phone: to the app, that looks like an ordinary change in Drive.
 
-**Trash a file in Drive.** Check the version → trash → compare the MD5 in the response. If the file changed in between, take it out of the trash and treat it as changed.
+**Changed in the meantime.** If a note or its file is no longer as it was when the decision was made, nothing is done with it, and the app makes another pass, at most three in one run.
+
+**Trash a file in Drive.** Check the version → trash → compare the MD5 and the folder in the response. If the file was changed or moved in between, take it out of the trash and decide again.
 
 **Open editor.** All writes go through one place and require the MD5 of the version they started from. If the version is already different, the text from the editor is saved as a conflict copy, and the editor continues in that copy. If the note has been moved to the app trash in the meantime, the text is saved as a new note, and the editor continues there.
 
-**Startup.** A text file without a database row, left by a crash, becomes a recovered note.
+**Known window.** The Drive API has no "update only if unchanged". Between the check and the upload there is a fraction of a second in which someone else's edit can be overwritten. The app therefore lists the revision IDs before the upload and again after it, including when the response was lost. A new revision that is not ours is a foreign edit, and the app saves its text as a separate note, `Name (recovered, 2026-12-29 14-03).md`, once per MD5. The order of the list is not used, because E2 showed that it is not reliable. The "keep forever" mark is not used either: it was not needed for the download and could not be removed. Two exceptions:
 
-**Known window.** The Drive API has no "update only if unchanged". Between the check and the upload there is a fraction of a second in which someone else's edit can be overwritten. The app therefore lists the revision IDs before the upload and again after it, including when the response was lost. A new revision that is not ours is a foreign edit, and the app saves its text as a separate note, once per MD5. The order of the list is not used, because E2 showed that it is not reliable. The "keep forever" mark is not used either: it was not needed for the download and could not be removed. If the text cannot be downloaded, the app shows this on the sync screen.
+- If the upload never arrived, nothing was overwritten, and nothing is saved.
+- If there are several such texts, most of them are later saves made after a lost response, and nothing shows reliably which one was overwritten. They are all kept on the phone for 30 days as overwritten versions, and the note is marked. A separate note for each would flood the folder.
+
+If Drive refuses to return such a text, the note waits and the app asks again in the next runs. After 5 refusals it gives up and shows this on the sync screen.
+
+**Problems with one note.** A refusal for one file does not stop the others. A lost connection or a server error may also concern only one file, so the run goes on, but stops after 3 such errors.
 
 ### 6.7. When sync runs
 
@@ -261,6 +270,8 @@ Only one run is active at a time. After 429 and 5xx, the pauses between attempts
 ### 6.8. Changing the folder or account
 
 Changing the folder or account is **never** treated as deleting notes. Notes always leave the phone through the app trash. The old link is closed. Before removing anything, the app checks each file in Drive: the old folder may no longer exist, and the phone may hold the last copy. Notes whose current text is confirmed in Drive are removed from the phone after confirmation. All other notes, including those whose file cannot be checked, are treated as not uploaded: they stay, and the app asks what to do with them.
+
+An unfinished upload is checked first (6.6), because after the change nothing would look for an edit it overwrote. If the check is impossible, for example without a connection, the folder is not changed. If the user cannot sign in to the old account any more, the app explains this and lets them continue without the check.
 
 ## 7. Editor
 

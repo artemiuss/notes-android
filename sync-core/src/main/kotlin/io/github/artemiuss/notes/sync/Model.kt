@@ -1,0 +1,94 @@
+package io.github.artemiuss.notes.sync
+
+/** MD5 of a text in lower-case hex, the same value Drive reports. It identifies a text everywhere. */
+public typealias TextHash = String
+
+/**
+ * A note on the phone. Its text is stored separately under [text].
+ *
+ * A note without a [link] is not in Drive yet. A [deleted] note is hidden from the user; the row stays only until the
+ * deletion has reached Drive.
+ */
+public data class Note(
+    val id: String,
+    val name: String,
+    val text: TextHash,
+    /** Shown to the user. Never used in decisions. */
+    val editedAt: Long,
+    val link: Link? = null,
+    val pending: Pending? = null,
+    val deleted: Boolean = false,
+    val mark: Mark? = null,
+)
+
+/** The Drive file of a note and the version on which the phone and Drive last agreed. */
+public data class Link(val fileId: String, val base: Base)
+
+public data class Base(val name: String, val text: TextHash, val revisionId: String?)
+
+/** A request that was, or is about to be, sent to Drive and whose result has not been recorded. */
+public sealed interface Pending {
+    /** The file is created with an ID chosen in advance, so a retry cannot create a second one. */
+    public data class Create(val fileId: String, val name: String, val sent: List<TextHash>) : Pending
+
+    /**
+     * [knownRevisions] existed before the upload. Any other revision that we did not send is a foreign edit.
+     * [refusals] counts how often Drive refused to return such an edit.
+     */
+    public data class Update(
+        val sent: List<TextHash>,
+        val knownRevisions: Set<String>,
+        val refusals: Int = 0,
+    ) : Pending
+
+    public data object Trash : Pending
+}
+
+/** Something the user should look at or decide. */
+public enum class Mark {
+    /** The original note of a conflict: it now has the Drive version. */
+    CONFLICT_DRIVE,
+
+    /** The copy that keeps the phone version of a conflict. */
+    CONFLICT_PHONE,
+
+    /**
+     * A foreign edit that our upload overwrote, saved from the revision history. If there were several, the original
+     * note gets this mark and the texts are kept as [Saved.Kind.OVERWRITTEN].
+     */
+    RECOVERED,
+
+    /** The file is unavailable: permanently deleted, or access was lost. The user decides. */
+    NOT_IN_DRIVE,
+
+    /** Many notes disappeared from the Drive folder at once. The user decides. */
+    REMOVAL_ASKED,
+
+    /** The user agreed to a removal that needed a question. */
+    REMOVAL_APPROVED,
+}
+
+/** A text that the user can get back: a deleted note, or a text that sync replaced. */
+public data class Saved(
+    val id: String,
+    val kind: Kind,
+    val noteId: String,
+    val name: String,
+    val text: TextHash,
+    /** Only shown to the user. */
+    val savedAt: Long,
+    /** How long the entry has been kept, counted by [Notes.cleanUp], so that a wrong clock cannot expire it early. */
+    val age: Long = 0,
+    /** When [age] was last counted. */
+    val agedAt: Long = savedAt,
+) {
+    public enum class Kind { DELETED_ON_PHONE, REMOVED_IN_DRIVE, FOLDER_CHANGED, PREVIOUS_VERSION, OVERWRITTEN }
+}
+
+/** An entry of the activity log. Contains no note text. */
+public data class Event(val at: Long, val kind: Kind, val noteName: String? = null, val detail: String? = null) {
+    public enum class Kind {
+        UPLOADED, DOWNLOADED, CREATED_IN_DRIVE, TRASHED_IN_DRIVE, REMOVED_FROM_PHONE, DELETION_CANCELLED, CONFLICT,
+        RECOVERED, RENAMED, NAME_REPLACED, NOT_IN_DRIVE, HISTORY_UNAVAILABLE, FAILED,
+    }
+}

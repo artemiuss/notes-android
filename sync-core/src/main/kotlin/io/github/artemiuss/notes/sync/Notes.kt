@@ -1,0 +1,179 @@
+package io.github.artemiuss.notes.sync
+
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
+
+/**
+ * The notes on the phone. Every change goes through here, whether it comes from the user or from sync.
+ *
+ * A text is stored before the transaction that refers to it, so the transaction is the moment at which a change is
+ * saved. The methods for the user can be called at any time, also while sync is running.
+ *
+ * There must be only one instance per database: the lock that protects new texts from [cleanUp] belongs to it.
+ */
+public class Notes(
+    private val database: Database,
+    private val texts: TextStore,
+    internal val environment: Environment,
+) {
+    /** Keeps [cleanUp] from removing a text that is stored but not referred to yet. */
+    private val lock = ReentrantLock()
+
+    /** Texts that turned out to be damaged. Sync downloads them again if Drive has them. */
+    internal val damaged: MutableSet<TextHash> = ConcurrentHashMap.newKeySet()
+
+    /** An open note: pass [Note.text] back to [save] as the version the user started from. */
+    public class Opened(public val note: Note, public val bytes: ByteArray)
+
+    public fun list(): List<Note> = database.transaction { notes() }.filter { !it.deleted }
+
+    public fun saved(): List<Saved> = database.transaction { saved() }
+
+    public fun open(noteId: String): Opened? {
+        val note = database.transaction { note(noteId) }?.takeIf { !it.deleted } ?: return null
+        return Opened(note, bytes(note.text))
+    }
+
+    /** The text of a note or of an entry in the trash. */
+    public fun bytes(text: TextHash): ByteArray {
+        val bytes = texts.get(text)
+        if (bytes != null && textHash(bytes) == text) return bytes
+        damaged += text
+        throw DamagedTextException(if (bytes == null) "A stored text is missing" else "A stored text is damaged")
+    }
+
+    public fun create(name: String, bytes: ByteArray): Note = commit(bytes) { text ->
+        newNote(uniqueName(cleanName(name), visibleNames()), text)
+    }
+
+    /**
+     * Saves the text from an editor that started from [basedOn]. The text may end up in another note, because the
+     * original was changed or removed in the meantime. The editor must continue in the returned note. An editor in
+     * which nothing was typed must not save.
+     */
+    public fun save(noteId: String, basedOn: TextHash, bytes: ByteArray, name: String): Note = commit(bytes) { text ->
+        val note = note(noteId)
+        when {
+            note == null || note.deleted -> newNote(uniqueName(cleanName(name), visibleNames()), text)
+            note.text == text || text == basedOn -> note
+            note.text == basedOn -> note.copy(text = text, editedAt = environment.now()).also { put(it) }
+            else -> {
+                put(note.copy(mark = Mark.CONFLICT_DRIVE))
+                log(event(Event.Kind.CONFLICT, note.name))
+                newNote(conflictName(note.name), text, Mark.CONFLICT_PHONE)
+            }
+        }
+    }
+
+    public fun rename(noteId: String, name: String): Note? = database.transaction {
+        val note = note(noteId)?.takeIf { !it.deleted } ?: return@transaction null
+        val others = notes().filter { !it.deleted && it.id != noteId }.map { it.name }
+        note.copy(name = uniqueName(cleanName(name, splitName(note.name).second), others)).also { put(it) }
+    }
+
+    /** Moves the note to the app trash. Sync carries the deletion over to Drive. */
+    public fun delete(noteId: String): Unit = database.transaction {
+        val note = note(noteId)?.takeIf { !it.deleted } ?: return@transaction
+        keep(note, Saved.Kind.DELETED_ON_PHONE)
+        if (note.link == null && note.pending == null) removeNote(noteId)
+        else put(note.copy(deleted = true, mark = null))
+    }
+
+    /** Takes an entry out of the app trash. */
+    public fun restore(savedId: String): Note? = database.transaction {
+        val saved = saved().firstOrNull { it.id == savedId } ?: return@transaction null
+        val note = note(saved.noteId)
+        removeSaved(savedId)
+        // While the deletion has not been sent, the note can simply come back. Once it may have been sent, the file
+        // may already be in the Drive trash, so the text becomes a new note.
+        val notSent = saved.kind == Saved.Kind.DELETED_ON_PHONE && note != null && note.deleted &&
+            note.pending != Pending.Trash && note.text == saved.text
+        val name = uniqueName(saved.name, visibleNames())
+        if (notSent) note.copy(deleted = false, name = name).also { put(it) } else newNote(name, saved.text)
+    }
+
+    /** The user has looked at a note marked because of a conflict or a recovered text. */
+    public fun markSeen(noteId: String): Unit = database.transaction {
+        val note = note(noteId) ?: return@transaction
+        if (note.mark in setOf(Mark.CONFLICT_DRIVE, Mark.CONFLICT_PHONE, Mark.RECOVERED)) put(note.copy(mark = null))
+    }
+
+    /** The answer "upload to Drive again" for a note marked [Mark.NOT_IN_DRIVE]. For "delete", use [delete]. */
+    public fun uploadAgain(noteId: String): Unit = database.transaction {
+        val note = note(noteId)?.takeIf { it.mark == Mark.NOT_IN_DRIVE && !it.deleted } ?: return@transaction
+        if (note.pending is Pending.Update) log(event(Event.Kind.HISTORY_UNAVAILABLE, note.name))
+        put(note.copy(link = null, pending = null, mark = null))
+    }
+
+    /**
+     * The answer to the question about many notes that disappeared at once. "No" creates them in Drive again.
+     * [noteIds] are the notes the user was shown; more may have been marked since.
+     */
+    public fun answerRemovals(noteIds: Set<String>, remove: Boolean): Unit = database.transaction {
+        notes().filter { it.id in noteIds && it.mark == Mark.REMOVAL_ASKED && !it.deleted }.forEach {
+            put(if (remove) it.copy(mark = Mark.REMOVAL_APPROVED) else it.copy(link = null, pending = null, mark = null))
+        }
+    }
+
+    /**
+     * Removes saved texts kept for 30 days and texts that nothing refers to. Should run once a day. Each call counts
+     * one day at most, so a clock that jumps ahead does not empty the trash.
+     */
+    public fun cleanUp(): Unit = lock.withLock {
+        val used = database.transaction {
+            val now = environment.now()
+            for (entry in saved()) {
+                val passed = now - entry.agedAt
+                val age = entry.age + passed.coerceIn(0, DAY)
+                if (age >= KEEP) removeSaved(entry.id)
+                else if (passed < 0 || passed >= HOUR) put(entry.copy(age = age, agedAt = now))
+            }
+            notes().map { it.text } + saved().map { it.text }
+        }.toSet()
+        texts.hashes().filter { it !in used }.forEach { texts.remove(it) }
+    }
+
+    // --- shared with sync ----------------------------------------------------------------------------------------
+
+    internal fun <T> read(block: Tx.() -> T): T = database.transaction(block)
+
+    /** Stores the text and then runs the transaction that refers to it. */
+    internal fun <T> commit(bytes: ByteArray, block: Tx.(TextHash) -> T): T {
+        val text = textHash(bytes)
+        return commit(mapOf(text to bytes)) { block(text) }
+    }
+
+    internal fun <T> commit(newTexts: Map<TextHash, ByteArray>, block: Tx.() -> T): T = lock.withLock {
+        newTexts.forEach { (text, bytes) ->
+            texts.put(text, bytes)
+            damaged -= text
+        }
+        database.transaction(block)
+    }
+
+    internal fun Tx.visibleNames(): List<String> = notes().filter { !it.deleted }.map { it.name }
+
+    internal fun Tx.newNote(name: String, text: TextHash, mark: Mark? = null): Note =
+        Note(environment.newId(), name, text, environment.now(), mark = mark).also { put(it) }
+
+    internal fun Tx.conflictName(name: String): String =
+        uniqueName(nameWith(name, "conflict", environment.deviceName, environment.timeForName()), visibleNames())
+
+    /** Keeps the current text of the note for 30 days. */
+    internal fun Tx.keep(note: Note, kind: Saved.Kind) {
+        put(Saved(environment.newId(), kind, note.id, note.name, note.text, environment.now()))
+    }
+
+    internal fun event(kind: Event.Kind, name: String? = null, detail: String? = null) =
+        Event(environment.now(), kind, name, detail)
+
+    private companion object {
+        const val HOUR = 60L * 60 * 1000
+        const val DAY = 24 * HOUR
+        const val KEEP = 30 * DAY
+    }
+}
+
+/** The stored text cannot be trusted. It must never be uploaded or used to overwrite anything. */
+public class DamagedTextException(message: String) : Exception(message)
