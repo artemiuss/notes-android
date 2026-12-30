@@ -308,6 +308,8 @@ class NotesTest {
         assertEquals("Version 1.2.md", cleanName("Version 1.2"))
         assertEquals("Покупки.md", cleanName("Покупки"))
         for (empty in listOf("", "   ", ".", ".md")) assertEquals("Untitled.md", cleanName(empty), "'$empty'")
+        assertEquals("con-.md", cleanName("con"))
+        assertEquals("Aux-.b.txt", cleanName("Aux.b.txt"))
     }
 
     @Test
@@ -317,6 +319,9 @@ class NotesTest {
         assertEquals("a-b-c", cleanFolderName("a/b\\c"))
         assertEquals("Notes.md", cleanFolderName("Notes.md"))
         for (empty in listOf("", "   ", ".", "..", " . . ")) assertEquals("", cleanFolderName(empty), "'$empty'")
+        val devices = listOf("CON" to "CON-", "nul." to "nul-", "Com1.txt" to "Com1-.txt", "LPT9 .a" to "LPT9- .a", "aux" to "aux-")
+        for ((entered, name) in devices) assertEquals(name, cleanFolderName(entered))
+        for (name in listOf("Contacts", "Console.log", "COM", "COM10", "My con", "con-", "Null")) assertEquals(name, cleanFolderName(name))
         assertEquals("x".repeat(100), cleanFolderName("x".repeat(5_000)))
         assertEquals("x".repeat(99), cleanFolderName("x".repeat(99) + "🙂"), "half a character")
     }

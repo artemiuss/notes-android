@@ -1242,6 +1242,17 @@ class NamedScenarioTest {
     }
 
     @Test
+    fun `sign-out without a connection - every note stays`() {
+        world.synced("A.md", "one")
+        world.notes.create("New.md", "two".toByteArray())
+        for (call in TableCall.entries) drive.before(call, always = true) { throw tableLostConnection() }
+        val plan = world.engine.planFolderChange()
+        world.engine.changeFolder(plan, null, keepOthers = true)
+        assertEquals(null, world.database.transaction { folderId })
+        assertEquals(listOf("A.md", "New.md"), world.notes.list().map { it.name }.sorted())
+    }
+
+    @Test
     fun `folder change without a connection - only one request is made`() {
         repeat(5) { world.synced("$it.md", "one") }
         var requests = 0

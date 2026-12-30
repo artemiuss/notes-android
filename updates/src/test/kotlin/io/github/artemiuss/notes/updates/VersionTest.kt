@@ -14,7 +14,7 @@ class VersionTest {
     fun `versions are compared number by number, and a pre-release comes before its release`() {
         val ascending = listOf(
             "0.3.3", "0.4.0-alpha", "0.4.0-alpha.1", "0.4.0-alpha.beta", "0.4.0-beta.2", "0.4.0-beta.11", "0.4.0-rc.1",
-            "0.4.0", "0.4.1", "0.9.0", "0.10.0", "1.0", "1.0.0.1", "2.0.0", "10.0.0",
+            "0.4.0", "0.4.1", "0.9.0", "0.10.0", "1.0.0-1", "1.0.0-9999999999999999999", "1.0.0-10000000000000000000", "1.0.0--1", "1.0", "1.0.0.1", "2.0.0", "10.0.0",
         )
         for ((i, a) in ascending.withIndex()) for ((j, b) in ascending.withIndex()) {
             assertEquals(i.compareTo(j), version(a).compareTo(version(b)).coerceIn(-1, 1), "$a and $b")

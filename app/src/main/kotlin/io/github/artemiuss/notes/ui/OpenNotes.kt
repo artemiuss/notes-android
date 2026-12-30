@@ -37,6 +37,7 @@ internal fun OpenNotes(model: AppModel, navigation: NavHostController, current: 
             model.editors.requested.collect { noteId ->
                 if (noteId == null) return@collect
                 lifecycle.currentStateFlow.first { it == Lifecycle.State.RESUMED }
+                if (model.editors.requested.value != noteId) return@collect   // the user has tapped another note since
                 model.editors.request(null)
                 if (current()?.noteId != noteId) navigation.navigate(EditorRoute(noteId))
             }

@@ -20,14 +20,17 @@ internal class Version private constructor(private val numbers: List<Long>, priv
 
     /** Numbers are compared as numbers and come before words. */
     private fun compare(a: String, b: String): Int {
-        val (numberA, numberB) = a.toLongOrNull() to b.toLongOrNull()
+        val (isNumberA, isNumberB) = a.isNumber() to b.isNumber()
         return when {
-            numberA != null && numberB != null -> numberA.compareTo(numberB)
-            numberA != null -> -1
-            numberB != null -> 1
+            isNumberA && isNumberB -> a.toBigInteger().compareTo(b.toBigInteger())
+            isNumberA -> -1
+            isNumberB -> 1
             else -> a.compareTo(b)
         }
     }
+
+    /** `-1` is a word here. */
+    private fun String.isNumber() = all { it in '0'..'9' }
 
     companion object {
         /** Not `\d`: on Android, that includes the digits of other scripts. */

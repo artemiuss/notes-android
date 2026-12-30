@@ -110,10 +110,12 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
         if (oldFolderId != null && !skipCheck) SyncPass(notes, drive, oldFolderId).finishUploads()
         val planned = (plan.confirmed + plan.others).associateBy { it.id }
         // A sync after the plan may have brought more notes of the old folder. They must not go to the new one.
-        val exists = !skipCheck && folderExists()
-        val synced = if (!exists) emptyList() else notes.list().filter { note ->
+        val newer = notes.list().filter { it.link != null && !it.isAsIn(planned[it.id]) }
+        // Without such notes, Drive is not asked, so that the user can also sign out without a connection.
+        val exists = !skipCheck && (plan.confirmed + newer).isNotEmpty() && folderExists()
+        val synced = if (!exists) emptyList() else newer.filter { note ->
             try {
-                !note.isAsIn(planned[note.id]) && isInDrive(note)
+                isInDrive(note)
             } catch (e: DriveException) {
                 if (!e.onlyThisFile) throw e
                 false

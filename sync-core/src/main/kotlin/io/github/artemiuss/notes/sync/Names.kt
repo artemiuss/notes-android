@@ -3,6 +3,9 @@ package io.github.artemiuss.notes.sync
 private val EXTENSIONS = listOf(".md", ".txt")
 private val FORBIDDEN = Regex("""[\\/:*?"<>|\p{Cntrl}]""")
 
+/** Windows keeps these names for devices, also with an extension: `con`, `Aux.md`. */
+private val DEVICE = Regex("""^(CON|PRN|AUX|NUL|(?:COM|LPT)[0-9¹²³])(?=\s*(?:\.|$))""", RegexOption.IGNORE_CASE)
+
 /** Only these files are notes. The MIME type is not used: it depends on what uploaded the file. */
 internal fun isNoteName(name: String): Boolean = EXTENSIONS.any { name.endsWith(it, ignoreCase = true) }
 
@@ -16,7 +19,7 @@ internal fun splitName(name: String): Pair<String, String> {
 internal fun cleanName(entered: String, extension: String = ".md"): String {
     val name = entered.replace(FORBIDDEN, "-").trim()
     val (stem, own) = splitName(name)
-    return stem.trim().trimEnd('.').ifEmpty { "Untitled" } + own.ifEmpty { extension.ifEmpty { ".md" } }
+    return stem.trim().trimEnd('.').ifEmpty { "Untitled" }.replace(DEVICE, "$1-") + own.ifEmpty { extension.ifEmpty { ".md" } }
 }
 
 /**
@@ -26,7 +29,7 @@ internal fun cleanName(entered: String, extension: String = ".md"): String {
 public fun cleanFolderName(entered: String): String {
     val name = entered.replace(FORBIDDEN, "-").trim()
     val end = if (name.length > MAX_FOLDER_NAME && name[MAX_FOLDER_NAME - 1].isHighSurrogate()) MAX_FOLDER_NAME - 1 else MAX_FOLDER_NAME
-    return name.take(end).trimEnd { it == '.' || it.isWhitespace() }
+    return name.take(end).trimEnd { it == '.' || it.isWhitespace() }.replace(DEVICE, "$1-")
 }
 
 private const val MAX_FOLDER_NAME = 100

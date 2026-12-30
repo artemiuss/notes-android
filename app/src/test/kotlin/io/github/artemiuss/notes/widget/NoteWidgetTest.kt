@@ -218,6 +218,22 @@ class NoteWidgetTest : RealAppTest() {
     }
 
     @Test
+    fun `of two notes tapped before the app is back, the last one opens`() {
+        val (first, second) = create("First.md", "first") to create("Second.md", "second")
+        val activity = start()
+        waitUntil { isShown("First.md") }
+        activity.pause()
+        Editors.of(app).request(first.id)
+        pause(500)
+        Editors.of(app).request(second.id)
+        pause(500)
+        activity.resume()
+        waitForText(activity, "second")
+        tapIcon(R.string.back)
+        waitUntil { field(activity) == null && isShown("First.md") }
+    }
+
+    @Test
     fun `an open editor and the widget show the same`() {
         val note = create("Shopping.md", "- [ ] Milk\n- [ ] Bread")
         val id = add(1, note)
