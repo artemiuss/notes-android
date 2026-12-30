@@ -17,7 +17,7 @@
 ## Features
 
 - **Editor:** monospace font by default, line numbers, highlight of the current line, undo and redo, search in the note, `- [ ]` boxes that are ticked with a tap, lists continued by Enter. Long lines wrap or scroll sideways.
-- **Markdown:** a row of buttons above the keyboard for boxes, lists, headings, indentation and more, and a formatted view for reading.
+- **Markdown:** a row of buttons above the keyboard for boxes, lists, headings, indentation and more, light highlighting while you type, and a formatted view for reading.
 - **Conflicts:** compare the two versions line by line and keep one of them. The other goes to the trash.
 - **List:** search in names and texts, pinned notes, sorting by date or name, comfortable or compact. Pull it down to sync.
 - **Safety net:** autosave, a trash and the previous versions of a note, both for 30 days.

@@ -85,7 +85,49 @@ class EditorScreenshotTest(private val language: String, private val dark: Boole
         shoot("tools-settings")
     }
 
+    @Test
+    fun markdown() {
+        services.note("m", "Markdown.md", MARKDOWN, "2026-12-29T14:18:20Z")
+        start()
+        tap("Markdown.md")
+        field { }
+        shoot("tools-markdown")
+        field {
+            it.requestFocus()
+            it.setSelection(it.text.indexOf("sudo"))
+        }
+        pause(500)
+        shoot("tools-markdown-block")
+        runBlocking { settings.update { it.copy(typeface = NoteTypeface.SANS, wrapLines = false) } }
+        pause(500)
+        field { it.setSelection(it.text.indexOf("`free`")) }
+        pause(500)
+        shoot("tools-markdown-sans")
+    }
+
     companion object {
+        private val MARKDOWN = """
+            # Home server
+            Restart it **once a week**, *never* on ~~Friday~~ Sunday. Їжак каже: ***обережно***!
+
+            ## To do
+            - [x] update `nginx` and `certbot`
+            - [ ] **backup** to https://example.com/a_b_c
+              - ask _Olena_ about [the disk](https://example.com)
+            1. snake_case and 2 * 3 * 4 stay
+
+            ```sh
+            # not a heading
+            sudo apt **upgrade**
+            ```
+
+            > Quote with `free` memory
+            > and a second line
+
+            ---
+            ###### The end of `it` all
+        """.trimIndent()
+
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} dark={1} large={2}")
         fun looks(): List<Array<Any>> = ScreenshotTest.looks()

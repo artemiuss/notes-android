@@ -70,6 +70,8 @@ data class Settings(
     val wrapLines: Boolean = true,
     val lineNumbers: Boolean = true,
     val currentLine: Boolean = true,
+    /** Whether the editor shows the Markdown of a .md file, such as headings and bold text. */
+    val highlight: Boolean = true,
     val lineSpacing: LineSpacing = LineSpacing.NORMAL,
     /** Whether a new line begins like the one before. Lists go on in either case. */
     val autoIndent: Boolean = true,
@@ -129,6 +131,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
                 preferences[WRAP_LINES] = new.wrapLines
                 preferences[LINE_NUMBERS] = new.lineNumbers
                 preferences[CURRENT_LINE] = new.currentLine
+                preferences[HIGHLIGHT] = new.highlight
                 preferences[LINE_SPACING] = new.lineSpacing.name
                 preferences[AUTO_INDENT] = new.autoIndent
                 preferences[AUTO_CAPITALS] = new.autoCapitals
@@ -162,6 +165,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             wrapLines = preferences[WRAP_LINES] ?: default.wrapLines,
             lineNumbers = preferences[LINE_NUMBERS] ?: default.lineNumbers,
             currentLine = preferences[CURRENT_LINE] ?: default.currentLine,
+            highlight = preferences[HIGHLIGHT] ?: default.highlight,
             lineSpacing = LineSpacing.entries.find { it.name == preferences[LINE_SPACING] } ?: default.lineSpacing,
             autoIndent = preferences[AUTO_INDENT] ?: default.autoIndent,
             autoCapitals = preferences[AUTO_CAPITALS] ?: default.autoCapitals,
@@ -191,6 +195,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val WRAP_LINES = booleanPreferencesKey("wrap_lines")
         val LINE_NUMBERS = booleanPreferencesKey("line_numbers")
         val CURRENT_LINE = booleanPreferencesKey("current_line")
+        val HIGHLIGHT = booleanPreferencesKey("highlight")
         val LINE_SPACING = stringPreferencesKey("line_spacing")
         val AUTO_INDENT = booleanPreferencesKey("auto_indent")
         val AUTO_CAPITALS = booleanPreferencesKey("auto_capitals")

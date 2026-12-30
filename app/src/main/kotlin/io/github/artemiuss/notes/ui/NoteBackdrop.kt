@@ -37,13 +37,14 @@ internal class TextLines(text: String) {
 }
 
 /**
- * What is drawn behind the text: line numbers, the current line and the matches of a search. Nothing here is a span or
- * a part of the text, so it cannot get into the note, the clipboard or the undo history.
+ * What is drawn behind the text: line numbers, the current line, code and the matches of a search. Nothing here is a
+ * span or a part of the text, so it cannot get into the note, the clipboard or the undo history.
  */
-internal class NoteBackdrop(private val field: EditText, private val find: NoteFind) {
+internal class NoteBackdrop(private val field: EditText, private val find: NoteFind, private val highlight: NoteHighlight) {
     data class Look(
         val numbers: Boolean, val currentLine: Boolean, val numberColor: Int, val currentLineColor: Int,
         val matchColor: Int, val currentMatchColor: Int, val currentMatchEdge: Int, val links: Boolean, val linkColor: Int,
+        val codeColor: Int, val blockColor: Int,
     )
 
     var look: Look? = null
@@ -95,7 +96,9 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
         val rows = Rows(layout)
         val first = layout.getLineForVertical(top - rows.offset)
         val last = layout.getLineForVertical(top + height - rows.offset)
+        if (highlight.look != null) drawBlocks(canvas, rows, first, last, look)
         if (look.currentLine) drawCurrentLine(canvas, rows, first, last, look)
+        if (highlight.look != null) drawCode(canvas, rows, first, last, look)
         if (find.matches.isNotEmpty()) drawMatches(canvas, rows, first, last, look)
         if (look.links) drawLinks(canvas, rows, first, last, look)
         if (look.numbers) drawNumbers(canvas, rows, first, last)
@@ -120,8 +123,51 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
         val from = rows.layout.getLineForOffset(lines.start(line))
         val to = rows.layout.getLineForOffset(lines.end(line))
         if (to < first || from > last) return
-        fill.color = look.currentLineColor
+        // A block has the colour of the current line, which must be visible in it, too.
+        fill.color = if (highlight.syntax(line)?.inBlock == true) look.codeColor else look.currentLineColor
         canvas.drawRect(0f, rows.top(from), field.width.toFloat(), rows.bottom(to), fill)
+    }
+
+    private fun visibleLines(layout: Layout, first: Int, last: Int) =
+        lines.at(layout.getLineStart(first))..lines.at(layout.getLineStart(last))
+
+    /** The background of the blocks of code. */
+    private fun drawBlocks(canvas: Canvas, rows: Rows, first: Int, last: Int, look: Look) {
+        fill.color = look.blockColor
+        val visible = visibleLines(rows.layout, first, last)
+        var from = -1
+        for (line in visible.first..visible.last + 1) {
+            val inBlock = line <= visible.last && highlight.syntax(line)?.inBlock == true
+            if (inBlock && from < 0) from = line
+            if (inBlock || from < 0) continue
+            // All lines in one piece, because there would be fine gaps between several.
+            val top = rows.top(rows.layout.getLineForOffset(lines.start(from)))
+            val bottom = rows.bottom(rows.layout.getLineForOffset(lines.end(line - 1)))
+            canvas.drawRect(field.totalPaddingLeft - CODE_EDGE * density, top, field.width.toFloat(), bottom, fill)
+            from = -1
+        }
+    }
+
+    /** The background of code in a line. */
+    private fun drawCode(canvas: Canvas, rows: Rows, first: Int, last: Int, look: Look) {
+        val layout = rows.layout
+        val left = field.totalPaddingLeft
+        val right = field.width - field.totalPaddingRight
+        val shift = left - field.scrollX
+        val round = 2 * density
+        fill.color = look.codeColor
+        val shown = Shown(layout, right - left)
+        canvas.withClip(left - round, 0f, right + round, Float.MAX_VALUE) {
+            for (line in visibleLines(layout, first, last)) for (code in highlight.syntax(line)?.parts.orEmpty()) {
+                if (code.syntax != Syntax.CODE) continue
+                val (start, end) = lines.start(line) + code.start to lines.start(line) + code.end
+                for (row in layout.getLineForOffset(start)..layout.getLineForOffset(end - 1)) {
+                    if (row !in first..last || !shown(row, start, end)) continue
+                    val (a, b) = part(layout, row, start, end)
+                    canvas.drawRoundRect(shift + a, rows.textTop(row), shift + b, rows.textBottom(row), round, round, fill)
+                }
+            }
+        }
     }
 
     /** A line below every link, so that the user knows what a tap opens. */
@@ -130,12 +176,13 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
         val left = field.totalPaddingLeft
         val right = field.width - field.totalPaddingRight
         fill.color = look.linkColor
+        val shown = Shown(layout, right - left)
         val thickness = density   // inside of withClip, "density" is the one of the canvas
         canvas.withClip(left.toFloat(), 0f, right.toFloat(), Float.MAX_VALUE) {
-            for (line in lines.at(layout.getLineStart(first))..lines.at(layout.getLineStart(last))) for (link in links(line)) {
+            for (line in visibleLines(layout, first, last)) for (link in links(line)) {
                 val (start, end) = lines.start(line) + link.start to lines.start(line) + link.end
                 for (row in layout.getLineForOffset(start)..layout.getLineForOffset(end - 1)) {
-                    if (row !in first..last) continue
+                    if (row !in first..last || !shown(row, start, end)) continue
                     val (a, b) = part(layout, row, start, end)
                     val y = rows.offset + layout.getLineBaseline(row) + 3 * thickness
                     canvas.drawRect(left - field.scrollX + a, y, left - field.scrollX + b, y + thickness, fill)
@@ -144,11 +191,30 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
         }
     }
 
+    /** Without wrapping, most of a long line is beside the screen, and measuring what nobody sees takes time. */
+    private inner class Shown(private val layout: Layout, private val width: Int) {
+        private val edges = HashMap<Int, IntRange>()
+
+        operator fun invoke(row: Int, start: Int, end: Int): Boolean {
+            if (layout.getLineEnd(row) - layout.getLineStart(row) <= LONG_ROW) return true
+            val visible = edges.getOrPut(row) {
+                val a = layout.getOffsetForHorizontal(row, field.scrollX.toFloat())
+                val b = layout.getOffsetForHorizontal(row, (field.scrollX + width).toFloat())
+                minOf(a, b)..maxOf(a, b)
+            }
+            return end >= visible.first && start <= visible.last
+        }
+    }
+
+    /** Where the text of a row ends: on the left side if it is written from right to left. */
+    private fun rowEnd(layout: Layout, row: Int): Float =
+        if (layout.getParagraphDirection(row) == Layout.DIR_RIGHT_TO_LEFT) layout.getLineLeft(row) else layout.getLineRight(row)
+
     /** From where to where the characters from [start] until [end] reach in a row, in pixels of the layout. */
     fun part(layout: Layout, row: Int, start: Int, end: Int): Pair<Float, Float> {
         val a = layout.getPrimaryHorizontal(maxOf(start, layout.getLineStart(row)))
         // The position at the end of a row belongs to the next one.
-        val b = if (end < layout.getLineEnd(row)) layout.getPrimaryHorizontal(end) else layout.getLineRight(row)
+        val b = if (end < layout.getLineEnd(row)) layout.getPrimaryHorizontal(end) else rowEnd(layout, row)
         return minOf(a, b) to maxOf(a, b)
     }
 
@@ -185,7 +251,7 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
                     if (matchStart >= matchEnd) continue
                     val a = shift + layout.getPrimaryHorizontal(matchStart)
                     // The position at the end of a row belongs to the next one.
-                    val b = shift + if (matchEnd < layout.getLineEnd(row)) layout.getPrimaryHorizontal(matchEnd) else layout.getLineRight(row)
+                    val b = shift + if (matchEnd < layout.getLineEnd(row)) layout.getPrimaryHorizontal(matchEnd) else rowEnd(layout, row)
                     val current = match == find.current
                     fill.color = if (current) look.currentMatchColor else look.matchColor
                     val (x0, x1) = minOf(a, b) to maxOf(a, b)
@@ -204,6 +270,9 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
         // In dp, before and after the numbers.
         const val NUMBER_START = 6
         const val NUMBER_END = 10
+
+        /** In dp, how far the background of a block goes beyond the letters. */
+        const val CODE_EDGE = 4
 
         const val LONG_ROW = 1_000
     }

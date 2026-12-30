@@ -91,7 +91,12 @@ internal fun BackScreen(
 )
 
 @Composable
-internal fun StateLabel(state: NoteState, modifier: Modifier = Modifier, text: String = stringResource(state.text)) {
+internal fun StateLabel(
+    state: NoteState,
+    modifier: Modifier = Modifier,
+    text: String = stringResource(state.text),
+    lines: Int = Int.MAX_VALUE,
+) {
     val colors = MaterialTheme.colorScheme
     val (background, foreground) = when (state.style) {
         NoteState.Style.PLAIN -> Color.Transparent to colors.onSurfaceVariant
@@ -109,7 +114,13 @@ internal fun StateLabel(state: NoteState, modifier: Modifier = Modifier, text: S
     ) {
         PlainIcon(state.icon, Modifier.size(16.dp), foreground)
         val typography = MaterialTheme.typography
-        Text(text, color = foreground, style = if (chip) typography.labelMedium else typography.bodySmall)
+        Text(
+            text,
+            color = foreground,
+            overflow = TextOverflow.Ellipsis,
+            maxLines = lines,
+            style = if (chip) typography.labelMedium else typography.bodySmall,
+        )
     }
 }
 

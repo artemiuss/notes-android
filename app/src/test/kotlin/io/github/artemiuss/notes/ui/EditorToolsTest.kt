@@ -23,12 +23,14 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isNotEnabled
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import io.github.artemiuss.notes.R
+import io.github.artemiuss.notes.sync.textHash
 import io.github.artemiuss.notes.ui.Samples.note
 import java.time.Duration
 import kotlin.system.measureNanoTime
@@ -256,6 +258,71 @@ class EditorToolsTest : AppTest() {
         type(" and tea")
         tapIcon(R.string.back)
         waitUntil { atList() && saved == "Milk and tea" }
+    }
+
+    @Test
+    @Config(sdk = [36])
+    fun `the question goes when sync brings another text`() {
+        open("Milk")
+        type(" and tea")
+        pause(3_000)
+        waitUntil { saved == "Milk and tea" }
+        tapIcon(R.string.back)
+        waitFor(text(R.string.save_question))
+        val bytes = "важный текст с компьютера".toByteArray(charset("windows-1251"))
+        services.storage.put(textHash(bytes), bytes)
+        services.storage.transaction { put(notes().single().copy(text = textHash(bytes))) }
+        waitFor("важный текст")
+        waitUntil { !isShown(text(R.string.save_question)) }
+        assertContentEquals(bytes, services.notes.open("n")!!.bytes)
+    }
+
+    @Test
+    @Config(sdk = [36])
+    fun `Ctrl+S saves, also after reading and a rotation`() {
+        open("Milk")
+        type(" and tea")
+        pause(3_000)
+        waitUntil { saved == "Milk and tea" }
+        tapIcon(R.string.read_note)
+        tapIcon(R.string.edit_note)
+        scenario.recreate()
+        show()
+        field { }
+        saveButton().assertIsEnabled()
+        field {
+            val control = KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON
+            it.onKeyShortcut(KeyEvent.KEYCODE_S, KeyEvent(0, 0, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_S, 0, control))
+        }
+        waitUntil { compose.onAllNodes(hasContentDescription(text(R.string.save)) and isNotEnabled()).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test
+    @Config(sdk = [36])
+    fun `on a small screen with a large font, the text keeps its room`() {
+        services.note("n", "Note.md", "Milk", "2026-12-29T10:00:00Z")
+        for (language in listOf("ru", "en")) for ((width, scale) in listOf(320 to 1f, 320 to 2f, 360 to 1f, 360 to 2f, 411 to 1f)) {
+            RuntimeEnvironment.setQualifiers("+$language-w${width}dp-h640dp")
+            RuntimeEnvironment.setFontScale(scale)
+            start()
+            tap("Note.md")
+            type("!")
+            pause(3_000)
+            val top = field { IntArray(2).also(it::getLocationInWindow)[1] / it.resources.displayMetrics.density }
+            println("$language $width dp, font $scale: $top dp")
+            assertTrue(top < if (scale == 1f) 110 else 220, "$language $width dp, font $scale: $top dp")
+            scenario.close()
+        }
+    }
+
+    @Test
+    @Config(sdk = [36])
+    fun `a link at the end of a text from right to left`() {
+        open("שלום עולם https://a.org")
+        touch(at = 2, shiftX = -3f)
+        assertEquals(null, opened())
+        touch(at = 15, shiftX = 3f)
+        assertEquals("https://a.org", opened())
     }
 
     // --- reading -------------------------------------------------------------------------------------------------
@@ -962,5 +1029,51 @@ class EditorToolsTest : AppTest() {
         // The computer that runs this may be busy.
         assertTrue(maxOf(usual, full) < plain * 5 + 20_000, "$plain µs became $full µs")
         assertTrue(maxOf(enter, next, tick) < 50_000, "$enter, $next, $tick µs")
+    }
+
+    @Test
+    @Config(sdk = [36])
+    fun `the longest note stays fast with Markdown highlighted`() {
+        val part = """
+            ## Shopping, part one
+
+            - [ ] **Їжак** купив 25 _яблук_ і `3` груші, потім пішов додому.
+            1. some *more* text, that is ~~not~~ long, with snake_case and 2 * 3 * 4
+
+            ```sh
+            echo "**not bold**"
+            ```
+
+        """.trimIndent()
+        val lines = part.repeat(980_000 / part.toByteArray().size)
+        val text = lines + "a **b** _c_ `d` ".repeat(5_000) + "\n" + lines   // 80 KB in one line
+        assertTrue(text.toByteArray().size in 2_000_000..TextFormat.MAX_BYTES)
+        open(text)
+        fun best(times: Int = 5, block: () -> Unit) = (1..times).minOf { measureNanoTime(block) } / 1_000
+        /** With all that Android does before the next drawing, and with the drawing of what is behind the text. */
+        fun frame(view: NoteEditText, change: () -> Unit) = best(20) {
+            change()
+            view.viewTreeObserver.dispatchOnPreDraw()
+            view.draw(Canvas(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)))
+        }
+        val times = listOf(false, true).map { on ->
+            runBlocking { settings.update { it.copy(highlight = on) } }
+            waitUntil { field { it.scroller().highlight != null } == on }
+            val typing = listOf(30, lines.length - 50, lines.length + 40_001, text.length - 200).map { cursor ->
+                field {
+                    it.requestFocus()
+                    it.setSelection(cursor)
+                }
+                pause(500)
+                field { frame(it.scroller()) { it.text.insert(cursor, "b") } }
+            }
+            val fence = field { frame(it.scroller()) { it.text.insert(0, "```\n") } }
+            var y = 0
+            val scroll = field { frame(it.scroller()) { it.scroller().scrollTo(0, ++y * it.scroller().height * 3 / 2) } }
+            println("2 MB, highlighted: $on, in µs: letter at the start, in the middle, in a long line and at the end $typing, new fence $fence, scrolling $scroll")
+            typing + fence + scroll
+        }
+        // The computer that runs this may be busy.
+        for ((plain, highlighted) in times[0] zip times[1]) assertTrue(highlighted < plain * 2 + 20_000, "$plain µs became $highlighted µs")
     }
 }

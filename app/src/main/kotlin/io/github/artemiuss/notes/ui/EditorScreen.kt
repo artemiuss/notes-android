@@ -43,6 +43,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -171,6 +172,8 @@ internal fun EditorScreen(
     val finding = editable && !reading && tools.find.open
     var asking by rememberSaveable { mutableStateOf(false) }
     val mustAsk = settings.confirmChanges && editable && state.changed
+    // Sync can change the note while the question is on the screen, and the answer would be about another text.
+    LaunchedEffect(mustAsk) { if (!mustAsk) asking = false }
     val leave = { if (mustAsk) asking = true else onBack() }
     SideEffect { session.asks = settings.confirmChanges }
     val context = LocalContext.current
@@ -210,15 +213,18 @@ internal fun EditorScreen(
                 actions = {
                     var open by remember { mutableStateOf(false) }
                     val close = { action: () -> Unit -> open = false; action() }
+                    fun read() {
+                        if (finding) tools.stopFinding()
+                        tools.field?.hideKeyboard()
+                        wantsToRead = true
+                    }
+                    // Five buttons would leave no room for the name.
+                    val narrow = LocalConfiguration.current.run { screenWidthDp < 380 || fontScale > 1.3f && screenWidthDp < 600 }
                     // A little closer together than usual, because the name needs the room.
                     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 40.dp) {
                         if (readable) {
                             if (reading) IconAction(R.drawable.ic_edit, stringResource(R.string.edit_note)) { wantsToRead = false }
-                            else IconAction(R.drawable.ic_read, stringResource(R.string.read_note)) {
-                                if (finding) tools.stopFinding()
-                                tools.field?.hideKeyboard()
-                                wantsToRead = true
-                            }
+                            else if (!narrow) IconAction(R.drawable.ic_read, stringResource(R.string.read_note), ::read)
                         }
                         if (editable && !reading) {
                             UndoButtons(session, tools)
@@ -228,6 +234,10 @@ internal fun EditorScreen(
                     Box {
                         IconAction(R.drawable.ic_more, stringResource(R.string.more_options)) { open = true }
                         DropdownMenu(open, { open = false }) {
+                            if (narrow && readable && !reading) DropdownMenuItem(
+                                { Text(stringResource(R.string.read_note)) },
+                                { close(::read) },
+                            )
                             DropdownMenuItem(
                                 { Text(stringResource(R.string.find_in_note)) },
                                 { close(tools::startFinding) },
@@ -297,7 +307,7 @@ internal fun EditorScreen(
                     EditorContent.Loading -> {}
                     EditorContent.Editable ->
                         if (reading) MarkdownText(session.text, settings, { model.show(Message(it)) }, state = readingPlace)
-                        else NoteTextField(session, settings, focus = remember { editor.isNew }, tools, WindowInsets.isImeVisible, onLink = { address ->
+                        else NoteTextField(session, settings, readable, focus = remember { editor.isNew }, tools, WindowInsets.isImeVisible, onSave = ::saveNow, onLink = { address ->
                             openAddress(context, address)?.let { model.show(Message(it)) }
                         })
 
@@ -311,8 +321,7 @@ internal fun EditorScreen(
         }
     }
 
-    SideEffect { tools.field?.onSave = ::saveNow }
-    if (asking) SaveDialog(
+    if (asking && mustAsk) SaveDialog(
         isNew = session.isUnconfirmed,
         onSave = {
             asking = false
@@ -355,6 +364,9 @@ private fun SaveDialog(isNew: Boolean, onSave: () -> Unit, onDiscard: () -> Unit
     },
 )
 
+/** More would push the text off a small screen with a large font. */
+private const val STATUS_LINES = 2
+
 @Composable
 private fun Status(state: EditorState, hasFolder: Boolean) {
     val note = state.note
@@ -365,7 +377,7 @@ private fun Status(state: EditorState, hasFolder: Boolean) {
         else -> {
             // Marks have a banner below, so here only the way to Drive is shown.
             val upload = if (state.content == EditorContent.Damaged) NoteState.DAMAGED else note.copy(mark = null).state(hasFolder)
-            StateLabel(upload, text = stringResource(if (upload == NoteState.WAITING) R.string.editor_waiting else upload.text))
+            StateLabel(upload, text = stringResource(if (upload == NoteState.WAITING) R.string.editor_waiting else upload.text), lines = STATUS_LINES)
         }
     }
 }
@@ -373,6 +385,8 @@ private fun Status(state: EditorState, hasFolder: Boolean) {
 @Composable
 private fun PlainStatus(text: Int) = Text(
     stringResource(text),
+    overflow = TextOverflow.Ellipsis,
+    maxLines = STATUS_LINES,
     color = MaterialTheme.colorScheme.onSurfaceVariant,
     style = MaterialTheme.typography.bodySmall,
 )

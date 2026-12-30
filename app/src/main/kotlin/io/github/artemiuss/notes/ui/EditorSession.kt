@@ -123,6 +123,9 @@ class EditorSession(
     private var accepted: String? = if (noteId == null) "" else null
     private var acceptedAt = 0L
 
+    /** The file with [accepted]. Null if the app itself has written it, because then the text is enough. */
+    private var acceptedFile: ByteArray? = null
+
     /** True if the user has not agreed to a new note yet, so that "Don't save" removes it. */
     private var acceptedNew = noteId == null
     val isUnconfirmed: Boolean get() = acceptedNew
@@ -210,6 +213,7 @@ class EditorSession(
 
     private fun accepted(new: String) {
         accepted = new
+        acceptedFile = null
         acceptedNew = noteId == null
         acceptedAt = state.value.note?.editedAt ?: 0
         mutableState.update { it.copy(changed = changed) }
@@ -225,16 +229,21 @@ class EditorSession(
     /** What [discard] did: [deleted] for a new note, otherwise the entry with the discarded text. */
     class Discarded(val savedId: String?, val text: TextHash?, val deleted: Deleted?)
 
-    /** The user does not want the changes. The discarded text can still be restored. Returns null if that failed. */
+    /**
+     * The user does not want the changes. The discarded text can still be restored. Returns null if that failed or if
+     * there is nothing to go back to any more, because sync has changed the note since the user was asked.
+     */
     suspend fun discard(): Discarded? = locked {
+        if (!saveAll()) return@locked null
+        // Only now: saving may have moved the editor to another note, and sync may have brought a file that is only shown.
         val old = accepted
-        if (old == null || !saveAll()) return@locked null
+        if (old == null || !changed || state.value.content != EditorContent.Editable) return@locked null
         val id = noteId
         if (id == null || acceptedNew) return@locked deleteSaved()?.let { Discarded(null, null, it) }
         val from = version
         val (saved, hash) = try {
             withContext(io) {
-                val bytes = from.format.encode(old)
+                val bytes = acceptedFile ?: from.format.encode(old)
                 services.notes.discard(id, checkNotNull(from.hash), bytes, acceptedAt) to textHash(bytes)
             }
         } catch (e: CancellationException) {
@@ -243,7 +252,7 @@ class EditorSession(
             return@locked null
         }
         if (saved == null) return@locked null
-        if (!unsaved) replaceText(hash, old, from.format, acceptedAt)
+        if (!unsaved) replaceText(hash, old, from.format, acceptedAt, acceptedFile)
         held = false
         services.sync.noteChanged()
         Discarded(saved, hash, null)
@@ -321,10 +330,11 @@ class EditorSession(
         if (unsaved) return@locked
         val shown = version.hash.takeIf { state.value.content !is EditorContent.Damaged }
         var note: Note? = null
+        var file: ByteArray? = null
         val decoded = try {
             withContext(io) {
                 note = services.notes.list().find { it.id == id }
-                note?.takeIf { it.text != shown }?.let { TextFormat.decode(services.notes.bytes(it.text)) }
+                note?.takeIf { it.text != shown }?.let { new -> services.notes.bytes(new.text).also { file = it } }?.let(TextFormat::decode)
             }
         } catch (_: DamagedTextException) {
             if (!unsaved) mutableState.update {
@@ -343,12 +353,13 @@ class EditorSession(
             mutableState.update {
                 it.copy(content = if (missing) EditorContent.Missing else it.content, note = null, removed = true)
             }
+            accepted(text)   // the note is in the trash, so there is nothing to ask about
             return@locked
         }
         when (decoded) {
             null -> {}
-            is TextFormat.Editable -> replaceText(current.text, decoded.text, decoded.format, current.editedAt)
-            is TextFormat.ReadOnly -> replaceText(current.text, "", TextFormat(), current.editedAt)
+            is TextFormat.Editable -> replaceText(current.text, decoded.text, decoded.format, current.editedAt, file)
+            is TextFormat.ReadOnly -> replaceText(current.text, "", TextFormat(), current.editedAt, null)
         }
         mutableState.update {
             it.copy(
@@ -364,7 +375,7 @@ class EditorSession(
         }
     }
 
-    private fun replaceText(hash: TextHash, new: String, format: TextFormat, editedAt: Long) {
+    private fun replaceText(hash: TextHash, new: String, format: TextFormat, editedAt: Long, file: ByteArray?) {
         if (new != text) {
             // The positions for the first text may come from a saved state. There is nothing to move them by.
             val change = if (version.hash == null) null else TextChange.between(text, new)
@@ -380,6 +391,7 @@ class EditorSession(
         }
         version = Version(hash, new, format)
         accepted = new
+        acceptedFile = file
         acceptedNew = false
         acceptedAt = editedAt
         mutableState.update { it.copy(changed = false) }

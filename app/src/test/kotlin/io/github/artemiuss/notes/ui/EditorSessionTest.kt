@@ -559,6 +559,70 @@ class EditorSessionTest {
         assertTrue(screen.session.state.value.changed)
     }
 
+    @Test
+    fun `don't save after a change in Drive keeps both texts as they are`() = test { env ->
+        val note = env.create("old")
+        val screen = open(env, note.id)
+        screen.type(" phone")
+        env.download(note.id, "from Drive")
+        assertEquals(null, screen.session.discard())
+        assertEquals(setOf("from Drive", "old phone"), env.all().values.toSet())
+    }
+
+    @Test
+    fun `don't save gives back the same bytes`() = test { env ->
+        val note = env.create("a\r\nb\nc")
+        val screen = open(env, note.id)
+        for (word in listOf("x", "y")) {
+            screen.type(word)
+            advanceTimeBy(5_000)
+            assertNotNull(screen.session.discard())
+            assertEquals("a\r\nb\nc", env.text(note.id))
+        }
+    }
+
+    @Test
+    fun `don't save never empties a file that can only be shown`() = test { env ->
+        env.selectFolder()
+        val note = env.create("old")
+        env.sync()
+        val screen = open(env, note.id)
+        screen.session.asks = true
+        screen.type(" phone")
+        advanceTimeBy(5_000)   // now the user is asked
+        env.sync()
+        val id = env.drive.ids.single()
+        env.drive.write(id, "x".repeat(TextFormat.MAX_BYTES + 1))
+        env.sync()
+        advanceTimeBy(5_000)
+        assertEquals(null, screen.session.discard())
+        env.sync()
+        assertEquals(TextFormat.MAX_BYTES + 1, env.drive.text(id).length)
+    }
+
+    @Test
+    fun `there is no question about a note that is in the trash or was opened again`() = test { env ->
+        env.selectFolder()
+        val note = env.create("old")
+        env.sync()
+        val screen = open(env, note.id)
+        screen.session.asks = true
+        screen.type(" phone")
+        advanceTimeBy(5_000)
+        env.editors.close(screen.session)
+        advanceTimeBy(5_000)
+        val again = open(env, note.id)
+        assertEquals(null, again.session.discard())
+        again.type("!")
+        advanceTimeBy(5_000)
+        env.sync()
+        env.drive.trash(env.drive.ids.single())
+        env.sync()
+        advanceTimeBy(5_000)
+        assertTrue(again.session.state.value.removed)
+        assertFalse(again.session.state.value.changed)
+    }
+
     // --- everything together -------------------------------------------------------------------------------------
 
     /**

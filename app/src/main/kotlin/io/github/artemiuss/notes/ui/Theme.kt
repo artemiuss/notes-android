@@ -1,6 +1,7 @@
 package io.github.artemiuss.notes.ui
 
 import android.app.Activity
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -9,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.sp
@@ -90,6 +92,9 @@ internal val DarkColors = darkColorScheme(
     inverseSurface = Color(0xFFDEE4E0),
     inverseOnSurface = Color(0xFF2B3230),
 )
+
+/** For the marks of Markdown: quieter than the text, but still readable, also on the backgrounds of the editor. */
+internal val ColorScheme.mark: Color get() = lerp(outline, onSurfaceVariant, 0.5f)
 
 /** The mockups use the Material sizes without the extra letter spacing, which costs space in Russian. */
 private val NotesTypography = Typography().run {

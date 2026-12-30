@@ -23,6 +23,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.ViewTreeObserver
 import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
@@ -63,13 +64,16 @@ import kotlin.math.roundToInt
 internal fun NoteTextField(
     session: EditorSession,
     settings: Settings,
+    markdown: Boolean,
     focus: Boolean,
     tools: NoteTools,
     typing: Boolean,
+    onSave: () -> Unit,
     onLink: (address: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val open by rememberUpdatedState(onLink)
+    val save by rememberUpdatedState(onSave)
     val colors = MaterialTheme.colorScheme
     val dark = colors.surface.luminance() < 0.5f
     key(session, dark) {
@@ -77,6 +81,7 @@ internal fun NoteTextField(
             factory = { NoteEditText(it, dark, session, tools.find, focus).also { view ->
                 tools.field = view
                 view.onLink = { address -> open(address) }
+                view.onSave = { save() }
             } },
             // Compose does not clip a view, and the scrolled text would be drawn over what is above the field.
             modifier = modifier.fillMaxSize().clipToBounds(),
@@ -90,8 +95,10 @@ internal fun NoteTextField(
                         settings.lineNumbers, settings.currentLine, colors.outline.toArgb(), colors.surfaceContainer.toArgb(),
                         colors.tertiaryContainer.toArgb(), colors.primary.copy(alpha = 0.35f).toArgb(), colors.primary.toArgb(),
                         settings.links, colors.primary.toArgb(),
+                        colors.surfaceContainerHighest.toArgb(), colors.surfaceContainer.toArgb(),
                     ),
                 )
+                it.highlight = if (markdown && settings.highlight) NoteHighlight.Look(colors.primary.toArgb(), colors.mark.toArgb()) else null
             },
             onRelease = {
                 it.release()
@@ -130,7 +137,8 @@ internal class NoteEditText(
     private var keyboardAtStart = isNew || session.focused && session.keyboard
 
     val field = Field(this.context)
-    private val backdrop = NoteBackdrop(field, find)
+    private val highlighter = NoteHighlight(field)
+    private val backdrop = NoteBackdrop(field, find, highlighter)
 
     val text: String get() = session.text
 
@@ -154,6 +162,21 @@ internal class NoteEditText(
             apply(value)
         }
 
+    /** How Markdown looks, or null if the note has none. Like [look], this does not touch the text. */
+    var highlight: NoteHighlight.Look?
+        get() = highlighter.look
+        set(value) {
+            if (value == highlight) return
+            highlighter.show(value, session.text)
+            invalidate()
+        }
+
+    /** Not while drawing, because the spans say that the field has to be drawn again. */
+    private val beforeDrawing = ViewTreeObserver.OnPreDrawListener {
+        if (highlight != null) highlighter.update(backdrop.lines, scrollY, height)
+        true
+    }
+
     init {
         isFillViewport = true
         // Without this, the field would get the focus, and with it the keyboard, as soon as the note is opened.
@@ -166,12 +189,14 @@ internal class NoteEditText(
         session.attach(this)
         field.addTextChangedListener(object : TextWatcher {
             private var removed = ""
+            private var change = Triple(0, 0, 0)
 
             override fun beforeTextChanged(text: CharSequence, start: Int, count: Int, after: Int) {
                 removed = if (showing || replaying) "" else text.substring(start, start + count)
             }
 
             override fun onTextChanged(text: CharSequence, start: Int, before: Int, count: Int) {
+                change = Triple(start, before, count)
                 if (showing || replaying) return
                 session.history.record(start, removed, text.substring(start, start + count), alone = helping)
             }
@@ -179,6 +204,8 @@ internal class NoteEditText(
             override fun afterTextChanged(text: Editable) {
                 if (showing) return
                 session.typed(text.toString())
+                val (start, before, count) = change
+                highlighter.changed(session.text, start, before, count)
                 textChanged()
             }
         })
@@ -213,6 +240,7 @@ internal class NoteEditText(
         field.setText(SpannableString(text).also(::addTabStops))
         field.setSelection(selectionStart.coerceIn(0, text.length), selectionEnd.coerceIn(0, text.length))
         showing = false
+        highlighter.replaced(text)
         textChanged()
         if (isLaidOut) keepTop()
     }
@@ -222,6 +250,7 @@ internal class NoteEditText(
         field.setHintTextColor(look.hintColor)
         field.setTextSize(TypedValue.COMPLEX_UNIT_SP, look.fontSize.toFloat())
         field.typeface = look.typeface.load(context)
+        highlighter.fontChanged()
         field.setLineSpacing(field.textSize * look.spacing.factor - field.paint.getFontMetricsInt(null), 1f)
         // Restarts the keyboard, so only when it is needed.
         if (field.inputType != look.inputType) field.inputType = look.inputType
@@ -474,6 +503,7 @@ internal class NoteEditText(
     }
 
     override fun onDetachedFromWindow() {
+        viewTreeObserver.removeOnPreDrawListener(beforeDrawing)
         super.onDetachedFromWindow()
         tracker?.recycle()
         tracker = null
@@ -488,6 +518,7 @@ internal class NoteEditText(
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
+        viewTreeObserver.addOnPreDrawListener(beforeDrawing)
         if (hasWindowFocus()) post { showKeyboard() }
     }
 
@@ -529,7 +560,8 @@ internal class NoteEditText(
             gravity = Gravity.TOP or Gravity.START
             setPadding(16.dp, 12.dp, 16.dp, 12.dp)
             setHint(R.string.note_text)
-            fontFeatureSettings = NO_LIGATURES
+            // Kerning ends where a span begins, so the drawn text would be longer than the one that was laid out.
+            fontFeatureSettings = "$NO_LIGATURES, 'kern' 0"
             inputType = inputType(capitals = false, suggestions = false)
             imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
             // The editor works with LF. Another filter result than null would disturb the keyboard, so only a paste
