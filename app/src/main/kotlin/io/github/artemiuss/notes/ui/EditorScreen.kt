@@ -297,7 +297,7 @@ internal fun EditorScreen(
                     EditorContent.Loading -> {}
                     EditorContent.Editable ->
                         if (reading) MarkdownText(session.text, settings, { model.show(Message(it)) }, state = readingPlace)
-                        else NoteTextField(session, settings, focus = remember { editor.isNew }, tools, onLink = { address ->
+                        else NoteTextField(session, settings, focus = remember { editor.isNew }, tools, WindowInsets.isImeVisible, onLink = { address ->
                             openAddress(context, address)?.let { model.show(Message(it)) }
                         })
 

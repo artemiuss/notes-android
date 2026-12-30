@@ -45,7 +45,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.withClip
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.doOnLayout
@@ -66,6 +65,7 @@ internal fun NoteTextField(
     settings: Settings,
     focus: Boolean,
     tools: NoteTools,
+    typing: Boolean,
     onLink: (address: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -81,6 +81,7 @@ internal fun NoteTextField(
             // Compose does not clip a view, and the scrolled text would be drawn over what is above the field.
             modifier = modifier.fillMaxSize().clipToBounds(),
             update = {
+                it.typing = typing
                 it.look = NoteEditText.Look(
                     settings.fontSize, settings.typeface, settings.wrapLines,
                     colors.onSurface.toArgb(), colors.onSurfaceVariant.toArgb(),
@@ -132,6 +133,9 @@ internal class NoteEditText(
     private val backdrop = NoteBackdrop(field, find)
 
     val text: String get() = session.text
+
+    /** True while the soft keyboard is open. */
+    var typing = false
 
     /** For a tap on a link. */
     var onLink: (address: String) -> Unit = {}
@@ -672,8 +676,7 @@ internal class NoteEditText(
 
         /** The address of the link at this point. While the user types, a tap has to move the cursor, also in a link. */
         private fun linkAt(x: Float, y: Float): String? {
-            if (look?.backdrop?.links != true) return null
-            if (ViewCompat.getRootWindowInsets(this)?.isVisible(WindowInsetsCompat.Type.ime()) == true) return null
+            if (typing || look?.backdrop?.links != true) return null
             val layout = layout ?: return null
             val textY = y - totalPaddingTop
             if (textY < 0 || textY >= layout.height) return null
