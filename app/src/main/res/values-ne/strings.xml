@@ -104,7 +104,7 @@
     <string name="line_spacing_wide">बढी</string>
 
     <!-- Sync -->
-    <string name="sync_now">अहिले नै सिंक गर्नुहोस्</string>
+    <string name="sync_now">अहिले सिंक गर्नुहोस्</string>
     <string name="never_synced">अहिलेसम्म सिंक भएको छैन</string>
     <string name="last_success">पछिल्लो सफल सिंक: %1$s</string>
     <string name="needs_attention">ध्यान दिनु पर्ने</string>
