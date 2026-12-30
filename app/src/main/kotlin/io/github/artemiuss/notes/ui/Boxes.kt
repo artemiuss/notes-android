@@ -95,10 +95,10 @@ private class Outline(private val text: String) {
         val open = arrayListOf(root)
         var last = -1   // the last line that is not blank
         fun close(cut: Boolean) {
-            val entry = open.removeLast()
+            val entry = open.removeAt(open.lastIndex)
             entry.end = last + 1
             // The end of a block of code is outside of the entry that it begins in. Such an entry stays where it is.
-            if (cut) entry.list?.entries?.removeLast()
+            if (cut) entry.list?.entries?.run { removeAt(lastIndex) }
         }
         for (line in code.indices) {
             val end = lines.end(line)

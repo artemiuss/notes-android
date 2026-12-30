@@ -1,16 +1,17 @@
 package io.github.artemiuss.notes.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.FlowRowScope
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -35,13 +36,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.IntrinsicMeasurable
-import androidx.compose.ui.layout.IntrinsicMeasureScope
-import androidx.compose.ui.layout.LayoutModifier
-import androidx.compose.ui.layout.Measurable
-import androidx.compose.ui.layout.MeasureResult
-import androidx.compose.ui.layout.MeasureScope
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -51,7 +49,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.artemiuss.notes.R
@@ -192,23 +189,35 @@ internal fun FindBar(tools: NoteTools) {
         snapshotFlow { find.query.text }.collect { if (find.queryChanged()) tools.showMatch() }
     }
     // A phone on its side has no room for a second row.
-    val wide = LocalConfiguration.current.screenWidthDp >= 600
-    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
-        FlowRow(Modifier.fillMaxWidth(), maxItemsInEachRow = if (wide) 2 else 1) {
+    val wide = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() } >= 600.dp
+    Surface(Modifier.leavingRoom(), color = MaterialTheme.colorScheme.surfaceContainer) {
+        val scrolling = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+        if (wide) Row(scrolling) {
             QueryRow(tools, Modifier.weight(1f), query)
             if (find.replacing) ReplacementRow(tools, Modifier.weight(1f), replacement)
+        } else Column(scrolling) {
+            QueryRow(tools, Modifier, query)
+            if (find.replacing) ReplacementRow(tools, Modifier, replacement)
         }
     }
 }
 
-/** The buttons move below the field if there is no room: on a small screen with a large font or with very many matches. */
+/** On a small screen with a large font and the keyboard, the rows would hide the note. There they scroll instead. */
+private fun Modifier.leavingRoom() = layout { measurable, constraints ->
+    val bar = measurable.measure(constraints.copy(minHeight = 0, maxHeight = constraints.maxHeight * 3 / 5))
+    layout(bar.width, bar.height) { bar.place(0, 0) }
+}
+
 @Composable
-private fun QueryRow(tools: NoteTools, modifier: Modifier, focus: FocusRequester) = FieldAndButtons(modifier) {
+private fun QueryRow(tools: NoteTools, modifier: Modifier, focus: FocusRequester) {
     val find = tools.find
-    FindField(find.query, R.string.find_in_note, find.replacing, Modifier.weight(1f).then(FitsInto(80.dp)).focusRequester(focus), ImeAction.Search) {
-        tools.findNext(1)
-    }
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    FieldAndButtons(
+        modifier,
+        field = {
+            FindField(find.query, R.string.find_in_note, find.replacing, focus, ImeAction.Search) { tools.findNext(1) }
+        },
+        smallest = 80.dp,
+    ) {
         if (find.query.text.isNotEmpty()) Text(
             stringResource(R.string.find_position, find.current + 1, find.matches.size),
             Modifier.padding(end = 4.dp).semantics { liveRegion = LiveRegionMode.Polite },
@@ -224,11 +233,14 @@ private fun QueryRow(tools: NoteTools, modifier: Modifier, focus: FocusRequester
 }
 
 @Composable
-private fun ReplacementRow(tools: NoteTools, modifier: Modifier, focus: FocusRequester) = FieldAndButtons(modifier) {
+private fun ReplacementRow(tools: NoteTools, modifier: Modifier, focus: FocusRequester) {
     val find = tools.find
-    // The key of the keyboard only closes it. It would be too easy to change a text that is behind the keyboard.
-    FindField(find.replacement, R.string.replace_with, true, Modifier.weight(1f).then(FitsInto(150.dp)).focusRequester(focus), ImeAction.Done)
-    Row {
+    FieldAndButtons(
+        modifier,
+        // The key of the keyboard only closes it. It would be too easy to change a text that is behind the keyboard.
+        field = { FindField(find.replacement, R.string.replace_with, true, focus, ImeAction.Done) },
+        smallest = 150.dp,
+    ) {
         val found = find.matches.isNotEmpty()
         TextButton(tools::replaceMatch, enabled = found) { Text(stringResource(R.string.replace), maxLines = 1) }
         val all = stringResource(R.string.replace_all)
@@ -238,16 +250,25 @@ private fun ReplacementRow(tools: NoteTools, modifier: Modifier, focus: FocusReq
     }
 }
 
+/**
+ * The buttons move below the field if less than [smallest] would be left for it: on a small screen with a large font or
+ * with very many matches. Not a FlowRow: with one in another, the app hung when the keyboard took most of the height.
+ */
 @Composable
-private fun FieldAndButtons(modifier: Modifier, content: @Composable FlowRowScope.() -> Unit) =
-    FlowRow(modifier, horizontalArrangement = Arrangement.End, itemVerticalAlignment = Alignment.CenterVertically, content = content)
-
-/** By itself, a text field asks for 280 dp, so that a FlowRow would put the buttons below it on every phone. */
-private data class FitsInto(val width: Dp) : LayoutModifier {
-    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult =
-        measurable.measure(constraints).run { layout(width, height) { place(0, 0) } }
-
-    override fun IntrinsicMeasureScope.minIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int): Int = width.roundToPx()
+private fun FieldAndButtons(modifier: Modifier, field: @Composable () -> Unit, smallest: Dp, buttons: @Composable RowScope.() -> Unit) = Layout(
+    listOf(field, { Row(verticalAlignment = Alignment.CenterVertically, content = buttons) }),
+    modifier,
+) { (fields, rows), constraints ->
+    val loose = constraints.copy(minWidth = 0, minHeight = 0)
+    val row = rows.single().measure(loose)
+    val beside = constraints.maxWidth - row.width >= smallest.roundToPx()
+    val width = if (beside) constraints.maxWidth - row.width else constraints.maxWidth
+    val input = fields.single().measure(loose.copy(minWidth = width, maxWidth = width))
+    val height = if (beside) maxOf(input.height, row.height) else input.height + row.height
+    layout(constraints.maxWidth, height) {
+        input.placeRelative(0, if (beside) (height - input.height) / 2 else 0)
+        row.placeRelative(constraints.maxWidth - row.width, if (beside) (height - row.height) / 2 else input.height)
+    }
 }
 
 /** With [labelled], the name of the field is also there when something is entered. */
@@ -256,14 +277,14 @@ private fun FindField(
     state: TextFieldState,
     name: Int,
     labelled: Boolean,
-    modifier: Modifier,
+    focus: FocusRequester,
     action: ImeAction,
     onAction: (() -> Unit)? = null,
 ) {
     val title = @Composable { Text(stringResource(name), maxLines = 1, overflow = TextOverflow.Ellipsis) }
     TextField(
         state,
-        modifier,
+        Modifier.focusRequester(focus),
         textStyle = MaterialTheme.typography.bodyLarge,
         label = if (labelled) { { title() } } else null,
         placeholder = if (labelled) null else title,

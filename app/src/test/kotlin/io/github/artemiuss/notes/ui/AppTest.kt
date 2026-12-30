@@ -134,11 +134,11 @@ abstract class AppTest {
     }
 
     /** What Android says when the soft keyboard opens or closes. Works only on Android 11 and newer. */
-    fun showKeyboard(visible: Boolean = true) {
+    fun showKeyboard(visible: Boolean = true, height: Int = 800) {
         scenario.onActivity {
             val type = WindowInsetsCompat.Type.ime()
             val insets = WindowInsetsCompat.Builder().setVisible(type, visible)
-                .setInsets(type, Insets.of(0, 0, 0, if (visible) 800 else 0)).build()
+                .setInsets(type, Insets.of(0, 0, 0, if (visible) height else 0)).build()
             ViewCompat.dispatchApplyWindowInsets(it.window.decorView, insets)
         }
         compose.waitForIdle()

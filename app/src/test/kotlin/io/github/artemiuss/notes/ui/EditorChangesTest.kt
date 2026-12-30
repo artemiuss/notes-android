@@ -263,7 +263,8 @@ class EditorChangesTest : AppTest() {
         tapIcon(R.string.undo)
         assertEquals(text, shown)
         println("2 MB, 100,000 matches, in ms: showing the text $again, replacing one $one, all $all, undo $undo")
-        assertTrue(maxOf(one, all, undo) < again * 10 + 5_000, "$again, $one, $all, $undo ms")
+        // The computer that runs this may be busy.
+        assertTrue(maxOf(one, all, undo) < again * 2 + 3_000, "$again, $one, $all, $undo ms")
     }
 
     @Test
@@ -288,6 +289,14 @@ class EditorChangesTest : AppTest() {
                 val bounds = button.getBoundsInRoot()
                 assertTrue(bounds.left >= 0.dp && bounds.right <= width.dp && bounds.bottom <= height.dp, look)
             }
+            // The keyboard of a phone takes about 40 % of the height, and a little more on its side.
+            showKeyboard(height = (height * (if (width > height) 0.5f else 0.4f) * resources.displayMetrics.density).toInt())
+            pause(500)
+            val (space, line) = field { it.scroller().height to it.lineHeight }
+            println("$look, with the keyboard: ${space / line} lines")
+            assertTrue(space >= line, "$look: $space")
+            val (start, top) = field { it.layout.getLineTop(it.layout.getLineForOffset(0)) + it.totalPaddingTop to it.scroller().scrollY }
+            assertTrue(start >= top && start + line <= top + space, "$look, the match")
             scenario.close()
         }
     }
@@ -331,6 +340,32 @@ class EditorChangesTest : AppTest() {
             compose.onNodeWithContentDescription(text(R.string.undo)).assertIsNotEnabled()
         }
         assertContentEquals(text.encodeToByteArray(), services.notes.open("n")!!.bytes)
+    }
+
+    @Test
+    fun `what a tool did is still there after a restart, and a sync goes on from it`() {
+        open("\uFEFF- [x] a\r\n- [ ] b\r\n- [x] c")
+        menu(R.string.boxes)
+        tap(R.string.boxes_move_done)
+        val moved = "\uFEFF- [ ] b\r\n- [x] a\r\n- [x] c"
+        saves(moved)
+        scenario.close()
+        start()
+        tap("Note.md")
+        assertEquals("- [ ] b\n- [x] a\n- [x] c", shown)
+        menu(R.string.boxes)
+        tap(R.string.boxes_delete_done)
+        saves("\uFEFF- [ ] b")
+        waitFor(text(R.string.message_boxes_deleted, "2"))
+        download("\uFEFF- [ ] b\r\n- [x] d")
+        waitUntil { shown == "- [ ] b\n- [x] d" }
+        // There is nothing to undo any more: it would bring back a text from before the sync.
+        waitUntil { !isShown(text(R.string.message_boxes_deleted, "2")) }
+        compose.onNodeWithContentDescription(text(R.string.undo)).assertIsNotEnabled()
+        menu(R.string.boxes)
+        tap(R.string.boxes_uncheck)
+        saves("\uFEFF- [ ] b\r\n- [ ] d")
+        assertEquals(listOf("\uFEFF- [ ] b"), services.notes.saved().map { services.notes.bytes(it.text).decodeToString() })
     }
 
     @Test

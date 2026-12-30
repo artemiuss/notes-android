@@ -128,6 +128,9 @@ class EditorScreenshotTest(private val language: String, private val dark: Boole
             replacing()
             compose.onNode(hasSetTextAction() and hasText(text(R.string.replace_with))).performTextReplacement("oat milk")
             shoot("tools-replace-$width")
+            showKeyboard(height = (height * (if (width > height) 0.5f else 0.4f) * resources.displayMetrics.density).toInt())
+            pause(500)
+            shoot("tools-replace-$width-keyboard")
             scenario.close()
         }
     }

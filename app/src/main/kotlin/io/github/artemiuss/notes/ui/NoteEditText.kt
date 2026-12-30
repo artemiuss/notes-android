@@ -355,7 +355,7 @@ internal class NoteEditText(
 
     /** Returns how to take the change back. */
     fun rewrite(change: Rewrite): TakeBack {
-        val before = Place(field.selectionStart, field.selectionEnd, session.top)
+        val before = Place(maxOf(field.selectionStart, 0), maxOf(field.selectionEnd, 0), session.top)
         val (start, end) = change.move(before.start) to change.move(before.end)
         // Lines that only got another order. The selected ones may not be together any more, and then something else would
         // be selected. The screen stays at its place and does not follow a line.
