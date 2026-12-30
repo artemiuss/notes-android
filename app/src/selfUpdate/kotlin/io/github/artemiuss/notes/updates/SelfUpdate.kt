@@ -11,7 +11,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -190,13 +189,16 @@ class SelfUpdate(
         val release = (state.value as? State.Ready)?.release ?: return
         mutableState.value = State.Installing(release)
         run {
-            val new = try {
-                withContext(io) { phone.stage(file, checkNotNull(release.apk)) }
-            } catch (e: UpdateException) {
-                return@run fail(e.problem)
-            } finally {
-                withContext(NonCancellable + io) { file.delete() }
+            val (new, problem) = withContext(io) {
+                try {
+                    phone.stage(file, checkNotNull(release.apk)) to null
+                } catch (e: UpdateException) {
+                    null to e.problem
+                } finally {
+                    file.delete()
+                }
             }
+            if (new == null) return@run fail(checkNotNull(problem))
             session = new
             // Right before the end of the process, not earlier.
             if (!saveTexts()) return@run fail(Problem.NOT_SAVED)

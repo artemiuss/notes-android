@@ -7,6 +7,7 @@ import io.github.artemiuss.notes.drive.AccessTokens
 import io.github.artemiuss.notes.drive.GoogleDrive
 import io.github.artemiuss.notes.ui.MemoryPreferences
 import java.io.IOException
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.TimeUnit
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -18,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
@@ -196,7 +198,11 @@ class RealUpdatesTest : RealAppTest() {
         else assertEquals(if (SELF_UPDATE) UpdateSource.GITHUB else UpdateSource.STORE, app.updates.source)
         assertEquals(app.updates.source == UpdateSource.GITHUB, app.installer != null)
         close(start())
-        assertNull(runBlocking { app.updates.notice.first() })
+        // Not with runBlocking: the store may be waiting for the main thread, on which this test runs.
+        val notices = ConcurrentLinkedQueue<String>()
+        app.appScope.launch { notices += "${app.updates.notice.first()}" }
+        waitUntil { notices.isNotEmpty() }
+        assertEquals(listOf("null"), notices.toList())
         assertFalse(app.filesDir.resolve("datastore/updates.preferences_pb").exists())
     }
 }

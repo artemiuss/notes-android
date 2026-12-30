@@ -142,7 +142,8 @@ class UpdateDialogTest : UpdateDialogBase() {
         waitUntil { update.state.value is SelfUpdate.State.Ready }
         pause(1_000)
         assertEquals(emptyList(), phone.staged)
-        lock.answered(true)
+        waitUntil { screenLock.questions.isNotEmpty() }   // an answer without a question does not count
+        scenario.onActivity { lock.answered(true) }
         waitUntil { phone.committed == listOf(1) }
     }
 
