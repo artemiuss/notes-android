@@ -144,6 +144,7 @@ class UpdateDialogTest : UpdateDialogBase() {
         assertEquals(emptyList(), phone.staged)
         waitUntil { screenLock.questions.isNotEmpty() }   // an answer without a question does not count
         scenario.onActivity { lock.answered(true) }
+        waitFor(text(R.string.update_installing))   // only this passes the unlocking on to Compose, waitUntil does not
         waitUntil { phone.committed == listOf(1) }
     }
 

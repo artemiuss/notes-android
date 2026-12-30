@@ -1,5 +1,6 @@
 package io.github.artemiuss.notes.updates
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -156,6 +157,7 @@ class SelfUpdate(
         run { download(release) }
     }
 
+    @SuppressLint("UsableSpace")   // an ordinary write of a few megabytes does not clear the caches of other apps
     private suspend fun download(release: Release) {
         val apk = checkNotNull(release.apk)
         mutableState.value = State.Downloading(release, 0)
