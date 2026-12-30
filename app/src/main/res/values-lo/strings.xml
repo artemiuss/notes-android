@@ -130,7 +130,7 @@
     <string name="event_created">ສ້າງໃນ Drive ແລ້ວ</string>
     <string name="event_trashed">ຍ້າຍໄປຖັງຂີ້ເຫຍື້ອໃນ Drive ແລ້ວ</string>
     <string name="event_removed">ຍ້າຍໄປຖັງຂີ້ເຫຍື້ອໃນໂທລະສັບນີ້ແລ້ວ</string>
-    <string name="event_deletion_cancelled">ຍົກເລີກການລຶບແລ້ວ, ໂນ້ດຖືກປ່ຽນແປງໃນ Drive</string>
+    <string name="event_deletion_cancelled">ໂນ້ດບໍ່ໄດ້ຖືກລຶບ, ເພາະຖືກປ່ຽນແປງໃນ Drive</string>
     <string name="event_conflict">ຂໍ້ຂັດແຍ່ງ, ເກັບໄວ້ທັງສອງເວີຊັນ</string>
     <string name="event_recovered">ກູ້ຄືນຂໍ້ຄວາມທີ່ຖືກຂຽນທັບແລ້ວ</string>
     <string name="event_renamed">ປ່ຽນຊື່ໃນ Drive ແລ້ວ</string>
@@ -300,8 +300,8 @@
     <string name="compare_not_utf8">ບໍ່ແມ່ນ UTF-8, ຕົວອັກສອນບາງຕົວອາດບໍ່ຖືກຕ້ອງ</string>
     <string name="compare_unsaved">ຍັງບໍ່ໄດ້ບັນທຶກ. ຈົນກວ່າຈະບັນທຶກແລ້ວ, ຕ້ອງເກັບທັງສອງເວີຊັນໄວ້.</string>
     <string name="compare_with_current">ປຽບທຽບກັບຂໍ້ຄວາມປັດຈຸບັນ</string>
-    <string name="compare_removed_lines">ແຖວທີ່ຖືກເອົາອອກມາຈາກເວີຊັນນີ້:</string>
-    <string name="compare_added_lines">ແຖວທີ່ຖືກເພີ່ມມາຈາກເວີຊັນນີ້:</string>
+    <string name="compare_removed_lines">ແຖວທີ່ຖືກເອົາອອກແມ່ນຂອງເວີຊັນນີ້:</string>
+    <string name="compare_added_lines">ແຖວທີ່ຖືກເພີ່ມແມ່ນຂອງເວີຊັນນີ້:</string>
     <string name="compare_removed_line">ເອົາອອກແລ້ວ: %1$s</string>
     <string name="compare_added_line">ເພີ່ມແລ້ວ: %1$s</string>
     <string name="compare_empty_line">ແຖວຫວ່າງ</string>
