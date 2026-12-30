@@ -99,7 +99,7 @@
     <string name="auto_capitals">Begin sinne met ’n hoofletter</string>
     <string name="suggestions">Stel woorde voor en korrigeer hulle</string>
     <string name="line_spacing">Reëlspasiëring</string>
-    <string name="line_spacing_tight">Nou</string>
+    <string name="line_spacing_tight">Smal</string>
     <string name="line_spacing_normal">Normaal</string>
     <string name="line_spacing_wide">Wyd</string>
 
@@ -182,7 +182,7 @@
 
     <!-- Connecting and changing the folder -->
     <string name="sign_in_explanation">Die app hou jou notas as gewone .md- en .txt-lêers in ’n Google Drive-vouer wat jy kies.</string>
-    <string name="sign_in_privacy">Google sal toegang tot Google Drive vra. Notas word net tussen hierdie foon en Google Drive oorgedra.</string>
+    <string name="sign_in_privacy">Google sal toestemming vra vir toegang tot Google Drive. Notas word net tussen hierdie foon en Google Drive oorgedra.</string>
     <string name="sign_in_google">Meld aan met Google</string>
     <string name="sign_in_refused">Toegang is nie verleen nie. Daarsonder kan sinkronisering nie werk nie.</string>
     <string name="drive_unreachable">Google Drive kon nie bereik word nie. Gaan die verbinding na.</string>
