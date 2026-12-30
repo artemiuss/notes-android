@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Anteckningar</string>
+    <string name="back">Tillbaka</string>
+    <string name="cancel">Avbryt</string>
+    <string name="clear">Rensa</string>
+    <string name="connect">Anslut Google Drive</string>
+    <string name="connect_short">Anslut</string>
+    <string name="choose_folder">Välj en mapp</string>
+    <string name="decide">Välj</string>
+    <string name="delete">Ta bort</string>
+    <string name="got_it">OK</string>
+    <string name="more_options">Fler alternativ</string>
+    <string name="name">Namn</string>
+    <string name="open">Öppna</string>
+    <string name="previous_versions">Tidigare versioner</string>
+    <string name="rename">Byt namn</string>
+    <string name="restore">Återställ</string>
+    <string name="sort_selected">Valt</string>
+    <string name="sign_in">Logga in</string>
+    <string name="sign_out">Logga ut</string>
+    <string name="sync">Synkronisering</string>
+    <string name="syncing">Synkroniserar…</string>
+    <string name="trash">Papperskorg</string>
+    <string name="try_again">Försök igen</string>
+    <string name="undo">Ångra</string>
+    <string name="yesterday">Igår</string>
+    <string name="last_sync">Synkronisering: %1$s</string>
+    <string name="note_text">Anteckningens text</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Flyttades till papperskorgen</string>
+    <string name="message_connect_first">Anslut Google Drive för att synkronisera anteckningarna</string>
+    <string name="message_failed">Det gick inte. Inget har ändrats.</string>
+    <string name="message_folder">Ansluten mapp: ”%1$s”</string>
+    <string name="message_restored">Återställdes som ”%1$s”</string>
+    <string name="message_signed_out">Du är utloggad</string>
+    <string name="message_settings_lost">Inställningarna var skadade och har återgått till standard. Fästa anteckningar är inte längre fästa, men själva anteckningarna påverkas inte.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflikt: versionen i Drive</string>
+    <string name="state_conflict_phone">Konflikt: telefonens version</string>
+    <string name="state_damaged">Skadad på den här telefonen</string>
+    <string name="state_not_in_drive">Finns inte i Drive</string>
+    <string name="state_only_on_phone">Bara på den här telefonen</string>
+    <string name="state_recovered">Räddad text</string>
+    <string name="state_removal_approved">Tas bort vid nästa synkronisering</string>
+    <string name="state_removal_asked">Borttagen i Drive?</string>
+    <string name="state_synced">Synkroniserad</string>
+    <string name="state_waiting">Väntar på uppladdning</string>
+
+    <!-- Note list -->
+    <string name="notes">Anteckningar</string>
+    <string name="new_note">Ny anteckning</string>
+    <string name="new_note_name">Ny anteckning.md</string>
+    <string name="no_notes">Inga anteckningar än. Tryck på + för att skriva den första.</string>
+    <string name="date">Datum</string>
+    <string name="sorted">Sortering: %1$s</string>
+    <string name="sort_newest">Nyast först</string>
+    <string name="sort_oldest">Äldst först</string>
+    <string name="sort_a_z">Namn, A till Ö</string>
+    <string name="sort_z_a">Namn, Ö till A</string>
+    <string name="search">Sök</string>
+    <string name="search_hint">Sök i namn och texter</string>
+    <string name="close_search">Stäng sökningen</string>
+    <string name="nothing_found">Inga träffar för ”%1$s”</string>
+    <string name="banner_unsaved">Texten i ”%1$s” kunde inte sparas. Stäng inte appen, den fortsätter att försöka.</string>
+    <string name="banner_sign_in">Synkroniseringen har stannat: Google vill att du loggar in igen. Dina anteckningar är säkra på den här telefonen.</string>
+    <string name="banner_not_connected">Dina anteckningar finns bara på den här telefonen. Anslut Google Drive för att synkronisera dem.</string>
+    <string name="banner_no_folder">Välj mappen med dina anteckningar i Google Drive.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Inte sparat</string>
+    <string name="editor_saving">Sparar…</string>
+    <string name="editor_waiting">Sparat på telefonen, väntar på uppladdning</string>
+    <string name="save_failed">Texten kunde inte sparas på telefonen. Det kanske inte finns något ledigt utrymme. Texten är kvar här och appen fortsätter att försöka. Stäng inte appen.</string>
+    <string name="notice_conflict_copy">Den här anteckningen ändrades i Drive medan du skrev. Din text finns nu i den här separata kopian. Originalanteckningen har versionen från Drive.</string>
+    <string name="notice_new_note">Originalanteckningen togs bort medan du skrev. Din text sparades som den nya anteckningen ”%1$s”.</string>
+    <string name="notice_removed">Den här anteckningen har tagits bort och ligger i papperskorgen. Om du ändrar texten blir den en ny anteckning.</string>
+    <string name="mark_conflict_phone">Anteckningen ändrades både på den här telefonen och i Drive. Den här kopian har versionen från telefonen och originalanteckningen har versionen från Drive. Båda finns kvar.</string>
+    <string name="mark_conflict_drive">Anteckningen ändrades både på den här telefonen och i Drive. Det här är versionen från Drive. Versionen från telefonen finns i en separat kopia. Båda finns kvar.</string>
+    <string name="mark_recovered">Den här texten skrevs på en annan enhet och skrevs över av en uppladdning. Appen sparade den som en separat anteckning.</string>
+    <string name="mark_recovered_several">En uppladdning kan ha skrivit över texter från en annan enhet. De finns bland anteckningens tidigare versioner i 30 dagar.</string>
+    <string name="mark_removal_asked">Många anteckningar har försvunnit från mappen i Drive på en gång, och det här är en av dem.</string>
+    <string name="read_only_not_utf8">Den här filen är inte i UTF-8 och kan därför bara läsas här. Vissa tecken kan vara fel. En kopia i UTF-8 går att redigera, och filen förblir som den är.</string>
+    <string name="read_only_too_large">Den här filen är större än 2 MB och kan därför bara läsas här.</string>
+    <string name="damaged_explanation">Texten i den här anteckningen är skadad på den här telefonen. Om anteckningen finns i Drive laddar nästa synkronisering ned den igen. Titta även bland de tidigare versionerna.</string>
+    <string name="note_missing">Den här anteckningen finns inte längre. Titta i papperskorgen.</string>
+    <string name="redo">Gör om</string>
+    <string name="find_in_note">Sök i anteckningen</string>
+    <string name="find_position">%1$d av %2$d</string>
+    <string name="find_previous">Föregående träff</string>
+    <string name="find_next">Nästa träff</string>
+    <string name="line_numbers">Radnummer</string>
+    <string name="current_line">Markera aktuell rad</string>
+    <string name="highlight">Markera Markdown</string>
+    <string name="auto_indent">Dra in nya rader som raden före</string>
+    <string name="auto_capitals">Börja meningar med stor bokstav</string>
+    <string name="suggestions">Föreslå och rätta ord</string>
+    <string name="line_spacing">Radavstånd</string>
+    <string name="line_spacing_tight">Litet</string>
+    <string name="line_spacing_normal">Normalt</string>
+    <string name="line_spacing_wide">Stort</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Synkronisera nu</string>
+    <string name="never_synced">Inte synkroniserat än</string>
+    <string name="last_success">Senaste lyckade synkronisering: %1$s</string>
+    <string name="needs_attention">Behöver åtgärdas</string>
+    <string name="activity">Aktivitet</string>
+    <string name="no_activity">Inget har hänt än.</string>
+    <string name="result_finished">Slutfördes utan problem</string>
+    <string name="result_no_folder">Ingen mapp i Google Drive är ansluten. Anteckningarna finns bara på den här telefonen.</string>
+    <string name="result_already_running">En annan synkronisering pågick fortfarande.</string>
+    <string name="result_cancelled">Synkroniseringen avbröts. Nästa synkronisering fortsätter.</string>
+    <string name="result_folder_unavailable">Mappen är inte tillgänglig i Drive eller ligger i papperskorgen där. Inga anteckningar har ändrats på grund av detta.</string>
+    <string name="result_sign_in_needed">Google vill att du loggar in igen. Till dess stannar ändringarna på telefonen.</string>
+    <string name="result_drive_error">Google Drive kunde inte nås eller avvisade begäran. Ändringarna stannar på telefonen och skickas senare.</string>
+    <string name="database_unreadable">Anteckningarna på den här telefonen kan inte läsas. Appen har inte ändrat eller tagit bort något. Stäng appen och öppna den igen. Om du har installerat en äldre version installerar du den nyare igen.</string>
+    <string name="result_storage_error">Telefonen kunde inte lagra anteckningarna. Kontrollera det lediga utrymmet.</string>
+    <string name="not_in_drive_explanation">Filen togs bort permanent eller så förlorade appen åtkomsten till den. Anteckningen finns fortfarande på den här telefonen.</string>
+    <string name="delete_from_phone">Ta bort från telefonen</string>
+    <string name="upload_again">Ladda upp till Drive igen</string>
+    <string name="removals_explanation">De finns fortfarande på den här telefonen. Togs de bort med avsikt?</string>
+    <string name="remove_from_phone">Ja, flytta till papperskorgen</string>
+    <string name="keep_and_upload">Nej, ladda upp igen</string>
+    <string name="event_uploaded">Uppladdad</string>
+    <string name="event_downloaded">Nedladdad</string>
+    <string name="event_created">Skapad i Drive</string>
+    <string name="event_trashed">Flyttad till papperskorgen i Drive</string>
+    <string name="event_removed">Flyttad till papperskorgen på den här telefonen</string>
+    <string name="event_deletion_cancelled">Borttagningen avbröts, anteckningen ändrades i Drive</string>
+    <string name="event_conflict">Konflikt, båda versionerna finns kvar</string>
+    <string name="event_recovered">Överskriven text räddad</string>
+    <string name="event_renamed">Namnet ändrat i Drive</string>
+    <string name="event_name_replaced">Namnet ändrat på båda ställena, namnet från Drive behölls</string>
+    <string name="event_previous_name">Namn på telefonen: %1$s</string>
+    <string name="event_not_in_drive">Hittades inte i Drive</string>
+    <string name="event_history_unavailable">Det gick inte att kontrollera om en annan ändring skrevs över</string>
+    <string name="event_failed">Inte synkroniserad</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Anteckningar ligger kvar i den här papperskorgen i 30 dagar.</string>
+    <string name="trash_empty">Papperskorgen är tom. Borttagna anteckningar ligger kvar här i 30 dagar.</string>
+    <string name="versions_hint">Texter som synkroniseringen har ersatt och ändringar som du inte har sparat ligger kvar här i 30 dagar. ”Återställ” skapar en ny anteckning.</string>
+    <string name="versions_empty">Inga tidigare versioner. Texter som synkroniseringen ersätter och ändringar som du inte sparar ligger kvar här i 30 dagar.</string>
+    <string name="reason_deleted_on_phone">Borttagen på den här telefonen</string>
+    <string name="reason_removed_in_drive">Borttagen eller flyttad i Drive</string>
+    <string name="reason_folder_changed">Mappen i Drive eller kontot byttes</string>
+    <string name="reason_previous_version">Ersatt av versionen från Drive</string>
+    <string name="reason_overwritten">Överskriven i Drive av en uppladdning</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Visa texten</string>
+    <string name="saved_damaged">Den här texten är skadad på telefonen och kan inte visas.</string>
+    <string name="saved_missing">Den här posten finns inte längre i papperskorgen.</string>
+
+    <!-- Settings -->
+    <string name="settings">Inställningar</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Utan den stannar anteckningarna bara på den här telefonen</string>
+    <string name="account">Konto</string>
+    <string name="folder">Mapp</string>
+    <string name="no_folder">Inte vald än</string>
+    <string name="sign_out_explanation">Appen visar först vad som händer med anteckningarna</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Som systemet</string>
+    <string name="theme_light">Ljust</string>
+    <string name="theme_dark">Mörkt</string>
+    <string name="typeface_monospace">Systemets med fast bredd</string>
+    <string name="typeface_sans">Utan seriffer</string>
+    <string name="wrap_lines">Radbryt långa rader</string>
+    <string name="font_size">Teckenstorlek</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Vattna blommorna</string>
+    <string name="lists">Listor</string>
+    <string name="density_comfortable">Luftigt</string>
+    <string name="density_compact">Kompakt, fler anteckningar på skärmen</string>
+    <string name="show_previews">Visa början av texten</string>
+    <string name="about">Om appen</string>
+    <string name="licenses">Licenser</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Appen sparar dina anteckningar som vanliga .md- och .txt-filer i en mapp i Google Drive som du själv väljer.</string>
+    <string name="sign_in_privacy">Google kommer att be om åtkomst till Google Drive. Anteckningarna skickas bara mellan den här telefonen och Google Drive.</string>
+    <string name="sign_in_google">Logga in med Google</string>
+    <string name="sign_in_refused">Åtkomst gavs inte. Utan den kan synkroniseringen inte fungera.</string>
+    <string name="drive_unreachable">Google Drive kunde inte nås. Kontrollera anslutningen.</string>
+    <string name="my_drive">Min enhet</string>
+    <string name="folder_explanation">Öppna mappen med dina anteckningar. Mappens .md- och .txt-filer synkroniseras, men inte undermapparna.</string>
+    <string name="no_subfolders">Inga undermappar här</string>
+    <string name="use_this_folder">Använd den här mappen</string>
+    <string name="connect_folder">Anslut mappen</string>
+    <string name="change_folder">Byt mapp</string>
+    <string name="new_folder">Ny mapp: %1$s</string>
+    <string name="old_folder">Nuvarande mapp: %1$s</string>
+    <string name="checking_notes">Kontrollerar vilka anteckningar som är säkra i Drive…</string>
+    <string name="changing_folder">Kontrollerar oavslutade uppladdningar och ändrar anslutningen…</string>
+    <string name="no_notes_affected">Det finns inga anteckningar på den här telefonen, så inget ändras här.</string>
+    <string name="confirmed_explanation">De flyttas från den här telefonen till appens papperskorg, där de ligger kvar i 30 dagar. Filerna i Drive ändras inte.</string>
+    <string name="others_explanation">Deras text finns inte i Drive, eller så gick det inte att kontrollera. Den enda kopian kan finnas på den här telefonen.</string>
+    <string name="others_keep">Behåll dem och ladda upp dem till den nya mappen</string>
+    <string name="others_keep_sign_out">Behåll dem på den här telefonen</string>
+    <string name="others_trash">Flytta dem till appens papperskorg i 30 dagar</string>
+    <string name="change_unsaved">Texten i en öppen anteckning kunde inte sparas. Gå tillbaka till den först.</string>
+    <string name="change_unreachable">Google Drive kunde inte nås för att kontrollera en oavslutad uppladdning. Inget har ändrats. Försök igen när du har anslutning.</string>
+    <string name="change_sign_in_title">Logga in på det gamla kontot först</string>
+    <string name="change_sign_in">En uppladdning avbröts. Appen måste kontrollera i Drive om den skrev över en ändring från en annan enhet. Inget har ändrats än.</string>
+    <string name="skip_check_explanation">Om du inte längre kan logga in på det kontot kan du fortsätta utan kontrollen. Dina anteckningar på den här telefonen påverkas inte, men om en ändring från en annan enhet skrevs över kan appen inte rädda den.</string>
+    <string name="skip_check">Fortsätt utan kontrollen</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Synkronisering, %1$d anteckning behöver åtgärdas</item>
+        <item quantity="other">Synkronisering, %1$d anteckningar behöver åtgärdas</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d anteckning har försvunnit från mappen i Drive. Togs den bort med avsikt?</item>
+        <item quantity="other">%1$d anteckningar har försvunnit från mappen i Drive. Togs de bort med avsikt?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d anteckning har försvunnit från mappen i Drive</item>
+        <item quantity="other">%1$d anteckningar har försvunnit från mappen i Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d anteckning kunde inte synkroniseras. Nästa synkronisering försöker igen.</item>
+        <item quantity="other">%1$d anteckningar kunde inte synkroniseras. Nästa synkronisering försöker igen.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d dag kvar</item>
+        <item quantity="other">%1$d dagar kvar</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d anteckning från den här telefonen laddas upp till den här mappen. Anteckningarna i mappen laddas ned. Inget tas bort.</item>
+        <item quantity="other">%1$d anteckningar från den här telefonen laddas upp till den här mappen. Anteckningarna i mappen laddas ned. Inget tas bort.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d anteckning är säker i Drive</item>
+        <item quantity="other">%1$d anteckningar är säkra i Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d anteckning finns kanske bara på den här telefonen</item>
+        <item quantity="other">%1$d anteckningar finns kanske bara på den här telefonen</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Fäst högst upp</string>
+    <string name="unpin">Lossa</string>
+    <string name="pinned">Fäst</string>
+    <string name="share">Dela</string>
+    <string name="share_empty">Det finns ingen text att dela</string>
+    <string name="share_too_long">Den här anteckningen är för lång för att Android ska kunna skicka den till en annan app</string>
+    <string name="received_empty">Inget sparades: det fanns ingen text</string>
+    <string name="received_not_saved">Den delade texten kunde inte sparas. Det kanske inte finns något ledigt utrymme. Stäng inte appen, den fortsätter att försöka.</string>
+    <string name="behaviour">App</string>
+    <string name="app_lock">Applås</string>
+    <string name="app_lock_explanation">Kräver telefonens fingeravtryck, ansikte eller pinkod när du öppnar appen. Det döljer anteckningarna för någon som håller i din upplåsta telefon. De krypteras inte.</string>
+    <string name="open_last">Öppna den senaste anteckningen</string>
+    <string name="open_last_explanation">Börja med anteckningen som var öppen när du lämnade appen</string>
+    <string name="language">Språk</string>
+    <string name="language_explanation">Öppnar telefonens inställningar för den här appen</string>
+    <string name="version">Version %1$s</string>
+    <string name="source_code">Källkod</string>
+    <string name="locked">Dina anteckningar är låsta</string>
+    <string name="unlock">Lås upp</string>
+    <string name="unlock_title">Lås upp dina anteckningar</string>
+    <string name="lock_on_title">Aktivera applåset</string>
+    <string name="lock_off_title">Inaktivera applåset</string>
+    <string name="message_no_screen_lock">Ange först en pinkod, ett mönster eller ett lösenord i telefonens inställningar. Applåset använder det.</string>
+    <string name="message_lock_off">Applåset är nu avstängt eftersom telefonen inte längre har något skärmlås</string>
+    <string name="symbol_row">Rad med symboler ovanför tangentbordet</string>
+    <string name="symbol_task">Kryssruta</string>
+    <string name="symbol_list">Listpunkt</string>
+    <string name="symbol_heading">Rubrik</string>
+    <string name="symbol_outdent">Minska indraget</string>
+    <string name="symbol_indent">Öka indraget</string>
+    <string name="symbol_bold">Fetstil</string>
+    <string name="symbol_italic">Kursiv</string>
+    <string name="symbol_code">Kod</string>
+    <string name="symbol_quote">Citat</string>
+    <string name="symbol_link">Länk</string>
+    <string name="symbol_strike">Genomstruken</string>
+    <string name="full_screen">Helskärm</string>
+    <string name="leave_full_screen">Lämna helskärm</string>
+    <string name="copy_as_utf8">Skapa en redigerbar kopia</string>
+    <string name="widget_description">Skapar en ny anteckning</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Jämför</string>
+    <string name="compare_with_other">Jämför med den andra versionen</string>
+    <string name="compare_from_drive">Från Drive</string>
+    <string name="compare_from_phone">Från den här telefonen</string>
+    <string name="compare_from_device">Från ”%1$s”</string>
+    <string name="compare_original">Originalanteckning</string>
+    <string name="compare_copy">Konfliktkopia</string>
+    <string name="compare_previous">Tidigare version</string>
+    <string name="compare_current">Nuvarande text</string>
+    <string name="compare_choose">”%1$s” har flera andra versioner. Vilken vill du jämföra den med?</string>
+    <string name="compare_nothing">Det finns inte längre någon annan version av den här anteckningen. Den kan ha bytt namn, flyttats eller tagits bort.</string>
+    <string name="compare_gone">”%1$s” finns inte längre. Titta i papperskorgen.</string>
+    <string name="compare_damaged">Texten i ”%1$s” är skadad på den här telefonen och kan därför inte jämföras.</string>
+    <string name="compare_open">Öppna ”%1$s”</string>
+    <string name="compare_same">Texterna är likadana.</string>
+    <string name="compare_same_line_breaks">Texterna är likadana. Filerna skiljer sig bara i hur radbrytningar lagras: som i Windows eller som i andra system.</string>
+    <string name="compare_same_mark">Texterna är likadana. Filerna skiljer sig bara i hur radbrytningar lagras eller genom ett osynligt tecken i början.</string>
+    <string name="compare_same_unreadable">Det som kan visas är likadant, men filerna är det inte. Minst en av dem är inte i UTF-8.</string>
+    <string name="compare_rough">Texterna är mycket olika, så vissa rader som finns i båda kan visas som ändrade.</string>
+    <string name="compare_not_utf8">Inte UTF-8, vissa tecken kan vara fel</string>
+    <string name="compare_unsaved">Inte sparat än. Tills det är sparat måste båda versionerna finnas kvar.</string>
+    <string name="compare_with_current">Jämför med den nuvarande texten</string>
+    <string name="compare_removed_lines">De borttagna raderna är från den här versionen:</string>
+    <string name="compare_added_lines">De tillagda raderna är från den här versionen:</string>
+    <string name="compare_removed_line">Borttaget: %1$s</string>
+    <string name="compare_added_line">Tillagt: %1$s</string>
+    <string name="compare_empty_line">tom rad</string>
+    <string name="compare_unfold">Visa de här raderna</string>
+    <string name="compare_keep">Behåll den här versionen</string>
+    <string name="compare_keep_title">Behålla bara en version?</string>
+    <string name="compare_keep_text">”%1$s” flyttas till papperskorgen, där du kan återställa den i 30 dagar.\n\n”%2$s” förblir som den är.</string>
+    <string name="compare_move_to_trash">Flytta till papperskorgen</string>
+    <string name="compare_changed">En av anteckningarna ändrades precis, så inget flyttades. Titta på jämförelsen igen.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d rad finns bara i den här versionen</item>
+        <item quantity="other">%1$d rader finns bara i den här versionen</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d oförändrad rad</item>
+        <item quantity="other">%1$d oförändrade rader</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Läs</string>
+    <string name="edit_note">Redigera</string>
+    <string name="typeface_serif">Med seriffer</string>
+    <string name="font">Teckensnitt</string>
+    <string name="list_font">Teckensnitt i anteckningslistan</string>
+    <string name="show_sizes">Visa filstorlek</string>
+    <string name="open_links">Länkar: stryk under och öppna med ett tryck</string>
+    <string name="licenses_explanation">Teckensnitten och biblioteken för formaterad text</string>
+    <string name="save">Spara</string>
+    <string name="do_not_save">Spara inte</string>
+    <string name="save_question">Vill du spara ändringarna?</string>
+    <string name="save_question_text">Om du inte sparar får anteckningen tillbaka sin tidigare text. Det du har skrivit finns kvar under ”Tidigare versioner” i 30 dagar.</string>
+    <string name="save_question_new">Om du inte sparar flyttas den nya anteckningen till papperskorgen, där den ligger kvar i 30 dagar.</string>
+    <string name="message_discarded">Ändringarna sparades inte</string>
+    <string name="reason_discarded">Inte sparat när anteckningen stängdes</string>
+    <string name="confirm_changes">Fråga innan en ändrad anteckning stängs</string>
+    <string name="confirm_changes_explanation">Inte efter ett tryck på ”Spara”. Texten sparas också av sig själv medan du skriver, så inget går förlorat om appen avslutas.</string>
+    <string name="separators">Linjer mellan anteckningar</string>
+    <string name="sign_in_other_account">Det här är inte kontot som mappen med dina anteckningar tillhör. Välj det kontot eller logga först ut i inställningarna.</string>
+    <string name="sign_in_not_available">Google tillåter inte inloggning på den här telefonen eller för den här versionen av appen. Google Play-tjänsterna krävs. Dina anteckningar finns kvar på telefonen.</string>
+    <string name="message_setting_failed">Inställningen kunde inte lagras. Är telefonens lagringsutrymme fullt?</string>
+</resources>
