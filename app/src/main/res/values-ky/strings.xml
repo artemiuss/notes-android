@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Эскертмелер</string>
+    <string name="back">Артка</string>
+    <string name="cancel">Жокко чыгаруу</string>
+    <string name="clear">Тазалоо</string>
+    <string name="connect">Google Drive’ды туташтыруу</string>
+    <string name="connect_short">Туташтыруу</string>
+    <string name="choose_folder">Папка тандоо</string>
+    <string name="decide">Чечүү</string>
+    <string name="delete">Өчүрүү</string>
+    <string name="got_it">Түшүндүм</string>
+    <string name="more_options">Дагы параметрлер</string>
+    <string name="name">Аталышы</string>
+    <string name="open">Ачуу</string>
+    <string name="previous_versions">Мурунку версиялар</string>
+    <string name="rename">Атын өзгөртүү</string>
+    <string name="restore">Калыбына келтирүү</string>
+    <string name="sort_selected">Тандалды</string>
+    <string name="sign_in">Кирүү</string>
+    <string name="sign_out">Аккаунттан чыгуу</string>
+    <string name="sync">Шайкештирүү</string>
+    <string name="syncing">Шайкештирилүүдө…</string>
+    <string name="trash">Таштанды</string>
+    <string name="try_again">Кайталап көрүү</string>
+    <string name="undo">Кайтаруу</string>
+    <string name="yesterday">Кечээ</string>
+    <string name="last_sync">Шайкештирилди: %1$s</string>
+    <string name="note_text">Эскертменин тексти</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Таштандыга жылдырылды</string>
+    <string name="message_connect_first">Эскертмелерди шайкештирүү үчүн Google Drive’ды туташтырыңыз</string>
+    <string name="message_failed">Аткарылган жок. Эч нерсе өзгөргөн жок.</string>
+    <string name="message_folder">“%1$s” папкасы туташтырылды</string>
+    <string name="message_restored">“%1$s” деген ат менен калыбына келтирилди</string>
+    <string name="message_signed_out">Аккаунттан чыктыңыз</string>
+    <string name="message_settings_lost">Параметрлер бузулуп калгандыктан, демейки маанилерге кайтарылды. Эскертмелер мындан ары кадалган эмес, бирок алардын мазмуну өзгөргөн жок.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Карама-каршылык: Drive’дагы версия</string>
+    <string name="state_conflict_phone">Карама-каршылык: телефондогу версия</string>
+    <string name="state_damaged">Бул телефондо бузулган</string>
+    <string name="state_not_in_drive">Drive’да жок</string>
+    <string name="state_only_on_phone">Ушул телефондо гана</string>
+    <string name="state_recovered">Калыбына келтирилген текст</string>
+    <string name="state_removal_approved">Кийинки шайкештирүүдө алынып салынат</string>
+    <string name="state_removal_asked">Drive’дан алынып салындыбы?</string>
+    <string name="state_synced">Шайкештирилген</string>
+    <string name="state_waiting">Drive’га жүктөлүшү күтүлүүдө</string>
+
+    <!-- Note list -->
+    <string name="notes">Эскертмелер</string>
+    <string name="new_note">Жаңы эскертме</string>
+    <string name="new_note_name">Жаңы эскертме.md</string>
+    <string name="no_notes">Азырынча эскертме жок. Биринчисин жазуу үчүн + белгисин басыңыз.</string>
+    <string name="date">Күнү</string>
+    <string name="sorted">Иреттөө: %1$s</string>
+    <string name="sort_newest">Адегенде жаңылары</string>
+    <string name="sort_oldest">Адегенде эскилери</string>
+    <string name="sort_a_z">Аталышы: А–Я</string>
+    <string name="sort_z_a">Аталышы: Я–А</string>
+    <string name="search">Издөө</string>
+    <string name="search_hint">Аталыштардан жана тексттерден издөө</string>
+    <string name="close_search">Издөөнү жабуу</string>
+    <string name="nothing_found">“%1$s” боюнча эч нерсе табылган жок</string>
+    <string name="banner_unsaved">“%1$s” эскертмесинин тексти сакталган жок. Колдонмону жаппаңыз, ал дагы эле сактоого аракет кылып жатат.</string>
+    <string name="banner_sign_in">Шайкештирүү токтоду: Google кайра кирүүңүздү суранып жатат. Эскертмелериңиз ушул телефондо коопсуз сакталып турат.</string>
+    <string name="banner_not_connected">Эскертмелериңиз ушул телефондо гана бар. Аларды шайкештирүү үчүн Google Drive’ды туташтырыңыз.</string>
+    <string name="banner_no_folder">Google Drive’дагы эскертмелериңиз турган папканы тандаңыз.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Сакталган жок</string>
+    <string name="editor_saving">Сакталууда…</string>
+    <string name="editor_waiting">Телефонго сакталды, Drive’га жүктөлүшү күтүлүүдө</string>
+    <string name="save_failed">Текст телефонго сакталган жок. Бош орун жок болушу мүмкүн. Текст дагы эле ушул жерде, колдонмо сактоого аракет кылып жатат. Колдонмону жаппаңыз.</string>
+    <string name="notice_conflict_copy">Сиз жазып жатканда бул эскертме Drive’да өзгөрдү. Сиздин текстиңиз эми ушул өзүнчө көчүрмөдө. Баштапкы эскертмеде Drive’дагы версия бар.</string>
+    <string name="notice_new_note">Сиз жазып жатканда баштапкы эскертме алынып салынды. Текстиңиз “%1$s” деген жаңы эскертме болуп сакталды.</string>
+    <string name="notice_removed">Бул эскертме алынып салынган жана таштандыда турат. Эгер текстти өзгөртсөңүз, ал жаңы эскертме болуп калат.</string>
+    <string name="mark_conflict_phone">Эскертме бул телефондо да, Drive’да да өзгөртүлгөн. Бул көчүрмөдө ушул телефондогу версия бар, ал эми баштапкы эскертмеде Drive’дагы версия бар. Экөө тең сакталды.</string>
+    <string name="mark_conflict_drive">Эскертме бул телефондо да, Drive’да да өзгөртүлгөн. Бул – Drive’дагы версия, ал эми ушул телефондогу версия өзүнчө көчүрмөдө. Экөө тең сакталды.</string>
+    <string name="mark_recovered">Бул текст башка түзмөктө жазылган, бирок Drive’га жүктөө учурунда анын үстүнөн башка текст жазылып калган. Колдонмо аны өзүнчө эскертме кылып сактады.</string>
+    <string name="mark_recovered_several">Drive’га жүктөө учурунда башка түзмөктөгү тексттердин үстүнөн жазылып калган болушу мүмкүн. Алар 30 күн бою бул эскертменин мурунку версияларынын арасында турат.</string>
+    <string name="mark_removal_asked">Drive’дагы папкадан бир эле учурда көп эскертме жок болду, бул – ошолордун бири.</string>
+    <string name="read_only_not_utf8">Бул файл UTF-8 форматында эмес, ошондуктан аны бул жерде окууга гана болот. Айрым белгилер туура эмес болушу мүмкүн. UTF-8 форматындагы көчүрмөсүн түзөтүүгө болот, ал эми файл өзгөрбөйт.</string>
+    <string name="read_only_too_large">Бул файл 2 МБ’дан чоң, ошондуктан аны бул жерде окууга гана болот.</string>
+    <string name="damaged_explanation">Бул эскертменин тексти ушул телефондо бузулган. Эгер эскертме Drive’да болсо, кийинки шайкештирүү аны кайра жүктөп алат. Мурунку версияларды да карап көрүңүз.</string>
+    <string name="note_missing">Бул эскертме эми жок. Таштандыдан карап көрүңүз.</string>
+    <string name="redo">Кайталоо</string>
+    <string name="find_in_note">Эскертмеден табуу</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">Мурунку натыйжа</string>
+    <string name="find_next">Кийинки натыйжа</string>
+    <string name="line_numbers">Сап номерлери</string>
+    <string name="current_line">Учурдагы сапты бөлүп көрсөтүү</string>
+    <string name="highlight">Markdown белгилерин бөлүп көрсөтүү</string>
+    <string name="auto_indent">Жаңы сапты мурункудай эле чегинүү менен баштоо</string>
+    <string name="auto_capitals">Сүйлөмдөрдү баш тамга менен баштоо</string>
+    <string name="suggestions">Сөздөрдү сунуштоо жана оңдоо</string>
+    <string name="line_spacing">Сап аралыгы</string>
+    <string name="line_spacing_tight">Тар</string>
+    <string name="line_spacing_normal">Орточо</string>
+    <string name="line_spacing_wide">Кең</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Азыр шайкештирүү</string>
+    <string name="never_synced">Азырынча шайкештириле элек</string>
+    <string name="last_success">Акыркы ийгиликтүү шайкештирүү: %1$s</string>
+    <string name="needs_attention">Көңүл буруңуз</string>
+    <string name="activity">Аракеттер</string>
+    <string name="no_activity">Азырынча эч нерсе болгон жок.</string>
+    <string name="result_finished">Көйгөйсүз аяктады</string>
+    <string name="result_no_folder">Google Drive папкасы туташтырылган эмес. Эскертмелер ушул телефондо гана бар.</string>
+    <string name="result_already_running">Башка шайкештирүү али аяктай элек болчу.</string>
+    <string name="result_cancelled">Шайкештирүү үзгүлтүккө учурады. Кийинкиси аны улантат.</string>
+    <string name="result_folder_unavailable">Папка Drive’да жеткиликтүү эмес же андагы таштандыда турат. Ушундан улам бир дагы эскертме өзгөргөн жок.</string>
+    <string name="result_sign_in_needed">Google кайра кирүүңүздү суранып жатат. Ага чейин өзгөртүүлөр телефондо кала берет.</string>
+    <string name="result_drive_error">Google Drive жеткиликтүү болгон жок же сурамды четке какты. Өзгөртүүлөр телефондо калат жана кийинчерээк жөнөтүлөт.</string>
+    <string name="database_unreadable">Бул телефондогу эскертмелерди окууга мүмкүн эмес. Колдонмо эч нерсени өзгөрткөн да, өчүргөн да жок. Колдонмону жаап, кайра ачыңыз. Эгер эскирээк версиясын орноткон болсоңуз, жаңыраагын кайра орнотуңуз.</string>
+    <string name="result_storage_error">Эскертмелер телефонго сакталган жок. Бош орунду текшериңиз.</string>
+    <string name="not_in_drive_explanation">Файл биротоло өчүрүлгөн же колдонмо ага кирүү мүмкүнчүлүгүн жоготкон. Эскертме дагы эле ушул телефондо бар.</string>
+    <string name="delete_from_phone">Телефондон өчүрүү</string>
+    <string name="upload_again">Drive’га кайра жүктөө</string>
+    <string name="removals_explanation">Алар дагы эле ушул телефондо бар. Алар атайын алынып салындыбы?</string>
+    <string name="remove_from_phone">Ооба, таштандыга жылдыруу</string>
+    <string name="keep_and_upload">Жок, Drive’га кайра жүктөө</string>
+    <string name="event_uploaded">Drive’га жүктөлдү</string>
+    <string name="event_downloaded">Drive’дан жүктөлүп алынды</string>
+    <string name="event_created">Drive’да түзүлдү</string>
+    <string name="event_trashed">Drive’дагы таштандыга жылдырылды</string>
+    <string name="event_removed">Бул телефондогу таштандыга жылдырылды</string>
+    <string name="event_deletion_cancelled">Өчүрүү жокко чыгарылды, эскертме Drive’да өзгөртүлгөн</string>
+    <string name="event_conflict">Карама-каршылык, эки версия тең сакталды</string>
+    <string name="event_recovered">Үстүнөн жазылып калган текст калыбына келтирилди</string>
+    <string name="event_renamed">Аты Drive’да өзгөртүлдү</string>
+    <string name="event_name_replaced">Аты эки жакта тең өзгөртүлгөн, Drive’дагы аты калтырылды</string>
+    <string name="event_previous_name">Телефондогу аты: %1$s</string>
+    <string name="event_not_in_drive">Drive’дан табылган жок</string>
+    <string name="event_history_unavailable">Кайсы бир өзгөртүүнүн үстүнөн жазылып калганын текшерүү мүмкүн болгон жок</string>
+    <string name="event_failed">Шайкештирилген жок</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Эскертмелер бул таштандыда 30 күн сакталат.</string>
+    <string name="trash_empty">Таштанды бош. Өчүрүлгөн эскертмелер бул жерде 30 күн сакталат.</string>
+    <string name="versions_hint">Шайкештирүүдө алмаштырылган тексттер жана сиз сактабаган өзгөртүүлөр бул жерде 30 күн сакталат. Калыбына келтирилген текст жаңы эскертме болуп калат.</string>
+    <string name="versions_empty">Мурунку версиялар жок. Шайкештирүүдө алмаштырылган тексттер жана сиз сактабаган өзгөртүүлөр бул жерде 30 күн сакталат.</string>
+    <string name="reason_deleted_on_phone">Ушул телефондо өчүрүлгөн</string>
+    <string name="reason_removed_in_drive">Drive’да өчүрүлгөн же жылдырылган</string>
+    <string name="reason_folder_changed">Drive папкасы же аккаунт алмаштырылган</string>
+    <string name="reason_previous_version">Drive’дагы версия менен алмаштырылган</string>
+    <string name="reason_overwritten">Drive’га жүктөөдө үстүнөн жазылып калган</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Текстти көрүү</string>
+    <string name="saved_damaged">Бул текст телефондо бузулган, аны көрсөтүү мүмкүн эмес.</string>
+    <string name="saved_missing">Бул нерсе эми таштандыда жок.</string>
+
+    <!-- Settings -->
+    <string name="settings">Параметрлер</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Ансыз эскертмелер ушул телефондо гана калат</string>
+    <string name="account">Аккаунт</string>
+    <string name="folder">Папка</string>
+    <string name="no_folder">Азырынча тандала элек</string>
+    <string name="sign_out_explanation">Колдонмо адегенде эскертмелерге эмне болорун көрсөтөт</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Системадагыдай</string>
+    <string name="theme_light">Жарык</string>
+    <string name="theme_dark">Караңгы</string>
+    <string name="typeface_monospace">Системанын бирдей туурадагы арибы</string>
+    <string name="typeface_sans">Керттиксиз</string>
+    <string name="wrap_lines">Узун саптарды бөлүп көрсөтүү</string>
+    <string name="font_size">Ариптин өлчөмү</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Гүлдөрдү сугаруу</string>
+    <string name="lists">Тизмелер</string>
+    <string name="density_comfortable">Кенен</string>
+    <string name="density_compact">Жыйнактуу, экранда көбүрөөк эскертме</string>
+    <string name="show_previews">Тексттин башталышын көрсөтүү</string>
+    <string name="about">Колдонмо жөнүндө</string>
+    <string name="licenses">Лицензиялар</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Колдонмо эскертмелериңизди сиз тандаган Google Drive папкасында кадимки .md жана .txt файлдары катары сактайт.</string>
+    <string name="sign_in_privacy">Google сизден Google Drive’га кирүүгө уруксат сурайт. Эскертмелер ушул телефон менен Google Drive’дын ортосунда гана өткөрүлөт.</string>
+    <string name="sign_in_google">Google аркылуу кирүү</string>
+    <string name="sign_in_refused">Кирүүгө уруксат берилген жок. Ансыз шайкештирүү иштебейт.</string>
+    <string name="drive_unreachable">Google Drive жеткиликтүү эмес. Туташууну текшериңиз.</string>
+    <string name="my_drive">Менин Drive’ым</string>
+    <string name="folder_explanation">Эскертмелериңиз турган папканы ачыңыз. Андагы .md жана .txt файлдары шайкештирилет, ички папкалар шайкештирилбейт.</string>
+    <string name="no_subfolders">Бул жерде ички папкалар жок</string>
+    <string name="use_this_folder">Ушул папканы колдонуу</string>
+    <string name="connect_folder">Папканы туташтыруу</string>
+    <string name="change_folder">Папканы алмаштыруу</string>
+    <string name="new_folder">Жаңы папка: %1$s</string>
+    <string name="old_folder">Учурдагы папка: %1$s</string>
+    <string name="checking_notes">Кайсы эскертмелер Drive’да коопсуз экени текшерилүүдө…</string>
+    <string name="changing_folder">Drive’га жүктөлүп бүтпөгөндөр текшерилип, туташуу өзгөртүлүүдө…</string>
+    <string name="no_notes_affected">Бул телефондо эскертме жок, андыктан бул жерде эч нерсе өзгөрбөйт.</string>
+    <string name="confirmed_explanation">Алар бул телефондон колдонмонун таштандысына жылдырылып, ал жерде 30 күн сакталат. Drive’дагы файлдар өзгөрбөйт.</string>
+    <string name="others_explanation">Алардын тексти Drive’да жок же муну текшерүү мүмкүн болгон жок. Жалгыз көчүрмөсү ушул телефондо болушу мүмкүн.</string>
+    <string name="others_keep">Аларды калтырып, жаңы папкага жүктөө</string>
+    <string name="others_keep_sign_out">Аларды ушул телефондо калтыруу</string>
+    <string name="others_trash">Аларды колдонмонун таштандысына 30 күнгө жылдыруу</string>
+    <string name="change_unsaved">Ачык турган эскертменин тексти сакталган жок. Адегенде ошол эскертмеге кайтыңыз.</string>
+    <string name="change_unreachable">Google Drive жеткиликтүү болбогондуктан, жүктөлүп бүтпөгөн эскертмени текшерүү мүмкүн болгон жок. Эч нерсе өзгөргөн жок. Интернетке туташканда кайталап көрүңүз.</string>
+    <string name="change_sign_in_title">Адегенде эски аккаунтка кириңиз</string>
+    <string name="change_sign_in">Drive’га жүктөө үзгүлтүккө учурады. Колдонмо башка түзмөктөгү өзгөртүүнүн үстүнөн жазылып калган-калбаганын Drive’дан текшериши керек. Азырынча эч нерсе өзгөргөн жок.</string>
+    <string name="skip_check_explanation">Эгер ал аккаунтка мындан ары кире албасаңыз, текшерүүсүз улантсаңыз болот. Бул телефондогу эскертмелериңиз өзгөрбөйт, бирок башка түзмөктөгү өзгөртүүнүн үстүнөн жазылып калган болсо, колдонмо аны калыбына келтире албайт.</string>
+    <string name="skip_check">Текшерүүсүз улантуу</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Шайкештирүү, %1$d эскертмеге көңүл буруу керек</item>
+        <item quantity="other">Шайкештирүү, %1$d эскертмеге көңүл буруу керек</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive’дагы папкадан %1$d эскертме жок болду. Ал атайын алынып салындыбы?</item>
+        <item quantity="other">Drive’дагы папкадан %1$d эскертме жок болду. Алар атайын алынып салындыбы?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive’дагы папкадан %1$d эскертме жок болду</item>
+        <item quantity="other">Drive’дагы папкадан %1$d эскертме жок болду</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d эскертме шайкештирилген жок. Кийинки шайкештирүүдө кайра аракет кылынат.</item>
+        <item quantity="other">%1$d эскертме шайкештирилген жок. Кийинки шайкештирүүдө кайра аракет кылынат.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d күн калды</item>
+        <item quantity="other">%1$d күн калды</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">Бул телефондогу %1$d эскертме ушул папкага жүктөлөт. Папкадагы эскертмелер телефонго жүктөлүп алынат. Эч нерсе өчүрүлбөйт.</item>
+        <item quantity="other">Бул телефондогу %1$d эскертме ушул папкага жүктөлөт. Папкадагы эскертмелер телефонго жүктөлүп алынат. Эч нерсе өчүрүлбөйт.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d эскертме Drive’да коопсуз сакталып турат</item>
+        <item quantity="other">%1$d эскертме Drive’да коопсуз сакталып турат</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d эскертме ушул телефондо гана болушу мүмкүн</item>
+        <item quantity="other">%1$d эскертме ушул телефондо гана болушу мүмкүн</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Өйдө жакка кадоо</string>
+    <string name="unpin">Кадоодон алып коюу</string>
+    <string name="pinned">Кадалган</string>
+    <string name="share">Бөлүшүү</string>
+    <string name="share_empty">Бөлүшө турган текст жок</string>
+    <string name="share_too_long">Бул эскертме өтө узун болгондуктан, Android аны башка колдонмого өткөрө албайт</string>
+    <string name="received_empty">Эч нерсе сакталган жок: текст жок болчу</string>
+    <string name="received_not_saved">Бөлүшүлгөн текст сакталган жок. Бош орун жок болушу мүмкүн. Колдонмону жаппаңыз, ал дагы эле сактоого аракет кылып жатат.</string>
+    <string name="behaviour">Колдонмо</string>
+    <string name="app_lock">Колдонмонун кулпусу</string>
+    <string name="app_lock_explanation">Колдонмону ачканыңызда телефондун манжа изин, жүзүн же PIN кодун сурайт. Бул эскертмелерди кулпусу ачык телефонуңузду кармап турган адамдан жашырат. Эскертмелер шифрленбейт.</string>
+    <string name="open_last">Акыркы эскертмени ачуу</string>
+    <string name="open_last_explanation">Колдонмодон чыкканыңызда ачык турган эскертмеден баштоо</string>
+    <string name="language">Тил</string>
+    <string name="language_explanation">Телефондун ушул колдонмо үчүн параметрлерин ачат</string>
+    <string name="version">%1$s версиясы</string>
+    <string name="source_code">Баштапкы код</string>
+    <string name="locked">Эскертмелериңиз кулпуланган</string>
+    <string name="unlock">Кулпусун ачуу</string>
+    <string name="unlock_title">Эскертмелериңиздин кулпусун ачыңыз</string>
+    <string name="lock_on_title">Колдонмонун кулпусун күйгүзүү</string>
+    <string name="lock_off_title">Колдонмонун кулпусун өчүрүү</string>
+    <string name="message_no_screen_lock">Адегенде телефондун параметрлеринен PIN код, графикалык ачкыч же сырсөз коюңуз. Колдонмонун кулпусу ошону колдонот.</string>
+    <string name="message_lock_off">Телефондо экран кулпусу жок болгондуктан, колдонмонун кулпусу өчүрүлдү</string>
+    <string name="symbol_row">Баскычтоптун үстүндөгү белгилер сабы</string>
+    <string name="symbol_task">Белгилөө кутучасы</string>
+    <string name="symbol_list">Тизменин пункту</string>
+    <string name="symbol_heading">Аталыш</string>
+    <string name="symbol_outdent">Чегинүүнү азайтуу</string>
+    <string name="symbol_indent">Чегинүүнү көбөйтүү</string>
+    <string name="symbol_bold">Жоон</string>
+    <string name="symbol_italic">Курсив</string>
+    <string name="symbol_code">Код</string>
+    <string name="symbol_quote">Цитата</string>
+    <string name="symbol_link">Шилтеме</string>
+    <string name="symbol_strike">Үстү сызылган</string>
+    <string name="full_screen">Толук экран</string>
+    <string name="leave_full_screen">Толук экрандан чыгуу</string>
+    <string name="copy_as_utf8">Түзөтүүгө боло турган көчүрмө түзүү</string>
+    <string name="widget_description">Жаңы эскертме баштайт</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Салыштыруу</string>
+    <string name="compare_with_other">Башка версия менен салыштыруу</string>
+    <string name="compare_from_drive">Drive’дан</string>
+    <string name="compare_from_phone">Ушул телефондон</string>
+    <string name="compare_from_device">“%1$s” түзмөгүнөн</string>
+    <string name="compare_original">Баштапкы эскертме</string>
+    <string name="compare_copy">Карама-каршылыктан улам түзүлгөн көчүрмө</string>
+    <string name="compare_previous">Мурунку версия</string>
+    <string name="compare_current">Учурдагы текст</string>
+    <string name="compare_choose">“%1$s” эскертмесинин дагы бир нече версиясы бар. Кайсынысы менен салыштырасыз?</string>
+    <string name="compare_nothing">Бул эскертменин башка версиясы эми жок. Анын аты өзгөртүлгөн, ал жылдырылган же өчүрүлгөн болушу мүмкүн.</string>
+    <string name="compare_gone">“%1$s” эскертмеси эми жок. Таштандыдан карап көрүңүз.</string>
+    <string name="compare_damaged">“%1$s” эскертмесинин тексти бул телефондо бузулган, ошондуктан аны салыштыруу мүмкүн эмес.</string>
+    <string name="compare_open">“%1$s” эскертмесин ачуу</string>
+    <string name="compare_same">Тексттер бирдей.</string>
+    <string name="compare_same_line_breaks">Тексттер бирдей. Файлдар саптарды бөлүү белгилеринин сакталышы менен гана айырмаланат: Windows’тогудай же башка системалардагыдай.</string>
+    <string name="compare_same_mark">Тексттер бирдей. Файлдар саптарды бөлүү белгилеринин сакталышы же башындагы көрүнбөгөн белги менен гана айырмаланат.</string>
+    <string name="compare_same_unreadable">Көрсөтүүгө мүмкүн болгон бөлүгү бирдей, бирок файлдар бирдей эмес. Алардын жок дегенде бири UTF-8 форматында эмес.</string>
+    <string name="compare_rough">Бул тексттер абдан айырмаланат, ошондуктан экөөндө тең бар айрым саптар өзгөргөн катары көрсөтүлүшү мүмкүн.</string>
+    <string name="compare_not_utf8">UTF-8 эмес, айрым белгилер туура эмес болушу мүмкүн</string>
+    <string name="compare_unsaved">Азырынча сактала элек. Сакталганга чейин эки версия тең калышы керек.</string>
+    <string name="compare_with_current">Учурдагы текст менен салыштыруу</string>
+    <string name="compare_removed_lines">Алынып салынган саптар ушул версиядан:</string>
+    <string name="compare_added_lines">Кошулган саптар ушул версиядан:</string>
+    <string name="compare_removed_line">Алынып салынды: %1$s</string>
+    <string name="compare_added_line">Кошулду: %1$s</string>
+    <string name="compare_empty_line">бош сап</string>
+    <string name="compare_unfold">Бул саптарды көрсөтүү</string>
+    <string name="compare_keep">Ушул версияны калтыруу</string>
+    <string name="compare_keep_title">Бир гана версия калтырылсынбы?</string>
+    <string name="compare_keep_text">“%1$s” таштандыга жылдырылат, аны 30 күндүн ичинде калыбына келтире аласыз.\n\n“%2$s” өзгөрүүсүз калат.</string>
+    <string name="compare_move_to_trash">Таштандыга жылдыруу</string>
+    <string name="compare_changed">Эскертмелердин бири азыр эле өзгөрдү, ошондуктан эч нерсе жылдырылган жок. Салыштырууну кайра карап көрүңүз.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d сап ушул версияда гана бар</item>
+        <item quantity="other">%1$d сап ушул версияда гана бар</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">Өзгөрбөгөн %1$d сап</item>
+        <item quantity="other">Өзгөрбөгөн %1$d сап</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Окуу</string>
+    <string name="edit_note">Түзөтүү</string>
+    <string name="typeface_serif">Керттиктүү</string>
+    <string name="font">Арип</string>
+    <string name="list_font">Эскертмелер тизмесинин арибы</string>
+    <string name="show_sizes">Файлдын өлчөмүн көрсөтүү</string>
+    <string name="open_links">Шилтемелер: астын сызып, басканда ачуу</string>
+    <string name="licenses_explanation">Форматталган текст үчүн ариптер жана китепканалар</string>
+    <string name="save">Сактоо</string>
+    <string name="do_not_save">Сактабоо</string>
+    <string name="save_question">Өзгөртүүлөр сакталсынбы?</string>
+    <string name="save_question_text">Эгер сактабасаңыз, эскертмеге мурунку тексти кайтарылат. Жазганыңыз “Мурунку версиялар” бөлүмүндө 30 күн сакталат.</string>
+    <string name="save_question_new">Эгер сактабасаңыз, жаңы эскертме таштандыга жылдырылып, ал жерде 30 күн сакталат.</string>
+    <string name="message_discarded">Өзгөртүүлөр сакталган жок</string>
+    <string name="reason_discarded">Эскертме жабылганда сакталган эмес</string>
+    <string name="confirm_changes">Өзгөртүлгөн эскертмени жабардан мурун суроо</string>
+    <string name="confirm_changes_explanation">“Сактоо” баскычын баскандан кийин суралбайт. Жазып жатканыңызда текст автоматтык түрдө да сакталат, ошондуктан колдонмо токтосо, эч нерсе жоголбойт.</string>
+    <string name="separators">Эскертмелердин ортосундагы сызыктар</string>
+    <string name="sign_in_other_account">Эскертмелериңиздин папкасы башка аккаунтка таандык. Ошол аккаунтту тандаңыз же адегенде параметрлерден аккаунттан чыгыңыз.</string>
+    <string name="sign_in_not_available">Google бул телефондо же колдонмонун бул версиясында кирүүгө уруксат бербейт. Google Play кызматтары керек. Эскертмелериңиз телефондо кала берет.</string>
+    <string name="message_setting_failed">Параметр сакталган жок. Телефондун сактагычы толуп калганбы?</string>
+</resources>
