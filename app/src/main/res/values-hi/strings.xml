@@ -350,4 +350,22 @@
     <string name="sign_in_other_account">आपके नोट वाला फ़ोल्डर इस खाते का नहीं है। वह खाता चुनें या पहले सेटिंग में जाकर साइन आउट करें।</string>
     <string name="sign_in_not_available">Google इस फ़ोन पर या ऐप्लिकेशन के इस वर्शन के लिए साइन इन करने की अनुमति नहीं देता। इसके लिए Google Play सेवाएं ज़रूरी हैं। आपके नोट फ़ोन पर ही रहेंगे।</string>
     <string name="message_setting_failed">सेटिंग सेव नहीं हो सकी। क्या फ़ोन का स्टोरेज भर गया है?</string>
+
+    <string name="replace_in_note">नोट में बदलें</string>
+    <string name="replace_with">इससे बदलें</string>
+    <string name="replace">बदलें</string>
+    <string name="replace_all_short">सभी</string>
+    <string name="replace_all">सभी बदलें</string>
+    <string name="boxes">चेकबॉक्स</string>
+    <string name="boxes_selected">चुनी गई लाइनों के चेकबॉक्स</string>
+    <string name="boxes_everywhere">नोट के सभी चेकबॉक्स</string>
+    <string name="boxes_move_done">पूरे हो चुके आइटम आखिर में ले जाएं</string>
+    <string name="boxes_uncheck">सभी से सही का निशान हटाएं</string>
+    <string name="boxes_delete_done">पूरे हो चुके आइटम मिटाएं</string>
+    <string name="message_replaced">बदले गए: %1$s</string>
+    <string name="message_boxes_moved">आखिर में ले जाए गए: %1$s</string>
+    <string name="message_boxes_unchecked">सही का निशान हटाया गया: %1$s</string>
+    <string name="message_boxes_deleted">मिटाए गए आइटम: %1$s</string>
+    <string name="message_nothing_to_change">बदलने के लिए कुछ नहीं है</string>
+    <string name="message_too_large">नोट 2 MB से बड़ा हो जाता। कुछ भी नहीं बदला गया।</string>
 </resources>

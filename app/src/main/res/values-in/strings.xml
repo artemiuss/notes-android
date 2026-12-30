@@ -340,4 +340,22 @@
     <string name="sign_in_other_account">Ini bukan akun pemilik folder catatan Anda. Pilih akun tersebut, atau logout dahulu di setelan.</string>
     <string name="sign_in_not_available">Google tidak mengizinkan login di ponsel ini atau untuk versi aplikasi ini. Login memerlukan layanan Google Play. Catatan Anda tetap ada di ponsel.</string>
     <string name="message_setting_failed">Setelan tidak dapat disimpan. Apakah penyimpanan ponsel penuh?</string>
+
+    <string name="replace_in_note">Ganti di catatan</string>
+    <string name="replace_with">Ganti dengan</string>
+    <string name="replace">Ganti</string>
+    <string name="replace_all_short">Semua</string>
+    <string name="replace_all">Ganti semua</string>
+    <string name="boxes">Kotak centang</string>
+    <string name="boxes_selected">Kotak di baris yang dipilih</string>
+    <string name="boxes_everywhere">Semua kotak di catatan</string>
+    <string name="boxes_move_done">Pindahkan yang selesai ke akhir</string>
+    <string name="boxes_uncheck">Hapus semua centang</string>
+    <string name="boxes_delete_done">Hapus item yang selesai</string>
+    <string name="message_replaced">Diganti: %1$s</string>
+    <string name="message_boxes_moved">Dipindahkan ke akhir: %1$s</string>
+    <string name="message_boxes_unchecked">Centang dihapus: %1$s</string>
+    <string name="message_boxes_deleted">Item dihapus: %1$s</string>
+    <string name="message_nothing_to_change">Tidak ada yang perlu diubah</string>
+    <string name="message_too_large">Catatan akan menjadi lebih besar dari 2 MB. Tidak ada yang diubah.</string>
 </resources>

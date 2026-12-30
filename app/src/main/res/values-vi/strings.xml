@@ -340,4 +340,22 @@
     <string name="sign_in_other_account">Đây không phải là tài khoản sở hữu thư mục ghi chú của bạn. Hãy chọn tài khoản đó hoặc đăng xuất trong phần cài đặt trước.</string>
     <string name="sign_in_not_available">Google không cho phép đăng nhập trên điện thoại này hoặc với phiên bản ứng dụng này. Cần có Dịch vụ của Google Play. Ghi chú của bạn vẫn nằm trên điện thoại.</string>
     <string name="message_setting_failed">Không lưu được chế độ cài đặt này. Có thể bộ nhớ của điện thoại đã đầy.</string>
+
+    <string name="replace_in_note">Thay thế trong ghi chú</string>
+    <string name="replace_with">Thay thế bằng</string>
+    <string name="replace">Thay thế</string>
+    <string name="replace_all_short">Tất cả</string>
+    <string name="replace_all">Thay thế tất cả</string>
+    <string name="boxes">Hộp đánh dấu</string>
+    <string name="boxes_selected">Hộp đánh dấu trong các dòng đã chọn</string>
+    <string name="boxes_everywhere">Mọi hộp đánh dấu trong ghi chú</string>
+    <string name="boxes_move_done">Chuyển mục đã xong xuống cuối</string>
+    <string name="boxes_uncheck">Bỏ đánh dấu tất cả</string>
+    <string name="boxes_delete_done">Xóa mục đã xong</string>
+    <string name="message_replaced">Đã thay thế: %1$s</string>
+    <string name="message_boxes_moved">Đã chuyển xuống cuối: %1$s</string>
+    <string name="message_boxes_unchecked">Đã bỏ đánh dấu: %1$s</string>
+    <string name="message_boxes_deleted">Số mục đã xóa: %1$s</string>
+    <string name="message_nothing_to_change">Không có gì để thay đổi</string>
+    <string name="message_too_large">Ghi chú sẽ lớn hơn 2 MB. Không có gì thay đổi.</string>
 </resources>

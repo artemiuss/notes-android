@@ -340,4 +340,22 @@
     <string name="sign_in_other_account">これは、メモのフォルダがあるアカウントではありません。そのアカウントを選択するか、先に設定でログアウトしてください。</string>
     <string name="sign_in_not_available">Google により、このスマートフォンまたはこのバージョンのアプリでのログインは許可されていません。ログインには Google Play 開発者サービスが必要です。メモはスマートフォンに残ります。</string>
     <string name="message_setting_failed">設定を保存できませんでした。スマートフォンの空き容量がない可能性があります。</string>
+
+    <string name="replace_in_note">メモ内で置換</string>
+    <string name="replace_with">置換後の文字列</string>
+    <string name="replace">置換</string>
+    <string name="replace_all_short">すべて</string>
+    <string name="replace_all">すべて置換</string>
+    <string name="boxes">チェックボックス</string>
+    <string name="boxes_selected">選択した行のチェックボックス</string>
+    <string name="boxes_everywhere">メモ内のすべてのチェックボックス</string>
+    <string name="boxes_move_done">完了した項目を末尾に移動</string>
+    <string name="boxes_uncheck">すべてのチェックを外す</string>
+    <string name="boxes_delete_done">完了した項目を削除</string>
+    <string name="message_replaced">置換しました: %1$s</string>
+    <string name="message_boxes_moved">末尾に移動しました: %1$s</string>
+    <string name="message_boxes_unchecked">チェックを外しました: %1$s</string>
+    <string name="message_boxes_deleted">項目を削除しました: %1$s</string>
+    <string name="message_nothing_to_change">変更する箇所はありません</string>
+    <string name="message_too_large">メモが 2 MB を超えてしまいます。何も変更されていません。</string>
 </resources>

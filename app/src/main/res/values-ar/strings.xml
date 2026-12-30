@@ -390,4 +390,22 @@
     <string name="sign_in_other_account">هذا ليس الحساب الذي ينتمي إليه مجلد ملاحظاتك. اختَر ذلك الحساب، أو سجِّل الخروج أولًا من الإعدادات.</string>
     <string name="sign_in_not_available">لا يسمح Google بتسجيل الدخول على هذا الهاتف أو لهذا الإصدار من التطبيق. يتطلب ذلك خدمات Google Play. تبقى ملاحظاتك على الهاتف.</string>
     <string name="message_setting_failed">تعذّر حفظ الإعداد. هل مساحة تخزين الهاتف ممتلئة؟</string>
+
+    <string name="replace_in_note">الاستبدال في الملاحظة</string>
+    <string name="replace_with">الاستبدال بـ</string>
+    <string name="replace">استبدال</string>
+    <string name="replace_all_short">الكل</string>
+    <string name="replace_all">استبدال الكل</string>
+    <string name="boxes">مربّعات الاختيار</string>
+    <string name="boxes_selected">المربّعات في الأسطر المحددة</string>
+    <string name="boxes_everywhere">كل المربّعات في الملاحظة</string>
+    <string name="boxes_move_done">نقل العناصر المكتملة إلى النهاية</string>
+    <string name="boxes_uncheck">إلغاء تحديد الكل</string>
+    <string name="boxes_delete_done">حذف العناصر المكتملة</string>
+    <string name="message_replaced">تم الاستبدال: %1$s</string>
+    <string name="message_boxes_moved">تم النقل إلى النهاية: %1$s</string>
+    <string name="message_boxes_unchecked">تم إلغاء التحديد: %1$s</string>
+    <string name="message_boxes_deleted">العناصر المحذوفة: %1$s</string>
+    <string name="message_nothing_to_change">لا يوجد ما يمكن تغييره</string>
+    <string name="message_too_large">سيتجاوز حجم الملاحظة 2 ميغابايت. لم يتغيّر أي شيء.</string>
 </resources>

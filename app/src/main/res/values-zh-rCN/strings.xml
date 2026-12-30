@@ -340,4 +340,22 @@
     <string name="sign_in_other_account">笔记文件夹不属于这个账号。请选择文件夹所属的账号，或先在设置中退出账号。</string>
     <string name="sign_in_not_available">Google 不允许在此手机上或使用此版本的应用登录。登录需要 Google Play 服务。您的笔记会保留在手机上。</string>
     <string name="message_setting_failed">无法保存该设置。手机的存储空间是否已满？</string>
+
+    <string name="replace_in_note">在笔记中替换</string>
+    <string name="replace_with">替换为</string>
+    <string name="replace">替换</string>
+    <string name="replace_all_short">全部</string>
+    <string name="replace_all">全部替换</string>
+    <string name="boxes">复选框</string>
+    <string name="boxes_selected">所选行中的复选框</string>
+    <string name="boxes_everywhere">笔记中的所有复选框</string>
+    <string name="boxes_move_done">将已完成的项目移到末尾</string>
+    <string name="boxes_uncheck">取消全部勾选</string>
+    <string name="boxes_delete_done">删除已完成的项目</string>
+    <string name="message_replaced">已替换：%1$s</string>
+    <string name="message_boxes_moved">已移到末尾：%1$s</string>
+    <string name="message_boxes_unchecked">已取消勾选：%1$s</string>
+    <string name="message_boxes_deleted">已删除的项目：%1$s</string>
+    <string name="message_nothing_to_change">没有可更改的内容</string>
+    <string name="message_too_large">笔记将超过 2 MB，未做任何更改。</string>
 </resources>

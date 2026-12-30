@@ -340,4 +340,22 @@
     <string name="sign_in_other_account">메모 폴더가 있는 계정이 아닙니다. 해당 계정을 선택하거나, 먼저 설정에서 로그아웃하세요.</string>
     <string name="sign_in_not_available">Google에서 이 휴대전화 또는 이 버전의 앱으로 로그인하는 것을 허용하지 않습니다. Google Play 서비스가 필요합니다. 메모는 휴대전화에 그대로 있습니다.</string>
     <string name="message_setting_failed">설정을 저장하지 못했습니다. 휴대전화의 저장공간이 가득 찼나요?</string>
+
+    <string name="replace_in_note">메모에서 바꾸기</string>
+    <string name="replace_with">바꿀 내용</string>
+    <string name="replace">바꾸기</string>
+    <string name="replace_all_short">모두</string>
+    <string name="replace_all">모두 바꾸기</string>
+    <string name="boxes">체크박스</string>
+    <string name="boxes_selected">선택한 줄의 체크박스</string>
+    <string name="boxes_everywhere">메모의 모든 체크박스</string>
+    <string name="boxes_move_done">완료된 항목을 끝으로 이동</string>
+    <string name="boxes_uncheck">모두 선택 해제</string>
+    <string name="boxes_delete_done">완료된 항목 삭제</string>
+    <string name="message_replaced">바꿈: %1$s</string>
+    <string name="message_boxes_moved">끝으로 이동함: %1$s</string>
+    <string name="message_boxes_unchecked">선택 해제됨: %1$s</string>
+    <string name="message_boxes_deleted">삭제된 항목: %1$s</string>
+    <string name="message_nothing_to_change">변경할 내용이 없습니다</string>
+    <string name="message_too_large">메모가 2MB보다 커집니다. 변경된 내용은 없습니다.</string>
 </resources>

@@ -360,4 +360,22 @@
     <string name="sign_in_other_account">זה לא החשבון שאליו שייכת תיקיית הפתקים. יש לבחור את החשבון ההוא, או קודם לצאת מהחשבון בהגדרות.</string>
     <string name="sign_in_not_available">הכניסה באמצעות Google אינה מותרת בטלפון הזה או בגרסה הזו של האפליקציה. נדרשים שירותי Google Play. הפתקים נשארים בטלפון.</string>
     <string name="message_setting_failed">לא ניתן היה לשמור את ההגדרה. האם נפח האחסון בטלפון מלא?</string>
+
+    <string name="replace_in_note">החלפה בפתק</string>
+    <string name="replace_with">החלפה ב-</string>
+    <string name="replace">החלפה</string>
+    <string name="replace_all_short">הכול</string>
+    <string name="replace_all">החלפת הכול</string>
+    <string name="boxes">תיבות סימון</string>
+    <string name="boxes_selected">התיבות בשורות שנבחרו</string>
+    <string name="boxes_everywhere">כל התיבות בפתק</string>
+    <string name="boxes_move_done">העברת פריטים שסומנו לסוף</string>
+    <string name="boxes_uncheck">ביטול כל הסימונים</string>
+    <string name="boxes_delete_done">מחיקת פריטים שסומנו</string>
+    <string name="message_replaced">הוחלפו: %1$s</string>
+    <string name="message_boxes_moved">הועברו לסוף: %1$s</string>
+    <string name="message_boxes_unchecked">הסימון בוטל: %1$s</string>
+    <string name="message_boxes_deleted">פריטים שנמחקו: %1$s</string>
+    <string name="message_nothing_to_change">אין מה לשנות</string>
+    <string name="message_too_large">הפתק היה גדל ליותר מ-2 מגה-בייט. שום דבר לא השתנה.</string>
 </resources>
