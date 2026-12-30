@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Notas</string>
+    <string name="back">Terug</string>
+    <string name="cancel">Kanselleer</string>
+    <string name="clear">Maak skoon</string>
+    <string name="connect">Koppel Google Drive</string>
+    <string name="connect_short">Koppel</string>
+    <string name="choose_folder">Kies ’n vouer</string>
+    <string name="decide">Besluit</string>
+    <string name="delete">Vee uit</string>
+    <string name="got_it">Het dit</string>
+    <string name="more_options">Meer opsies</string>
+    <string name="name">Naam</string>
+    <string name="open">Maak oop</string>
+    <string name="previous_versions">Vorige weergawes</string>
+    <string name="rename">Hernoem</string>
+    <string name="restore">Stel terug</string>
+    <string name="sort_selected">Gekies</string>
+    <string name="sign_in">Meld aan</string>
+    <string name="sign_out">Meld af</string>
+    <string name="sync">Sinkronisering</string>
+    <string name="syncing">Sinkroniseer tans…</string>
+    <string name="trash">Asblik</string>
+    <string name="try_again">Probeer weer</string>
+    <string name="undo">Ontdoen</string>
+    <string name="yesterday">Gister</string>
+    <string name="last_sync">Laas gesinkroniseer: %1$s</string>
+    <string name="note_text">Teks van die nota</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Na die asblik geskuif</string>
+    <string name="message_connect_first">Koppel Google Drive om die notas te sinkroniseer</string>
+    <string name="message_failed">Dit het nie gewerk nie. Niks is verander nie.</string>
+    <string name="message_folder">Gekoppel aan die vouer “%1$s”</string>
+    <string name="message_restored">Teruggestel as “%1$s”</string>
+    <string name="message_signed_out">Jy is afgemeld</string>
+    <string name="message_settings_lost">Die instellings was beskadig en is na die verstekwaardes teruggestel. Notas is nie meer vasgespeld nie, maar hulle inhoud is nie geraak nie.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflik: weergawe van Drive</string>
+    <string name="state_conflict_phone">Konflik: weergawe van die foon</string>
+    <string name="state_damaged">Op hierdie foon beskadig</string>
+    <string name="state_not_in_drive">Nie in Drive nie</string>
+    <string name="state_only_on_phone">Net op hierdie foon</string>
+    <string name="state_recovered">Herwonne teks</string>
+    <string name="state_removal_approved">Sal by die volgende sinkronisering verwyder word</string>
+    <string name="state_removal_asked">In Drive verwyder?</string>
+    <string name="state_synced">Gesinkroniseer</string>
+    <string name="state_waiting">Wag om op te laai</string>
+
+    <!-- Note list -->
+    <string name="notes">Notas</string>
+    <string name="new_note">Nuwe nota</string>
+    <string name="new_note_name">Nuwe nota.md</string>
+    <string name="no_notes">Nog geen notas nie. Tik op + om die eerste een te skryf.</string>
+    <string name="date">Datum</string>
+    <string name="sorted">Volgorde: %1$s</string>
+    <string name="sort_newest">Nuutste eerste</string>
+    <string name="sort_oldest">Oudste eerste</string>
+    <string name="sort_a_z">Naam, A tot Z</string>
+    <string name="sort_z_a">Naam, Z tot A</string>
+    <string name="search">Soek</string>
+    <string name="search_hint">Soek in name en tekste</string>
+    <string name="close_search">Maak die soektog toe</string>
+    <string name="nothing_found">Niks gevind vir “%1$s” nie</string>
+    <string name="banner_unsaved">Die teks van “%1$s” kon nie gestoor word nie. Moenie die app toemaak nie; dit hou aan probeer.</string>
+    <string name="banner_sign_in">Sinkronisering het gestop: Google vra dat jy weer aanmeld. Jou notas is veilig op hierdie foon.</string>
+    <string name="banner_not_connected">Jou notas is net op hierdie foon. Koppel Google Drive om hulle te sinkroniseer.</string>
+    <string name="banner_no_folder">Kies die Google Drive-vouer met jou notas.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Nie gestoor nie</string>
+    <string name="editor_saving">Stoor tans…</string>
+    <string name="editor_waiting">Op foon gestoor, wag om op te laai</string>
+    <string name="save_failed">Die teks kon nie op die foon gestoor word nie. Daar is dalk geen vry spasie nie. Die teks is nog hier, en die app hou aan probeer. Moenie die app toemaak nie.</string>
+    <string name="notice_conflict_copy">Hierdie nota het in Drive verander terwyl jy getik het. Jou teks is nou in hierdie aparte kopie. Die oorspronklike nota het die weergawe van Drive.</string>
+    <string name="notice_new_note">Die oorspronklike nota is verwyder terwyl jy getik het. Jou teks is as die nuwe nota “%1$s” gestoor.</string>
+    <string name="notice_removed">Hierdie nota is verwyder en is in die asblik. As jy die teks verander, word dit ’n nuwe nota.</string>
+    <string name="mark_conflict_phone">Die nota is op hierdie foon en in Drive verander. Hierdie kopie het die weergawe van hierdie foon; die oorspronklike nota het die een van Drive. Albei word behou.</string>
+    <string name="mark_conflict_drive">Die nota is op hierdie foon en in Drive verander. Hierdie is die weergawe van Drive; die een van hierdie foon is in ’n aparte kopie. Albei word behou.</string>
+    <string name="mark_recovered">Hierdie teks is op ’n ander toestel geskryf en is deur ’n oplaai oorskryf. Die app het dit as ’n aparte nota gestoor.</string>
+    <string name="mark_recovered_several">’n Oplaai het dalk tekste van ’n ander toestel oorskryf. Hulle is vir 30 dae onder die vorige weergawes van hierdie nota.</string>
+    <string name="mark_removal_asked">Baie notas het gelyktydig uit die Drive-vouer verdwyn, en hierdie is een van hulle.</string>
+    <string name="read_only_not_utf8">Hierdie lêer is nie UTF-8 nie, dus kan dit hier net gelees word. Sommige karakters is dalk verkeerd. ’n Kopie in UTF-8 kan gewysig word, en die lêer bly soos dit is.</string>
+    <string name="read_only_too_large">Hierdie lêer is groter as 2 MB, dus kan dit hier net gelees word.</string>
+    <string name="damaged_explanation">Die teks van hierdie nota is op hierdie foon beskadig. As die nota in Drive is, laai die volgende sinkronisering dit weer af. Kyk ook na die vorige weergawes.</string>
+    <string name="note_missing">Hierdie nota bestaan nie meer nie. Kyk in die asblik.</string>
+    <string name="redo">Herdoen</string>
+    <string name="find_in_note">Soek in die nota</string>
+    <string name="find_position">%1$d van %2$d</string>
+    <string name="find_previous">Vorige resultaat</string>
+    <string name="find_next">Volgende resultaat</string>
+    <string name="line_numbers">Reëlnommers</string>
+    <string name="current_line">Lig die huidige reël uit</string>
+    <string name="highlight">Lig Markdown uit</string>
+    <string name="auto_indent">Laat nuwe reëls inspring soos die vorige een</string>
+    <string name="auto_capitals">Begin sinne met ’n hoofletter</string>
+    <string name="suggestions">Stel woorde voor en korrigeer hulle</string>
+    <string name="line_spacing">Reëlspasiëring</string>
+    <string name="line_spacing_tight">Smal</string>
+    <string name="line_spacing_normal">Normaal</string>
+    <string name="line_spacing_wide">Wyd</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sinkroniseer nou</string>
+    <string name="never_synced">Nog nie gesinkroniseer nie</string>
+    <string name="last_success">Laaste suksesvolle sinkronisering: %1$s</string>
+    <string name="needs_attention">Benodig aandag</string>
+    <string name="activity">Aktiwiteit</string>
+    <string name="no_activity">Daar het nog niks gebeur nie.</string>
+    <string name="result_finished">Sonder probleme voltooi</string>
+    <string name="result_no_folder">Geen Google Drive-vouer is gekoppel nie. Die notas is net op hierdie foon.</string>
+    <string name="result_already_running">’n Ander sinkronisering was nog aan die gang.</string>
+    <string name="result_cancelled">Die sinkronisering is onderbreek. Die volgende een gaan daarmee voort.</string>
+    <string name="result_folder_unavailable">Die vouer is nie in Drive beskikbaar nie of is daar in die asblik. Geen notas is as gevolg hiervan verander nie.</string>
+    <string name="result_sign_in_needed">Google vra dat jy weer aanmeld. Tot dan bly veranderinge op die foon.</string>
+    <string name="result_drive_error">Google Drive kon nie bereik word nie of het die versoek geweier. Veranderinge bly op die foon en word later opgelaai.</string>
+    <string name="database_unreadable">Die notas op hierdie foon kan nie gelees word nie. Die app het niks verander of uitgevee nie. Maak die app toe en maak dit weer oop. As jy ’n ouer weergawe geïnstalleer het, installeer weer die nuwer een.</string>
+    <string name="result_storage_error">Die notas kon nie op die foon gestoor word nie. Kyk hoeveel vry spasie daar is.</string>
+    <string name="not_in_drive_explanation">Die lêer is permanent uitgevee, of die app het toegang daartoe verloor. Die nota is nog op hierdie foon.</string>
+    <string name="delete_from_phone">Vee van foon uit</string>
+    <string name="upload_again">Laai weer op na Drive</string>
+    <string name="removals_explanation">Hulle is nog op hierdie foon. Is hulle met opset verwyder?</string>
+    <string name="remove_from_phone">Ja, skuif na die asblik</string>
+    <string name="keep_and_upload">Nee, laai weer op</string>
+    <string name="event_uploaded">Opgelaai</string>
+    <string name="event_downloaded">Afgelaai</string>
+    <string name="event_created">In Drive geskep</string>
+    <string name="event_trashed">Na die asblik in Drive geskuif</string>
+    <string name="event_removed">Na die asblik op hierdie foon geskuif</string>
+    <string name="event_deletion_cancelled">Uitvee gekanselleer, die nota is in Drive verander</string>
+    <string name="event_conflict">Konflik, albei weergawes behou</string>
+    <string name="event_recovered">Oorskryfde teks herwin</string>
+    <string name="event_renamed">In Drive hernoem</string>
+    <string name="event_name_replaced">Aan albei kante hernoem, die naam van Drive is behou</string>
+    <string name="event_previous_name">Naam op die foon: %1$s</string>
+    <string name="event_not_in_drive">Nie in Drive gevind nie</string>
+    <string name="event_history_unavailable">Kon nie nagaan of ’n wysiging oorskryf is nie</string>
+    <string name="event_failed">Nie gesinkroniseer nie</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Notas bly vir 30 dae in hierdie asblik.</string>
+    <string name="trash_empty">Die asblik is leeg. Uitgevee notas bly vir 30 dae hier.</string>
+    <string name="versions_hint">Tekste wat deur sinkronisering vervang is en veranderinge wat jy nie gestoor het nie, bly vir 30 dae hier. As jy iets terugstel, word dit ’n nuwe nota.</string>
+    <string name="versions_empty">Geen vorige weergawes nie. Tekste wat deur sinkronisering vervang word en veranderinge wat jy nie stoor nie, bly vir 30 dae hier.</string>
+    <string name="reason_deleted_on_phone">Op hierdie foon uitgevee</string>
+    <string name="reason_removed_in_drive">In Drive uitgevee of geskuif</string>
+    <string name="reason_folder_changed">Drive-vouer of rekening verander</string>
+    <string name="reason_previous_version">Deur die weergawe van Drive vervang</string>
+    <string name="reason_overwritten">In Drive deur ’n oplaai oorskryf</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Bekyk die teks</string>
+    <string name="saved_damaged">Hierdie teks is op die foon beskadig en kan nie gewys word nie.</string>
+    <string name="saved_missing">Hierdie item is nie meer in die asblik nie.</string>
+
+    <!-- Settings -->
+    <string name="settings">Instellings</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Daarsonder bly die notas net op hierdie foon</string>
+    <string name="account">Rekening</string>
+    <string name="folder">Vouer</string>
+    <string name="no_folder">Nog nie gekies nie</string>
+    <string name="sign_out_explanation">Die app wys eers wat met die notas gebeur</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Soos die stelsel</string>
+    <string name="theme_light">Lig</string>
+    <string name="theme_dark">Donker</string>
+    <string name="typeface_monospace">Stelsel se vastebreedtelettertipe</string>
+    <string name="typeface_sans">Sonder serif</string>
+    <string name="wrap_lines">Vou lang reëls om</string>
+    <string name="font_size">Lettergrootte</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Gee die plante water</string>
+    <string name="lists">Lyste</string>
+    <string name="density_comfortable">Ruim</string>
+    <string name="density_compact">Kompak, meer notas op die skerm</string>
+    <string name="show_previews">Wys die begin van die teks</string>
+    <string name="about">Meer oor die app</string>
+    <string name="licenses">Lisensies</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Die app hou jou notas as gewone .md- en .txt-lêers in ’n Google Drive-vouer wat jy kies.</string>
+    <string name="sign_in_privacy">Google sal toestemming vra vir toegang tot Google Drive. Notas word net tussen hierdie foon en Google Drive oorgedra.</string>
+    <string name="sign_in_google">Meld aan met Google</string>
+    <string name="sign_in_refused">Toegang is nie verleen nie. Daarsonder kan sinkronisering nie werk nie.</string>
+    <string name="drive_unreachable">Google Drive kon nie bereik word nie. Gaan die verbinding na.</string>
+    <string name="my_drive">My Drive</string>
+    <string name="folder_explanation">Maak die vouer met jou notas oop. Die .md- en .txt-lêers daarin word gesinkroniseer; subvouers word nie.</string>
+    <string name="no_subfolders">Geen subvouers hier nie</string>
+    <string name="use_this_folder">Gebruik hierdie vouer</string>
+    <string name="connect_folder">Koppel die vouer</string>
+    <string name="change_folder">Verander die vouer</string>
+    <string name="new_folder">Nuwe vouer: %1$s</string>
+    <string name="old_folder">Huidige vouer: %1$s</string>
+    <string name="checking_notes">Gaan tans na watter notas veilig in Drive is…</string>
+    <string name="changing_folder">Gaan tans onvoltooide oplaaie na en verander die koppeling…</string>
+    <string name="no_notes_affected">Daar is geen notas op hierdie foon nie, dus verander niks hier nie.</string>
+    <string name="confirmed_explanation">Hulle skuif van hierdie foon na die app se asblik, waar hulle vir 30 dae bly. Die lêers in Drive word nie verander nie.</string>
+    <string name="others_explanation">Hulle teks is nie in Drive nie, of dit kon nie nagegaan word nie. Die enigste kopie is dalk op hierdie foon.</string>
+    <string name="others_keep">Hou hulle en laai hulle op na die nuwe vouer</string>
+    <string name="others_keep_sign_out">Hou hulle op hierdie foon</string>
+    <string name="others_trash">Skuif hulle vir 30 dae na die app se asblik</string>
+    <string name="change_unsaved">Die teks van ’n oop nota kon nie gestoor word nie. Gaan eers terug na daardie nota.</string>
+    <string name="change_unreachable">Google Drive kon nie bereik word om ’n onvoltooide oplaai na te gaan nie. Niks is verander nie. Probeer weer wanneer jy ’n verbinding het.</string>
+    <string name="change_sign_in_title">Meld eers by die ou rekening aan</string>
+    <string name="change_sign_in">’n Oplaai is onderbreek. Die app moet in Drive nagaan of dit ’n wysiging van ’n ander toestel oorskryf het. Nog niks is verander nie.</string>
+    <string name="skip_check_explanation">As jy nie meer by daardie rekening kan aanmeld nie, kan jy sonder die kontrole voortgaan. Jou notas op hierdie foon word nie geraak nie, maar as ’n wysiging van ’n ander toestel oorskryf is, sal die app dit nie kan herwin nie.</string>
+    <string name="skip_check">Gaan sonder die kontrole voort</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sinkronisering, %1$d nota benodig aandag</item>
+        <item quantity="other">Sinkronisering, %1$d notas benodig aandag</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d nota het uit die Drive-vouer verdwyn. Is dit met opset verwyder?</item>
+        <item quantity="other">%1$d notas het uit die Drive-vouer verdwyn. Is hulle met opset verwyder?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d nota het uit die Drive-vouer verdwyn</item>
+        <item quantity="other">%1$d notas het uit die Drive-vouer verdwyn</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d nota kon nie gesinkroniseer word nie. Die volgende sinkronisering probeer weer.</item>
+        <item quantity="other">%1$d notas kon nie gesinkroniseer word nie. Die volgende sinkronisering probeer weer.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Nog %1$d dag</item>
+        <item quantity="other">Nog %1$d dae</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d nota van hierdie foon sal na hierdie vouer opgelaai word. Notas uit die vouer sal afgelaai word. Niks word uitgevee nie.</item>
+        <item quantity="other">%1$d notas van hierdie foon sal na hierdie vouer opgelaai word. Notas uit die vouer sal afgelaai word. Niks word uitgevee nie.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d nota is veilig in Drive</item>
+        <item quantity="other">%1$d notas is veilig in Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d nota is dalk net op hierdie foon</item>
+        <item quantity="other">%1$d notas is dalk net op hierdie foon</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Speld bo vas</string>
+    <string name="unpin">Ontspeld</string>
+    <string name="pinned">Vasgespeld</string>
+    <string name="share">Deel</string>
+    <string name="share_empty">Daar is geen teks om te deel nie</string>
+    <string name="share_too_long">Hierdie nota is te lank vir Android om dit aan ’n ander app te stuur</string>
+    <string name="received_empty">Niks is gestoor nie: daar was geen teks nie</string>
+    <string name="received_not_saved">Die gedeelde teks kon nie gestoor word nie. Daar is dalk geen vry spasie nie. Moenie die app toemaak nie; dit hou aan probeer.</string>
+    <string name="behaviour">App</string>
+    <string name="app_lock">Appslot</string>
+    <string name="app_lock_explanation">Vra vir die vingerafdruk, gesig of PIN van die foon wanneer jy die app oopmaak. Dit versteek die notas vir iemand wat jou ontsluite foon in die hande het. Dit enkripteer hulle nie.</string>
+    <string name="open_last">Maak die laaste nota oop</string>
+    <string name="open_last_explanation">Begin met die nota wat oop was toe jy die app verlaat het</string>
+    <string name="language">Taal</string>
+    <string name="language_explanation">Maak die foon se instellings vir hierdie app oop</string>
+    <string name="version">Weergawe %1$s</string>
+    <string name="source_code">Bronkode</string>
+    <string name="locked">Jou notas is gesluit</string>
+    <string name="unlock">Ontsluit</string>
+    <string name="unlock_title">Ontsluit jou notas</string>
+    <string name="lock_on_title">Skakel die appslot aan</string>
+    <string name="lock_off_title">Skakel die appslot af</string>
+    <string name="message_no_screen_lock">Stel eers ’n PIN, patroon of wagwoord in die foon se instellings. Die appslot gebruik dit.</string>
+    <string name="message_lock_off">Die appslot is nou af, omdat die foon nie meer ’n skermslot het nie</string>
+    <string name="symbol_row">Ry simbole bo die sleutelbord</string>
+    <string name="symbol_task">Merkblokkie</string>
+    <string name="symbol_list">Lysitem</string>
+    <string name="symbol_heading">Opskrif</string>
+    <string name="symbol_outdent">Verklein inkeping</string>
+    <string name="symbol_indent">Vergroot inkeping</string>
+    <string name="symbol_bold">Vetdruk</string>
+    <string name="symbol_italic">Kursief</string>
+    <string name="symbol_code">Kode</string>
+    <string name="symbol_quote">Aanhaling</string>
+    <string name="symbol_link">Skakel</string>
+    <string name="symbol_strike">Deurgehaal</string>
+    <string name="full_screen">Volskerm</string>
+    <string name="leave_full_screen">Verlaat volskerm</string>
+    <string name="copy_as_utf8">Maak ’n wysigbare kopie</string>
+    <string name="widget_description">Begin ’n nuwe nota</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Vergelyk</string>
+    <string name="compare_with_other">Vergelyk met die ander weergawe</string>
+    <string name="compare_from_drive">Van Drive</string>
+    <string name="compare_from_phone">Van hierdie foon</string>
+    <string name="compare_from_device">Van “%1$s”</string>
+    <string name="compare_original">Oorspronklike nota</string>
+    <string name="compare_copy">Konflikkopie</string>
+    <string name="compare_previous">Vorige weergawe</string>
+    <string name="compare_current">Huidige teks</string>
+    <string name="compare_choose">“%1$s” het verskeie ander weergawes. Met watter een wil jy dit vergelyk?</string>
+    <string name="compare_nothing">Daar is nie meer ’n ander weergawe van hierdie nota nie. Dit is dalk hernoem, geskuif of uitgevee.</string>
+    <string name="compare_gone">“%1$s” bestaan nie meer nie. Kyk in die asblik.</string>
+    <string name="compare_damaged">Die teks van “%1$s” is op hierdie foon beskadig, dus kan dit nie vergelyk word nie.</string>
+    <string name="compare_open">Maak “%1$s” oop</string>
+    <string name="compare_same">Die tekste is dieselfde.</string>
+    <string name="compare_same_line_breaks">Die tekste is dieselfde. Die lêers verskil net in hoe reëlbreuke gestoor is: soos op Windows of soos op ander stelsels.</string>
+    <string name="compare_same_mark">Die tekste is dieselfde. Die lêers verskil net in hoe reëlbreuke gestoor is of in ’n onsigbare merk aan die begin.</string>
+    <string name="compare_same_unreadable">Wat gewys kan word, is dieselfde, maar die lêers is nie. Minstens een van hulle is nie UTF-8 nie.</string>
+    <string name="compare_rough">Hierdie tekste verskil baie, dus kan sommige reëls wat in albei is, as verander gewys word.</string>
+    <string name="compare_not_utf8">Nie UTF-8 nie, sommige karakters is dalk verkeerd</string>
+    <string name="compare_unsaved">Nog nie gestoor nie. Totdat dit gestoor is, moet albei weergawes bly.</string>
+    <string name="compare_with_current">Vergelyk met die huidige teks</string>
+    <string name="compare_removed_lines">Die verwyderde reëls is uit hierdie weergawe:</string>
+    <string name="compare_added_lines">Die bygevoegde reëls is uit hierdie weergawe:</string>
+    <string name="compare_removed_line">Verwyder: %1$s</string>
+    <string name="compare_added_line">Bygevoeg: %1$s</string>
+    <string name="compare_empty_line">leë reël</string>
+    <string name="compare_unfold">Wys hierdie reëls</string>
+    <string name="compare_keep">Hou hierdie weergawe</string>
+    <string name="compare_keep_title">Hou net een weergawe?</string>
+    <string name="compare_keep_text">“%1$s” skuif na die asblik, waar jy dit vir 30 dae kan terugstel.\n\n“%2$s” bly soos dit is.</string>
+    <string name="compare_move_to_trash">Skuif na die asblik</string>
+    <string name="compare_changed">Een van die notas het pas verander, dus is niks geskuif nie. Kyk weer na die vergelyking.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d reël is net in hierdie weergawe</item>
+        <item quantity="other">%1$d reëls is net in hierdie weergawe</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d onveranderde reël</item>
+        <item quantity="other">%1$d onveranderde reëls</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Lees</string>
+    <string name="edit_note">Wysig</string>
+    <string name="typeface_serif">Met serif</string>
+    <string name="font">Lettertipe</string>
+    <string name="list_font">Lettertipe van die notalys</string>
+    <string name="show_sizes">Wys die lêergrootte</string>
+    <string name="open_links">Skakels: onderstreep en maak met ’n tik oop</string>
+    <string name="licenses_explanation">Die lettertipes en die biblioteke vir opgemaakte teks</string>
+    <string name="save">Stoor</string>
+    <string name="do_not_save">Moenie stoor nie</string>
+    <string name="save_question">Stoor die veranderinge?</string>
+    <string name="save_question_text">As jy nie stoor nie, kry die nota sy vorige teks terug. Wat jy getik het, bly vir 30 dae onder “Vorige weergawes”.</string>
+    <string name="save_question_new">As jy nie stoor nie, skuif die nuwe nota na die asblik, waar dit vir 30 dae bly.</string>
+    <string name="message_discarded">Die veranderinge is nie gestoor nie</string>
+    <string name="reason_discarded">Nie gestoor toe die nota toegemaak is nie</string>
+    <string name="confirm_changes">Vra voordat ’n veranderde nota toegemaak word</string>
+    <string name="confirm_changes_explanation">Nie nadat jy op “Stoor” getik het nie. Die teks word ook vanself gestoor terwyl jy tik, dus gaan niks verlore as die app stop nie.</string>
+    <string name="separators">Lyne tussen notas</string>
+    <string name="sign_in_other_account">Die vouer van jou notas behoort aan ’n ander rekening. Kies daardie rekening, of meld eers in die instellings af.</string>
+    <string name="sign_in_not_available">Google laat nie aanmelding op hierdie foon of vir hierdie weergawe van die app toe nie. Dit benodig Google Play-dienste. Jou notas bly op die foon.</string>
+    <string name="message_setting_failed">Die instelling kon nie gestoor word nie. Is die foon se berging vol?</string>
+</resources>

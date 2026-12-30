@@ -40,6 +40,9 @@ android {
             keyPassword = properties.getProperty("storePassword")
         }
         buildTypes.configureEach { signingConfig = signingConfigs.getByName("personal") }
+    } else {
+        // Without this, the release build has no signature, and CI could not install it.
+        buildTypes.getByName("release").signingConfig = signingConfigs.getByName("debug")
     }
 
     buildTypes {
