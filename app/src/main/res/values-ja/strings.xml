@@ -117,7 +117,7 @@
     <string name="result_folder_unavailable">フォルダがドライブで利用できないか、ドライブのゴミ箱に入っています。これによるメモの変更はありません。</string>
     <string name="result_sign_in_needed">Google への再ログインが必要です。ログインするまで、変更はスマートフォンに残ります。</string>
     <string name="result_drive_error">Google ドライブに接続できないか、リクエストが拒否されました。変更はスマートフォンに残り、後で送信されます。</string>
-    <string name="database_unreadable">このスマートフォンのメモを読み込めません。アプリは何も変更、削除していません。アプリを閉じて、もう一度開いてください。古いバージョンをインストールした場合は、新しいバージョンをインストールし直してください。</string>
+    <string name="database_unreadable">このスマートフォンのメモを読み込めません。アプリはメモの変更や削除を一切行っていません。アプリを閉じて、もう一度開いてください。古いバージョンをインストールした場合は、新しいバージョンをインストールし直してください。</string>
     <string name="result_storage_error">スマートフォンにメモを保存できませんでした。空き容量を確認してください。</string>
     <string name="not_in_drive_explanation">ファイルが完全に削除されたか、アプリがファイルにアクセスできなくなりました。メモはまだこのスマートフォンにあります。</string>
     <string name="delete_from_phone">スマートフォンから削除</string>

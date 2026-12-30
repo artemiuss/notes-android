@@ -78,8 +78,8 @@
     <string name="notice_conflict_copy">आपके टाइप करने के दौरान यह नोट Drive में बदल गया। आपका टेक्स्ट अब इस अलग कॉपी में है। मूल नोट में Drive वाला वर्शन है।</string>
     <string name="notice_new_note">आपके टाइप करने के दौरान मूल नोट हटा दिया गया। आपका टेक्स्ट नए नोट “%1$s” के तौर पर सेव किया गया।</string>
     <string name="notice_removed">यह नोट हटा दिया गया है और ट्रैश में है। अगर आप टेक्स्ट बदलते हैं, तो यह एक नया नोट बन जाएगा।</string>
-    <string name="mark_conflict_phone">यह नोट इस फ़ोन पर और Drive में, दोनों जगह बदला गया। इस कॉपी में इस फ़ोन वाला वर्शन है और मूल नोट में Drive वाला। दोनों रखे गए हैं।</string>
-    <string name="mark_conflict_drive">यह नोट इस फ़ोन पर और Drive में, दोनों जगह बदला गया। यह Drive वाला वर्शन है और इस फ़ोन वाला वर्शन एक अलग कॉपी में है। दोनों रखे गए हैं।</string>
+    <string name="mark_conflict_phone">यह नोट इस फ़ोन पर और Drive में, दोनों जगह बदला गया। इस कॉपी में इस फ़ोन वाला वर्शन है और मूल नोट में Drive वाला। दोनों वर्शन रखे गए हैं।</string>
+    <string name="mark_conflict_drive">यह नोट इस फ़ोन पर और Drive में, दोनों जगह बदला गया। यह Drive वाला वर्शन है और इस फ़ोन वाला वर्शन एक अलग कॉपी में है। दोनों वर्शन रखे गए हैं।</string>
     <string name="mark_recovered">यह टेक्स्ट किसी दूसरे डिवाइस पर लिखा गया था और एक अपलोड ने इसे ओवरराइट कर दिया था। ऐप्लिकेशन ने इसे एक अलग नोट के तौर पर सेव किया है।</string>
     <string name="mark_recovered_several">हो सकता है कि किसी अपलोड ने दूसरे डिवाइस के टेक्स्ट ओवरराइट कर दिए हों। वे 30 दिनों तक इस नोट के पिछले वर्शन में रहेंगे।</string>
     <string name="mark_removal_asked">Drive के फ़ोल्डर से एक साथ कई नोट गायब हो गए हैं और यह उनमें से एक है।</string>
@@ -143,8 +143,8 @@
     <!-- Trash and versions -->
     <string name="trash_hint">नोट इस ट्रैश में 30 दिनों तक रहते हैं।</string>
     <string name="trash_empty">ट्रैश खाली है। मिटाए गए नोट यहां 30 दिनों तक रहते हैं।</string>
-    <string name="versions_hint">सिंक से बदले गए टेक्स्ट और वे बदलाव जो आपने सेव नहीं किए, यहां 30 दिनों तक रहते हैं। “वापस लाएं” पर टैप करने से एक नया नोट बनता है।</string>
-    <string name="versions_empty">कोई पिछला वर्शन नहीं है। सिंक से बदले गए टेक्स्ट और वे बदलाव जो आपने सेव नहीं किए, यहां 30 दिनों तक रहते हैं।</string>
+    <string name="versions_hint">सिंक ने जिन टेक्स्ट की जगह नया टेक्स्ट रखा, वे और जो बदलाव आपने सेव नहीं किए, यहां 30 दिनों तक रहते हैं। “वापस लाएं” पर टैप करने से एक नया नोट बनता है।</string>
+    <string name="versions_empty">कोई पिछला वर्शन नहीं है। सिंक जिन टेक्स्ट की जगह नया टेक्स्ट रखता है, वे और जो बदलाव आप सेव नहीं करते, यहां 30 दिनों तक रहते हैं।</string>
     <string name="reason_deleted_on_phone">इस फ़ोन पर मिटाया गया</string>
     <string name="reason_removed_in_drive">Drive में मिटाया गया या दूसरी जगह ले जाया गया</string>
     <string name="reason_folder_changed">Drive का फ़ोल्डर या खाता बदला गया</string>
@@ -174,7 +174,7 @@
     <string name="font_size_value">%1$d sp</string>
     <string name="font_sample">- [ ] पौधों को पानी देना</string>
     <string name="lists">सूचियां</string>
-    <string name="density_comfortable">खुला</string>
+    <string name="density_comfortable">आरामदायक</string>
     <string name="density_compact">कॉम्पैक्ट, स्क्रीन पर ज़्यादा नोट</string>
     <string name="show_previews">टेक्स्ट की शुरुआत दिखाएं</string>
     <string name="about">ऐप्लिकेशन के बारे में</string>
@@ -194,7 +194,7 @@
     <string name="change_folder">फ़ोल्डर बदलें</string>
     <string name="new_folder">नया फ़ोल्डर: %1$s</string>
     <string name="old_folder">मौजूदा फ़ोल्डर: %1$s</string>
-    <string name="checking_notes">देखा जा रहा है कि कौनसे नोट Drive में सुरक्षित हैं…</string>
+    <string name="checking_notes">देखा जा रहा है कि कौन से नोट Drive में सुरक्षित हैं…</string>
     <string name="changing_folder">अधूरे अपलोड देखे जा रहे हैं और कनेक्शन बदला जा रहा है…</string>
     <string name="no_notes_affected">इस फ़ोन पर कोई नोट नहीं है, इसलिए यहां कुछ नहीं बदलेगा।</string>
     <string name="confirmed_explanation">वे इस फ़ोन से ऐप्लिकेशन के ट्रैश में चले जाएंगे और वहां 30 दिनों तक रहेंगे। Drive में मौजूद फ़ाइलों पर कोई असर नहीं पड़ेगा।</string>
@@ -336,7 +336,7 @@
     <string name="list_font">नोट की सूची का फ़ॉन्ट</string>
     <string name="show_sizes">फ़ाइल का साइज़ दिखाएं</string>
     <string name="open_links">लिंक: अंडरलाइन करें और टैप करने पर खोलें</string>
-    <string name="licenses_explanation">फ़ॉन्ट और फ़ॉर्मैट किए गए टेक्स्ट की लाइब्रेरी</string>
+    <string name="licenses_explanation">फ़ॉन्ट और फ़ॉर्मैट किए गए टेक्स्ट के लिए इस्तेमाल हुई लाइब्रेरी</string>
     <string name="save">सेव करें</string>
     <string name="do_not_save">सेव न करें</string>
     <string name="save_question">बदलाव सेव करें?</string>

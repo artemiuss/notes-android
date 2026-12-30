@@ -112,7 +112,7 @@
     <string name="no_activity">还没有任何活动。</string>
     <string name="result_finished">已完成，没有出现问题</string>
     <string name="result_no_folder">尚未连接 Google 云端硬盘文件夹。笔记仅保存在此手机上。</string>
-    <string name="result_already_running">另一次同步仍在进行中。</string>
+    <string name="result_already_running">当时另一次同步仍在进行。</string>
     <string name="result_cancelled">同步被中断，下次同步时会继续。</string>
     <string name="result_folder_unavailable">该文件夹在云端硬盘中无法访问，或已在云端硬盘的回收站中。笔记没有因此发生任何更改。</string>
     <string name="result_sign_in_needed">Google 要求您重新登录。在此之前，更改会保留在手机上。</string>
