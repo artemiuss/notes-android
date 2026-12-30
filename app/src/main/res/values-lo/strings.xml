@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">ໂນ້ດ</string>
+    <string name="back">ກັບຄືນ</string>
+    <string name="cancel">ຍົກເລີກ</string>
+    <string name="clear">ລຶບລ້າງ</string>
+    <string name="connect">ເຊື່ອມຕໍ່ Google Drive</string>
+    <string name="connect_short">ເຊື່ອມຕໍ່</string>
+    <string name="choose_folder">ເລືອກໂຟນເດີ</string>
+    <string name="decide">ຕັດສິນໃຈ</string>
+    <string name="delete">ລຶບ</string>
+    <string name="got_it">ເຂົ້າໃຈແລ້ວ</string>
+    <string name="more_options">ຕົວເລືອກເພີ່ມເຕີມ</string>
+    <string name="name">ຊື່</string>
+    <string name="open">ເປີດ</string>
+    <string name="previous_versions">ເວີຊັນກ່ອນໜ້າ</string>
+    <string name="rename">ປ່ຽນຊື່</string>
+    <string name="restore">ກູ້ຄືນ</string>
+    <string name="sort_selected">ເລືອກແລ້ວ</string>
+    <string name="sign_in">ເຂົ້າສູ່ລະບົບ</string>
+    <string name="sign_out">ອອກຈາກລະບົບ</string>
+    <string name="sync">ການຊິ້ງຂໍ້ມູນ</string>
+    <string name="syncing">ກຳລັງຊິ້ງຂໍ້ມູນ…</string>
+    <string name="trash">ຖັງຂີ້ເຫຍື້ອ</string>
+    <string name="try_again">ລອງໃໝ່</string>
+    <string name="undo">ຍົກເລີກການເຮັດ</string>
+    <string name="yesterday">ມື້ວານນີ້</string>
+    <string name="last_sync">ຊິ້ງຂໍ້ມູນຫຼ້າສຸດ: %1$s</string>
+    <string name="note_text">ຂໍ້ຄວາມຂອງໂນ້ດ</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">ຍ້າຍໄປຖັງຂີ້ເຫຍື້ອແລ້ວ</string>
+    <string name="message_connect_first">ເຊື່ອມຕໍ່ Google Drive ເພື່ອຊິ້ງຂໍ້ມູນໂນ້ດ</string>
+    <string name="message_failed">ເຮັດບໍ່ສຳເລັດ. ບໍ່ມີຫຍັງປ່ຽນແປງ.</string>
+    <string name="message_folder">ເຊື່ອມຕໍ່ກັບໂຟນເດີ “%1$s” ແລ້ວ</string>
+    <string name="message_restored">ກູ້ຄືນເປັນ “%1$s” ແລ້ວ</string>
+    <string name="message_signed_out">ອອກຈາກລະບົບແລ້ວ</string>
+    <string name="message_settings_lost">ການຕັ້ງຄ່າເສຍຫາຍ ແລະ ຖືກຕັ້ງກັບເປັນຄ່າເລີ່ມຕົ້ນ. ໂນ້ດທີ່ປັກໝຸດໄວ້ບໍ່ໄດ້ຖືກປັກໝຸດອີກຕໍ່ໄປ, ແຕ່ຕົວໂນ້ດບໍ່ໄດ້ຮັບຜົນກະທົບ.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">ຂໍ້ຂັດແຍ່ງ: ເວີຊັນຈາກ Drive</string>
+    <string name="state_conflict_phone">ຂໍ້ຂັດແຍ່ງ: ເວີຊັນຈາກໂທລະສັບ</string>
+    <string name="state_damaged">ເສຍຫາຍໃນໂທລະສັບນີ້</string>
+    <string name="state_not_in_drive">ບໍ່ມີຢູ່ໃນ Drive</string>
+    <string name="state_only_on_phone">ຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ</string>
+    <string name="state_recovered">ຂໍ້ຄວາມທີ່ກູ້ຄືນມາ</string>
+    <string name="state_removal_approved">ຈະຖືກເອົາອອກໃນການຊິ້ງຂໍ້ມູນເທື່ອຕໍ່ໄປ</string>
+    <string name="state_removal_asked">ຖືກເອົາອອກຈາກ Drive ບໍ?</string>
+    <string name="state_synced">ຊິ້ງຂໍ້ມູນແລ້ວ</string>
+    <string name="state_waiting">ກຳລັງລໍຖ້າອັບໂຫຼດ</string>
+
+    <!-- Note list -->
+    <string name="notes">ໂນ້ດ</string>
+    <string name="new_note">ໂນ້ດໃໝ່</string>
+    <string name="new_note_name">ໂນ້ດໃໝ່.md</string>
+    <string name="no_notes">ຍັງບໍ່ມີໂນ້ດເທື່ອ. ແຕະ + ເພື່ອຂຽນໂນ້ດທຳອິດ.</string>
+    <string name="date">ວັນທີ</string>
+    <string name="sorted">ຈັດຮຽງ: %1$s</string>
+    <string name="sort_newest">ໃໝ່ສຸດກ່ອນ</string>
+    <string name="sort_oldest">ເກົ່າສຸດກ່ອນ</string>
+    <string name="sort_a_z">ຊື່, A ຫາ Z</string>
+    <string name="sort_z_a">ຊື່, Z ຫາ A</string>
+    <string name="search">ຊອກຫາ</string>
+    <string name="search_hint">ຊອກຫາໃນຊື່ ແລະ ຂໍ້ຄວາມ</string>
+    <string name="close_search">ປິດການຊອກຫາ</string>
+    <string name="nothing_found">ບໍ່ພົບຫຍັງສຳລັບ “%1$s”</string>
+    <string name="banner_unsaved">ບໍ່ສາມາດບັນທຶກຂໍ້ຄວາມຂອງ “%1$s” ໄດ້. ຢ່າປິດແອັບ; ແອັບກຳລັງພະຍາຍາມຢູ່.</string>
+    <string name="banner_sign_in">ການຊິ້ງຂໍ້ມູນຢຸດແລ້ວ: Google ຂໍໃຫ້ທ່ານເຂົ້າສູ່ລະບົບອີກຄັ້ງ. ໂນ້ດຂອງທ່ານປອດໄພຢູ່ໃນໂທລະສັບນີ້.</string>
+    <string name="banner_not_connected">ໂນ້ດຂອງທ່ານຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ. ເຊື່ອມຕໍ່ Google Drive ເພື່ອຊິ້ງຂໍ້ມູນ.</string>
+    <string name="banner_no_folder">ເລືອກໂຟນເດີ Google Drive ທີ່ມີໂນ້ດຂອງທ່ານ.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">ຍັງບໍ່ໄດ້ບັນທຶກ</string>
+    <string name="editor_saving">ກຳລັງບັນທຶກ…</string>
+    <string name="editor_waiting">ບັນທຶກໃນໂທລະສັບແລ້ວ, ກຳລັງລໍຖ້າອັບໂຫຼດ</string>
+    <string name="save_failed">ບໍ່ສາມາດບັນທຶກຂໍ້ຄວາມໃນໂທລະສັບໄດ້. ອາດບໍ່ມີພື້ນທີ່ຫວ່າງ. ຂໍ້ຄວາມຍັງຢູ່ບ່ອນນີ້ ແລະ ແອັບກຳລັງພະຍາຍາມຢູ່. ຢ່າປິດແອັບ.</string>
+    <string name="notice_conflict_copy">ໂນ້ດນີ້ຖືກປ່ຽນແປງໃນ Drive ໃນຂະນະທີ່ທ່ານກຳລັງພິມ. ຕອນນີ້ຂໍ້ຄວາມຂອງທ່ານຢູ່ໃນສຳເນົາແຍກຕ່າງຫາກນີ້. ໂນ້ດຕົ້ນສະບັບມີເວີຊັນຈາກ Drive.</string>
+    <string name="notice_new_note">ໂນ້ດຕົ້ນສະບັບຖືກເອົາອອກໃນຂະນະທີ່ທ່ານກຳລັງພິມ. ຂໍ້ຄວາມຂອງທ່ານຖືກບັນທຶກເປັນໂນ້ດໃໝ່ “%1$s”.</string>
+    <string name="notice_removed">ໂນ້ດນີ້ຖືກເອົາອອກແລ້ວ ແລະ ຢູ່ໃນຖັງຂີ້ເຫຍື້ອ. ຖ້າທ່ານແກ້ໄຂຂໍ້ຄວາມ, ມັນຈະກາຍເປັນໂນ້ດໃໝ່.</string>
+    <string name="mark_conflict_phone">ໂນ້ດນີ້ຖືກປ່ຽນແປງທັງໃນໂທລະສັບນີ້ ແລະ ໃນ Drive. ສຳເນົານີ້ມີເວີຊັນຈາກໂທລະສັບນີ້; ໂນ້ດຕົ້ນສະບັບມີເວີຊັນຈາກ Drive. ທັງສອງເວີຊັນຖືກເກັບໄວ້.</string>
+    <string name="mark_conflict_drive">ໂນ້ດນີ້ຖືກປ່ຽນແປງທັງໃນໂທລະສັບນີ້ ແລະ ໃນ Drive. ນີ້ແມ່ນເວີຊັນຈາກ Drive; ເວີຊັນຈາກໂທລະສັບນີ້ຢູ່ໃນສຳເນົາແຍກຕ່າງຫາກ. ທັງສອງເວີຊັນຖືກເກັບໄວ້.</string>
+    <string name="mark_recovered">ຂໍ້ຄວາມນີ້ຖືກຂຽນໃນອຸປະກອນອື່ນ ແລະ ຖືກການອັບໂຫຼດຂຽນທັບ. ແອັບໄດ້ບັນທຶກມັນເປັນໂນ້ດແຍກຕ່າງຫາກ.</string>
+    <string name="mark_recovered_several">ການອັບໂຫຼດອາດໄດ້ຂຽນທັບຂໍ້ຄວາມຈາກອຸປະກອນອື່ນ. ຂໍ້ຄວາມເຫຼົ່ານັ້ນຈະຢູ່ໃນເວີຊັນກ່ອນໜ້າຂອງໂນ້ດນີ້ເປັນເວລາ 30 ມື້.</string>
+    <string name="mark_removal_asked">ໂນ້ດຫຼາຍລາຍການຫາຍໄປຈາກໂຟນເດີ Drive ພ້ອມກັນ, ແລະ ນີ້ແມ່ນໜຶ່ງໃນນັ້ນ.</string>
+    <string name="read_only_not_utf8">ໄຟລ໌ນີ້ບໍ່ແມ່ນ UTF-8, ສະນັ້ນຈຶ່ງອ່ານໄດ້ຢ່າງດຽວຢູ່ບ່ອນນີ້. ຕົວອັກສອນບາງຕົວອາດບໍ່ຖືກຕ້ອງ. ທ່ານສາມາດແກ້ໄຂສຳເນົາແບບ UTF-8 ໄດ້, ສ່ວນໄຟລ໌ນີ້ຈະຍັງຄືເກົ່າ.</string>
+    <string name="read_only_too_large">ໄຟລ໌ນີ້ໃຫຍ່ກວ່າ 2 MB, ສະນັ້ນຈຶ່ງອ່ານໄດ້ຢ່າງດຽວຢູ່ບ່ອນນີ້.</string>
+    <string name="damaged_explanation">ຂໍ້ຄວາມຂອງໂນ້ດນີ້ເສຍຫາຍໃນໂທລະສັບນີ້. ຖ້າໂນ້ດຢູ່ໃນ Drive, ການຊິ້ງຂໍ້ມູນເທື່ອຕໍ່ໄປຈະດາວໂຫຼດມັນອີກຄັ້ງ. ໃຫ້ເບິ່ງເວີຊັນກ່ອນໜ້ານຳ.</string>
+    <string name="note_missing">ບໍ່ມີໂນ້ດນີ້ອີກແລ້ວ. ໃຫ້ເບິ່ງໃນຖັງຂີ້ເຫຍື້ອ.</string>
+    <string name="redo">ເຮັດໃໝ່</string>
+    <string name="find_in_note">ຊອກຫາໃນໂນ້ດ</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">ຜົນກ່ອນໜ້າ</string>
+    <string name="find_next">ຜົນຕໍ່ໄປ</string>
+    <string name="line_numbers">ໝາຍເລກແຖວ</string>
+    <string name="current_line">ໄຮໄລ້ແຖວປັດຈຸບັນ</string>
+    <string name="highlight">ໄຮໄລ້ Markdown</string>
+    <string name="auto_indent">ຫຍໍ້ໜ້າແຖວໃໝ່ຄືກັບແຖວກ່ອນໜ້າ</string>
+    <string name="auto_capitals">ເລີ່ມປະໂຫຍກດ້ວຍໂຕພິມໃຫຍ່</string>
+    <string name="suggestions">ແນະນຳ ແລະ ແກ້ໄຂຄຳສັບ</string>
+    <string name="line_spacing">ໄລຍະຫ່າງລະຫວ່າງແຖວ</string>
+    <string name="line_spacing_tight">ແຄບ</string>
+    <string name="line_spacing_normal">ປົກກະຕິ</string>
+    <string name="line_spacing_wide">ກວ້າງ</string>
+
+    <!-- Sync -->
+    <string name="sync_now">ຊິ້ງຂໍ້ມູນດຽວນີ້</string>
+    <string name="never_synced">ຍັງບໍ່ໄດ້ຊິ້ງຂໍ້ມູນ</string>
+    <string name="last_success">ຊິ້ງຂໍ້ມູນສຳເລັດຫຼ້າສຸດ: %1$s</string>
+    <string name="needs_attention">ຕ້ອງກວດເບິ່ງ</string>
+    <string name="activity">ການເຄື່ອນໄຫວ</string>
+    <string name="no_activity">ຍັງບໍ່ມີຫຍັງເກີດຂຶ້ນ.</string>
+    <string name="result_finished">ສຳເລັດໂດຍບໍ່ມີບັນຫາ</string>
+    <string name="result_no_folder">ບໍ່ໄດ້ເຊື່ອມຕໍ່ໂຟນເດີ Google Drive. ໂນ້ດຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ.</string>
+    <string name="result_already_running">ການຊິ້ງຂໍ້ມູນອື່ນຍັງດຳເນີນຢູ່.</string>
+    <string name="result_cancelled">ການຊິ້ງຂໍ້ມູນຖືກຂັດຈັງຫວະ. ເທື່ອຕໍ່ໄປຈະສືບຕໍ່.</string>
+    <string name="result_folder_unavailable">ໂຟນເດີບໍ່ສາມາດໃຊ້ໄດ້ໃນ Drive ຫຼື ຢູ່ໃນຖັງຂີ້ເຫຍື້ອຂອງ Drive. ບໍ່ມີໂນ້ດໃດຖືກປ່ຽນແປງຍ້ອນເຫດນີ້.</string>
+    <string name="result_sign_in_needed">Google ຂໍໃຫ້ທ່ານເຂົ້າສູ່ລະບົບອີກຄັ້ງ. ຈົນກວ່າຈະເຖິງຕອນນັ້ນ, ການປ່ຽນແປງຈະຢູ່ໃນໂທລະສັບ.</string>
+    <string name="result_drive_error">ບໍ່ສາມາດຕິດຕໍ່ Google Drive ໄດ້ ຫຼື ມັນປະຕິເສດຄຳຂໍ. ການປ່ຽນແປງຈະຢູ່ໃນໂທລະສັບ ແລະ ຈະຖືກສົ່ງໃນພາຍຫຼັງ.</string>
+    <string name="database_unreadable">ບໍ່ສາມາດອ່ານໂນ້ດໃນໂທລະສັບນີ້ໄດ້. ແອັບບໍ່ໄດ້ປ່ຽນແປງ ຫຼື ລຶບຫຍັງ. ໃຫ້ປິດແອັບແລ້ວເປີດຄືນໃໝ່. ຖ້າທ່ານຕິດຕັ້ງເວີຊັນເກົ່າ, ໃຫ້ຕິດຕັ້ງເວີຊັນໃໝ່ອີກຄັ້ງ.</string>
+    <string name="result_storage_error">ໂທລະສັບບໍ່ສາມາດບັນທຶກໂນ້ດໄດ້. ໃຫ້ກວດສອບພື້ນທີ່ຫວ່າງ.</string>
+    <string name="not_in_drive_explanation">ໄຟລ໌ຖືກລຶບຖາວອນແລ້ວ ຫຼື ແອັບບໍ່ມີສິດເຂົ້າເຖິງມັນອີກ. ໂນ້ດຍັງຢູ່ໃນໂທລະສັບນີ້.</string>
+    <string name="delete_from_phone">ລຶບອອກຈາກໂທລະສັບ</string>
+    <string name="upload_again">ອັບໂຫຼດໃສ່ Drive ອີກຄັ້ງ</string>
+    <string name="removals_explanation">ໂນ້ດເຫຼົ່ານັ້ນຍັງຢູ່ໃນໂທລະສັບນີ້. ພວກມັນຖືກເອົາອອກໂດຍຕັ້ງໃຈແມ່ນບໍ?</string>
+    <string name="remove_from_phone">ແມ່ນ, ຍ້າຍໄປຖັງຂີ້ເຫຍື້ອ</string>
+    <string name="keep_and_upload">ບໍ່ແມ່ນ, ອັບໂຫຼດອີກຄັ້ງ</string>
+    <string name="event_uploaded">ອັບໂຫຼດແລ້ວ</string>
+    <string name="event_downloaded">ດາວໂຫຼດແລ້ວ</string>
+    <string name="event_created">ສ້າງໃນ Drive ແລ້ວ</string>
+    <string name="event_trashed">ຍ້າຍໄປຖັງຂີ້ເຫຍື້ອໃນ Drive ແລ້ວ</string>
+    <string name="event_removed">ຍ້າຍໄປຖັງຂີ້ເຫຍື້ອໃນໂທລະສັບນີ້ແລ້ວ</string>
+    <string name="event_deletion_cancelled">ຍົກເລີກການລຶບແລ້ວ, ໂນ້ດຖືກປ່ຽນແປງໃນ Drive</string>
+    <string name="event_conflict">ຂໍ້ຂັດແຍ່ງ, ເກັບໄວ້ທັງສອງເວີຊັນ</string>
+    <string name="event_recovered">ກູ້ຄືນຂໍ້ຄວາມທີ່ຖືກຂຽນທັບແລ້ວ</string>
+    <string name="event_renamed">ປ່ຽນຊື່ໃນ Drive ແລ້ວ</string>
+    <string name="event_name_replaced">ຖືກປ່ຽນຊື່ທັງສອງຝ່າຍ, ໃຊ້ຊື່ຈາກ Drive</string>
+    <string name="event_previous_name">ຊື່ໃນໂທລະສັບ: %1$s</string>
+    <string name="event_not_in_drive">ບໍ່ພົບໃນ Drive</string>
+    <string name="event_history_unavailable">ບໍ່ສາມາດກວດສອບໄດ້ວ່າມີການແກ້ໄຂຖືກຂຽນທັບຫຼືບໍ່</string>
+    <string name="event_failed">ບໍ່ໄດ້ຊິ້ງຂໍ້ມູນ</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">ໂນ້ດຈະຢູ່ໃນຖັງຂີ້ເຫຍື້ອນີ້ເປັນເວລາ 30 ມື້.</string>
+    <string name="trash_empty">ຖັງຂີ້ເຫຍື້ອຫວ່າງເປົ່າ. ໂນ້ດທີ່ລຶບແລ້ວຈະຢູ່ບ່ອນນີ້ເປັນເວລາ 30 ມື້.</string>
+    <string name="versions_hint">ຂໍ້ຄວາມທີ່ຖືກແທນທີ່ໂດຍການຊິ້ງຂໍ້ມູນ ແລະ ການປ່ຽນແປງທີ່ທ່ານບໍ່ໄດ້ບັນທຶກ ຈະຢູ່ບ່ອນນີ້ເປັນເວລາ 30 ມື້. ການແຕະ “ກູ້ຄືນ” ຈະສ້າງໂນ້ດໃໝ່.</string>
+    <string name="versions_empty">ບໍ່ມີເວີຊັນກ່ອນໜ້າ. ຂໍ້ຄວາມທີ່ຖືກແທນທີ່ໂດຍການຊິ້ງຂໍ້ມູນ ແລະ ການປ່ຽນແປງທີ່ທ່ານບໍ່ໄດ້ບັນທຶກ ຈະຢູ່ບ່ອນນີ້ເປັນເວລາ 30 ມື້.</string>
+    <string name="reason_deleted_on_phone">ຖືກລຶບໃນໂທລະສັບນີ້</string>
+    <string name="reason_removed_in_drive">ຖືກລຶບ ຫຼື ຍ້າຍໃນ Drive</string>
+    <string name="reason_folder_changed">ປ່ຽນໂຟນເດີ Drive ຫຼື ບັນຊີແລ້ວ</string>
+    <string name="reason_previous_version">ຖືກແທນທີ່ດ້ວຍເວີຊັນຈາກ Drive</string>
+    <string name="reason_overwritten">ຖືກການອັບໂຫຼດຂຽນທັບໃນ Drive</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">ເບິ່ງຂໍ້ຄວາມ</string>
+    <string name="saved_damaged">ຂໍ້ຄວາມນີ້ເສຍຫາຍໃນໂທລະສັບ ແລະ ບໍ່ສາມາດສະແດງໄດ້.</string>
+    <string name="saved_missing">ລາຍການນີ້ບໍ່ຢູ່ໃນຖັງຂີ້ເຫຍື້ອອີກແລ້ວ.</string>
+
+    <!-- Settings -->
+    <string name="settings">ການຕັ້ງຄ່າ</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">ຖ້າບໍ່ມີມັນ, ໂນ້ດຈະຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ</string>
+    <string name="account">ບັນຊີ</string>
+    <string name="folder">ໂຟນເດີ</string>
+    <string name="no_folder">ຍັງບໍ່ໄດ້ເລືອກ</string>
+    <string name="sign_out_explanation">ແອັບຈະສະແດງກ່ອນວ່າຈະເກີດຫຍັງຂຶ້ນກັບໂນ້ດ</string>
+    <string name="theme">ຮູບແບບສີສັນ</string>
+    <string name="theme_system">ຕາມລະບົບ</string>
+    <string name="theme_light">ແຈ້ງ</string>
+    <string name="theme_dark">ມືດ</string>
+    <string name="typeface_monospace">ໂມໂນສະເປສຂອງລະບົບ</string>
+    <string name="typeface_sans">ແຊນເຊຣິຟ</string>
+    <string name="wrap_lines">ຕັດແຖວຍາວລົງແຖວໃໝ່</string>
+    <string name="font_size">ຂະໜາດຕົວອັກສອນ</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] ຫົດນ້ຳຕົ້ນໄມ້</string>
+    <string name="lists">ລາຍການ</string>
+    <string name="density_comfortable">ສະບາຍຕາ</string>
+    <string name="density_compact">ກະທັດຮັດ, ເຫັນໂນ້ດຫຼາຍຂຶ້ນໃນໜ້າຈໍ</string>
+    <string name="show_previews">ສະແດງຕອນຕົ້ນຂອງຂໍ້ຄວາມ</string>
+    <string name="about">ກ່ຽວກັບແອັບ</string>
+    <string name="licenses">ລິຂະສິດ</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">ແອັບເກັບໂນ້ດຂອງທ່ານເປັນໄຟລ໌ .md ແລະ .txt ທຳມະດາ ໃນໂຟນເດີ Google Drive ທີ່ທ່ານເລືອກ.</string>
+    <string name="sign_in_privacy">Google ຈະຂໍສິດເຂົ້າເຖິງ Google Drive. ໂນ້ດຈະຖືກສົ່ງລະຫວ່າງໂທລະສັບນີ້ ແລະ Google Drive ເທົ່ານັ້ນ.</string>
+    <string name="sign_in_google">ເຂົ້າສູ່ລະບົບດ້ວຍ Google</string>
+    <string name="sign_in_refused">ບໍ່ໄດ້ຮັບສິດເຂົ້າເຖິງ. ຖ້າບໍ່ມີສິດນີ້, ການຊິ້ງຂໍ້ມູນຈະບໍ່ເຮັດວຽກ.</string>
+    <string name="drive_unreachable">ບໍ່ສາມາດຕິດຕໍ່ Google Drive ໄດ້. ໃຫ້ກວດສອບການເຊື່ອມຕໍ່ອິນເຕີເນັດ.</string>
+    <string name="my_drive">Drive ຂອງຂ້ອຍ</string>
+    <string name="folder_explanation">ເປີດໂຟນເດີທີ່ມີໂນ້ດຂອງທ່ານ. ໄຟລ໌ .md ແລະ .txt ໃນໂຟນເດີຈະຖືກຊິ້ງຂໍ້ມູນ; ໂຟນເດີຍ່ອຍຈະບໍ່ຖືກຊິ້ງຂໍ້ມູນ.</string>
+    <string name="no_subfolders">ບໍ່ມີໂຟນເດີຍ່ອຍຢູ່ບ່ອນນີ້</string>
+    <string name="use_this_folder">ໃຊ້ໂຟນເດີນີ້</string>
+    <string name="connect_folder">ເຊື່ອມຕໍ່ໂຟນເດີ</string>
+    <string name="change_folder">ປ່ຽນໂຟນເດີ</string>
+    <string name="new_folder">ໂຟນເດີໃໝ່: %1$s</string>
+    <string name="old_folder">ໂຟນເດີປັດຈຸບັນ: %1$s</string>
+    <string name="checking_notes">ກຳລັງກວດສອບວ່າໂນ້ດໃດປອດໄພຢູ່ໃນ Drive…</string>
+    <string name="changing_folder">ກຳລັງກວດສອບການອັບໂຫຼດທີ່ຍັງບໍ່ແລ້ວ ແລະ ກຳລັງປ່ຽນການເຊື່ອມຕໍ່…</string>
+    <string name="no_notes_affected">ບໍ່ມີໂນ້ດຢູ່ໃນໂທລະສັບນີ້, ສະນັ້ນຈະບໍ່ມີຫຍັງປ່ຽນແປງຢູ່ບ່ອນນີ້.</string>
+    <string name="confirmed_explanation">ໂນ້ດເຫຼົ່ານີ້ຈະຍ້າຍຈາກໂທລະສັບນີ້ໄປຖັງຂີ້ເຫຍື້ອຂອງແອັບ ແລະ ຈະຢູ່ບ່ອນນັ້ນເປັນເວລາ 30 ມື້. ໄຟລ໌ໃນ Drive ຈະບໍ່ຖືກປ່ຽນແປງ.</string>
+    <string name="others_explanation">ຂໍ້ຄວາມຂອງໂນ້ດເຫຼົ່ານີ້ບໍ່ຢູ່ໃນ Drive ຫຼື ບໍ່ສາມາດກວດສອບໄດ້. ສຳເນົາດຽວທີ່ມີອາດຢູ່ໃນໂທລະສັບນີ້.</string>
+    <string name="others_keep">ເກັບໄວ້ ແລະ ອັບໂຫຼດໃສ່ໂຟນເດີໃໝ່</string>
+    <string name="others_keep_sign_out">ເກັບໄວ້ໃນໂທລະສັບນີ້</string>
+    <string name="others_trash">ຍ້າຍໄປຖັງຂີ້ເຫຍື້ອຂອງແອັບເປັນເວລາ 30 ມື້</string>
+    <string name="change_unsaved">ບໍ່ສາມາດບັນທຶກຂໍ້ຄວາມຂອງໂນ້ດທີ່ເປີດຢູ່ໄດ້. ໃຫ້ກັບໄປທີ່ໂນ້ດນັ້ນກ່ອນ.</string>
+    <string name="change_unreachable">ບໍ່ສາມາດຕິດຕໍ່ Google Drive ເພື່ອກວດສອບການອັບໂຫຼດທີ່ຍັງບໍ່ແລ້ວໄດ້. ບໍ່ມີຫຍັງປ່ຽນແປງ. ໃຫ້ລອງໃໝ່ເມື່ອມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ.</string>
+    <string name="change_sign_in_title">ເຂົ້າສູ່ລະບົບບັນຊີເກົ່າກ່ອນ</string>
+    <string name="change_sign_in">ການອັບໂຫຼດເທື່ອໜຶ່ງຖືກຂັດຈັງຫວະ. ແອັບຕ້ອງກວດສອບໃນ Drive ວ່າມັນໄດ້ຂຽນທັບການແກ້ໄຂຈາກອຸປະກອນອື່ນຫຼືບໍ່. ຍັງບໍ່ມີຫຍັງຖືກປ່ຽນແປງເທື່ອ.</string>
+    <string name="skip_check_explanation">ຖ້າທ່ານບໍ່ສາມາດເຂົ້າສູ່ລະບົບບັນຊີນັ້ນໄດ້ອີກ, ທ່ານສາມາດສືບຕໍ່ໂດຍບໍ່ຕ້ອງກວດສອບ. ໂນ້ດຂອງທ່ານໃນໂທລະສັບນີ້ຈະບໍ່ໄດ້ຮັບຜົນກະທົບ, ແຕ່ຖ້າການແກ້ໄຂຈາກອຸປະກອນອື່ນຖືກຂຽນທັບ, ແອັບຈະບໍ່ສາມາດກູ້ຄືນໄດ້.</string>
+    <string name="skip_check">ສືບຕໍ່ໂດຍບໍ່ກວດສອບ</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="other">ການຊິ້ງຂໍ້ມູນ, ມີໂນ້ດ %1$d ລາຍການທີ່ຕ້ອງກວດເບິ່ງ</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="other">ໂນ້ດ %1$d ລາຍການຫາຍໄປຈາກໂຟນເດີ Drive. ຖືກເອົາອອກໂດຍຕັ້ງໃຈແມ່ນບໍ?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="other">ໂນ້ດ %1$d ລາຍການຫາຍໄປຈາກໂຟນເດີ Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="other">ບໍ່ສາມາດຊິ້ງຂໍ້ມູນໂນ້ດ %1$d ລາຍການໄດ້. ການຊິ້ງຂໍ້ມູນເທື່ອຕໍ່ໄປຈະລອງໃໝ່.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="other">ຍັງເຫຼືອອີກ %1$d ມື້</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="other">ໂນ້ດ %1$d ລາຍການຈາກໂທລະສັບນີ້ຈະຖືກອັບໂຫຼດໃສ່ໂຟນເດີນີ້. ໂນ້ດຈາກໂຟນເດີຈະຖືກດາວໂຫຼດ. ບໍ່ມີຫຍັງຖືກລຶບ.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="other">ໂນ້ດ %1$d ລາຍການປອດໄພຢູ່ໃນ Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="other">ໂນ້ດ %1$d ລາຍການອາດຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">ປັກໝຸດໄວ້ເທິງສຸດ</string>
+    <string name="unpin">ຖອນປັກໝຸດ</string>
+    <string name="pinned">ປັກໝຸດໄວ້</string>
+    <string name="share">ແບ່ງປັນ</string>
+    <string name="share_empty">ບໍ່ມີຂໍ້ຄວາມໃຫ້ແບ່ງປັນ</string>
+    <string name="share_too_long">ໂນ້ດນີ້ຍາວເກີນໄປທີ່ Android ຈະສົ່ງຕໍ່ໃຫ້ແອັບອື່ນໄດ້</string>
+    <string name="received_empty">ບໍ່ມີຫຍັງຖືກບັນທຶກ: ບໍ່ມີຂໍ້ຄວາມຢູ່ໃນນັ້ນ</string>
+    <string name="received_not_saved">ບໍ່ສາມາດບັນທຶກຂໍ້ຄວາມທີ່ແບ່ງປັນມາໄດ້. ອາດບໍ່ມີພື້ນທີ່ຫວ່າງ. ຢ່າປິດແອັບ; ແອັບກຳລັງພະຍາຍາມຢູ່.</string>
+    <string name="behaviour">ແອັບ</string>
+    <string name="app_lock">ການລັອກແອັບ</string>
+    <string name="app_lock_explanation">ຂໍລາຍນິ້ວມື, ໃບໜ້າ ຫຼື PIN ຂອງໂທລະສັບເມື່ອທ່ານເປີດແອັບ. ນີ້ຈະເຊື່ອງໂນ້ດຈາກຄົນທີ່ກຳລັງຖືໂທລະສັບຂອງທ່ານທີ່ປົດລັອກແລ້ວ. ມັນບໍ່ໄດ້ເຂົ້າລະຫັດໂນ້ດ.</string>
+    <string name="open_last">ເປີດໂນ້ດຫຼ້າສຸດ</string>
+    <string name="open_last_explanation">ເລີ່ມຈາກໂນ້ດທີ່ເປີດຢູ່ຕອນທີ່ທ່ານອອກຈາກແອັບ</string>
+    <string name="language">ພາສາ</string>
+    <string name="language_explanation">ເປີດການຕັ້ງຄ່າໂທລະສັບສຳລັບແອັບນີ້</string>
+    <string name="version">ເວີຊັນ %1$s</string>
+    <string name="source_code">ຊອດໂຄ້ດ</string>
+    <string name="locked">ໂນ້ດຂອງທ່ານຖືກລັອກໄວ້</string>
+    <string name="unlock">ປົດລັອກ</string>
+    <string name="unlock_title">ປົດລັອກໂນ້ດຂອງທ່ານ</string>
+    <string name="lock_on_title">ເປີດການລັອກແອັບ</string>
+    <string name="lock_off_title">ປິດການລັອກແອັບ</string>
+    <string name="message_no_screen_lock">ໃຫ້ຕັ້ງ PIN, ຮູບແບບປົດລັອກ ຫຼື ລະຫັດຜ່ານໃນການຕັ້ງຄ່າຂອງໂທລະສັບກ່ອນ. ການລັອກແອັບຈະໃຊ້ອັນນັ້ນ.</string>
+    <string name="message_lock_off">ການລັອກແອັບປິດຢູ່ຕອນນີ້, ເພາະວ່າໂທລະສັບບໍ່ມີການລັອກໜ້າຈໍອີກແລ້ວ</string>
+    <string name="symbol_row">ແຖວສັນຍາລັກຢູ່ເໜືອແປ້ນພິມ</string>
+    <string name="symbol_task">ກ່ອງໝາຍ</string>
+    <string name="symbol_list">ລາຍການແບບຂໍ້</string>
+    <string name="symbol_heading">ຫົວຂໍ້</string>
+    <string name="symbol_outdent">ຫຼຸດການຫຍໍ້ໜ້າ</string>
+    <string name="symbol_indent">ເພີ່ມການຫຍໍ້ໜ້າ</string>
+    <string name="symbol_bold">ຕົວໜາ</string>
+    <string name="symbol_italic">ຕົວອຽງ</string>
+    <string name="symbol_code">ໂຄ້ດ</string>
+    <string name="symbol_quote">ຄຳອ້າງອີງ</string>
+    <string name="symbol_link">ລິ້ງ</string>
+    <string name="symbol_strike">ຂີດຂ້າອອກ</string>
+    <string name="full_screen">ເຕັມຈໍ</string>
+    <string name="leave_full_screen">ອອກຈາກໂໝດເຕັມຈໍ</string>
+    <string name="copy_as_utf8">ສ້າງສຳເນົາທີ່ແກ້ໄຂໄດ້</string>
+    <string name="widget_description">ເລີ່ມໂນ້ດໃໝ່</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">ປຽບທຽບ</string>
+    <string name="compare_with_other">ປຽບທຽບກັບອີກເວີຊັນໜຶ່ງ</string>
+    <string name="compare_from_drive">ຈາກ Drive</string>
+    <string name="compare_from_phone">ຈາກໂທລະສັບນີ້</string>
+    <string name="compare_from_device">ຈາກ “%1$s”</string>
+    <string name="compare_original">ໂນ້ດຕົ້ນສະບັບ</string>
+    <string name="compare_copy">ສຳເນົາຈາກຂໍ້ຂັດແຍ່ງ</string>
+    <string name="compare_previous">ເວີຊັນກ່ອນໜ້າ</string>
+    <string name="compare_current">ຂໍ້ຄວາມປັດຈຸບັນ</string>
+    <string name="compare_choose">“%1$s” ມີເວີຊັນອື່ນຫຼາຍເວີຊັນ. ທ່ານຕ້ອງການປຽບທຽບກັບເວີຊັນໃດ?</string>
+    <string name="compare_nothing">ບໍ່ມີເວີຊັນອື່ນຂອງໂນ້ດນີ້ອີກແລ້ວ. ມັນອາດຖືກປ່ຽນຊື່, ຖືກຍ້າຍ ຫຼື ຖືກລຶບ.</string>
+    <string name="compare_gone">ບໍ່ມີ “%1$s” ອີກແລ້ວ. ໃຫ້ເບິ່ງໃນຖັງຂີ້ເຫຍື້ອ.</string>
+    <string name="compare_damaged">ຂໍ້ຄວາມຂອງ “%1$s” ເສຍຫາຍໃນໂທລະສັບນີ້, ສະນັ້ນຈຶ່ງບໍ່ສາມາດປຽບທຽບໄດ້.</string>
+    <string name="compare_open">ເປີດ “%1$s”</string>
+    <string name="compare_same">ທັງສອງຂໍ້ຄວາມຄືກັນ.</string>
+    <string name="compare_same_line_breaks">ທັງສອງຂໍ້ຄວາມຄືກັນ. ໄຟລ໌ຕ່າງກັນພຽງແຕ່ວິທີເກັບການຂຶ້ນແຖວໃໝ່: ແບບ Windows ຫຼື ແບບລະບົບອື່ນ.</string>
+    <string name="compare_same_mark">ທັງສອງຂໍ້ຄວາມຄືກັນ. ໄຟລ໌ຕ່າງກັນພຽງແຕ່ວິທີເກັບການຂຶ້ນແຖວໃໝ່ ຫຼື ເຄື່ອງໝາຍທີ່ເບິ່ງບໍ່ເຫັນຢູ່ຕອນຕົ້ນ.</string>
+    <string name="compare_same_unreadable">ສິ່ງທີ່ສະແດງໄດ້ແມ່ນຄືກັນ, ແຕ່ໄຟລ໌ບໍ່ຄືກັນ. ຢ່າງໜ້ອຍໜຶ່ງໄຟລ໌ບໍ່ແມ່ນ UTF-8.</string>
+    <string name="compare_rough">ຂໍ້ຄວາມເຫຼົ່ານີ້ແຕກຕ່າງກັນຫຼາຍ, ສະນັ້ນບາງແຖວທີ່ມີຢູ່ໃນທັງສອງອາດຖືກສະແດງວ່າມີການປ່ຽນແປງ.</string>
+    <string name="compare_not_utf8">ບໍ່ແມ່ນ UTF-8, ຕົວອັກສອນບາງຕົວອາດບໍ່ຖືກຕ້ອງ</string>
+    <string name="compare_unsaved">ຍັງບໍ່ໄດ້ບັນທຶກ. ຈົນກວ່າຈະບັນທຶກແລ້ວ, ຕ້ອງເກັບທັງສອງເວີຊັນໄວ້.</string>
+    <string name="compare_with_current">ປຽບທຽບກັບຂໍ້ຄວາມປັດຈຸບັນ</string>
+    <string name="compare_removed_lines">ແຖວທີ່ຖືກເອົາອອກມາຈາກເວີຊັນນີ້:</string>
+    <string name="compare_added_lines">ແຖວທີ່ຖືກເພີ່ມມາຈາກເວີຊັນນີ້:</string>
+    <string name="compare_removed_line">ເອົາອອກແລ້ວ: %1$s</string>
+    <string name="compare_added_line">ເພີ່ມແລ້ວ: %1$s</string>
+    <string name="compare_empty_line">ແຖວຫວ່າງ</string>
+    <string name="compare_unfold">ສະແດງແຖວເຫຼົ່ານີ້</string>
+    <string name="compare_keep">ເກັບເວີຊັນນີ້ໄວ້</string>
+    <string name="compare_keep_title">ເກັບໄວ້ພຽງເວີຊັນດຽວບໍ?</string>
+    <string name="compare_keep_text">“%1$s” ຈະຍ້າຍໄປຖັງຂີ້ເຫຍື້ອ, ເຊິ່ງທ່ານສາມາດກູ້ຄືນຈາກບ່ອນນັ້ນໄດ້ພາຍໃນ 30 ມື້.\n\n“%2$s” ຈະຍັງຄືເກົ່າ.</string>
+    <string name="compare_move_to_trash">ຍ້າຍໄປຖັງຂີ້ເຫຍື້ອ</string>
+    <string name="compare_changed">ໂນ້ດລາຍການໜຶ່ງຫາກໍຖືກປ່ຽນແປງ, ສະນັ້ນຈຶ່ງບໍ່ມີຫຍັງຖືກຍ້າຍ. ໃຫ້ເບິ່ງການປຽບທຽບອີກຄັ້ງ.</string>
+    <plurals name="compare_only_here">
+        <item quantity="other">%1$d ແຖວມີຢູ່ໃນເວີຊັນນີ້ເທົ່ານັ້ນ</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="other">%1$d ແຖວບໍ່ມີການປ່ຽນແປງ</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">ອ່ານ</string>
+    <string name="edit_note">ແກ້ໄຂ</string>
+    <string name="typeface_serif">ເຊຣິຟ</string>
+    <string name="font">ຟອນ</string>
+    <string name="list_font">ຟອນຂອງລາຍການໂນ້ດ</string>
+    <string name="show_sizes">ສະແດງຂະໜາດໄຟລ໌</string>
+    <string name="open_links">ລິ້ງ: ຂີດກ້ອງ ແລະ ເປີດເມື່ອແຕະ</string>
+    <string name="licenses_explanation">ຟອນ ແລະ ໄລບຣາຣີສຳລັບຂໍ້ຄວາມທີ່ຈັດຮູບແບບ</string>
+    <string name="save">ບັນທຶກ</string>
+    <string name="do_not_save">ບໍ່ບັນທຶກ</string>
+    <string name="save_question">ບັນທຶກການປ່ຽນແປງບໍ?</string>
+    <string name="save_question_text">ຖ້າທ່ານບໍ່ບັນທຶກ, ໂນ້ດຈະກັບໄປໃຊ້ຂໍ້ຄວາມເກົ່າ. ສິ່ງທີ່ທ່ານພິມໄວ້ຈະຢູ່ໃນ “ເວີຊັນກ່ອນໜ້າ” ເປັນເວລາ 30 ມື້.</string>
+    <string name="save_question_new">ຖ້າທ່ານບໍ່ບັນທຶກ, ໂນ້ດໃໝ່ຈະຍ້າຍໄປຖັງຂີ້ເຫຍື້ອ ແລະ ຈະຢູ່ບ່ອນນັ້ນເປັນເວລາ 30 ມື້.</string>
+    <string name="message_discarded">ບໍ່ໄດ້ບັນທຶກການປ່ຽນແປງ</string>
+    <string name="reason_discarded">ບໍ່ໄດ້ບັນທຶກຕອນປິດໂນ້ດ</string>
+    <string name="confirm_changes">ຖາມກ່ອນປິດໂນ້ດທີ່ມີການປ່ຽນແປງ</string>
+    <string name="confirm_changes_explanation">ບໍ່ຖາມຫຼັງຈາກແຕະ “ບັນທຶກ”. ຂໍ້ຄວາມຍັງຖືກບັນທຶກເອງໃນຂະນະທີ່ທ່ານພິມ, ສະນັ້ນຈະບໍ່ມີຫຍັງເສຍຫາຍໄປຖ້າແອັບຢຸດເຮັດວຽກ.</string>
+    <string name="separators">ເສັ້ນຂັ້ນລະຫວ່າງໂນ້ດ</string>
+    <string name="sign_in_other_account">ນີ້ບໍ່ແມ່ນບັນຊີທີ່ເປັນເຈົ້າຂອງໂຟນເດີໂນ້ດຂອງທ່ານ. ໃຫ້ເລືອກບັນຊີນັ້ນ ຫຼື ອອກຈາກລະບົບໃນການຕັ້ງຄ່າກ່ອນ.</string>
+    <string name="sign_in_not_available">Google ບໍ່ອະນຸຍາດໃຫ້ເຂົ້າສູ່ລະບົບໃນໂທລະສັບນີ້ ຫຼື ສຳລັບແອັບເວີຊັນນີ້. ມັນຕ້ອງໃຊ້ບໍລິການ Google Play. ໂນ້ດຂອງທ່ານຈະຢູ່ໃນໂທລະສັບ.</string>
+    <string name="message_setting_failed">ບໍ່ສາມາດບັນທຶກການຕັ້ງຄ່າໄດ້. ພື້ນທີ່ຈັດເກັບຂໍ້ມູນຂອງໂທລະສັບເຕັມແລ້ວບໍ?</string>
+</resources>
