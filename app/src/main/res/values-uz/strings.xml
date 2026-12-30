@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Qaydlar</string>
+    <string name="back">Orqaga</string>
+    <string name="cancel">Bekor qilish</string>
+    <string name="clear">Tozalash</string>
+    <string name="connect">Google Driveni ulash</string>
+    <string name="connect_short">Ulash</string>
+    <string name="choose_folder">Jildni tanlash</string>
+    <string name="decide">Hal qilish</string>
+    <string name="delete">Oʻchirish</string>
+    <string name="got_it">Tushunarli</string>
+    <string name="more_options">Yana</string>
+    <string name="name">Nomi</string>
+    <string name="open">Ochish</string>
+    <string name="previous_versions">Avvalgi versiyalar</string>
+    <string name="rename">Qayta nomlash</string>
+    <string name="restore">Tiklash</string>
+    <string name="sort_selected">Tanlangan</string>
+    <string name="sign_in">Kirish</string>
+    <string name="sign_out">Chiqish</string>
+    <string name="sync">Sinxronizatsiya</string>
+    <string name="syncing">Sinxronlanmoqda…</string>
+    <string name="trash">Chiqitdon</string>
+    <string name="try_again">Qayta urinish</string>
+    <string name="undo">Bekor qilish</string>
+    <string name="yesterday">Kecha</string>
+    <string name="last_sync">Oxirgi sinxronizatsiya: %1$s</string>
+    <string name="note_text">Qayd matni</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Chiqitdonga olindi</string>
+    <string name="message_connect_first">Qaydlarni sinxronlash uchun Google Driveni ulang</string>
+    <string name="message_failed">Bajarilmadi. Hech narsa oʻzgartirilmadi.</string>
+    <string name="message_folder">“%1$s” jildi ulandi</string>
+    <string name="message_restored">“%1$s” nomi bilan tiklandi</string>
+    <string name="message_signed_out">Hisobdan chiqdingiz</string>
+    <string name="message_settings_lost">Sozlamalar buzilgan edi va standart holatga qaytarildi. Mahkamlangan qaydlar endi mahkamlanmagan, lekin qaydlarning oʻziga taʼsir qilmadi.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Ziddiyat: Drivedagi versiya</string>
+    <string name="state_conflict_phone">Ziddiyat: telefondagi versiya</string>
+    <string name="state_damaged">Bu telefonda buzilgan</string>
+    <string name="state_not_in_drive">Driveda yoʻq</string>
+    <string name="state_only_on_phone">Faqat shu telefonda</string>
+    <string name="state_recovered">Tiklangan matn</string>
+    <string name="state_removal_approved">Keyingi sinxronizatsiyada olib tashlanadi</string>
+    <string name="state_removal_asked">Drivedan olib tashlanganmi?</string>
+    <string name="state_synced">Sinxronlangan</string>
+    <string name="state_waiting">Drivega yuklanishini kutmoqda</string>
+
+    <!-- Note list -->
+    <string name="notes">Qaydlar</string>
+    <string name="new_note">Yangi qayd</string>
+    <string name="new_note_name">Yangi qayd.md</string>
+    <string name="no_notes">Hozircha qaydlar yoʻq. Birinchisini yozish uchun + tugmasiga tegining.</string>
+    <string name="date">Sana</string>
+    <string name="sorted">Tartib: %1$s</string>
+    <string name="sort_newest">Avval yangilari</string>
+    <string name="sort_oldest">Avval eskilari</string>
+    <string name="sort_a_z">Nomi, A dan Z gacha</string>
+    <string name="sort_z_a">Nomi, Z dan A gacha</string>
+    <string name="search">Qidiruv</string>
+    <string name="search_hint">Nomlar va matnlardan qidirish</string>
+    <string name="close_search">Qidiruvni yopish</string>
+    <string name="nothing_found">“%1$s” boʻyicha hech narsa topilmadi</string>
+    <string name="banner_unsaved">“%1$s” matni saqlanmadi. Ilovani yopmang, u saqlashga urinishda davom etmoqda.</string>
+    <string name="banner_sign_in">Sinxronizatsiya toʻxtadi: Google hisobga qayta kirishingizni soʻramoqda. Qaydlaringiz shu telefonda xavfsiz turibdi.</string>
+    <string name="banner_not_connected">Qaydlaringiz faqat shu telefonda. Ularni sinxronlash uchun Google Driveni ulang.</string>
+    <string name="banner_no_folder">Google Driveda qaydlaringiz joylashgan jildni tanlang.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Saqlanmagan</string>
+    <string name="editor_saving">Saqlanmoqda…</string>
+    <string name="editor_waiting">Telefonda saqlandi, Drivega yuklanishini kutmoqda</string>
+    <string name="save_failed">Matnni telefonda saqlab boʻlmadi. Boʻsh joy qolmagan boʻlishi mumkin. Matn hali shu yerda va ilova saqlashga urinishda davom etmoqda. Ilovani yopmang.</string>
+    <string name="notice_conflict_copy">Siz yozayotganda bu qayd Driveda oʻzgardi. Matningiz endi shu alohida nusxada. Asl qaydda Drivedagi versiya turibdi.</string>
+    <string name="notice_new_note">Siz yozayotganda asl qayd olib tashlandi. Matningiz “%1$s” nomli yangi qayd sifatida saqlandi.</string>
+    <string name="notice_removed">Bu qayd olib tashlangan va chiqitdonda turibdi. Agar matnni oʻzgartirsangiz, u yangi qaydga aylanadi.</string>
+    <string name="mark_conflict_phone">Qayd shu telefonda ham, Driveda ham oʻzgartirilgan. Bu nusxada shu telefondagi versiya, asl qaydda esa Drivedagi versiya turibdi. Ikkalasi ham saqlab qolindi.</string>
+    <string name="mark_conflict_drive">Qayd shu telefonda ham, Driveda ham oʻzgartirilgan. Bu Drivedagi versiya, shu telefondagi versiya esa alohida nusxada. Ikkalasi ham saqlab qolindi.</string>
+    <string name="mark_recovered">Bu matn boshqa qurilmada yozilgan va Drivega yuklash vaqtida boshqa matn bilan almashtirilgan. Ilova uni alohida qayd sifatida saqladi.</string>
+    <string name="mark_recovered_several">Drivega yuklash vaqtida boshqa qurilmadagi matnlar boshqa matn bilan almashtirilgan boʻlishi mumkin. Ular 30 kun davomida shu qaydning avvalgi versiyalari orasida turadi.</string>
+    <string name="mark_removal_asked">Drive jildidan birdaniga koʻp qaydlar yoʻqolib qoldi, bu ham shulardan biri.</string>
+    <string name="read_only_not_utf8">Bu fayl UTF-8 emas, shuning uchun uni bu yerda faqat oʻqish mumkin. Ayrim belgilar notoʻgʻri boʻlishi mumkin. UTF-8 nusxasini tahrirlash mumkin, bu fayl esa oʻzgarmaydi.</string>
+    <string name="read_only_too_large">Bu fayl 2 MB dan katta, shuning uchun uni bu yerda faqat oʻqish mumkin.</string>
+    <string name="damaged_explanation">Bu telefonda qayd matni buzilgan. Agar qayd Driveda boʻlsa, keyingi sinxronizatsiya uni qaytadan yuklab oladi. Avvalgi versiyalarni ham koʻring.</string>
+    <string name="note_missing">Bu qayd endi mavjud emas. Chiqitdondan qarang.</string>
+    <string name="redo">Qaytarish</string>
+    <string name="find_in_note">Qayddan topish</string>
+    <string name="find_position">%1$d / %2$d</string>
+    <string name="find_previous">Oldingi moslik</string>
+    <string name="find_next">Keyingi moslik</string>
+    <string name="line_numbers">Qator raqamlari</string>
+    <string name="current_line">Joriy qatorni ajratib koʻrsatish</string>
+    <string name="highlight">Markdownni ajratib koʻrsatish</string>
+    <string name="auto_indent">Yangi qatorga oldingisidek xatboshi berish</string>
+    <string name="auto_capitals">Gapni bosh harf bilan boshlash</string>
+    <string name="suggestions">Soʻzlarni taklif qilish va tuzatish</string>
+    <string name="line_spacing">Qatorlar oraligʻi</string>
+    <string name="line_spacing_tight">Tor</string>
+    <string name="line_spacing_normal">Oddiy</string>
+    <string name="line_spacing_wide">Keng</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Hozir sinxronlash</string>
+    <string name="never_synced">Hali sinxronlanmagan</string>
+    <string name="last_success">Oxirgi muvaffaqiyatli sinxronizatsiya: %1$s</string>
+    <string name="needs_attention">Eʼtibor talab qiladi</string>
+    <string name="activity">Amallar</string>
+    <string name="no_activity">Hozircha hech narsa sodir boʻlmadi.</string>
+    <string name="result_finished">Muammosiz yakunlandi</string>
+    <string name="result_no_folder">Google Drive jildi ulanmagan. Qaydlar faqat shu telefonda.</string>
+    <string name="result_already_running">Oʻsha paytda boshqa sinxronizatsiya hali davom etayotgan edi.</string>
+    <string name="result_cancelled">Sinxronizatsiya uzilib qoldi. Keyingisi uni davom ettiradi.</string>
+    <string name="result_folder_unavailable">Jild Driveda mavjud emas yoki u yerda chiqitdonda. Shu sababli hech bir qayd oʻzgartirilmadi.</string>
+    <string name="result_sign_in_needed">Google hisobga qayta kirishingizni soʻramoqda. Ungacha oʻzgarishlar telefonda qoladi.</string>
+    <string name="result_drive_error">Google Drivega ulanib boʻlmadi yoki u soʻrovni rad etdi. Oʻzgarishlar telefonda qoladi va keyinroq yuboriladi.</string>
+    <string name="database_unreadable">Bu telefondagi qaydlarni oʻqib boʻlmayapti. Ilova hech narsani oʻzgartirmadi va oʻchirmadi. Ilovani yoping va qaytadan oching. Agar eskiroq versiyani oʻrnatgan boʻlsangiz, yangirogʻini qaytadan oʻrnating.</string>
+    <string name="result_storage_error">Telefon qaydlarni saqlay olmadi. Boʻsh joyni tekshiring.</string>
+    <string name="not_in_drive_explanation">Fayl butunlay oʻchirilgan yoki ilova unga ruxsatini yoʻqotgan. Qayd hali ham shu telefonda.</string>
+    <string name="delete_from_phone">Telefondan oʻchirish</string>
+    <string name="upload_again">Drivega qayta yuklash</string>
+    <string name="removals_explanation">Ular hali ham shu telefonda. Ular ataylab olib tashlanganmi?</string>
+    <string name="remove_from_phone">Ha, chiqitdonga olish</string>
+    <string name="keep_and_upload">Yoʻq, qayta yuklash</string>
+    <string name="event_uploaded">Drivega yuklandi</string>
+    <string name="event_downloaded">Yuklab olindi</string>
+    <string name="event_created">Driveda yaratildi</string>
+    <string name="event_trashed">Drivedagi chiqitdonga olindi</string>
+    <string name="event_removed">Shu telefondagi chiqitdonga olindi</string>
+    <string name="event_deletion_cancelled">Oʻchirish bekor qilindi, chunki qayd Driveda oʻzgartirilgan</string>
+    <string name="event_conflict">Ziddiyat, ikkala versiya ham saqlab qolindi</string>
+    <string name="event_recovered">Almashtirilgan matn tiklandi</string>
+    <string name="event_renamed">Driveda qayta nomlandi</string>
+    <string name="event_name_replaced">Ikki tomonda ham qayta nomlangan, Drivedagi nomi qoldirildi</string>
+    <string name="event_previous_name">Telefondagi nomi: %1$s</string>
+    <string name="event_not_in_drive">Drivedan topilmadi</string>
+    <string name="event_history_unavailable">Biror tahrir yoʻqolgan-yoʻqolmaganini tekshirib boʻlmadi</string>
+    <string name="event_failed">Sinxronlanmadi</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Qaydlar bu chiqitdonda 30 kun turadi.</string>
+    <string name="trash_empty">Chiqitdon boʻsh. Oʻchirilgan qaydlar bu yerda 30 kun turadi.</string>
+    <string name="versions_hint">Sinxronizatsiya almashtirgan matnlar va siz saqlamagan oʻzgarishlar bu yerda 30 kun turadi. Tiklaganda yangi qayd yaratiladi.</string>
+    <string name="versions_empty">Avvalgi versiyalar yoʻq. Sinxronizatsiya almashtirgan matnlar va siz saqlamagan oʻzgarishlar bu yerda 30 kun turadi.</string>
+    <string name="reason_deleted_on_phone">Shu telefonda oʻchirilgan</string>
+    <string name="reason_removed_in_drive">Driveda oʻchirilgan yoki boshqa joyga olingan</string>
+    <string name="reason_folder_changed">Drive jildi yoki hisob oʻzgargan</string>
+    <string name="reason_previous_version">Drivedagi versiya bilan almashtirilgan</string>
+    <string name="reason_overwritten">Drivega yuklash vaqtida almashtirilgan</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Matnni koʻrish</string>
+    <string name="saved_damaged">Bu matn telefonda buzilgan, uni koʻrsatib boʻlmaydi.</string>
+    <string name="saved_missing">Bu yozuv endi chiqitdonda yoʻq.</string>
+
+    <!-- Settings -->
+    <string name="settings">Sozlamalar</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Usiz qaydlar faqat shu telefonda qoladi</string>
+    <string name="account">Hisob</string>
+    <string name="folder">Jild</string>
+    <string name="no_folder">Hali tanlanmagan</string>
+    <string name="sign_out_explanation">Ilova avval qaydlar bilan nima boʻlishini koʻrsatadi</string>
+    <string name="theme">Mavzu</string>
+    <string name="theme_system">Tizimdagidek</string>
+    <string name="theme_light">Yorugʻ</string>
+    <string name="theme_dark">Tungi</string>
+    <string name="typeface_monospace">Tizimning teng enli shrifti</string>
+    <string name="typeface_sans">Serifsiz</string>
+    <string name="wrap_lines">Uzun qatorlarni boʻlish</string>
+    <string name="font_size">Shrift hajmi</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Gullarni sugʻorish</string>
+    <string name="lists">Roʻyxatlar</string>
+    <string name="density_comfortable">Keng</string>
+    <string name="density_compact">Ixcham, ekranda koʻproq qayd</string>
+    <string name="show_previews">Matn boshini koʻrsatish</string>
+    <string name="about">Ilova haqida</string>
+    <string name="licenses">Litsenziyalar</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Ilova qaydlaringizni Google Driveda oʻzingiz tanlagan jildda oddiy .md va .txt fayllari sifatida saqlaydi.</string>
+    <string name="sign_in_privacy">Google sizdan Google Drivega ruxsat soʻraydi. Qaydlar faqat shu telefon va Google Drive oʻrtasida uzatiladi.</string>
+    <string name="sign_in_google">Google orqali kirish</string>
+    <string name="sign_in_refused">Ruxsat berilmadi. Usiz sinxronizatsiya ishlay olmaydi.</string>
+    <string name="drive_unreachable">Google Drivega ulanib boʻlmadi. Internet aloqasini tekshiring.</string>
+    <string name="my_drive">My Drive</string>
+    <string name="folder_explanation">Qaydlaringiz joylashgan jildni oching. Undagi .md va .txt fayllar sinxronlanadi, ichki jildlar esa sinxronlanmaydi.</string>
+    <string name="no_subfolders">Bu yerda ichki jildlar yoʻq</string>
+    <string name="use_this_folder">Shu jilddan foydalanish</string>
+    <string name="connect_folder">Jildni ulash</string>
+    <string name="change_folder">Jildni oʻzgartirish</string>
+    <string name="new_folder">Yangi jild: %1$s</string>
+    <string name="old_folder">Joriy jild: %1$s</string>
+    <string name="checking_notes">Qaysi qaydlar Driveda xavfsiz turgani tekshirilmoqda…</string>
+    <string name="changing_folder">Tugallanmagan yuklashlar tekshirilmoqda va ulanish oʻzgartirilmoqda…</string>
+    <string name="no_notes_affected">Bu telefonda qaydlar yoʻq, shuning uchun bu yerda hech narsa oʻzgarmaydi.</string>
+    <string name="confirmed_explanation">Ular shu telefondan ilova chiqitdoniga olinadi va u yerda 30 kun turadi. Drivedagi fayllar oʻzgarmaydi.</string>
+    <string name="others_explanation">Ularning matni Driveda yoʻq yoki buni tekshirib boʻlmadi. Yagona nusxa shu telefonda boʻlishi mumkin.</string>
+    <string name="others_keep">Qoldirish va yangi jildga yuklash</string>
+    <string name="others_keep_sign_out">Shu telefonda qoldirish</string>
+    <string name="others_trash">Ilova chiqitdoniga 30 kunga olish</string>
+    <string name="change_unsaved">Ochiq turgan qayd matnini saqlab boʻlmadi. Avval oʻsha qaydga qayting.</string>
+    <string name="change_unreachable">Tugallanmagan yuklashni tekshirish uchun Google Drivega ulanib boʻlmadi. Hech narsa oʻzgartirilmadi. Internet aloqasi boʻlganda qayta urining.</string>
+    <string name="change_sign_in_title">Avval eski hisobga kiring</string>
+    <string name="change_sign_in">Drivega bitta yuklash uzilib qolgan. Shu sababli boshqa qurilmada qilingan tahrir yoʻqolgan-yoʻqolmaganini ilova Driveda tekshirishi kerak. Hozircha hech narsa oʻzgartirilmadi.</string>
+    <string name="skip_check_explanation">Agar u hisobga endi kira olmasangiz, tekshiruvsiz davom etishingiz mumkin. Shu telefondagi qaydlaringizga taʼsir qilmaydi, lekin boshqa qurilmada qilingan tahrir yoʻqolgan boʻlsa, ilova uni tiklay olmaydi.</string>
+    <string name="skip_check">Tekshiruvsiz davom etish</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sinxronizatsiya, %1$d ta qayd eʼtibor talab qiladi</item>
+        <item quantity="other">Sinxronizatsiya, %1$d ta qayd eʼtibor talab qiladi</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive jildidan %1$d ta qayd yoʻqolib qoldi. U ataylab olib tashlanganmi?</item>
+        <item quantity="other">Drive jildidan %1$d ta qayd yoʻqolib qoldi. Ular ataylab olib tashlanganmi?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive jildidan %1$d ta qayd yoʻqolib qoldi</item>
+        <item quantity="other">Drive jildidan %1$d ta qayd yoʻqolib qoldi</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d ta qaydni sinxronlab boʻlmadi. Keyingi sinxronizatsiya qayta urinadi.</item>
+        <item quantity="other">%1$d ta qaydni sinxronlab boʻlmadi. Keyingi sinxronizatsiya qayta urinadi.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d kun qoldi</item>
+        <item quantity="other">%1$d kun qoldi</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">Shu telefondagi %1$d ta qayd bu jildga yuklanadi. Jilddagi qaydlar telefonga yuklab olinadi. Hech narsa oʻchirilmaydi.</item>
+        <item quantity="other">Shu telefondagi %1$d ta qayd bu jildga yuklanadi. Jilddagi qaydlar telefonga yuklab olinadi. Hech narsa oʻchirilmaydi.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d ta qayd Driveda xavfsiz turibdi</item>
+        <item quantity="other">%1$d ta qayd Driveda xavfsiz turibdi</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d ta qayd faqat shu telefonda boʻlishi mumkin</item>
+        <item quantity="other">%1$d ta qayd faqat shu telefonda boʻlishi mumkin</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Yuqoriga mahkamlash</string>
+    <string name="unpin">Yechib olish</string>
+    <string name="pinned">Mahkamlangan</string>
+    <string name="share">Ulashish</string>
+    <string name="share_empty">Ulashish uchun matn yoʻq</string>
+    <string name="share_too_long">Bu qayd juda uzun, Android uni boshqa ilovaga uzata olmaydi</string>
+    <string name="received_empty">Hech narsa saqlanmadi: unda matn yoʻq edi</string>
+    <string name="received_not_saved">Ulashilgan matnni saqlab boʻlmadi. Boʻsh joy qolmagan boʻlishi mumkin. Ilovani yopmang, u saqlashga urinishda davom etmoqda.</string>
+    <string name="behaviour">Ilova</string>
+    <string name="app_lock">Ilova qulfi</string>
+    <string name="app_lock_explanation">Ilovani ochganda telefonning barmoq izi, yuz yoki PIN kodini soʻraydi. Bu qaydlarni qulfi ochiq telefoningizni qoʻlida ushlab turgan odamdan yashiradi. Qaydlar shifrlanmaydi.</string>
+    <string name="open_last">Oxirgi qaydni ochish</string>
+    <string name="open_last_explanation">Ilovadan chiqqanda ochiq turgan qayddan boshlash</string>
+    <string name="language">Til</string>
+    <string name="language_explanation">Telefonda shu ilovaning sozlamalarini ochadi</string>
+    <string name="version">Versiya: %1$s</string>
+    <string name="source_code">Manba kodi</string>
+    <string name="locked">Qaydlaringiz qulflangan</string>
+    <string name="unlock">Qulfni ochish</string>
+    <string name="unlock_title">Qaydlaringiz qulfini oching</string>
+    <string name="lock_on_title">Ilova qulfini yoqish</string>
+    <string name="lock_off_title">Ilova qulfini oʻchirish</string>
+    <string name="message_no_screen_lock">Avval telefon sozlamalarida PIN kod, grafik kalit yoki parol oʻrnating. Ilova qulfi shundan foydalanadi.</string>
+    <string name="message_lock_off">Ilova qulfi endi oʻchiq, chunki telefonda ekran qulfi yoʻq</string>
+    <string name="symbol_row">Klaviatura ustidagi belgilar qatori</string>
+    <string name="symbol_task">Katakcha</string>
+    <string name="symbol_list">Roʻyxat bandi</string>
+    <string name="symbol_heading">Sarlavha</string>
+    <string name="symbol_outdent">Xatboshini kamaytirish</string>
+    <string name="symbol_indent">Xatboshini oshirish</string>
+    <string name="symbol_bold">Qalin</string>
+    <string name="symbol_italic">Kursiv</string>
+    <string name="symbol_code">Kod</string>
+    <string name="symbol_quote">Iqtibos</string>
+    <string name="symbol_link">Havola</string>
+    <string name="symbol_strike">Usti chizilgan</string>
+    <string name="full_screen">Butun ekran</string>
+    <string name="leave_full_screen">Butun ekrandan chiqish</string>
+    <string name="copy_as_utf8">Tahrirlanadigan nusxa yaratish</string>
+    <string name="widget_description">Yangi qayd boshlaydi</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Taqqoslash</string>
+    <string name="compare_with_other">Boshqa versiya bilan taqqoslash</string>
+    <string name="compare_from_drive">Drivedan</string>
+    <string name="compare_from_phone">Shu telefondan</string>
+    <string name="compare_from_device">“%1$s” qurilmasidan</string>
+    <string name="compare_original">Asl qayd</string>
+    <string name="compare_copy">Ziddiyat nusxasi</string>
+    <string name="compare_previous">Avvalgi versiya</string>
+    <string name="compare_current">Joriy matn</string>
+    <string name="compare_choose">“%1$s” qaydining yana bir nechta versiyasi bor. Qaysi biri bilan taqqoslamoqchisiz?</string>
+    <string name="compare_nothing">Bu qaydning boshqa versiyasi endi yoʻq. U qayta nomlangan, boshqa joyga olingan yoki oʻchirilgan boʻlishi mumkin.</string>
+    <string name="compare_gone">“%1$s” endi mavjud emas. Chiqitdondan qarang.</string>
+    <string name="compare_damaged">Bu telefonda “%1$s” matni buzilgan, shuning uchun uni taqqoslab boʻlmaydi.</string>
+    <string name="compare_open">“%1$s” qaydini ochish</string>
+    <string name="compare_same">Matnlar bir xil.</string>
+    <string name="compare_same_line_breaks">Matnlar bir xil. Fayllar faqat qator oxirlari qanday saqlangani bilan farq qiladi: Windowsdagidek yoki boshqa tizimlardagidek.</string>
+    <string name="compare_same_mark">Matnlar bir xil. Fayllar faqat qator oxirlari qanday saqlangani yoki boshidagi koʻrinmas belgi bilan farq qiladi.</string>
+    <string name="compare_same_unreadable">Koʻrsatish mumkin boʻlgan qismi bir xil, lekin fayllar bir xil emas. Ulardan kamida bittasi UTF-8 emas.</string>
+    <string name="compare_rough">Bu matnlar juda farq qiladi, shuning uchun ikkalasida ham bor ayrim qatorlar oʻzgargan deb koʻrsatilishi mumkin.</string>
+    <string name="compare_not_utf8">UTF-8 emas, ayrim belgilar notoʻgʻri boʻlishi mumkin</string>
+    <string name="compare_unsaved">Hali saqlanmagan. Saqlanguncha ikkala versiya ham qolishi kerak.</string>
+    <string name="compare_with_current">Joriy matn bilan taqqoslash</string>
+    <string name="compare_removed_lines">“Olib tashlangan” deb belgilangan qatorlar shu versiyada:</string>
+    <string name="compare_added_lines">“Qoʻshilgan” deb belgilangan qatorlar shu versiyada:</string>
+    <string name="compare_removed_line">Olib tashlangan: %1$s</string>
+    <string name="compare_added_line">Qoʻshilgan: %1$s</string>
+    <string name="compare_empty_line">boʻsh qator</string>
+    <string name="compare_unfold">Bu qatorlarni koʻrsatish</string>
+    <string name="compare_keep">Shu versiyani qoldirish</string>
+    <string name="compare_keep_title">Faqat bitta versiya qoldirilsinmi?</string>
+    <string name="compare_keep_text">“%1$s” chiqitdonga olinadi, u yerdan 30 kun ichida tiklashingiz mumkin.\n\n“%2$s” oʻzgarmaydi.</string>
+    <string name="compare_move_to_trash">Chiqitdonga olish</string>
+    <string name="compare_changed">Qaydlardan biri hozirgina oʻzgardi, shuning uchun hech narsa koʻchirilmadi. Taqqoslashni qaytadan koʻring.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d ta qator faqat shu versiyada bor</item>
+        <item quantity="other">%1$d ta qator faqat shu versiyada bor</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d ta oʻzgarmagan qator</item>
+        <item quantity="other">%1$d ta oʻzgarmagan qator</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Oʻqish</string>
+    <string name="edit_note">Tahrirlash</string>
+    <string name="typeface_serif">Serifli</string>
+    <string name="font">Shrift</string>
+    <string name="list_font">Qaydlar roʻyxati shrifti</string>
+    <string name="show_sizes">Fayl hajmini koʻrsatish</string>
+    <string name="open_links">Havolalar: tagiga chizish va tegib ochish</string>
+    <string name="licenses_explanation">Shriftlar va formatlangan matn uchun kutubxonalar</string>
+    <string name="save">Saqlash</string>
+    <string name="do_not_save">Saqlamaslik</string>
+    <string name="save_question">Oʻzgarishlar saqlansinmi?</string>
+    <string name="save_question_text">Agar saqlamasangiz, qaydga avvalgi matni qaytadi. Yozganlaringiz “Avvalgi versiyalar” boʻlimida 30 kun turadi.</string>
+    <string name="save_question_new">Agar saqlamasangiz, yangi qayd chiqitdonga olinadi va u yerda 30 kun turadi.</string>
+    <string name="message_discarded">Oʻzgarishlar saqlanmadi</string>
+    <string name="reason_discarded">Qayd yopilganda saqlanmagan</string>
+    <string name="confirm_changes">Oʻzgartirilgan qaydni yopishdan oldin soʻrash</string>
+    <string name="confirm_changes_explanation">“Saqlash” tugmasiga tekkandan keyin soʻralmaydi. Yozayotganingizda matn oʻzi ham saqlanadi, shuning uchun ilova toʻxtab qolsa ham hech narsa yoʻqolmaydi.</string>
+    <string name="separators">Qaydlar orasidagi chiziqlar</string>
+    <string name="sign_in_other_account">Qaydlaringiz jildi bu hisobga tegishli emas. Jild tegishli boʻlgan hisobni tanlang yoki avval sozlamalarda hisobdan chiqing.</string>
+    <string name="sign_in_not_available">Google bu telefonda yoki ilovaning bu versiyasida hisobga kirishga ruxsat bermaydi. Buning uchun Google Play xizmatlari kerak. Qaydlaringiz telefonda qoladi.</string>
+    <string name="message_setting_failed">Sozlamani saqlab boʻlmadi. Telefon xotirasi toʻlib qolganmi?</string>
+</resources>
