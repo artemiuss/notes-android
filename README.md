@@ -4,8 +4,26 @@
 
 ![Screenshots: the note list with a conflict where both versions are kept, the editor in the dark theme, the formatted view of a note, and the comparison of two versions](docs/images/screenshots.png)
 
-> [!NOTE]
-> **There is no release yet.** The app is for personal use for now. You can build it yourself, but Google sign-in needs your own Google Cloud project. `notes-android` is a working name.
+## Install
+
+1. Download `notes-0.3.0.apk` from the [latest release](https://github.com/artemiuss/notes-android/releases/latest). Android 8 or newer is needed.
+2. Open the file. Android asks once whether your browser or file manager may install unknown apps. Allow it; you can take the permission back afterwards.
+3. Start writing. Without Google Drive, the app is a local notepad. To sync, tap **Connect Google Drive** and choose a folder.
+
+> [!IMPORTANT]
+> **Google warns that it has not verified this app.** That is true: the verification needs, among other things, a domain of our own, and has not been done.
+> - **The app asks for access to your whole Drive.** Google's narrower permission does not show files that you add from a computer ([tested](docs/SPEC.md#experiment-e1-is-drivefile-enough)). The app lists your folders so that you can choose one, and then works only with the notes in that folder. The code is open, so this can be checked.
+> - **At most 100 people can connect Drive.** This is [Google's limit](https://support.google.com/cloud/answer/15549945) for the whole life of an unverified project. After that, new users can use the app only without Drive.
+>
+> If you do not want to give this access, do not connect Drive. The app is young, so keep a backup of your notes. See also the [privacy policy](PRIVACY.md).
+
+**Updates:** add `https://github.com/artemiuss/notes-android` to [Obtainium](https://github.com/ImranR98/Obtainium), or install a newer APK over the old one. Do not uninstall the app first: notes that are not in Drive yet would be lost.
+
+**Is the APK genuine?** `apksigner verify --print-certs notes-0.3.0.apk`, from the Android SDK, must show this SHA-256 digest of the certificate:
+
+```
+cae6ead29fefca19df323e2e8f92cbfc3dd50bac8dc6cfca36f7ce7f514bdf9b
+```
 
 ## The idea
 
@@ -16,11 +34,13 @@
 
 ## Features
 
-- **Editor:** monospace font by default, line numbers, highlight of the current line, undo and redo, search in the note, `- [ ]` boxes that are ticked with a tap, lists continued by Enter. Long lines wrap or scroll sideways.
+- **Editor:** monospace font by default, line numbers, highlight of the current line, undo and redo, search in the note, `- [ ]` boxes that are ticked with a tap, lists continued by Enter. Long lines wrap or scroll sideways. A tap on a link opens it while the keyboard is closed; this can be switched off.
 - **Markdown:** a row of buttons above the keyboard for boxes, lists, headings, indentation and more, light highlighting while you type, and a formatted view for reading.
 - **Conflicts:** compare the two versions line by line and keep one of them. The other goes to the trash.
-- **List:** search in names and texts, pinned notes, sorting by date or name, comfortable or compact. Pull it down to sync.
-- **Safety net:** autosave, a trash and the previous versions of a note, both for 30 days.
+- **List:** size, date and time of each note, search in names and texts, pinned notes, sorting by date or name, comfortable or compact. Pull it down to sync.
+- **Fonts:** 23 to choose from, 19 of them monospace, such as JetBrains Mono, Fira Code, Iosevka and Hack, separately for the text and for the list.
+- **Saving:** the text is saved by itself every few seconds. When you close a changed note, the app asks whether to keep the changes, unless you have tapped **Save** or switched the question off.
+- **Safety net:** a trash and the previous versions of a note, both for 30 days. Changes that you chose not to save are kept there too.
 - **Sharing:** text from other apps becomes a new note, and a note can be sent to other apps.
 - **Quick note** from a widget or the menu of the app icon, and a full screen mode.
 - **App lock** with the fingerprint, face or PIN of the phone.
@@ -55,6 +75,7 @@ This is a simplified view. The full decision table and the known limits are in t
 - [x] Sync engine, tested against a simulated Drive with failures
 - [x] Drive client, checked against the real Google Drive
 - [x] Android app, tried on an emulator with the real Google Drive
+- [x] First public release, 0.3.0, on GitHub
 - [ ] Independent review
 - [ ] **Google Play:** a name of its own, the check of the Drive access by Google, a closed test (postponed)
 
@@ -66,6 +87,8 @@ This is a simplified view. The full decision table and the known limits are in t
 | [`sync-core/`](sync-core) | notes and sync logic in plain Kotlin, with the simulation |
 | [`drive/`](drive) | Google Drive client |
 | [`app/`](app) | the Android app: storage, Google sign-in, background sync and screens |
+| [`docs/releases/`](docs/releases) | release notes |
+| [`docs/google-cloud-setup.md`](docs/google-cloud-setup.md) | how to set up the Google Cloud project of the public app |
 | [`docs/google-play/`](docs/google-play) | what publishing would take, with drafts |
 | [`experiments/`](experiments/README.md) | scripts that check how Google Drive really behaves |
 | [`design/mockups/`](design/mockups) | the first design, as HTML pages |
@@ -80,6 +103,8 @@ JDK 21 or newer and the Android SDK are needed.
 ./gradlew :sync-core:test -Psimulation.runs=600000   # a longer simulation
 ./gradlew :sync-core:test -Psimulation.seed=1889     # one run again, with a log if it fails
 ```
+
+The app builds and runs without further setup, but Google sign-in in your own build needs a Google Cloud project of your own, because Google ties it to the signing key. `-Pnotes.personal` builds the app with the ID `io.github.artemiuss.notes` instead of `io.github.artemiuss.mdnotes`.
 
 `./gradlew :drive:realDriveCheck` works with the real Google Drive. It needs the sign-in described in [`experiments/`](experiments/README.md) and changes only a new subfolder of `notes-sync-test`.
 
