@@ -1,108 +1,51 @@
-# Google Cloud project for the public app
+# Google Cloud project of the public app
 
-For the owner. The public app needs a Google Cloud project of its own, or nobody can connect Google Drive. The names of pages and buttons come from Google's help pages, read on 2026-12-30. The steps were carried out on 2026-12-30 up to the last one; where the console differed, the text says so. If a link below does not lead to the right page, use the menu path.
+For the owner: what was set up on 2026-12-30, and what must stay as it is. The public app needs this project, or nobody can connect Google Drive. The project of the personal app (Personal mode) is a different one.
 
-> [!WARNING]
-> **If a page demands a verified domain or a verification before you can go on: stop, leave everything as it is, and write down what the page says.** Do not press **Verify Branding** or **Prepare for verification**. The app works without Drive in the meantime.
+## What exists
 
-## What other people will see
-
-| Field | Who sees it |
+| Where | Value |
 |---|---|
-| User support email | **every user,** on Google's consent screen |
-| App name | Google shows it only after a verification. What stands there instead is not confirmed |
-| Developer contact information | Google only, for messages about the project |
-| Name of the OAuth client | only you, in the console |
-| Project name and project ID | not confirmed. Choose them as if everybody could see them |
+| Project | `Notes public`, with the Google Drive API enabled |
+| [Branding](https://console.cloud.google.com/auth/branding): app name | `Notes` |
+| User support email and developer contact | the Google Group `notes-apk-support@googlegroups.com` |
+| Application home page | `https://artemiuss.github.io/notes-android/` |
+| Application privacy policy link | `https://artemiuss.github.io/notes-android/privacy.html` |
+| Authorized domain | `artemiuss.github.io` |
+| App logo, terms of service | empty |
+| [Audience](https://console.cloud.google.com/auth/audience): user type, status | **External**, **In production** |
+| [Data Access](https://console.cloud.google.com/auth/scopes): the only scope | `https://www.googleapis.com/auth/drive` (restricted) |
+| [Clients](https://console.cloud.google.com/auth/clients): `Notes APK`, type Android | package `io.github.artemiuss.mdnotes`, SHA-1 `13:3B:73:2C:38:EC:8C:05:C2:90:2C:FA:1B:53:FE:FB:56:CC:1C:4B` |
 
-The support email can only be the address of the account you are signed in with, or of a Google Group that you manage. **If you do not want to show your own address, create a Google Group first,** or use a separate Google account for the project. Choose the account well: the 100 places belong to this project and cannot be moved.
+The app contains no ID or key of the project. Google recognizes it by the package name and the signing key.
 
-## Steps
+## What the console said
 
-Do not change the project of the personal app (Personal mode). It cannot be made public, and the personal app needs it.
+- **Before the two addresses were entered,** "Publish app" was not active: "Valid app name, support email, homepage url, and privacy policy url are required for switching the app to external production mode."
+- **The domain** was accepted without a proof of ownership.
+- **The confirmation:** "Push to production? Your app will be available to any user with a Google Account. If your app's configuration has more than 10 domains, has a logo, or requests sensitive or restricted scopes, you will need to submit for verification."
+- **Afterwards:** "Your app requires verification." and "Your branding is not being shown to users." The limit is shown as "0 users / 100 user cap".
+- **The client:** there was no message that the package name with this signing key is already in use.
 
-### 1. Project
+No verification was requested. The two messages can stay. They mean that users see a warning, that at most 100 people can connect Drive, and that Google does not show them the name of the app. According to [Google's help](https://support.google.com/cloud/answer/15549049), they see only the domain.
 
-1. Open [Create a Project](https://console.cloud.google.com/projectcreate) (Menu > **IAM & Admin** > **Create a Project**).
-2. **Project Name:** for example `Notes public`. Look at the project ID below it. **Edit** changes it, but only now, not later. No real name in either.
-3. Click **Create**, wait, and select the new project at the top of the page. Check this name again at every step below.
+## Do not change
 
-### 2. Google Drive API
+- **The branch `gh-pages` and the addresses of its two pages.** Branding points to them.
+- **Package name, SHA-1 and the signing key.** Without them, nobody can sign in, and with another key the app cannot be updated.
+- **User type and status.** In **Testing**, only listed test users can sign in, and only for 7 days at a time.
+- **The scope.** `drive.file` and `drive.readonly` look similar but are not enough.
+- **No logo and no other scopes.** Do not press **Verify Branding** or **Prepare for verification** either: the verification is a [separate decision](google-play/README.md).
+- **The project itself.** The limit of 100 people belongs to it and cannot be reset or moved.
+- **The Google Group.** Everybody must be able to write to it, and only the owner may read it, because the privacy policy promises that.
+- **The project of the personal app.** It cannot be made public, and the personal app needs it.
 
-Open the [Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com) (Menu > **APIs & Services** > **Library**) and click **Enable**.
+## To look at from time to time
 
-### 3. Branding and audience
-
-1. Open [Branding](https://console.cloud.google.com/auth/branding) (Menu > **Google Auth platform** > **Branding**) and click **Get Started**.
-2. **App name:** `Notes`. **User support email:** see above. **Next**.
-3. **Audience:** **External**. **Next**. Not Personal: that cannot be changed later.
-4. **Contact Information:** an address that you read. **Next**.
-5. Agree to the user data policy, **Continue**, **Create**.
-6. On the Branding page, enter the addresses, because **Publish app** does not work without them:
-   - **Application home page:** `https://artemiuss.github.io/notes-android/`
-   - **Application privacy policy link:** `https://artemiuss.github.io/notes-android/privacy.html`
-   - **Authorized domains:** `artemiuss.github.io`. Whether Google accepts it is not confirmed yet.
-
-   The pages are in the branch `gh-pages`, which must not be deleted. Leave **App logo** and the terms of service empty. A logo needs a verification.
-
-### 4. Permission for Drive
-
-1. Open [Data Access](https://console.cloud.google.com/auth/scopes) (Menu > **Google Auth platform** > **Data Access**) and click **Add or Remove Scopes**.
-2. Find this scope in the table, or enter it under **Manually add scopes**:
-
-   ```
-   https://www.googleapis.com/auth/drive
-   ```
-
-   Not `drive.file` or `drive.readonly`, which look similar.
-3. Click **Update**, and **Save** if the page has that button; Google's pages name both. The scope should now be in the table of restricted scopes.
-
-The page may ask for a justification and a video. They belong to the verification: leave them empty.
-
-### 5. Android client
-
-1. Open [Clients](https://console.cloud.google.com/auth/clients) (Menu > **Google Auth platform** > **Clients**) and click **Create Client**.
-2. **Application type:** **Android**. **Name:** for example `Notes APK`.
-3. **Package name:**
-
-   ```
-   io.github.artemiuss.mdnotes
-   ```
-4. **SHA-1 certificate fingerprint:**
-
-   ```
-   13:3B:73:2C:38:EC:8C:05:C2:90:2C:FA:1B:53:FE:FB:56:CC:1C:4B
-   ```
-5. Click **Create**. Nothing has to be downloaded or copied into the app: Google recognizes it by these two values. Verifying the ownership of the app is optional; skip it.
-
-If the console says that these values are already in use, they are registered in another project. Stop and write down the message.
-
-### 6. In production
-
-1. Open [Audience](https://console.cloud.google.com/auth/audience) (Menu > **Google Auth platform** > **Audience**). **User type** must be **External**.
-2. Under **Publishing status**, click **Publish app** and confirm. What the confirmation says is not described in Google's help.
-3. The status must now be **In production**. If it stays **Testing**, only listed test users can sign in, and only for 7 days at a time.
-
-Without the addresses from step 3, the button is grey, and the console says: "Valid app name, support email, homepage url, and privacy policy url are required for switching the app to external production mode."
-
-A note that the app needs verification is expected and can stay. It means the warning for users and the limit of 100 people.
-
-## Check it before the release
-
-1. Google says that changes can take from 5 minutes to a few hours.
-2. Install the APK that will be published on a phone and tap **Connect Google Drive**. Use a folder with copies of notes, not the real one.
-3. Google should show the warning and let you continue. Write down what the screens say, and which name and address they show.
-4. Sync a note in both directions.
-5. If possible, repeat the sign-in with a second Google account. It shows that the app is not limited to the owner.
-
-Each account that connects takes one of the 100 places for good; probably that includes your own. The **Audience** page shows how many are used.
-
-## Later
-
-- Read the messages that Google sends to the contact address. It may delete clients that are not used for a long time; a deleted one can be restored within 30 days.
-- Do not add other scopes or a logo.
+- The messages in the Google Group, also those from Google. Google may delete clients that are not used for a long time; a deleted one can be restored within 30 days.
+- The number of users on the **Audience** page. Each account that connects takes one of the 100 places for good, probably also the owner's.
 
 ## Sources
 
-- [Create a project](https://developers.google.com/workspace/guides/create-project), [enable an API](https://developers.google.com/workspace/guides/enable-apis), [consent screen](https://developers.google.com/workspace/guides/configure-oauth-consent), [Android client](https://developers.google.com/workspace/guides/create-credentials)
 - [Audience, status and the limit of 100](https://support.google.com/cloud/answer/15549945), [branding](https://support.google.com/cloud/answer/15549049), [clients](https://support.google.com/cloud/answer/15549257), [data access](https://support.google.com/cloud/answer/15549135), [unverified apps](https://support.google.com/cloud/answer/7454865)
+- [Create a project](https://developers.google.com/workspace/guides/create-project), [enable an API](https://developers.google.com/workspace/guides/enable-apis), [consent screen](https://developers.google.com/workspace/guides/configure-oauth-consent), [Android client](https://developers.google.com/workspace/guides/create-credentials)

@@ -14,19 +14,19 @@ The app needs the `drive` scope. The narrower `drive.file` does not show files t
 | How long does it take? | "Can potentially take several weeks" | start before the closed test ends |
 | Without verification? | A warning at sign-in and at most 100 new users in the lifetime of the project ([audience](https://support.google.com/cloud/answer/15549945)) | enough for a closed test and for a small release on GitHub, not for Google Play |
 
-The Personal project of the owner's build cannot be converted. The APK on GitHub gets an [External project](../google-cloud-setup.md). Google Play needs a verified one, with a new OAuth client for the key that Play signs with. Whether that can be the same project is not decided.
+The Personal project of the owner's build cannot be converted. The APK on GitHub has an [External project](../google-cloud-setup.md), which is in production but not verified. Google Play needs a verified one, with a new OAuth client for the key that Play signs with. Whether that can be the same project is not decided.
 
 ## What has to exist
 
 | What | Who | State |
 |---|---|---|
 | Developer account | owner | missing. For personal accounts created after 13 November 2023: a [closed test](https://support.google.com/googleplay/android-developer/answer/14151465) with at least 12 testers for 14 days in a row |
-| Own domain, verified in Search Console, with a home page and the privacy policy | owner | would be bought after the name is chosen. The verification asks for both on a domain of our own, and developers report that `github.io` is [not always accepted](https://discuss.google.dev/t/google-oauth-domain-not-found-for-verified-github-pages-domain/404025) |
+| Own domain, verified in Search Console, with a home page and the privacy policy | owner | would be bought after the name is chosen. The verification asks for both on a domain of our own, and developers report that `github.io` is [not always accepted](https://discuss.google.dev/t/google-oauth-domain-not-found-for-verified-github-pages-domain/404025). On 2026-12-30 the console took `artemiuss.github.io` as an authorized domain without a proof of ownership. That says nothing about the verification |
 | Name of the app | owner | open. "Notes" alone cannot be found in the store |
 | License of the source code | owner | GPL-3.0, decided on 2026-12-30 |
-| External project in Google Cloud with an OAuth client | owner, with [instructions](../google-cloud-setup.md) | missing |
+| External project in Google Cloud with an OAuth client | owner | [exists](../google-cloud-setup.md) for the APK on GitHub, not verified. A client for the key of Play is missing |
 | Reasons for the scope and a demo video with the sign-in in English | can be prepared | after the name is chosen |
-| [Privacy policy](../../PRIVACY.md) | written for the release on GitHub | would need the new name and a copy on the own domain |
+| [Privacy policy](https://artemiuss.github.io/notes-android/privacy.html) | published for the release on GitHub | would need the new name and a page on the own domain |
 | [Store texts](store-listing.md) in English and Russian | draft | name is missing |
 | Screenshots, icon 512 × 512, feature graphic 1024 × 500 | can be prepared | after the name is chosen |
 | App bundle (`.aab`) signed with an upload key | can be prepared | `./gradlew :app:bundleRelease` |
@@ -41,5 +41,5 @@ Facts for the answers: no server of our own, no analytics, no advertising, no cr
 
 1. The owner decides about the name and buys the domain.
 2. The final review (stage 5). The two weeks on a copy of real notes (stage 4) were dropped by the owner; the closed test takes their place.
-3. External project, home page, privacy policy, then the verification with the question about the assessment.
+3. Home page and privacy policy on the own domain, then the verification with the question about the assessment.
 4. Closed test, then the public release. Testers can use the app without connecting Google Drive. If Google insists on a yearly assessment, stay with the personal version or offer the APK on GitHub.
