@@ -28,6 +28,7 @@ import io.github.artemiuss.notes.sync.Notes
 import io.github.artemiuss.notes.sync.SyncEngine
 import io.github.artemiuss.notes.ui.AppLock
 import io.github.artemiuss.notes.ui.SettingsStore
+import io.github.artemiuss.notes.widget.NoteWidgets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -83,7 +84,10 @@ class App : Application(), Configuration.Provider, AppServices {
     }
 
     val settings by lazy { SettingsStore(this) }
-    val lock by lazy { AppLock(settings, appScope) }
+    val widgets by lazy { NoteWidgets(this, this, settings) }
+    val lock by lazy { AppLock(settings, appScope, widgets::whileHidden) }
+
+    override fun noteReturned(oldId: String, newId: String) = widgets.follow(oldId, newId)
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setWorkerFactory(SyncWorkerFactory { sync }).build()
@@ -91,6 +95,7 @@ class App : Application(), Configuration.Provider, AppServices {
     override fun onCreate() {
         super.onCreate()
         sync.start()
+        widgets.start()
         appScope.launch {
             try {
                 connection.load()

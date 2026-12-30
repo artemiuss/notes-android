@@ -19,6 +19,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -778,5 +779,185 @@ class EditorSessionTest {
         }
         println("conflict copies: $conflicts, files trashed: $removals, steps with a failed save: $failures, discarded: $discarded")
         assertTrue(conflicts > 100 && removals > 100 && failures > 100 && discarded > 100)
+    }
+
+    // --- a tap on a box in a widget ------------------------------------------------------------------------------
+
+    /** The widget shows [seen]. The box is the first one before [entry]. */
+    private suspend fun Env.tick(note: Note, seen: String, entry: String): Ticked {
+        val bytes = seen.encodeToByteArray()
+        storage.put(textHash(bytes), bytes)
+        val shown = TextFormat.read(bytes)
+        return editors.tick(note.id, textHash(bytes), shown.lastIndexOf('[', shown.indexOf(entry)) + 1)
+    }
+
+    @Test
+    fun `a box is ticked without an editor, and the file keeps its format`() = test { env ->
+        val seen = "\uFEFF- [ ] a\r\n- [ ] b\r\n"
+        val note = env.create(seen)
+        assertEquals(Ticked.DONE, env.tick(note, seen, "b"))
+        assertEquals("\uFEFF- [ ] a\r\n- [x] b\r\n", env.text(note.id))
+        assertEquals(1, env.services.sync.changes)
+        // The widget still shows the old text.
+        assertEquals(Ticked.DONE, env.tick(note, seen, "a"))
+        assertEquals("\uFEFF- [x] a\r\n- [x] b\r\n", env.text(note.id))
+        val puts = env.storage.puts
+        assertEquals(Ticked.DONE, env.tick(note, seen, "a"))
+        assertEquals("\uFEFF- [x] a\r\n- [x] b\r\n", env.text(note.id))
+        assertEquals(puts + 1, env.storage.puts, "only the text that the widget showed")
+        assertEquals(1, env.notes.list().size)
+    }
+
+    @Test
+    fun `taps at the same time do not get in the way of each other`() {
+        for (seed in 0 until 50) test(Random(seed)) { env ->
+            val seen = "- [ ] a\n- [ ] b\n- [ ] c"
+            val note = env.create(seen)
+            val taps = listOf("a", "c", "b", "a").map { entry -> async { env.tick(note, seen, entry) } }
+            assertEquals(List(4) { Ticked.DONE }, taps.map { it.await() })
+            assertEquals(mapOf("Note.md" to "- [x] a\n- [x] b\n- [x] c"), env.all())
+        }
+    }
+
+    @Test
+    fun `an open editor shows the tick and can undo it`() = test { env ->
+        val note = env.create("- [ ] a\n- [ ] b")
+        val screen = open(env, note.id)
+        screen.session.asks = true
+        screen.type(" and more")
+        // Not saved yet, and the widget does not know it.
+        assertEquals(Ticked.DONE, env.tick(note, "- [ ] a\n- [ ] b", "a"))
+        assertEquals("- [x] a\n- [ ] b and more", screen.text)
+        assertEquals(screen.text, env.text(note.id))
+        assertTrue(screen.session.state.value.changed, "the question about the typed words is still open")
+        val undo = assertNotNull(screen.session.history.undo(screen.text))
+        assertEquals("- [ ] a\n- [ ] b and more", screen.text.replaceRange(undo.start, undo.end, undo.text))
+    }
+
+    @Test
+    fun `nobody is asked about a tick, and it survives when the changes are discarded`() = test { env ->
+        val note = env.create("- [ ] a\r\n- [ ] b\n- [ ] c")
+        val screen = open(env, note.id)
+        screen.session.asks = true
+        assertEquals(Ticked.DONE, env.tick(note, "- [ ] a\n- [ ] b\n- [ ] c", "a"))
+        assertFalse(screen.session.state.value.changed)
+        assertEquals(1, env.services.sync.changes)
+        screen.type("!")
+        assertTrue(screen.session.save())
+        assertEquals(Ticked.DONE, env.tick(note, "- [ ] a\n- [ ] b\n- [ ] c", "b"))
+        assertTrue(screen.session.state.value.changed)
+        assertNotNull(screen.session.discard())
+        assertEquals("- [x] a\n- [x] b\n- [ ] c", screen.text)
+        assertEquals(screen.text, env.text(note.id))
+    }
+
+    @Test
+    fun `with a full disk nothing changes, now or later`() = test { env ->
+        val note = env.create("- [ ] a")
+        env.storage.put(textHash("- [ ] a".encodeToByteArray()), "- [ ] a".encodeToByteArray())
+        env.storage.diskFull = true
+        assertEquals(Ticked.FAILED, env.editors.tick(note.id, note.text, 3))
+        assertEquals(emptyList(), env.editors.stranded.value)
+        env.storage.diskFull = false
+        advanceTimeBy(120_000)
+        assertEquals("- [ ] a", env.text(note.id))
+
+        val screen = open(env, note.id)
+        env.storage.diskFull = true
+        assertEquals(Ticked.FAILED, env.editors.tick(note.id, note.text, 3))
+        assertEquals("- [ ] a", screen.text)
+        assertFalse(screen.session.state.value.run { unsaved || saveFailed || changed })
+        screen.type("bc")
+        assertEquals(Ticked.FAILED, env.editors.tick(note.id, note.text, 3))
+        env.storage.diskFull = false
+        advanceTimeBy(120_000)
+        assertEquals("- [ ] abc", env.text(note.id))
+    }
+
+    @Test
+    fun `what is typed while a tick cannot be saved stays`() {
+        for (seed in 0 until 100) test(Random(seed)) { env ->
+            val note = env.create("- [ ] a")
+            val screen = open(env, note.id)
+            advanceTimeBy(2_000)
+            env.storage.diskFull = true
+            val tap = async { env.editors.tick(note.id, note.text, 3) }
+            advanceTimeBy(Random(seed).nextLong(0, 1_500))
+            screen.type("!")
+            assertEquals(Ticked.FAILED, tap.await())
+            env.storage.diskFull = false
+            advanceTimeBy(120_000)
+            assertEquals(screen.text, env.text(note.id))
+            assertEquals("a!", screen.text.takeLast(2))
+        }
+    }
+
+    @Test
+    fun `a tick never makes a new note out of one that is gone or was changed`() = test { env ->
+        val seen = "- [ ] a\n- [ ] b"
+        val note = env.create(seen)
+        env.download(note.id, "- [ ] b\n- [ ] a")
+        assertEquals(Ticked.CHANGED, env.tick(note, seen, "a"))
+        assertEquals(mapOf("Note.md" to "- [ ] b\n- [ ] a"), env.all())
+        env.download(note.id, "- [ ] new\n- [ ] a\n- [ ] b")
+        assertEquals(Ticked.DONE, env.tick(note, seen, "a"))
+        assertEquals(mapOf("Note.md" to "- [ ] new\n- [x] a\n- [ ] b"), env.all())
+
+        val screen = open(env, note.id)
+        val current = env.text(note.id)
+        env.notes.delete(note.id)
+        assertEquals(Ticked.CHANGED, env.tick(note, current, "b"))
+        assertEquals(emptyMap(), env.all())
+        env.editors.close(screen.session)
+        advanceTimeBy(60_000)
+        assertEquals(Ticked.CHANGED, env.tick(note, current, "b"))
+        assertEquals(emptyMap(), env.all())
+        val saved = env.notes.saved().single { it.kind == Saved.Kind.DELETED_ON_PHONE }
+        val restored = env.notes.restore(saved.id)!!
+        assertEquals(Ticked.DONE, env.tick(restored, current, "b"))
+        assertEquals("- [ ] new\n- [x] a\n- [x] b", env.text(restored.id))
+    }
+
+    @Test
+    fun `a tick after a sync changed the open note keeps both texts`() = test { env ->
+        val note = env.create("- [ ] a")
+        val screen = open(env, note.id)
+        screen.type(" mine")
+        env.download(note.id, "- [ ] a theirs")
+        assertEquals(Ticked.CHANGED, env.tick(note, "- [ ] a", "a"))
+        advanceTimeBy(60_000)
+        assertEquals(setOf("- [ ] a mine", "- [ ] a theirs"), env.all().values.toSet())
+    }
+
+    @Test
+    fun `a file that the app must not write is not ticked`() = test { env ->
+        val old = "- [ ] ".encodeToByteArray() + byteArrayOf(0xCC.toByte(), 0xEE.toByte())
+        val note = env.notes.create("Old.md", old)
+        assertEquals(Ticked.CHANGED, env.editors.tick(note.id, note.text, 3))
+        assertContentEquals(old, env.notes.bytes(note.text))
+        val damaged = env.create("- [ ] b", "Damaged.md")
+        env.storage.texts[damaged.text] = "- [ ] c".encodeToByteArray()
+        assertEquals(Ticked.CHANGED, env.editors.tick(damaged.id, damaged.text, 3))
+        assertEquals(damaged, env.note(damaged.id))
+        assertEquals(Ticked.CHANGED, env.editors.tick("nothing", note.text, 3))
+        assertEquals(2, env.notes.list().size)
+    }
+
+    @Test
+    fun `a ticked box reaches Drive, and a note received from another app still opens`() = test { env ->
+        env.selectFolder()
+        val note = env.create("- [ ] a")
+        env.sync()
+        assertEquals(Ticked.DONE, env.tick(note, "- [ ] a", "a"))
+        env.sync()
+        assertEquals(listOf("- [x] a"), env.drive.all)
+        env.editors.receive("New.md", "- [ ] b")
+        advanceTimeBy(10)
+        val received = env.editors.received.value.single()
+        val new = env.note(received.noteId!!)
+        assertEquals(Ticked.DONE, env.tick(new, "- [ ] b", "b"))
+        advanceTimeBy(10_000)
+        assertEquals(listOf(received), env.editors.received.value)
+        assertEquals("- [x] b", received.text)
     }
 }

@@ -111,7 +111,10 @@ class AppModel(
     }
 
     fun restore(savedId: String, quiet: Boolean = false, open: (Note) -> Unit = {}) = change {
+        val oldId = services.notes.saved().find { it.id == savedId }?.noteId
         val note = services.notes.restore(savedId) ?: return@change
+        // Not for a previous version of a note that is still there.
+        if (oldId != null && services.notes.list().none { it.id == oldId }) services.noteReturned(oldId, note.id)
         services.sync.noteChanged()
         if (!quiet) show(Message(R.string.message_restored, note.name, R.string.open) { open(note) })
     }

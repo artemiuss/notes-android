@@ -50,6 +50,7 @@ cae6ead29fefca19df323e2e8f92cbfc3dd50bac8dc6cfca36f7ce7f514bdf9b
 - **Saving:** the text is saved by itself every few seconds. When you close a changed note, the app asks whether to keep the changes, unless you have tapped **Save** or switched the question off.
 - **Safety net:** a trash and the previous versions of a note, both for 30 days. Changes that you chose not to save are kept there too.
 - **Sharing:** text from other apps becomes a new note, and a note can be sent to other apps.
+- **A note on the home screen:** a widget with a note of your choice, for example a shopping list whose boxes you can tick there. While the app lock is on, it shows only "Locked".
 - **Quick note** from a widget or the menu of the app icon, and a full screen mode.
 - **App lock** with the fingerprint, face or PIN of the phone.
 - Light and dark theme, English and Russian.

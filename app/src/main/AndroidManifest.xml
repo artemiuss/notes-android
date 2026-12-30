@@ -64,6 +64,43 @@
                 android:resource="@xml/widget" />
         </receiver>
 
+        <receiver
+            android:name=".widget.NoteWidget"
+            android:exported="false"
+            android:label="@string/widget_note">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/note_widget" />
+        </receiver>
+
+        <!-- Not exported: for a home screen, the system starts it in its own name. -->
+        <activity
+            android:name=".widget.ChooseNoteActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/widget_choose_title"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".widget.NoteWidgetTap"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <service
+            android:name=".widget.NoteWidgetLines"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
         <!-- App.workManagerConfiguration replaces the default start of WorkManager. -->
         <provider
             android:name="androidx.startup.InitializationProvider"

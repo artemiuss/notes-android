@@ -410,6 +410,44 @@ class EditorSession(
         mutableState.update { it.copy(changed = false) }
     }
 
+    /**
+     * A tap on a box outside of the editor, where the user saw the text [seen]; see [tickSeen]. The tap is an answer in
+     * itself, so nobody is asked about it: "Don't save" takes back what was typed, but not this.
+     */
+    internal suspend fun tick(seen: String, at: Int): Ticked = locked {
+        val id = noteId
+        if (!saveAll() || state.value.content == EditorContent.Loading) return@locked Ticked.FAILED
+        // A text without its note would be saved as a new one.
+        if (noteId != id || state.value.note == null || state.value.content != EditorContent.Editable) return@locked Ticked.CHANGED
+        val edit = tickSeen(seen, at, text) ?: return@locked Ticked.CHANGED
+        val (before, old, oldFile) = Triple(text, accepted, acceptedFile)
+        val ticked = before.replaceRange(edit.start, edit.end, edit.text)
+        if (ticked == before) return@locked Ticked.DONE
+        history.record(edit.start, before.substring(edit.start, edit.end), edit.text, alone = true)
+        fun set(new: String, newAccepted: String?, file: ByteArray?) {
+            text = new
+            accepted = newAccepted
+            acceptedFile = file
+            mutableState.update { it.copy(unsaved = unsaved, changed = changed) }
+            screen?.show(new, selectionStart, selectionEnd)
+        }
+        set(ticked, old?.let { text -> tickSeen(seen, at, text)?.let { text.replaceRange(it.start, it.end, it.text) } ?: text }, null)
+        if (!saveOnce()) {
+            // Whoever tapped is told that it did not work, so it must not happen later. If something was typed since
+            // then, the editor is on the screen and takes care of everything.
+            if (text == ticked) {
+                history.undo(text)
+                retry?.cancel()
+                set(before, old, oldFile)
+                mutableState.update { it.copy(saveFailed = false) }
+            }
+            return@locked Ticked.FAILED
+        }
+        if (!changed) accepted(text)
+        send()
+        if (noteId == id) Ticked.DONE else Ticked.CHANGED
+    }
+
     /** Returns false if that failed, or if the text could not be saved first. */
     suspend fun rename(name: String): Boolean = locked {
         if (!saveAll()) return@locked false
@@ -462,6 +500,9 @@ class EditorSession(
         val RETRIES = listOf(2_000L, 5_000L, 10_000L, 30_000L)
     }
 }
+
+/** What became of a tap on a box: also [DONE] if the box had that state already, [CHANGED] if the note is not as it was seen. */
+internal enum class Ticked { DONE, CHANGED, FAILED }
 
 /** [savedId] is the entry in the app trash. Null if there was nothing to delete. */
 data class Deleted(val savedId: String?)

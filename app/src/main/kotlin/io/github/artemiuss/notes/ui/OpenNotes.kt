@@ -16,8 +16,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * Opens notes that the user did not tap: texts from other apps, new notes from the home screen and the note that was
- * open last. [current] is the note on the screen.
+ * Opens notes that the user did not tap in the list: texts from other apps, new notes and widgets on the home screen, and
+ * the note that was open last. [current] is the note on the screen.
  */
 @Composable
 internal fun OpenNotes(model: AppModel, navigation: NavHostController, current: () -> EditorSession?) {
@@ -30,9 +30,17 @@ internal fun OpenNotes(model: AppModel, navigation: NavHostController, current: 
         if (fresh) {
             fresh = false
             val last = model.lastNote()
-            if (last != null && received.value.isEmpty() && atList()) navigation.navigate(EditorRoute(last))
+            if (last != null && received.value.isEmpty() && model.editors.requested.value == null && atList()) navigation.navigate(EditorRoute(last))
         }
         launch { navigation.currentBackStackEntryFlow.collect { if (atList()) model.rememberOpen(null) } }
+        launch {
+            model.editors.requested.collect { noteId ->
+                if (noteId == null) return@collect
+                lifecycle.currentStateFlow.first { it == Lifecycle.State.RESUMED }
+                model.editors.request(null)
+                if (current()?.noteId != noteId) navigation.navigate(EditorRoute(noteId))
+            }
+        }
         received.collect { waiting ->
             val session = waiting.firstOrNull() ?: return@collect
             lifecycle.currentStateFlow.first { it == Lifecycle.State.RESUMED }

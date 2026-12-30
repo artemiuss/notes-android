@@ -300,6 +300,24 @@
     <string name="leave_full_screen">Выйти из полноэкранного режима</string>
     <string name="copy_as_utf8">Создать копию для правки</string>
     <string name="widget_description">Создаёт новую заметку</string>
+    <string name="widget_note">Заметка</string>
+    <string name="widget_note_description">Показывает одну из ваших заметок. Флажки в ней можно отмечать.</string>
+    <string name="widget_choose">Нажмите, чтобы выбрать заметку</string>
+    <string name="widget_choose_title">Выберите заметку</string>
+    <string name="widget_no_notes">Заметок пока нет. Сначала напишите заметку в приложении.</string>
+    <string name="widget_gone">Этой заметки больше нет на телефоне. Нажмите, чтобы выбрать другую.</string>
+    <string name="widget_unreadable">Не удаётся прочитать заметки. Нажмите, чтобы открыть приложение.</string>
+    <string name="widget_empty">Заметка пустая</string>
+    <string name="widget_end">Продолжение заметки — в приложении</string>
+    <string name="widget_locked">Заблокировано</string>
+    <string name="widget_changed">Заметка изменилась. Посмотрите ещё раз.</string>
+    <string name="widget_not_saved">Не сохранено. Попробуйте ещё раз.</string>
+    <string name="widget_box_open">Не сделано</string>
+    <string name="widget_box_done">Сделано</string>
+    <string name="widget_sample_name">Список покупок</string>
+    <string name="widget_sample_1">Молоко</string>
+    <string name="widget_sample_2">Хлеб</string>
+    <string name="widget_sample_3">Яблоки</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Сравнить</string>

@@ -8,4 +8,6 @@
     <color name="selection_dark">#6684D6C2</color>
     <color name="widget_background">#E3EDE8</color>
     <color name="widget_text">#171D1B</color>
+    <color name="widget_muted">#5C6663</color>
+    <color name="widget_accent">#076B5B</color>
 </resources>

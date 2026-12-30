@@ -54,7 +54,7 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - a formatted view of `.md` notes for reading. It never changes the text and loads nothing from the network: images are shown as their description and address. Only `http`, `https` and `mailto` links can be opened;
 - a row of buttons with Markdown characters above the keyboard, which can be switched off. Each press is one step in the undo history;
 - a comparison of the two versions after a conflict, and of a previous version with the current text;
-- a new note from a widget or from the menu of the app icon. The widget shows no notes, because it is visible while the app is locked;
+- a new note from a widget or from the menu of the app icon. That widget shows no notes, whether the app is locked or not;
 - a full screen mode;
 - files in old encodings are readable, and a copy in UTF-8 can be edited.
 
@@ -65,6 +65,9 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - 20 more fonts, 17 of them monospaced, all with Russian and Ukrainian letters. Ligatures are off, so that every character stays visible;
 - a font for the note list, separate from the one for the text, and optional lines between the notes;
 - the size of the file, which can be switched off, and the full date and time of the last change in the list. A note that is synced, waits for the upload or is only on the phone has just an icon; other states are also written out.
+
+**Added in 0.4:**
+- a widget that shows one chosen note, with boxes that can be ticked on the home screen, see section 7. There can be several, with the same or different notes.
 
 **Not included:** subfolders, attachments and images, Google Docs, automatic conflict merging, other cloud services.
 
@@ -315,6 +318,8 @@ If Drive refuses to return such a text, the note waits and the app asks again in
 
 Only one run is active at a time. After 429 and 5xx, the pauses between attempts grow. If a new sign-in is needed, the app shows this and keeps working offline. The documentation does not describe getting a token in the background without an open screen, so this is checked at stage 3.
 
+A widget does not start a sync by itself and does not wake the phone. It changes when the note does, which only happens while the app or a sync is running.
+
 ### 6.8. Changing the folder or account
 
 Changing the folder or account is **never** treated as deleting notes. Notes always leave the phone through the app trash. The old link is closed. Before removing anything, the app checks each file in Drive: the old folder may no longer exist, and the phone may hold the last copy. Notes whose current text is confirmed in Drive are removed from the phone after confirmation. All other notes, including those whose file cannot be checked, are treated as not uploaded: they stay, and the app asks what to do with them. A sync may bring more notes of the old folder while the user reads the question. They are checked in the same way when the folder is changed, so that they do not end up in the new folder.
@@ -341,9 +346,28 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 - The two versions of a conflict find each other by their names, because nothing else links them, also on another phone. After renaming one of them there is nothing to compare. "Keep this version" only moves the other note to the trash.
 - The app lock hides the notes, it does not encrypt them. The app asks again after more than a minute away.
 
+### A note on the home screen
+
+The widget shows the name and the text of one note with light formatting. A tap on a box ticks it, a tap elsewhere opens the note, and "+" begins a new one. Android's own `RemoteViews` are used instead of Jetpack Glance: Glance would be one more dependency for a single list, sends its updates through WorkManager, which leaves it open when a widget is really hidden, and uses the same `RemoteViews` underneath.
+
+**A tap on a box is an edit like any other.** It goes through the editor session of the note, or a new one that ends right after it, and so through `save` with the version it started from (6.6).
+
+- The home screen can show an older text than the note has. The tap therefore says which text the user saw and where the box was in it. The app looks for that line in the current text: everything above it or everything below it must be the same, apart from ticks. If the line cannot be found with certainty, nothing is ticked, and the widget shows the current text and says that the note was changed.
+- A tap sets the state that the user wanted and does not switch the box back and forth, so the second of two quick taps on one box changes nothing.
+- The widget shows a tick only when it is saved. If that fails, for example because the disk is full, the box stays as it was, the widget says so, and nothing is saved later by itself.
+- Nobody is asked about a tick, and "Don't save" in an open editor does not take it back. The undo button of that editor does.
+- If the note was deleted, a tap does not bring it back. A note restored from the app trash returns to its widget, even if it gets a new ID.
+- Files that the app must not write can be read in the widget, but not ticked.
+
+**App lock.** Everybody who holds the phone sees the home screen, so while the lock is switched on, a widget shows only "Locked", without name and text. Being unlocked inside the app makes no difference. When the lock is switched on, the widgets are hidden first, and only then is the setting stored. If the setting cannot be read, the widgets are locked. The screen on which a note is chosen asks for the unlock too. The widget asks not to be offered for the lock screen of the phone.
+
+**Limits.** All lines go to the home screen in one call, whose size Android limits. The widget shows at most 100 lines and 6,000 characters, and its last line says that the note goes on in the app. Before Android 12, the home screen fetches the lines one by one from a service that only the system may use.
+
+Which widget shows which note is stored only on this phone and is not in the backup. On a new phone, a restored home screen asks for the note again.
+
 ## 8. Privacy
 
-Data moves only between the phone and Google Drive. There is no server of our own, no analytics and no advertising. A tap on a link hands its address to the browser or the e-mail app. The [privacy policy](https://artemiuss.github.io/notes-android/privacy.html) says this for users. Texts, note names and tokens are never written to the system log.
+Data moves only between the phone and Google Drive. There is no server of our own, no analytics and no advertising. A tap on a link hands its address to the browser or the e-mail app. A widget with a note hands the name and the text of that note to Android and to the app that shows the home screen; without such a widget, neither gets anything. The [privacy policy](https://artemiuss.github.io/notes-android/privacy.html) says this for users. Texts, note names and tokens are never written to the system log.
 
 ## 9. Testing
 
