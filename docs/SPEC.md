@@ -1,6 +1,6 @@
 # Android notes with Google Drive sync: specification
 
-Status: approved 2026-12-29, section 6 revised after a design review the same day; two points in section 12 await the owner's decision. Section 6 will be refined with the results of experiments E1 and E2. There is no app code yet.
+Status: approved 2026-12-29, section 6 revised after a design review the same day. Section 6 will be refined with the results of experiments E1 and E2. There is no app code yet.
 `notes-android` is the working name of the repository, not the name of the app.
 
 ## 1. Goal
@@ -33,6 +33,7 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - search in names and text;
 - create, edit, rename, delete, autosave;
 - app trash with restore;
+- previous versions of a note replaced by sync, kept for 30 days;
 - offline work;
 - sync on open, after an edit, on demand and in the background;
 - sync screen with the last run, errors, conflicts and an activity log;
@@ -219,7 +220,7 @@ The name is compared with the base separately from the text. A change on one sid
 
 **Upload a change.** Read the text and its MD5 → check the version in Drive → upload → compare the MD5 in the response → update the base. If the user kept typing in the meantime, the note stays changed and is uploaded next time.
 
-**Download.** To a temporary file → check the MD5 → make sure the note on the phone has not changed → replace.
+**Download.** To a temporary file → check the MD5 → make sure the note on the phone has not changed → save the current text as a previous version → replace. Previous versions are kept on the phone for 30 days. This matters when an editor on the computer still has an old text open and saves over an edit made on the phone: to the app, that looks like an ordinary change in Drive.
 
 **Trash a file in Drive.** Check the version → trash → compare the MD5 in the response. If the file changed in between, take it out of the trash and treat it as changed.
 
@@ -239,7 +240,7 @@ Only one run is active at a time. After 429 and 5xx, the pauses between attempts
 
 ### 6.8. Changing the folder or account
 
-Changing the folder or account is **never** treated as deleting notes. Notes always leave the phone through the app trash. The old link is closed: synced notes are removed from the phone after confirmation, notes that were not uploaded stay, and the app asks what to do with them.
+Changing the folder or account is **never** treated as deleting notes. Notes always leave the phone through the app trash. The old link is closed. Before removing anything, the app checks each file in Drive: the old folder may no longer exist, and the phone may hold the last copy. Notes whose current text is confirmed in Drive are removed from the phone after confirmation. All other notes, including those whose file cannot be checked, are treated as not uploaded: they stay, and the app asks what to do with them.
 
 ## 7. Editor
 
@@ -256,8 +257,8 @@ Data moves only between the phone and Google Drive. There is no server of our ow
 
 1. **Decision table:** a test for every cell and every check in 6.3.
 2. **Simulation:** a fake Drive, two phones and a "computer" perform thousands of random actions. Failures: a lost connection before and after the response, the app stopped at every step, an incomplete listing, 404, 429, duplicate names.
-   - *Nothing is lost:* every text the user saved is in a note, a conflict copy, the app trash or the Drive trash, unless an edit made on top of it replaced it. Drive revision history does not count, because it is purged and can be incomplete. The fake Drive reproduces these limits.
-   - *Review scenarios:* each problem found in the design review is a named test: a deletion over an unsent edit, a lost response to a creation or an update, a folder trashed during a run, a restore from the trash, a replaced file, equal names, and an editor open while its note changes or is trashed.
+   - *Nothing is lost:* every text the user saved is in a note, a conflict copy, a previous version, the app trash or the Drive trash, unless an edit made on top of it replaced it. Drive revision history does not count, because it is purged and can be incomplete. The fake Drive reproduces these limits.
+   - *Review scenarios:* each problem found in the design review is a named test: a deletion over an unsent edit, a lost response to a creation or an update, a folder trashed during a run, a restore from the trash, a replaced file, equal names, an editor open while its note changes or is trashed, a stale save on the computer, and a folder change when the old folder is gone.
    - *Everything converges:* once edits and failures stop, all devices have the same state.
    - *No needless writes:* a repeated run without changes sends nothing.
 3. **Real Drive:** a separate test folder with copies of notes.
@@ -287,11 +288,8 @@ Stage 6 needs the app's own name and icon, a license, a privacy policy and a dev
 2. **Deleting an unchanged note in Drive** also removes it from the phone, into the app trash for 30 days.
 3. **Rendered Markdown** moves to version 1.1.
 4. **Subfolders** are not supported in the first version.
-
-## 12. Awaiting the owner's decision
-
-1. **Previous versions.** An editor on the computer that still has an old text open can save over an edit made on the phone. To the app, this looks like an ordinary change in Drive, so the phone downloads it and the earlier edit survives only in Drive's revision history. Proposal: whenever a download replaces a text, the app keeps the replaced text for 30 days as a previous version.
-2. **Changing the folder.** A note that was synced earlier may no longer exist in the old folder. Proposal: before removing notes from the phone, check each file in Drive. A note whose file cannot be confirmed is treated as not uploaded and stays.
+5. **Previous versions:** whenever a download replaces a text, the replaced text is kept on the phone for 30 days.
+6. **Changing the folder** removes from the phone only the notes whose text is confirmed in Drive.
 
 ## Sources
 
