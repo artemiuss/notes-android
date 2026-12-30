@@ -109,7 +109,6 @@ internal fun MarkdownText(
             // Half of the screen stays for the text.
             maxIndent = maxWidth / 2,
             links = settings.links,
-            showLinks = settings.showLinks,
         )
         val scrolls = remember(shown) { HashMap<Any, ScrollState>() }
         val report by rememberUpdatedState(onProblem)
@@ -144,7 +143,6 @@ private data class MarkdownLook(
     val maxIndent: Dp,
     /** Whether a tap opens a link. */
     val links: Boolean,
-    val showLinks: Boolean,
 ) {
     /** From the first level to the last. */
     private val titleSizes = listOf(1.7f, 1.45f, 1.25f, 1.1f, 1f, 1f)
@@ -363,10 +361,10 @@ private fun RichText.styled(look: MarkdownLook, open: (String) -> Unit): Annotat
             Style.MUTED -> SpanStyle(color = look.colors.onSurfaceVariant)
             Style.LINK -> {
                 val address = span.address ?: continue
-                val shown = if (look.showLinks) SpanStyle(look.colors.primary, textDecoration = TextDecoration.Underline) else SpanStyle()
+                if (!look.links) continue
+                val shown = SpanStyle(look.colors.primary, textDecoration = TextDecoration.Underline)
                 // Not LinkAnnotation.Url: nothing but this function may open an address.
-                if (look.links) addLink(LinkAnnotation.Clickable(address, TextLinkStyles(shown)) { open(address) }, span.start, span.end)
-                else addStyle(shown, span.start, span.end)
+                addLink(LinkAnnotation.Clickable(address, TextLinkStyles(shown)) { open(address) }, span.start, span.end)
                 continue
             }
         }

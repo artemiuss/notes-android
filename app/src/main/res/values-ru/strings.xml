@@ -355,7 +355,7 @@
     <string name="font">Шрифт</string>
     <string name="list_font">Шрифт списка заметок</string>
     <string name="show_sizes">Показывать размер файла</string>
-    <string name="open_links">Открывать ссылки касанием</string>
+    <string name="open_links">Ссылки: подчёркивать и открывать касанием</string>
     <string name="licenses_explanation">Шрифты и библиотеки для оформленного текста</string>
     <string name="save">Сохранить</string>
     <string name="do_not_save">Не сохранять</string>
@@ -369,6 +369,5 @@
     <string name="separators">Линии между заметками</string>
     <string name="sign_in_other_account">Папка с заметками принадлежит другому аккаунту. Выберите тот аккаунт или сначала выйдите из него в настройках.</string>
     <string name="sign_in_not_available">Google не разрешает вход на этом телефоне или в этой версии приложения. Нужны сервисы Google Play. Заметки остаются на телефоне.</string>
-    <string name="show_links">Подчёркивать ссылки</string>
     <string name="message_setting_failed">Настройку не удалось сохранить. Возможно, на телефоне нет места.</string>
 </resources>

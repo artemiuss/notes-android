@@ -6,7 +6,7 @@
 
 ## Install
 
-1. Download `notes-0.3.1.apk` from the [latest release](https://github.com/artemiuss/notes-android/releases/latest). Android 8 or newer is needed.
+1. Download `notes-0.3.2.apk` from the [latest release](https://github.com/artemiuss/notes-android/releases/latest). Android 8 or newer is needed.
 2. Open the file. Android asks once whether your browser or file manager may install unknown apps. Allow it; you can take the permission back afterwards.
 3. Start writing. Without Google Drive, the app is a local notepad. To sync, tap **Connect Google Drive** and choose a folder.
 
@@ -19,7 +19,7 @@
 
 **Updates:** add `https://github.com/artemiuss/notes-android` to [Obtainium](https://github.com/ImranR98/Obtainium), or install a newer APK over the old one. Do not uninstall the app first: notes that are not in Drive yet would be lost.
 
-**Is the APK genuine?** `apksigner verify --print-certs notes-0.3.1.apk`, from the Android SDK, must show this SHA-256 digest of the certificate:
+**Is the APK genuine?** `apksigner verify --print-certs notes-0.3.2.apk`, from the Android SDK, must show this SHA-256 digest of the certificate:
 
 ```
 cae6ead29fefca19df323e2e8f92cbfc3dd50bac8dc6cfca36f7ce7f514bdf9b
@@ -75,7 +75,7 @@ This is a simplified view. The full decision table and the known limits are in t
 - [x] Sync engine, tested against a simulated Drive with failures
 - [x] Drive client, checked against the real Google Drive
 - [x] Android app, tried on an emulator with the real Google Drive
-- [x] First public release, 0.3.1, on GitHub
+- [x] First public release, 0.3.2, on GitHub
 - [ ] Independent review
 - [ ] **Google Play:** a name of its own, the check of the Drive access by Google, a closed test (postponed)
 

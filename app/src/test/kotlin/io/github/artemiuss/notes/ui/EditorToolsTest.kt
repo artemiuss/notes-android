@@ -176,7 +176,7 @@ class EditorToolsTest : AppTest() {
 
     @Test
     @Config(sdk = [36])
-    fun `links can look like the rest of the text and still open`() {
+    fun `without links, they look like the rest of the text`() {
         open("see https://example.com")
         fun picture() = field { field ->
             val view = field.scroller()
@@ -184,10 +184,10 @@ class EditorToolsTest : AppTest() {
         }
         val with = picture()
         assertTrue(with.sameAs(picture()))
-        runBlocking { settings.update { it.copy(showLinks = false) } }
+        runBlocking { settings.update { it.copy(links = false) } }
         waitUntil { !with.sameAs(picture()) }
         touch(at = 8)
-        assertEquals("https://example.com", opened())
+        assertEquals(null, opened())
     }
 
     // --- saving ------------------------------------------------------------------------------------------------------

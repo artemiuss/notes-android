@@ -80,10 +80,8 @@ data class Settings(
     val suggestions: Boolean = false,
     /** Buttons with Markdown characters above the keyboard. */
     val symbolRow: Boolean = true,
-    /** A tap on an address opens it, unless the user is typing. */
+    /** Links are underlined and a tap opens them, unless the user is typing. Without it, they are like other text. */
     val links: Boolean = true,
-    /** Whether links look different from the rest of the text. */
-    val showLinks: Boolean = true,
     val previews: Boolean = true,
     val sizes: Boolean = true,
     /** Lines between the notes in the list. */
@@ -140,7 +138,6 @@ class SettingsStore(private val store: DataStore<Preferences>) {
                 preferences[SUGGESTIONS] = new.suggestions
                 preferences[SYMBOL_ROW] = new.symbolRow
                 preferences[LINKS] = new.links
-                preferences[SHOW_LINKS] = new.showLinks
                 preferences[PREVIEWS] = new.previews
                 preferences[SIZES] = new.sizes
                 preferences[SEPARATORS] = new.separators
@@ -177,7 +174,6 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             suggestions = preferences[SUGGESTIONS] ?: default.suggestions,
             symbolRow = preferences[SYMBOL_ROW] ?: default.symbolRow,
             links = preferences[LINKS] ?: default.links,
-            showLinks = preferences[SHOW_LINKS] ?: default.showLinks,
             previews = preferences[PREVIEWS] ?: default.previews,
             sizes = preferences[SIZES] ?: default.sizes,
             separators = preferences[SEPARATORS] ?: default.separators,
@@ -208,7 +204,6 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val SUGGESTIONS = booleanPreferencesKey("suggestions")
         val SYMBOL_ROW = booleanPreferencesKey("symbol_row")
         val LINKS = booleanPreferencesKey("links")
-        val SHOW_LINKS = booleanPreferencesKey("show_links")
         val PREVIEWS = booleanPreferencesKey("previews")
         val SIZES = booleanPreferencesKey("sizes")
         val SEPARATORS = booleanPreferencesKey("separators")

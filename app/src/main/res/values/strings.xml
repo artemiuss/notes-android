@@ -335,7 +335,7 @@
     <string name="font">Font</string>
     <string name="list_font">Font of the note list</string>
     <string name="show_sizes">Show the file size</string>
-    <string name="open_links">Open links with a tap</string>
+    <string name="open_links">Links: underline and open with a tap</string>
     <string name="licenses_explanation">The fonts and the libraries for formatted text</string>
     <string name="save">Save</string>
     <string name="do_not_save">Don’t save</string>
@@ -349,6 +349,5 @@
     <string name="separators">Lines between notes</string>
     <string name="sign_in_other_account">This is not the account that the folder of your notes belongs to. Choose that account, or sign out in the settings first.</string>
     <string name="sign_in_not_available">Google does not allow the sign-in on this phone or for this version of the app. It needs Google Play services. Your notes stay on the phone.</string>
-    <string name="show_links">Underline links</string>
     <string name="message_setting_failed">The setting could not be stored. Is the storage of the phone full?</string>
 </resources>
