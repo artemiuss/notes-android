@@ -165,6 +165,7 @@ private val LICENSES = listOf(
     "Ubuntu Mono, Ubuntu Font Licence 1.0" to R.raw.ubuntu_mono_license,
     "commonmark-java, BSD 2-Clause License" to R.raw.commonmark_license,
     "autolink-java, MIT License" to R.raw.autolink_license,
+    "AndroidX, Kotlin, kotlinx, OkHttp and Okio, Apache License 2.0" to R.raw.apache_license,
 )
 
 /** The licenses ask to be distributed together with what they are for. */

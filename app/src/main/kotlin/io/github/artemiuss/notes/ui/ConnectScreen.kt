@@ -1,5 +1,7 @@
 package io.github.artemiuss.notes.ui
 
+import android.content.Intent
+import android.content.IntentSender
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
@@ -29,8 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import android.content.Intent
-import android.content.IntentSender
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -38,6 +38,8 @@ import androidx.lifecycle.viewModelScope
 import io.github.artemiuss.notes.AppServices
 import io.github.artemiuss.notes.DriveFolder
 import io.github.artemiuss.notes.R
+import io.github.artemiuss.notes.google.GoogleException
+import io.github.artemiuss.notes.google.OtherAccountException
 import io.github.artemiuss.notes.sync.DriveException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -54,7 +56,7 @@ internal class ConnectViewModel(
     private val saved: SavedStateHandle,
     private val onlySignIn: Boolean,
 ) : ViewModel() {
-    enum class Problem { REFUSED, UNREACHABLE }
+    enum class Problem { REFUSED, UNREACHABLE, OTHER_ACCOUNT, NOT_AVAILABLE }
 
     data class State(
         val signIn: Boolean,
@@ -107,8 +109,14 @@ internal class ConnectViewModel(
         viewModelScope.launch {
             try {
                 block()
-            } catch (_: DriveException) {
-                mutableState.update { it.copy(problem = Problem.UNREACHABLE) }
+            } catch (e: DriveException) {
+                val cause = e.cause
+                val problem = when {
+                    cause is OtherAccountException -> Problem.OTHER_ACCOUNT
+                    cause is GoogleException && !cause.temporary -> Problem.NOT_AVAILABLE
+                    else -> Problem.UNREACHABLE
+                }
+                mutableState.update { it.copy(problem = problem) }
             }
             mutableState.update { it.copy(busy = false) }
         }
@@ -198,6 +206,8 @@ private fun ProblemText(problem: ConnectViewModel.Problem?) {
         null -> return
         ConnectViewModel.Problem.REFUSED -> R.string.sign_in_refused
         ConnectViewModel.Problem.UNREACHABLE -> R.string.drive_unreachable
+        ConnectViewModel.Problem.OTHER_ACCOUNT -> R.string.sign_in_other_account
+        ConnectViewModel.Problem.NOT_AVAILABLE -> R.string.sign_in_not_available
     }
     Text(stringResource(text), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
 }

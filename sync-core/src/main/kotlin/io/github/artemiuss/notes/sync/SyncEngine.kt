@@ -27,6 +27,9 @@ public data class FolderChange(val confirmed: List<Note>, val others: List<Note>
 public class SyncEngine(private val notes: Notes, private val drive: Drive) {
     private val lock = ReentrantLock()
 
+    /** What failed in the last run. A file that can never be read would otherwise fill the activity log. */
+    private var reported = emptySet<Pair<String, String?>>()
+
     public fun run(isCancelled: () -> Boolean = { false }): SyncResult {
         if (lock.isHeldByCurrentThread || !lock.tryLock()) return stopped(SyncResult.Reason.ALREADY_RUNNING)
         try {
@@ -34,11 +37,14 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
             var pass: SyncPass
             var passes = 0
             var removed = 0
+            val failures = mutableSetOf<Pair<String, String?>>()
             do {
-                pass = SyncPass(notes, drive, folderId, isCancelled, removed)
+                pass = SyncPass(notes, drive, folderId, isCancelled, removed, reported + failures)
                 pass.run()
                 removed = pass.removed
+                failures += pass.failures
             } while (pass.again && ++passes < MAX_PASSES)
+            reported = failures
             return SyncResult.Finished(pass.failed)
         } catch (_: CancelledException) {
             return stopped(SyncResult.Reason.CANCELLED)
@@ -101,7 +107,16 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
                 false
             }
         }
-        val leaving = (plan.confirmed + (if (keepOthers) emptyList() else plan.others) + synced).associateBy { it.id }
+        // The user may have read the question for a long time. A text must not leave the phone if Drive has lost it since.
+        val confirmed = if (skipCheck) plan.confirmed else plan.confirmed.filter { note ->
+            try {
+                isInDrive(note)
+            } catch (e: DriveException) {
+                if (!e.onlyThisFile) throw e
+                false
+            }
+        }
+        val leaving = (confirmed + (if (keepOthers) emptyList() else plan.others) + synced).associateBy { it.id }
         notes.read {
             for (note in notes()) {
                 if (skipCheck && note.pending is Pending.Update) {

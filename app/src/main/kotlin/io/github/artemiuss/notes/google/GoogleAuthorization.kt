@@ -48,7 +48,14 @@ interface GoogleAuthorization {
 }
 
 /** Has only the status code, because Google's own message could name the account. */
-class GoogleException(status: Int) : IOException("Google Play services: status $status")
+class GoogleException(status: Int) : IOException("Google Play services: status $status") {
+    /** Trying again later can help. Otherwise the phone has no Play services, or Google does not know this app. */
+    val temporary = status in setOf(
+        CommonStatusCodes.NETWORK_ERROR, CommonStatusCodes.TIMEOUT, CommonStatusCodes.INTERRUPTED, CommonStatusCodes.CANCELED,
+        CommonStatusCodes.CONNECTION_SUSPENDED_DURING_CALL, CommonStatusCodes.RECONNECTION_TIMED_OUT,
+        CommonStatusCodes.RECONNECTION_TIMED_OUT_DURING_UPDATE,
+    )
+}
 
 /** See https://developer.android.com/identity/authorization */
 class PlayServicesAuthorization(private val client: AuthorizationClient) : GoogleAuthorization {

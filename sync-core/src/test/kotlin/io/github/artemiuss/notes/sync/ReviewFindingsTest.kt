@@ -262,4 +262,43 @@ class ReviewFindingsTest {
         assertEquals("note-1", notes.save("note-1", open.note.text, open.bytes, open.note.name).id)
         assertEquals(1, notes.list().size)
     }
+
+    @Test
+    fun `an unsent edit is still a note after a creation that arrived late and a foreign edit`() {
+        val id = world.newNote("A.md", "one")
+        drive.before(TableCall.CREATE) { throw tableLostConnection() }
+        stopped(Reason.DRIVE_ERROR)
+        world.edit(id, "two")
+        // The first request arrives, and somebody edits the new file, just before the second request.
+        drive.before(TableCall.CREATE) {
+            val fileId = (world.note(id).pending as Pending.Create).fileId
+            drive.add("A.md", "one", id = fileId)
+            drive.edit(fileId, "theirs")
+        }
+        world.settle()
+        assertEquals(setOf(tableHash("theirs"), tableHash("two")), notes.list().map { it.text }.toSet())
+    }
+
+    @Test
+    fun `a problem that stays is logged once`() {
+        drive.add("Big.txt", "x")
+        drive.before(TableCall.DOWNLOAD, always = true) { throw DriveException("too large", onlyThisFile = true) }
+        repeat(3) { assertEquals<SyncResult>(SyncResult.Finished(1), world.engine.run()) }
+        assertEquals(1, world.events(Event.Kind.FAILED).size)
+        drive.clearHooks()
+        world.sync()
+        drive.edit("file-1", "y")
+        drive.before(TableCall.DOWNLOAD, always = true) { throw DriveException("too large", onlyThisFile = true) }
+        world.engine.run()
+        assertEquals(2, world.events(Event.Kind.FAILED).size, "it had worked in the meantime")
+    }
+
+    @Test
+    fun `a note stays if its file disappeared while the user read the question about the folder`() {
+        world.synced("A.md", "one")
+        val plan = world.engine.planFolderChange()
+        drive.deleteForever("file-1")
+        world.engine.changeFolder(plan, TABLE_ELSEWHERE, keepOthers = true)
+        assertEquals(listOf(tableHash("one")), notes.list().map { it.text })
+    }
 }

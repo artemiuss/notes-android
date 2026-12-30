@@ -24,7 +24,11 @@ internal class SyncPass(
     private val folderId: String,
     private val isCancelled: () -> Boolean = { false },
     removedBefore: Int = 0,
+    private val reported: Set<Pair<String, String?>> = emptySet(),
 ) {
+    /** Names and problems of what failed. What is in [reported] is not logged again. */
+    val failures = mutableSetOf<Pair<String, String?>>()
+
     var again = false
         private set
     var failed = 0
@@ -148,7 +152,9 @@ internal class SyncPass(
             is Remote.Moved -> state.file
         }
         val ours = file.text.takeIf { it in pending.sent }
-        val base = Base(pending.name, ours ?: pending.sent.last(), file.revisionId.takeIf { ours != null })
+        // With another text in the file, the first one we sent is the base: a later one was never in Drive, and as the
+        // base it would make an unsent edit look like an unchanged note.
+        val base = Base(pending.name, ours ?: pending.sent.first(), file.revisionId.takeIf { ours != null })
         change(note) { put(it.copy(link = Link(pending.fileId, base), pending = null)) }
     }
 
@@ -551,7 +557,7 @@ internal class SyncPass(
             e.message
         }
         failed++
-        notes.read { log(Event.Kind.FAILED, name, problem) }
+        if (failures.add(name to problem) && name to problem !in reported) notes.read { log(Event.Kind.FAILED, name, problem) }
     }
 
     private companion object {

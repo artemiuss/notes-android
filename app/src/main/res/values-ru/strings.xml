@@ -366,4 +366,6 @@
     <string name="confirm_changes">Спрашивать при закрытии изменённой заметки</string>
     <string name="confirm_changes_explanation">Если вы уже нажали «Сохранить», вопроса не будет. Текст сохраняется и сам, пока вы пишете, чтобы ничего не пропало при сбое.</string>
     <string name="separators">Линии между заметками</string>
+    <string name="sign_in_other_account">Папка с заметками принадлежит другому аккаунту. Выберите тот аккаунт или сначала выйдите из него в настройках.</string>
+    <string name="sign_in_not_available">Google не разрешает вход на этом телефоне или в этой версии приложения. Нужны сервисы Google Play. Заметки остаются на телефоне.</string>
 </resources>

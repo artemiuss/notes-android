@@ -21,10 +21,13 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.Density
 import androidx.lifecycle.Lifecycle
+import com.google.android.gms.common.api.CommonStatusCodes
 import io.github.artemiuss.notes.ConnectionState
 import io.github.artemiuss.notes.DriveFolder
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.SyncStatus
+import io.github.artemiuss.notes.google.GoogleException
+import io.github.artemiuss.notes.google.OtherAccountException
 import io.github.artemiuss.notes.sync.DriveException
 import io.github.artemiuss.notes.sync.Event
 import io.github.artemiuss.notes.sync.FolderChange
@@ -696,6 +699,15 @@ class ScreensTest : AppTest() {
         services.connection.failure = DriveException("offline")
         start()
         tap(R.string.connect)
+        tap(R.string.sign_in_google)
+        waitFor(text(R.string.drive_unreachable))
+        services.connection.failure = DriveException("x", cause = OtherAccountException())
+        tap(R.string.sign_in_google)
+        waitFor(text(R.string.sign_in_other_account))
+        services.connection.failure = DriveException("x", cause = GoogleException(CommonStatusCodes.DEVELOPER_ERROR))
+        tap(R.string.sign_in_google)
+        waitFor(text(R.string.sign_in_not_available))
+        services.connection.failure = DriveException("x", cause = GoogleException(CommonStatusCodes.NETWORK_ERROR))
         tap(R.string.sign_in_google)
         waitFor(text(R.string.drive_unreachable))
     }
