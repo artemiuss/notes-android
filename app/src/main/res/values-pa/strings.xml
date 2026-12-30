@@ -81,7 +81,7 @@
     <string name="mark_conflict_phone">ਇਹ ਨੋਟ ਇਸ ਫ਼ੋਨ ’ਤੇ ਵੀ ਬਦਲਿਆ ਗਿਆ ਅਤੇ Drive ਵਿੱਚ ਵੀ। ਇਸ ਕਾਪੀ ਵਿੱਚ ਇਸ ਫ਼ੋਨ ਵਾਲਾ ਵਰਜਨ ਹੈ, ਮੂਲ ਨੋਟ ਵਿੱਚ Drive ਵਾਲਾ। ਦੋਵੇਂ ਰੱਖੇ ਗਏ ਹਨ।</string>
     <string name="mark_conflict_drive">ਇਹ ਨੋਟ ਇਸ ਫ਼ੋਨ ’ਤੇ ਵੀ ਬਦਲਿਆ ਗਿਆ ਅਤੇ Drive ਵਿੱਚ ਵੀ। ਇਹ Drive ਵਾਲਾ ਵਰਜਨ ਹੈ, ਇਸ ਫ਼ੋਨ ਵਾਲਾ ਵਰਜਨ ਵੱਖਰੀ ਕਾਪੀ ਵਿੱਚ ਹੈ। ਦੋਵੇਂ ਰੱਖੇ ਗਏ ਹਨ।</string>
     <string name="mark_recovered">ਇਹ ਲਿਖਤ ਕਿਸੇ ਹੋਰ ਡੀਵਾਈਸ ’ਤੇ ਲਿਖੀ ਗਈ ਸੀ ਅਤੇ ਇੱਕ ਅੱਪਲੋਡ ਨੇ ਇਸ ਨੂੰ ਓਵਰਰਾਈਟ ਕਰ ਦਿੱਤਾ ਸੀ। ਐਪ ਨੇ ਇਸ ਨੂੰ ਵੱਖਰੇ ਨੋਟ ਵਜੋਂ ਰੱਖਿਅਤ ਕੀਤਾ ਹੈ।</string>
-    <string name="mark_recovered_several">ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਕਿਸੇ ਅੱਪਲੋਡ ਨੇ ਹੋਰ ਡੀਵਾਈਸ ਦੀਆਂ ਲਿਖਤਾਂ ਓਵਰਰਾਈਟ ਕਰ ਦਿੱਤੀਆਂ ਹੋਣ। ਉਹ 30 ਦਿਨਾਂ ਤੱਕ ਇਸ ਨੋਟ ਦੇ ਪਿਛਲੇ ਵਰਜਨਾਂ ਵਿੱਚ ਰਹਿਣਗੀਆਂ।</string>
+    <string name="mark_recovered_several">ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਇੱਕ ਅੱਪਲੋਡ ਨੇ ਕਿਸੇ ਹੋਰ ਡੀਵਾਈਸ ਦੀਆਂ ਲਿਖਤਾਂ ਓਵਰਰਾਈਟ ਕਰ ਦਿੱਤੀਆਂ ਹੋਣ। ਉਹ 30 ਦਿਨਾਂ ਤੱਕ ਇਸ ਨੋਟ ਦੇ ਪਿਛਲੇ ਵਰਜਨਾਂ ਵਿੱਚ ਰਹਿਣਗੀਆਂ।</string>
     <string name="mark_removal_asked">Drive ਫੋਲਡਰ ਵਿੱਚੋਂ ਇੱਕੋ ਵਾਰ ਬਹੁਤ ਸਾਰੇ ਨੋਟ ਗਾਇਬ ਹੋ ਗਏ ਹਨ ਅਤੇ ਇਹ ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ।</string>
     <string name="read_only_not_utf8">ਇਹ ਫ਼ਾਈਲ UTF-8 ਵਿੱਚ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਇੱਥੇ ਸਿਰਫ਼ ਪੜ੍ਹਿਆ ਜਾ ਸਕਦਾ ਹੈ। ਕੁਝ ਅੱਖਰ ਗਲਤ ਹੋ ਸਕਦੇ ਹਨ। UTF-8 ਵਾਲੀ ਕਾਪੀ ਦਾ ਸੰਪਾਦਨ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ ਅਤੇ ਇਹ ਫ਼ਾਈਲ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਹੀ ਰਹਿੰਦੀ ਹੈ।</string>
     <string name="read_only_too_large">ਇਹ ਫ਼ਾਈਲ 2 MB ਤੋਂ ਵੱਡੀ ਹੈ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਇੱਥੇ ਸਿਰਫ਼ ਪੜ੍ਹਿਆ ਜਾ ਸਕਦਾ ਹੈ।</string>
@@ -255,7 +255,7 @@
     <string name="behaviour">ਐਪ</string>
     <string name="app_lock">ਐਪ ਲਾਕ</string>
     <string name="app_lock_explanation">ਐਪ ਖੋਲ੍ਹਣ ’ਤੇ ਫ਼ੋਨ ਦਾ ਫਿੰਗਰਪ੍ਰਿੰਟ, ਚਿਹਰਾ ਜਾਂ PIN ਮੰਗਦਾ ਹੈ। ਜੇ ਤੁਹਾਡਾ ਅਣਲਾਕ ਕੀਤਾ ਫ਼ੋਨ ਕਿਸੇ ਹੋਰ ਦੇ ਹੱਥ ਵਿੱਚ ਹੈ, ਤਾਂ ਇਹ ਉਸ ਤੋਂ ਨੋਟ ਲੁਕਾਉਂਦਾ ਹੈ। ਇਹ ਨੋਟਾਂ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਨਹੀਂ ਕਰਦਾ।</string>
-    <string name="open_last">ਪਿਛਲਾ ਨੋਟ ਖੋਲ੍ਹੋ</string>
+    <string name="open_last">ਆਖਰੀ ਨੋਟ ਖੋਲ੍ਹੋ</string>
     <string name="open_last_explanation">ਉਸ ਨੋਟ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ ਜੋ ਐਪ ਛੱਡਣ ਵੇਲੇ ਖੁੱਲ੍ਹਾ ਸੀ</string>
     <string name="language">ਭਾਸ਼ਾ</string>
     <string name="language_explanation">ਇਸ ਐਪ ਲਈ ਫ਼ੋਨ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਦਾ ਹੈ</string>
