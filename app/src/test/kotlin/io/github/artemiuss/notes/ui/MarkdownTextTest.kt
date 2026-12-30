@@ -17,6 +17,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertHasNoClickAction
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
@@ -168,6 +170,8 @@ class MarkdownTextTest : AppTest() {
         assertEquals(Role.Checkbox to ToggleableState.Off, state("milk"))
         assertEquals(Role.Checkbox to ToggleableState.On, state("bread"))
         assertEquals(null to null, state("plain"))
+        for (box in listOf("milk", "bread")) compose.onNode(hasText(box)).assertIsNotEnabled()
+        compose.onNode(hasText("plain")).assertIsEnabled()
         val cells = compose.onNode(hasText("Rice")).fetchSemanticsNode().config[SemanticsProperties.Text]
         assertEquals(listOf("Rice", "90"), cells.map { it.text })
         assertTrue(compose.onAllNodes(hasText("•")).fetchSemanticsNodes().isEmpty())

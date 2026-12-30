@@ -47,6 +47,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -289,6 +290,7 @@ private fun Nested(row: MarkdownRow, look: MarkdownLook, content: @Composable ()
                     if (item.done != null) {
                         role = Role.Checkbox
                         toggleableState = ToggleableState(item.done)
+                        disabled()   // or TalkBack says that a double tap ticks it, but this view is only for reading
                     }
                 },
             ),
