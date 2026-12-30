@@ -1,6 +1,6 @@
 # Android notes with Google Drive sync: specification
 
-Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. There is no app code yet.
+Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. Stages 1 and 2 were finished on the same day.
 `notes-android` is the working name of the repository, not the name of the app.
 
 ## 1. Goal
@@ -37,10 +37,21 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - offline work;
 - sync on open, after an edit, on demand and in the background;
 - sync screen with the last run, errors, conflicts and an activity log;
-- light and dark themes, font size and typeface, option to hide previews in the list;
+- light and dark themes, option to hide previews in the list, comfortable or compact list;
+- font size and typeface of the note text: system monospace (default), JetBrains Mono or sans serif;
+- long lines are wrapped or scroll sideways;
+- optional line numbers and highlight of the current line in the editor;
+- line spacing, automatic indentation of new lines, and switches for automatic capitals and for the keyboard's word suggestions;
+- optionally, the app opens the note that was open last;
+- pulling the list down starts a sync;
+- search in names and texts, with matches in names first, and search inside a note;
+- undo and redo in the editor, `- [ ]` boxes that can be ticked with a tap, lists continued by Enter;
+- text shared from other apps becomes a new note, and a note can be shared;
+- pinned notes at the top of the list. The mark stays on the phone and does not change the file;
+- optional app lock with the phone's own fingerprint, PIN or password. There is no separate password, because forgetting it would cost the edits that are not in Drive yet;
 - Russian and English.
 
-**Not included:** subfolders, rendered Markdown, attachments and images, Google Docs, automatic conflict merging, a widget, other cloud services. Rendered Markdown is the first candidate for version 1.1, because almost all notes are `.md`.
+**Not included:** subfolders, rendered Markdown, attachments and images, Google Docs, automatic conflict merging, a widget, other cloud services. Planned for version 2: rendered Markdown for reading, a row of Markdown characters above the keyboard, a comparison of the two versions of a conflict, and a widget.
 
 ## 4. Google Drive access
 
@@ -150,6 +161,8 @@ Stack: Kotlin, Jetpack Compose, Room, WorkManager, DataStore, OkHttp. minSdk 26,
 
 - Texts are stored in the app's private storage as files named by the MD5 of their content. A stored text is never changed: an edit adds a new file. Notes, the app trash and previous versions refer to texts by MD5.
 - Saving: write the text to a temporary file, `fsync`, rename, then commit one database transaction that refers to it. The transaction is the moment at which a change is saved, so a crash can leave an unused text behind but never a half-made change. Unused texts are removed later.
+- The database uses a rollback journal with `synchronous=FULL`. The Android default (WAL with `NORMAL`) can lose the last saved change after a power cut.
+- A damaged database file is kept, and the app reports the error. The Android default is to delete it, and an empty database would make the app treat every text as unused.
 - When a text is read, its MD5 is checked. A damaged text is never uploaded.
 - For each note, the database keeps:
   - `noteId`, name, MD5 of the current text;
@@ -279,7 +292,7 @@ Only one run is active at a time. After 429 and 5xx, the pauses between attempts
 
 ### 6.8. Changing the folder or account
 
-Changing the folder or account is **never** treated as deleting notes. Notes always leave the phone through the app trash. The old link is closed. Before removing anything, the app checks each file in Drive: the old folder may no longer exist, and the phone may hold the last copy. Notes whose current text is confirmed in Drive are removed from the phone after confirmation. All other notes, including those whose file cannot be checked, are treated as not uploaded: they stay, and the app asks what to do with them.
+Changing the folder or account is **never** treated as deleting notes. Notes always leave the phone through the app trash. The old link is closed. Before removing anything, the app checks each file in Drive: the old folder may no longer exist, and the phone may hold the last copy. Notes whose current text is confirmed in Drive are removed from the phone after confirmation. All other notes, including those whose file cannot be checked, are treated as not uploaded: they stay, and the app asks what to do with them. A sync may bring more notes of the old folder while the user reads the question. They are checked in the same way when the folder is changed, so that they do not end up in the new folder.
 
 An unfinished upload is checked first (6.6), because after the change nothing would look for an edit it overwrote. If the check is impossible, for example without a connection, the folder is not changed. If the user cannot sign in to the old account any more, the app explains this and lets them continue without the check.
 

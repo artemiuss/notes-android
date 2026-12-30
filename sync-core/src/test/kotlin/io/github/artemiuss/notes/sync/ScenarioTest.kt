@@ -4,6 +4,7 @@ import io.github.artemiuss.notes.sync.SyncResult.Reason
 import kotlin.concurrent.thread
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
@@ -1238,6 +1239,52 @@ class NamedScenarioTest {
         assertTrue("A.md" in namesOf(plan.others), "$plan")
         assertTrue("A.md" !in namesOf(plan.confirmed), "$plan")
         assertEquals(listOf("A.md", "B.md"), namesOf(plan.confirmed + plan.others))
+    }
+
+    @Test
+    fun `folder change without a connection - only one request is made`() {
+        repeat(5) { world.synced("$it.md", "one") }
+        var requests = 0
+        drive.before(TableCall.GET, always = true) {
+            requests++
+            throw tableLostConnection()
+        }
+        assertEquals(5, world.engine.planFolderChange().others.size)
+        assertEquals(1, requests)
+    }
+
+    private fun changeFolderAfterASync(keepOthers: Boolean) {
+        world.synced("Planned.md", "one")
+        world.synced("Changed.md", "one")
+        val plan = world.engine.planFolderChange()
+        drive.edit("file-2", "two")
+        drive.add("Late.md", "late")
+        world.settle()
+        world.engine.changeFolder(plan, TABLE_ELSEWHERE, keepOthers)
+        world.settle()
+        assertEquals(emptyList(), world.noteLines())
+        assertEquals(3, world.driveLines().size, "Nothing was created")
+        assertTrue(world.savedTexts().containsAll(listOf("Planned.md = one", "Changed.md = two", "Late.md = late")))
+    }
+
+    @Test
+    fun `folder change - notes that sync brought after the check do not go to the new folder`() =
+        changeFolderAfterASync(keepOthers = false)
+
+    @Test
+    fun `folder change - keeping other notes does not mean those that sync brought after the check`() =
+        changeFolderAfterASync(keepOthers = true)
+
+    @Test
+    fun `folder change - refused if notes that sync brought after the check cannot be checked`() {
+        start()
+        val plan = world.engine.planFolderChange()
+        drive.add("Late.md", "late")
+        world.settle()
+        val before = world.state()
+        drive.before(TableCall.GET, always = true) { throw tableLostConnection() }
+        assertFailsWith<DriveException> { world.engine.changeFolder(plan, TABLE_ELSEWHERE, keepOthers = true) }
+        assertEquals(before, world.state())
     }
 
     @Test

@@ -56,15 +56,22 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
 
     /** Checks every note in Drive before the folder or account is changed. Changes nothing. */
     public fun planFolderChange(): FolderChange = lock.withLock {
+        var unreachable = false
         val (confirmed, others) = notes.list().partition { note ->
-            val fileId = note.link?.fileId ?: return@partition false
             try {
-                note.pending == null && drive.get(fileId)?.let { !it.trashed && it.text == note.text } == true
-            } catch (_: DriveException) {
+                !unreachable && isInDrive(note)
+            } catch (e: DriveException) {
+                // The other requests would fail too, each of them after several attempts.
+                if (!e.onlyThisFile) unreachable = true
                 false
             }
         }
         FolderChange(confirmed, others)
+    }
+
+    private fun isInDrive(note: Note): Boolean {
+        val fileId = note.link?.fileId ?: return false
+        return note.pending == null && drive.get(fileId)?.let { !it.trashed && it.text == note.text } == true
     }
 
     /**
@@ -84,7 +91,17 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
     ): Unit = lock.withLock {
         val oldFolderId = notes.read { this.folderId }
         if (oldFolderId != null && !skipCheck) SyncPass(notes, drive, oldFolderId).finishUploads()
-        val leaving = (if (keepOthers) plan.confirmed else plan.confirmed + plan.others).associateBy { it.id }
+        val planned = (plan.confirmed + plan.others).associateBy { it.id }
+        // A sync after the plan may have brought more notes of the old folder. They must not go to the new one.
+        val synced = if (skipCheck) emptyList() else notes.list().filter { note ->
+            try {
+                !note.isAsIn(planned[note.id]) && isInDrive(note)
+            } catch (e: DriveException) {
+                if (!e.onlyThisFile) throw e
+                false
+            }
+        }
+        val leaving = (plan.confirmed + (if (keepOthers) emptyList() else plan.others) + synced).associateBy { it.id }
         notes.read {
             for (note in notes()) {
                 if (skipCheck && note.pending is Pending.Update) {
@@ -92,7 +109,7 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
                 }
                 when {
                     note.deleted -> removeNote(note.id)   // its text is already in the app trash
-                    leaving[note.id]?.let { it.text == note.text && it.link?.fileId == note.link?.fileId } == true -> {
+                    note.isAsIn(leaving[note.id]) -> {
                         with(notes) { keep(note, Saved.Kind.FOLDER_CHANGED) }
                         removeNote(note.id)
                     }
@@ -102,6 +119,8 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
             this.folderId = folderId
         }
     }
+
+    private fun Note.isAsIn(other: Note?) = other != null && text == other.text && link?.fileId == other.link?.fileId
 
     private fun stopped(reason: SyncResult.Reason, message: String? = null) = SyncResult.Stopped(reason, message)
 
