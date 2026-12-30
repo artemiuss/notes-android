@@ -19,7 +19,7 @@
     <string name="restore">Сэргээх</string>
     <string name="sort_selected">Сонгосон</string>
     <string name="sign_in">Нэвтрэх</string>
-    <string name="sign_out">Гарах</string>
+    <string name="sign_out">Бүртгэлээс гарах</string>
     <string name="sync">Синк</string>
     <string name="syncing">Синк хийж байна…</string>
     <string name="trash">Хогийн сав</string>
@@ -199,9 +199,9 @@
     <string name="no_notes_affected">Энэ утсан дээр тэмдэглэл байхгүй тул энд юу ч өөрчлөгдөхгүй.</string>
     <string name="confirmed_explanation">Тэдгээр нь энэ утаснаас аппын хогийн сав руу зөөгдөж, тэнд 30 хоног хадгалагдана. Drive дахь файлууд өөрчлөгдөхгүй.</string>
     <string name="others_explanation">Тэдгээрийн текст Drive-д байхгүй эсвэл үүнийг шалгаж чадаагүй. Цорын ганц хуулбар нь энэ утсан дээр байж магадгүй.</string>
-    <string name="others_keep">Тэднийг үлдээж, шинэ фолдерт байршуулах</string>
-    <string name="others_keep_sign_out">Тэднийг энэ утсан дээр үлдээх</string>
-    <string name="others_trash">Тэднийг аппын хогийн сав руу 30 хоног зөөх</string>
+    <string name="others_keep">Тэдгээрийг үлдээж, шинэ фолдерт байршуулах</string>
+    <string name="others_keep_sign_out">Тэдгээрийг энэ утсан дээр үлдээх</string>
+    <string name="others_trash">Тэдгээрийг аппын хогийн сав руу 30 хоног зөөх</string>
     <string name="change_unsaved">Нээлттэй тэмдэглэлийн текстийг хадгалж чадсангүй. Эхлээд тэр тэмдэглэл рүү буцна уу.</string>
     <string name="change_unreachable">Google Drive-тай холбогдож чадаагүй тул дуусаагүй байршуулалтыг шалгаж чадсангүй. Юу ч өөрчлөгдөөгүй. Холболттой үедээ дахин оролдоно уу.</string>
     <string name="change_sign_in_title">Эхлээд хуучин бүртгэлдээ нэвтэрнэ үү</string>

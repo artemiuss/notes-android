@@ -81,7 +81,7 @@
     <string name="mark_conflict_phone">Die nota is op hierdie foon en in Drive verander. Hierdie kopie het die weergawe van hierdie foon; die oorspronklike nota het die een van Drive. Albei word behou.</string>
     <string name="mark_conflict_drive">Die nota is op hierdie foon en in Drive verander. Hierdie is die weergawe van Drive; die een van hierdie foon is in ’n aparte kopie. Albei word behou.</string>
     <string name="mark_recovered">Hierdie teks is op ’n ander toestel geskryf en is deur ’n oplaai oorskryf. Die app het dit as ’n aparte nota gestoor.</string>
-    <string name="mark_recovered_several">’n Oplaai het dalk tekste van ’n ander toestel oorskryf. Hulle is vir 30 dae tussen die vorige weergawes van hierdie nota.</string>
+    <string name="mark_recovered_several">’n Oplaai het dalk tekste van ’n ander toestel oorskryf. Hulle is vir 30 dae onder die vorige weergawes van hierdie nota.</string>
     <string name="mark_removal_asked">Baie notas het gelyktydig uit die Drive-vouer verdwyn, en hierdie is een van hulle.</string>
     <string name="read_only_not_utf8">Hierdie lêer is nie UTF-8 nie, dus kan dit hier net gelees word. Sommige karakters is dalk verkeerd. ’n Kopie in UTF-8 kan gewysig word, en die lêer bly soos dit is.</string>
     <string name="read_only_too_large">Hierdie lêer is groter as 2 MB, dus kan dit hier net gelees word.</string>
@@ -205,7 +205,7 @@
     <string name="change_unsaved">Die teks van ’n oop nota kon nie gestoor word nie. Gaan eers terug na daardie nota.</string>
     <string name="change_unreachable">Google Drive kon nie bereik word om ’n onvoltooide oplaai na te gaan nie. Niks is verander nie. Probeer weer wanneer jy ’n verbinding het.</string>
     <string name="change_sign_in_title">Meld eers by die ou rekening aan</string>
-    <string name="change_sign_in">’n Oplaai is onderbreek. Die app moet in Drive nagaan of dit ’n wysiging van ’n ander toestel oorskryf het. Niks is nog verander nie.</string>
+    <string name="change_sign_in">’n Oplaai is onderbreek. Die app moet in Drive nagaan of dit ’n wysiging van ’n ander toestel oorskryf het. Nog niks is verander nie.</string>
     <string name="skip_check_explanation">As jy nie meer by daardie rekening kan aanmeld nie, kan jy sonder die kontrole voortgaan. Jou notas op hierdie foon word nie geraak nie, maar as ’n wysiging van ’n ander toestel oorskryf is, sal die app dit nie kan herwin nie.</string>
     <string name="skip_check">Gaan sonder die kontrole voort</string>
 

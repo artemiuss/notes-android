@@ -137,7 +137,7 @@
     <string name="event_name_replaced">Аты эки жакта тең өзгөртүлгөн, Drive’дагы аты калтырылды</string>
     <string name="event_previous_name">Телефондогу аты: %1$s</string>
     <string name="event_not_in_drive">Drive’дан табылган жок</string>
-    <string name="event_history_unavailable">Кайсы бир өзгөртүүнүн үстүнөн жазылып калганын текшерүү мүмкүн болгон жок</string>
+    <string name="event_history_unavailable">Кайсы бир өзгөртүүнүн үстүнөн жазылып калган-калбаганын текшерүү мүмкүн болгон жок</string>
     <string name="event_failed">Шайкештирилген жок</string>
 
     <!-- Trash and versions -->
@@ -279,7 +279,7 @@
     <string name="symbol_code">Код</string>
     <string name="symbol_quote">Цитата</string>
     <string name="symbol_link">Шилтеме</string>
-    <string name="symbol_strike">Үстү сызылган</string>
+    <string name="symbol_strike">Ортосу сызылган</string>
     <string name="full_screen">Толук экран</string>
     <string name="leave_full_screen">Толук экрандан чыгуу</string>
     <string name="copy_as_utf8">Түзөтүүгө боло турган көчүрмө түзүү</string>

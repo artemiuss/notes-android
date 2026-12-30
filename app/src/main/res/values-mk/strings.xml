@@ -189,7 +189,7 @@
     <string name="my_drive">Мојот Drive</string>
     <string name="folder_explanation">Отворете ја папката со вашите белешки. Се синхронизираат нејзините датотеки .md и .txt, а потпапките не се синхронизираат.</string>
     <string name="no_subfolders">Овде нема потпапки</string>
-    <string name="use_this_folder">Користи ја папката</string>
+    <string name="use_this_folder">Користи ја оваа папка</string>
     <string name="connect_folder">Поврзи ја папката</string>
     <string name="change_folder">Промени ја папката</string>
     <string name="new_folder">Нова папка: %1$s</string>
@@ -266,7 +266,7 @@
     <string name="unlock_title">Отклучете ги белешките</string>
     <string name="lock_on_title">Вклучи го заклучувањето на апликацијата</string>
     <string name="lock_off_title">Исклучи го заклучувањето на апликацијата</string>
-    <string name="message_no_screen_lock">Прво поставете PIN, шема или лозинка во поставките на телефонот. Заклучувањето на апликацијата ги користи нив.</string>
+    <string name="message_no_screen_lock">Прво поставете PIN, шема или лозинка во поставките на телефонот. Заклучувањето на апликацијата го користи тоа.</string>
     <string name="message_lock_off">Заклучувањето на апликацијата сега е исклучено бидејќи телефонот веќе нема заклучување на екранот</string>
     <string name="symbol_row">Ред со симболи над тастатурата</string>
     <string name="symbol_task">Поле за избор</string>

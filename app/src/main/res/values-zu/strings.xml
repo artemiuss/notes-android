@@ -4,7 +4,7 @@
     <string name="app_name">Amanothi</string>
     <string name="back">Emuva</string>
     <string name="cancel">Khansela</string>
-    <string name="clear">Sula</string>
+    <string name="clear">Hlanza</string>
     <string name="connect">Xhuma i-Google Drayivu</string>
     <string name="connect_short">Xhuma</string>
     <string name="choose_folder">Khetha ifolda</string>
@@ -143,7 +143,7 @@
     <!-- Trash and versions -->
     <string name="trash_hint">Amanothi ahlala kulo doti izinsuku ezingu-30.</string>
     <string name="trash_empty">Udoti awunalutho. Amanothi asuliwe ahlala lapha izinsuku ezingu-30.</string>
-    <string name="versions_hint">Imibhalo eshintshwe ukuvumelanisa nezinguquko ongazilondolozanga kuhlala lapha izinsuku ezingu-30. Ukubuyisela kudala inothi elisha.</string>
+    <string name="versions_hint">Imibhalo eshintshwe ukuvumelanisa nezinguquko ongazilondolozanga kuhlala lapha izinsuku ezingu-30. Ukubuyisela kwenza inothi elisha.</string>
     <string name="versions_empty">Azikho izinguqulo zangaphambilini. Imibhalo eshintshwa ukuvumelanisa nezinguquko ongazilondolozi kuhlala lapha izinsuku ezingu-30.</string>
     <string name="reason_deleted_on_phone">Lisulwe kule foni</string>
     <string name="reason_removed_in_drive">Lisulwe noma lihanjisiwe ku-Drayivu</string>
@@ -345,7 +345,7 @@
     <string name="message_discarded">Izinguquko azilondolozwanga</string>
     <string name="reason_discarded">Akulondolozwanga ngenkathi inothi livalwa</string>
     <string name="confirm_changes">Buza ngaphambi kokuvala inothi elishintshiwe</string>
-    <string name="confirm_changes_explanation">Akubuzwa ngemva kokuthepha okuthi “Londoloza”. Umbhalo uyazilondoloza nawo ngenkathi ubhala, ngakho akukho okulahlekayo uma i-app ima.</string>
+    <string name="confirm_changes_explanation">Akubuzwa ngemva kokuthepha okuthi “Londoloza”. Umbhalo ulondolozwa nangokuzenzakalela ngenkathi ubhala, ngakho akukho okulahlekayo uma i-app ima.</string>
     <string name="separators">Imigqa phakathi kwamanothi</string>
     <string name="sign_in_other_account">Ifolda yamanothi akho ingeyenye i-akhawunti. Khetha leyo akhawunti, noma qala uphume ngemvume kumasethingi.</string>
     <string name="sign_in_not_available">I-Google ayikuvumeli ukungena ngemvume kule foni noma kule nguqulo ye-app. Kudingeka amasevisi e-Google Play. Amanothi akho ahlala efonini.</string>
