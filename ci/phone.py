@@ -232,8 +232,18 @@ class Phone:
         self.start(f"-n {LAUNCHER}/.HomeActivity")
 
     def rotate(self, landscape):
+        """Android 8 sometimes misses the change of the setting, so it is changed again."""
+        def is_turned(nodes):
+            return nodes and (nodes[0].right > nodes[0].bottom) == landscape
+
+        for _ in range(2):
+            self.shell(f"settings put system user_rotation {int(landscape)}")
+            try:
+                return self.wait("the other orientation", is_turned, patience=10)
+            except Failure:
+                self.shell(f"settings put system user_rotation {int(not landscape)}")
         self.shell(f"settings put system user_rotation {int(landscape)}")
-        self.wait("the other orientation", lambda nodes: nodes and (nodes[0].right > nodes[0].bottom) == landscape)
+        self.wait("the other orientation", is_turned)
 
     def set_language(self, tag):
         """`ru-RU`. The app is stopped and has to be started again."""
@@ -245,8 +255,7 @@ class Phone:
             return
         # Before Android 13, an app has the language of the phone. Android reads this property when it starts, and only
         # root may write it, which the emulator images without Google Play allow.
-        self.adb("root")
-        self.adb("wait-for-device")
+        self.become_root()
         self.shell(f"setprop persist.sys.locale {tag}")
         self.shell("setprop sys.boot_completed 0")
         self.shell("stop")
@@ -254,6 +263,16 @@ class Phone:
         self.wait_for_android()
         if self.shell("getprop persist.sys.locale") != tag:
             raise Failure(f"The language did not become {tag}")
+
+    def become_root(self):
+        """The connection ends while adb starts again on the phone, and a command at that moment fails."""
+        for _ in range(10):
+            self.adb("root", check=False)
+            self.adb("wait-for-device")
+            if self.shell("id -u", check=False) == "0":
+                return
+            self.adb.sleep(1)
+        raise Failure("adb did not become root")
 
     def wait_for_android(self):
         end = self.adb.now() + 180

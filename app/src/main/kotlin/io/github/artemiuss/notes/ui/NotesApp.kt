@@ -1,5 +1,6 @@
 package io.github.artemiuss.notes.ui
 
+import android.view.inputmethod.InputMethodManager
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -20,11 +21,14 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -35,6 +39,7 @@ import io.github.artemiuss.notes.DriveFolder
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.updates.UpdateDialog
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -107,6 +112,25 @@ fun NotesApp(services: AppServices, settings: SettingsStore, lock: AppLock, scre
     }
 }
 
+/**
+ * When a dialog over a note closes, Android brings the keyboard back for the text. If the answer has closed the note as
+ * well, the keyboard would stay over the next screen, with nothing to type into and over the button for a new note.
+ */
+@Composable
+private fun HideLeftKeyboard(navigation: NavHostController) {
+    val view = LocalView.current
+    val window = LocalWindowInfo.current
+    LaunchedEffect(navigation, view, window) {
+        // The first one was there before, for example before the phone was turned.
+        navigation.currentBackStackEntryFlow.drop(1).collectLatest { entry ->
+            if (entry.destination.hasRoute<EditorRoute>()) return@collectLatest
+            entry.lifecycle.currentStateFlow.first { it == Lifecycle.State.RESUMED }
+            snapshotFlow { window.isWindowFocused }.first { it }
+            view.context.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(view.windowToken, 0)
+        }
+    }
+}
+
 @Composable
 internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostController, onAppLock: (Boolean) -> Unit) {
     val snackbar = remember { SnackbarHostState() }
@@ -143,6 +167,8 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
     fun open(route: Any) = ifResumed { navigation.navigate(route) }
     val back = { ifResumed { navigation.popBackStack() } }
     val openNote = { noteId: String -> open(EditorRoute(noteId)) }
+
+    HideLeftKeyboard(navigation)
 
     // By the ID of their entry: while one screen moves away, two are there.
     val editors = remember { HashMap<String, EditorSession>() }

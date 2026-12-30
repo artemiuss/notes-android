@@ -46,7 +46,7 @@ class SmokeTest(PhoneTest):
             with self.subTest(api=api):
                 output, passed = self.smoke(api=api)
                 self.assertTrue(passed, output)
-                self.assertEqual(12, output.count("ok "), output)
+                self.assertEqual(13, output.count("ok "), output)
 
     def test_the_shortcut_of_0_3_2_is_found(self):
         output, passed = self.smoke(broken={"shortcut"})

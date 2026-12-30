@@ -257,7 +257,7 @@ class MarkdownTextTest : AppTest() {
             up()
         }
         compose.waitForIdle()
-        assertTrue(left(first) < before - 300)
+        assertTrue(left(first) < before - 300, "from $before to ${left(first)}")   // it failed once on GitHub
         assertEquals(left(first), left(second))
     }
 

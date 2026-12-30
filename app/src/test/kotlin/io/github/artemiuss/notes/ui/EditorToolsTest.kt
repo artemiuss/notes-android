@@ -10,7 +10,9 @@ import android.text.InputType
 import android.text.style.BackgroundColorSpan
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
 import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
@@ -29,6 +31,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.test.platform.app.InstrumentationRegistry
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.sync.textHash
 import io.github.artemiuss.notes.ui.Samples.note
@@ -214,6 +217,48 @@ class EditorToolsTest : AppTest() {
         tap(R.string.save)
         waitUntil { atList() }
         assertEquals("Milk and tea", saved)
+    }
+
+    /**
+     * Android 8 at once looks for another place for the focus. Compose is still changing the screen then, and the search
+     * may need a line of a list that is not ready: the app stopped with "pending composition has not been applied".
+     */
+    @Test
+    fun `the focus goes nowhere when the field goes`() {
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+        open("Milk")
+        var taken = 0
+        scenario.onActivity {
+            val other = View(it)
+            other.isFocusableInTouchMode = true
+            other.setOnFocusChangeListener { _, focused -> if (focused) taken++ }
+            it.addContentView(other, ViewGroup.LayoutParams(10, 10))
+        }
+        fun leave(description: Int) {
+            field { assertTrue(it.requestFocus()) }
+            tapIcon(description)
+            waitUntil { atList() }   // the field is not there
+            assertEquals(0, taken)
+        }
+        leave(R.string.read_note)
+        tapIcon(R.string.edit_note)
+        leave(R.string.back)
+        tap("Note.md")
+        field { assertTrue(it.requestFocus()) }   // it is only the moment that is blocked
+    }
+
+    /** Android shows the keyboard again when a dialog over the text has closed. */
+    @Test
+    fun `the keyboard does not stay over the list`() {
+        open("Milk")
+        type(" and tea")
+        tapIcon(R.string.back)
+        waitFor(text(R.string.save_question))
+        val keyboard = RuntimeEnvironment.getApplication().getSystemService(InputMethodManager::class.java)
+        field { keyboard.showSoftInput(it, 0) }
+        assertTrue(shadowOf(keyboard).isSoftInputVisible)
+        tap(R.string.save)
+        waitUntil { atList() && !shadowOf(keyboard).isSoftInputVisible }
     }
 
     @Test

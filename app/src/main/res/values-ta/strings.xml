@@ -369,7 +369,7 @@
     <string name="sign_in_not_available">இந்த மொபைலிலோ ஆப்ஸின் இந்தப் பதிப்பிலோ உள்நுழைவதை Google அனுமதிக்கவில்லை. இதற்கு Google Play சேவைகள் தேவை. உங்கள் குறிப்புகள் மொபைலிலேயே இருக்கும்.</string>
     <string name="message_setting_failed">அமைப்பைச் சேமிக்க முடியவில்லை. மொபைலின் சேமிப்பகம் நிரம்பிவிட்டதா?</string>
     <string name="replace_in_note">குறிப்பில் மாற்று</string>
-    <string name="replace_with">இதைக்கொண்டு மாற்று</string>
+    <string name="replace_with">புதிய உரை</string>
     <string name="replace">மாற்று</string>
     <string name="replace_all_short">எல்லாம்</string>
     <string name="replace_all">எல்லாவற்றையும் மாற்று</string>

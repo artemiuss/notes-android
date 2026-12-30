@@ -35,6 +35,8 @@ class Smoke:
             ("rotation", self.rotation),
             ("Russian", lambda: self.language("ru-RU", "ru", right_to_left=False)),
             ("Arabic", lambda: self.language("ar-EG", "ar", right_to_left=True)),
+            # Before Android 13, it is the language of the whole phone, and the next test begins with it.
+            ("English again", lambda: self.language("en-US", "en", right_to_left=False)),
         ]
 
     def again(self):

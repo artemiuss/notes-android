@@ -5,13 +5,15 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Rect
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.text.Editable
 import android.text.InputFilter
 import android.text.InputType
+import android.text.Layout
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.Spanned
-import android.text.Layout
 import android.text.TextDirectionHeuristic
 import android.text.TextWatcher
 import android.util.TypedValue
@@ -23,6 +25,7 @@ import android.view.SoundEffectConstants
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.ViewTreeObserver
@@ -54,8 +57,8 @@ import androidx.core.view.doOnLayout
 import androidx.core.view.doOnNextLayout
 import androidx.core.view.doOnPreDraw
 import io.github.artemiuss.notes.R
-import kotlin.math.abs
 import java.nio.CharBuffer
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
@@ -634,8 +637,22 @@ internal class NoteEditText(
     override fun onDetachedFromWindow() {
         viewTreeObserver.removeOnPreDrawListener(beforeDrawing)
         super.onDetachedFromWindow()
+        keepFocusAway()
         tracker?.recycle()
         tracker = null
+    }
+
+    /**
+     * If this view has the focus, Android looks for another place for it as soon as this method ends: Android 8 always,
+     * newer ones while a hardware keyboard is in use. But Compose removes this view while it changes the screen, and the
+     * search may need a line of a list that is not ready yet, which would stop the app.
+     */
+    private fun keepFocusAway() {
+        val root = rootView as? ViewGroup ?: return
+        val before = root.descendantFocusability
+        if (before == FOCUS_BLOCK_DESCENDANTS) return
+        root.descendantFocusability = FOCUS_BLOCK_DESCENDANTS
+        Handler(Looper.getMainLooper()).postAtFrontOfQueue { root.descendantFocusability = before }
     }
 
     // --- keyboard ------------------------------------------------------------------------------------------------

@@ -21,7 +21,7 @@ If a job on an emulator fails, its run has the screenshots, the elements on the 
 
 The unit tests run the classes on a computer. They see neither what R8 leaves of the app nor how Android reads its files. In 0.3.2, all of them passed, but "New note" in the menu of the app icon did not start.
 
-[`ci/smoke_test.py`](../ci/smoke_test.py) installs the release build and uses it over adb: it reads the screen with `uiautomator`, taps and types. It writes and saves notes, answers "Save the changes?", kills the process, looks at the formatted view, changes a setting, shares a text into the app, ticks a box in the widget of a note, turns the phone, and does the main things in Russian and in Arabic. A crash in the log fails the test as well.
+[`ci/smoke_test.py`](../ci/smoke_test.py) installs the release build and uses it over adb: it reads the screen with `uiautomator`, taps and types. It writes and saves notes, answers "Save the changes?" and looks whether the keyboard has gone, kills the process, looks at the formatted view, changes a setting, shares a text into the app, ticks a box in the widget of a note, turns the phone, and does the main things in Russian and in Arabic. A crash in the log fails the test as well.
 
 - **Why a script and not a test APK with UI Automator:** nothing is added to the app or to the build, and killing the process, updating the app and changing the language are commands of adb anyway.
 - **Menu of the app icon and widget:** Android lets only the home screen start the one and show the other. The small app in [`ci/launcher`](../ci/launcher) becomes the home screen and does both with the same functions as a real launcher.

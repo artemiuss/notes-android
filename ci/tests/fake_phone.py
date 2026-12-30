@@ -91,6 +91,8 @@ class FakePhone:
             case ["uiautomator", "dump", _]: self.dump = self.draw()
             case ["pm", "path", app]: return f"package:/data/{app}" if app in self.installed else ""
             case ["pidof", _]: return "123" if self.running else ""
+            case ["dumpsys", "input_method"]: return "  mShowRequested=false mInputShown=false"
+            case ["id", "-u"]: return "0"
             case ["dumpsys", "package", *_]: return f"    versionName={self.installed[APP]}"
             case ["cmd", "package", "set-home-activity", "--user", "0", home]:
                 self.home = home
