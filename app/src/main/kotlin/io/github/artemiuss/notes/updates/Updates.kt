@@ -21,19 +21,33 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
+/** The app that is published on GitHub. A build with another ID, such as the personal one, is another app for Android. */
+const val RELEASED_APP = "io.github.artemiuss.mdnotes"
+
+/** Where new versions of this build come from. */
+enum class UpdateSource {
+    GITHUB,
+
+    /** Whoever has built it. */
+    OWNER,
+
+    /** A store that forbids other sources. The app says nothing about new versions then. */
+    STORE,
+}
+
 /**
- * New versions of the app on GitHub: when to look for them, and which one the user has not heard of yet. Nothing is
- * downloaded or installed.
+ * New versions of the app on GitHub: when to look for them, and which one the user has not heard of yet. Only
+ * [UpdateInstaller] downloads something.
  *
  * @param ask looks at GitHub and compares with the installed version. Blocks.
- * @param isReleased whether this app is the one on GitHub. If not, nothing is ever asked.
+ * @param source if it is not GitHub, nothing is ever asked
  * @param isDaily whether the user wants a check once a day
  * @param store only for this. If it is lost, the user hears of a version twice.
  * @param scope outlives the screens
  */
 class Updates(
     private val installed: String,
-    val isReleased: Boolean,
+    val source: UpdateSource,
     private val ask: (installed: String) -> Check,
     private val isDaily: suspend () -> Boolean,
     private val store: DataStore<Preferences>,
@@ -41,6 +55,7 @@ class Updates(
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val now: () -> Long = System::currentTimeMillis,
 ) {
+    private val isReleased = source == UpdateSource.GITHUB
     private val oneAtATime = Mutex()
 
     /** In case it cannot be stored. */
@@ -55,7 +70,10 @@ class Updates(
         .distinctUntilChanged()
 
     /** For the button. The user sees the answer at once, so there is no notice about it. */
-    suspend fun check(): Check = oneAtATime.withLock { checkAndSave().also { if (it is Check.Newer) seen(it.release) } }
+    suspend fun check(): Check = look().also { if (it is Check.Newer) seen(it.release) }
+
+    /** Before an update. If that fails, the notice stays. */
+    suspend fun look(): Check = oneAtATime.withLock { checkAndSave() }
 
     /**
      * Makes the daily check if it is due. Only while the app is in use: nobody needs to know in the background, and

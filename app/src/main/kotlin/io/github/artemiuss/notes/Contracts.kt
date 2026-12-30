@@ -8,6 +8,7 @@ import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Notes
 import io.github.artemiuss.notes.sync.Saved
 import io.github.artemiuss.notes.sync.SyncResult
+import io.github.artemiuss.notes.updates.UpdateInstaller
 import io.github.artemiuss.notes.updates.Updates
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -21,6 +22,9 @@ interface AppServices {
     val connection: DriveConnection
     val sync: SyncControl
     val updates: Updates
+
+    /** Null in a build that cannot update itself. */
+    val installer: UpdateInstaller?
 
     /** Outlives the screens. Saving a note runs here, so that leaving the editor cannot cancel it. */
     val appScope: CoroutineScope

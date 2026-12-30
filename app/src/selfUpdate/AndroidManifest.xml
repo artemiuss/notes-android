@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Everything that lets the app update itself is in this directory. app/build.gradle.kts leaves it out if asked to. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Only the user can grant it, in the settings of the phone. Google Play does not accept it for this purpose. -->
+    <uses-permission
+        android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:ignore="RequestInstallPackagesPolicy" />
+    <!-- Without it, Android 12 and newer ask for a confirmation of every update. -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+
+    <application>
+        <!-- In the manifest, so that an answer also arrives after the process has ended. -->
+        <receiver
+            android:name=".updates.UpdateResultReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

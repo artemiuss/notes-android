@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Update</string>
+    <string name="update_allow">Open the settings</string>
+    <string name="update_blocked">Android does not allow this installation. The phone may have a restriction for it. Nothing has changed.</string>
+    <string name="update_close">Close</string>
+    <string name="update_confirming">Android asks whether to update the app. Your notes are saved. After the update, open the app again.</string>
+    <string name="update_continue">Continue</string>
+    <string name="update_declined">The update was not installed. Nothing has changed.</string>
+    <string name="update_download">Download</string>
+    <string name="update_downloading">Downloading version %1$s, %2$s</string>
+    <string name="update_incompatible">This version does not work on this phone. Nothing has changed.</string>
+    <string name="update_installing">Installing. Your notes are saved. Android closes the app now; open it again after the update.</string>
+    <string name="update_metered">This network may charge for data. The download of version %1$s is %2$s.</string>
+    <string name="update_no_space">There is not enough free space on the phone. Nothing has changed.</string>
+    <string name="update_not_allowed">Android asks for your permission first. Turn it on for this app in the settings of the phone and come back. The update then goes on by itself.</string>
+    <string name="update_not_saved">The text of an open note could not be saved, so the update was stopped. Go back to that note first.</string>
+    <string name="update_refused">Android could not install the update. Nothing has changed.</string>
+    <string name="update_unreadable">GitHub gave an unexpected answer. Look at the release page.</string>
+    <string name="update_wrong_file">The downloaded file is not the expected update. It was deleted, and nothing has changed.</string>
+    <string name="update_wrong_key">The update is not signed with the key of this app, so it was not installed. Nothing has changed.</string>
+    <string name="update_title">Update the app</string>
+</resources>

@@ -11,6 +11,11 @@ plugins {
 
 val personal = providers.gradleProperty("notes.personal").isPresent
 
+
+// Google Play forbids apps that update themselves. "-Pnotes.noSelfUpdate" leaves out src/selfUpdate with the code, the
+// texts and the permissions, and the look at GitHub too. The personal build has no releases, so it does not need them.
+val selfUpdate = !personal && !providers.gradleProperty("notes.noSelfUpdate").isPresent
+
 android {
     namespace = "io.github.artemiuss.notes"
     compileSdk {
@@ -53,6 +58,10 @@ android {
     // The menu of the app icon has to name the app ID. Android does not look up a string resource there.
     sourceSets.getByName("main").res.directories += if (personal) "src/personal/res" else "src/public/res"
 
+    sourceSets.getByName("main").kotlin.directories += if (selfUpdate) "src/selfUpdate/kotlin" else "src/noSelfUpdate/kotlin"
+    sourceSets.getByName("test").kotlin.directories += if (selfUpdate) "src/testSelfUpdate/kotlin" else "src/testNoSelfUpdate/kotlin"
+    if (selfUpdate) sourceSets.getByName("main").res.directories += "src/selfUpdate/res"
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -70,6 +79,10 @@ android {
         all { it.maxHeapSize = "1g" }
         all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() / 4).coerceIn(1, 2) }
     }
+}
+
+androidComponents.onVariants { variant ->
+    if (selfUpdate) variant.sources.manifests.addStaticManifestFile("src/selfUpdate/AndroidManifest.xml")
 }
 
 kotlin {

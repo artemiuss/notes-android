@@ -23,6 +23,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.core.app.ActivityScenario
 import io.github.artemiuss.notes.R
+import io.github.artemiuss.notes.updates.UpdateSource
 import java.time.Duration
 import java.util.TimeZone
 import kotlinx.coroutines.CoroutineScope
@@ -50,9 +51,8 @@ abstract class AppTest {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    /** Whether the app is the one that is published on GitHub. */
-    protected open val released = true
-    val services by lazy { FakeServices(scope, Samples.NOW, released = released) }
+    protected open val source = UpdateSource.GITHUB
+    val services by lazy { FakeServices(scope, Samples.NOW, source = source) }
     val settings by lazy {
         SettingsStore(PreferenceDataStoreFactory.create(scope = scope) { folder.root.resolve("settings.preferences_pb") })
     }

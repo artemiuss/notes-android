@@ -3,6 +3,7 @@ package io.github.artemiuss.notes.ui
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -25,6 +26,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.updates.Check
 import io.github.artemiuss.notes.updates.Release
+import io.github.artemiuss.notes.updates.UpdateButton
+import io.github.artemiuss.notes.updates.UpdateSource
 import io.github.artemiuss.notes.updates.Updates
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -48,7 +51,8 @@ internal class UpdateViewModel(private val updates: Updates) : ViewModel() {
 @Composable
 internal fun UpdateSettings(model: AppModel, settings: Settings) {
     val updates = model.services.updates
-    if (!updates.isReleased) {
+    if (updates.source == UpdateSource.STORE) return
+    if (updates.source == UpdateSource.OWNER) {
         Column(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp), Arrangement.Center) {
             Text(stringResource(R.string.updates), style = MaterialTheme.typography.bodyLarge)
             Text(
@@ -78,8 +82,9 @@ internal fun UpdateSettings(model: AppModel, settings: Settings) {
         ActionRow(stringResource(R.string.updates_check), text, check::check)
         if (result is Check.Newer) {
             val context = LocalContext.current
-            OutlinedButton({ model.open(context, result.release) }, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                ButtonText(R.string.updates_open)
+            FlowRow(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), Arrangement.spacedBy(8.dp)) {
+                if (result.release.apk != null) UpdateButton(model)
+                OutlinedButton({ model.open(context, result.release) }) { ButtonText(R.string.updates_open) }
             }
         }
     }
@@ -92,12 +97,14 @@ internal fun UpdateSettings(model: AppModel, settings: Settings) {
 @Composable
 internal fun UpdateBanner(model: AppModel, release: Release) {
     val context = LocalContext.current
+    // The notice keeps only the name of the release. The look at GitHub before the update shows whether it has a file.
     Banner(R.drawable.ic_info, stringResource(R.string.updates_found, release.version)) {
         BannerButton(R.string.got_it) { model.updateSeen(release) }
         BannerButton(R.string.updates_open) {
             model.updateSeen(release)
             model.open(context, release)
         }
+        UpdateButton(model)
     }
 }
 

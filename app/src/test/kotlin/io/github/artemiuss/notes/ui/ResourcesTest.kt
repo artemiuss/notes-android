@@ -33,8 +33,10 @@ class ResourcesTest {
     val folder = TemporaryFolder()
 
     /** Name to all its texts: one for a string, several for a plural. */
-    private fun read(directory: String): Map<String, List<String>> {
-        val file = File("src/main/res/$directory/strings.xml")
+    private fun read(directory: String): Map<String, List<String>> =
+        read(File("src/main/res/$directory/strings.xml")) + read(File("src/selfUpdate/res/$directory/strings.xml"))
+
+    private fun read(file: File): Map<String, List<String>> {
         val root = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).documentElement
         val children = root.childNodes
         return (0 until children.length).mapNotNull { children.item(it) as? Element }.associate { element ->

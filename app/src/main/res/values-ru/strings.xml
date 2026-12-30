@@ -383,7 +383,7 @@
     <string name="updates">Новые версии</string>
     <string name="updates_own_build">Эту сборку обновляет её владелец. Выпуски на GitHub — это другое приложение.</string>
     <string name="updates_check">Проверить, есть ли новая версия</string>
-    <string name="updates_check_explanation">Запрос уходит на GitHub. Ничего не скачивается и не устанавливается.</string>
+    <string name="updates_check_explanation">Запрос уходит на GitHub. Без вашего согласия ничего не скачивается и не устанавливается.</string>
     <string name="updates_checking">Проверяем…</string>
     <string name="updates_none">Более новой версии нет</string>
     <string name="updates_found">Доступна версия %1$s</string>

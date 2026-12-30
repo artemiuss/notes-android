@@ -2,7 +2,6 @@ package io.github.artemiuss.notes.updates
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import io.github.artemiuss.notes.RELEASED_APP
 import io.github.artemiuss.notes.RealAppTest
 import io.github.artemiuss.notes.drive.AccessTokens
 import io.github.artemiuss.notes.drive.GoogleDrive
@@ -41,9 +40,9 @@ class UpdatesTest {
     private fun updates(
         store: DataStore<Preferences> = MemoryPreferences(),
         installed: String = "0.3.3",
-        released: Boolean = true,
+        source: UpdateSource = UpdateSource.GITHUB,
     ) = Updates(
-        installed, released, { asked += it; answer }, { daily }, store,
+        installed, source, { asked += it; answer }, { daily }, store,
         CoroutineScope(Dispatchers.Unconfined + Job()), Dispatchers.Unconfined, { now },
     )
 
@@ -127,11 +126,13 @@ class UpdatesTest {
 
     @Test
     fun `a build that GitHub cannot update never asks`() {
-        val updates = updates(released = false)
-        updates.appOpened()
-        assertFailsWith<IllegalArgumentException> { runBlocking { updates.check() } }
-        assertEquals(emptyList(), asked)
-        assertNull(updates.shown())
+        for (source in listOf(UpdateSource.OWNER, UpdateSource.STORE)) {
+            val updates = updates(source = source)
+            updates.appOpened()
+            assertFailsWith<IllegalArgumentException> { runBlocking { updates.check() } }
+            assertEquals(emptyList(), asked)
+            assertNull(updates.shown())
+        }
     }
 
     @Test
@@ -190,8 +191,10 @@ class UpdatesTest {
 @RunWith(RobolectricTestRunner::class)
 class RealUpdatesTest : RealAppTest() {
     @Test
-    fun `the public build is the released one, and opening the app stores no check`() {
-        assertEquals(app.packageName == RELEASED_APP, app.updates.isReleased)
+    fun `opening the app stores no check, and only the public build knows GitHub`() {
+        if (app.packageName != RELEASED_APP) assertEquals(UpdateSource.OWNER, app.updates.source)
+        else assertEquals(if (SELF_UPDATE) UpdateSource.GITHUB else UpdateSource.STORE, app.updates.source)
+        assertEquals(app.updates.source == UpdateSource.GITHUB, app.installer != null)
         close(start())
         assertNull(runBlocking { app.updates.notice.first() })
         assertFalse(app.filesDir.resolve("datastore/updates.preferences_pb").exists())

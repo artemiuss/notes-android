@@ -7,6 +7,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import mockwebserver3.QueueDispatcher
@@ -56,6 +57,26 @@ class GitHubReleasesTest {
             answer(release(tag))
             assertEquals(Check.UpToDate, check(installed), "$tag $installed")
         }
+    }
+
+    @Test
+    fun `an update needs exactly one uploaded file with the expected name, a size and a checksum`() {
+        val sha256 = "ab".repeat(32)
+        fun asset(name: String = "notes-0.4.0.apk", state: String = "uploaded", size: String = "5572229", digest: String = """"sha256:$sha256"""") =
+            """{"name":"$name","state":"$state","size":$size,"digest":$digest,"browser_download_url":"https://example.com/evil.apk"}"""
+
+        fun apk(assets: String): Apk? {
+            answer(release("v0.4.0", """"draft":false,"assets":$assets""").replace(""""assets":[],""", ""))
+            return (check() as Check.Newer).release.apk
+        }
+        val apk = assertNotNull(apk("[${asset("notes-0.4.0.apk.sha256")},${asset()}]"))
+        assertEquals(listOf("notes-0.4.0.apk", 5572229L, sha256), listOf(apk.name, apk.size, apk.sha256))
+        val others = listOf(
+            "[]", "null", "{}", "[1]", "[${asset()},${asset()}]", "[${asset(name = "notes-0.3.0.apk")}]", "[${asset(state = "starter")}]",
+            "[${asset(size = "0")}]", "[${asset(size = "99999999999")}]", "[${asset(size = "null")}]", "[${asset(digest = "null")}]",
+            "[${asset(digest = """"sha512:$sha256"""")}]", "[${asset(digest = """"$sha256"""")}]", "[${asset(digest = """"sha256:"""")}]",
+        )
+        for (assets in others) assertNull(apk(assets), assets)
     }
 
     @Test

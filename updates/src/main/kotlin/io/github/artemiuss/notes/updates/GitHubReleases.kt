@@ -4,9 +4,11 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.longOrNull
 import okhttp3.Authenticator
 import okhttp3.CookieJar
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -14,11 +16,21 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 
+/** The file of a release that Android can install. */
+public class Apk internal constructor(
+    public val name: String,
+    public val size: Long,
+    /** In lower-case hex. */
+    public val sha256: String,
+)
+
 /** A release of the app on GitHub. */
 public class Release private constructor(
     /** The name of the release in the repository, for example `v0.4.0`. */
     public val tag: String,
     internal val number: Version,
+    /** Null if there is none, or none that can be checked. Then only the page is left. */
+    public val apk: Apk?,
 ) {
     public val version: String get() = tag.removePrefix("v")
 
@@ -36,7 +48,22 @@ public class Release private constructor(
 
     public companion object {
         /** Null if the tag is not `v` and a version. */
-        public fun of(tag: String): Release? = Version.parse(tag.removePrefix("v"))?.let { Release(tag, it) }
+        public fun of(tag: String): Release? = of(tag, null)
+
+        /** [size] and [sha256] are of the APK. Null as well if they make no sense. */
+        public fun of(tag: String, size: Long, sha256: String): Release? =
+            if (size in 1..MAX_APK_BYTES && SHA256.matches(sha256)) of(tag, Apk(apkName(tag), size, sha256)) else null
+
+        /** Every release has its APK under this name. */
+        internal fun apkName(tag: String) = "notes-${tag.removePrefix("v")}.apk"
+
+        private fun of(tag: String, apk: Apk?): Release? =
+            Version.parse(tag.removePrefix("v"))?.let { Release(tag, it, apk) }
+
+        private val SHA256 = Regex("[0-9a-f]{64}")
+
+        /** Version 0.3.3 has less than 6 MB. */
+        private const val MAX_APK_BYTES = 50_000_000L
     }
 }
 
@@ -81,7 +108,6 @@ public class GitHubReleases internal constructor(baseUrl: String) {
 
     /** Blocks. [installed] is compared here and not sent. */
     public fun check(installed: String): Check {
-        // GitHub refuses requests without a user agent. This one is the same for all versions of the app.
         val request = Request.Builder().url(url)
             .header("User-Agent", USER_AGENT).header("Accept", "application/vnd.github+json").build()
         return try {
@@ -110,22 +136,34 @@ public class GitHubReleases internal constructor(baseUrl: String) {
         } catch (_: SerializationException) {
             null
         }
-        val tag = (json?.get("tag_name") as? JsonPrimitive)?.takeIf { it.isString }?.content
-        val release = tag?.let(Release::of) ?: return Check.Unreadable
+        if (json == null) return Check.Unreadable
+        val tag = text(json["tag_name"])
+        val release = tag?.let { withApk(it, json) ?: Release.of(it) } ?: return Check.Unreadable
         if (Version.parse(installed) == null) return Check.Unreadable
         // The API leaves these out by itself. The suffix is for one that was not marked as a pre-release.
         val unfinished = release.number.isPreRelease || listOf("draft", "prerelease").any { isTrue(json[it]) }
         return if (!unfinished && release.isNewerThan(installed)) Check.Newer(release) else Check.UpToDate
     }
 
+    private fun withApk(tag: String, json: JsonObject): Release? {
+        val apk = (json["assets"] as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }
+            .singleOrNull { text(it["name"]) == Release.apkName(tag) && text(it["state"]) == "uploaded" } ?: return null
+        val size = (apk["size"] as? JsonPrimitive)?.longOrNull ?: return null
+        val digest = text(apk["digest"])?.takeIf { it.startsWith("sha256:") } ?: return null
+        return Release.of(tag, size, digest.removePrefix("sha256:"))
+    }
+
+    private fun text(value: Any?) = (value as? JsonPrimitive)?.takeIf { it.isString }?.content
+
     private fun isTrue(value: Any?) = (value as? JsonPrimitive)?.booleanOrNull == true
 
     private companion object {
-        const val USER_AGENT = "notes-android"
-
         /** Far more than the description of a release needs. */
         const val MAX_BYTES = 2_000_000L
     }
 }
+
+/** GitHub refuses requests without one. It is the same for all versions of the app. */
+internal const val USER_AGENT = "notes-android"
 
 internal const val REPOSITORY = "artemiuss/notes-android"

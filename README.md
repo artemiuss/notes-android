@@ -21,7 +21,7 @@
 > [!WARNING]
 > **Uninstalling the app deletes everything that it keeps on the phone:** the notes, the trash and the previous versions. What is in your Drive folder stays there. Notes that are not in Drive are gone, and Android does not back them up or move them to a new phone. The app is young, so keep a backup of your notes in any case.
 
-**Updates:** add `https://github.com/artemiuss/notes-android` to [Obtainium](https://github.com/ImranR98/Obtainium), or install a newer APK over the old one, without uninstalling the app. Your notes and settings stay. **Check for a new version** in the settings asks GitHub and opens the release page; it installs nothing. The app can also check once a day, which is off by default.
+**Updates:** from version 0.4 on, tap **Check for a new version** in the settings, then **Update**. The app downloads the APK of the latest release from GitHub, checks it and hands it to Android, which asks for your permission the first time. Nothing is downloaded before you tap **Update**. The app can also check once a day; this is off by default. You can as well use [Obtainium](https://github.com/ImranR98/Obtainium) with `https://github.com/artemiuss/notes-android`, or install a newer APK over the old one, without uninstalling the app. Your notes and settings stay.
 
 **Is the APK genuine?** `apksigner verify --print-certs <file>`, from the Android SDK, must show this SHA-256 digest of the certificate:
 
@@ -36,7 +36,7 @@ cae6ead29fefca19df323e2e8f92cbfc3dd50bac8dc6cfca36f7ce7f514bdf9b
 - **Your notes stay ordinary files.** Each note is a `.md` or `.txt` file in a Drive folder. Edit it on the phone, or on a computer with any editor.
 - **Sync must never lose text.** If a note changed in two places, both versions are kept. Deleted notes go to a trash, not into the void.
 - **It works offline.** Notes live on the phone. They sync when you open the app, after an edit, and about every 15 minutes in the background.
-- **No server, ads or analytics.** Your notes move only between the phone and Google Drive. Only if you check for a new version, the app also asks GitHub, and that request has nothing about you or your notes in it.
+- **No server, ads or analytics.** Your notes move only between the phone and Google Drive. Only if you check for a new version or update the app, it also asks GitHub, and these requests have nothing about you or your notes in them.
 
 ## Features
 
@@ -100,7 +100,7 @@ This is a simplified view. The full decision table and the known limits are in t
 | [`docs/SPEC.md`](docs/SPEC.md) | what the app does and how sync works |
 | [`sync-core/`](sync-core) | notes and sync logic in plain Kotlin, with the simulation |
 | [`drive/`](drive) | Google Drive client |
-| [`updates/`](updates) | the question to GitHub for a new version, separate from the Drive client |
+| [`updates/`](updates) | the requests to GitHub for a new version, separate from the Drive client |
 | [`app/`](app) | the Android app: storage, Google sign-in, background sync and screens |
 | [`docs/releases/`](docs/releases) | release notes and the checklist for a release |
 | [`docs/google-cloud-setup.md`](docs/google-cloud-setup.md) | the Google Cloud project of the public app |
@@ -119,7 +119,7 @@ JDK 21 or newer and the Android SDK are needed.
 ./gradlew :sync-core:test -Psimulation.seed=1889     # one run again, with a log if it fails
 ```
 
-The app builds and runs without further setup, but Google sign-in in your own build needs a Google Cloud project of your own, because Google ties it to the signing key. `-Pnotes.personal` builds the app with the ID `io.github.artemiuss.notes` instead of `io.github.artemiuss.mdnotes`.
+The app builds and runs without further setup, but Google sign-in in your own build needs a Google Cloud project of your own, because Google ties it to the signing key. `-Pnotes.personal` builds the app with the ID `io.github.artemiuss.notes` instead of `io.github.artemiuss.mdnotes`. `-Pnotes.noSelfUpdate` leaves out the look for new versions, the update and the permissions for it, as Google Play demands.
 
 `./gradlew :drive:realDriveCheck` works with the real Google Drive. It needs the sign-in described in [`experiments/`](experiments/README.md) and changes only a new subfolder of `notes-sync-test`.
 

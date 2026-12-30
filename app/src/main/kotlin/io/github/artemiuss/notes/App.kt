@@ -31,7 +31,11 @@ import io.github.artemiuss.notes.sync.SyncEngine
 import io.github.artemiuss.notes.ui.AppLock
 import io.github.artemiuss.notes.ui.SettingsStore
 import io.github.artemiuss.notes.updates.GitHubReleases
+import io.github.artemiuss.notes.updates.RELEASED_APP
+import io.github.artemiuss.notes.updates.SELF_UPDATE
+import io.github.artemiuss.notes.updates.UpdateSource
 import io.github.artemiuss.notes.updates.Updates
+import io.github.artemiuss.notes.updates.installerFor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -45,13 +49,10 @@ private val Context.connectionStore: DataStore<Preferences> by preferencesDataSt
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
-private val Context.updatesStore: DataStore<Preferences> by preferencesDataStore(
+internal val Context.updatesStore: DataStore<Preferences> by preferencesDataStore(
     name = "updates",
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
-
-/** The app that is published on GitHub. A build with another ID, such as the personal one, is another app for Android. */
-const val RELEASED_APP = "io.github.artemiuss.mdnotes"
 
 /** Builds the only instance of each part. Android also starts the process without a screen, for background sync. */
 class App : Application(), Configuration.Provider, AppServices {
@@ -103,7 +104,11 @@ class App : Application(), Configuration.Provider, AppServices {
     override val updates by lazy {
         Updates(
             installed = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(),
-            isReleased = packageName == RELEASED_APP,
+            source = when {
+                packageName != RELEASED_APP -> UpdateSource.OWNER
+                !SELF_UPDATE -> UpdateSource.STORE
+                else -> UpdateSource.GITHUB
+            },
             ask = { GitHubReleases().check(it) },
             isDaily = { settings.settings.first().dailyCheck },
             store = updatesStore,
@@ -111,12 +116,15 @@ class App : Application(), Configuration.Provider, AppServices {
         )
     }
 
+    override val installer by lazy { installerFor(this) }
+
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setWorkerFactory(SyncWorkerFactory { sync }).build()
 
     override fun onCreate() {
         super.onCreate()
         sync.start()
+        installer?.cleanUp()
         appScope.launch {
             try {
                 connection.load()

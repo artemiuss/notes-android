@@ -24,9 +24,22 @@ Do the steps in this order. CI only tests; the APK, the tag and the release are 
    ```
 
    `aapt2` and `apksigner` are in the `build-tools` of the Android SDK. Install this file over the build from step 1. Notes, settings and the sign-in must still be there. The checksum depends on the commit, so do not take it from an earlier build.
-6. **Release:** push the tag and create the release for it on GitHub: title `Notes 0.3.2`, text from [`0.3.2.md`](0.3.2.md) with the checksum added under "Check the file", file `notes-0.3.2.apk`. Mark it as the latest release, not as a pre-release, or `releases/latest` does not find it. From 0.4 on, the app itself looks there too: the tag must be `v` and the `versionName`, such as `v0.4.0`, and a tag with a suffix, such as `v0.4.0-rc.1`, is not announced to users.
+6. **Release:** push the tag and create the release for it on GitHub: title `Notes 0.3.2`, text from [`0.3.2.md`](0.3.2.md) with the checksum added under "Check the file", file `notes-0.3.2.apk`. Mark it as the latest release, not as a pre-release, or `releases/latest` does not find it. From 0.4 on, the app itself looks there too: the tag must be `v` and the `versionName`, such as `v0.4.0`, and a tag with a suffix, such as `v0.4.0-rc.1`, is not announced to users. The button "Update" also needs a file with exactly the name `notes-<versionName>.apk`, a higher `versionCode` and the same signing key. Attach the APK before the release is published, or the first users find a release without a file.
 7. **Download:** open <https://github.com/artemiuss/notes-android/releases/latest> without being signed in to GitHub, download the APK, and compare its checksum with step 5. Try the link on the [home page](https://artemiuss.github.io/notes-android/) as well.
 8. **Obtainium:** on a phone or emulator without the app, install an older public build and write a note: check out commit `344f039` (0.3.1) in a second worktree and build it as in step 5. Add the repository to Obtainium and update to 0.3.2. The note must still be there.
 9. **Profile README** (repository `artemiuss/artemiuss`): replace "In development, no public release yet." with a link to the latest release.
+
+### Try the update within the app
+
+Only a real installation shows what Android does. The app asks nobody but GitHub, so a published release is needed. Use an emulator with a Google account that has no real notes, or no account at all, and repeat the steps on Android 8 (API 26), 11 (API 30) and the newest version. Android 8 always asks for a confirmation; on Android 12 and newer, the first update may ask and the later ones should not.
+
+1. In a second worktree, set `versionCode = 1` and `versionName = "0.0.1"` in `app/build.gradle.kts`, without a commit. Build it with the signing key and without `-Pnotes.personal`: `./gradlew :app:assembleRelease`.
+2. `adb install` this APK. Write two notes, change a setting, and open one of the notes again. Type a few letters and go back to the list at once.
+3. Settings → **Check for a new version** → **Update**. Android leads to its permission for this app. Turn it on and go back. The update must go on by itself. On Android 11, the permission may end the app; it goes on after you have opened it again.
+4. After the installation, open the app. `adb shell dumpsys package io.github.artemiuss.mdnotes | grep version` shows the version of the release. The notes with the last letters and the setting must be there.
+5. Nothing may be left: `adb shell dumpsys package install-sessions` (or `dumpsys package` on older versions) shows no open session of the app.
+6. Refusals: repeat steps 1 to 3 and decline the question of Android; the app says that nothing has changed. Then build 0.0.1 with the debug key of another computer; the app must say that the key is wrong, and Android must not ask at all. Then switch the emulator to flight mode during the download and try again afterwards.
+
+Until 0.4 is published, the release that is found is 0.3.3. It cannot update itself, but shows that the installation works. From 0.4 on, install the released 0.4.0 itself and let it update to the next version.
 
 For the next version: raise `versionCode` and `versionName` in `app/build.gradle.kts`, and write its release notes here.

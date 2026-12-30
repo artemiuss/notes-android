@@ -19,6 +19,8 @@ import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Notes
 import io.github.artemiuss.notes.sync.Saved
 import io.github.artemiuss.notes.updates.Check
+import io.github.artemiuss.notes.updates.UpdateInstaller
+import io.github.artemiuss.notes.updates.UpdateSource
 import io.github.artemiuss.notes.updates.Updates
 import java.io.IOException
 import kotlinx.coroutines.CompletableDeferred
@@ -42,7 +44,7 @@ class FakeServices(
     override val appScope: CoroutineScope,
     now: Long = 0,
     val storage: InMemoryStorage = InMemoryStorage(now),
-    released: Boolean = true,
+    source: UpdateSource = UpdateSource.GITHUB,
 ) : AppServices {
     override val notes = Notes(storage, storage, storage)
     override val connection = FakeConnection()
@@ -56,13 +58,15 @@ class FakeServices(
     var checks = 0
     override val updates = Updates(
         installed = "0.3.3",
-        isReleased = released,
+        source = source,
         ask = { checks++; latest },
         isDaily = { true },
         store = MemoryPreferences(),
         scope = appScope,
         now = { now },
     )
+
+    override var installer: UpdateInstaller? = null
 
     @Volatile
     var unreadable = false

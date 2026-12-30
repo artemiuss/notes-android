@@ -363,7 +363,7 @@
     <string name="updates">New versions</string>
     <string name="updates_own_build">This build gets its updates from its owner. The releases on GitHub are a different app.</string>
     <string name="updates_check">Check for a new version</string>
-    <string name="updates_check_explanation">Asks GitHub. Nothing is downloaded or installed.</string>
+    <string name="updates_check_explanation">Asks GitHub. Nothing is downloaded or installed without your consent.</string>
     <string name="updates_checking">Checking…</string>
     <string name="updates_none">There is no newer version</string>
     <string name="updates_found">Version %1$s is available</string>

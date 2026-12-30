@@ -8,6 +8,7 @@ import io.github.artemiuss.notes.ui.Samples.connected
 import io.github.artemiuss.notes.ui.Samples.fill
 import io.github.artemiuss.notes.updates.Check
 import io.github.artemiuss.notes.updates.Release
+import io.github.artemiuss.notes.updates.UpdateSource
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -136,7 +137,7 @@ class UpdateScreenTest : AppTest() {
 
 @RunWith(RobolectricTestRunner::class)
 class OwnBuildTest : AppTest() {
-    override val released = false
+    override val source = UpdateSource.OWNER
 
     @Test
     fun `a build of its own says who updates it and has no button`() {
@@ -146,6 +147,21 @@ class OwnBuildTest : AppTest() {
         node(text(R.string.updates_own_build)).performScrollTo()
         assertFalse(isShown(text(R.string.updates_check)))
         assertFalse(isShown(text(R.string.updates_daily)))
+        assertEquals(0, services.checks)
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+class StoreBuildTest : AppTest() {
+    override val source = UpdateSource.STORE
+
+    @Test
+    fun `a build for a store says nothing about new versions`() {
+        start()
+        tapIcon(R.string.more_options)
+        tap(R.string.settings)
+        node(text(R.string.licenses)).performScrollTo()
+        for (text in listOf(R.string.updates, R.string.updates_check, R.string.updates_daily)) assertFalse(isShown(text(text)))
         assertEquals(0, services.checks)
     }
 }
