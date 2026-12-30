@@ -360,8 +360,8 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 **Languages and scripts.** The language of the app decides the layout of the screens. The direction of a text depends on its own letters, so an Arabic note looks right in the English app and the other way round.
 
 - The first letter of a line decides on which side it begins, as everywhere on Android. The x of a ticked box does not count, or the line would change its side with every tap. Before Android 10 it does count in the editor, because the app cannot change it there, and so it does in the view of a previous version. Lines without letters go with the first letter of the note.
-- Without wrapping, all lines begin on one side, the one of the first letter of the note. Android would put lines in the other direction at the far end of a very wide page, where nobody finds them.
-- In the formatted view, a whole list, quote or table has one side. Code is always written from left to right.
+- Without wrapping, all lines stand on one side, the one of the first letter of the note. Android would put lines in the other direction at the far end of a very wide page, where nobody finds them. Of a long line in the other direction, the end is seen first.
+- In the formatted view, a quote, a table or an entry of a list with all that is inside it has one side. Code is always written from left to right there. In the editor, code follows the rule for lines, so in an Arabic or Hebrew note a line with nothing but a bracket stands on the right, and the bracket is mirrored. The text itself does not change.
 - Line numbers are always on the left, in the editor and in the comparison: a note can have lines in both directions.
 - Names and beginnings of notes are read in their own direction, but all entries of a list on the screen begin on the same side.
 - The arrows for undo and redo and for the indentation are turned round in Arabic and Hebrew. Android itself does not turn those for undo in its own menus, but its newer icons for apps do, and the arrow for "Back" beside them is turned round as well.

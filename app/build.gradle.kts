@@ -62,6 +62,8 @@ android {
         warningsAsErrors = true
         // New versions appear all the time and must not break an unchanged build.
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
+        // It takes he and id for other languages than the folders iw and in. ResourcesTest compares them.
+        disable += "UnusedTranslation"
     }
 
     testOptions.unitTests {

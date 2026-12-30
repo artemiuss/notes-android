@@ -272,6 +272,7 @@ internal class NoteEditText(
      * first letter. That is enough if lines are wrapped. Otherwise the layout is as wide as a street, lines in another
      * direction would be at its far end, and the note would look as if they were empty. So all lines begin on one side then.
      */
+    @SuppressLint("RtlHardcoded")   // START would again be another side for each line
     private fun turn() {
         val right = isRightToLeft(backdrop.text)
         if (right != fromRight || mixed != backdrop.bothDirections) {

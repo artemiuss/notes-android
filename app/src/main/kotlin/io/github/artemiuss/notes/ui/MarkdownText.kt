@@ -185,8 +185,8 @@ private class Page(val rows: List<MarkdownRow>, meter: RowMeter) {
 }
 
 /**
- * The first letter of a paragraph, a table, or a whole list or quote decides, because its marks are all on one side. Without
- * a letter, the row goes with the note. Code does not count.
+ * The first letter of a paragraph, a table, a quote or an entry of a list with all that is inside it decides, because its
+ * marks are all on one side. Without a letter, the row goes with the note. Code does not count.
  */
 private fun directions(rows: List<MarkdownRow>): List<Boolean?> {
     val found = HashMap<Any, Boolean>()

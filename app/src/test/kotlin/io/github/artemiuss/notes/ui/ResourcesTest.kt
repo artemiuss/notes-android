@@ -67,11 +67,14 @@ class ResourcesTest {
             for (name in english.keys - texts.keys) problems += "$directory: $name is missing"
             for (name in texts.keys - english.keys) problems += "$directory: $name is not in English"
             // The forms that Android asks for in this language. English "1 note" and "2 notes" are "one" and "other".
-            val forms = PluralRules.forLocale(languageOf(directory)).keywords
+            val rules = PluralRules.forLocale(languageOf(directory))
+            val forms = rules.keywords
+            // Some forms are only for fractions, or for millions as "many" in French.
+            val needed = (0..1000).map { rules.select(it.toDouble()) }.toSet() + "other"
             for ((name, entry) in texts) {
                 val original = english[name] ?: continue
                 if (entry.quantities.isEmpty() != original.quantities.isEmpty()) problems += "$directory: $name has another type"
-                val missing = if (entry.quantities.isEmpty()) emptySet() else forms - entry.quantities - rare(languageOf(directory).language)
+                val missing = if (entry.quantities.isEmpty()) emptySet() else needed - entry.quantities
                 if (missing.isNotEmpty()) problems += "$directory: $name has no form for $missing"
                 val unused = entry.quantities - forms
                 if (unused.isNotEmpty()) problems += "$directory: $name has forms that are never used: $unused"
@@ -212,10 +215,5 @@ class ResourcesTest {
         assertEquals("ё", match("Много слов до нужного места, где стоит ё", "Ё"))
         assertEquals("a # b", TextCache.beginning("\n\n  a\n# b\n"))
         assertEquals("", TextCache.beginning(" \n "))
-    }
-
-    private companion object {
-        /** Forms for numbers that the app never shows: in these languages "many" begins at a million. */
-        fun rare(language: String) = if (language in setOf("es", "fr", "it", "pt")) setOf("many") else emptySet()
     }
 }

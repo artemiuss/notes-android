@@ -24,14 +24,14 @@ import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 
-/** The main screens in languages that are written from right to left or with other letters. See [ScreenshotTest]. */
+/** The main screens in languages that are written from right to left or with other letters, the large ones dark. See [ScreenshotTest]. */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 class LanguagesScreenshotTest(private val language: String, private val large: Boolean) : AppTest() {
     private val sample get() = SAMPLES.getValue(language)
 
     @Before
     fun look() {
-        RuntimeEnvironment.setQualifiers("+$language")
+        RuntimeEnvironment.setQualifiers("+$language-${if (large) "night" else "notnight"}")
         RuntimeEnvironment.setFontScale(if (large) 1.5f else 1f)
     }
 
