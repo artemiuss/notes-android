@@ -105,7 +105,7 @@
 
     <!-- Sync -->
     <string name="sync_now">Сінхранізаваць</string>
-    <string name="never_synced">Яшчэ не было</string>
+    <string name="never_synced">Яшчэ не выконвалася</string>
     <string name="last_success">Апошняя паспяховая: %1$s</string>
     <string name="needs_attention">Патрабуе ўвагі</string>
     <string name="activity">Журнал</string>

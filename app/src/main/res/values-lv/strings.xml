@@ -35,7 +35,7 @@
     <string name="message_failed">Neizdevās. Nekas netika mainīts.</string>
     <string name="message_folder">Pievienotā mape: „%1$s”</string>
     <string name="message_restored">Atjaunots ar nosaukumu „%1$s”</string>
-    <string name="message_signed_out">Jūs esat izrakstījies</string>
+    <string name="message_signed_out">Jūs izrakstījāties</string>
     <string name="message_settings_lost">Iestatījumi bija bojāti, un ir atjaunoti noklusējuma iestatījumi. Piespraudes ir zudušas, piezīmes tas neietekmē.</string>
 
     <!-- States of a note -->
@@ -333,7 +333,7 @@
         <item quantity="other">%1$d rindas ir tikai šajā versijā</item>
     </plurals>
     <plurals name="compare_unchanged">
-        <item quantity="zero">%1$d nemainītu rindu</item>
+        <item quantity="zero">%1$d nemainītas rindas</item>
         <item quantity="one">%1$d nemainīta rinda</item>
         <item quantity="other">%1$d nemainītas rindas</item>
     </plurals>

@@ -32,7 +32,7 @@
     <!-- Messages -->
     <string name="message_deleted">Perkelta į šiukšliadėžę</string>
     <string name="message_connect_first">Kad galėtumėte sinchronizuoti užrašus, prijunkite „Google“ diską</string>
-    <string name="message_failed">Nepavyko. Niekas nepakeista.</string>
+    <string name="message_failed">Nepavyko. Niekas nepasikeitė.</string>
     <string name="message_folder">Prijungtas aplankas: „%1$s“</string>
     <string name="message_restored">Atkurta pavadinimu „%1$s“</string>
     <string name="message_signed_out">Atsijungėte</string>
@@ -143,8 +143,8 @@
     <!-- Trash and versions -->
     <string name="trash_hint">Užrašai šioje šiukšliadėžėje lieka 30 dienų.</string>
     <string name="trash_empty">Šiukšliadėžė tuščia. Ištrinti užrašai čia lieka 30 dienų.</string>
-    <string name="versions_hint">Tekstai, kuriuos pakeitė sinchronizavimas, ir pakeitimai, kurių neišsaugojote, čia lieka 30 dienų. Pasirinkus „Atkurti“, sukuriamas naujas užrašas.</string>
-    <string name="versions_empty">Ankstesnių versijų nėra. Tekstai, kuriuos pakeičia sinchronizavimas, ir pakeitimai, kurių neišsaugote, čia lieka 30 dienų.</string>
+    <string name="versions_hint">Tekstai, kuriuos sinchronizavimas pakeitė naujais, ir pakeitimai, kurių neišsaugojote, čia lieka 30 dienų. Pasirinkus „Atkurti“, sukuriamas naujas užrašas.</string>
+    <string name="versions_empty">Ankstesnių versijų nėra. Tekstai, kuriuos sinchronizavimas pakeičia naujais, ir pakeitimai, kurių neišsaugote, čia lieka 30 dienų.</string>
     <string name="reason_deleted_on_phone">Ištrintas šiame telefone</string>
     <string name="reason_removed_in_drive">Ištrintas arba perkeltas Diske</string>
     <string name="reason_folder_changed">Pakeistas Disko aplankas arba paskyra</string>
@@ -203,9 +203,9 @@
     <string name="others_keep_sign_out">Palikti šiame telefone</string>
     <string name="others_trash">Perkelti į programos šiukšliadėžę 30 dienų</string>
     <string name="change_unsaved">Nepavyko išsaugoti atidaryto užrašo teksto. Pirmiausia grįžkite prie jo.</string>
-    <string name="change_unreachable">„Google“ diskas nepasiekiamas, todėl nepavyko patikrinti nebaigto įkėlimo. Niekas nepakeista. Bandykite dar kartą, kai bus ryšys.</string>
-    <string name="change_sign_in_title">Pirmiausia prisijunkite prie senosios paskyros</string>
-    <string name="change_sign_in">Vienas įkėlimas buvo nutrauktas. Programa turi patikrinti Diske, ar jis neperrašė pakeitimo iš kito įrenginio. Kol kas niekas nepakeista.</string>
+    <string name="change_unreachable">„Google“ diskas nepasiekiamas, todėl nepavyko patikrinti nebaigto įkėlimo. Niekas nepasikeitė. Bandykite dar kartą, kai bus ryšys.</string>
+    <string name="change_sign_in_title">Pirmiausia prisijunkite prie senos paskyros</string>
+    <string name="change_sign_in">Vienas įkėlimas buvo nutrauktas. Programa turi patikrinti Diske, ar jis neperrašė pakeitimo iš kito įrenginio. Kol kas niekas nepasikeitė.</string>
     <string name="skip_check_explanation">Jei prie tos paskyros prisijungti nebegalite, galite tęsti be patikrinimo. Šiame telefone esantiems užrašams tai įtakos neturi, bet jei buvo perrašytas pakeitimas iš kito įrenginio, programa negalės jo išgelbėti.</string>
     <string name="skip_check">Tęsti be patikrinimo</string>
 
@@ -241,10 +241,10 @@
         <item quantity="other">Liko %1$d dienų</item>
     </plurals>
     <plurals name="first_folder">
-        <item quantity="one">Į šį aplanką bus įkeltas %1$d užrašas iš šio telefono. Aplanke esantys užrašai bus atsisiųsti. Niekas neištrinama.</item>
-        <item quantity="few">Į šį aplanką bus įkelti %1$d užrašai iš šio telefono. Aplanke esantys užrašai bus atsisiųsti. Niekas neištrinama.</item>
-        <item quantity="many">Į šį aplanką bus įkelta %1$d užrašo iš šio telefono. Aplanke esantys užrašai bus atsisiųsti. Niekas neištrinama.</item>
-        <item quantity="other">Į šį aplanką bus įkelta %1$d užrašų iš šio telefono. Aplanke esantys užrašai bus atsisiųsti. Niekas neištrinama.</item>
+        <item quantity="one">Į šį aplanką bus įkeltas %1$d užrašas iš šio telefono. Aplanke esantys užrašai bus atsisiųsti. Nieko neištrinama.</item>
+        <item quantity="few">Į šį aplanką bus įkelti %1$d užrašai iš šio telefono. Aplanke esantys užrašai bus atsisiųsti. Nieko neištrinama.</item>
+        <item quantity="many">Į šį aplanką bus įkelta %1$d užrašo iš šio telefono. Aplanke esantys užrašai bus atsisiųsti. Nieko neištrinama.</item>
+        <item quantity="other">Į šį aplanką bus įkelta %1$d užrašų iš šio telefono. Aplanke esantys užrašai bus atsisiųsti. Nieko neištrinama.</item>
     </plurals>
     <plurals name="confirmed_title">
         <item quantity="one">%1$d užrašas saugiai yra Diske</item>
@@ -266,7 +266,7 @@
     <string name="share">Bendrinti</string>
     <string name="share_empty">Nėra teksto, kurį būtų galima bendrinti</string>
     <string name="share_too_long">Šis užrašas per ilgas, kad „Android“ galėtų jį perduoti kitai programai</string>
-    <string name="received_empty">Niekas neišsaugota: teksto nebuvo</string>
+    <string name="received_empty">Nieko neišsaugota: teksto nebuvo</string>
     <string name="received_not_saved">Nepavyko išsaugoti gauto teksto. Galbūt nebėra laisvos vietos. Neuždarykite programos, ji vis dar bando.</string>
     <string name="behaviour">Programa</string>
     <string name="app_lock">Programos užraktas</string>
@@ -334,7 +334,7 @@
     <string name="compare_keep_title">Palikti tik vieną versiją?</string>
     <string name="compare_keep_text">„%1$s“ perkeliamas į šiukšliadėžę, iš kurios jį galite atkurti 30 dienų.\n\n„%2$s“ lieka nepakeistas.</string>
     <string name="compare_move_to_trash">Perkelti į šiukšliadėžę</string>
-    <string name="compare_changed">Vienas iš užrašų ką tik pasikeitė, todėl niekas neperkelta. Peržiūrėkite palyginimą dar kartą.</string>
+    <string name="compare_changed">Vienas iš užrašų ką tik pasikeitė, todėl nieko neperkelta. Peržiūrėkite palyginimą dar kartą.</string>
     <plurals name="compare_only_here">
         <item quantity="one">%1$d eilutė yra tik šioje versijoje</item>
         <item quantity="few">%1$d eilutės yra tik šioje versijoje</item>
@@ -365,7 +365,7 @@
     <string name="message_discarded">Pakeitimai neišsaugoti</string>
     <string name="reason_discarded">Neišsaugota uždarant užrašą</string>
     <string name="confirm_changes">Klausti prieš uždarant pakeistą užrašą</string>
-    <string name="confirm_changes_explanation">Ne tada, kai jau paliesta „Išsaugoti“. Tekstas ir pats išsaugomas, kol rašote, todėl niekas neprarandama, jei programa sustoja.</string>
+    <string name="confirm_changes_explanation">Ne tada, kai jau paliesta „Išsaugoti“. Tekstas ir pats išsaugomas, kol rašote, todėl nieko neprarandama, jei programa sustoja.</string>
     <string name="separators">Linijos tarp užrašų</string>
     <string name="sign_in_other_account">Aplankas su jūsų užrašais priklauso ne šiai paskyrai. Pasirinkite paskyrą, kuriai jis priklauso, arba pirmiausia atsijunkite nustatymuose.</string>
     <string name="sign_in_not_available">„Google“ neleidžia prisijungti šiame telefone arba naudojant šią programos versiją. Reikalingos „Google Play“ paslaugos. Jūsų užrašai lieka telefone.</string>

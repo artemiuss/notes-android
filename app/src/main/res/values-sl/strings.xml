@@ -65,7 +65,7 @@
     <string name="search_hint">Iskanje po imenih in besedilih</string>
     <string name="close_search">Zapri iskanje</string>
     <string name="nothing_found">Za »%1$s« ni zadetkov</string>
-    <string name="banner_unsaved">Besedila zapiska »%1$s« ni bilo mogoče shraniti. Ne zaprite aplikacije, saj še poskuša.</string>
+    <string name="banner_unsaved">Besedila zapiska »%1$s« ni bilo mogoče shraniti. Ne zapirajte aplikacije, saj še poskuša.</string>
     <string name="banner_sign_in">Sinhronizacija se je ustavila: Google zahteva, da se znova prijavite. Vaši zapiski so v tem telefonu na varnem.</string>
     <string name="banner_not_connected">Vaši zapiski so samo v tem telefonu. Če jih želite sinhronizirati, povežite Google Drive.</string>
     <string name="banner_no_folder">Izberite mapo s svojimi zapiski v storitvi Google Drive.</string>
@@ -74,7 +74,7 @@
     <string name="editor_not_saved">Ni shranjeno</string>
     <string name="editor_saving">Shranjevanje…</string>
     <string name="editor_waiting">Shranjeno v telefon, čaka na nalaganje</string>
-    <string name="save_failed">Besedila ni bilo mogoče shraniti v telefon. Morda ni prostora. Besedilo je še vedno tu in aplikacija še poskuša. Ne zaprite je.</string>
+    <string name="save_failed">Besedila ni bilo mogoče shraniti v telefon. Morda ni več prostora. Besedilo je še vedno tu in aplikacija še poskuša. Ne zapirajte je.</string>
     <string name="notice_conflict_copy">Med pisanjem se je ta zapisek spremenil v Drivu. Vaše besedilo je zdaj v tej ločeni kopiji. V izvirnem zapisku je različica iz Driva.</string>
     <string name="notice_new_note">Med pisanjem je bil izvirni zapisek odstranjen. Vaše besedilo je shranjeno kot nov zapisek »%1$s«.</string>
     <string name="notice_removed">Ta zapisek je bil odstranjen in je v košu. Če spremenite besedilo, bo postalo nov zapisek.</string>
@@ -181,7 +181,7 @@
     <string name="licenses">Licence</string>
 
     <!-- Connecting and changing the folder -->
-    <string name="sign_in_explanation">Aplikacija hrani vaše zapiske kot običajne datoteke .md in .txt v mapi v storitvi Google Drive, ki jo izberete.</string>
+    <string name="sign_in_explanation">Aplikacija hrani vaše zapiske kot običajne datoteke .md in .txt v mapi, ki jo izberete v storitvi Google Drive.</string>
     <string name="sign_in_privacy">Google bo zahteval dostop do storitve Google Drive. Zapiski se prenašajo samo med tem telefonom in storitvijo Google Drive.</string>
     <string name="sign_in_google">Prijava z računom Google</string>
     <string name="sign_in_refused">Dostop ni bil odobren. Brez njega sinhronizacija ne more delovati.</string>
@@ -267,7 +267,7 @@
     <string name="share_empty">Ni besedila za deljenje</string>
     <string name="share_too_long">Ta zapisek je predolg, da bi ga Android predal drugi aplikaciji</string>
     <string name="received_empty">Nič ni bilo shranjeno: besedila ni bilo</string>
-    <string name="received_not_saved">Prejetega besedila ni bilo mogoče shraniti. Morda ni prostora. Ne zaprite aplikacije, saj še poskuša.</string>
+    <string name="received_not_saved">Prejetega besedila ni bilo mogoče shraniti. Morda ni več prostora. Ne zapirajte aplikacije, saj še poskuša.</string>
     <string name="behaviour">Aplikacija</string>
     <string name="app_lock">Zaklepanje aplikacije</string>
     <string name="app_lock_explanation">Ko odprete aplikacijo, zahteva prstni odtis, obraz ali kodo PIN telefona. Tako so zapiski skriti pred nekom, ki drži vaš odklenjeni telefon. Zapiski s tem niso šifrirani.</string>
@@ -359,7 +359,7 @@
     <string name="licenses_explanation">Pisave in knjižnice za oblikovano besedilo</string>
     <string name="save">Shrani</string>
     <string name="do_not_save">Ne shrani</string>
-    <string name="save_question">Shranite spremembe?</string>
+    <string name="save_question">Želite shraniti spremembe?</string>
     <string name="save_question_text">Če jih ne shranite, dobi zapisek nazaj prejšnje besedilo. Kar ste napisali, ostane 30 dni v razdelku »Prejšnje različice«.</string>
     <string name="save_question_new">Če ga ne shranite, se novi zapisek premakne v koš, kjer ostane 30 dni.</string>
     <string name="message_discarded">Spremembe niso bile shranjene</string>

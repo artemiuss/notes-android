@@ -323,7 +323,7 @@
     <string name="compare_empty_line">празан ред</string>
     <string name="compare_unfold">Прикажи ове редове</string>
     <string name="compare_keep">Задржи ову верзију</string>
-    <string name="compare_keep_title">Да ли да остане само једна верзија?</string>
+    <string name="compare_keep_title">Задржати само једну верзију?</string>
     <string name="compare_keep_text">„%1$s“ се премешта у отпад, одакле може да се врати током 30 дана.\n\n„%2$s“ остаје каква јесте.</string>
     <string name="compare_move_to_trash">Премести у отпад</string>
     <string name="compare_changed">Једна од бележака се управо променила, па ништа није премештено. Поново погледајте поређење.</string>
@@ -349,7 +349,7 @@
     <string name="licenses_explanation">Фонтови и библиотеке за форматирани текст</string>
     <string name="save">Сачувај</string>
     <string name="do_not_save">Не чувај</string>
-    <string name="save_question">Желите ли да сачувате промене?</string>
+    <string name="save_question">Сачувати промене?</string>
     <string name="save_question_text">Ако их не сачувате, белешци се враћа претходни текст. Оно што сте написали остаје 30 дана у одељку „Претходне верзије“.</string>
     <string name="save_question_new">Ако је не сачувате, нова белешка се премешта у отпад, где остаје 30 дана.</string>
     <string name="message_discarded">Промене нису сачуване</string>

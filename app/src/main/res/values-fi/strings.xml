@@ -114,7 +114,7 @@
     <string name="result_no_folder">Google Drive ‑kansiota ei ole yhdistetty. Muistiinpanot ovat vain tässä puhelimessa.</string>
     <string name="result_already_running">Toinen synkronointi oli vielä käynnissä.</string>
     <string name="result_cancelled">Synkronointi keskeytyi. Seuraava jatkaa sitä.</string>
-    <string name="result_folder_unavailable">Kansio ei ole käytettävissä Drivessa tai on siellä roskakorissa. Muistiinpanoja ei muutettu tämän takia.</string>
+    <string name="result_folder_unavailable">Kansio ei ole käytettävissä Drivessa tai on siellä roskakorissa. Yhtäkään muistiinpanoa ei muutettu tämän takia.</string>
     <string name="result_sign_in_needed">Google pyytää sinua kirjautumaan uudelleen. Siihen asti muutokset pysyvät puhelimessa.</string>
     <string name="result_drive_error">Google Driveen ei saatu yhteyttä, tai se hylkäsi pyynnön. Muutokset pysyvät puhelimessa ja lähetetään myöhemmin.</string>
     <string name="database_unreadable">Tämän puhelimen muistiinpanoja ei voi lukea. Sovellus ei ole muuttanut eikä poistanut mitään. Sulje sovellus ja avaa se uudelleen. Jos asensit vanhemman version, asenna uudempi uudelleen.</string>
@@ -198,7 +198,7 @@
     <string name="changing_folder">Tarkistetaan keskeneräiset lähetykset ja vaihdetaan yhteys…</string>
     <string name="no_notes_affected">Tässä puhelimessa ei ole muistiinpanoja, joten mikään ei muutu täällä.</string>
     <string name="confirmed_explanation">Ne siirtyvät tästä puhelimesta sovelluksen roskakoriin, jossa ne säilyvät 30 päivää. Drivessa olevat tiedostot eivät muutu.</string>
-    <string name="others_explanation">Niiden teksti ei ole Drivessa, tai sitä ei voitu tarkistaa. Ainoa kopio saattaa olla tässä puhelimessa.</string>
+    <string name="others_explanation">Niiden teksti ei ole Drivessa, tai asiaa ei voitu tarkistaa. Ainoa kopio saattaa olla tässä puhelimessa.</string>
     <string name="others_keep">Säilytä ne ja lähetä uuteen kansioon</string>
     <string name="others_keep_sign_out">Säilytä ne tässä puhelimessa</string>
     <string name="others_trash">Siirrä ne sovelluksen roskakoriin 30 päiväksi</string>

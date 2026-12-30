@@ -308,7 +308,7 @@
     <string name="compare_from_phone">Z tohto telefónu</string>
     <string name="compare_from_device">Zo zariadenia „%1$s“</string>
     <string name="compare_original">Pôvodná poznámka</string>
-    <string name="compare_copy">Kópia pre konflikt</string>
+    <string name="compare_copy">Kópia z konfliktu</string>
     <string name="compare_previous">Predchádzajúca verzia</string>
     <string name="compare_current">Aktuálny text</string>
     <string name="compare_choose">Poznámka „%1$s“ má niekoľko ďalších verzií. S ktorou ju chcete porovnať?</string>

@@ -45,7 +45,7 @@
     <string name="state_not_in_drive">Не е в Диск</string>
     <string name="state_only_on_phone">Само на този телефон</string>
     <string name="state_recovered">Спасен текст</string>
-    <string name="state_removal_approved">Ще бъде премахната при следващото синхронизиране</string>
+    <string name="state_removal_approved">Ще се премахне при синхронизиране</string>
     <string name="state_removal_asked">Премахната от Диск?</string>
     <string name="state_synced">Синхронизирана</string>
     <string name="state_waiting">Чака качване</string>
@@ -199,8 +199,8 @@
     <string name="no_notes_affected">На този телефон няма бележки, затова тук нищо не се променя.</string>
     <string name="confirmed_explanation">Те се преместват от телефона в кошчето на приложението, където остават 30 дни. Файловете в Диск не се променят.</string>
     <string name="others_explanation">Текстът им не е в Диск или това не можа да се провери. Може би единственото копие е на този телефон.</string>
-    <string name="others_keep">Запазване и качване в новата папка</string>
-    <string name="others_keep_sign_out">Запазване на този телефон</string>
+    <string name="others_keep">Оставяне и качване в новата папка</string>
+    <string name="others_keep_sign_out">Оставяне на този телефон</string>
     <string name="others_trash">Преместване в кошчето на приложението за 30 дни</string>
     <string name="change_unsaved">Текстът на отворена бележка не можа да бъде запазен. Първо се върнете към нея.</string>
     <string name="change_unreachable">Няма връзка с Google Диск, затова едно незавършено качване не можа да бъде проверено. Нищо не е променено. Опитайте отново, когато има връзка.</string>
@@ -314,8 +314,8 @@
     <string name="compare_added_line">Добавено: %1$s</string>
     <string name="compare_empty_line">празен ред</string>
     <string name="compare_unfold">Показване на тези редове</string>
-    <string name="compare_keep">Запазване на тази версия</string>
-    <string name="compare_keep_title">Да се запази само една версия?</string>
+    <string name="compare_keep">Оставяне на тази версия</string>
+    <string name="compare_keep_title">Да остане само една версия?</string>
     <string name="compare_keep_text">„%1$s“ се премества в кошчето, откъдето може да се възстанови в продължение на 30 дни.\n\n„%2$s“ остава непроменена.</string>
     <string name="compare_move_to_trash">Преместване в кошчето</string>
     <string name="compare_changed">Една от бележките току-що се промени, затова нищо не е преместено. Прегледайте сравнението отново.</string>

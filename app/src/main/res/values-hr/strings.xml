@@ -316,8 +316,8 @@
     <string name="compare_not_utf8">Nije UTF-8, neki znakovi mogu biti pogrešni</string>
     <string name="compare_unsaved">Još nije spremljeno. Do tada moraju ostati obje verzije.</string>
     <string name="compare_with_current">Usporedi s trenutačnim tekstom</string>
-    <string name="compare_removed_lines">Uklonjeni su redci iz ove verzije:</string>
-    <string name="compare_added_lines">Dodani su redci iz ove verzije:</string>
+    <string name="compare_removed_lines">Uklonjeni redci potječu iz ove verzije:</string>
+    <string name="compare_added_lines">Dodani redci potječu iz ove verzije:</string>
     <string name="compare_removed_line">Uklonjeno: %1$s</string>
     <string name="compare_added_line">Dodano: %1$s</string>
     <string name="compare_empty_line">prazan redak</string>
@@ -350,7 +350,7 @@
     <string name="save">Spremi</string>
     <string name="do_not_save">Nemoj spremiti</string>
     <string name="save_question">Spremiti promjene?</string>
-    <string name="save_question_text">Ako ih ne spremite, bilješci se vraća prethodni tekst. Ono što ste napisali ostaje 30 dana pod „Prethodne verzije”.</string>
+    <string name="save_question_text">Ako ih ne spremite, bilješci se vraća prethodni tekst. Ono što ste napisali ostaje 30 dana u odjeljku „Prethodne verzije”.</string>
     <string name="save_question_new">Ako je ne spremite, nova bilješka premješta se u smeće, gdje ostaje 30 dana.</string>
     <string name="message_discarded">Promjene nisu spremljene</string>
     <string name="reason_discarded">Nije spremljeno pri zatvaranju bilješke</string>
