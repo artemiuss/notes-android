@@ -1,9 +1,10 @@
 # notes-android
 
-Приложение для заметок на Android: обычные файлы `.md` и `.txt` в папке Google Drive, работа без сети и синхронизация, которая не теряет текст.
+Android notes app: ordinary `.md` and `.txt` files in a Google Drive folder, offline work, and sync that does not lose text.
 
-`notes-android` — рабочее название.
+`notes-android` is a working name.
 
-**Состояние:** спецификация согласована, готовятся эксперименты с Google Drive (этап 0). Кода приложения пока нет.
+**Status:** the specification is approved and the Google Drive experiments (stage 0) are being prepared. There is no app code yet.
 
-- [Спецификация](docs/SPEC.md)
+- [Specification](docs/SPEC.md)
+- [Google Drive experiments](experiments/README.md)

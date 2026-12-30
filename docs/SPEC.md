@@ -1,265 +1,267 @@
-# Заметки для Android с синхронизацией через Google Drive: спецификация
+# Android notes with Google Drive sync: specification
 
-Статус: согласована 2026-12-29. Раздел 6 уточняется по итогам экспериментов E1 и E2. Кода приложения пока нет.
-`notes-android` — рабочее название репозитория, не имя приложения.
+Status: approved 2026-12-29. Section 6 will be refined with the results of experiments E1 and E2. There is no app code yet.
+`notes-android` is the working name of the repository, not the name of the app.
 
-## 1. Цель
+## 1. Goal
 
-Простое приложение для заметок. Каждая заметка — обычный файл `.md` или `.txt` в папке Google Drive. Файлы можно править и с телефона, и с компьютера, приложение не навязывает свой формат.
+A simple notes app. Each note is an ordinary `.md` or `.txt` file in a Google Drive folder. Files can be edited on the phone and on a computer, and the app does not impose a format of its own.
 
-**Главное требование: синхронизация никогда не теряет текст.** Если выбор между «удобно» и «ничего не пропало», выбираем второе.
+**Main requirement: sync never loses text.** When convenience conflicts with keeping text, keeping text wins.
 
-Идея взята из [Filenotes](https://github.com/sbs20/filenotes-android) (GPL-2.0). Код пишется с нуля по этой спецификации. Классы Filenotes не копируются и не переводятся на Kotlin, иначе приложение станет производной работой под GPL.
+The idea comes from [Filenotes](https://github.com/sbs20/filenotes-android) (GPL-2.0). The code is written from scratch from this specification. Filenotes classes are neither copied nor ported to Kotlin, because that would make the app a derivative work under the GPL.
 
-## 2. Исходные данные
+## 2. Starting point
 
-Папка `notes` на 2026-12-29:
+The `notes` folder on 2026-12-29:
 
-| Что | Значение | Следствие |
+| What | Value | Consequence |
 |---|---|---|
-| Файлы | 24 `.md`, 1 `.txt` | поддерживаем оба формата |
-| Подпапки | нет | первая версия работает с одной плоской папкой |
-| Кодировка | UTF-8 без BOM | другие кодировки только для чтения |
-| Переносы строк | 16 файлов CRLF, 9 LF | сохраняем стиль каждого файла |
-| Размер | всего 430 КБ, самый большой 135 КБ | полный список и поиск без индекса достаточно быстры |
+| Files | 24 `.md`, 1 `.txt` | both formats are supported |
+| Subfolders | none | the first version works with one flat folder |
+| Encoding | UTF-8 without BOM | other encodings are read-only |
+| Line endings | 16 files CRLF, 9 LF | each file keeps its own style |
+| Size | 430 KB in total, largest file 135 KB | full listing and search without an index are fast enough |
 
-На компьютере папку синхронизирует Google Drive для Windows, поэтому файлы меняются и без участия приложения.
+On the computer, Google Drive for Windows syncs the folder, so files also change without the app.
 
-## 3. Первая версия
+## 3. First version
 
-**Входит:**
-- вход в Google и выбор папки;
-- список заметок: имя, начало текста, дата, состояние синхронизации; сортировка по имени и дате;
-- поиск по имени и тексту;
-- создание, правка, переименование, удаление, автосохранение;
-- корзина приложения с восстановлением;
-- работа без сети;
-- синхронизация при открытии, после правки, вручную и в фоне;
-- экран синхронизации: последний запуск, ошибки, конфликты, журнал действий;
-- светлая и тёмная темы, размер и вид шрифта, скрытие превью в списке;
-- русский и английский языки.
+**Included:**
+- Google sign-in and folder selection;
+- note list with name, beginning of the text, date and sync state, sorted by name or date;
+- search in names and text;
+- create, edit, rename, delete, autosave;
+- app trash with restore;
+- offline work;
+- sync on open, after an edit, on demand and in the background;
+- sync screen with the last run, errors, conflicts and an activity log;
+- light and dark themes, font size and typeface, option to hide previews in the list;
+- Russian and English.
 
-**Не входит:** подпапки, просмотр Markdown с форматированием, вложения и картинки, Google Docs, автоматическое слияние конфликтов, виджет, другие облака. Просмотр Markdown — первый кандидат на версию 1.1, потому что почти все заметки в `.md`.
+**Not included:** subfolders, rendered Markdown, attachments and images, Google Docs, automatic conflict merging, a widget, other cloud services. Rendered Markdown is the first candidate for version 1.1, because almost all notes are `.md`.
 
-## 4. Доступ к Google Drive
+## 4. Google Drive access
 
-| | Полный (`drive`) | Выбранная папка (`drive.file` + Google Picker) |
+| | Full (`drive`) | Selected folder (`drive.file` + Google Picker) |
 |---|---|---|
-| Класс у Google | restricted | non-sensitive |
-| Для себя | работает; в Personal mode верификация не нужна | зависит от E1 |
-| Google Play | верификация, свой домен, политика конфиденциальности, демо-видео, вероятно ежегодный аудит | намного проще |
-| Видит файлы, созданные на компьютере | да | **неизвестно, проверяем в эксперименте E1** |
+| Google's classification | restricted | non-sensitive |
+| Personal use | works; no verification in Personal mode | depends on E1 |
+| Google Play | verification, own domain, privacy policy, demo video, probably a yearly security assessment | much simpler |
+| Sees files created on the computer | yes | **unknown, tested in E1** |
 
-Код синхронизации не знает, какой доступ используется. Отличаются только вход и выбор папки.
+The sync code does not know which kind of access is used. Only sign-in and folder selection differ.
 
-### Эксперимент E1: хватает ли `drive.file`
+### Experiment E1: is `drive.file` enough?
 
-Вопрос: если пользователь выбрал папку в Picker с доступом `drive.file`, видит ли приложение
+If the user selects a folder in the Picker with `drive.file` access, can the app
 
-1. файлы, которые уже лежат в папке;
-2. файлы, которые позже добавит Google Drive для Windows или веб;
-3. и может ли оно эти файлы менять, переименовывать и отправлять в корзину.
+1. see files that are already in the folder;
+2. see files that Google Drive for Windows or the web UI adds later;
+3. edit, rename and trash those files?
 
-Google Picker работает и с компьютера, поэтому хватит короткого скрипта и отдельной тестовой папки. Android не нужен.
+The Google Picker also works on a computer, so a short script and a separate test folder are enough. Android is not needed.
 
-Ложное «да» обойдётся дорого, поэтому:
-- тестовые файлы создаются через веб и Google Drive для Windows, а не самим скриптом;
-- проект новый, аккаунт никогда не давал ему доступ `drive`; у токена проверяется, что scope только `drive.file`;
-- проверяется и запрос по ID, и список файлов папки;
-- проверка повторяется с новым токеном, с файлом, добавленным после выбора папки, и с файлом, заменённым под новым ID.
+A false "yes" would be expensive, so:
+- the test files are created through the web UI and Google Drive for Windows, never by the script itself;
+- the project is new and the account has never given it `drive` access; the script checks that the token's only scope is `drive.file`;
+- both lookup by ID and listing the folder are tested;
+- the test is repeated with a new token, with a file added after the folder was selected, and with a file replaced under a new ID.
 
-| Результат | Решение |
+| Result | Decision |
 |---|---|
-| Все три «да» | используем только `drive.file`, и для себя, и для Google Play |
-| Хотя бы одно «нет» | для себя используем `drive`; перед публикацией отдельно решаем, проходить ли верификацию |
+| "Yes" to all three | use only `drive.file`, for personal use and for Google Play |
+| "No" to any | use `drive` for personal use; decide about verification separately before publishing |
 
-### Эксперимент E2: как ведёт себя настоящий Drive
+### Experiment E2: how does the real Drive behave?
 
-На этих фактах держится раздел 6, поэтому они проверяются до написания `sync-core`:
-- заполнены ли `md5Checksum` и `headRevisionId` у `.md` и `.txt`, загруженных через веб и Google Drive для Windows;
-- сохраняется ли ID файла, когда его правит редактор на компьютере, или файл заменяется новым;
-- что возвращает запрос по ID для файла в корзине, перемещённого и удалённого навсегда;
-- можно ли получить список версий, отметить старую «хранить всегда» и скачать её;
-- что происходит при повторном создании с тем же заранее полученным ID.
+Section 6 depends on these facts, so they are checked before `sync-core` is written:
+- whether `md5Checksum` and `headRevisionId` are present for `.md` and `.txt` files uploaded through the web UI and Google Drive for Windows;
+- whether the file ID survives an edit in a desktop editor, or the file is replaced by a new one;
+- what a lookup by ID returns for a trashed, a moved and a permanently deleted file;
+- whether revisions can be listed, and an old one marked "keep forever" and downloaded;
+- what happens when a file is created twice with the same pre-generated ID.
 
-Для E2 нужен доступ `drive`, поэтому он выполняется в другом проекте, чем E1. Скрипт работает только внутри тестовой папки.
+E2 needs `drive` access, so it uses a different project from E1. The script only works inside the test folder.
 
-### Проекты Google Cloud
+### Google Cloud projects
 
-- **E1:** отдельный проект External в режиме Testing. Авторизация в нём истекает через 7 дней, для теста это неважно.
-- **E2:** проект личной версии. Заодно станет ясно, разрешает ли Personal mode scope `drive`.
-- **Личная версия:** Personal mode, вход только с аккаунта владельца. Нужно проверить, что он разрешает Android-клиент и scope `drive`: документация об этом молчит. Запасной вариант — External без верификации, с предупреждением при входе. Ещё проверить, можно ли зарегистрировать одно имя пакета и подпись в двух проектах; если нет, у личной сборки будет свой суффикс `applicationId`.
-- **Google Play:** отдельный проект External. Personal потом преобразовать нельзя.
+- **E1:** a separate External project in Testing mode. Authorization expires after 7 days there, which does not matter for a test.
+- **E2:** the project of the personal version. This also shows whether Personal mode allows the `drive` scope.
+- **Personal version:** Personal mode, sign-in only with the owner's account. The documentation does not say whether it allows an Android client and the `drive` scope, so both must be checked. The fallback is an unverified External project with a warning at sign-in. Also check whether one package name and signing key can be registered in two projects; if not, the personal build gets its own `applicationId` suffix.
+- **Google Play:** a separate External project. A Personal project cannot be converted later.
 
-## 5. Устройство
+## 5. Structure
 
-| Модуль | Что делает | Android |
+| Module | Responsibility | Android |
 |---|---|---|
-| `sync-core` | решения о синхронизации и порядок их выполнения | не нужен |
-| `drive` | запросы к Drive REST API v3 | не нужен |
-| `app` | интерфейс, база, файлы, вход, фоновая работа | нужен |
+| `sync-core` | sync decisions and the order in which they are carried out | not needed |
+| `drive` | Drive REST API v3 requests | not needed |
+| `app` | UI, database, files, sign-in, background work | needed |
 
-Логику синхронизации можно полностью проверить на компьютере, без телефона и сети.
+The sync logic can be fully tested on a computer, without a phone or a network.
 
-Стек: Kotlin, Jetpack Compose, Room, WorkManager, DataStore, OkHttp. minSdk 26, targetSdk не ниже 36 (требование Google Play). Точные версии фиксируем при создании проекта.
+Stack: Kotlin, Jetpack Compose, Room, WorkManager, DataStore, OkHttp. minSdk 26, targetSdk at least 36 (a Google Play requirement). Exact versions are pinned when the project is created.
 
-### Хранение на телефоне
+### Storage on the phone
 
-- Текст: файл `notes/<noteId>` в закрытой памяти приложения. Имя заметки хранится в базе, поэтому переименование не трогает текст, а одинаковые имена не конфликтуют.
-- Запись: временный файл, `fsync`, атомарная замена.
-- На каждую заметку в базе:
-  - `noteId`, имя, `driveFileId`, MD5 текущего текста;
-  - **база**: имя, MD5 и `headRevisionId` версии, на которой телефон и Drive последний раз совпали;
-  - отметка об удалении пользователем;
-  - незавершённая отправка: заранее полученный ID файла и MD5 отправляемого текста.
-- MD5 текста в базе — только кэш. Файл и база не записываются одной операцией, поэтому перед синхронизацией MD5 вычисляется заново из файла.
-- База и заметки исключены из резервного копирования Android, чтобы на новом телефоне не всплыло старое состояние.
+- Text: the file `notes/<noteId>` in the app's private storage. The note name is kept in the database, so renaming does not touch the text and equal names do not collide.
+- Writing: temporary file, `fsync`, atomic replacement.
+- For each note, the database keeps:
+  - `noteId`, name, `driveFileId`, MD5 of the current text;
+  - the **base**: name, MD5 and `headRevisionId` of the version on which the phone and Drive last agreed;
+  - a mark that the user deleted the note;
+  - an unfinished upload: the pre-generated file ID and the MD5 of the text being sent.
+- The text MD5 in the database is only a cache. The file and the database are not written in one operation, so the MD5 is recomputed from the file before each sync.
+- The database and the notes are excluded from Android backup, so that an old state does not reappear on a new phone.
 
-## 6. Синхронизация
+## 6. Sync
 
-### 6.1. Правила
+### 6.1. Rules
 
-1. **Часы не участвуют в решениях.** Изменение определяется сравнением MD5 с базой. Даты только показываются.
-2. **Отсутствие файла не означает удаление.** Нужен явный признак.
-3. **Неполный список не даёт решений.** Ошибка на любой странице, `incompleteSearch` или недоступная папка останавливают запуск без изменений.
-4. **Файлы опознаются по ID,** а не по имени.
-5. **Перед любой перезаписью или удалением** проверяется, что версия всё ещё та, для которой принято решение.
-6. **Удаление обратимо.** В Drive файл уходит в корзину, на телефоне — в корзину приложения. Безвозвратного удаления в Drive в коде нет.
-7. **Пользователь важнее удаления.** Если одна сторона изменила текст, а другая удалила, остаётся изменённый.
-8. **Неизменённая заметка не перезаписывается,** даже если её открывали.
+1. **Clocks take no part in decisions.** A change is detected by comparing the MD5 with the base. Dates are only displayed.
+2. **A missing file is not a deleted file.** Explicit evidence is required.
+3. **An incomplete listing leads to no decisions.** An error on any page, `incompleteSearch` or an unavailable folder stops the run without changes.
+4. **Files are identified by ID,** not by name.
+5. **Before any overwrite or deletion,** the app checks that the version is still the one the decision was made for.
+6. **Deletion is reversible.** In Drive a file goes to the trash, on the phone to the app trash. The code contains no permanent deletion in Drive.
+7. **An edit beats a deletion.** If one side changed the text and the other deleted it, the changed text stays.
+8. **An unchanged note is never rewritten,** even if it was opened.
 
-### 6.2. Состояние в Drive
+### 6.2. State in Drive
 
-1. Проверить, что папка доступна и не в корзине.
-2. Получить все страницы списка неудалённых файлов папки.
-3. Для каждой известной заметки, которой нет в списке, отдельно запросить файл по ID.
+1. Check that the folder is available and not in the trash.
+2. Get all pages of the list of non-trashed files in the folder.
+3. For each known note missing from the list, request the file by ID.
 
-| Состояние | Признак |
+| State | Evidence |
 |---|---|
-| Без изменений | MD5 совпадает с базой |
-| Изменён | MD5 отличается от базы |
-| В корзине | `trashed = true` |
-| Перемещён | файл доступен, но лежит в другой папке |
-| Недоступен | 404: файл удалён навсегда **или** потерян доступ |
+| Unchanged | the MD5 equals the base |
+| Changed | the MD5 differs from the base |
+| Trashed | `trashed = true` |
+| Moved | the file is available but is in another folder |
+| Unavailable | 404: the file was permanently deleted **or** access was lost |
 
-Любой другой ответ, включая 401, 403, 429 и 5xx, считается ошибкой, а не состоянием.
+Any other response, including 401, 403, 429 and 5xx, is an error, not a state.
 
-Новые файлы берутся по расширению `.md` или `.txt`: MIME-тип у `.md` зависит от того, чем файл загружен. Google Docs, ярлыки и подпапки пропускаются.
+New files are picked up by the `.md` or `.txt` extension, because the MIME type of `.md` depends on what uploaded the file. Google Docs, shortcuts and subfolders are skipped.
 
-### 6.3. Решения по тексту
+### 6.3. Decisions about text
 
-Сначала три проверки, снимающие ложные конфликты:
+Three checks come first and remove false conflicts:
 
-- MD5 на телефоне и в Drive совпали → обновить базу, больше ничего не делать.
-- MD5 в Drive равен MD5 незавершённой отправки → это наша же отправка, ответ на которую потерялся; принять её как базу.
-- Известный файл в корзине или недоступен, а в папке ровно один новый файл с тем же именем → файл заменили (так сохраняют некоторые редакторы на ПК); привязать заметку к новому ID и считать её изменённой в Drive.
+- The MD5 on the phone and in Drive are equal → update the base, do nothing else.
+- The MD5 in Drive equals the MD5 of an unfinished upload → this is our own upload whose response was lost; accept it as the base.
+- A known file is trashed or unavailable, and the folder has exactly one new file with the same name → the file was replaced (some desktop editors save this way); link the note to the new ID and treat it as changed in Drive.
 
-| Телефон ↓ / Drive → | Без изменений | Изменён | В корзине или перемещён | Недоступен |
+| Phone ↓ / Drive → | Unchanged | Changed | Trashed or moved | Unavailable |
 |---|---|---|---|---|
-| **Без изменений** | ничего | скачать | в корзину приложения | оставить, спросить |
-| **Изменена** | отправить | **конфликт** | создать в папке заново | оставить, спросить |
-| **Удалена** | в корзину Drive | отменить удаление, скачать | забыть | забыть |
+| **Unchanged** | nothing | download | move to the app trash | keep, ask |
+| **Changed** | upload | **conflict** | create again in the folder | keep, ask |
+| **Deleted** | move to the Drive trash | cancel the deletion, download | forget | forget |
 
-Файла нет на другой стороне и связи между ними ещё нет:
+When the file exists on one side only, or the two sides are not linked yet:
 
-- новая заметка на телефоне → создать в Drive;
-- новый файл в Drive → скачать;
-- новые с обеих сторон, с одинаковым именем и текстом → связать;
-- с одинаковым именем и разным текстом → оставить обе, заметка с телефона получает номер.
+- a new note on the phone → create it in Drive;
+- a new file in Drive → download it;
+- new on both sides with the same name and text → link them;
+- the same name but different text → keep both, and the note from the phone gets a number.
 
-- «Спросить» — отметка на заметке с выбором «удалить с телефона» или «загрузить в Drive заново». Остальные заметки синхронизируются как обычно.
-- Если за один запуск из-за Drive с телефона должны исчезнуть 5 или больше заметок, приложение сначала спрашивает.
+Additional rules:
 
-### 6.4. Конфликт
+- "Ask" means a mark on the note with the choice "delete from the phone" or "upload to Drive again". All other notes sync as usual.
+- If one run would remove 5 or more notes from the phone because of Drive, the app asks first.
 
-Текст изменён с обеих сторон, и результат разный:
+### 6.4. Conflicts
 
-1. Версия с телефона надёжно записывается как новая заметка `Имя (конфликт, Pixel 8, 2026-12-29 14-03).md`. Если копия этой заметки с таким же MD5 уже есть (запуск прервался), вторая не создаётся.
-2. Только после этого исходная заметка получает версию из Drive.
-3. Новая заметка отправляется в Drive как обычный новый файл.
-4. Обе отмечаются в списке, пока пользователь их не просмотрит.
+The text changed on both sides and the results differ:
 
-Файл в Drive при конфликте не перезаписывается.
+1. The phone version is durably written as a new note, `Name (conflict, Pixel 8, 2026-12-29 14-03).md`. If a copy of this note with the same MD5 already exists because a run was interrupted, no second copy is created.
+2. Only then does the original note get the Drive version.
+3. The new note is uploaded to Drive like any other new file.
+4. Both are marked in the list until the user has looked at them.
 
-### 6.5. Имена
+A conflict never overwrites the file in Drive.
 
-Имя сравнивается с базой отдельно от текста. Изменено с одной стороны — переносится на другую. Изменено с обеих — побеждает Drive, прежнее имя записывается в журнал. Одинаковые имена Drive допускает, приложение показывает обе заметки. Само оно дубликатов не создаёт и добавляет номер.
+### 6.5. Names
 
-### 6.6. Выполнение
+The name is compared with the base separately from the text. A change on one side is carried over to the other. If both sides changed it, Drive wins and the previous name is written to the activity log. Drive allows equal names, and the app shows both notes. The app itself does not create duplicates and adds a number instead.
 
-**Создание.** ID файла запрашивается заранее и сохраняется в базе до отправки. При обрыве повтор идёт с тем же ID. Ответ 409 означает, что файл уже создан: тогда запрашиваем его и сверяем MD5.
+### 6.6. Execution
 
-**Отправка изменений.** Прочитать текст и его MD5 → проверить версию в Drive → отправить → сверить MD5 в ответе → обновить базу. Если за это время пользователь продолжил писать, заметка останется изменённой и уйдёт в следующий раз.
+**Create.** The file ID is requested in advance and saved in the database before the upload. After an interruption, the retry uses the same ID. A 409 response means the file already exists: the app then requests it and compares the MD5.
 
-**Скачивание.** Во временный файл → сверить MD5 → убедиться, что заметка на телефоне не изменилась → заменить.
+**Upload a change.** Read the text and its MD5 → check the version in Drive → upload → compare the MD5 in the response → update the base. If the user kept typing in the meantime, the note stays changed and is uploaded next time.
 
-**Открытый редактор.** Все записи проходят через одно место и требуют MD5 версии, с которой начинали. Если версия уже другая, текст из редактора сохраняется как конфликтная копия.
+**Download.** To a temporary file → check the MD5 → make sure the note on the phone has not changed → replace.
 
-**Известное окно.** Drive API не умеет «обновить, только если файл не изменился». Между проверкой и отправкой остаётся доля секунды, когда чужая правка может быть перезаписана. После отправки приложение проверяет историю версий: если между базой и нашей версией появилась чужая, оно сохраняет её отдельной заметкой. Drive обычно хранит старые версии 30 дней, а скачать такую версию можно только после отметки «хранить всегда». Работает ли это, показывает E2. Если нет, окно остаётся известным ограничением, и мы решаем это отдельно до этапа 1.
+**Open editor.** All writes go through one place and require the MD5 of the version they started from. If the version is already different, the text from the editor is saved as a conflict copy.
 
-### 6.7. Когда запускается
+**Known window.** The Drive API has no "update only if unchanged". Between the check and the upload there is a fraction of a second in which someone else's edit can be overwritten. After the upload, the app checks the revision history: if another version appeared between the base and ours, the app saves it as a separate note. Drive usually keeps old revisions for 30 days, and such a revision can only be downloaded after it is marked "keep forever". E2 shows whether this works. If it does not, the window remains a known limitation, and it is decided separately before stage 1.
 
-- при открытии приложения и по жесту обновления;
-- через несколько секунд после последней правки;
-- в фоне при наличии сети, не чаще раза в 15 минут (минимум Android).
+### 6.7. When sync runs
 
-Одновременно работает только один запуск. При 429 и 5xx паузы между попытками растут. Если нужен повторный вход, приложение показывает это и продолжает работать без сети. Получение токена в фоне без открытого экрана документация не описывает, проверяем на этапе 3.
+- when the app is opened and on pull-to-refresh;
+- a few seconds after the last edit;
+- in the background when there is a network, at most once every 15 minutes (the Android minimum).
 
-### 6.8. Смена папки или аккаунта
+Only one run is active at a time. After 429 and 5xx, the pauses between attempts grow. If a new sign-in is needed, the app shows this and keeps working offline. The documentation does not describe getting a token in the background without an open screen, so this is checked at stage 3.
 
-Смена папки или аккаунта **никогда** не считается удалением заметок. Старая привязка закрывается: синхронизированные заметки убираются с телефона после подтверждения, неотправленные остаются, и приложение спрашивает, что с ними делать.
+### 6.8. Changing the folder or account
 
-## 7. Редактор
+Changing the folder or account is **never** treated as deleting notes. The old link is closed: synced notes are removed from the phone after confirmation, notes that were not uploaded stay, and the app asks what to do with them.
 
-- Стиль переносов строк сохраняется. У новых заметок LF. Если в файле оба стиля, при первой правке берётся преобладающий.
-- BOM и отсутствие последнего переноса строки сохраняются.
-- Файл не в UTF-8 или больше 2 МБ открывается только для чтения.
-- В новой пустой заметке клавиатура появляется сразу.
+## 7. Editor
 
-## 8. Приватность
+- The line-ending style is kept. New notes use LF. If a file has both styles, the first edit uses the prevailing one.
+- A BOM and a missing final newline are kept.
+- A file that is not UTF-8 or is larger than 2 MB opens read-only.
+- In a new empty note, the keyboard appears immediately.
 
-Данные передаются только между телефоном и Google Drive. Своего сервера, аналитики и рекламы нет. Тексты, имена заметок и токены не попадают в системный журнал.
+## 8. Privacy
 
-## 9. Проверка
+Data moves only between the phone and Google Drive. There is no server of our own, no analytics and no advertising. Texts, note names and tokens are never written to the system log.
 
-1. **Таблица решений:** тест на каждую ячейку и каждую проверку из 6.3.
-2. **Симуляция:** поддельный Drive, два телефона и «компьютер» выполняют тысячи случайных действий. Сбои: обрыв до и после ответа, остановка приложения на каждом шаге, неполный список, 404, 429, дубликаты имён.
-   - *Ничего не потеряно:* каждый сохранённый пользователем текст есть в заметке, конфликтной копии или корзине приложения либо Drive, если его не заменила правка поверх него. История версий Drive не засчитывается: она очищается и может быть неполной. Поддельный Drive воспроизводит эти ограничения.
-   - *Всё сходится:* когда правки и сбои прекращаются, на всех устройствах одно и то же.
-   - *Нет лишних записей:* повторный запуск без изменений ничего не отправляет.
-3. **Настоящий Drive:** отдельная тестовая папка с копиями заметок.
-4. **Телефон:** вход, фоновая работа, режим без сети, остановка приложения во время синхронизации.
+## 9. Testing
 
-Настоящая папка `notes` подключается только после этапа 4 и отдельной резервной копии.
+1. **Decision table:** a test for every cell and every check in 6.3.
+2. **Simulation:** a fake Drive, two phones and a "computer" perform thousands of random actions. Failures: a lost connection before and after the response, the app stopped at every step, an incomplete listing, 404, 429, duplicate names.
+   - *Nothing is lost:* every text the user saved is in a note, a conflict copy, the app trash or the Drive trash, unless an edit made on top of it replaced it. Drive revision history does not count, because it is purged and can be incomplete. The fake Drive reproduces these limits.
+   - *Everything converges:* once edits and failures stop, all devices have the same state.
+   - *No needless writes:* a repeated run without changes sends nothing.
+3. **Real Drive:** a separate test folder with copies of notes.
+4. **Phone:** sign-in, background work, offline mode, stopping the app during sync.
 
-## 10. Этапы
+The real `notes` folder is connected only after stage 4 and a separate backup.
 
-| № | Что | Готово, когда | Reasoning |
+## 10. Stages
+
+| No. | What | Done when | Reasoning |
 |---|---|---|---|
-| 0 | Проекты Google Cloud, E1 и E2 | выбран вид доступа, раздел 6 исправлен по фактам | high |
-| 1 | `sync-core` и симуляция | проходят пункты 1 и 2 раздела 9 | xhigh |
-| 2 | `drive` | `sync-core` работает с настоящей тестовой папкой | high |
-| 3 | `app` | заметки читаются, правятся и синхронизируются на телефоне | high |
-| 4 | Использование на копии заметок | 1–2 недели без потерь | — |
-| 5 | Независимое ревью | замечания исправлены | Fable 5.2, high |
-| 6 | Google Play | отдельное решение | high |
+| 0 | Google Cloud projects, E1 and E2 | the kind of access is chosen, section 6 is corrected by the facts | high |
+| 1 | `sync-core` and the simulation | items 1 and 2 of section 9 pass | xhigh |
+| 2 | `drive` | `sync-core` works with a real test folder | high |
+| 3 | `app` | notes can be read, edited and synced on the phone | high |
+| 4 | Use on a copy of the notes | 1–2 weeks without losses | — |
+| 5 | Independent review | findings are fixed | Fable 5.2, high |
+| 6 | Google Play | separate decision | high |
 
-Для этапа 6 понадобятся своё имя и иконка, лицензия, политика конфиденциальности и аккаунт разработчика. Личные аккаунты, созданные после 13 ноября 2023 года, обязаны провести закрытый тест: минимум 12 участников, 14 дней подряд.
+Stage 6 needs the app's own name and icon, a license, a privacy policy and a developer account. Personal accounts created after 13 November 2023 must run a closed test with at least 12 testers for 14 days in a row.
 
-**Что делает владелец:** создаёт проекты и OAuth-клиенты в Google Cloud, даёт согласие на доступ в браузере, проверяет приложение на телефоне.
+**The owner:** creates the projects and OAuth clients in Google Cloud, grants access in the browser, tests the app on the phone.
 
-## 11. Согласованные решения
+## 11. Agreed decisions
 
-1. **Конфликт:** под исходным именем остаётся версия из Drive, версия с телефона становится копией.
-2. **Удаление в Drive неизменённой заметки** убирает её и с телефона, в корзину приложения на 30 дней.
-3. **Просмотр Markdown** переносится в версию 1.1.
-4. **Подпапки** в первой версии не поддерживаются.
+1. **Conflict:** the Drive version stays under the original name, the phone version becomes a copy.
+2. **Deleting an unchanged note in Drive** also removes it from the phone, into the app trash for 30 days.
+3. **Rendered Markdown** moves to version 1.1.
+4. **Subfolders** are not supported in the first version.
 
-## Источники
+## Sources
 
 - [Drive: scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), [files](https://developers.google.com/workspace/drive/api/reference/rest/v3/files), [files.list](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/list), [files.update](https://developers.google.com/workspace/drive/api/reference/rest/v3/files/update)
-- [Drive: загрузка и готовые ID](https://developers.google.com/workspace/drive/api/guides/manage-uploads), [корзина](https://developers.google.com/workspace/drive/api/guides/delete), [история версий](https://developers.google.com/workspace/drive/api/guides/change-overview), [скачивание версий](https://developers.google.com/workspace/drive/api/guides/manage-downloads)
-- [Google Picker для Android и компьютера](https://developers.google.com/workspace/drive/picker/guides/desktop-mobile-picker)
-- [Авторизация на Android](https://developer.android.com/identity/authorization), [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work)
-- [Personal mode и Testing](https://support.google.com/cloud/answer/15549945), [требования верификации](https://support.google.com/cloud/answer/13464321), [аудит безопасности](https://support.google.com/cloud/answer/13465431)
-- [Google Play: targetSdk](https://support.google.com/googleplay/android-developer/answer/11926878), [закрытый тест](https://support.google.com/googleplay/android-developer/answer/14151465)
+- [Drive: uploads and pre-generated IDs](https://developers.google.com/workspace/drive/api/guides/manage-uploads), [trash](https://developers.google.com/workspace/drive/api/guides/delete), [revisions](https://developers.google.com/workspace/drive/api/guides/change-overview), [downloading revisions](https://developers.google.com/workspace/drive/api/guides/manage-downloads)
+- [Google Picker for Android and desktop](https://developers.google.com/workspace/drive/picker/guides/desktop-mobile-picker)
+- [Authorization on Android](https://developer.android.com/identity/authorization), [WorkManager](https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work)
+- [Personal mode and Testing](https://support.google.com/cloud/answer/15549945), [verification requirements](https://support.google.com/cloud/answer/13464321), [security assessment](https://support.google.com/cloud/answer/13465431)
+- [Google Play: targetSdk](https://support.google.com/googleplay/android-developer/answer/11926878), [closed testing](https://support.google.com/googleplay/android-developer/answer/14151465)

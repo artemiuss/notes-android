@@ -1,4 +1,4 @@
-# Секреты: OAuth-клиенты, токены, ключи подписи
+# Secrets: OAuth clients, tokens, signing keys
 client_secret*.json
 *token*.json
 google-services.json
@@ -7,7 +7,7 @@ google-services.json
 keystore.properties
 .env
 
-# Результаты экспериментов: содержат ID файлов Drive
+# Experiment results: contain details of Drive files
 experiments/results/
 
 # Python
