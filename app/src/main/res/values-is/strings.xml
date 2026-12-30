@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Glósur</string>
+    <string name="back">Til baka</string>
+    <string name="cancel">Hætta við</string>
+    <string name="clear">Hreinsa</string>
+    <string name="connect">Tengja Google Drive</string>
+    <string name="connect_short">Tengja</string>
+    <string name="choose_folder">Velja möppu</string>
+    <string name="decide">Ákveða</string>
+    <string name="delete">Eyða</string>
+    <string name="got_it">Ég skil</string>
+    <string name="more_options">Fleiri valkostir</string>
+    <string name="name">Heiti</string>
+    <string name="open">Opna</string>
+    <string name="previous_versions">Fyrri útgáfur</string>
+    <string name="rename">Endurnefna</string>
+    <string name="restore">Endurheimta</string>
+    <string name="sort_selected">Valið</string>
+    <string name="sign_in">Skrá inn</string>
+    <string name="sign_out">Skrá út</string>
+    <string name="sync">Samstilling</string>
+    <string name="syncing">Samstillir…</string>
+    <string name="trash">Rusl</string>
+    <string name="try_again">Reyna aftur</string>
+    <string name="undo">Afturkalla</string>
+    <string name="yesterday">Í gær</string>
+    <string name="last_sync">Síðast samstillt: %1$s</string>
+    <string name="note_text">Texti glósunnar</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Fært í ruslið</string>
+    <string name="message_connect_first">Tengdu Google Drive til að samstilla glósurnar</string>
+    <string name="message_failed">Þetta tókst ekki. Engu var breytt.</string>
+    <string name="message_folder">Tengt við möppuna „%1$s“</string>
+    <string name="message_restored">Endurheimt sem „%1$s“</string>
+    <string name="message_signed_out">Útskráningu lokið</string>
+    <string name="message_settings_lost">Stillingarnar voru skemmdar og hafa verið settar aftur á sjálfgefin gildi. Glósur eru ekki lengur festar en innihald þeirra er óbreytt.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Árekstur: útgáfa af Drive</string>
+    <string name="state_conflict_phone">Árekstur: útgáfa úr símanum</string>
+    <string name="state_damaged">Skemmd í þessum síma</string>
+    <string name="state_not_in_drive">Ekki á Drive</string>
+    <string name="state_only_on_phone">Aðeins í þessum síma</string>
+    <string name="state_recovered">Endurheimtur texti</string>
+    <string name="state_removal_approved">Verður fjarlægð við næstu samstillingu</string>
+    <string name="state_removal_asked">Fjarlægð af Drive?</string>
+    <string name="state_synced">Samstillt</string>
+    <string name="state_waiting">Bíður upphleðslu</string>
+
+    <!-- Note list -->
+    <string name="notes">Glósur</string>
+    <string name="new_note">Ný glósa</string>
+    <string name="new_note_name">Ný glósa.md</string>
+    <string name="no_notes">Engar glósur enn. Ýttu á + til að skrifa þá fyrstu.</string>
+    <string name="date">Dagsetning</string>
+    <string name="sorted">Röðun: %1$s</string>
+    <string name="sort_newest">Nýjustu fyrst</string>
+    <string name="sort_oldest">Elstu fyrst</string>
+    <string name="sort_a_z">Heiti, A til Ö</string>
+    <string name="sort_z_a">Heiti, Ö til A</string>
+    <string name="search">Leita</string>
+    <string name="search_hint">Leita í heitum og textum</string>
+    <string name="close_search">Loka leitinni</string>
+    <string name="nothing_found">Ekkert fannst fyrir „%1$s“</string>
+    <string name="banner_unsaved">Ekki tókst að vista textann í „%1$s“. Ekki loka forritinu, það heldur áfram að reyna.</string>
+    <string name="banner_sign_in">Samstilling hefur stöðvast: Google biður þig um að skrá þig aftur inn. Glósurnar þínar eru öruggar í þessum síma.</string>
+    <string name="banner_not_connected">Glósurnar þínar eru aðeins í þessum síma. Tengdu Google Drive til að samstilla þær.</string>
+    <string name="banner_no_folder">Veldu möppuna á Google Drive þar sem glósurnar þínar eru.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Ekki vistað</string>
+    <string name="editor_saving">Vistar…</string>
+    <string name="editor_waiting">Vistað í símanum, bíður upphleðslu</string>
+    <string name="save_failed">Ekki tókst að vista textann í símanum. Hugsanlega er ekkert laust pláss. Textinn er enn hér og forritið heldur áfram að reyna. Ekki loka forritinu.</string>
+    <string name="notice_conflict_copy">Þessi glósa breyttist á Drive á meðan þú varst að skrifa. Textinn þinn er nú í þessu sérstaka afriti. Í upprunalegu glósunni er útgáfan af Drive.</string>
+    <string name="notice_new_note">Upprunalega glósan var fjarlægð á meðan þú varst að skrifa. Textinn þinn var vistaður sem nýja glósan „%1$s“.</string>
+    <string name="notice_removed">Þessi glósa var fjarlægð og er í ruslinu. Ef þú breytir textanum verður hann að nýrri glósu.</string>
+    <string name="mark_conflict_phone">Glósunni var breytt bæði í þessum síma og á Drive. Í þessu afriti er útgáfan úr þessum síma, en í upprunalegu glósunni er útgáfan af Drive. Báðar eru varðveittar.</string>
+    <string name="mark_conflict_drive">Glósunni var breytt bæði í þessum síma og á Drive. Þetta er útgáfan af Drive, en útgáfan úr þessum síma er í sérstöku afriti. Báðar eru varðveittar.</string>
+    <string name="mark_recovered">Þessi texti var skrifaður í öðru tæki og skrifað var yfir hann við upphleðslu. Forritið vistaði hann sem sérstaka glósu.</string>
+    <string name="mark_recovered_several">Hugsanlega var skrifað yfir texta úr öðru tæki við upphleðslu. Þeir eru meðal fyrri útgáfna þessarar glósu í 30 daga.</string>
+    <string name="mark_removal_asked">Margar glósur hafa horfið úr Drive-möppunni í einu og þetta er ein þeirra.</string>
+    <string name="read_only_not_utf8">Þessi skrá er ekki UTF-8 og því er aðeins hægt að lesa hana hér. Sumir stafir gætu verið rangir. Hægt er að búa til UTF-8 afrit og breyta því, en skráin sjálf helst óbreytt.</string>
+    <string name="read_only_too_large">Þessi skrá er stærri en 2 MB og því er aðeins hægt að lesa hana hér.</string>
+    <string name="damaged_explanation">Texti þessarar glósu er skemmdur í þessum síma. Ef glósan er á Drive sækir næsta samstilling hana aftur. Skoðaðu líka fyrri útgáfur.</string>
+    <string name="note_missing">Þessi glósa er ekki lengur til. Leitaðu í ruslinu.</string>
+    <string name="redo">Endurgera</string>
+    <string name="find_in_note">Finna í glósunni</string>
+    <string name="find_position">%1$d af %2$d</string>
+    <string name="find_previous">Fyrri niðurstaða</string>
+    <string name="find_next">Næsta niðurstaða</string>
+    <string name="line_numbers">Línunúmer</string>
+    <string name="current_line">Auðkenna núverandi línu</string>
+    <string name="highlight">Auðkenna Markdown</string>
+    <string name="auto_indent">Nýjar línur fái sama inndrátt og línan á undan</string>
+    <string name="auto_capitals">Hefja setningar á stórum staf</string>
+    <string name="suggestions">Stinga upp á orðum og leiðrétta þau</string>
+    <string name="line_spacing">Línubil</string>
+    <string name="line_spacing_tight">Þröngt</string>
+    <string name="line_spacing_normal">Venjulegt</string>
+    <string name="line_spacing_wide">Breitt</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Samstilla núna</string>
+    <string name="never_synced">Ekki samstillt enn</string>
+    <string name="last_success">Síðasta samstilling sem tókst: %1$s</string>
+    <string name="needs_attention">Þarfnast athygli</string>
+    <string name="activity">Virkni</string>
+    <string name="no_activity">Ekkert hefur gerst enn.</string>
+    <string name="result_finished">Lokið án vandræða</string>
+    <string name="result_no_folder">Engin mappa á Google Drive er tengd. Glósurnar eru aðeins í þessum síma.</string>
+    <string name="result_already_running">Önnur samstilling var enn í gangi.</string>
+    <string name="result_cancelled">Samstillingin var rofin. Sú næsta heldur áfram.</string>
+    <string name="result_folder_unavailable">Mappan er ekki tiltæk á Drive eða er í ruslinu þar. Engum glósum var breytt vegna þessa.</string>
+    <string name="result_sign_in_needed">Google biður þig um að skrá þig aftur inn. Þangað til verða breytingar áfram í símanum.</string>
+    <string name="result_drive_error">Ekki náðist í Google Drive eða beiðninni var hafnað þar. Breytingar verða áfram í símanum og þeim verður hlaðið upp síðar.</string>
+    <string name="database_unreadable">Ekki er hægt að lesa glósurnar í þessum síma. Forritið hefur engu breytt og engu eytt. Lokaðu forritinu og opnaðu það aftur. Ef þú settir upp eldri útgáfu skaltu setja þá nýrri upp aftur.</string>
+    <string name="result_storage_error">Ekki tókst að vista glósurnar í símanum. Athugaðu hvort nóg pláss sé laust.</string>
+    <string name="not_in_drive_explanation">Skránni var eytt endanlega eða forritið hefur misst aðgang að henni. Glósan er enn í þessum síma.</string>
+    <string name="delete_from_phone">Eyða úr símanum</string>
+    <string name="upload_again">Hlaða aftur upp á Drive</string>
+    <string name="removals_explanation">Þær eru enn í þessum síma. Voru þær fjarlægðar viljandi?</string>
+    <string name="remove_from_phone">Já, færa í ruslið</string>
+    <string name="keep_and_upload">Nei, hlaða aftur upp</string>
+    <string name="event_uploaded">Hlaðið upp</string>
+    <string name="event_downloaded">Sótt</string>
+    <string name="event_created">Búin til á Drive</string>
+    <string name="event_trashed">Færð í ruslið á Drive</string>
+    <string name="event_removed">Færð í ruslið í þessum síma</string>
+    <string name="event_deletion_cancelled">Hætt við eyðingu, glósunni var breytt á Drive</string>
+    <string name="event_conflict">Árekstur, báðar útgáfur varðveittar</string>
+    <string name="event_recovered">Texti sem skrifað var yfir endurheimtur</string>
+    <string name="event_renamed">Endurnefnd á Drive</string>
+    <string name="event_name_replaced">Endurnefnd á báðum stöðum, heitið af Drive var látið gilda</string>
+    <string name="event_previous_name">Heiti í símanum: %1$s</string>
+    <string name="event_not_in_drive">Fannst ekki á Drive</string>
+    <string name="event_history_unavailable">Ekki tókst að athuga hvort skrifað var yfir breytingu</string>
+    <string name="event_failed">Ekki samstillt</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Glósur eru í þessu rusli í 30 daga.</string>
+    <string name="trash_empty">Ruslið er tómt. Glósur sem er eytt eru hér í 30 daga.</string>
+    <string name="versions_hint">Textar sem samstilling hefur skipt út og breytingar sem þú vistaðir ekki eru hér í 30 daga. „Endurheimta“ býr til nýja glósu.</string>
+    <string name="versions_empty">Engar fyrri útgáfur. Textar sem samstilling skiptir út og breytingar sem þú vistar ekki eru hér í 30 daga.</string>
+    <string name="reason_deleted_on_phone">Eytt í þessum síma</string>
+    <string name="reason_removed_in_drive">Eytt eða færð á Drive</string>
+    <string name="reason_folder_changed">Skipt um Drive-möppu eða reikning</string>
+    <string name="reason_previous_version">Útgáfan af Drive kom í staðinn</string>
+    <string name="reason_overwritten">Skrifað yfir á Drive við upphleðslu</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Skoða textann</string>
+    <string name="saved_damaged">Þessi texti er skemmdur í símanum og ekki er hægt að sýna hann.</string>
+    <string name="saved_missing">Þetta atriði er ekki lengur í ruslinu.</string>
+
+    <!-- Settings -->
+    <string name="settings">Stillingar</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Án þess eru glósurnar aðeins í þessum síma</string>
+    <string name="account">Reikningur</string>
+    <string name="folder">Mappa</string>
+    <string name="no_folder">Ekki valin enn</string>
+    <string name="sign_out_explanation">Forritið sýnir fyrst hvað verður um glósurnar</string>
+    <string name="theme">Þema</string>
+    <string name="theme_system">Eins og kerfið</string>
+    <string name="theme_light">Ljóst</string>
+    <string name="theme_dark">Dökkt</string>
+    <string name="typeface_monospace">Jafnbreitt letur kerfisins</string>
+    <string name="typeface_sans">Án þverenda</string>
+    <string name="wrap_lines">Brjóta langar línur</string>
+    <string name="font_size">Leturstærð</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Vökva plönturnar</string>
+    <string name="lists">Listar</string>
+    <string name="density_comfortable">Rúmt</string>
+    <string name="density_compact">Þétt, fleiri glósur á skjánum</string>
+    <string name="show_previews">Sýna upphaf textans</string>
+    <string name="about">Um forritið</string>
+    <string name="licenses">Leyfi</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Forritið geymir glósurnar þínar sem venjulegar .md- og .txt-skrár í möppu að eigin vali á Google Drive.</string>
+    <string name="sign_in_privacy">Google biður um aðgang að Google Drive. Glósur fara aðeins á milli þessa síma og Google Drive.</string>
+    <string name="sign_in_google">Skrá inn með Google</string>
+    <string name="sign_in_refused">Aðgangur var ekki veittur. Án hans virkar samstilling ekki.</string>
+    <string name="drive_unreachable">Ekki náðist í Google Drive. Athugaðu tenginguna.</string>
+    <string name="my_drive">Drifið mitt</string>
+    <string name="folder_explanation">Opnaðu möppuna með glósunum þínum. .md- og .txt-skrár í henni eru samstilltar en undirmöppur ekki.</string>
+    <string name="no_subfolders">Engar undirmöppur hér</string>
+    <string name="use_this_folder">Nota þessa möppu</string>
+    <string name="connect_folder">Tengja möppuna</string>
+    <string name="change_folder">Skipta um möppu</string>
+    <string name="new_folder">Ný mappa: %1$s</string>
+    <string name="old_folder">Núverandi mappa: %1$s</string>
+    <string name="checking_notes">Athugar hvaða glósur eru öruggar á Drive…</string>
+    <string name="changing_folder">Athugar ókláraðar upphleðslur og breytir tengingunni…</string>
+    <string name="no_notes_affected">Engar glósur eru í þessum síma og því breytist ekkert hér.</string>
+    <string name="confirmed_explanation">Þær færast úr þessum síma í rusl forritsins og eru þar í 30 daga. Skrárnar á Drive breytast ekki.</string>
+    <string name="others_explanation">Texti þeirra er ekki á Drive eða ekki tókst að athuga það. Hugsanlega er eina eintakið í þessum síma.</string>
+    <string name="others_keep">Halda þeim og hlaða þeim upp í nýju möppuna</string>
+    <string name="others_keep_sign_out">Halda þeim í þessum síma</string>
+    <string name="others_trash">Færa þær í rusl forritsins í 30 daga</string>
+    <string name="change_unsaved">Ekki tókst að vista textann í opinni glósu. Farðu fyrst aftur í hana.</string>
+    <string name="change_unreachable">Ekki náðist í Google Drive til að athuga ókláraða upphleðslu. Engu var breytt. Reyndu aftur þegar þú ert með tengingu.</string>
+    <string name="change_sign_in_title">Skráðu þig fyrst inn á gamla reikninginn</string>
+    <string name="change_sign_in">Upphleðsla var rofin. Forritið þarf að athuga á Drive hvort hún skrifaði yfir breytingu úr öðru tæki. Engu hefur verið breytt enn.</string>
+    <string name="skip_check_explanation">Ef þú getur ekki lengur skráð þig inn á þann reikning geturðu haldið áfram án athugunar. Glósurnar þínar í þessum síma breytast ekki, en ef skrifað var yfir breytingu úr öðru tæki getur forritið ekki endurheimt hana.</string>
+    <string name="skip_check">Halda áfram án athugunar</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Samstilling, %1$d glósa þarfnast athygli</item>
+        <item quantity="other">Samstilling, %1$d glósur þarfnast athygli</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d glósa er horfin úr Drive-möppunni. Var hún fjarlægð viljandi?</item>
+        <item quantity="other">%1$d glósur eru horfnar úr Drive-möppunni. Voru þær fjarlægðar viljandi?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d glósa er horfin úr Drive-möppunni</item>
+        <item quantity="other">%1$d glósur eru horfnar úr Drive-möppunni</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">Ekki tókst að samstilla %1$d glósu. Næsta samstilling reynir aftur.</item>
+        <item quantity="other">Ekki tókst að samstilla %1$d glósur. Næsta samstilling reynir aftur.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d dagur eftir</item>
+        <item quantity="other">%1$d dagar eftir</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d glósu úr þessum síma verður hlaðið upp í þessa möppu. Glósur úr möppunni verða sóttar. Engu er eytt.</item>
+        <item quantity="other">%1$d glósum úr þessum síma verður hlaðið upp í þessa möppu. Glósur úr möppunni verða sóttar. Engu er eytt.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d glósa er örugg á Drive</item>
+        <item quantity="other">%1$d glósur eru öruggar á Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d glósa er hugsanlega aðeins í þessum síma</item>
+        <item quantity="other">%1$d glósur eru hugsanlega aðeins í þessum síma</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Festa efst</string>
+    <string name="unpin">Losa</string>
+    <string name="pinned">Fest</string>
+    <string name="share">Deila</string>
+    <string name="share_empty">Enginn texti til að deila</string>
+    <string name="share_too_long">Þessi glósa er of löng til að Android geti sent hana í annað forrit</string>
+    <string name="received_empty">Ekkert var vistað: það var enginn texti</string>
+    <string name="received_not_saved">Ekki tókst að vista textann sem var deilt. Hugsanlega er ekkert laust pláss. Ekki loka forritinu, það heldur áfram að reyna.</string>
+    <string name="behaviour">Forrit</string>
+    <string name="app_lock">Forritslás</string>
+    <string name="app_lock_explanation">Biður um fingrafar, andlit eða PIN-númer símans þegar þú opnar forritið. Þetta felur glósurnar fyrir þeim sem heldur á ólæstum síma þínum. Þetta dulkóðar þær ekki.</string>
+    <string name="open_last">Opna síðustu glósu</string>
+    <string name="open_last_explanation">Byrja á glósunni sem var opin þegar þú fórst úr forritinu</string>
+    <string name="language">Tungumál</string>
+    <string name="language_explanation">Opnar stillingar símans fyrir þetta forrit</string>
+    <string name="version">Útgáfa %1$s</string>
+    <string name="source_code">Frumkóði</string>
+    <string name="locked">Glósurnar þínar eru læstar</string>
+    <string name="unlock">Opna lás</string>
+    <string name="unlock_title">Taktu glósurnar þínar úr lás</string>
+    <string name="lock_on_title">Kveikja á forritslásnum</string>
+    <string name="lock_off_title">Slökkva á forritslásnum</string>
+    <string name="message_no_screen_lock">Stilltu fyrst PIN-númer, mynstur eða aðgangsorð í stillingum símans. Forritslásinn notar það.</string>
+    <string name="message_lock_off">Nú er slökkt á forritslásnum því síminn er ekki lengur með skjálás</string>
+    <string name="symbol_row">Táknaröð fyrir ofan lyklaborðið</string>
+    <string name="symbol_task">Gátreitur</string>
+    <string name="symbol_list">Listaatriði</string>
+    <string name="symbol_heading">Fyrirsögn</string>
+    <string name="symbol_outdent">Minnka inndrátt</string>
+    <string name="symbol_indent">Auka inndrátt</string>
+    <string name="symbol_bold">Feitletrað</string>
+    <string name="symbol_italic">Skáletrað</string>
+    <string name="symbol_code">Kóði</string>
+    <string name="symbol_quote">Tilvitnun</string>
+    <string name="symbol_link">Tengill</string>
+    <string name="symbol_strike">Gegnumstrikað</string>
+    <string name="full_screen">Allur skjárinn</string>
+    <string name="leave_full_screen">Hætta að nota allan skjáinn</string>
+    <string name="copy_as_utf8">Búa til afrit sem má breyta</string>
+    <string name="widget_description">Byrjar á nýrri glósu</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Bera saman</string>
+    <string name="compare_with_other">Bera saman við hina útgáfuna</string>
+    <string name="compare_from_drive">Af Drive</string>
+    <string name="compare_from_phone">Úr þessum síma</string>
+    <string name="compare_from_device">Úr „%1$s“</string>
+    <string name="compare_original">Upprunaleg glósa</string>
+    <string name="compare_copy">Afrit vegna áreksturs</string>
+    <string name="compare_previous">Fyrri útgáfa</string>
+    <string name="compare_current">Núverandi texti</string>
+    <string name="compare_choose">„%1$s“ á sér nokkrar aðrar útgáfur. Við hverja þeirra viltu bera hana saman?</string>
+    <string name="compare_nothing">Engin önnur útgáfa er lengur til af þessari glósu. Hugsanlega var hún endurnefnd, færð eða henni eytt.</string>
+    <string name="compare_gone">„%1$s“ er ekki lengur til. Leitaðu í ruslinu.</string>
+    <string name="compare_damaged">Textinn í „%1$s“ er skemmdur í þessum síma og því er ekki hægt að bera hann saman.</string>
+    <string name="compare_open">Opna „%1$s“</string>
+    <string name="compare_same">Textarnir eru eins.</string>
+    <string name="compare_same_line_breaks">Textarnir eru eins. Eini munurinn á skránum er hvernig línuskil eru geymd: eins og í Windows eða eins og í öðrum kerfum.</string>
+    <string name="compare_same_mark">Textarnir eru eins. Eini munurinn á skránum er hvernig línuskil eru geymd eða ósýnilegt merki í upphafi.</string>
+    <string name="compare_same_unreadable">Það sem hægt er að sýna er eins, en skrárnar eru það ekki. Að minnsta kosti önnur þeirra er ekki UTF-8.</string>
+    <string name="compare_rough">Þessir textar eru mjög ólíkir og því gætu sumar línur sem eru í báðum verið sýndar sem breyttar.</string>
+    <string name="compare_not_utf8">Ekki UTF-8, sumir stafir gætu verið rangir</string>
+    <string name="compare_unsaved">Ekki vistað enn. Þangað til það er vistað verða báðar útgáfur að vera áfram.</string>
+    <string name="compare_with_current">Bera saman við núverandi texta</string>
+    <string name="compare_removed_lines">Línurnar sem voru fjarlægðar eru úr þessari útgáfu:</string>
+    <string name="compare_added_lines">Línurnar sem var bætt við eru úr þessari útgáfu:</string>
+    <string name="compare_removed_line">Fjarlægt: %1$s</string>
+    <string name="compare_added_line">Bætt við: %1$s</string>
+    <string name="compare_empty_line">auð lína</string>
+    <string name="compare_unfold">Sýna þessar línur</string>
+    <string name="compare_keep">Halda þessari útgáfu</string>
+    <string name="compare_keep_title">Halda aðeins einni útgáfu?</string>
+    <string name="compare_keep_text">„%1$s“ færist í ruslið og þar er hægt að endurheimta hana í 30 daga.\n\n„%2$s“ helst óbreytt.</string>
+    <string name="compare_move_to_trash">Færa í ruslið</string>
+    <string name="compare_changed">Önnur glósan var að breytast og því var ekkert fært. Skoðaðu samanburðinn aftur.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d lína er aðeins í þessari útgáfu</item>
+        <item quantity="other">%1$d línur eru aðeins í þessari útgáfu</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d óbreytt lína</item>
+        <item quantity="other">%1$d óbreyttar línur</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Lesa</string>
+    <string name="edit_note">Breyta</string>
+    <string name="typeface_serif">Með þverendum</string>
+    <string name="font">Leturgerð</string>
+    <string name="list_font">Leturgerð glósulistans</string>
+    <string name="show_sizes">Sýna skráarstærð</string>
+    <string name="open_links">Tenglar: undirstrika og opna með því að ýta á þá</string>
+    <string name="licenses_explanation">Leturgerðirnar og forritasöfnin fyrir sniðinn texta</string>
+    <string name="save">Vista</string>
+    <string name="do_not_save">Ekki vista</string>
+    <string name="save_question">Vista breytingarnar?</string>
+    <string name="save_question_text">Ef þú vistar ekki fær glósan aftur textann sem var fyrir. Það sem þú skrifaðir er geymt undir „Fyrri útgáfur“ í 30 daga.</string>
+    <string name="save_question_new">Ef þú vistar ekki færist nýja glósan í ruslið og er þar í 30 daga.</string>
+    <string name="message_discarded">Breytingarnar voru ekki vistaðar</string>
+    <string name="reason_discarded">Ekki vistað þegar glósunni var lokað</string>
+    <string name="confirm_changes">Spyrja áður en breyttri glósu er lokað</string>
+    <string name="confirm_changes_explanation">Ekki eftir að ýtt er á „Vista“. Textinn er líka vistaður sjálfkrafa á meðan þú skrifar og því tapast ekkert ef forritið stöðvast.</string>
+    <string name="separators">Línur á milli glósa</string>
+    <string name="sign_in_other_account">Mappan með glósunum þínum tilheyrir öðrum reikningi. Veldu þann reikning eða skráðu þig fyrst út í stillingunum.</string>
+    <string name="sign_in_not_available">Google leyfir ekki innskráningu í þessum síma eða fyrir þessa útgáfu forritsins. Þjónusta Google Play er nauðsynleg. Glósurnar þínar verða áfram í símanum.</string>
+    <string name="message_setting_failed">Ekki tókst að vista stillinguna. Er geymslurými símans fullt?</string>
+</resources>

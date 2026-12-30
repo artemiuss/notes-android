@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Bilješke</string>
+    <string name="back">Nazad</string>
+    <string name="cancel">Otkaži</string>
+    <string name="clear">Obriši</string>
+    <string name="connect">Poveži Google Disk</string>
+    <string name="connect_short">Poveži</string>
+    <string name="choose_folder">Odaberi folder</string>
+    <string name="decide">Odluči</string>
+    <string name="delete">Izbriši</string>
+    <string name="got_it">Razumijem</string>
+    <string name="more_options">Više opcija</string>
+    <string name="name">Naziv</string>
+    <string name="open">Otvori</string>
+    <string name="previous_versions">Prethodne verzije</string>
+    <string name="rename">Promijeni naziv</string>
+    <string name="restore">Vrati</string>
+    <string name="sort_selected">Odabrano</string>
+    <string name="sign_in">Prijavi se</string>
+    <string name="sign_out">Odjavi se</string>
+    <string name="sync">Sinhronizacija</string>
+    <string name="syncing">Sinhroniziranje…</string>
+    <string name="trash">Otpad</string>
+    <string name="try_again">Pokušaj ponovo</string>
+    <string name="undo">Poništi</string>
+    <string name="yesterday">Jučer</string>
+    <string name="last_sync">Sinhronizacija: %1$s</string>
+    <string name="note_text">Tekst bilješke</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Premješteno u otpad</string>
+    <string name="message_connect_first">Povežite Google Disk da sinhronizirate bilješke</string>
+    <string name="message_failed">Nije uspjelo. Ništa nije promijenjeno.</string>
+    <string name="message_folder">Povezan je folder „%1$s“</string>
+    <string name="message_restored">Vraćeno kao „%1$s“</string>
+    <string name="message_signed_out">Odjavljeni ste</string>
+    <string name="message_settings_lost">Postavke su bile oštećene i vraćene su na zadane vrijednosti. Bilješke više nisu zakačene, ali njihov sadržaj nije promijenjen.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflikt: verzija s Diska</string>
+    <string name="state_conflict_phone">Konflikt: verzija s telefona</string>
+    <string name="state_damaged">Oštećena na ovom telefonu</string>
+    <string name="state_not_in_drive">Nije na Disku</string>
+    <string name="state_only_on_phone">Samo na ovom telefonu</string>
+    <string name="state_recovered">Oporavljeni tekst</string>
+    <string name="state_removal_approved">Uklonit će se pri sljedećoj sinhronizaciji</string>
+    <string name="state_removal_asked">Uklonjena na Disku?</string>
+    <string name="state_synced">Sinhronizirana</string>
+    <string name="state_waiting">Čeka otpremanje</string>
+
+    <!-- Note list -->
+    <string name="notes">Bilješke</string>
+    <string name="new_note">Nova bilješka</string>
+    <string name="new_note_name">Nova bilješka.md</string>
+    <string name="no_notes">Još nema bilješki. Dodirnite + da napišete prvu.</string>
+    <string name="date">Datum</string>
+    <string name="sorted">Poredak: %1$s</string>
+    <string name="sort_newest">Prvo najnovije</string>
+    <string name="sort_oldest">Prvo najstarije</string>
+    <string name="sort_a_z">Naziv, od A do Ž</string>
+    <string name="sort_z_a">Naziv, od Ž do A</string>
+    <string name="search">Pretraži</string>
+    <string name="search_hint">Pretraži nazive i tekstove</string>
+    <string name="close_search">Zatvori pretraživanje</string>
+    <string name="nothing_found">Nema rezultata za „%1$s“</string>
+    <string name="banner_unsaved">Nije moguće sačuvati tekst bilješke „%1$s“. Nemojte zatvarati aplikaciju, ona i dalje pokušava.</string>
+    <string name="banner_sign_in">Sinhronizacija je zaustavljena: Google traži da se ponovo prijavite. Vaše bilješke su sigurne na ovom telefonu.</string>
+    <string name="banner_not_connected">Vaše bilješke su samo na ovom telefonu. Povežite Google Disk da ih sinhronizirate.</string>
+    <string name="banner_no_folder">Odaberite folder na Google Disku u kojem su vaše bilješke.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Nije sačuvano</string>
+    <string name="editor_saving">Čuvanje…</string>
+    <string name="editor_waiting">Sačuvano na telefonu, čeka otpremanje</string>
+    <string name="save_failed">Nije moguće sačuvati tekst na telefonu. Možda nema slobodnog prostora. Tekst je i dalje ovdje, a aplikacija i dalje pokušava. Nemojte zatvarati aplikaciju.</string>
+    <string name="notice_conflict_copy">Ova bilješka se promijenila na Disku dok ste pisali. Vaš tekst je sada u ovoj zasebnoj kopiji. U originalnoj bilješci je verzija s Diska.</string>
+    <string name="notice_new_note">Originalna bilješka je uklonjena dok ste pisali. Vaš tekst je sačuvan kao nova bilješka „%1$s“.</string>
+    <string name="notice_removed">Ova bilješka je uklonjena i nalazi se u otpadu. Ako promijenite tekst, on postaje nova bilješka.</string>
+    <string name="mark_conflict_phone">Bilješka je promijenjena i na ovom telefonu i na Disku. U ovoj kopiji je verzija s ovog telefona, a u originalnoj bilješci je verzija s Diska. Obje su sačuvane.</string>
+    <string name="mark_conflict_drive">Bilješka je promijenjena i na ovom telefonu i na Disku. Ovo je verzija s Diska, a verzija s ovog telefona je u zasebnoj kopiji. Obje su sačuvane.</string>
+    <string name="mark_recovered">Ovaj tekst je napisan na drugom uređaju i prebrisan je pri otpremanju. Aplikacija ga je sačuvala kao zasebnu bilješku.</string>
+    <string name="mark_recovered_several">Pri otpremanju su možda prebrisani tekstovi s drugog uređaja. Nalaze se među prethodnim verzijama ove bilješke 30 dana.</string>
+    <string name="mark_removal_asked">Mnogo bilješki je odjednom nestalo iz foldera na Disku, a ovo je jedna od njih.</string>
+    <string name="read_only_not_utf8">Ovaj fajl nije u formatu UTF-8, pa se ovdje može samo čitati. Neki znakovi mogu biti pogrešni. Kopija u formatu UTF-8 može se uređivati, a fajl ostaje kakav jeste.</string>
+    <string name="read_only_too_large">Ovaj fajl je veći od 2 MB, pa se ovdje može samo čitati.</string>
+    <string name="damaged_explanation">Tekst ove bilješke je oštećen na ovom telefonu. Ako je bilješka na Disku, sljedeća sinhronizacija će je ponovo preuzeti. Pogledajte i prethodne verzije.</string>
+    <string name="note_missing">Ova bilješka više ne postoji. Pogledajte u otpad.</string>
+    <string name="redo">Ponovi</string>
+    <string name="find_in_note">Pronađi u bilješci</string>
+    <string name="find_position">%1$d od %2$d</string>
+    <string name="find_previous">Prethodni rezultat</string>
+    <string name="find_next">Sljedeći rezultat</string>
+    <string name="line_numbers">Brojevi redova</string>
+    <string name="current_line">Istakni trenutni red</string>
+    <string name="highlight">Istakni Markdown</string>
+    <string name="auto_indent">Uvuci novi red kao prethodni</string>
+    <string name="auto_capitals">Započni rečenice velikim slovom</string>
+    <string name="suggestions">Predlaži i ispravljaj riječi</string>
+    <string name="line_spacing">Prored</string>
+    <string name="line_spacing_tight">Uzak</string>
+    <string name="line_spacing_normal">Normalan</string>
+    <string name="line_spacing_wide">Širok</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sinhroniziraj</string>
+    <string name="never_synced">Još nije sinhronizirano</string>
+    <string name="last_success">Posljednja uspješna sinhronizacija: %1$s</string>
+    <string name="needs_attention">Zahtijeva pažnju</string>
+    <string name="activity">Aktivnost</string>
+    <string name="no_activity">Još se ništa nije desilo.</string>
+    <string name="result_finished">Završeno bez problema</string>
+    <string name="result_no_folder">Nije povezan nijedan folder na Google Disku. Bilješke su samo na ovom telefonu.</string>
+    <string name="result_already_running">Druga sinhronizacija je još bila u toku.</string>
+    <string name="result_cancelled">Sinhronizacija je prekinuta. Sljedeća će je nastaviti.</string>
+    <string name="result_folder_unavailable">Folder nije dostupan na Disku ili je tamo u otpadu. Nijedna bilješka nije promijenjena zbog toga.</string>
+    <string name="result_sign_in_needed">Google traži da se ponovo prijavite. Do tada promjene ostaju na telefonu.</string>
+    <string name="result_drive_error">Google Disk nije dostupan ili je odbio zahtjev. Promjene ostaju na telefonu i otpremit će se kasnije.</string>
+    <string name="database_unreadable">Nije moguće pročitati bilješke na ovom telefonu. Aplikacija nije ništa promijenila ni izbrisala. Zatvorite aplikaciju i ponovo je otvorite. Ako ste instalirali stariju verziju, ponovo instalirajte noviju.</string>
+    <string name="result_storage_error">Nije moguće sačuvati bilješke na telefonu. Provjerite slobodan prostor.</string>
+    <string name="not_in_drive_explanation">Fajl je trajno izbrisan ili je aplikacija izgubila pristup fajlu. Bilješka je i dalje na ovom telefonu.</string>
+    <string name="delete_from_phone">Izbriši s telefona</string>
+    <string name="upload_again">Ponovo otpremi na Disk</string>
+    <string name="removals_explanation">I dalje su na ovom telefonu. Jesu li uklonjene namjerno?</string>
+    <string name="remove_from_phone">Da, premjesti u otpad</string>
+    <string name="keep_and_upload">Ne, ponovo otpremi</string>
+    <string name="event_uploaded">Otpremljena</string>
+    <string name="event_downloaded">Preuzeta</string>
+    <string name="event_created">Kreirana na Disku</string>
+    <string name="event_trashed">Premještena u otpad na Disku</string>
+    <string name="event_removed">Premještena u otpad na ovom telefonu</string>
+    <string name="event_deletion_cancelled">Brisanje je otkazano, bilješka je promijenjena na Disku</string>
+    <string name="event_conflict">Konflikt, sačuvane su obje verzije</string>
+    <string name="event_recovered">Prebrisani tekst je oporavljen</string>
+    <string name="event_renamed">Naziv je promijenjen na Disku</string>
+    <string name="event_name_replaced">Naziv je promijenjen na oba mjesta, zadržan je naziv s Diska</string>
+    <string name="event_previous_name">Naziv na telefonu: %1$s</string>
+    <string name="event_not_in_drive">Nije pronađena na Disku</string>
+    <string name="event_history_unavailable">Nije moguće provjeriti je li prebrisana neka izmjena</string>
+    <string name="event_failed">Nije sinhronizirana</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Bilješke ostaju u ovom otpadu 30 dana.</string>
+    <string name="trash_empty">Otpad je prazan. Izbrisane bilješke ostaju ovdje 30 dana.</string>
+    <string name="versions_hint">Tekstovi koje je sinhronizacija zamijenila i promjene koje niste sačuvali ostaju ovdje 30 dana. Opcija „Vrati“ kreira novu bilješku.</string>
+    <string name="versions_empty">Nema prethodnih verzija. Tekstovi koje sinhronizacija zamijeni i promjene koje ne sačuvate ostaju ovdje 30 dana.</string>
+    <string name="reason_deleted_on_phone">Izbrisana na ovom telefonu</string>
+    <string name="reason_removed_in_drive">Izbrisana ili premještena na Disku</string>
+    <string name="reason_folder_changed">Promijenjen folder na Disku ili račun</string>
+    <string name="reason_previous_version">Zamijenjena verzijom s Diska</string>
+    <string name="reason_overwritten">Prebrisana na Disku pri otpremanju</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Prikaži tekst</string>
+    <string name="saved_damaged">Ovaj tekst je oštećen na telefonu i ne može se prikazati.</string>
+    <string name="saved_missing">Ova stavka više nije u otpadu.</string>
+
+    <!-- Settings -->
+    <string name="settings">Postavke</string>
+    <string name="google_drive">Google Disk</string>
+    <string name="connect_explanation">Bez njega bilješke ostaju samo na ovom telefonu</string>
+    <string name="account">Račun</string>
+    <string name="folder">Folder</string>
+    <string name="no_folder">Još nije odabran</string>
+    <string name="sign_out_explanation">Aplikacija prvo prikazuje šta će biti s bilješkama</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Kao u sistemu</string>
+    <string name="theme_light">Svijetla</string>
+    <string name="theme_dark">Tamna</string>
+    <string name="typeface_monospace">Sistemski font fiksne širine</string>
+    <string name="typeface_sans">Bez serifa</string>
+    <string name="wrap_lines">Prelomi duge redove</string>
+    <string name="font_size">Veličina fonta</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Zaliti cvijeće</string>
+    <string name="lists">Liste</string>
+    <string name="density_comfortable">Prostrano</string>
+    <string name="density_compact">Zbijeno, više bilješki na ekranu</string>
+    <string name="show_previews">Prikaži početak teksta</string>
+    <string name="about">O aplikaciji</string>
+    <string name="licenses">Licence</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Aplikacija čuva vaše bilješke kao obične .md i .txt fajlove u folderu na Google Disku koji odaberete.</string>
+    <string name="sign_in_privacy">Google će zatražiti pristup Google Disku. Bilješke se prenose samo između ovog telefona i Google Diska.</string>
+    <string name="sign_in_google">Prijavi se putem Googlea</string>
+    <string name="sign_in_refused">Pristup nije odobren. Bez njega sinhronizacija ne može raditi.</string>
+    <string name="drive_unreachable">Google Disk nije dostupan. Provjerite vezu.</string>
+    <string name="my_drive">Moj disk</string>
+    <string name="folder_explanation">Otvorite folder sa svojim bilješkama. Sinhroniziraju se .md i .txt fajlovi u njemu, a podfolderi se ne sinhroniziraju.</string>
+    <string name="no_subfolders">Ovdje nema podfoldera</string>
+    <string name="use_this_folder">Koristi ovaj folder</string>
+    <string name="connect_folder">Poveži folder</string>
+    <string name="change_folder">Promijeni folder</string>
+    <string name="new_folder">Novi folder: %1$s</string>
+    <string name="old_folder">Trenutni folder: %1$s</string>
+    <string name="checking_notes">Provjerava se koje su bilješke sigurne na Disku…</string>
+    <string name="changing_folder">Provjeravaju se nedovršena otpremanja i mijenja se veza…</string>
+    <string name="no_notes_affected">Na ovom telefonu nema bilješki, pa se ovdje ništa ne mijenja.</string>
+    <string name="confirmed_explanation">Premještaju se s ovog telefona u otpad aplikacije, gdje ostaju 30 dana. Fajlovi na Disku se ne mijenjaju.</string>
+    <string name="others_explanation">Njihov tekst nije na Disku ili to nije bilo moguće provjeriti. Možda je jedina kopija na ovom telefonu.</string>
+    <string name="others_keep">Zadrži ih i otpremi u novi folder</string>
+    <string name="others_keep_sign_out">Zadrži ih na ovom telefonu</string>
+    <string name="others_trash">Premjesti ih u otpad aplikacije na 30 dana</string>
+    <string name="change_unsaved">Nije moguće sačuvati tekst otvorene bilješke. Prvo se vratite na nju.</string>
+    <string name="change_unreachable">Google Disk nije dostupan, pa nije bilo moguće provjeriti nedovršeno otpremanje. Ništa nije promijenjeno. Pokušajte ponovo kada budete imali vezu.</string>
+    <string name="change_sign_in_title">Prvo se prijavite na stari račun</string>
+    <string name="change_sign_in">Jedno otpremanje je prekinuto. Aplikacija mora na Disku provjeriti je li pritom prebrisana izmjena s drugog uređaja. Još ništa nije promijenjeno.</string>
+    <string name="skip_check_explanation">Ako se više ne možete prijaviti na taj račun, možete nastaviti bez provjere. Vaše bilješke na ovom telefonu ostaju kakve jesu, ali ako je prebrisana izmjena s drugog uređaja, aplikacija je neće moći oporaviti.</string>
+    <string name="skip_check">Nastavi bez provjere</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sinhronizacija, %1$d bilješka zahtijeva pažnju</item>
+        <item quantity="few">Sinhronizacija, %1$d bilješke zahtijevaju pažnju</item>
+        <item quantity="other">Sinhronizacija, %1$d bilješki zahtijeva pažnju</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d bilješka je nestala iz foldera na Disku. Je li uklonjena namjerno?</item>
+        <item quantity="few">%1$d bilješke su nestale iz foldera na Disku. Jesu li uklonjene namjerno?</item>
+        <item quantity="other">%1$d bilješki je nestalo iz foldera na Disku. Jesu li uklonjene namjerno?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d bilješka je nestala iz foldera na Disku</item>
+        <item quantity="few">%1$d bilješke su nestale iz foldera na Disku</item>
+        <item quantity="other">%1$d bilješki je nestalo iz foldera na Disku</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d bilješka nije sinhronizirana. Sljedeća sinhronizacija će pokušati ponovo.</item>
+        <item quantity="few">%1$d bilješke nisu sinhronizirane. Sljedeća sinhronizacija će pokušati ponovo.</item>
+        <item quantity="other">%1$d bilješki nije sinhronizirano. Sljedeća sinhronizacija će pokušati ponovo.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Još %1$d dan</item>
+        <item quantity="few">Još %1$d dana</item>
+        <item quantity="other">Još %1$d dana</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d bilješka s ovog telefona će se otpremiti u ovaj folder. Bilješke iz foldera će se preuzeti. Ništa se ne briše.</item>
+        <item quantity="few">%1$d bilješke s ovog telefona će se otpremiti u ovaj folder. Bilješke iz foldera će se preuzeti. Ništa se ne briše.</item>
+        <item quantity="other">%1$d bilješki s ovog telefona će se otpremiti u ovaj folder. Bilješke iz foldera će se preuzeti. Ništa se ne briše.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d bilješka je sigurna na Disku</item>
+        <item quantity="few">%1$d bilješke su sigurne na Disku</item>
+        <item quantity="other">%1$d bilješki je sigurno na Disku</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d bilješka je možda samo na ovom telefonu</item>
+        <item quantity="few">%1$d bilješke su možda samo na ovom telefonu</item>
+        <item quantity="other">%1$d bilješki je možda samo na ovom telefonu</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Zakači na vrh</string>
+    <string name="unpin">Otkači</string>
+    <string name="pinned">Zakačena</string>
+    <string name="share">Dijeli</string>
+    <string name="share_empty">Nema teksta za dijeljenje</string>
+    <string name="share_too_long">Ova bilješka je preduga da bi je Android proslijedio drugoj aplikaciji</string>
+    <string name="received_empty">Ništa nije sačuvano: nije bilo teksta</string>
+    <string name="received_not_saved">Nije moguće sačuvati podijeljeni tekst. Možda nema slobodnog prostora. Nemojte zatvarati aplikaciju, ona i dalje pokušava.</string>
+    <string name="behaviour">Aplikacija</string>
+    <string name="app_lock">Zaključavanje aplikacije</string>
+    <string name="app_lock_explanation">Kada otvorite aplikaciju, traži otisak prsta, lice ili PIN telefona. Tako su bilješke skrivene od nekoga ko drži vaš otključani telefon. Bilješke se time ne šifriraju.</string>
+    <string name="open_last">Otvori posljednju bilješku</string>
+    <string name="open_last_explanation">Započni bilješkom koja je bila otvorena kada ste izašli iz aplikacije</string>
+    <string name="language">Jezik</string>
+    <string name="language_explanation">Otvara postavke telefona za ovu aplikaciju</string>
+    <string name="version">Verzija %1$s</string>
+    <string name="source_code">Izvorni kôd</string>
+    <string name="locked">Vaše bilješke su zaključane</string>
+    <string name="unlock">Otključaj</string>
+    <string name="unlock_title">Otključajte svoje bilješke</string>
+    <string name="lock_on_title">Uključi zaključavanje aplikacije</string>
+    <string name="lock_off_title">Isključi zaključavanje aplikacije</string>
+    <string name="message_no_screen_lock">Prvo postavite PIN, uzorak ili lozinku u postavkama telefona. Zaključavanje aplikacije ih koristi.</string>
+    <string name="message_lock_off">Zaključavanje aplikacije je sada isključeno jer telefon više nema zaključavanje ekrana</string>
+    <string name="symbol_row">Red simbola iznad tastature</string>
+    <string name="symbol_task">Polje za potvrdu</string>
+    <string name="symbol_list">Stavka liste</string>
+    <string name="symbol_heading">Naslov</string>
+    <string name="symbol_outdent">Smanji uvlaku</string>
+    <string name="symbol_indent">Povećaj uvlaku</string>
+    <string name="symbol_bold">Podebljano</string>
+    <string name="symbol_italic">Kurziv</string>
+    <string name="symbol_code">Kôd</string>
+    <string name="symbol_quote">Citat</string>
+    <string name="symbol_link">Link</string>
+    <string name="symbol_strike">Precrtano</string>
+    <string name="full_screen">Cijeli ekran</string>
+    <string name="leave_full_screen">Izađi iz prikaza preko cijelog ekrana</string>
+    <string name="copy_as_utf8">Napravi kopiju za uređivanje</string>
+    <string name="widget_description">Započinje novu bilješku</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Uporedi</string>
+    <string name="compare_with_other">Uporedi s drugom verzijom</string>
+    <string name="compare_from_drive">S Diska</string>
+    <string name="compare_from_phone">S ovog telefona</string>
+    <string name="compare_from_device">S uređaja „%1$s“</string>
+    <string name="compare_original">Originalna bilješka</string>
+    <string name="compare_copy">Kopija zbog konflikta</string>
+    <string name="compare_previous">Prethodna verzija</string>
+    <string name="compare_current">Trenutni tekst</string>
+    <string name="compare_choose">„%1$s“ ima nekoliko drugih verzija. S kojom je želite uporediti?</string>
+    <string name="compare_nothing">Više nema druge verzije ove bilješke. Možda joj je promijenjen naziv ili je premještena ili izbrisana.</string>
+    <string name="compare_gone">„%1$s“ više ne postoji. Pogledajte u otpad.</string>
+    <string name="compare_damaged">Tekst bilješke „%1$s“ je oštećen na ovom telefonu, pa se ne može uporediti.</string>
+    <string name="compare_open">Otvori „%1$s“</string>
+    <string name="compare_same">Tekstovi su isti.</string>
+    <string name="compare_same_line_breaks">Tekstovi su isti. Fajlovi se razlikuju samo po načinu na koji su sačuvani prijelomi redova: kao u Windowsu ili kao u drugim sistemima.</string>
+    <string name="compare_same_mark">Tekstovi su isti. Fajlovi se razlikuju samo po načinu na koji su sačuvani prijelomi redova ili po nevidljivoj oznaci na početku.</string>
+    <string name="compare_same_unreadable">Ono što se može prikazati je isto, ali fajlovi nisu. Barem jedan od njih nije u formatu UTF-8.</string>
+    <string name="compare_rough">Ovi tekstovi se mnogo razlikuju, pa neki redovi koji su u oba mogu biti prikazani kao promijenjeni.</string>
+    <string name="compare_not_utf8">Nije UTF-8, neki znakovi mogu biti pogrešni</string>
+    <string name="compare_unsaved">Još nije sačuvano. Do tada moraju ostati obje verzije.</string>
+    <string name="compare_with_current">Uporedi s trenutnim tekstom</string>
+    <string name="compare_removed_lines">Uklonjeni redovi su iz ove verzije:</string>
+    <string name="compare_added_lines">Dodani redovi su iz ove verzije:</string>
+    <string name="compare_removed_line">Uklonjeno: %1$s</string>
+    <string name="compare_added_line">Dodano: %1$s</string>
+    <string name="compare_empty_line">prazan red</string>
+    <string name="compare_unfold">Prikaži ove redove</string>
+    <string name="compare_keep">Zadrži ovu verziju</string>
+    <string name="compare_keep_title">Zadržati samo jednu verziju?</string>
+    <string name="compare_keep_text">„%1$s“ se premješta u otpad, odakle je možete vratiti u roku od 30 dana.\n\n„%2$s“ ostaje kakva jeste.</string>
+    <string name="compare_move_to_trash">Premjesti u otpad</string>
+    <string name="compare_changed">Jedna od bilješki se upravo promijenila, pa ništa nije premješteno. Ponovo pogledajte poređenje.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d red je samo u ovoj verziji</item>
+        <item quantity="few">%1$d reda su samo u ovoj verziji</item>
+        <item quantity="other">%1$d redova je samo u ovoj verziji</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d nepromijenjen red</item>
+        <item quantity="few">%1$d nepromijenjena reda</item>
+        <item quantity="other">%1$d nepromijenjenih redova</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Čitaj</string>
+    <string name="edit_note">Uredi</string>
+    <string name="typeface_serif">Sa serifima</string>
+    <string name="font">Font</string>
+    <string name="list_font">Font liste bilješki</string>
+    <string name="show_sizes">Prikaži veličinu fajla</string>
+    <string name="open_links">Linkovi: podvuci i otvori dodirom</string>
+    <string name="licenses_explanation">Fontovi i biblioteke za oblikovani tekst</string>
+    <string name="save">Sačuvaj</string>
+    <string name="do_not_save">Nemoj sačuvati</string>
+    <string name="save_question">Sačuvati promjene?</string>
+    <string name="save_question_text">Ako ih ne sačuvate, bilješci se vraća prethodni tekst. Ono što ste napisali ostaje 30 dana u odjeljku „Prethodne verzije“.</string>
+    <string name="save_question_new">Ako je ne sačuvate, nova bilješka se premješta u otpad, gdje ostaje 30 dana.</string>
+    <string name="message_discarded">Promjene nisu sačuvane</string>
+    <string name="reason_discarded">Nije sačuvano pri zatvaranju bilješke</string>
+    <string name="confirm_changes">Pitaj prije zatvaranja promijenjene bilješke</string>
+    <string name="confirm_changes_explanation">Ne nakon dodira na „Sačuvaj“. Tekst se i sam čuva dok pišete, pa se ništa ne gubi ako se aplikacija zaustavi.</string>
+    <string name="separators">Linije između bilješki</string>
+    <string name="sign_in_other_account">Folder s vašim bilješkama ne pripada ovom računu. Odaberite račun kojem pripada ili se prvo odjavite u postavkama.</string>
+    <string name="sign_in_not_available">Google ne dozvoljava prijavu na ovom telefonu ili za ovu verziju aplikacije. Potrebne su Google Play usluge. Vaše bilješke ostaju na telefonu.</string>
+    <string name="message_setting_failed">Nije moguće sačuvati postavku. Je li pohrana telefona puna?</string>
+</resources>
