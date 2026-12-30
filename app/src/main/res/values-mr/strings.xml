@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">नोट्स</string>
+    <string name="back">मागे जा</string>
+    <string name="cancel">रद्द करा</string>
+    <string name="clear">साफ करा</string>
+    <string name="connect">Google Drive कनेक्ट करा</string>
+    <string name="connect_short">कनेक्ट करा</string>
+    <string name="choose_folder">फोल्डर निवडा</string>
+    <string name="decide">निर्णय घ्या</string>
+    <string name="delete">हटवा</string>
+    <string name="got_it">समजले</string>
+    <string name="more_options">आणखी पर्याय</string>
+    <string name="name">नाव</string>
+    <string name="open">उघडा</string>
+    <string name="previous_versions">मागील आवृत्त्या</string>
+    <string name="rename">नाव बदला</string>
+    <string name="restore">रिस्टोअर करा</string>
+    <string name="sort_selected">निवडलेले</string>
+    <string name="sign_in">साइन इन करा</string>
+    <string name="sign_out">साइन आउट करा</string>
+    <string name="sync">सिंक</string>
+    <string name="syncing">सिंक करत आहे…</string>
+    <string name="trash">ट्रॅश</string>
+    <string name="try_again">पुन्हा प्रयत्न करा</string>
+    <string name="undo">पहिल्यासारखे करा</string>
+    <string name="yesterday">काल</string>
+    <string name="last_sync">शेवटचे सिंक: %1$s</string>
+    <string name="note_text">नोटचा मजकूर</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">ट्रॅशमध्ये हलवली</string>
+    <string name="message_connect_first">नोट्स सिंक करण्यासाठी Google Drive कनेक्ट करा</string>
+    <string name="message_failed">ते करता आले नाही. काहीही बदललेले नाही.</string>
+    <string name="message_folder">“%1$s” या फोल्डरशी कनेक्ट केले</string>
+    <string name="message_restored">“%1$s” या नावाने रिस्टोअर केली</string>
+    <string name="message_signed_out">साइन आउट केले</string>
+    <string name="message_settings_lost">सेटिंग्ज खराब झाली होती, त्यामुळे ती डीफॉल्टवर परत आणली आहेत. पिन केलेल्या नोट्स आता पिन केलेल्या नाहीत, पण नोट्सवर कोणताही परिणाम झालेला नाही.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">कॉन्फ्लिक्ट: Drive मधील आवृत्ती</string>
+    <string name="state_conflict_phone">कॉन्फ्लिक्ट: फोनवरील आवृत्ती</string>
+    <string name="state_damaged">या फोनवर खराब झाली आहे</string>
+    <string name="state_not_in_drive">Drive मध्ये नाही</string>
+    <string name="state_only_on_phone">फक्त या फोनवर</string>
+    <string name="state_recovered">परत मिळवलेला मजकूर</string>
+    <string name="state_removal_approved">पुढील सिंकच्या वेळी काढून टाकली जाईल</string>
+    <string name="state_removal_asked">Drive मधून काढून टाकली?</string>
+    <string name="state_synced">सिंक केली आहे</string>
+    <string name="state_waiting">अपलोड होण्याची प्रतीक्षा</string>
+
+    <!-- Note list -->
+    <string name="notes">नोट्स</string>
+    <string name="new_note">नवीन नोट</string>
+    <string name="new_note_name">नवीन नोट.md</string>
+    <string name="no_notes">अद्याप नोट्स नाहीत. पहिली नोट लिहिण्यासाठी + वर टॅप करा.</string>
+    <string name="date">तारीख</string>
+    <string name="sorted">क्रम: %1$s</string>
+    <string name="sort_newest">सर्वात नवीन आधी</string>
+    <string name="sort_oldest">सर्वात जुनी आधी</string>
+    <string name="sort_a_z">नाव, A ते Z</string>
+    <string name="sort_z_a">नाव, Z ते A</string>
+    <string name="search">शोधा</string>
+    <string name="search_hint">नावांमध्ये आणि मजकुरांमध्ये शोधा</string>
+    <string name="close_search">शोध बंद करा</string>
+    <string name="nothing_found">“%1$s” साठी काहीही आढळले नाही</string>
+    <string name="banner_unsaved">“%1$s” चा मजकूर सेव्ह करता आला नाही. अ‍ॅप बंद करू नका; ते प्रयत्न करत राहील.</string>
+    <string name="banner_sign_in">सिंक थांबले आहे: Google तुम्हाला पुन्हा साइन इन करण्यास सांगत आहे. तुमच्या नोट्स या फोनवर सुरक्षित आहेत.</string>
+    <string name="banner_not_connected">तुमच्या नोट्स फक्त या फोनवर आहेत. त्या सिंक करण्यासाठी Google Drive कनेक्ट करा.</string>
+    <string name="banner_no_folder">तुमच्या नोट्स असलेले Google Drive फोल्डर निवडा.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">सेव्ह केलेले नाही</string>
+    <string name="editor_saving">सेव्ह करत आहे…</string>
+    <string name="editor_waiting">फोनवर सेव्ह केले, अपलोड होण्याची प्रतीक्षा</string>
+    <string name="save_failed">मजकूर फोनवर सेव्ह करता आला नाही. कदाचित मोकळी जागा शिल्लक नाही. मजकूर अजूनही इथेच आहे आणि अ‍ॅप प्रयत्न करत राहील. अ‍ॅप बंद करू नका.</string>
+    <string name="notice_conflict_copy">तुम्ही टाइप करत असताना ही नोट Drive मध्ये बदलली. तुमचा मजकूर आता या वेगळ्या प्रतीमध्ये आहे. मूळ नोटमध्ये Drive मधील आवृत्ती आहे.</string>
+    <string name="notice_new_note">तुम्ही टाइप करत असताना मूळ नोट काढून टाकली गेली. तुमचा मजकूर “%1$s” या नवीन नोटमध्ये सेव्ह केला आहे.</string>
+    <string name="notice_removed">ही नोट काढून टाकली गेली आहे आणि ती ट्रॅशमध्ये आहे. तुम्ही मजकूर बदलल्यास, त्याची नवीन नोट तयार होईल.</string>
+    <string name="mark_conflict_phone">ही नोट या फोनवर आणि Drive मध्ये, दोन्हीकडे बदलली गेली. या प्रतीमध्ये या फोनवरील आवृत्ती आहे; मूळ नोटमध्ये Drive मधील आवृत्ती आहे. दोन्ही ठेवल्या आहेत.</string>
+    <string name="mark_conflict_drive">ही नोट या फोनवर आणि Drive मध्ये, दोन्हीकडे बदलली गेली. ही Drive मधील आवृत्ती आहे; या फोनवरील आवृत्ती वेगळ्या प्रतीमध्ये आहे. दोन्ही ठेवल्या आहेत.</string>
+    <string name="mark_recovered">हा मजकूर दुसऱ्या डिव्हाइसवर लिहिला होता आणि एका अपलोडमुळे तो ओव्हरराइट झाला. अ‍ॅपने तो वेगळी नोट म्हणून सेव्ह केला आहे.</string>
+    <string name="mark_recovered_several">एका अपलोडमुळे दुसऱ्या डिव्हाइसवरील मजकूर ओव्हरराइट झाले असू शकतात. ते या नोटच्या मागील आवृत्त्यांमध्ये ३० दिवस राहतील.</string>
+    <string name="mark_removal_asked">Drive फोल्डरमधून एकाच वेळी अनेक नोट्स नाहीशा झाल्या आहेत आणि ही त्यांपैकी एक आहे.</string>
+    <string name="read_only_not_utf8">ही फाइल UTF-8 नाही, त्यामुळे ती इथे फक्त वाचता येते. काही वर्ण चुकीचे असू शकतात. UTF-8 मधील प्रत संपादित करता येते आणि ही फाइल आहे तशीच राहते.</string>
+    <string name="read_only_too_large">ही फाइल २ MB पेक्षा मोठी आहे, त्यामुळे ती इथे फक्त वाचता येते.</string>
+    <string name="damaged_explanation">या नोटचा मजकूर या फोनवर खराब झाला आहे. नोट Drive मध्ये असल्यास, पुढील सिंकच्या वेळी ती पुन्हा डाउनलोड होईल. मागील आवृत्त्यादेखील पहा.</string>
+    <string name="note_missing">ही नोट आता अस्तित्वात नाही. ट्रॅशमध्ये पहा.</string>
+    <string name="redo">पुन्हा करा</string>
+    <string name="find_in_note">नोटमध्ये शोधा</string>
+    <string name="find_position">%2$d पैकी %1$d</string>
+    <string name="find_previous">मागील जुळणी</string>
+    <string name="find_next">पुढील जुळणी</string>
+    <string name="line_numbers">ओळ क्रमांक</string>
+    <string name="current_line">सध्याची ओळ हायलाइट करा</string>
+    <string name="highlight">Markdown हायलाइट करा</string>
+    <string name="auto_indent">नवीन ओळीला आधीच्या ओळीइतका इंडेंट द्या</string>
+    <string name="auto_capitals">वाक्यांची सुरुवात कॅपिटल अक्षराने करा</string>
+    <string name="suggestions">शब्द सुचवा आणि दुरुस्त करा</string>
+    <string name="line_spacing">ओळींमधील अंतर</string>
+    <string name="line_spacing_tight">कमी</string>
+    <string name="line_spacing_normal">सामान्य</string>
+    <string name="line_spacing_wide">जास्त</string>
+
+    <!-- Sync -->
+    <string name="sync_now">आता सिंक करा</string>
+    <string name="never_synced">अद्याप सिंक केलेले नाही</string>
+    <string name="last_success">शेवटचे यशस्वी सिंक: %1$s</string>
+    <string name="needs_attention">लक्ष देणे आवश्यक</string>
+    <string name="activity">अ‍ॅक्टिव्हिटी</string>
+    <string name="no_activity">अद्याप काहीही घडलेले नाही.</string>
+    <string name="result_finished">कोणत्याही समस्येशिवाय पूर्ण झाले</string>
+    <string name="result_no_folder">कोणतेही Google Drive फोल्डर कनेक्ट केलेले नाही. नोट्स फक्त या फोनवर आहेत.</string>
+    <string name="result_already_running">त्या वेळी दुसरे सिंक सुरू होते.</string>
+    <string name="result_cancelled">सिंकमध्ये व्यत्यय आला. पुढील सिंक ते सुरू ठेवेल.</string>
+    <string name="result_folder_unavailable">फोल्डर Drive मध्ये उपलब्ध नाही किंवा तिथल्या ट्रॅशमध्ये आहे. यामुळे कोणतीही नोट बदललेली नाही.</string>
+    <string name="result_sign_in_needed">Google तुम्हाला पुन्हा साइन इन करण्यास सांगत आहे. तोपर्यंत बदल फोनवरच राहतील.</string>
+    <string name="result_drive_error">Google Drive शी संपर्क साधता आला नाही किंवा त्याने विनंती नाकारली. बदल फोनवर राहतील आणि नंतर पाठवले जातील.</string>
+    <string name="database_unreadable">या फोनवरील नोट्स वाचता येत नाहीत. अ‍ॅपने काहीही बदललेले किंवा हटवलेले नाही. अ‍ॅप बंद करून पुन्हा उघडा. तुम्ही जुनी आवृत्ती इंस्टॉल केली असल्यास, नवीन आवृत्ती पुन्हा इंस्टॉल करा.</string>
+    <string name="result_storage_error">फोनवर नोट्स स्टोअर करता आल्या नाहीत. मोकळी जागा तपासा.</string>
+    <string name="not_in_drive_explanation">फाइल कायमची हटवली गेली आहे किंवा अ‍ॅपला आता तिचा अ‍ॅक्सेस नाही. नोट अजूनही या फोनवर आहे.</string>
+    <string name="delete_from_phone">फोनवरून हटवा</string>
+    <string name="upload_again">Drive वर पुन्हा अपलोड करा</string>
+    <string name="removals_explanation">त्या अजूनही या फोनवर आहेत. त्या जाणूनबुजून काढून टाकल्या होत्या का?</string>
+    <string name="remove_from_phone">हो, ट्रॅशमध्ये हलवा</string>
+    <string name="keep_and_upload">नाही, पुन्हा अपलोड करा</string>
+    <string name="event_uploaded">अपलोड केली</string>
+    <string name="event_downloaded">डाउनलोड केली</string>
+    <string name="event_created">Drive मध्ये तयार केली</string>
+    <string name="event_trashed">Drive मधील ट्रॅशमध्ये हलवली</string>
+    <string name="event_removed">या फोनवरील ट्रॅशमध्ये हलवली</string>
+    <string name="event_deletion_cancelled">हटवणे रद्द केले, नोट Drive मध्ये बदलली होती</string>
+    <string name="event_conflict">कॉन्फ्लिक्ट, दोन्ही आवृत्त्या ठेवल्या</string>
+    <string name="event_recovered">ओव्हरराइट झालेला मजकूर परत मिळवला</string>
+    <string name="event_renamed">Drive मध्ये नाव बदलले</string>
+    <string name="event_name_replaced">दोन्हीकडे नाव बदलले होते, Drive मधील नाव ठेवले</string>
+    <string name="event_previous_name">फोनवरील नाव: %1$s</string>
+    <string name="event_not_in_drive">Drive मध्ये आढळली नाही</string>
+    <string name="event_history_unavailable">एखादे संपादन ओव्हरराइट झाले का हे तपासता आले नाही</string>
+    <string name="event_failed">सिंक केली नाही</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">नोट्स या ट्रॅशमध्ये ३० दिवस राहतात.</string>
+    <string name="trash_empty">ट्रॅश रिकामा आहे. हटवलेल्या नोट्स इथे ३० दिवस राहतात.</string>
+    <string name="versions_hint">सिंकमुळे बदलले गेलेले मजकूर आणि तुम्ही सेव्ह न केलेले बदल इथे ३० दिवस राहतात. रिस्टोअर केल्यावर नवीन नोट तयार होते.</string>
+    <string name="versions_empty">मागील आवृत्त्या नाहीत. सिंकमुळे बदलले जाणारे मजकूर आणि तुम्ही सेव्ह न केलेले बदल इथे ३० दिवस राहतात.</string>
+    <string name="reason_deleted_on_phone">या फोनवर हटवली</string>
+    <string name="reason_removed_in_drive">Drive मध्ये हटवली किंवा हलवली</string>
+    <string name="reason_folder_changed">Drive फोल्डर किंवा खाते बदलले</string>
+    <string name="reason_previous_version">हिच्या जागी Drive मधील आवृत्ती आली</string>
+    <string name="reason_overwritten">एका अपलोडमुळे Drive मध्ये ओव्हरराइट झाली</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">मजकूर पहा</string>
+    <string name="saved_damaged">हा मजकूर फोनवर खराब झाला आहे आणि दाखवता येत नाही.</string>
+    <string name="saved_missing">ही नोंद आता ट्रॅशमध्ये नाही.</string>
+
+    <!-- Settings -->
+    <string name="settings">सेटिंग्ज</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">याशिवाय नोट्स फक्त या फोनवर राहतात</string>
+    <string name="account">खाते</string>
+    <string name="folder">फोल्डर</string>
+    <string name="no_folder">अद्याप निवडलेले नाही</string>
+    <string name="sign_out_explanation">नोट्सचे काय होईल हे अ‍ॅप आधी दाखवते</string>
+    <string name="theme">थीम</string>
+    <string name="theme_system">सिस्टमप्रमाणे</string>
+    <string name="theme_light">फिकट</string>
+    <string name="theme_dark">गडद</string>
+    <string name="typeface_monospace">सिस्टम मोनोस्पेस</string>
+    <string name="typeface_sans">सॅन्स सेरिफ</string>
+    <string name="wrap_lines">लांब ओळी रॅप करा</string>
+    <string name="font_size">फॉंटचा आकार</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] झाडांना पाणी घालणे</string>
+    <string name="lists">सूची</string>
+    <string name="density_comfortable">ऐसपैस</string>
+    <string name="density_compact">संक्षिप्त, स्क्रीनवर आणखी नोट्स</string>
+    <string name="show_previews">मजकुराची सुरुवात दाखवा</string>
+    <string name="about">अ‍ॅपविषयी</string>
+    <string name="licenses">परवाने</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">अ‍ॅप तुमच्या नोट्स तुम्ही निवडलेल्या Google Drive फोल्डरमध्ये साध्या .md आणि .txt फाइल म्हणून ठेवते.</string>
+    <string name="sign_in_privacy">Google तुमच्याकडे Google Drive च्या अ‍ॅक्सेसची परवानगी मागेल. नोट्स फक्त हा फोन आणि Google Drive यांदरम्यान पाठवल्या जातात.</string>
+    <string name="sign_in_google">Google सह साइन इन करा</string>
+    <string name="sign_in_refused">अ‍ॅक्सेस दिला गेला नाही. त्याशिवाय सिंक काम करू शकत नाही.</string>
+    <string name="drive_unreachable">Google Drive शी संपर्क साधता आला नाही. इंटरनेट कनेक्शन तपासा.</string>
+    <string name="my_drive">माझा ड्राइव्ह</string>
+    <string name="folder_explanation">तुमच्या नोट्स असलेले फोल्डर उघडा. त्यातील .md आणि .txt फाइल सिंक केल्या जातात; सबफोल्डर सिंक केली जात नाहीत.</string>
+    <string name="no_subfolders">इथे सबफोल्डर नाहीत</string>
+    <string name="use_this_folder">हे फोल्डर वापरा</string>
+    <string name="connect_folder">फोल्डर कनेक्ट करा</string>
+    <string name="change_folder">फोल्डर बदला</string>
+    <string name="new_folder">नवीन फोल्डर: %1$s</string>
+    <string name="old_folder">सध्याचे फोल्डर: %1$s</string>
+    <string name="checking_notes">कोणत्या नोट्स Drive मध्ये सुरक्षित आहेत हे तपासत आहे…</string>
+    <string name="changing_folder">अपूर्ण अपलोड तपासत आहे आणि कनेक्शन बदलत आहे…</string>
+    <string name="no_notes_affected">या फोनवर नोट्स नाहीत, त्यामुळे इथे काहीही बदलणार नाही.</string>
+    <string name="confirmed_explanation">या नोट्स या फोनवरून अ‍ॅपच्या ट्रॅशमध्ये हलवल्या जातील आणि तिथे ३० दिवस राहतील. Drive मधील फाइलमध्ये कोणताही बदल होणार नाही.</string>
+    <string name="others_explanation">यांचा मजकूर Drive मध्ये नाही किंवा तो तिथे आहे का हे तपासता आले नाही. यांची एकमेव प्रत कदाचित या फोनवरच असेल.</string>
+    <string name="others_keep">ठेवा आणि नवीन फोल्डरमध्ये अपलोड करा</string>
+    <string name="others_keep_sign_out">या फोनवर ठेवा</string>
+    <string name="others_trash">३० दिवसांसाठी अ‍ॅपच्या ट्रॅशमध्ये हलवा</string>
+    <string name="change_unsaved">उघडलेल्या एका नोटचा मजकूर सेव्ह करता आला नाही. आधी त्या नोटवर परत जा.</string>
+    <string name="change_unreachable">एक अपूर्ण अपलोड तपासण्यासाठी Google Drive शी संपर्क साधता आला नाही. काहीही बदललेले नाही. इंटरनेट कनेक्शन असताना पुन्हा प्रयत्न करा.</string>
+    <string name="change_sign_in_title">आधी जुन्या खात्यामध्ये साइन इन करा</string>
+    <string name="change_sign_in">एका अपलोडमध्ये व्यत्यय आला होता. त्यामुळे दुसऱ्या डिव्हाइसवरील संपादन ओव्हरराइट झाले का हे अ‍ॅपला Drive मध्ये तपासावे लागेल. अद्याप काहीही बदललेले नाही.</string>
+    <string name="skip_check_explanation">तुम्ही आता त्या खात्यामध्ये साइन इन करू शकत नसल्यास, तपासणीशिवाय पुढे जाऊ शकता. या फोनवरील तुमच्या नोट्सवर परिणाम होणार नाही, पण दुसऱ्या डिव्हाइसवरील संपादन ओव्हरराइट झाले असल्यास, अ‍ॅप ते परत मिळवू शकणार नाही.</string>
+    <string name="skip_check">तपासणीशिवाय पुढे जा</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">सिंक, %1$d नोटकडे लक्ष देणे आवश्यक आहे</item>
+        <item quantity="other">सिंक, %1$d नोट्सकडे लक्ष देणे आवश्यक आहे</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive फोल्डरमधून %1$d नोट नाहीशी झाली आहे. ती जाणूनबुजून काढून टाकली होती का?</item>
+        <item quantity="other">Drive फोल्डरमधून %1$d नोट्स नाहीशा झाल्या आहेत. त्या जाणूनबुजून काढून टाकल्या होत्या का?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive फोल्डरमधून %1$d नोट नाहीशी झाली आहे</item>
+        <item quantity="other">Drive फोल्डरमधून %1$d नोट्स नाहीशा झाल्या आहेत</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d नोट सिंक करता आली नाही. पुढील सिंक पुन्हा प्रयत्न करेल.</item>
+        <item quantity="other">%1$d नोट्स सिंक करता आल्या नाहीत. पुढील सिंक पुन्हा प्रयत्न करेल.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d दिवस शिल्लक</item>
+        <item quantity="other">%1$d दिवस शिल्लक</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">या फोनवरील %1$d नोट या फोल्डरमध्ये अपलोड केली जाईल. फोल्डरमधील नोट्स डाउनलोड केल्या जातील. काहीही हटवले जाणार नाही.</item>
+        <item quantity="other">या फोनवरील %1$d नोट्स या फोल्डरमध्ये अपलोड केल्या जातील. फोल्डरमधील नोट्स डाउनलोड केल्या जातील. काहीही हटवले जाणार नाही.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d नोट Drive मध्ये सुरक्षित आहे</item>
+        <item quantity="other">%1$d नोट्स Drive मध्ये सुरक्षित आहेत</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d नोट कदाचित फक्त या फोनवर आहे</item>
+        <item quantity="other">%1$d नोट्स कदाचित फक्त या फोनवर आहेत</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">सर्वात वर पिन करा</string>
+    <string name="unpin">अनपिन करा</string>
+    <string name="pinned">पिन केली आहे</string>
+    <string name="share">शेअर करा</string>
+    <string name="share_empty">शेअर करण्यासाठी मजकूर नाही</string>
+    <string name="share_too_long">ही नोट खूप लांब आहे, त्यामुळे Android ती दुसऱ्या अ‍ॅपकडे पाठवू शकत नाही</string>
+    <string name="received_empty">काहीही सेव्ह केले नाही: त्यामध्ये मजकूर नव्हता</string>
+    <string name="received_not_saved">शेअर केलेला मजकूर सेव्ह करता आला नाही. कदाचित मोकळी जागा शिल्लक नाही. अ‍ॅप बंद करू नका; ते प्रयत्न करत राहील.</string>
+    <string name="behaviour">अ‍ॅप</string>
+    <string name="app_lock">अ‍ॅप लॉक</string>
+    <string name="app_lock_explanation">तुम्ही अ‍ॅप उघडता तेव्हा फोनची फिंगरप्रिंट, चेहरा किंवा पिन मागते. तुमचा अनलॉक केलेला फोन दुसऱ्या कोणाच्या हातात असल्यास, हे त्या व्यक्तीपासून नोट्स लपवते. हे नोट्स एंक्रिप्ट करत नाही.</string>
+    <string name="open_last">शेवटची नोट उघडा</string>
+    <string name="open_last_explanation">तुम्ही अ‍ॅप सोडले तेव्हा उघडी असलेल्या नोटपासून सुरुवात करा</string>
+    <string name="language">भाषा</string>
+    <string name="language_explanation">फोनवरील या अ‍ॅपची सेटिंग्ज उघडते</string>
+    <string name="version">आवृत्ती %1$s</string>
+    <string name="source_code">सोर्स कोड</string>
+    <string name="locked">तुमच्या नोट्स लॉक केल्या आहेत</string>
+    <string name="unlock">अनलॉक करा</string>
+    <string name="unlock_title">तुमच्या नोट्स अनलॉक करा</string>
+    <string name="lock_on_title">अ‍ॅप लॉक सुरू करा</string>
+    <string name="lock_off_title">अ‍ॅप लॉक बंद करा</string>
+    <string name="message_no_screen_lock">आधी फोनच्या सेटिंग्जमध्ये पिन, पॅटर्न किंवा पासवर्ड सेट करा. अ‍ॅप लॉक तेच वापरते.</string>
+    <string name="message_lock_off">फोनला आता स्क्रीन लॉक नाही, त्यामुळे अ‍ॅप लॉक आता बंद आहे</string>
+    <string name="symbol_row">कीबोर्डच्या वर चिन्हांची ओळ</string>
+    <string name="symbol_task">चेकबॉक्स</string>
+    <string name="symbol_list">सूचीतील आयटम</string>
+    <string name="symbol_heading">शीर्षक</string>
+    <string name="symbol_outdent">इंडेंट कमी करा</string>
+    <string name="symbol_indent">इंडेंट वाढवा</string>
+    <string name="symbol_bold">ठळक</string>
+    <string name="symbol_italic">तिरपे</string>
+    <string name="symbol_code">कोड</string>
+    <string name="symbol_quote">अवतरण</string>
+    <string name="symbol_link">लिंक</string>
+    <string name="symbol_strike">स्ट्राइकथ्रू</string>
+    <string name="full_screen">फुल स्क्रीन</string>
+    <string name="leave_full_screen">फुल स्क्रीनमधून बाहेर पडा</string>
+    <string name="copy_as_utf8">संपादित करता येणारी प्रत तयार करा</string>
+    <string name="widget_description">नवीन नोट सुरू करते</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">तुलना करा</string>
+    <string name="compare_with_other">दुसऱ्या आवृत्तीशी तुलना करा</string>
+    <string name="compare_from_drive">Drive मधून</string>
+    <string name="compare_from_phone">या फोनवरून</string>
+    <string name="compare_from_device">“%1$s” वरून</string>
+    <string name="compare_original">मूळ नोट</string>
+    <string name="compare_copy">कॉन्फ्लिक्ट प्रत</string>
+    <string name="compare_previous">मागील आवृत्ती</string>
+    <string name="compare_current">सध्याचा मजकूर</string>
+    <string name="compare_choose">“%1$s” च्या इतर अनेक आवृत्त्या आहेत. तुम्हाला कोणत्या आवृत्तीशी तुलना करायची आहे?</string>
+    <string name="compare_nothing">या नोटची आता दुसरी आवृत्ती नाही. तिचे नाव बदलले गेले असेल, ती हलवली गेली असेल किंवा हटवली गेली असेल.</string>
+    <string name="compare_gone">“%1$s” आता अस्तित्वात नाही. ट्रॅशमध्ये पहा.</string>
+    <string name="compare_damaged">“%1$s” चा मजकूर या फोनवर खराब झाला आहे, त्यामुळे त्याची तुलना करता येत नाही.</string>
+    <string name="compare_open">“%1$s” उघडा</string>
+    <string name="compare_same">दोन्ही मजकूर सारखेच आहेत.</string>
+    <string name="compare_same_line_breaks">दोन्ही मजकूर सारखेच आहेत. फाइलमध्ये फक्त लाइन ब्रेक स्टोअर करण्याच्या पद्धतीचा फरक आहे: Windows प्रमाणे किंवा इतर सिस्टमप्रमाणे.</string>
+    <string name="compare_same_mark">दोन्ही मजकूर सारखेच आहेत. फाइलमध्ये फक्त लाइन ब्रेक स्टोअर करण्याच्या पद्धतीचा किंवा सुरुवातीच्या अदृश्य चिन्हाचा फरक आहे.</string>
+    <string name="compare_same_unreadable">जे दाखवता येते ते सारखेच आहे, पण फाइल सारख्या नाहीत. त्यांपैकी किमान एक UTF-8 नाही.</string>
+    <string name="compare_rough">हे मजकूर खूप वेगळे आहेत, त्यामुळे दोन्हींमध्ये असलेल्या काही ओळी बदललेल्या म्हणून दाखवल्या जाऊ शकतात.</string>
+    <string name="compare_not_utf8">UTF-8 नाही, काही वर्ण चुकीचे असू शकतात</string>
+    <string name="compare_unsaved">अद्याप सेव्ह केलेले नाही. सेव्ह होईपर्यंत दोन्ही आवृत्त्या ठेवाव्या लागतील.</string>
+    <string name="compare_with_current">सध्याच्या मजकुराशी तुलना करा</string>
+    <string name="compare_removed_lines">काढून टाकल्या म्हणून दाखवलेल्या ओळी या आवृत्तीत आहेत:</string>
+    <string name="compare_added_lines">जोडल्या म्हणून दाखवलेल्या ओळी या आवृत्तीत आहेत:</string>
+    <string name="compare_removed_line">काढून टाकली: %1$s</string>
+    <string name="compare_added_line">जोडली: %1$s</string>
+    <string name="compare_empty_line">रिकामी ओळ</string>
+    <string name="compare_unfold">या ओळी दाखवा</string>
+    <string name="compare_keep">ही आवृत्ती ठेवा</string>
+    <string name="compare_keep_title">फक्त एकच आवृत्ती ठेवायची का?</string>
+    <string name="compare_keep_text">“%1$s” ट्रॅशमध्ये हलवली जाईल, तिथून तुम्ही ती ३० दिवसांच्या आत रिस्टोअर करू शकता.\n\n“%2$s” आहे तशीच राहील.</string>
+    <string name="compare_move_to_trash">ट्रॅशमध्ये हलवा</string>
+    <string name="compare_changed">नोट्सपैकी एक आत्ताच बदलली, त्यामुळे काहीही हलवलेले नाही. तुलना पुन्हा पहा.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d ओळ फक्त या आवृत्तीत आहे</item>
+        <item quantity="other">%1$d ओळी फक्त या आवृत्तीत आहेत</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">न बदललेली %1$d ओळ</item>
+        <item quantity="other">न बदललेल्या %1$d ओळी</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">वाचा</string>
+    <string name="edit_note">संपादित करा</string>
+    <string name="typeface_serif">सेरिफ</string>
+    <string name="font">फॉंट</string>
+    <string name="list_font">नोट्सच्या सूचीचा फॉंट</string>
+    <string name="show_sizes">फाइलचा आकार दाखवा</string>
+    <string name="open_links">लिंक: अधोरेखित करा आणि टॅप केल्यावर उघडा</string>
+    <string name="licenses_explanation">फॉंट आणि फॉरमॅट केलेल्या मजकुरासाठीच्या लायब्ररी</string>
+    <string name="save">सेव्ह करा</string>
+    <string name="do_not_save">सेव्ह करू नका</string>
+    <string name="save_question">बदल सेव्ह करायचे का?</string>
+    <string name="save_question_text">तुम्ही सेव्ह न केल्यास, नोटमध्ये आधीचा मजकूर परत येईल. तुम्ही टाइप केलेला मजकूर “मागील आवृत्त्या” मध्ये ३० दिवस राहील.</string>
+    <string name="save_question_new">तुम्ही सेव्ह न केल्यास, नवीन नोट ट्रॅशमध्ये हलवली जाईल आणि तिथे ३० दिवस राहील.</string>
+    <string name="message_discarded">बदल सेव्ह केले नाहीत</string>
+    <string name="reason_discarded">नोट बंद करताना सेव्ह केले नाही</string>
+    <string name="confirm_changes">बदललेली नोट बंद करण्यापूर्वी विचारा</string>
+    <string name="confirm_changes_explanation">“सेव्ह करा” वर टॅप केल्यानंतर विचारत नाही. तुम्ही टाइप करत असताना मजकूर आपोआपदेखील सेव्ह होतो, त्यामुळे अ‍ॅप थांबले तरी काहीही गमावले जात नाही.</string>
+    <string name="separators">नोट्समधील रेषा</string>
+    <string name="sign_in_other_account">तुमच्या नोट्सचे फोल्डर या खात्याचे नाही. ते ज्या खात्याचे आहे ते खाते निवडा किंवा आधी सेटिंग्जमध्ये साइन आउट करा.</string>
+    <string name="sign_in_not_available">Google या फोनवर किंवा अ‍ॅपच्या या आवृत्तीसाठी साइन इन करण्याची परवानगी देत नाही. यासाठी Google Play सेवा आवश्यक आहेत. तुमच्या नोट्स फोनवरच राहतील.</string>
+    <string name="message_setting_failed">सेटिंग स्टोअर करता आले नाही. फोनचे स्टोरेज भरले आहे का?</string>
+</resources>

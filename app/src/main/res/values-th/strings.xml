@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">โน้ต</string>
+    <string name="back">กลับ</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="clear">ล้าง</string>
+    <string name="connect">เชื่อมต่อ Google ไดรฟ์</string>
+    <string name="connect_short">เชื่อมต่อ</string>
+    <string name="choose_folder">เลือกโฟลเดอร์</string>
+    <string name="decide">ตัดสินใจ</string>
+    <string name="delete">ลบ</string>
+    <string name="got_it">รับทราบ</string>
+    <string name="more_options">ตัวเลือกเพิ่มเติม</string>
+    <string name="name">ชื่อ</string>
+    <string name="open">เปิด</string>
+    <string name="previous_versions">เวอร์ชันก่อนหน้า</string>
+    <string name="rename">เปลี่ยนชื่อ</string>
+    <string name="restore">กู้คืน</string>
+    <string name="sort_selected">เลือกอยู่</string>
+    <string name="sign_in">ลงชื่อเข้าใช้</string>
+    <string name="sign_out">ออกจากระบบ</string>
+    <string name="sync">การซิงค์</string>
+    <string name="syncing">กำลังซิงค์…</string>
+    <string name="trash">ถังขยะ</string>
+    <string name="try_again">ลองอีกครั้ง</string>
+    <string name="undo">เลิกทำ</string>
+    <string name="yesterday">เมื่อวาน</string>
+    <string name="last_sync">ซิงค์ล่าสุด: %1$s</string>
+    <string name="note_text">ข้อความในโน้ต</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">ย้ายไปที่ถังขยะแล้ว</string>
+    <string name="message_connect_first">เชื่อมต่อ Google ไดรฟ์เพื่อซิงค์โน้ต</string>
+    <string name="message_failed">ดำเนินการไม่สำเร็จ ไม่มีการเปลี่ยนแปลงใดๆ</string>
+    <string name="message_folder">เชื่อมต่อกับโฟลเดอร์ “%1$s” แล้ว</string>
+    <string name="message_restored">กู้คืนเป็น “%1$s” แล้ว</string>
+    <string name="message_signed_out">ออกจากระบบแล้ว</string>
+    <string name="message_settings_lost">การตั้งค่าเสียหายและถูกรีเซ็ตเป็นค่าเริ่มต้น โน้ตที่ปักหมุดไว้จะไม่ถูกปักหมุดอีกต่อไป แต่ตัวโน้ตไม่ได้รับผลกระทบ</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">ข้อขัดแย้ง: เวอร์ชันจากไดรฟ์</string>
+    <string name="state_conflict_phone">ข้อขัดแย้ง: เวอร์ชันจากโทรศัพท์</string>
+    <string name="state_damaged">เสียหายในโทรศัพท์เครื่องนี้</string>
+    <string name="state_not_in_drive">ไม่มีในไดรฟ์</string>
+    <string name="state_only_on_phone">มีเฉพาะในโทรศัพท์เครื่องนี้</string>
+    <string name="state_recovered">ข้อความที่กู้คืนมา</string>
+    <string name="state_removal_approved">จะถูกนำออกเมื่อซิงค์ครั้งถัดไป</string>
+    <string name="state_removal_asked">ถูกนำออกจากไดรฟ์ใช่ไหม</string>
+    <string name="state_synced">ซิงค์แล้ว</string>
+    <string name="state_waiting">รออัปโหลด</string>
+
+    <!-- Note list -->
+    <string name="notes">โน้ต</string>
+    <string name="new_note">โน้ตใหม่</string>
+    <string name="new_note_name">โน้ตใหม่.md</string>
+    <string name="no_notes">ยังไม่มีโน้ต แตะ + เพื่อเขียนโน้ตแรก</string>
+    <string name="date">วันที่</string>
+    <string name="sorted">จัดเรียงตาม: %1$s</string>
+    <string name="sort_newest">ใหม่สุดก่อน</string>
+    <string name="sort_oldest">เก่าสุดก่อน</string>
+    <string name="sort_a_z">ชื่อ A ถึง Z</string>
+    <string name="sort_z_a">ชื่อ Z ถึง A</string>
+    <string name="search">ค้นหา</string>
+    <string name="search_hint">ค้นหาในชื่อและข้อความ</string>
+    <string name="close_search">ปิดการค้นหา</string>
+    <string name="nothing_found">ไม่พบผลลัพธ์สำหรับ “%1$s”</string>
+    <string name="banner_unsaved">บันทึกข้อความของ “%1$s” ไม่ได้ อย่าปิดแอป แอปจะพยายามบันทึกต่อไป</string>
+    <string name="banner_sign_in">การซิงค์หยุดลง: Google ขอให้คุณลงชื่อเข้าใช้อีกครั้ง โน้ตของคุณยังปลอดภัยอยู่ในโทรศัพท์เครื่องนี้</string>
+    <string name="banner_not_connected">โน้ตของคุณมีอยู่ในโทรศัพท์เครื่องนี้เท่านั้น เชื่อมต่อ Google ไดรฟ์เพื่อซิงค์โน้ต</string>
+    <string name="banner_no_folder">เลือกโฟลเดอร์ใน Google ไดรฟ์ที่มีโน้ตของคุณ</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">ยังไม่ได้บันทึก</string>
+    <string name="editor_saving">กำลังบันทึก…</string>
+    <string name="editor_waiting">บันทึกในโทรศัพท์แล้ว รออัปโหลด</string>
+    <string name="save_failed">บันทึกข้อความในโทรศัพท์ไม่ได้ อาจไม่มีพื้นที่ว่างเหลือ ข้อความยังอยู่ที่นี่ และแอปจะพยายามบันทึกต่อไป อย่าปิดแอป</string>
+    <string name="notice_conflict_copy">โน้ตนี้มีการเปลี่ยนแปลงในไดรฟ์ขณะที่คุณกำลังพิมพ์ ตอนนี้ข้อความของคุณอยู่ในสำเนาแยกฉบับนี้ ส่วนโน้ตต้นฉบับเป็นเวอร์ชันจากไดรฟ์</string>
+    <string name="notice_new_note">โน้ตต้นฉบับถูกนำออกขณะที่คุณกำลังพิมพ์ ข้อความของคุณได้รับการบันทึกเป็นโน้ตใหม่ชื่อ “%1$s”</string>
+    <string name="notice_removed">โน้ตนี้ถูกนำออกและอยู่ในถังขยะ หากคุณแก้ไขข้อความ ข้อความจะกลายเป็นโน้ตใหม่</string>
+    <string name="mark_conflict_phone">โน้ตนี้มีการเปลี่ยนแปลงทั้งในโทรศัพท์เครื่องนี้และในไดรฟ์ สำเนานี้คือเวอร์ชันจากโทรศัพท์เครื่องนี้ ส่วนโน้ตต้นฉบับเป็นเวอร์ชันจากไดรฟ์ ระบบเก็บไว้ทั้ง 2 เวอร์ชัน</string>
+    <string name="mark_conflict_drive">โน้ตนี้มีการเปลี่ยนแปลงทั้งในโทรศัพท์เครื่องนี้และในไดรฟ์ นี่คือเวอร์ชันจากไดรฟ์ ส่วนเวอร์ชันจากโทรศัพท์เครื่องนี้อยู่ในสำเนาแยกอีกฉบับ ระบบเก็บไว้ทั้ง 2 เวอร์ชัน</string>
+    <string name="mark_recovered">ข้อความนี้เขียนในอุปกรณ์อื่นและถูกเขียนทับจากการอัปโหลด แอปได้บันทึกข้อความนี้เป็นโน้ตแยกต่างหาก</string>
+    <string name="mark_recovered_several">การอัปโหลดครั้งหนึ่งอาจเขียนทับข้อความจากอุปกรณ์อื่น คุณดูข้อความเหล่านั้นได้ในเวอร์ชันก่อนหน้าของโน้ตนี้เป็นเวลา 30 วัน</string>
+    <string name="mark_removal_asked">มีโน้ตจำนวนมากหายไปจากโฟลเดอร์ในไดรฟ์พร้อมกัน และโน้ตนี้เป็นหนึ่งในนั้น</string>
+    <string name="read_only_not_utf8">ไฟล์นี้ไม่ใช่ UTF-8 จึงอ่านได้อย่างเดียวในแอปนี้ อักขระบางตัวอาจไม่ถูกต้อง คุณแก้ไขสำเนาแบบ UTF-8 ได้ โดยที่ไฟล์นี้จะยังคงเหมือนเดิม</string>
+    <string name="read_only_too_large">ไฟล์นี้มีขนาดใหญ่กว่า 2 MB จึงอ่านได้อย่างเดียวในแอปนี้</string>
+    <string name="damaged_explanation">ข้อความของโน้ตนี้เสียหายในโทรศัพท์เครื่องนี้ หากมีโน้ตนี้ในไดรฟ์ การซิงค์ครั้งถัดไปจะดาวน์โหลดมาใหม่ และลองดูเวอร์ชันก่อนหน้าด้วย</string>
+    <string name="note_missing">ไม่มีโน้ตนี้แล้ว ลองดูในถังขยะ</string>
+    <string name="redo">ทำซ้ำ</string>
+    <string name="find_in_note">ค้นหาในโน้ต</string>
+    <string name="find_position">%1$d จาก %2$d</string>
+    <string name="find_previous">รายการก่อนหน้าที่ตรงกัน</string>
+    <string name="find_next">รายการถัดไปที่ตรงกัน</string>
+    <string name="line_numbers">หมายเลขบรรทัด</string>
+    <string name="current_line">ไฮไลต์บรรทัดปัจจุบัน</string>
+    <string name="highlight">ไฮไลต์ Markdown</string>
+    <string name="auto_indent">เยื้องบรรทัดใหม่เท่ากับบรรทัดก่อนหน้า</string>
+    <string name="auto_capitals">ขึ้นต้นประโยคด้วยตัวพิมพ์ใหญ่</string>
+    <string name="suggestions">แนะนำและแก้ไขคำ</string>
+    <string name="line_spacing">ระยะห่างระหว่างบรรทัด</string>
+    <string name="line_spacing_tight">แคบ</string>
+    <string name="line_spacing_normal">ปกติ</string>
+    <string name="line_spacing_wide">กว้าง</string>
+
+    <!-- Sync -->
+    <string name="sync_now">ซิงค์เลย</string>
+    <string name="never_synced">ยังไม่เคยซิงค์</string>
+    <string name="last_success">ซิงค์สำเร็จล่าสุด: %1$s</string>
+    <string name="needs_attention">ต้องดำเนินการ</string>
+    <string name="activity">กิจกรรม</string>
+    <string name="no_activity">ยังไม่มีกิจกรรม</string>
+    <string name="result_finished">เสร็จสิ้นโดยไม่มีปัญหา</string>
+    <string name="result_no_folder">ยังไม่ได้เชื่อมต่อโฟลเดอร์ใน Google ไดรฟ์ โน้ตมีอยู่ในโทรศัพท์เครื่องนี้เท่านั้น</string>
+    <string name="result_already_running">การซิงค์อีกรายการยังทำงานอยู่ในขณะนั้น</string>
+    <string name="result_cancelled">การซิงค์ถูกขัดจังหวะ การซิงค์ครั้งถัดไปจะทำงานต่อ</string>
+    <string name="result_folder_unavailable">โฟลเดอร์ในไดรฟ์ไม่พร้อมใช้งานหรืออยู่ในถังขยะของไดรฟ์ ไม่มีโน้ตใดเปลี่ยนแปลงเพราะเหตุนี้</string>
+    <string name="result_sign_in_needed">Google ขอให้คุณลงชื่อเข้าใช้อีกครั้ง การเปลี่ยนแปลงจะอยู่ในโทรศัพท์จนกว่าคุณจะลงชื่อเข้าใช้</string>
+    <string name="result_drive_error">เข้าถึง Google ไดรฟ์ไม่ได้ หรือ Google ไดรฟ์ปฏิเสธคำขอ การเปลี่ยนแปลงจะอยู่ในโทรศัพท์และจะส่งในภายหลัง</string>
+    <string name="database_unreadable">อ่านโน้ตในโทรศัพท์เครื่องนี้ไม่ได้ แอปไม่ได้เปลี่ยนแปลงหรือลบสิ่งใด ปิดแอปแล้วเปิดใหม่ หากคุณติดตั้งแอปเวอร์ชันเก่ากว่าเดิม ให้ติดตั้งเวอร์ชันใหม่กว่าอีกครั้ง</string>
+    <string name="result_storage_error">โทรศัพท์จัดเก็บโน้ตไม่ได้ ตรวจสอบพื้นที่ว่าง</string>
+    <string name="not_in_drive_explanation">ไฟล์ถูกลบอย่างถาวร หรือแอปไม่มีสิทธิ์เข้าถึงไฟล์แล้ว โน้ตยังอยู่ในโทรศัพท์เครื่องนี้</string>
+    <string name="delete_from_phone">ลบออกจากโทรศัพท์</string>
+    <string name="upload_again">อัปโหลดไปยังไดรฟ์อีกครั้ง</string>
+    <string name="removals_explanation">โน้ตเหล่านี้ยังอยู่ในโทรศัพท์เครื่องนี้ มีคนตั้งใจนำออกใช่ไหม</string>
+    <string name="remove_from_phone">ใช่ ย้ายไปที่ถังขยะ</string>
+    <string name="keep_and_upload">ไม่ใช่ อัปโหลดอีกครั้ง</string>
+    <string name="event_uploaded">อัปโหลดแล้ว</string>
+    <string name="event_downloaded">ดาวน์โหลดแล้ว</string>
+    <string name="event_created">สร้างในไดรฟ์แล้ว</string>
+    <string name="event_trashed">ย้ายไปที่ถังขยะในไดรฟ์แล้ว</string>
+    <string name="event_removed">ย้ายไปที่ถังขยะในโทรศัพท์เครื่องนี้แล้ว</string>
+    <string name="event_deletion_cancelled">ยกเลิกการลบเพราะโน้ตมีการเปลี่ยนแปลงในไดรฟ์</string>
+    <string name="event_conflict">เกิดข้อขัดแย้ง เก็บไว้ทั้ง 2 เวอร์ชัน</string>
+    <string name="event_recovered">กู้คืนข้อความที่ถูกเขียนทับแล้ว</string>
+    <string name="event_renamed">เปลี่ยนชื่อในไดรฟ์แล้ว</string>
+    <string name="event_name_replaced">มีการเปลี่ยนชื่อทั้ง 2 ฝั่ง ใช้ชื่อจากไดรฟ์</string>
+    <string name="event_previous_name">ชื่อในโทรศัพท์: %1$s</string>
+    <string name="event_not_in_drive">ไม่พบในไดรฟ์</string>
+    <string name="event_history_unavailable">ตรวจสอบไม่ได้ว่ามีการแก้ไขใดถูกเขียนทับหรือไม่</string>
+    <string name="event_failed">ไม่ได้ซิงค์</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">โน้ตจะอยู่ในถังขยะนี้เป็นเวลา 30 วัน</string>
+    <string name="trash_empty">ถังขยะว่างเปล่า โน้ตที่ลบจะอยู่ที่นี่เป็นเวลา 30 วัน</string>
+    <string name="versions_hint">ข้อความที่ถูกแทนที่จากการซิงค์และการเปลี่ยนแปลงที่คุณไม่ได้บันทึกจะอยู่ที่นี่เป็นเวลา 30 วัน การกู้คืนจะสร้างโน้ตใหม่</string>
+    <string name="versions_empty">ไม่มีเวอร์ชันก่อนหน้า ข้อความที่ถูกแทนที่จากการซิงค์และการเปลี่ยนแปลงที่คุณไม่ได้บันทึกจะอยู่ที่นี่เป็นเวลา 30 วัน</string>
+    <string name="reason_deleted_on_phone">ลบในโทรศัพท์เครื่องนี้</string>
+    <string name="reason_removed_in_drive">ลบหรือย้ายในไดรฟ์</string>
+    <string name="reason_folder_changed">เปลี่ยนโฟลเดอร์ในไดรฟ์หรือบัญชี</string>
+    <string name="reason_previous_version">ถูกแทนที่ด้วยเวอร์ชันจากไดรฟ์</string>
+    <string name="reason_overwritten">ถูกเขียนทับในไดรฟ์จากการอัปโหลด</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">ดูข้อความ</string>
+    <string name="saved_damaged">ข้อความนี้เสียหายในโทรศัพท์และแสดงไม่ได้</string>
+    <string name="saved_missing">รายการนี้ไม่ได้อยู่ในถังขยะแล้ว</string>
+
+    <!-- Settings -->
+    <string name="settings">การตั้งค่า</string>
+    <string name="google_drive">Google ไดรฟ์</string>
+    <string name="connect_explanation">หากไม่เชื่อมต่อ โน้ตจะอยู่ในโทรศัพท์เครื่องนี้เท่านั้น</string>
+    <string name="account">บัญชี</string>
+    <string name="folder">โฟลเดอร์</string>
+    <string name="no_folder">ยังไม่ได้เลือก</string>
+    <string name="sign_out_explanation">แอปจะแสดงให้ดูก่อนว่าโน้ตจะเป็นอย่างไร</string>
+    <string name="theme">ธีม</string>
+    <string name="theme_system">ตามระบบ</string>
+    <string name="theme_light">สว่าง</string>
+    <string name="theme_dark">มืด</string>
+    <string name="typeface_monospace">แบบความกว้างคงที่ของระบบ</string>
+    <string name="typeface_sans">แบบไม่มีเชิง</string>
+    <string name="wrap_lines">ตัดบรรทัดที่ยาวขึ้นบรรทัดใหม่</string>
+    <string name="font_size">ขนาดแบบอักษร</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] รดน้ำต้นไม้</string>
+    <string name="lists">รายการ</string>
+    <string name="density_comfortable">โปร่งสบาย</string>
+    <string name="density_compact">กะทัดรัด แสดงโน้ตบนหน้าจอได้มากขึ้น</string>
+    <string name="show_previews">แสดงช่วงต้นของข้อความ</string>
+    <string name="about">เกี่ยวกับ</string>
+    <string name="licenses">ใบอนุญาต</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">แอปจะเก็บโน้ตของคุณเป็นไฟล์ .md และ .txt ธรรมดาในโฟลเดอร์ Google ไดรฟ์ที่คุณเลือก</string>
+    <string name="sign_in_privacy">Google จะขอสิทธิ์เข้าถึง Google ไดรฟ์ โน้ตจะรับส่งระหว่างโทรศัพท์เครื่องนี้กับ Google ไดรฟ์เท่านั้น</string>
+    <string name="sign_in_google">ลงชื่อเข้าใช้ด้วย Google</string>
+    <string name="sign_in_refused">ไม่ได้รับสิทธิ์เข้าถึง หากไม่มีสิทธิ์นี้ การซิงค์จะทำงานไม่ได้</string>
+    <string name="drive_unreachable">เข้าถึง Google ไดรฟ์ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="my_drive">ไดรฟ์ของฉัน</string>
+    <string name="folder_explanation">เปิดโฟลเดอร์ที่มีโน้ตของคุณ ระบบจะซิงค์ไฟล์ .md และ .txt ในโฟลเดอร์นี้ แต่ไม่ซิงค์โฟลเดอร์ย่อย</string>
+    <string name="no_subfolders">ไม่มีโฟลเดอร์ย่อยที่นี่</string>
+    <string name="use_this_folder">ใช้โฟลเดอร์นี้</string>
+    <string name="connect_folder">เชื่อมต่อโฟลเดอร์</string>
+    <string name="change_folder">เปลี่ยนโฟลเดอร์</string>
+    <string name="new_folder">โฟลเดอร์ใหม่: %1$s</string>
+    <string name="old_folder">โฟลเดอร์ปัจจุบัน: %1$s</string>
+    <string name="checking_notes">กำลังตรวจสอบว่าโน้ตใดเก็บไว้ในไดรฟ์อย่างปลอดภัยแล้ว…</string>
+    <string name="changing_folder">กำลังตรวจสอบการอัปโหลดที่ยังไม่เสร็จและเปลี่ยนการเชื่อมต่อ…</string>
+    <string name="no_notes_affected">ไม่มีโน้ตในโทรศัพท์เครื่องนี้ จึงไม่มีอะไรเปลี่ยนแปลงที่นี่</string>
+    <string name="confirmed_explanation">โน้ตเหล่านี้จะย้ายจากโทรศัพท์เครื่องนี้ไปยังถังขยะของแอปและอยู่ในนั้นเป็นเวลา 30 วัน ไฟล์ในไดรฟ์จะไม่เปลี่ยนแปลง</string>
+    <string name="others_explanation">ข้อความของโน้ตเหล่านี้ไม่มีในไดรฟ์ หรือตรวจสอบไม่ได้ว่ามีหรือไม่ โทรศัพท์เครื่องนี้อาจมีสำเนาเพียงฉบับเดียว</string>
+    <string name="others_keep">เก็บไว้และอัปโหลดไปยังโฟลเดอร์ใหม่</string>
+    <string name="others_keep_sign_out">เก็บไว้ในโทรศัพท์เครื่องนี้</string>
+    <string name="others_trash">ย้ายไปที่ถังขยะของแอปเป็นเวลา 30 วัน</string>
+    <string name="change_unsaved">บันทึกข้อความของโน้ตที่เปิดอยู่ไม่ได้ กลับไปที่โน้ตนั้นก่อน</string>
+    <string name="change_unreachable">เข้าถึง Google ไดรฟ์เพื่อตรวจสอบการอัปโหลดที่ยังไม่เสร็จไม่ได้ ไม่มีการเปลี่ยนแปลงใดๆ ลองอีกครั้งเมื่อเชื่อมต่ออินเทอร์เน็ตแล้ว</string>
+    <string name="change_sign_in_title">ลงชื่อเข้าใช้บัญชีเดิมก่อน</string>
+    <string name="change_sign_in">การอัปโหลดรายการหนึ่งถูกขัดจังหวะ แอปต้องตรวจสอบในไดรฟ์ว่าการอัปโหลดนั้นเขียนทับการแก้ไขจากอุปกรณ์อื่นหรือไม่ ตอนนี้ยังไม่มีการเปลี่ยนแปลงใดๆ</string>
+    <string name="skip_check_explanation">หากคุณลงชื่อเข้าใช้บัญชีนั้นไม่ได้แล้ว คุณดำเนินการต่อโดยไม่ตรวจสอบได้ โน้ตในโทรศัพท์เครื่องนี้จะไม่ได้รับผลกระทบ แต่หากการแก้ไขจากอุปกรณ์อื่นถูกเขียนทับไปแล้ว แอปจะกู้คืนการแก้ไขนั้นไม่ได้</string>
+    <string name="skip_check">ดำเนินการต่อโดยไม่ตรวจสอบ</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="other">การซิงค์ โน้ต %1$d รายการต้องดำเนินการ</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="other">โน้ต %1$d รายการหายไปจากโฟลเดอร์ในไดรฟ์ มีคนตั้งใจนำออกใช่ไหม</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="other">โน้ต %1$d รายการหายไปจากโฟลเดอร์ในไดรฟ์</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="other">ซิงค์โน้ต %1$d รายการไม่ได้ การซิงค์ครั้งถัดไปจะลองอีกครั้ง</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="other">เหลืออีก %1$d วัน</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="other">ระบบจะอัปโหลดโน้ต %1$d รายการจากโทรศัพท์เครื่องนี้ไปยังโฟลเดอร์นี้ และจะดาวน์โหลดโน้ตจากโฟลเดอร์มายังโทรศัพท์ โดยไม่มีการลบใดๆ</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="other">โน้ต %1$d รายการเก็บไว้ในไดรฟ์อย่างปลอดภัยแล้ว</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="other">โน้ต %1$d รายการอาจมีเฉพาะในโทรศัพท์เครื่องนี้</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">ปักหมุดไว้ด้านบน</string>
+    <string name="unpin">เลิกปักหมุด</string>
+    <string name="pinned">ปักหมุดแล้ว</string>
+    <string name="share">แชร์</string>
+    <string name="share_empty">ไม่มีข้อความที่จะแชร์</string>
+    <string name="share_too_long">โน้ตนี้ยาวเกินกว่าที่ Android จะส่งต่อไปยังแอปอื่นได้</string>
+    <string name="received_empty">ไม่ได้บันทึกสิ่งใด เพราะไม่มีข้อความอยู่ในสิ่งที่แชร์มา</string>
+    <string name="received_not_saved">บันทึกข้อความที่แชร์มาไม่ได้ อาจไม่มีพื้นที่ว่างเหลือ อย่าปิดแอป แอปจะพยายามบันทึกต่อไป</string>
+    <string name="behaviour">แอป</string>
+    <string name="app_lock">ล็อกแอป</string>
+    <string name="app_lock_explanation">ขอให้ยืนยันด้วยลายนิ้วมือ ใบหน้า หรือ PIN ของโทรศัพท์เมื่อคุณเปิดแอป การล็อกนี้จะซ่อนโน้ตจากคนที่ถือโทรศัพท์ของคุณซึ่งปลดล็อกอยู่ แต่ไม่ได้เข้ารหัสโน้ต</string>
+    <string name="open_last">เปิดโน้ตล่าสุด</string>
+    <string name="open_last_explanation">เริ่มด้วยโน้ตที่เปิดอยู่ตอนที่คุณออกจากแอป</string>
+    <string name="language">ภาษา</string>
+    <string name="language_explanation">เปิดการตั้งค่าโทรศัพท์สำหรับแอปนี้</string>
+    <string name="version">เวอร์ชัน %1$s</string>
+    <string name="source_code">ซอร์สโค้ด</string>
+    <string name="locked">โน้ตของคุณล็อกอยู่</string>
+    <string name="unlock">ปลดล็อก</string>
+    <string name="unlock_title">ปลดล็อกโน้ตของคุณ</string>
+    <string name="lock_on_title">เปิดการล็อกแอป</string>
+    <string name="lock_off_title">ปิดการล็อกแอป</string>
+    <string name="message_no_screen_lock">ตั้ง PIN รูปแบบ หรือรหัสผ่านในการตั้งค่าของโทรศัพท์ก่อน เพราะการล็อกแอปจะใช้สิ่งนี้</string>
+    <string name="message_lock_off">ตอนนี้การล็อกแอปปิดอยู่ เพราะโทรศัพท์ไม่มีการล็อกหน้าจอแล้ว</string>
+    <string name="symbol_row">แถวสัญลักษณ์เหนือแป้นพิมพ์</string>
+    <string name="symbol_task">ช่องทำเครื่องหมาย</string>
+    <string name="symbol_list">รายการหัวข้อย่อย</string>
+    <string name="symbol_heading">หัวเรื่อง</string>
+    <string name="symbol_outdent">ลดการเยื้อง</string>
+    <string name="symbol_indent">เพิ่มการเยื้อง</string>
+    <string name="symbol_bold">ตัวหนา</string>
+    <string name="symbol_italic">ตัวเอียง</string>
+    <string name="symbol_code">โค้ด</string>
+    <string name="symbol_quote">ข้อความอ้างอิง</string>
+    <string name="symbol_link">ลิงก์</string>
+    <string name="symbol_strike">ขีดทับ</string>
+    <string name="full_screen">เต็มหน้าจอ</string>
+    <string name="leave_full_screen">ออกจากโหมดเต็มหน้าจอ</string>
+    <string name="copy_as_utf8">ทำสำเนาที่แก้ไขได้</string>
+    <string name="widget_description">เริ่มโน้ตใหม่</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">เปรียบเทียบ</string>
+    <string name="compare_with_other">เปรียบเทียบกับอีกเวอร์ชัน</string>
+    <string name="compare_from_drive">จากไดรฟ์</string>
+    <string name="compare_from_phone">จากโทรศัพท์เครื่องนี้</string>
+    <string name="compare_from_device">จาก “%1$s”</string>
+    <string name="compare_original">โน้ตต้นฉบับ</string>
+    <string name="compare_copy">สำเนาจากข้อขัดแย้ง</string>
+    <string name="compare_previous">เวอร์ชันก่อนหน้า</string>
+    <string name="compare_current">ข้อความปัจจุบัน</string>
+    <string name="compare_choose">“%1$s” มีเวอร์ชันอื่นหลายเวอร์ชัน คุณต้องการเปรียบเทียบกับเวอร์ชันใด</string>
+    <string name="compare_nothing">ไม่มีเวอร์ชันอื่นของโน้ตนี้แล้ว อาจมีการเปลี่ยนชื่อ ย้าย หรือลบไปแล้ว</string>
+    <string name="compare_gone">ไม่มี “%1$s” แล้ว ลองดูในถังขยะ</string>
+    <string name="compare_damaged">ข้อความของ “%1$s” เสียหายในโทรศัพท์เครื่องนี้ จึงเปรียบเทียบไม่ได้</string>
+    <string name="compare_open">เปิด “%1$s”</string>
+    <string name="compare_same">ข้อความเหมือนกัน</string>
+    <string name="compare_same_line_breaks">ข้อความเหมือนกัน ไฟล์ต่างกันเฉพาะวิธีเก็บการขึ้นบรรทัดใหม่ ซึ่งเป็นแบบ Windows หรือแบบระบบอื่น</string>
+    <string name="compare_same_mark">ข้อความเหมือนกัน ไฟล์ต่างกันเฉพาะวิธีเก็บการขึ้นบรรทัดใหม่ หรือเครื่องหมายที่มองไม่เห็นซึ่งอยู่ตอนต้นไฟล์</string>
+    <string name="compare_same_unreadable">ส่วนที่แสดงได้เหมือนกัน แต่ไฟล์ไม่เหมือนกัน มีอย่างน้อย 1 ไฟล์ที่ไม่ใช่ UTF-8</string>
+    <string name="compare_rough">ข้อความทั้ง 2 ฉบับต่างกันมาก บางบรรทัดที่มีอยู่ในทั้ง 2 ฉบับจึงอาจแสดงว่ามีการเปลี่ยนแปลง</string>
+    <string name="compare_not_utf8">ไม่ใช่ UTF-8 อักขระบางตัวอาจไม่ถูกต้อง</string>
+    <string name="compare_unsaved">ยังไม่ได้บันทึก จนกว่าจะบันทึก ต้องเก็บไว้ทั้ง 2 เวอร์ชัน</string>
+    <string name="compare_with_current">เปรียบเทียบกับข้อความปัจจุบัน</string>
+    <string name="compare_removed_lines">บรรทัดที่แสดงว่านำออก อยู่ในเวอร์ชันนี้:</string>
+    <string name="compare_added_lines">บรรทัดที่แสดงว่าเพิ่ม อยู่ในเวอร์ชันนี้:</string>
+    <string name="compare_removed_line">นำออก: %1$s</string>
+    <string name="compare_added_line">เพิ่ม: %1$s</string>
+    <string name="compare_empty_line">บรรทัดว่าง</string>
+    <string name="compare_unfold">แสดงบรรทัดเหล่านี้</string>
+    <string name="compare_keep">เก็บเวอร์ชันนี้ไว้</string>
+    <string name="compare_keep_title">เก็บไว้เพียงเวอร์ชันเดียวไหม</string>
+    <string name="compare_keep_text">“%1$s” จะย้ายไปที่ถังขยะ ซึ่งคุณกู้คืนได้ภายใน 30 วัน\n\n“%2$s” จะยังคงเหมือนเดิม</string>
+    <string name="compare_move_to_trash">ย้ายไปที่ถังขยะ</string>
+    <string name="compare_changed">โน้ตหนึ่งใน 2 รายการนี้เพิ่งมีการเปลี่ยนแปลง จึงไม่มีการย้ายใดๆ โปรดดูผลการเปรียบเทียบอีกครั้ง</string>
+    <plurals name="compare_only_here">
+        <item quantity="other">%1$d บรรทัดมีเฉพาะในเวอร์ชันนี้</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="other">%1$d บรรทัดไม่เปลี่ยนแปลง</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">อ่าน</string>
+    <string name="edit_note">แก้ไข</string>
+    <string name="typeface_serif">แบบมีเชิง</string>
+    <string name="font">แบบอักษร</string>
+    <string name="list_font">แบบอักษรของรายการโน้ต</string>
+    <string name="show_sizes">แสดงขนาดไฟล์</string>
+    <string name="open_links">ลิงก์: ขีดเส้นใต้และแตะเพื่อเปิด</string>
+    <string name="licenses_explanation">แบบอักษรและไลบรารีสำหรับข้อความที่จัดรูปแบบ</string>
+    <string name="save">บันทึก</string>
+    <string name="do_not_save">ไม่บันทึก</string>
+    <string name="save_question">บันทึกการเปลี่ยนแปลงไหม</string>
+    <string name="save_question_text">หากไม่บันทึก โน้ตจะกลับไปเป็นข้อความก่อนหน้านี้ สิ่งที่คุณพิมพ์จะอยู่ใน “เวอร์ชันก่อนหน้า” เป็นเวลา 30 วัน</string>
+    <string name="save_question_new">หากไม่บันทึก โน้ตใหม่จะย้ายไปที่ถังขยะและอยู่ในนั้นเป็นเวลา 30 วัน</string>
+    <string name="message_discarded">ไม่ได้บันทึกการเปลี่ยนแปลง</string>
+    <string name="reason_discarded">ไม่ได้บันทึกเมื่อปิดโน้ต</string>
+    <string name="confirm_changes">ถามก่อนปิดโน้ตที่มีการเปลี่ยนแปลง</string>
+    <string name="confirm_changes_explanation">ไม่ถามหากคุณแตะ “บันทึก” แล้ว นอกจากนี้ แอปจะบันทึกข้อความโดยอัตโนมัติขณะที่คุณพิมพ์ จึงไม่มีอะไรสูญหายหากแอปหยุดทำงาน</string>
+    <string name="separators">เส้นคั่นระหว่างโน้ต</string>
+    <string name="sign_in_other_account">นี่ไม่ใช่บัญชีที่เป็นเจ้าของโฟลเดอร์โน้ตของคุณ เลือกบัญชีที่เป็นเจ้าของ หรือออกจากระบบในการตั้งค่าก่อน</string>
+    <string name="sign_in_not_available">Google ไม่อนุญาตให้ลงชื่อเข้าใช้ในโทรศัพท์เครื่องนี้หรือสำหรับแอปเวอร์ชันนี้ การลงชื่อเข้าใช้ต้องใช้บริการ Google Play โน้ตของคุณจะยังอยู่ในโทรศัพท์</string>
+    <string name="message_setting_failed">จัดเก็บการตั้งค่าไม่ได้ พื้นที่เก็บข้อมูลของโทรศัพท์เต็มหรือไม่</string>
+</resources>

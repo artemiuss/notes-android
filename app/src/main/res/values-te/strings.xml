@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">నోట్స్</string>
+    <string name="back">వెనుకకు</string>
+    <string name="cancel">రద్దు చేయండి</string>
+    <string name="clear">క్లియర్ చేయండి</string>
+    <string name="connect">Google Driveను కనెక్ట్ చేయండి</string>
+    <string name="connect_short">కనెక్ట్ చేయండి</string>
+    <string name="choose_folder">ఫోల్డర్‌ను ఎంచుకోండి</string>
+    <string name="decide">నిర్ణయించండి</string>
+    <string name="delete">తొలగించండి</string>
+    <string name="got_it">సరే</string>
+    <string name="more_options">మరిన్ని ఆప్షన్‌లు</string>
+    <string name="name">పేరు</string>
+    <string name="open">తెరవండి</string>
+    <string name="previous_versions">మునుపటి వెర్షన్‌లు</string>
+    <string name="rename">పేరు మార్చండి</string>
+    <string name="restore">రీస్టోర్ చేయండి</string>
+    <string name="sort_selected">ఎంచుకోబడింది</string>
+    <string name="sign_in">సైన్ ఇన్ చేయండి</string>
+    <string name="sign_out">సైన్ అవుట్ చేయండి</string>
+    <string name="sync">సింక్</string>
+    <string name="syncing">సింక్ అవుతోంది…</string>
+    <string name="trash">ట్రాష్</string>
+    <string name="try_again">మళ్లీ ట్రై చేయండి</string>
+    <string name="undo">చర్యను రద్దు చేయండి</string>
+    <string name="yesterday">నిన్న</string>
+    <string name="last_sync">చివరి సింక్: %1$s</string>
+    <string name="note_text">నోట్ టెక్స్ట్</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">ట్రాష్‌కు తరలించబడింది</string>
+    <string name="message_connect_first">నోట్స్‌ను సింక్ చేయడానికి Google Driveను కనెక్ట్ చేయండి</string>
+    <string name="message_failed">ఆ పని జరగలేదు. ఏదీ మార్చబడలేదు.</string>
+    <string name="message_folder">“%1$s” ఫోల్డర్‌కు కనెక్ట్ చేయబడింది</string>
+    <string name="message_restored">“%1$s” పేరుతో రీస్టోర్ చేయబడింది</string>
+    <string name="message_signed_out">సైన్ అవుట్ చేశారు</string>
+    <string name="message_settings_lost">సెట్టింగ్‌లు పాడైపోయాయి, కాబట్టి అవి డిఫాల్ట్ సెట్టింగ్‌లకు మార్చబడ్డాయి. పిన్ చేసిన నోట్స్ ఇప్పుడు పిన్ చేసి లేవు, కానీ నోట్స్‌కు ఏమీ కాలేదు.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">వైరుధ్యం: Drive వెర్షన్</string>
+    <string name="state_conflict_phone">వైరుధ్యం: ఫోన్ వెర్షన్</string>
+    <string name="state_damaged">ఈ ఫోన్‌లో పాడైంది</string>
+    <string name="state_not_in_drive">Driveలో లేదు</string>
+    <string name="state_only_on_phone">ఈ ఫోన్‌లో మాత్రమే ఉంది</string>
+    <string name="state_recovered">తిరిగి పొందిన టెక్స్ట్</string>
+    <string name="state_removal_approved">తర్వాతి సింక్‌లో తీసివేయబడుతుంది</string>
+    <string name="state_removal_asked">Drive నుండి తీసివేశారా?</string>
+    <string name="state_synced">సింక్ చేయబడింది</string>
+    <string name="state_waiting">అప్‌లోడ్ కోసం వేచి ఉంది</string>
+
+    <!-- Note list -->
+    <string name="notes">నోట్స్</string>
+    <string name="new_note">కొత్త నోట్</string>
+    <string name="new_note_name">కొత్త నోట్.md</string>
+    <string name="no_notes">ఇంకా నోట్స్ లేవు. మొదటి నోట్ రాయడానికి +ను ట్యాప్ చేయండి.</string>
+    <string name="date">తేదీ</string>
+    <string name="sorted">క్రమం: %1$s</string>
+    <string name="sort_newest">కొత్తవి ముందు</string>
+    <string name="sort_oldest">పాతవి ముందు</string>
+    <string name="sort_a_z">పేరు, A నుండి Z</string>
+    <string name="sort_z_a">పేరు, Z నుండి A</string>
+    <string name="search">సెర్చ్ చేయండి</string>
+    <string name="search_hint">పేర్లు, టెక్స్ట్‌లలో సెర్చ్ చేయండి</string>
+    <string name="close_search">సెర్చ్‌ను మూసివేయండి</string>
+    <string name="nothing_found">“%1$s” కోసం ఏమీ కనుగొనబడలేదు</string>
+    <string name="banner_unsaved">“%1$s” టెక్స్ట్‌ను సేవ్ చేయడం సాధ్యపడలేదు. యాప్‌ను మూసివేయకండి; అది ట్రై చేస్తూనే ఉంటుంది.</string>
+    <string name="banner_sign_in">సింక్ ఆగిపోయింది: మళ్లీ సైన్ ఇన్ చేయమని Google అడుగుతోంది. మీ నోట్స్ ఈ ఫోన్‌లో సురక్షితంగా ఉన్నాయి.</string>
+    <string name="banner_not_connected">మీ నోట్స్ ఈ ఫోన్‌లో మాత్రమే ఉన్నాయి. వాటిని సింక్ చేయడానికి Google Driveను కనెక్ట్ చేయండి.</string>
+    <string name="banner_no_folder">మీ నోట్స్ ఉన్న Google Drive ఫోల్డర్‌ను ఎంచుకోండి.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">సేవ్ కాలేదు</string>
+    <string name="editor_saving">సేవ్ అవుతోంది…</string>
+    <string name="editor_waiting">ఫోన్‌లో సేవ్ అయింది, అప్‌లోడ్ కోసం వేచి ఉంది</string>
+    <string name="save_failed">టెక్స్ట్‌ను ఫోన్‌లో సేవ్ చేయడం సాధ్యపడలేదు. ఖాళీ స్థలం లేకపోయి ఉండవచ్చు. టెక్స్ట్ ఇంకా ఇక్కడే ఉంది, యాప్ ట్రై చేస్తూనే ఉంటుంది. యాప్‌ను మూసివేయకండి.</string>
+    <string name="notice_conflict_copy">మీరు టైప్ చేస్తున్నప్పుడు ఈ నోట్ Driveలో మారింది. మీ టెక్స్ట్ ఇప్పుడు ఈ ప్రత్యేక కాపీలో ఉంది. అసలు నోట్‌లో Driveలోని వెర్షన్ ఉంది.</string>
+    <string name="notice_new_note">మీరు టైప్ చేస్తున్నప్పుడు అసలు నోట్ తీసివేయబడింది. మీ టెక్స్ట్ “%1$s” అనే కొత్త నోట్‌గా సేవ్ చేయబడింది.</string>
+    <string name="notice_removed">ఈ నోట్ తీసివేయబడింది, ఇది ట్రాష్‌లో ఉంది. మీరు టెక్స్ట్‌ను మారిస్తే, అది కొత్త నోట్‌గా మారుతుంది.</string>
+    <string name="mark_conflict_phone">ఈ నోట్ ఈ ఫోన్‌లోనూ, Driveలోనూ మార్చబడింది. ఈ కాపీలో ఈ ఫోన్‌లోని వెర్షన్ ఉంది; అసలు నోట్‌లో Driveలోని వెర్షన్ ఉంది. రెండూ అలాగే ఉన్నాయి.</string>
+    <string name="mark_conflict_drive">ఈ నోట్ ఈ ఫోన్‌లోనూ, Driveలోనూ మార్చబడింది. ఇది Driveలోని వెర్షన్; ఈ ఫోన్‌లోని వెర్షన్ వేరే కాపీలో ఉంది. రెండూ అలాగే ఉన్నాయి.</string>
+    <string name="mark_recovered">ఈ టెక్స్ట్ మరొక పరికరంలో రాయబడింది, ఒక అప్‌లోడ్ వల్ల ఓవర్‌రైట్ అయింది. యాప్ దీన్ని ప్రత్యేక నోట్‌గా సేవ్ చేసింది.</string>
+    <string name="mark_recovered_several">ఒక అప్‌లోడ్ వల్ల మరొక పరికరంలోని టెక్స్ట్‌లు ఓవర్‌రైట్ అయి ఉండవచ్చు. అవి 30 రోజుల పాటు ఈ నోట్ మునుపటి వెర్షన్‌లలో ఉంటాయి.</string>
+    <string name="mark_removal_asked">Drive ఫోల్డర్ నుండి ఒకేసారి చాలా నోట్స్ కనిపించకుండా పోయాయి, వాటిలో ఇది ఒకటి.</string>
+    <string name="read_only_not_utf8">ఈ ఫైల్ UTF-8 కాదు, కాబట్టి దీన్ని ఇక్కడ చదవడం మాత్రమే వీలవుతుంది. కొన్ని అక్షరాలు తప్పుగా ఉండవచ్చు. UTF-8లోని కాపీని ఎడిట్ చేయవచ్చు, ఈ ఫైల్ మాత్రం మారదు.</string>
+    <string name="read_only_too_large">ఈ ఫైల్ 2 MB కంటే పెద్దది, కాబట్టి దీన్ని ఇక్కడ చదవడం మాత్రమే వీలవుతుంది.</string>
+    <string name="damaged_explanation">ఈ నోట్ టెక్స్ట్ ఈ ఫోన్‌లో పాడైంది. నోట్ Driveలో ఉంటే, తర్వాతి సింక్‌లో అది మళ్లీ డౌన్‌లోడ్ అవుతుంది. మునుపటి వెర్షన్‌లను కూడా చూడండి.</string>
+    <string name="note_missing">ఈ నోట్ ఇప్పుడు లేదు. ట్రాష్‌లో చూడండి.</string>
+    <string name="redo">మళ్లీ చేయండి</string>
+    <string name="find_in_note">నోట్‌లో వెతకండి</string>
+    <string name="find_position">%2$dలో %1$d</string>
+    <string name="find_previous">మునుపటి మ్యాచ్</string>
+    <string name="find_next">తర్వాతి మ్యాచ్</string>
+    <string name="line_numbers">లైన్ నంబర్‌లు</string>
+    <string name="current_line">ప్రస్తుత లైన్‌ను హైలైట్ చేయండి</string>
+    <string name="highlight">Markdownను హైలైట్ చేయండి</string>
+    <string name="auto_indent">కొత్త లైన్‌కు ముందు లైన్ ఇండెంట్‌నే ఇవ్వండి</string>
+    <string name="auto_capitals">వాక్యాలను పెద్ద అక్షరంతో ప్రారంభించండి</string>
+    <string name="suggestions">పదాలను సూచించి, సరిచేయండి</string>
+    <string name="line_spacing">లైన్‌ల మధ్య ఖాళీ</string>
+    <string name="line_spacing_tight">తక్కువ</string>
+    <string name="line_spacing_normal">సాధారణం</string>
+    <string name="line_spacing_wide">ఎక్కువ</string>
+
+    <!-- Sync -->
+    <string name="sync_now">ఇప్పుడే సింక్ చేయండి</string>
+    <string name="never_synced">ఇంకా సింక్ చేయలేదు</string>
+    <string name="last_success">చివరి విజయవంతమైన సింక్: %1$s</string>
+    <string name="needs_attention">మీరు చూడాల్సినవి</string>
+    <string name="activity">యాక్టివిటీ</string>
+    <string name="no_activity">ఇంకా ఏమీ జరగలేదు.</string>
+    <string name="result_finished">సమస్యలు లేకుండా పూర్తయింది</string>
+    <string name="result_no_folder">Google Drive ఫోల్డర్ ఏదీ కనెక్ట్ చేయబడలేదు. నోట్స్ ఈ ఫోన్‌లో మాత్రమే ఉన్నాయి.</string>
+    <string name="result_already_running">అప్పటికే మరొక సింక్ జరుగుతోంది.</string>
+    <string name="result_cancelled">సింక్‌కు అంతరాయం కలిగింది. తర్వాతి సింక్ దీన్ని కొనసాగిస్తుంది.</string>
+    <string name="result_folder_unavailable">ఫోల్డర్ Driveలో అందుబాటులో లేదు లేదా అక్కడి ట్రాష్‌లో ఉంది. దీని వల్ల ఏ నోట్ కూడా మార్చబడలేదు.</string>
+    <string name="result_sign_in_needed">మళ్లీ సైన్ ఇన్ చేయమని Google అడుగుతోంది. అప్పటి వరకు మార్పులు ఫోన్‌లోనే ఉంటాయి.</string>
+    <string name="result_drive_error">Google Driveను చేరుకోవడం సాధ్యపడలేదు లేదా అది రిక్వెస్ట్‌ను తిరస్కరించింది. మార్పులు ఫోన్‌లోనే ఉంటాయి, తర్వాత పంపబడతాయి.</string>
+    <string name="database_unreadable">ఈ ఫోన్‌లోని నోట్స్‌ను చదవడం సాధ్యపడడం లేదు. యాప్ దేనినీ మార్చలేదు, తొలగించలేదు. యాప్‌ను మూసివేసి, మళ్లీ తెరవండి. మీరు పాత వెర్షన్‌ను ఇన్‌స్టాల్ చేసి ఉంటే, కొత్త వెర్షన్‌ను మళ్లీ ఇన్‌స్టాల్ చేయండి.</string>
+    <string name="result_storage_error">ఫోన్‌లో నోట్స్‌ను స్టోర్ చేయడం సాధ్యపడలేదు. ఖాళీ స్థలాన్ని చెక్ చేయండి.</string>
+    <string name="not_in_drive_explanation">ఫైల్ శాశ్వతంగా తొలగించబడింది లేదా యాప్ దానికి యాక్సెస్‌ను కోల్పోయింది. నోట్ ఇంకా ఈ ఫోన్‌లో ఉంది.</string>
+    <string name="delete_from_phone">ఫోన్ నుండి తొలగించండి</string>
+    <string name="upload_again">Driveకు మళ్లీ అప్‌లోడ్ చేయండి</string>
+    <string name="removals_explanation">అవి ఇంకా ఈ ఫోన్‌లో ఉన్నాయి. వాటిని కావాలనే తీసివేశారా?</string>
+    <string name="remove_from_phone">అవును, ట్రాష్‌కు తరలించండి</string>
+    <string name="keep_and_upload">కాదు, మళ్లీ అప్‌లోడ్ చేయండి</string>
+    <string name="event_uploaded">అప్‌లోడ్ చేయబడింది</string>
+    <string name="event_downloaded">డౌన్‌లోడ్ చేయబడింది</string>
+    <string name="event_created">Driveలో క్రియేట్ చేయబడింది</string>
+    <string name="event_trashed">Driveలోని ట్రాష్‌కు తరలించబడింది</string>
+    <string name="event_removed">ఈ ఫోన్‌లోని ట్రాష్‌కు తరలించబడింది</string>
+    <string name="event_deletion_cancelled">తొలగింపు రద్దు చేయబడింది, నోట్ Driveలో మార్చబడింది</string>
+    <string name="event_conflict">వైరుధ్యం, రెండు వెర్షన్‌లూ అలాగే ఉన్నాయి</string>
+    <string name="event_recovered">ఓవర్‌రైట్ అయిన టెక్స్ట్ తిరిగి పొందబడింది</string>
+    <string name="event_renamed">Driveలో పేరు మార్చబడింది</string>
+    <string name="event_name_replaced">రెండు చోట్లా పేరు మార్చబడింది, Driveలోని పేరు ఉంచబడింది</string>
+    <string name="event_previous_name">ఫోన్‌లో పేరు: %1$s</string>
+    <string name="event_not_in_drive">Driveలో కనుగొనబడలేదు</string>
+    <string name="event_history_unavailable">ఏదైనా ఎడిట్ ఓవర్‌రైట్ అయిందో లేదో చెక్ చేయడం సాధ్యపడలేదు</string>
+    <string name="event_failed">సింక్ కాలేదు</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">నోట్స్ ఈ ట్రాష్‌లో 30 రోజుల పాటు ఉంటాయి.</string>
+    <string name="trash_empty">ట్రాష్ ఖాళీగా ఉంది. తొలగించిన నోట్స్ 30 రోజుల పాటు ఇక్కడ ఉంటాయి.</string>
+    <string name="versions_hint">సింక్ రీప్లేస్ చేసిన టెక్స్ట్‌లు, మీరు సేవ్ చేయని మార్పులు 30 రోజుల పాటు ఇక్కడ ఉంటాయి. రీస్టోర్ చేస్తే కొత్త నోట్ క్రియేట్ అవుతుంది.</string>
+    <string name="versions_empty">మునుపటి వెర్షన్‌లు లేవు. సింక్ రీప్లేస్ చేసే టెక్స్ట్‌లు, మీరు సేవ్ చేయని మార్పులు 30 రోజుల పాటు ఇక్కడ ఉంటాయి.</string>
+    <string name="reason_deleted_on_phone">ఈ ఫోన్‌లో తొలగించబడింది</string>
+    <string name="reason_removed_in_drive">Driveలో తొలగించబడింది లేదా తరలించబడింది</string>
+    <string name="reason_folder_changed">Drive ఫోల్డర్ లేదా ఖాతా మార్చబడింది</string>
+    <string name="reason_previous_version">దీని స్థానంలో Driveలోని వెర్షన్ వచ్చింది</string>
+    <string name="reason_overwritten">ఒక అప్‌లోడ్ వల్ల Driveలో ఓవర్‌రైట్ అయింది</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">టెక్స్ట్‌ను చూడండి</string>
+    <string name="saved_damaged">ఈ టెక్స్ట్ ఫోన్‌లో పాడైంది, దీన్ని చూపడం సాధ్యపడదు.</string>
+    <string name="saved_missing">ఈ ఎంట్రీ ఇప్పుడు ట్రాష్‌లో లేదు.</string>
+
+    <!-- Settings -->
+    <string name="settings">సెట్టింగ్‌లు</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">ఇది లేకుంటే, నోట్స్ ఈ ఫోన్‌లో మాత్రమే ఉంటాయి</string>
+    <string name="account">ఖాతా</string>
+    <string name="folder">ఫోల్డర్</string>
+    <string name="no_folder">ఇంకా ఎంచుకోలేదు</string>
+    <string name="sign_out_explanation">నోట్స్‌కు ఏం జరుగుతుందో యాప్ ముందుగా చూపుతుంది</string>
+    <string name="theme">థీమ్</string>
+    <string name="theme_system">సిస్టమ్ లాగానే</string>
+    <string name="theme_light">లేత రంగు</string>
+    <string name="theme_dark">ముదురు రంగు</string>
+    <string name="typeface_monospace">సిస్టమ్ మోనోస్పేస్</string>
+    <string name="typeface_sans">శాన్స్ సెరిఫ్</string>
+    <string name="wrap_lines">పొడవైన లైన్‌లను మడతపెట్టి చూపండి</string>
+    <string name="font_size">ఫాంట్ సైజ్</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] మొక్కలకు నీళ్లు పోయడం</string>
+    <string name="lists">లిస్ట్‌లు</string>
+    <string name="density_comfortable">విశాలం</string>
+    <string name="density_compact">కాంపాక్ట్, స్క్రీన్‌పై మరిన్ని నోట్స్</string>
+    <string name="show_previews">టెక్స్ట్ ప్రారంభాన్ని చూపండి</string>
+    <string name="about">పరిచయం</string>
+    <string name="licenses">లైసెన్స్‌లు</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">మీరు ఎంచుకున్న Google Drive ఫోల్డర్‌లో యాప్ మీ నోట్స్‌ను సాధారణ .md, .txt ఫైల్స్‌గా ఉంచుతుంది.</string>
+    <string name="sign_in_privacy">Google Driveకు యాక్సెస్ కోసం Google అడుగుతుంది. నోట్స్ ఈ ఫోన్‌కు, Google Driveకు మధ్య మాత్రమే పంపబడతాయి.</string>
+    <string name="sign_in_google">Googleతో సైన్ ఇన్ చేయండి</string>
+    <string name="sign_in_refused">యాక్సెస్ ఇవ్వబడలేదు. అది లేకుండా సింక్ పని చేయదు.</string>
+    <string name="drive_unreachable">Google Driveను చేరుకోవడం సాధ్యపడలేదు. కనెక్షన్‌ను చెక్ చేయండి.</string>
+    <string name="my_drive">నా డ్రైవ్</string>
+    <string name="folder_explanation">మీ నోట్స్ ఉన్న ఫోల్డర్‌ను తెరవండి. అందులోని .md, .txt ఫైల్స్ సింక్ చేయబడతాయి; సబ్‌ఫోల్డర్‌లు సింక్ చేయబడవు.</string>
+    <string name="no_subfolders">ఇక్కడ సబ్‌ఫోల్డర్‌లు లేవు</string>
+    <string name="use_this_folder">ఈ ఫోల్డర్‌ను ఉపయోగించండి</string>
+    <string name="connect_folder">ఫోల్డర్‌ను కనెక్ట్ చేయండి</string>
+    <string name="change_folder">ఫోల్డర్‌ను మార్చండి</string>
+    <string name="new_folder">కొత్త ఫోల్డర్: %1$s</string>
+    <string name="old_folder">ప్రస్తుత ఫోల్డర్: %1$s</string>
+    <string name="checking_notes">ఏ నోట్స్ Driveలో సురక్షితంగా ఉన్నాయో చెక్ చేస్తోంది…</string>
+    <string name="changing_folder">పూర్తికాని అప్‌లోడ్‌లను చెక్ చేసి, కనెక్షన్‌ను మారుస్తోంది…</string>
+    <string name="no_notes_affected">ఈ ఫోన్‌లో నోట్స్ లేవు, కాబట్టి ఇక్కడ ఏదీ మారదు.</string>
+    <string name="confirmed_explanation">ఇవి ఈ ఫోన్ నుండి యాప్ ట్రాష్‌కు తరలించబడతాయి, అక్కడ 30 రోజుల పాటు ఉంటాయి. Driveలోని ఫైల్స్ మారవు.</string>
+    <string name="others_explanation">వీటి టెక్స్ట్ Driveలో లేదు లేదా ఉందో లేదో చెక్ చేయడం సాధ్యపడలేదు. ఈ ఫోన్‌లో ఉన్నదే ఏకైక కాపీ కావచ్చు.</string>
+    <string name="others_keep">వీటిని ఉంచి, కొత్త ఫోల్డర్‌కు అప్‌లోడ్ చేయండి</string>
+    <string name="others_keep_sign_out">వీటిని ఈ ఫోన్‌లో ఉంచండి</string>
+    <string name="others_trash">వీటిని 30 రోజుల పాటు యాప్ ట్రాష్‌కు తరలించండి</string>
+    <string name="change_unsaved">తెరిచి ఉన్న ఒక నోట్ టెక్స్ట్‌ను సేవ్ చేయడం సాధ్యపడలేదు. ముందుగా ఆ నోట్‌కు తిరిగి వెళ్లండి.</string>
+    <string name="change_unreachable">పూర్తికాని ఒక అప్‌లోడ్‌ను చెక్ చేయడానికి Google Driveను చేరుకోవడం సాధ్యపడలేదు. ఏదీ మార్చబడలేదు. కనెక్షన్ ఉన్నప్పుడు మళ్లీ ట్రై చేయండి.</string>
+    <string name="change_sign_in_title">ముందుగా పాత ఖాతాకు సైన్ ఇన్ చేయండి</string>
+    <string name="change_sign_in">ఒక అప్‌లోడ్‌కు అంతరాయం కలిగింది. మరొక పరికరంలో చేసిన ఎడిట్‌ను అది ఓవర్‌రైట్ చేసిందో లేదో యాప్ Driveలో చెక్ చేయాలి. ఇప్పటి వరకు ఏదీ మార్చబడలేదు.</string>
+    <string name="skip_check_explanation">మీరు ఇకపై ఆ ఖాతాకు సైన్ ఇన్ చేయలేకపోతే, చెక్ చేయకుండానే కొనసాగవచ్చు. ఈ ఫోన్‌లోని మీ నోట్స్‌కు ఏమీ కాదు, కానీ మరొక పరికరంలో చేసిన ఎడిట్ ఓవర్‌రైట్ అయి ఉంటే, దాన్ని తిరిగి తీసుకురావడం యాప్‌కు సాధ్యం కాదు.</string>
+    <string name="skip_check">చెక్ చేయకుండా కొనసాగండి</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">సింక్, మీరు %1$d నోట్‌ను చూడాలి</item>
+        <item quantity="other">సింక్, మీరు %1$d నోట్స్‌ను చూడాలి</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive ఫోల్డర్ నుండి %1$d నోట్ కనిపించకుండా పోయింది. దాన్ని కావాలనే తీసివేశారా?</item>
+        <item quantity="other">Drive ఫోల్డర్ నుండి %1$d నోట్స్ కనిపించకుండా పోయాయి. వాటిని కావాలనే తీసివేశారా?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive ఫోల్డర్ నుండి %1$d నోట్ కనిపించకుండా పోయింది</item>
+        <item quantity="other">Drive ఫోల్డర్ నుండి %1$d నోట్స్ కనిపించకుండా పోయాయి</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d నోట్‌ను సింక్ చేయడం సాధ్యపడలేదు. తర్వాతి సింక్ మళ్లీ ట్రై చేస్తుంది.</item>
+        <item quantity="other">%1$d నోట్స్‌ను సింక్ చేయడం సాధ్యపడలేదు. తర్వాతి సింక్ మళ్లీ ట్రై చేస్తుంది.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d రోజు మిగిలి ఉంది</item>
+        <item quantity="other">%1$d రోజులు మిగిలి ఉన్నాయి</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">ఈ ఫోన్ నుండి %1$d నోట్ ఈ ఫోల్డర్‌కు అప్‌లోడ్ చేయబడుతుంది. ఫోల్డర్‌లోని నోట్స్ డౌన్‌లోడ్ చేయబడతాయి. ఏదీ తొలగించబడదు.</item>
+        <item quantity="other">ఈ ఫోన్ నుండి %1$d నోట్స్ ఈ ఫోల్డర్‌కు అప్‌లోడ్ చేయబడతాయి. ఫోల్డర్‌లోని నోట్స్ డౌన్‌లోడ్ చేయబడతాయి. ఏదీ తొలగించబడదు.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d నోట్ Driveలో సురక్షితంగా ఉంది</item>
+        <item quantity="other">%1$d నోట్స్ Driveలో సురక్షితంగా ఉన్నాయి</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d నోట్ ఈ ఫోన్‌లో మాత్రమే ఉండవచ్చు</item>
+        <item quantity="other">%1$d నోట్స్ ఈ ఫోన్‌లో మాత్రమే ఉండవచ్చు</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">పైన పిన్ చేయండి</string>
+    <string name="unpin">పిన్ తీసివేయండి</string>
+    <string name="pinned">పిన్ చేయబడింది</string>
+    <string name="share">షేర్ చేయండి</string>
+    <string name="share_empty">షేర్ చేయడానికి టెక్స్ట్ లేదు</string>
+    <string name="share_too_long">ఈ నోట్ చాలా పొడవుగా ఉంది, కాబట్టి దీన్ని మరొక యాప్‌కు పంపడం Androidకు సాధ్యం కాదు</string>
+    <string name="received_empty">ఏదీ సేవ్ కాలేదు: అందులో టెక్స్ట్ లేదు</string>
+    <string name="received_not_saved">షేర్ చేసిన టెక్స్ట్‌ను సేవ్ చేయడం సాధ్యపడలేదు. ఖాళీ స్థలం లేకపోయి ఉండవచ్చు. యాప్‌ను మూసివేయకండి; అది ట్రై చేస్తూనే ఉంటుంది.</string>
+    <string name="behaviour">యాప్</string>
+    <string name="app_lock">యాప్ లాక్</string>
+    <string name="app_lock_explanation">మీరు యాప్‌ను తెరిచినప్పుడు ఫోన్ వేలిముద్ర, ముఖం లేదా PIN అడుగుతుంది. అన్‌లాక్ చేసిన మీ ఫోన్ వేరొకరి చేతిలో ఉంటే, వారికి నోట్స్ కనిపించకుండా ఇది దాచిపెడుతుంది. ఇది నోట్స్‌ను ఎన్‌క్రిప్ట్ చేయదు.</string>
+    <string name="open_last">చివరి నోట్‌ను తెరవండి</string>
+    <string name="open_last_explanation">మీరు యాప్ నుండి బయటకు వెళ్లినప్పుడు తెరిచి ఉన్న నోట్‌తో ప్రారంభించండి</string>
+    <string name="language">భాష</string>
+    <string name="language_explanation">ఈ యాప్‌కు సంబంధించిన ఫోన్ సెట్టింగ్‌లను తెరుస్తుంది</string>
+    <string name="version">వెర్షన్ %1$s</string>
+    <string name="source_code">సోర్స్ కోడ్</string>
+    <string name="locked">మీ నోట్స్ లాక్ చేయబడ్డాయి</string>
+    <string name="unlock">అన్‌లాక్ చేయండి</string>
+    <string name="unlock_title">మీ నోట్స్‌ను అన్‌లాక్ చేయండి</string>
+    <string name="lock_on_title">యాప్ లాక్‌ను ఆన్ చేయండి</string>
+    <string name="lock_off_title">యాప్ లాక్‌ను ఆఫ్ చేయండి</string>
+    <string name="message_no_screen_lock">ముందుగా ఫోన్ సెట్టింగ్‌లలో PIN, ఆకృతి లేదా పాస్‌వర్డ్‌ను సెట్ చేయండి. యాప్ లాక్ దాన్ని ఉపయోగిస్తుంది.</string>
+    <string name="message_lock_off">ఫోన్‌కు ఇప్పుడు స్క్రీన్ లాక్ లేదు, కాబట్టి యాప్ లాక్ ఆఫ్ చేయబడింది</string>
+    <string name="symbol_row">కీబోర్డ్ పైన సింబల్స్ వరుస</string>
+    <string name="symbol_task">చెక్‌బాక్స్</string>
+    <string name="symbol_list">లిస్ట్ ఐటెమ్</string>
+    <string name="symbol_heading">హెడ్డింగ్</string>
+    <string name="symbol_outdent">ఇండెంట్ తగ్గించండి</string>
+    <string name="symbol_indent">ఇండెంట్ పెంచండి</string>
+    <string name="symbol_bold">బోల్డ్</string>
+    <string name="symbol_italic">ఇటాలిక్</string>
+    <string name="symbol_code">కోడ్</string>
+    <string name="symbol_quote">కోట్</string>
+    <string name="symbol_link">లింక్</string>
+    <string name="symbol_strike">స్ట్రైక్‌త్రూ</string>
+    <string name="full_screen">ఫుల్ స్క్రీన్</string>
+    <string name="leave_full_screen">ఫుల్ స్క్రీన్ నుండి బయటకు రండి</string>
+    <string name="copy_as_utf8">ఎడిట్ చేయగల కాపీని క్రియేట్ చేయండి</string>
+    <string name="widget_description">కొత్త నోట్‌ను ప్రారంభిస్తుంది</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">పోల్చండి</string>
+    <string name="compare_with_other">మరొక వెర్షన్‌తో పోల్చండి</string>
+    <string name="compare_from_drive">Drive నుండి</string>
+    <string name="compare_from_phone">ఈ ఫోన్ నుండి</string>
+    <string name="compare_from_device">“%1$s” నుండి</string>
+    <string name="compare_original">అసలు నోట్</string>
+    <string name="compare_copy">వైరుధ్య కాపీ</string>
+    <string name="compare_previous">మునుపటి వెర్షన్</string>
+    <string name="compare_current">ప్రస్తుత టెక్స్ట్</string>
+    <string name="compare_choose">“%1$s”కు ఇతర వెర్షన్‌లు చాలా ఉన్నాయి. మీరు దేనితో పోల్చాలనుకుంటున్నారు?</string>
+    <string name="compare_nothing">ఈ నోట్‌కు ఇప్పుడు మరొక వెర్షన్ లేదు. దాని పేరు మార్చబడి ఉండవచ్చు లేదా అది తరలించబడి ఉండవచ్చు లేదా తొలగించబడి ఉండవచ్చు.</string>
+    <string name="compare_gone">“%1$s” ఇప్పుడు లేదు. ట్రాష్‌లో చూడండి.</string>
+    <string name="compare_damaged">“%1$s” టెక్స్ట్ ఈ ఫోన్‌లో పాడైంది, కాబట్టి దాన్ని పోల్చడం సాధ్యపడదు.</string>
+    <string name="compare_open">“%1$s”ను తెరవండి</string>
+    <string name="compare_same">టెక్స్ట్‌లు ఒకేలా ఉన్నాయి.</string>
+    <string name="compare_same_line_breaks">టెక్స్ట్‌లు ఒకేలా ఉన్నాయి. లైన్ బ్రేక్‌లు స్టోర్ చేయబడిన విధానంలో మాత్రమే ఫైల్స్ వేరుగా ఉన్నాయి: Windowsలో లాగా లేదా ఇతర సిస్టమ్‌లలో లాగా.</string>
+    <string name="compare_same_mark">టెక్స్ట్‌లు ఒకేలా ఉన్నాయి. లైన్ బ్రేక్‌లు స్టోర్ చేయబడిన విధానంలో లేదా ప్రారంభంలోని కనిపించని గుర్తులో మాత్రమే ఫైల్స్ వేరుగా ఉన్నాయి.</string>
+    <string name="compare_same_unreadable">చూపగలిగినది ఒకేలా ఉంది, కానీ ఫైల్స్ ఒకేలా లేవు. వాటిలో కనీసం ఒకటి UTF-8 కాదు.</string>
+    <string name="compare_rough">ఈ టెక్స్ట్‌లు చాలా వేరుగా ఉన్నాయి, కాబట్టి రెండింటిలోనూ ఉన్న కొన్ని లైన్‌లు మారినట్లుగా కనిపించవచ్చు.</string>
+    <string name="compare_not_utf8">UTF-8 కాదు, కొన్ని అక్షరాలు తప్పుగా ఉండవచ్చు</string>
+    <string name="compare_unsaved">ఇంకా సేవ్ కాలేదు. సేవ్ అయ్యే వరకు, రెండు వెర్షన్‌లూ ఉండాలి.</string>
+    <string name="compare_with_current">ప్రస్తుత టెక్స్ట్‌తో పోల్చండి</string>
+    <string name="compare_removed_lines">తీసివేసినట్లు గుర్తించిన లైన్‌లు ఈ వెర్షన్‌లో ఉన్నాయి:</string>
+    <string name="compare_added_lines">జోడించినట్లు గుర్తించిన లైన్‌లు ఈ వెర్షన్‌లో ఉన్నాయి:</string>
+    <string name="compare_removed_line">తీసివేయబడింది: %1$s</string>
+    <string name="compare_added_line">జోడించబడింది: %1$s</string>
+    <string name="compare_empty_line">ఖాళీ లైన్</string>
+    <string name="compare_unfold">ఈ లైన్‌లను చూపండి</string>
+    <string name="compare_keep">ఈ వెర్షన్‌ను ఉంచండి</string>
+    <string name="compare_keep_title">ఒక వెర్షన్‌ను మాత్రమే ఉంచాలా?</string>
+    <string name="compare_keep_text">“%1$s” ట్రాష్‌కు తరలించబడుతుంది, అక్కడి నుండి మీరు దాన్ని 30 రోజుల లోపు రీస్టోర్ చేయవచ్చు.\n\n“%2$s” మారకుండా అలాగే ఉంటుంది.</string>
+    <string name="compare_move_to_trash">ట్రాష్‌కు తరలించండి</string>
+    <string name="compare_changed">నోట్స్‌లో ఒకటి ఇప్పుడే మారింది, కాబట్టి ఏదీ తరలించబడలేదు. పోలికను మళ్లీ చూడండి.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d లైన్ ఈ వెర్షన్‌లో మాత్రమే ఉంది</item>
+        <item quantity="other">%1$d లైన్‌లు ఈ వెర్షన్‌లో మాత్రమే ఉన్నాయి</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">మారని %1$d లైన్</item>
+        <item quantity="other">మారని %1$d లైన్‌లు</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">చదవండి</string>
+    <string name="edit_note">ఎడిట్ చేయండి</string>
+    <string name="typeface_serif">సెరిఫ్</string>
+    <string name="font">ఫాంట్</string>
+    <string name="list_font">నోట్స్ లిస్ట్ ఫాంట్</string>
+    <string name="show_sizes">ఫైల్ సైజ్‌ను చూపండి</string>
+    <string name="open_links">లింక్‌లు: అండర్‌లైన్ చేసి, ట్యాప్ చేస్తే తెరవండి</string>
+    <string name="licenses_explanation">ఫాంట్‌లు, ఫార్మాట్ చేసిన టెక్స్ట్ కోసం లైబ్రరీలు</string>
+    <string name="save">సేవ్ చేయండి</string>
+    <string name="do_not_save">సేవ్ చేయవద్దు</string>
+    <string name="save_question">మార్పులను సేవ్ చేయాలా?</string>
+    <string name="save_question_text">మీరు సేవ్ చేయకపోతే, నోట్‌లో మునుపటి టెక్స్ట్ తిరిగి వస్తుంది. మీరు టైప్ చేసినది 30 రోజుల పాటు “మునుపటి వెర్షన్‌లు”లో ఉంటుంది.</string>
+    <string name="save_question_new">మీరు సేవ్ చేయకపోతే, కొత్త నోట్ ట్రాష్‌కు తరలించబడుతుంది, అక్కడ 30 రోజుల పాటు ఉంటుంది.</string>
+    <string name="message_discarded">మార్పులు సేవ్ చేయబడలేదు</string>
+    <string name="reason_discarded">నోట్‌ను మూసివేసినప్పుడు సేవ్ చేయలేదు</string>
+    <string name="confirm_changes">మార్చిన నోట్‌ను మూసివేసే ముందు అడగండి</string>
+    <string name="confirm_changes_explanation">“సేవ్ చేయండి”ని ట్యాప్ చేసిన తర్వాత అడగదు. మీరు టైప్ చేస్తున్నప్పుడు టెక్స్ట్ దానంతట అదే కూడా సేవ్ అవుతుంది, కాబట్టి యాప్ ఆగిపోయినా ఏదీ పోదు.</string>
+    <string name="separators">నోట్స్ మధ్య లైన్‌లు</string>
+    <string name="sign_in_other_account">మీ నోట్స్ ఫోల్డర్ ఈ ఖాతాకు చెందినది కాదు. ఫోల్డర్ ఏ ఖాతాకు చెందినదో ఆ ఖాతాను ఎంచుకోండి లేదా ముందుగా సెట్టింగ్‌లలో సైన్ అవుట్ చేయండి.</string>
+    <string name="sign_in_not_available">ఈ ఫోన్‌లో లేదా ఈ యాప్ వెర్షన్‌లో సైన్ ఇన్ చేయడానికి Google అనుమతించడం లేదు. దీనికి Google Play సేవలు అవసరం. మీ నోట్స్ ఫోన్‌లోనే ఉంటాయి.</string>
+    <string name="message_setting_failed">సెట్టింగ్‌ను స్టోర్ చేయడం సాధ్యపడలేదు. ఫోన్ స్టోరేజ్ నిండిపోయిందా?</string>
+</resources>
