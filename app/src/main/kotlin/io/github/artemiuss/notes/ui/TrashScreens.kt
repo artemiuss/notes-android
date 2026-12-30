@@ -167,13 +167,18 @@ internal fun SavedTextScreen(
     settings: Settings,
     snackbar: SnackbarHostState,
     onBack: () -> Unit,
+    onCompare: (CompareRoute) -> Unit,
     onOpen: (String) -> Unit,
 ) {
     val saved by model.saved.collectAsStateWithLifecycle()
+    val notes by model.notes.collectAsStateWithLifecycle()
     val entry = saved?.find { it.id == savedId }
     BackScreen(
         entry?.name.orEmpty(), onBack, snackbar,
         actions = {
+            if (entry != null && notes.orEmpty().any { it.id == entry.noteId }) {
+                TextButton({ onCompare(CompareRoute(entry.id, entry.noteId, saved = true)) }) { Text(stringResource(R.string.compare)) }
+            }
             if (entry != null) TextButton({
                 onBack()
                 model.restore(entry.id) { onOpen(it.id) }

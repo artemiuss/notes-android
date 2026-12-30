@@ -286,4 +286,54 @@
     <string name="lock_off_title">Выключить блокировку приложения</string>
     <string name="message_no_screen_lock">Сначала задайте PIN-код, графический ключ или пароль в настройках телефона: блокировка приложения использует их.</string>
     <string name="message_lock_off">Блокировка приложения выключена: на телефоне больше нет блокировки экрана</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Сравнить</string>
+    <string name="compare_with_other">Сравнить с другой версией</string>
+    <string name="compare_from_drive">С Диска</string>
+    <string name="compare_from_phone">С этого телефона</string>
+    <string name="compare_from_device">С устройства «%1$s»</string>
+    <string name="compare_original">Исходная заметка</string>
+    <string name="compare_copy">Копия из-за конфликта</string>
+    <string name="compare_previous">Прежняя версия</string>
+    <string name="compare_current">Текущий текст</string>
+    <string name="compare_choose">У заметки «%1$s» несколько других версий. С какой её сравнить?</string>
+    <string name="compare_nothing">Другой версии этой заметки больше нет. Возможно, её переименовали, переместили или удалили.</string>
+    <string name="compare_gone">Заметки «%1$s» больше нет. Посмотрите в корзине.</string>
+    <string name="compare_damaged">Текст заметки «%1$s» на телефоне повреждён, сравнить его нельзя.</string>
+    <string name="compare_open">Открыть «%1$s»</string>
+    <string name="compare_same">Тексты одинаковые.</string>
+    <string name="compare_same_line_breaks">Тексты одинаковые. Файлы различаются только тем, как записаны переносы строк: как в Windows или как в других системах.</string>
+    <string name="compare_same_mark">Тексты одинаковые. Файлы различаются только записью переносов строк или невидимой меткой в начале.</string>
+    <string name="compare_same_unreadable">Всё, что можно показать, одинаково, но сами файлы различаются. По крайней мере один из них не в UTF-8.</string>
+    <string name="compare_rough">Тексты очень разные, поэтому некоторые общие строки могут быть показаны как изменённые.</string>
+    <string name="compare_not_utf8">Не UTF-8, некоторые символы могут быть неверными</string>
+    <string name="compare_unsaved">Ещё не сохранено. До этого обе версии должны остаться.</string>
+    <string name="compare_removed_line">Удалено: %1$s</string>
+    <string name="compare_added_line">Добавлено: %1$s</string>
+    <string name="compare_empty_line">пустая строка</string>
+    <string name="compare_unfold">Показать эти строки</string>
+    <string name="compare_keep">Оставить эту версию</string>
+    <string name="compare_keep_title">Оставить только одну версию?</string>
+    <string name="compare_keep_text">«%1$s» переместится в корзину. Оттуда её можно восстановить в течение 30 дней.\n\n«%2$s» останется как есть.</string>
+    <string name="compare_move_to_trash">Переместить в корзину</string>
+    <string name="compare_changed">Одна из заметок только что изменилась, поэтому ничего не перемещено. Посмотрите на сравнение ещё раз.</string>
+    <plurals name="compare_removed">
+        <item quantity="one">%1$d строка есть только здесь, знак −</item>
+        <item quantity="few">%1$d строки есть только здесь, знак −</item>
+        <item quantity="many">%1$d строк есть только здесь, знак −</item>
+        <item quantity="other">%1$d строки есть только здесь, знак −</item>
+    </plurals>
+    <plurals name="compare_added">
+        <item quantity="one">%1$d строка есть только здесь, знак +</item>
+        <item quantity="few">%1$d строки есть только здесь, знак +</item>
+        <item quantity="many">%1$d строк есть только здесь, знак +</item>
+        <item quantity="other">%1$d строки есть только здесь, знак +</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d строка без изменений</item>
+        <item quantity="few">%1$d строки без изменений</item>
+        <item quantity="many">%1$d строк без изменений</item>
+        <item quantity="other">%1$d строки без изменений</item>
+    </plurals>
 </resources>
