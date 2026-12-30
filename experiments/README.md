@@ -46,9 +46,19 @@ python3 e1.py login    # in the browser, select only the notes-sync-test/e1 fold
 python3 e1.py run
 ```
 
-Run E1 once, on a clean folder: it edits, renames and trashes files.
+`prepare.py` only adds missing files, so it can be run again before each `e2.py run`. E2 waits up to 5 minutes for each change to sync; if Google Drive for Windows is slower, set `NOTES_WAIT` to more seconds.
 
-Results are saved to `results/`. They are not committed; the conclusions go into the specification.
+Run E1 once, on a clean folder: it edits, renames and trashes files. It refuses to start if the folder, the selection or the token could make the result unreliable. "inconclusive" in the verdict means neither yes nor no.
+
+Results are saved to `results/`, one file per run. A file without `"complete": true` is from an interrupted run. They are not committed; the conclusions go into the specification.
+
+## Tests
+
+```sh
+python3 -m unittest discover -s tests
+```
+
+They run the scripts against a fake Drive on this computer. They never contact Google or open a browser.
 
 ## 5. Afterwards
 

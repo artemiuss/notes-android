@@ -4,6 +4,7 @@ Safety: only files inside the allowed test folders (Drive.allow) can be changed.
 """
 import base64
 import hashlib
+import http.client
 import http.server
 import json
 import os
@@ -33,41 +34,53 @@ FIELDS = "id,name,mimeType,md5Checksum,headRevisionId,version,size,trashed,expli
 
 
 class ApiError(Exception):
+    """An error response. Status 0 means that there was no response at all."""
+
     def __init__(self, status, reason, message=""):
         super().__init__(f"HTTP {status} {reason}: {message}")
         self.status, self.reason = status, reason
+        self.temporary = (status in (0, 429) or status >= 500
+                          or reason in ("rateLimitExceeded", "userRateLimitExceeded"))  # these come as 403
 
 
 def md5(data):
     return hashlib.md5(data).hexdigest()
 
 
+def _api_error(status, raw):
+    try:
+        err = json.loads(raw)["error"]
+    except (ValueError, KeyError, TypeError):
+        return ApiError(status, "unknown")
+    if isinstance(err, str):  # OAuth server response
+        return ApiError(status, err, json.loads(raw).get("error_description", ""))
+    reason = (err.get("errors") or [{}])[0].get("reason", err.get("status", "unknown"))
+    return ApiError(status, reason, err.get("message", ""))
+
+
 def _http(method, url, headers=None, body=None):
-    """GET is retried on 429 and 5xx. Writes are not, because a retry would distort the result."""
+    """GET is retried on temporary errors. Writes are not, because a retry would distort the result."""
     attempts = 5 if method == "GET" else 1
-    for attempt in range(attempts):
+    for n in range(attempts):
         req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                return resp.read()
-        except urllib.error.HTTPError as e:
-            raw = e.read()
-            if (e.code == 429 or e.code >= 500) and attempt + 1 < attempts:
-                time.sleep(2 ** attempt)
-                continue
             try:
-                err = json.loads(raw)["error"]
-            except (ValueError, KeyError, TypeError):
-                raise ApiError(e.code, "unknown") from None
-            if isinstance(err, str):  # OAuth server response
-                raise ApiError(e.code, err, json.loads(raw).get("error_description", "")) from None
-            reason = (err.get("errors") or [{}])[0].get("reason", err.get("status", "unknown"))
-            raise ApiError(e.code, reason, err.get("message", "")) from None
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    return resp.read()
+            except urllib.error.HTTPError as e:
+                with e:
+                    error = _api_error(e.code, e.read())
+        except (OSError, http.client.HTTPException) as e:
+            error = ApiError(0, "networkError", str(e))
+        if not error.temporary or n + 1 == attempts:
+            raise error
+        time.sleep(2 ** n)
 
 
 class Drive:
-    def __init__(self, profile):
+    def __init__(self, profile, checker=None):
         self.profile = profile
+        self.checker = checker or self   # whose access is used to check where a file is
         self.client_file = CONFIG / f"{profile}-client.json"
         self.token_file = CONFIG / f"{profile}-token.json"
         self.allowed = set()   # folders in which changes are allowed
@@ -79,14 +92,20 @@ class Drive:
     def _client(self):
         if not self.client_file.exists():
             raise SystemExit(f"OAuth client file not found: {self.client_file}")
+        self.client_file.chmod(0o600)   # browsers save downloads readable by everyone
         data = json.loads(self.client_file.read_text())
         if "installed" not in data:
             raise SystemExit("A Desktop app OAuth client is required")
         return data["installed"]
 
+    def project(self):
+        """Number of the Google Cloud project: the first part of the client ID."""
+        return self._client()["client_id"].split("-")[0]
+
     def _save_token(self, token):
         CONFIG.mkdir(parents=True, exist_ok=True, mode=0o700)
         fd = os.open(self.token_file, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        os.fchmod(fd, 0o600)   # the mode above applies only to a new file
         with os.fdopen(fd, "w") as f:
             json.dump(token, f)
         self._token = token
@@ -98,8 +117,10 @@ class Drive:
         answer = {}
 
         class Handler(http.server.BaseHTTPRequestHandler):
+            timeout = 2   # browsers open spare connections and send nothing over them
+
             def do_GET(self):
-                q = {k: v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).items()}
+                q = {k: ",".join(v) for k, v in urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).items()}
                 ok = q.get("state") == state and ("code" in q or "error" in q)
                 if ok:
                     answer.update(q)
@@ -131,7 +152,14 @@ class Drive:
             raise SystemExit(f"Sign-in failed: {answer.get('error', 'timed out')}")
         token = self._token_request({"grant_type": "authorization_code", "code": answer["code"],
                                      "redirect_uri": redirect, "code_verifier": verifier})
+        if not token.get("access_token") or not token.get("refresh_token"):
+            raise SystemExit("Sign-in failed: Google did not return both tokens")
+        if scope not in token.get("scope", "").split():
+            raise SystemExit(f"Sign-in failed: access was not granted: {scope}")
         token["picked_file_ids"] = [i for i in answer.get("picked_file_ids", "").split(",") if i]
+        # Access to files selected earlier may survive a new sign-in, so E1 has to know about them.
+        old = self._token or {}
+        token["picked_before"] = sorted({*old.get("picked_before", []), *old.get("picked_file_ids", [])})
         self._save_token(token)
         return token
 
@@ -192,7 +220,10 @@ class Drive:
 
     def find_test_folder(self, sub):
         """ID of the folder notes-sync-test/<sub>. Needs full access."""
-        roots = self.query(f"name = '{ROOT_NAME}' and mimeType = '{FOLDER}' and trashed = false")
+        if SCOPE_FULL not in self.token().get("scope", "").split():
+            raise SystemExit(f"Profile {self.profile} has no full access, its listing would be incomplete")
+        roots = self.query(f"name = '{ROOT_NAME}' and mimeType = '{FOLDER}' and trashed = false and 'me' in owners")
+        roots = [f for f in roots if f["name"] == ROOT_NAME]
         if len(roots) != 1:
             raise SystemExit(f"{ROOT_NAME} folders in Drive: {len(roots)}, exactly one is needed")
         subs = [f for f in self.children(roots[0]["id"]) if f["name"] == sub and f["mimeType"] == FOLDER]
@@ -206,17 +237,20 @@ class Drive:
         self.allowed.add(folder)
 
     def _guard(self, fid):
-        if not self.allowed & set(self.get(fid).get("parents", [])):
+        parents = set(self.checker.get(fid).get("parents", []))
+        if not parents or not parents <= self.allowed:
             raise RuntimeError("The file is outside the test folder, change refused")
 
-    def patch(self, fid, meta, params=None):
+    def patch(self, fid, meta):
         self._guard(fid)
-        return self.call("PATCH", f"/drive/v3/files/{fid}", {"fields": FIELDS, **(params or {})}, meta)
+        return self.call("PATCH", f"/drive/v3/files/{fid}", {"fields": FIELDS}, meta)
 
     def move(self, fid, src, dst):
         if dst not in self.allowed:
             raise RuntimeError("Files can only be moved between test folders")
-        return self.patch(fid, {}, {"addParents": dst, "removeParents": src})
+        self._guard(fid)
+        return self.call("PATCH", f"/drive/v3/files/{fid}",
+                         {"fields": FIELDS, "addParents": dst, "removeParents": src}, {})
 
     def upload(self, fid, data):
         self._guard(fid)
@@ -235,7 +269,8 @@ class Drive:
                     f"--{b}\r\nContent-Type: {mime}\r\n\r\n").encode() + data + f"\r\n--{b}--".encode()
             r = self.call("POST", "/upload/drive/v3/files", {"uploadType": "multipart", "fields": FIELDS},
                           body, f"multipart/related; boundary={b}")
-        self.created.add(r["id"])
+        if mime != FOLDER:   # deleting a folder would also delete files that this run did not create
+            self.created.add(r["id"])
         return r
 
     def delete_own(self, fid):
@@ -272,9 +307,10 @@ class Drive:
 # --- shared by E1 and E2 -------------------------------------------------------
 
 WAIT = float(os.environ.get("NOTES_WAIT", 300))
+POLL = float(os.environ.get("NOTES_POLL", 5))
 
 
-def wait_for(check, what, timeout=None, step=5):
+def wait_for(check, what, timeout=None):
     """Waits until check() returns something other than None. Returns None on timeout."""
     deadline = time.time() + (WAIT if timeout is None else timeout)
     while True:
@@ -284,7 +320,7 @@ def wait_for(check, what, timeout=None, step=5):
         if time.time() >= deadline:
             print(f"  timed out waiting for: {what}", flush=True)
             return None
-        time.sleep(min(step, max(0.05, deadline - time.time())))
+        time.sleep(min(POLL, max(0.05, deadline - time.time())))
 
 
 def attempt(fn):
@@ -297,8 +333,24 @@ def attempt(fn):
 
 
 class Report:
+    """Results of one run in a file of its own, so that a later run cannot replace them.
+
+    The file says "complete": true only if the run got to the end.
+    """
+
     def __init__(self, name):
-        self.name, self.data = name, {}
+        self.path = RESULTS / f"{name}-{time.strftime('%Y%m%d-%H%M%S')}.json"
+        self.data = {"api": API, "complete": False}
+
+    def __enter__(self):
+        self.save()
+        return self
+
+    def __exit__(self, kind, error, trace):
+        if error is not None:
+            self.data["stopped"] = f"{kind.__name__}: {error}"
+            self.save()
+        print(f"Results: {self.path}", flush=True)
 
     def add(self, key, value):
         self.data[key] = value
@@ -307,4 +359,4 @@ class Report:
 
     def save(self):
         RESULTS.mkdir(parents=True, exist_ok=True)
-        (RESULTS / f"{self.name}.json").write_text(json.dumps(self.data, ensure_ascii=False, indent=2) + "\n")
+        self.path.write_text(json.dumps(self.data, ensure_ascii=False, indent=2) + "\n")

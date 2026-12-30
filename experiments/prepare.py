@@ -4,7 +4,7 @@ from gdrive import LOCAL_ROOT
 FILES = {
     "e1": ["pc-1.md", "pc-2.txt", "pc-replace.md", "pc-trash.md"],
     "e2": ["pc-lf.md", "pc-crlf.txt", "pc-inplace.md", "pc-rename-over.md", "pc-recreate.md",
-           "pc-delete.md", "pc-editor.md"],
+           "pc-delete.md", "pc-editor.md", "pc-stale-seen.md", "pc-stale-unseen.md"],
 }
 
 

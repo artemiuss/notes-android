@@ -72,6 +72,7 @@ A false "yes" would be expensive, so:
 | Result | Decision |
 |---|---|
 | "Yes" to all three | use only `drive.file`, for personal use and for Google Play |
+| "Inconclusive" to any, with no "no" | fix the cause and repeat the experiment |
 | "No" to any | use `drive` for personal use; before publishing, decide separately whether to go through verification |
 
 ### Experiment E2: how does the real Drive behave?
