@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Eguneratu</string>
+    <string name="update_allow">Ireki ezarpenak</string>
+    <string name="update_blocked">Android-ek ez du onartzen instalazio hau. Baliteke telefonoak horretarako murrizketaren bat izatea. Ez da ezer aldatu.</string>
+    <string name="update_close">Itxi</string>
+    <string name="update_confirming">Android-ek aplikazioa eguneratu nahi duzun galdetzen du. Zure oharrak gordeta daude. Eguneratu ondoren, ireki berriro aplikazioa.</string>
+    <string name="update_continue">Jarraitu</string>
+    <string name="update_declined">Ez da instalatu eguneratzea. Ez da ezer aldatu.</string>
+    <string name="update_download">Deskargatu</string>
+    <string name="update_downloading">%1$s bertsioa deskargatzen, %2$s</string>
+    <string name="update_incompatible">Bertsio honek ez du funtzionatzen telefono honetan. Ez da ezer aldatu.</string>
+    <string name="update_installing">Instalatzen. Zure oharrak gordeta daude. Android-ek aplikazioa itxiko du orain; ireki berriro eguneratu ondoren.</string>
+    <string name="update_metered">Baliteke sare honek datuengatik kobratzea. %1$s bertsioaren deskargaren tamaina: %2$s.</string>
+    <string name="update_no_space">Ez dago behar adina toki libre telefonoan. Ez da ezer aldatu.</string>
+    <string name="update_not_allowed">Lehenik, Android-ek zure baimena eskatzen du. Aktibatu aplikazio honetarako telefonoaren ezarpenetan, eta itzuli hona. Orduan, eguneratzeak bere kabuz jarraituko du.</string>
+    <string name="update_not_saved">Ezin izan da gorde irekita dagoen ohar baten testua; beraz, eguneratzea gelditu egin da. Lehenik, itzuli ohar horretara.</string>
+    <string name="update_refused">Android-ek ezin izan du instalatu eguneratzea. Ez da ezer aldatu.</string>
+    <string name="update_unreadable">GitHub-ek ustekabeko erantzun bat eman du. Begiratu bertsioaren orria.</string>
+    <string name="update_wrong_file">Deskargatutako fitxategia ez da espero zen eguneratzea. Ezabatu egin da, eta ez da ezer aldatu.</string>
+    <string name="update_wrong_key">Eguneratzea ez dago aplikazio honen gakoarekin sinatuta; beraz, ez da instalatu. Ez da ezer aldatu.</string>
+    <string name="update_title">Eguneratu aplikazioa</string>
+</resources>

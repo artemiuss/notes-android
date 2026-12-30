@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Toegang is nie verleen nie. Daarsonder kan sinkronisering nie werk nie.</string>
     <string name="drive_unreachable">Google Drive kon nie bereik word nie. Gaan die verbinding na.</string>
     <string name="my_drive">My Drive</string>
-    <string name="folder_explanation">Maak die vouer met jou notas oop. Die .md- en .txt-lêers daarin word gesinkroniseer; subvouers word nie.</string>
+    <string name="folder_explanation">Maak die vouer met jou notas oop, of skep ’n nuwe een. Die .md- en .txt-lêers daarin word gesinkroniseer; subvouers word nie.</string>
     <string name="no_subfolders">Geen subvouers hier nie</string>
     <string name="use_this_folder">Gebruik hierdie vouer</string>
     <string name="connect_folder">Koppel die vouer</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Verlaat volskerm</string>
     <string name="copy_as_utf8">Maak ’n wysigbare kopie</string>
     <string name="widget_description">Begin ’n nuwe nota</string>
+    <string name="widget_note">Nota</string>
+    <string name="widget_note_description">Wys een van jou notas. Die merkblokkies daarin kan gemerk word.</string>
+    <string name="widget_choose">Tik om ’n nota te kies</string>
+    <string name="widget_choose_title">Kies ’n nota</string>
+    <string name="widget_no_notes">Nog geen notas nie. Skryf eers een in die app.</string>
+    <string name="widget_gone">Hierdie nota is nie meer op die foon nie. Tik om ’n ander een te kies.</string>
+    <string name="widget_unreadable">Die notas kan nie gelees word nie. Tik om die app oop te maak.</string>
+    <string name="widget_empty">Die nota is leeg</string>
+    <string name="widget_end">Die nota gaan in die app voort</string>
+    <string name="widget_locked">Gesluit</string>
+    <string name="widget_changed">Die nota is verander. Kyk weer.</string>
+    <string name="widget_not_saved">Nie gestoor nie. Probeer weer.</string>
+    <string name="widget_box_open">Nie voltooi nie</string>
+    <string name="widget_box_done">Voltooi</string>
+    <string name="widget_sample_name">Inkopielys</string>
+    <string name="widget_sample_1">Melk</string>
+    <string name="widget_sample_2">Brood</string>
+    <string name="widget_sample_3">Appels</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Vergelyk</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Die vouer van jou notas behoort aan ’n ander rekening. Kies daardie rekening, of meld eers in die instellings af.</string>
     <string name="sign_in_not_available">Google laat nie aanmelding op hierdie foon of vir hierdie weergawe van die app toe nie. Dit benodig Google Play-dienste. Jou notas bly op die foon.</string>
     <string name="message_setting_failed">Die instelling kon nie gestoor word nie. Is die foon se berging vol?</string>
+    <string name="replace_in_note">Vervang in die nota</string>
+    <string name="replace_with">Vervang met</string>
+    <string name="replace">Vervang</string>
+    <string name="replace_all_short">Alles</string>
+    <string name="replace_all">Vervang alles</string>
+    <string name="boxes">Merkblokkies</string>
+    <string name="boxes_selected">Merkblokkies in die gekose reëls</string>
+    <string name="boxes_everywhere">Al die nota se merkblokkies</string>
+    <string name="boxes_move_done">Skuif voltooide items na die einde</string>
+    <string name="boxes_uncheck">Ontmerk alles</string>
+    <string name="boxes_delete_done">Vee voltooide items uit</string>
+    <string name="message_replaced">Vervang: %1$s</string>
+    <string name="message_boxes_moved">Na die einde geskuif: %1$s</string>
+    <string name="message_boxes_unchecked">Ontmerk: %1$s</string>
+    <string name="message_boxes_deleted">Items uitgevee: %1$s</string>
+    <string name="message_boxes_kept">Niks is uitgevee nie. Daar is onvoltooide items binne-in die voltooide items.</string>
+    <string name="message_nothing_to_change">Daar is niks om te verander nie</string>
+    <string name="message_too_large">Die nota sou groter as 2 MB word. Niks is verander nie.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Nuwe vouer</string>
+    <string name="create_folder_name">Notas</string>
+    <string name="create">Skep</string>
+    <string name="create_folder_exists">Hier is reeds ’n vouer “%1$s”.</string>
+    <string name="create_folder_failed">Google Drive kon nie bereik word nie of het die versoek geweier. Jy kan weer probeer: dit skep nie ’n tweede vouer nie.</string>
+    <string name="create_folder_not_allowed">Google laat jou nie toe om hier ’n vouer te skep nie. Kies ’n ander plek.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nuwe weergawes</string>
+    <string name="updates_own_build">Hierdie weergawe van die app kry sy opdaterings van sy eienaar. Die vrystellings op GitHub is ’n ander app.</string>
+    <string name="updates_check">Kyk of daar ’n nuwe weergawe is</string>
+    <string name="updates_check_explanation">Vra vir GitHub. Niks word sonder jou toestemming afgelaai of geïnstalleer nie.</string>
+    <string name="updates_checking">Gaan tans na…</string>
+    <string name="updates_none">Daar is geen nuwer weergawe nie</string>
+    <string name="updates_found">Weergawe %1$s is beskikbaar</string>
+    <string name="updates_open">Maak die vrystellingsbladsy oop</string>
+    <string name="updates_unreachable">GitHub kon nie bereik word nie. Gaan die verbinding na.</string>
+    <string name="updates_limited">GitHub aanvaar op die oomblik nie meer versoeke van hierdie netwerk nie. Probeer oor ’n uur weer.</string>
+    <string name="updates_unreadable">GitHub het ’n onverwagte antwoord gegee. Tik op “Bronkode” om daar na nuwe weergawes te soek.</string>
+    <string name="updates_daily">Kyk een keer per dag</string>
+    <string name="updates_daily_explanation">Wanneer jy die app oopmaak. GitHub sien die IP-adres van die versoek, maar niks oor jou notas of jou Google-rekening nie.</string>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Актуализиране</string>
+    <string name="update_allow">Отваряне на настройките</string>
+    <string name="update_blocked">Android не разрешава това инсталиране. Може би телефонът има ограничение за него. Нищо не се е променило.</string>
+    <string name="update_close">Затваряне</string>
+    <string name="update_confirming">Android пита дали да се актуализира приложението. Бележките ви са запазени. След актуализацията отворете приложението отново.</string>
+    <string name="update_continue">Продължаване</string>
+    <string name="update_declined">Актуализацията не е инсталирана. Нищо не се е променило.</string>
+    <string name="update_download">Изтегляне</string>
+    <string name="update_downloading">Изтегля се версия %1$s, %2$s</string>
+    <string name="update_incompatible">Тази версия не работи на този телефон. Нищо не се е променило.</string>
+    <string name="update_installing">Инсталира се. Бележките ви са запазени. Сега Android ще затвори приложението; отворете го отново след актуализацията.</string>
+    <string name="update_metered">В тази мрежа трафикът може да се таксува. Размерът за изтегляне на версия %1$s е %2$s.</string>
+    <string name="update_no_space">На телефона няма достатъчно свободно място. Нищо не се е променило.</string>
+    <string name="update_not_allowed">Android първо иска разрешението ви. Включете го за това приложение в настройките на телефона и се върнете. След това актуализацията ще продължи сама.</string>
+    <string name="update_not_saved">Текстът на отворена бележка не можа да бъде запазен, затова актуализацията е спряна. Първо се върнете към тази бележка.</string>
+    <string name="update_refused">Android не можа да инсталира актуализацията. Нищо не се е променило.</string>
+    <string name="update_unreadable">GitHub даде неочакван отговор. Вижте страницата на версията.</string>
+    <string name="update_wrong_file">Изтегленият файл не е очакваната актуализация. Той е изтрит и нищо не се е променило.</string>
+    <string name="update_wrong_key">Актуализацията не е подписана с ключа на това приложение, затова не е инсталирана. Нищо не се е променило.</string>
+    <string name="update_title">Актуализиране на приложението</string>
+</resources>

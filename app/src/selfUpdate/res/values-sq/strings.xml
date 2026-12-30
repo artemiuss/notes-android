@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Përditëso</string>
+    <string name="update_allow">Hap cilësimet</string>
+    <string name="update_blocked">Android nuk e lejon këtë instalim. Telefoni mund të ketë një kufizim për të. Asgjë nuk ka ndryshuar.</string>
+    <string name="update_close">Mbyll</string>
+    <string name="update_confirming">Android pyet nëse duhet përditësuar aplikacioni. Shënimet e tua janë ruajtur. Pas përditësimit, hape përsëri aplikacionin.</string>
+    <string name="update_continue">Vazhdo</string>
+    <string name="update_declined">Përditësimi nuk u instalua. Asgjë nuk ka ndryshuar.</string>
+    <string name="update_download">Shkarko</string>
+    <string name="update_downloading">Po shkarkohet versioni %1$s, %2$s</string>
+    <string name="update_incompatible">Ky version nuk funksionon në këtë telefon. Asgjë nuk ka ndryshuar.</string>
+    <string name="update_installing">Po instalohet. Shënimet e tua janë ruajtur. Android e mbyll tani aplikacionin; hape përsëri pas përditësimit.</string>
+    <string name="update_metered">Ky rrjet mund të tarifojë të dhënat. Shkarkimi i versionit %1$s është %2$s.</string>
+    <string name="update_no_space">Nuk ka hapësirë të lirë të mjaftueshme në telefon. Asgjë nuk ka ndryshuar.</string>
+    <string name="update_not_allowed">Android kërkon më parë lejen tënde. Aktivizoje për këtë aplikacion te cilësimet e telefonit dhe kthehu. Pastaj përditësimi vazhdon vetë.</string>
+    <string name="update_not_saved">Teksti i një shënimi të hapur nuk mund të ruhej, prandaj përditësimi u ndalua. Kthehu më parë te ai shënim.</string>
+    <string name="update_refused">Android nuk mundi ta instalonte përditësimin. Asgjë nuk ka ndryshuar.</string>
+    <string name="update_unreadable">GitHub dha një përgjigje të papritur. Shiko faqen e versionit.</string>
+    <string name="update_wrong_file">Skedari i shkarkuar nuk është përditësimi i pritur. Ai u fshi dhe asgjë nuk ka ndryshuar.</string>
+    <string name="update_wrong_key">Përditësimi nuk është nënshkruar me çelësin e këtij aplikacioni, prandaj nuk u instalua. Asgjë nuk ka ndryshuar.</string>
+    <string name="update_title">Përditësimi i aplikacionit</string>
+</resources>

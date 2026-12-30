@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Åtkomst gavs inte. Utan den kan synkroniseringen inte fungera.</string>
     <string name="drive_unreachable">Google Drive kunde inte nås. Kontrollera anslutningen.</string>
     <string name="my_drive">Min enhet</string>
-    <string name="folder_explanation">Öppna mappen med dina anteckningar. Mappens .md- och .txt-filer synkroniseras, men inte undermapparna.</string>
+    <string name="folder_explanation">Öppna mappen med dina anteckningar eller skapa en ny. Mappens .md- och .txt-filer synkroniseras, men inte undermapparna.</string>
     <string name="no_subfolders">Inga undermappar här</string>
     <string name="use_this_folder">Använd den här mappen</string>
     <string name="connect_folder">Anslut mappen</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Lämna helskärm</string>
     <string name="copy_as_utf8">Skapa en redigerbar kopia</string>
     <string name="widget_description">Skapar en ny anteckning</string>
+    <string name="widget_note">Anteckning</string>
+    <string name="widget_note_description">Visar en av dina anteckningar. Kryssrutorna i den går att bocka av.</string>
+    <string name="widget_choose">Tryck för att välja en anteckning</string>
+    <string name="widget_choose_title">Välj en anteckning</string>
+    <string name="widget_no_notes">Inga anteckningar än. Skriv en i appen först.</string>
+    <string name="widget_gone">Den här anteckningen finns inte längre på telefonen. Tryck för att välja en annan.</string>
+    <string name="widget_unreadable">Anteckningarna kan inte läsas. Tryck för att öppna appen.</string>
+    <string name="widget_empty">Anteckningen är tom</string>
+    <string name="widget_end">Anteckningen fortsätter i appen</string>
+    <string name="widget_locked">Låst</string>
+    <string name="widget_changed">Anteckningen har ändrats. Titta igen.</string>
+    <string name="widget_not_saved">Inte sparat. Försök igen.</string>
+    <string name="widget_box_open">Inte klar</string>
+    <string name="widget_box_done">Klar</string>
+    <string name="widget_sample_name">Inköpslista</string>
+    <string name="widget_sample_1">Mjölk</string>
+    <string name="widget_sample_2">Bröd</string>
+    <string name="widget_sample_3">Äpplen</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Jämför</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Det här är inte kontot som mappen med dina anteckningar tillhör. Välj det kontot eller logga först ut i inställningarna.</string>
     <string name="sign_in_not_available">Google tillåter inte inloggning på den här telefonen eller för den här versionen av appen. Google Play-tjänsterna krävs. Dina anteckningar finns kvar på telefonen.</string>
     <string name="message_setting_failed">Inställningen kunde inte lagras. Är telefonens lagringsutrymme fullt?</string>
+    <string name="replace_in_note">Ersätt i anteckningen</string>
+    <string name="replace_with">Ersätt med</string>
+    <string name="replace">Ersätt</string>
+    <string name="replace_all_short">Alla</string>
+    <string name="replace_all">Ersätt alla</string>
+    <string name="boxes">Kryssrutor</string>
+    <string name="boxes_selected">Kryssrutor på de markerade raderna</string>
+    <string name="boxes_everywhere">Alla kryssrutor i anteckningen</string>
+    <string name="boxes_move_done">Flytta klara punkter till slutet</string>
+    <string name="boxes_uncheck">Avmarkera alla</string>
+    <string name="boxes_delete_done">Ta bort klara punkter</string>
+    <string name="message_replaced">Ersatta: %1$s</string>
+    <string name="message_boxes_moved">Flyttade till slutet: %1$s</string>
+    <string name="message_boxes_unchecked">Avmarkerade: %1$s</string>
+    <string name="message_boxes_deleted">Borttagna punkter: %1$s</string>
+    <string name="message_boxes_kept">Inget togs bort. De klara punkterna innehåller punkter som inte är klara.</string>
+    <string name="message_nothing_to_change">Det finns inget att ändra</string>
+    <string name="message_too_large">Anteckningen skulle bli större än 2 MB. Inget har ändrats.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Ny mapp</string>
+    <string name="create_folder_name">Anteckningar</string>
+    <string name="create">Skapa</string>
+    <string name="create_folder_exists">Det finns redan en mapp ”%1$s” här.</string>
+    <string name="create_folder_failed">Google Drive kunde inte nås eller avvisade begäran. Du kan försöka igen: det skapar inte en mapp till.</string>
+    <string name="create_folder_not_allowed">Google tillåter inte att du skapar en mapp här. Välj en annan plats.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nya versioner</string>
+    <string name="updates_own_build">Den här varianten av appen får sina uppdateringar från sin ägare. Utgåvorna på GitHub är en annan app.</string>
+    <string name="updates_check">Sök efter en ny version</string>
+    <string name="updates_check_explanation">Frågar GitHub. Inget laddas ned eller installeras utan ditt medgivande.</string>
+    <string name="updates_checking">Kontrollerar…</string>
+    <string name="updates_none">Det finns ingen nyare version</string>
+    <string name="updates_found">Version %1$s är tillgänglig</string>
+    <string name="updates_open">Öppna sidan för utgåvan</string>
+    <string name="updates_unreachable">GitHub kunde inte nås. Kontrollera anslutningen.</string>
+    <string name="updates_limited">GitHub tar inte emot fler förfrågningar från det här nätverket just nu. Försök igen om en timme.</string>
+    <string name="updates_unreadable">GitHub gav ett oväntat svar. Tryck på ”Källkod” för att leta efter nya versioner där.</string>
+    <string name="updates_daily">Kontrollera en gång om dagen</string>
+    <string name="updates_daily_explanation">När du öppnar appen. GitHub ser förfrågans IP-adress, men inget om dina anteckningar eller ditt Google-konto.</string>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">ਅੱਪਡੇਟ ਕਰੋ</string>
+    <string name="update_allow">ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
+    <string name="update_blocked">Android ਇਸ ਨੂੰ ਸਥਾਪਤ ਕਰਨ ਦੀ ਆਗਿਆ ਨਹੀਂ ਦਿੰਦਾ। ਸ਼ਾਇਦ ਫ਼ੋਨ ’ਤੇ ਇਸ ਲਈ ਕੋਈ ਪਾਬੰਦੀ ਹੈ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</string>
+    <string name="update_close">ਬੰਦ ਕਰੋ</string>
+    <string name="update_confirming">Android ਪੁੱਛ ਰਿਹਾ ਹੈ ਕਿ ਐਪ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਤੁਹਾਡੇ ਨੋਟ ਰੱਖਿਅਤ ਕੀਤੇ ਹੋਏ ਹਨ। ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਐਪ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।</string>
+    <string name="update_continue">ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="update_declined">ਅੱਪਡੇਟ ਸਥਾਪਤ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</string>
+    <string name="update_download">ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="update_downloading">ਵਰਜਨ %1$s ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ, %2$s</string>
+    <string name="update_incompatible">ਇਹ ਵਰਜਨ ਇਸ ਫ਼ੋਨ ’ਤੇ ਕੰਮ ਨਹੀਂ ਕਰਦਾ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</string>
+    <string name="update_installing">ਸਥਾਪਤ ਹੋ ਰਿਹਾ ਹੈ। ਤੁਹਾਡੇ ਨੋਟ ਰੱਖਿਅਤ ਕੀਤੇ ਹੋਏ ਹਨ। Android ਹੁਣ ਐਪ ਨੂੰ ਬੰਦ ਕਰ ਦੇਵੇਗਾ, ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।</string>
+    <string name="update_metered">ਇਸ ਨੈੱਟਵਰਕ ’ਤੇ ਡਾਟੇ ਲਈ ਖਰਚਾ ਲੱਗ ਸਕਦਾ ਹੈ। ਵਰਜਨ %1$s ਦੇ ਡਾਊਨਲੋਡ ਦਾ ਆਕਾਰ %2$s ਹੈ।</string>
+    <string name="update_no_space">ਫ਼ੋਨ ’ਤੇ ਲੋੜੀਂਦੀ ਖਾਲੀ ਜਗ੍ਹਾ ਨਹੀਂ ਹੈ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</string>
+    <string name="update_not_allowed">Android ਪਹਿਲਾਂ ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਮੰਗਦਾ ਹੈ। ਫ਼ੋਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਸ ਐਪ ਲਈ ਇਜਾਜ਼ਤ ਚਾਲੂ ਕਰੋ ਅਤੇ ਵਾਪਸ ਆਓ। ਫਿਰ ਅੱਪਡੇਟ ਆਪਣੇ-ਆਪ ਜਾਰੀ ਰਹੇਗਾ।</string>
+    <string name="update_not_saved">ਇੱਕ ਖੁੱਲ੍ਹੇ ਨੋਟ ਦੀ ਲਿਖਤ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ, ਇਸ ਲਈ ਅੱਪਡੇਟ ਰੋਕ ਦਿੱਤਾ ਗਿਆ। ਪਹਿਲਾਂ ਉਸ ਨੋਟ ’ਤੇ ਵਾਪਸ ਜਾਓ।</string>
+    <string name="update_refused">Android ਅੱਪਡੇਟ ਸਥਾਪਤ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</string>
+    <string name="update_unreadable">GitHub ਤੋਂ ਅਣਕਿਆਸਿਆ ਜਵਾਬ ਮਿਲਿਆ। ਰਿਲੀਜ਼ ਦਾ ਪੰਨਾ ਦੇਖੋ।</string>
+    <string name="update_wrong_file">ਡਾਊਨਲੋਡ ਕੀਤੀ ਫ਼ਾਈਲ ਉਹ ਅੱਪਡੇਟ ਨਹੀਂ ਹੈ ਜਿਸ ਦੀ ਉਮੀਦ ਸੀ। ਇਸ ਨੂੰ ਮਿਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ ਅਤੇ ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</string>
+    <string name="update_wrong_key">ਅੱਪਡੇਟ ਇਸ ਐਪ ਦੀ ਕੁੰਜੀ ਨਾਲ ਸਾਈਨ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਹੈ, ਇਸ ਲਈ ਇਸ ਨੂੰ ਸਥਾਪਤ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</string>
+    <string name="update_title">ਐਪ ਅੱਪਡੇਟ ਕਰੋ</string>
+</resources>

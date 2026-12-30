@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">अपडेट करें</string>
+    <string name="update_allow">सेटिंग खोलें</string>
+    <string name="update_blocked">Android इसे इंस्टॉल करने की अनुमति नहीं देता। शायद फ़ोन पर इसके लिए कोई पाबंदी है। कुछ भी नहीं बदला है।</string>
+    <string name="update_close">बंद करें</string>
+    <string name="update_confirming">Android पूछ रहा है कि ऐप्लिकेशन को अपडेट करना है या नहीं। आपके नोट सेव हैं। अपडेट के बाद ऐप्लिकेशन को फिर से खोलें।</string>
+    <string name="update_continue">जारी रखें</string>
+    <string name="update_declined">अपडेट इंस्टॉल नहीं हुआ। कुछ भी नहीं बदला है।</string>
+    <string name="update_download">डाउनलोड करें</string>
+    <string name="update_downloading">वर्शन %1$s डाउनलोड हो रहा है, %2$s</string>
+    <string name="update_incompatible">यह वर्शन इस फ़ोन पर काम नहीं करता। कुछ भी नहीं बदला है।</string>
+    <string name="update_installing">इंस्टॉल हो रहा है। आपके नोट सेव हैं। Android अब ऐप्लिकेशन को बंद कर देगा, अपडेट के बाद इसे फिर से खोलें।</string>
+    <string name="update_metered">इस नेटवर्क पर डेटा के लिए शुल्क लग सकता है। वर्शन %1$s के डाउनलोड का साइज़ %2$s है।</string>
+    <string name="update_no_space">फ़ोन में काफ़ी खाली जगह नहीं है। कुछ भी नहीं बदला है।</string>
+    <string name="update_not_allowed">Android को पहले आपकी अनुमति चाहिए। फ़ोन की सेटिंग में इस ऐप्लिकेशन के लिए अनुमति चालू करें और वापस आएं। इसके बाद अपडेट अपने-आप जारी रहेगा।</string>
+    <string name="update_not_saved">एक खुले हुए नोट का टेक्स्ट सेव नहीं हो सका, इसलिए अपडेट रोक दिया गया। पहले उस नोट पर वापस जाएं।</string>
+    <string name="update_refused">Android अपडेट इंस्टॉल नहीं कर सका। कुछ भी नहीं बदला है।</string>
+    <string name="update_unreadable">GitHub से ऐसा जवाब मिला जिसकी उम्मीद नहीं थी। रिलीज़ का पेज देखें।</string>
+    <string name="update_wrong_file">डाउनलोड की गई फ़ाइल वह अपडेट नहीं है जिसकी उम्मीद थी। उसे मिटा दिया गया है और कुछ भी नहीं बदला है।</string>
+    <string name="update_wrong_key">अपडेट इस ऐप्लिकेशन की कुंजी से साइन नहीं किया गया है, इसलिए उसे इंस्टॉल नहीं किया गया। कुछ भी नहीं बदला है।</string>
+    <string name="update_title">ऐप्लिकेशन अपडेट करें</string>
+</resources>

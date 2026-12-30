@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Pristup nije odobren. Bez njega sinkronizacija ne može raditi.</string>
     <string name="drive_unreachable">Google disk nije dostupan. Provjerite vezu.</string>
     <string name="my_drive">Moj disk</string>
-    <string name="folder_explanation">Otvorite mapu sa svojim bilješkama. Sinkroniziraju se .md i .txt datoteke u njoj, a podmape se ne sinkroniziraju.</string>
+    <string name="folder_explanation">Otvorite mapu sa svojim bilješkama ili izradite novu. Sinkroniziraju se .md i .txt datoteke u njoj, a podmape se ne sinkroniziraju.</string>
     <string name="no_subfolders">Ovdje nema podmapa</string>
     <string name="use_this_folder">Upotrijebi ovu mapu</string>
     <string name="connect_folder">Poveži mapu</string>
@@ -292,6 +292,24 @@
     <string name="leave_full_screen">Izađi iz cijelog zaslona</string>
     <string name="copy_as_utf8">Napravi kopiju za uređivanje</string>
     <string name="widget_description">Započinje novu bilješku</string>
+    <string name="widget_note">Bilješka</string>
+    <string name="widget_note_description">Prikazuje jednu od vaših bilježaka. Okviri u njoj mogu se označavati.</string>
+    <string name="widget_choose">Dodirnite da biste odabrali bilješku</string>
+    <string name="widget_choose_title">Odaberite bilješku</string>
+    <string name="widget_no_notes">Još nema bilježaka. Najprije napišite bilješku u aplikaciji.</string>
+    <string name="widget_gone">Ove bilješke više nema na telefonu. Dodirnite da biste odabrali drugu.</string>
+    <string name="widget_unreadable">Bilješke nije moguće pročitati. Dodirnite da biste otvorili aplikaciju.</string>
+    <string name="widget_empty">Bilješka je prazna</string>
+    <string name="widget_end">Nastavak bilješke nalazi se u aplikaciji</string>
+    <string name="widget_locked">Zaključano</string>
+    <string name="widget_changed">Bilješka se promijenila. Pogledajte ponovno.</string>
+    <string name="widget_not_saved">Nije spremljeno. Pokušajte ponovno.</string>
+    <string name="widget_box_open">Nije obavljeno</string>
+    <string name="widget_box_done">Obavljeno</string>
+    <string name="widget_sample_name">Popis za kupnju</string>
+    <string name="widget_sample_1">Mlijeko</string>
+    <string name="widget_sample_2">Kruh</string>
+    <string name="widget_sample_3">Jabuke</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Usporedi</string>
@@ -360,4 +378,45 @@
     <string name="sign_in_other_account">Mapa s vašim bilješkama ne pripada ovom računu. Odaberite račun kojem pripada ili se najprije odjavite u postavkama.</string>
     <string name="sign_in_not_available">Google ne dopušta prijavu na ovom telefonu ili za ovu verziju aplikacije. Potrebne su usluge Google Playa. Vaše bilješke ostaju na telefonu.</string>
     <string name="message_setting_failed">Postavku nije moguće pohraniti. Je li pohrana telefona puna?</string>
+    <string name="replace_in_note">Zamijeni u bilješci</string>
+    <string name="replace_with">Zamijeni s</string>
+    <string name="replace">Zamijeni</string>
+    <string name="replace_all_short">Sve</string>
+    <string name="replace_all">Zamijeni sve</string>
+    <string name="boxes">Potvrdni okviri</string>
+    <string name="boxes_selected">Okviri u odabranim retcima</string>
+    <string name="boxes_everywhere">Svi okviri u bilješci</string>
+    <string name="boxes_move_done">Premjesti obavljene na kraj</string>
+    <string name="boxes_uncheck">Poništi sve oznake</string>
+    <string name="boxes_delete_done">Izbriši obavljene stavke</string>
+    <string name="message_replaced">Zamijenjeno: %1$s</string>
+    <string name="message_boxes_moved">Premješteno na kraj: %1$s</string>
+    <string name="message_boxes_unchecked">Poništene oznake: %1$s</string>
+    <string name="message_boxes_deleted">Izbrisane stavke: %1$s</string>
+    <string name="message_boxes_kept">Ništa nije izbrisano. Unutar obavljenih stavki ima neobavljenih.</string>
+    <string name="message_nothing_to_change">Nema se što promijeniti</string>
+    <string name="message_too_large">Bilješka bi postala veća od 2 MB. Ništa nije promijenjeno.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Nova mapa</string>
+    <string name="create_folder_name">Bilješke</string>
+    <string name="create">Izradi</string>
+    <string name="create_folder_exists">Ovdje već postoji mapa „%1$s”.</string>
+    <string name="create_folder_failed">Google disk nije dostupan ili je odbio zahtjev. Možete pokušati ponovno: time neće nastati druga mapa.</string>
+    <string name="create_folder_not_allowed">Google ne dopušta da ovdje izradite mapu. Odaberite drugo mjesto.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nove verzije</string>
+    <string name="updates_own_build">Ovu verziju ažurira njezin vlasnik. Izdanja na GitHubu druga su aplikacija.</string>
+    <string name="updates_check">Provjeri ima li nove verzije</string>
+    <string name="updates_check_explanation">Šalje upit GitHubu. Ništa se ne preuzima i ne instalira bez vašeg pristanka.</string>
+    <string name="updates_checking">Provjerava se…</string>
+    <string name="updates_none">Nema novije verzije</string>
+    <string name="updates_found">Dostupna je verzija %1$s</string>
+    <string name="updates_open">Otvori stranicu izdanja</string>
+    <string name="updates_unreachable">GitHub nije dostupan. Provjerite vezu.</string>
+    <string name="updates_limited">GitHub trenutačno ne prihvaća više zahtjeva s ove mreže. Pokušajte ponovno za sat vremena.</string>
+    <string name="updates_unreadable">GitHub je dao neočekivan odgovor. Dodirnite „Izvorni kôd” da biste ondje potražili nove verzije.</string>
+    <string name="updates_daily">Provjeravaj jednom dnevno</string>
+    <string name="updates_daily_explanation">Kad otvorite aplikaciju. GitHub vidi IP adresu zahtjeva, ali ništa o vašim bilješkama ni o Google računu.</string>
 </resources>

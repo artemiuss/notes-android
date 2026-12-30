@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">تحديث</string>
+    <string name="update_allow">فتح الإعدادات</string>
+    <string name="update_blocked">لا يسمح Android بعملية التثبيت هذه. قد يكون هناك قيد على الهاتف يمنعها. لم يتغيّر التطبيق.</string>
+    <string name="update_close">إغلاق</string>
+    <string name="update_confirming">يسألك Android عمّا إذا كنت تريد تحديث التطبيق. تم حفظ ملاحظاتك. بعد التحديث، افتح التطبيق مرة أخرى.</string>
+    <string name="update_continue">متابعة</string>
+    <string name="update_declined">لم يتم تثبيت التحديث. لم يتغيّر التطبيق.</string>
+    <string name="update_download">تنزيل</string>
+    <string name="update_downloading">جارٍ تنزيل الإصدار \u2068%1$s\u2069، \u2068%2$s\u2069</string>
+    <string name="update_incompatible">لا يعمل هذا الإصدار على هذا الهاتف. لم يتغيّر التطبيق.</string>
+    <string name="update_installing">جارٍ التثبيت. تم حفظ ملاحظاتك. سيُغلق Android التطبيق الآن، فافتحه مرة أخرى بعد التحديث.</string>
+    <string name="update_metered">قد تفرض هذه الشبكة رسومًا على البيانات. حجم تنزيل الإصدار \u2068%1$s\u2069 هو \u2068%2$s\u2069.</string>
+    <string name="update_no_space">لا توجد مساحة فارغة كافية على الهاتف. لم يتغيّر التطبيق.</string>
+    <string name="update_not_allowed">يطلب Android إذنك أولًا. فعِّل الإذن لهذا التطبيق في إعدادات الهاتف ثم ارجع. بعد ذلك يستمر التحديث تلقائيًا.</string>
+    <string name="update_not_saved">تعذّر حفظ نص ملاحظة مفتوحة، لذا تم إيقاف التحديث. ارجع إلى تلك الملاحظة أولًا.</string>
+    <string name="update_refused">تعذّر على Android تثبيت التحديث. لم يتغيّر التطبيق.</string>
+    <string name="update_unreadable">وصل ردّ غير متوقّع من GitHub. راجِع صفحة الإصدار.</string>
+    <string name="update_wrong_file">الملف الذي تم تنزيله ليس التحديث المتوقّع. تم حذف الملف، ولم يتغيّر التطبيق.</string>
+    <string name="update_wrong_key">التحديث غير موقَّع بمفتاح هذا التطبيق، لذا لم يتم تثبيته. لم يتغيّر التطبيق.</string>
+    <string name="update_title">تحديث التطبيق</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">আপডেট করুন</string>
+    <string name="update_allow">সেটিংস খুলুন</string>
+    <string name="update_blocked">Android এটি ইনস্টল করার অনুমতি দেয় না। হয়ত ফোনে এর উপর কোনও বিধিনিষেধ আছে। কিছুই পরিবর্তন হয়নি।</string>
+    <string name="update_close">বন্ধ করুন</string>
+    <string name="update_confirming">অ্যাপ আপডেট করা হবে কিনা, Android তা জিজ্ঞাসা করছে। আপনার নোট সেভ করা আছে। আপডেটের পরে অ্যাপটি আবার খুলুন।</string>
+    <string name="update_continue">চালিয়ে যান</string>
+    <string name="update_declined">আপডেট ইনস্টল করা হয়নি। কিছুই পরিবর্তন হয়নি।</string>
+    <string name="update_download">ডাউনলোড করুন</string>
+    <string name="update_downloading">ভার্সন %1$s ডাউনলোড হচ্ছে, %2$s</string>
+    <string name="update_incompatible">এই ভার্সন এই ফোনে কাজ করে না। কিছুই পরিবর্তন হয়নি।</string>
+    <string name="update_installing">ইনস্টল করা হচ্ছে। আপনার নোট সেভ করা আছে। Android এখন অ্যাপটি বন্ধ করে দেবে; আপডেটের পরে এটি আবার খুলুন।</string>
+    <string name="update_metered">এই নেটওয়ার্কে ডেটার জন্য চার্জ লাগতে পারে। ভার্সন %1$s ডাউনলোডের সাইজ %2$s।</string>
+    <string name="update_no_space">ফোনে যথেষ্ট খালি জায়গা নেই। কিছুই পরিবর্তন হয়নি।</string>
+    <string name="update_not_allowed">Android প্রথমে আপনার অনুমতি চায়। ফোনের সেটিংসে এই অ্যাপের জন্য অনুমতি চালু করে ফিরে আসুন। তারপর আপডেট নিজে থেকেই এগিয়ে যাবে।</string>
+    <string name="update_not_saved">খোলা একটি নোটের টেক্সট সেভ করা যায়নি, তাই আপডেট থামানো হয়েছে। আগে সেই নোটে ফিরে যান।</string>
+    <string name="update_refused">Android আপডেট ইনস্টল করতে পারেনি। কিছুই পরিবর্তন হয়নি।</string>
+    <string name="update_unreadable">GitHub থেকে অপ্রত্যাশিত উত্তর এসেছে। রিলিজের পৃষ্ঠাটি দেখুন।</string>
+    <string name="update_wrong_file">ডাউনলোড করা ফাইলটি প্রত্যাশিত আপডেট নয়। ফাইলটি মুছে ফেলা হয়েছে এবং কিছুই পরিবর্তন হয়নি।</string>
+    <string name="update_wrong_key">আপডেটটি এই অ্যাপের কী দিয়ে সাইন করা নয়, তাই ইনস্টল করা হয়নি। কিছুই পরিবর্তন হয়নি।</string>
+    <string name="update_title">অ্যাপ আপডেট করুন</string>
+</resources>

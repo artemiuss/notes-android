@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">به‌روزرسانی</string>
+    <string name="update_allow">باز کردن تنظیمات</string>
+    <string name="update_blocked">\u200FAndroid این نصب را مجاز نمی‌داند. شاید تلفن برای آن محدودیتی داشته باشد. برنامه تغییری نکرده است.</string>
+    <string name="update_close">بستن</string>
+    <string name="update_confirming">\u200FAndroid می‌پرسد که آیا برنامه به‌روزرسانی شود یا نه. یادداشت‌هایتان ذخیره شده‌اند. پس از به‌روزرسانی، برنامه را دوباره باز کنید.</string>
+    <string name="update_continue">ادامه</string>
+    <string name="update_declined">به‌روزرسانی نصب نشد. برنامه تغییری نکرده است.</string>
+    <string name="update_download">بارگیری</string>
+    <string name="update_downloading">درحال بارگیری نسخه \u2068%1$s\u2069، \u2068%2$s\u2069</string>
+    <string name="update_incompatible">این نسخه در این تلفن کار نمی‌کند. برنامه تغییری نکرده است.</string>
+    <string name="update_installing">درحال نصب. یادداشت‌هایتان ذخیره شده‌اند. Android اکنون برنامه را می‌بندد؛ پس از به‌روزرسانی دوباره آن را باز کنید.</string>
+    <string name="update_metered">این شبکه ممکن است برای داده هزینه دریافت کند. حجم بارگیری نسخه \u2068%1$s\u2069 برابر با \u2068%2$s\u2069 است.</string>
+    <string name="update_no_space">فضای خالی کافی در تلفن وجود ندارد. برنامه تغییری نکرده است.</string>
+    <string name="update_not_allowed">\u200FAndroid ابتدا اجازه شما را می‌خواهد. در تنظیمات تلفن، آن را برای این برنامه روشن کنید و برگردید. سپس به‌روزرسانی خودبه‌خود ادامه می‌یابد.</string>
+    <string name="update_not_saved">متن یکی از یادداشت‌های باز ذخیره نشد، بنابراین به‌روزرسانی متوقف شد. ابتدا به آن یادداشت برگردید.</string>
+    <string name="update_refused">\u200FAndroid نتوانست به‌روزرسانی را نصب کند. برنامه تغییری نکرده است.</string>
+    <string name="update_unreadable">\u200FGitHub پاسخ غیرمنتظره‌ای داد. صفحه انتشار را ببینید.</string>
+    <string name="update_wrong_file">فایل بارگیری‌شده به‌روزرسانی مورد انتظار نیست. این فایل حذف شد و برنامه تغییری نکرده است.</string>
+    <string name="update_wrong_key">به‌روزرسانی با کلید این برنامه امضا نشده است، بنابراین نصب نشد. برنامه تغییری نکرده است.</string>
+    <string name="update_title">به‌روزرسانی برنامه</string>
+</resources>

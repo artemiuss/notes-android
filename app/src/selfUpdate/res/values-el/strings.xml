@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Ενημέρωση</string>
+    <string name="update_allow">Άνοιγμα των ρυθμίσεων</string>
+    <string name="update_blocked">Το Android δεν επιτρέπει αυτήν την εγκατάσταση. Ίσως το τηλέφωνο έχει κάποιον περιορισμό. Δεν έχει αλλάξει τίποτα.</string>
+    <string name="update_close">Κλείσιμο</string>
+    <string name="update_confirming">Το Android ρωτά αν θα ενημερωθεί η εφαρμογή. Οι σημειώσεις σας έχουν αποθηκευτεί. Μετά την ενημέρωση, ανοίξτε ξανά την εφαρμογή.</string>
+    <string name="update_continue">Συνέχεια</string>
+    <string name="update_declined">Η ενημέρωση δεν εγκαταστάθηκε. Δεν έχει αλλάξει τίποτα.</string>
+    <string name="update_download">Λήψη</string>
+    <string name="update_downloading">Λήψη της έκδοσης %1$s, %2$s</string>
+    <string name="update_incompatible">Αυτή η έκδοση δεν λειτουργεί σε αυτό το τηλέφωνο. Δεν έχει αλλάξει τίποτα.</string>
+    <string name="update_installing">Εγκατάσταση. Οι σημειώσεις σας έχουν αποθηκευτεί. Το Android κλείνει τώρα την εφαρμογή· ανοίξτε την ξανά μετά την ενημέρωση.</string>
+    <string name="update_metered">Αυτό το δίκτυο μπορεί να χρεώνει τα δεδομένα. Το μέγεθος λήψης της έκδοσης %1$s είναι %2$s.</string>
+    <string name="update_no_space">Δεν υπάρχει αρκετός ελεύθερος χώρος στο τηλέφωνο. Δεν έχει αλλάξει τίποτα.</string>
+    <string name="update_not_allowed">Το Android ζητά πρώτα την άδειά σας. Ενεργοποιήστε την για αυτήν την εφαρμογή στις ρυθμίσεις του τηλεφώνου και επιστρέψτε. Μετά, η ενημέρωση συνεχίζεται μόνη της.</string>
+    <string name="update_not_saved">Δεν ήταν δυνατή η αποθήκευση του κειμένου μιας ανοιχτής σημείωσης, γι’ αυτό η ενημέρωση σταμάτησε. Επιστρέψτε πρώτα σε αυτήν τη σημείωση.</string>
+    <string name="update_refused">Το Android δεν μπόρεσε να εγκαταστήσει την ενημέρωση. Δεν έχει αλλάξει τίποτα.</string>
+    <string name="update_unreadable">Το GitHub έδωσε μη αναμενόμενη απάντηση. Δείτε τη σελίδα της έκδοσης.</string>
+    <string name="update_wrong_file">Το αρχείο που λήφθηκε δεν είναι η αναμενόμενη ενημέρωση. Διαγράφηκε και δεν έχει αλλάξει τίποτα.</string>
+    <string name="update_wrong_key">Η ενημέρωση δεν είναι υπογεγραμμένη με το κλειδί αυτής της εφαρμογής, γι’ αυτό δεν εγκαταστάθηκε. Δεν έχει αλλάξει τίποτα.</string>
+    <string name="update_title">Ενημέρωση της εφαρμογής</string>
+</resources>

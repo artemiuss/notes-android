@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Akses tidak diberikan. Tanpa akses, penyegerakan tidak dapat berfungsi.</string>
     <string name="drive_unreachable">Google Drive tidak dapat dihubungi. Semak sambungan internet.</string>
     <string name="my_drive">Drive Saya</string>
-    <string name="folder_explanation">Buka folder yang mengandungi nota anda. Fail .md dan .txt di dalamnya disegerakkan; subfolder tidak disegerakkan.</string>
+    <string name="folder_explanation">Buka folder yang mengandungi nota anda, atau buat folder baharu. Fail .md dan .txt di dalamnya disegerakkan; subfolder tidak disegerakkan.</string>
     <string name="no_subfolders">Tiada subfolder di sini</string>
     <string name="use_this_folder">Gunakan folder ini</string>
     <string name="connect_folder">Sambungkan folder</string>
@@ -276,6 +276,24 @@
     <string name="leave_full_screen">Keluar daripada skrin penuh</string>
     <string name="copy_as_utf8">Buat salinan yang boleh diedit</string>
     <string name="widget_description">Memulakan nota baharu</string>
+    <string name="widget_note">Nota</string>
+    <string name="widget_note_description">Menunjukkan salah satu nota anda. Kotak semak di dalamnya boleh ditandai.</string>
+    <string name="widget_choose">Ketik untuk memilih nota</string>
+    <string name="widget_choose_title">Pilih nota</string>
+    <string name="widget_no_notes">Belum ada nota. Tulis nota dalam apl dahulu.</string>
+    <string name="widget_gone">Nota ini tiada lagi pada telefon. Ketik untuk memilih nota lain.</string>
+    <string name="widget_unreadable">Nota tidak dapat dibaca. Ketik untuk membuka apl.</string>
+    <string name="widget_empty">Nota ini kosong</string>
+    <string name="widget_end">Sambungan nota ada dalam apl</string>
+    <string name="widget_locked">Dikunci</string>
+    <string name="widget_changed">Nota telah berubah. Lihat sekali lagi.</string>
+    <string name="widget_not_saved">Tidak disimpan. Cuba lagi.</string>
+    <string name="widget_box_open">Belum selesai</string>
+    <string name="widget_box_done">Selesai</string>
+    <string name="widget_sample_name">Senarai beli-belah</string>
+    <string name="widget_sample_1">Susu</string>
+    <string name="widget_sample_2">Roti</string>
+    <string name="widget_sample_3">Epal</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Bandingkan</string>
@@ -340,4 +358,45 @@
     <string name="sign_in_other_account">Ini bukan akaun yang memiliki folder nota anda. Pilih akaun tersebut, atau log keluar dalam tetapan dahulu.</string>
     <string name="sign_in_not_available">Google tidak membenarkan log masuk pada telefon ini atau untuk versi apl ini. Log masuk memerlukan perkhidmatan Google Play. Nota anda kekal pada telefon.</string>
     <string name="message_setting_failed">Tetapan tidak dapat disimpan. Adakah storan telefon penuh?</string>
+    <string name="replace_in_note">Ganti dalam nota</string>
+    <string name="replace_with">Ganti dengan</string>
+    <string name="replace">Ganti</string>
+    <string name="replace_all_short">Semua</string>
+    <string name="replace_all">Ganti semua</string>
+    <string name="boxes">Kotak semak</string>
+    <string name="boxes_selected">Kotak semak dalam baris yang dipilih</string>
+    <string name="boxes_everywhere">Semua kotak semak dalam nota</string>
+    <string name="boxes_move_done">Alihkan item selesai ke hujung</string>
+    <string name="boxes_uncheck">Nyahtanda semua</string>
+    <string name="boxes_delete_done">Padam item selesai</string>
+    <string name="message_replaced">Diganti: %1$s</string>
+    <string name="message_boxes_moved">Dialihkan ke hujung: %1$s</string>
+    <string name="message_boxes_unchecked">Dinyahtanda: %1$s</string>
+    <string name="message_boxes_deleted">Item dipadam: %1$s</string>
+    <string name="message_boxes_kept">Tiada apa-apa yang dipadam. Terdapat item yang belum selesai di dalam item yang selesai.</string>
+    <string name="message_nothing_to_change">Tiada apa-apa untuk diubah</string>
+    <string name="message_too_large">Nota akan menjadi lebih besar daripada 2 MB. Tiada apa-apa yang diubah.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Folder baharu</string>
+    <string name="create_folder_name">Nota</string>
+    <string name="create">Buat</string>
+    <string name="create_folder_exists">Sudah ada folder “%1$s” di sini.</string>
+    <string name="create_folder_failed">Google Drive tidak dapat dihubungi atau telah menolak permintaan. Anda boleh cuba lagi: folder kedua tidak akan dibuat.</string>
+    <string name="create_folder_not_allowed">Google tidak membenarkan anda membuat folder di sini. Pilih tempat lain.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Versi baharu</string>
+    <string name="updates_own_build">Kemas kini untuk binaan ini datang daripada pembinanya. Keluaran di GitHub ialah apl yang berbeza.</string>
+    <string name="updates_check">Semak versi baharu</string>
+    <string name="updates_check_explanation">Bertanya kepada GitHub. Tiada apa-apa yang dimuat turun atau dipasang tanpa persetujuan anda.</string>
+    <string name="updates_checking">Menyemak…</string>
+    <string name="updates_none">Tiada versi yang lebih baharu</string>
+    <string name="updates_found">Versi %1$s tersedia</string>
+    <string name="updates_open">Buka halaman keluaran</string>
+    <string name="updates_unreachable">GitHub tidak dapat dihubungi. Semak sambungan internet.</string>
+    <string name="updates_limited">GitHub tidak menerima permintaan lagi daripada rangkaian ini buat masa ini. Cuba lagi selepas sejam.</string>
+    <string name="updates_unreadable">GitHub memberikan jawapan yang tidak dijangka. Ketik “Kod sumber” untuk mencari versi baharu di sana.</string>
+    <string name="updates_daily">Semak sekali sehari</string>
+    <string name="updates_daily_explanation">Apabila anda membuka apl. GitHub melihat alamat IP permintaan, tetapi tidak mengetahui apa-apa tentang nota atau Akaun Google anda.</string>
 </resources>

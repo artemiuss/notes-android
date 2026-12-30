@@ -187,7 +187,7 @@
     <string name="sign_in_refused">অ্যাক্সেসের অনুমতি দেওয়া হয়নি। এটি ছাড়া সিঙ্ক কাজ করবে না।</string>
     <string name="drive_unreachable">Google Drive-এ পৌঁছানো যায়নি। ইন্টারনেট কানেকশন দেখুন।</string>
     <string name="my_drive">আমার ড্রাইভ</string>
-    <string name="folder_explanation">আপনার নোটের ফোল্ডারটি খুলুন। এর .md ও .txt ফাইল সিঙ্ক করা হয়; সাবফোল্ডার সিঙ্ক করা হয় না।</string>
+    <string name="folder_explanation">আপনার নোটের ফোল্ডারটি খুলুন অথবা নতুন একটি ফোল্ডার তৈরি করুন। এর .md ও .txt ফাইল সিঙ্ক করা হয়; সাবফোল্ডার সিঙ্ক করা হয় না।</string>
     <string name="no_subfolders">এখানে কোনও সাবফোল্ডার নেই</string>
     <string name="use_this_folder">এই ফোল্ডার ব্যবহার করুন</string>
     <string name="connect_folder">ফোল্ডার কানেক্ট করুন</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">ফুল-স্ক্রিন থেকে বেরিয়ে আসুন</string>
     <string name="copy_as_utf8">এডিট করার মতো কপি তৈরি করুন</string>
     <string name="widget_description">নতুন নোট শুরু করে</string>
+    <string name="widget_note">নোট</string>
+    <string name="widget_note_description">আপনার একটি নোট দেখায়। এর চেকবক্সে টিক দেওয়া যায়।</string>
+    <string name="widget_choose">নোট বেছে নিতে ট্যাপ করুন</string>
+    <string name="widget_choose_title">নোট বেছে নিন</string>
+    <string name="widget_no_notes">এখনও কোনও নোট নেই। আগে অ্যাপে একটি নোট লিখুন।</string>
+    <string name="widget_gone">এই নোটটি আর ফোনে নেই। অন্য নোট বেছে নিতে ট্যাপ করুন।</string>
+    <string name="widget_unreadable">নোটগুলি পড়া যাচ্ছে না। অ্যাপ খুলতে ট্যাপ করুন।</string>
+    <string name="widget_empty">নোটটি খালি</string>
+    <string name="widget_end">নোটের বাকি অংশ অ্যাপে আছে</string>
+    <string name="widget_locked">লক করা আছে</string>
+    <string name="widget_changed">নোটটি পরিবর্তন হয়েছে। আবার দেখুন।</string>
+    <string name="widget_not_saved">সেভ করা হয়নি। আবার চেষ্টা করুন।</string>
+    <string name="widget_box_open">সম্পন্ন হয়নি</string>
+    <string name="widget_box_done">সম্পন্ন হয়েছে</string>
+    <string name="widget_sample_name">কেনাকাটার তালিকা</string>
+    <string name="widget_sample_1">দুধ</string>
+    <string name="widget_sample_2">পাউরুটি</string>
+    <string name="widget_sample_3">আপেল</string>
 
     <!-- Comparing two versions -->
     <string name="compare">তুলনা করুন</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">আপনার নোটের ফোল্ডারটি এই অ্যাকাউন্টের নয়। যে অ্যাকাউন্টের ফোল্ডার সেটি বেছে নিন, অথবা আগে সেটিংসে গিয়ে সাইন-আউট করুন।</string>
     <string name="sign_in_not_available">Google এই ফোনে বা অ্যাপের এই ভার্সনে সাইন-ইন করার অনুমতি দেয় না। এর জন্য Google Play পরিষেবা প্রয়োজন। আপনার নোট ফোনেই থাকবে।</string>
     <string name="message_setting_failed">সেটিং সেভ করা যায়নি। ফোনের স্টোরেজ কি ভর্তি হয়ে গেছে?</string>
+    <string name="replace_in_note">নোটে বদলান</string>
+    <string name="replace_with">এটি দিয়ে বদলান</string>
+    <string name="replace">বদলান</string>
+    <string name="replace_all_short">সব</string>
+    <string name="replace_all">সব বদলান</string>
+    <string name="boxes">চেকবক্স</string>
+    <string name="boxes_selected">বেছে নেওয়া লাইনের চেকবক্স</string>
+    <string name="boxes_everywhere">নোটের সব চেকবক্স</string>
+    <string name="boxes_move_done">সম্পন্ন আইটেম শেষে সরান</string>
+    <string name="boxes_uncheck">সব টিক তুলে দিন</string>
+    <string name="boxes_delete_done">সম্পন্ন আইটেম মুছুন</string>
+    <string name="message_replaced">বদলানো হয়েছে: %1$s</string>
+    <string name="message_boxes_moved">শেষে সরানো হয়েছে: %1$s</string>
+    <string name="message_boxes_unchecked">টিক তুলে দেওয়া হয়েছে: %1$s</string>
+    <string name="message_boxes_deleted">মুছে ফেলা আইটেম: %1$s</string>
+    <string name="message_boxes_kept">কিছুই মোছা হয়নি। সম্পন্ন আইটেমের ভিতরে এমন আইটেম আছে যা সম্পন্ন হয়নি।</string>
+    <string name="message_nothing_to_change">পরিবর্তন করার মতো কিছু নেই</string>
+    <string name="message_too_large">নোটটি ২ MB-এর চেয়ে বড় হয়ে যেত। কিছুই পরিবর্তন করা হয়নি।</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">নতুন ফোল্ডার</string>
+    <string name="create_folder_name">নোট</string>
+    <string name="create">তৈরি করুন</string>
+    <string name="create_folder_exists">এখানে “%1$s” নামে একটি ফোল্ডার আগে থেকেই আছে।</string>
+    <string name="create_folder_failed">Google Drive-এ পৌঁছানো যায়নি অথবা Google Drive অনুরোধ প্রত্যাখ্যান করেছে। আপনি আবার চেষ্টা করতে পারেন: এর ফলে দ্বিতীয় কোনও ফোল্ডার তৈরি হবে না।</string>
+    <string name="create_folder_not_allowed">Google আপনাকে এখানে ফোল্ডার তৈরি করার অনুমতি দেয় না। অন্য জায়গা বেছে নিন।</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">নতুন ভার্সন</string>
+    <string name="updates_own_build">এই বিল্ডের আপডেট আসে যিনি এটি তৈরি করেছেন তাঁর কাছ থেকে। GitHub-এর রিলিজগুলি আলাদা একটি অ্যাপ।</string>
+    <string name="updates_check">নতুন ভার্সন আছে কিনা দেখুন</string>
+    <string name="updates_check_explanation">GitHub-কে জিজ্ঞাসা করে। আপনার সম্মতি ছাড়া কিছুই ডাউনলোড বা ইনস্টল করা হয় না।</string>
+    <string name="updates_checking">দেখা হচ্ছে…</string>
+    <string name="updates_none">এর চেয়ে নতুন কোনও ভার্সন নেই</string>
+    <string name="updates_found">ভার্সন %1$s পাওয়া যাচ্ছে</string>
+    <string name="updates_open">রিলিজের পৃষ্ঠা খুলুন</string>
+    <string name="updates_unreachable">GitHub-এ পৌঁছানো যায়নি। ইন্টারনেট কানেকশন দেখুন।</string>
+    <string name="updates_limited">GitHub এই মুহূর্তে এই নেটওয়ার্ক থেকে আর কোনও অনুরোধ নিচ্ছে না। এক ঘণ্টা পরে আবার চেষ্টা করুন।</string>
+    <string name="updates_unreadable">GitHub থেকে অপ্রত্যাশিত উত্তর এসেছে। সেখানে নতুন ভার্সন খুঁজতে “সোর্স কোড” বিকল্পে ট্যাপ করুন।</string>
+    <string name="updates_daily">দিনে একবার দেখুন</string>
+    <string name="updates_daily_explanation">আপনি অ্যাপ খুললে দেখা হয়। GitHub অনুরোধের আইপি অ্যাড্রেস দেখতে পায়, কিন্তু আপনার নোট বা Google অ্যাকাউন্ট সম্পর্কে কিছুই জানতে পারে না।</string>
 </resources>

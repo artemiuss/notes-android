@@ -187,7 +187,7 @@
     <string name="sign_in_refused">未获得访问权限。没有该权限就无法同步。</string>
     <string name="drive_unreachable">无法连接到 Google 云端硬盘。请检查网络连接。</string>
     <string name="my_drive">我的云端硬盘</string>
-    <string name="folder_explanation">请打开存放笔记的文件夹。应用会同步其中的 .md 和 .txt 文件，但不会同步子文件夹。</string>
+    <string name="folder_explanation">请打开存放笔记的文件夹，或新建一个文件夹。应用会同步其中的 .md 和 .txt 文件，但不会同步子文件夹。</string>
     <string name="no_subfolders">这里没有子文件夹</string>
     <string name="use_this_folder">使用此文件夹</string>
     <string name="connect_folder">连接文件夹</string>
@@ -276,6 +276,24 @@
     <string name="leave_full_screen">退出全屏</string>
     <string name="copy_as_utf8">创建可编辑的副本</string>
     <string name="widget_description">新建一条笔记</string>
+    <string name="widget_note">笔记</string>
+    <string name="widget_note_description">显示您的一条笔记，可以勾选其中的复选框。</string>
+    <string name="widget_choose">点按以选择笔记</string>
+    <string name="widget_choose_title">选择笔记</string>
+    <string name="widget_no_notes">还没有笔记。请先在应用中写一条。</string>
+    <string name="widget_gone">这条笔记已不在手机上。点按以选择其他笔记。</string>
+    <string name="widget_unreadable">无法读取笔记。点按以打开应用。</string>
+    <string name="widget_empty">这条笔记是空的</string>
+    <string name="widget_end">其余内容请在应用中查看</string>
+    <string name="widget_locked">已锁定</string>
+    <string name="widget_changed">笔记已更改，请重新查看。</string>
+    <string name="widget_not_saved">未保存，请重试。</string>
+    <string name="widget_box_open">未完成</string>
+    <string name="widget_box_done">已完成</string>
+    <string name="widget_sample_name">购物清单</string>
+    <string name="widget_sample_1">牛奶</string>
+    <string name="widget_sample_2">面包</string>
+    <string name="widget_sample_3">苹果</string>
 
     <!-- Comparing two versions -->
     <string name="compare">比较</string>
@@ -356,6 +374,30 @@
     <string name="message_boxes_moved">已移到末尾：%1$s</string>
     <string name="message_boxes_unchecked">已取消勾选：%1$s</string>
     <string name="message_boxes_deleted">已删除的项目：%1$s</string>
+    <string name="message_boxes_kept">未删除任何内容。已完成的项目中还有未完成的项目。</string>
     <string name="message_nothing_to_change">没有可更改的内容</string>
     <string name="message_too_large">笔记将超过 2 MB，未做任何更改。</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">新建文件夹</string>
+    <string name="create_folder_name">笔记</string>
+    <string name="create">创建</string>
+    <string name="create_folder_exists">此处已有名为“%1$s”的文件夹。</string>
+    <string name="create_folder_failed">无法连接到 Google 云端硬盘，或请求被拒绝。您可以重试，不会因此多出第二个文件夹。</string>
+    <string name="create_folder_not_allowed">Google 不允许您在此处创建文件夹。请选择其他位置。</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">新版本</string>
+    <string name="updates_own_build">此版本由其构建者提供更新。GitHub 上发布的是另一个应用。</string>
+    <string name="updates_check">检查新版本</string>
+    <string name="updates_check_explanation">会向 GitHub 查询。未经您同意，不会下载或安装任何内容。</string>
+    <string name="updates_checking">正在检查…</string>
+    <string name="updates_none">没有更新的版本</string>
+    <string name="updates_found">版本 %1$s 已可用</string>
+    <string name="updates_open">打开发布页面</string>
+    <string name="updates_unreachable">无法连接到 GitHub。请检查网络连接。</string>
+    <string name="updates_limited">GitHub 目前不再接受来自此网络的请求。请一小时后重试。</string>
+    <string name="updates_unreadable">GitHub 返回了意外的响应。请点按“源代码”，在那里查看是否有新版本。</string>
+    <string name="updates_daily">每天检查一次</string>
+    <string name="updates_daily_explanation">在您打开应用时检查。GitHub 会看到请求的 IP 地址，但不会获知与您的笔记或 Google 账号有关的任何信息。</string>
 </resources>

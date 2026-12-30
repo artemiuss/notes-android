@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">અપડેટ કરો</string>
+    <string name="update_allow">સેટિંગ ખોલો</string>
+    <string name="update_blocked">Android આ ઇન્સ્ટૉલ કરવાની મંજૂરી આપતું નથી. કદાચ ફોન પર તેના માટે પ્રતિબંધ છે. કશું બદલાયું નથી.</string>
+    <string name="update_close">બંધ કરો</string>
+    <string name="update_confirming">ઍપ અપડેટ કરવી કે નહીં તે Android પૂછે છે. તમારી નોંધો સાચવેલી છે. અપડેટ પછી ઍપ ફરી ખોલો.</string>
+    <string name="update_continue">આગળ વધો</string>
+    <string name="update_declined">અપડેટ ઇન્સ્ટૉલ થયું નથી. કશું બદલાયું નથી.</string>
+    <string name="update_download">ડાઉનલોડ કરો</string>
+    <string name="update_downloading">વર્ઝન %1$s ડાઉનલોડ થાય છે, %2$s</string>
+    <string name="update_incompatible">આ વર્ઝન આ ફોન પર કામ કરતું નથી. કશું બદલાયું નથી.</string>
+    <string name="update_installing">ઇન્સ્ટૉલ થઈ રહ્યું છે. તમારી નોંધો સાચવેલી છે. Android હવે ઍપ બંધ કરશે; અપડેટ પછી તેને ફરી ખોલો.</string>
+    <string name="update_metered">આ નેટવર્ક પર ડેટા માટે શુલ્ક લાગી શકે છે. વર્ઝન %1$s ના ડાઉનલોડનું કદ %2$s છે.</string>
+    <string name="update_no_space">ફોન પર પૂરતી ખાલી જગ્યા નથી. કશું બદલાયું નથી.</string>
+    <string name="update_not_allowed">Android પહેલાં તમારી પરવાનગી માગે છે. ફોનના સેટિંગમાં આ ઍપ માટે પરવાનગી ચાલુ કરો અને પાછા આવો. ત્યાર પછી અપડેટ આપમેળે આગળ વધશે.</string>
+    <string name="update_not_saved">ખુલ્લી નોંધનું લખાણ સાચવી શકાયું નથી, તેથી અપડેટ રોકવામાં આવ્યું છે. પહેલાં તે નોંધ પર પાછા જાઓ.</string>
+    <string name="update_refused">Android અપડેટ ઇન્સ્ટૉલ કરી શક્યું નથી. કશું બદલાયું નથી.</string>
+    <string name="update_unreadable">GitHub તરફથી અણધાર્યો જવાબ મળ્યો. રિલીઝનું પેજ જુઓ.</string>
+    <string name="update_wrong_file">ડાઉનલોડ કરેલી ફાઇલ અપેક્ષિત અપડેટ નથી. તેને ડિલીટ કરવામાં આવી છે અને કશું બદલાયું નથી.</string>
+    <string name="update_wrong_key">અપડેટ આ ઍપની કી વડે સાઇન કરેલું નથી, તેથી તે ઇન્સ્ટૉલ થયું નથી. કશું બદલાયું નથી.</string>
+    <string name="update_title">ઍપ અપડેટ કરો</string>
+</resources>

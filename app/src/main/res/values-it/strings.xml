@@ -187,7 +187,7 @@
     <string name="sign_in_refused">L’accesso non è stato concesso. Senza, la sincronizzazione non può funzionare.</string>
     <string name="drive_unreachable">Google Drive non è raggiungibile. Controlla la connessione.</string>
     <string name="my_drive">Il mio Drive</string>
-    <string name="folder_explanation">Apri la cartella con le tue note. I suoi file .md e .txt vengono sincronizzati, le sottocartelle no.</string>
+    <string name="folder_explanation">Apri la cartella con le tue note o creane una nuova. I suoi file .md e .txt vengono sincronizzati, le sottocartelle no.</string>
     <string name="no_subfolders">Nessuna sottocartella qui</string>
     <string name="use_this_folder">Usa questa cartella</string>
     <string name="connect_folder">Collega la cartella</string>
@@ -292,6 +292,24 @@
     <string name="leave_full_screen">Esci da schermo intero</string>
     <string name="copy_as_utf8">Crea una copia modificabile</string>
     <string name="widget_description">Crea una nuova nota</string>
+    <string name="widget_note">Nota</string>
+    <string name="widget_note_description">Mostra una delle tue note. Le sue caselle si possono spuntare.</string>
+    <string name="widget_choose">Tocca per scegliere una nota</string>
+    <string name="widget_choose_title">Scegli una nota</string>
+    <string name="widget_no_notes">Non ci sono ancora note. Prima scrivine una nell’app.</string>
+    <string name="widget_gone">Questa nota non è più sul telefono. Tocca per sceglierne un’altra.</string>
+    <string name="widget_unreadable">Impossibile leggere le note. Tocca per aprire l’app.</string>
+    <string name="widget_empty">La nota è vuota</string>
+    <string name="widget_end">La nota continua nell’app</string>
+    <string name="widget_locked">Bloccato</string>
+    <string name="widget_changed">La nota è stata modificata. Guarda di nuovo.</string>
+    <string name="widget_not_saved">Non salvato. Riprova.</string>
+    <string name="widget_box_open">Non completata</string>
+    <string name="widget_box_done">Completata</string>
+    <string name="widget_sample_name">Lista della spesa</string>
+    <string name="widget_sample_1">Latte</string>
+    <string name="widget_sample_2">Pane</string>
+    <string name="widget_sample_3">Mele</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Confronta</string>
@@ -360,4 +378,45 @@
     <string name="sign_in_other_account">La cartella delle tue note appartiene a un altro account. Scegli quell’account oppure prima esci da quell’account nelle impostazioni.</string>
     <string name="sign_in_not_available">Google non consente l’accesso su questo telefono o per questa versione dell’app. Serve Google Play Services. Le tue note restano sul telefono.</string>
     <string name="message_setting_failed">Impossibile salvare l’impostazione. La memoria del telefono è piena?</string>
+    <string name="replace_in_note">Sostituisci nella nota</string>
+    <string name="replace_with">Sostituisci con</string>
+    <string name="replace">Sostituisci</string>
+    <string name="replace_all_short">Tutto</string>
+    <string name="replace_all">Sostituisci tutto</string>
+    <string name="boxes">Caselle</string>
+    <string name="boxes_selected">Caselle nelle righe selezionate</string>
+    <string name="boxes_everywhere">Tutte le caselle della nota</string>
+    <string name="boxes_move_done">Sposta le voci completate alla fine</string>
+    <string name="boxes_uncheck">Deseleziona tutto</string>
+    <string name="boxes_delete_done">Elimina le voci completate</string>
+    <string name="message_replaced">Sostituzioni: %1$s</string>
+    <string name="message_boxes_moved">Spostate alla fine: %1$s</string>
+    <string name="message_boxes_unchecked">Caselle deselezionate: %1$s</string>
+    <string name="message_boxes_deleted">Voci eliminate: %1$s</string>
+    <string name="message_boxes_kept">Non è stato eliminato nulla. Le voci completate ne contengono altre non completate.</string>
+    <string name="message_nothing_to_change">Non c’è nulla da modificare</string>
+    <string name="message_too_large">La nota supererebbe i 2 MB. Non è stato modificato nulla.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Nuova cartella</string>
+    <string name="create_folder_name">Note</string>
+    <string name="create">Crea</string>
+    <string name="create_folder_exists">Qui c’è già una cartella “%1$s”.</string>
+    <string name="create_folder_failed">Google Drive non è raggiungibile o ha rifiutato la richiesta. Puoi riprovare: non verrà creata una seconda cartella.</string>
+    <string name="create_folder_not_allowed">Google non ti consente di creare una cartella qui. Scegli un’altra posizione.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nuove versioni</string>
+    <string name="updates_own_build">Questa build riceve gli aggiornamenti dal suo proprietario. Le versioni pubblicate su GitHub sono un’altra app.</string>
+    <string name="updates_check">Verifica se c’è una nuova versione</string>
+    <string name="updates_check_explanation">Chiede a GitHub. Non viene scaricato né installato nulla senza il tuo consenso.</string>
+    <string name="updates_checking">Verifica…</string>
+    <string name="updates_none">Non c’è una versione più recente</string>
+    <string name="updates_found">È disponibile la versione %1$s</string>
+    <string name="updates_open">Apri la pagina della versione</string>
+    <string name="updates_unreachable">GitHub non è raggiungibile. Controlla la connessione.</string>
+    <string name="updates_limited">Al momento GitHub non accetta altre richieste da questa rete. Riprova tra un’ora.</string>
+    <string name="updates_unreadable">GitHub ha dato una risposta inattesa. Tocca “Codice sorgente” per cercare lì le nuove versioni.</string>
+    <string name="updates_daily">Verifica una volta al giorno</string>
+    <string name="updates_daily_explanation">Quando apri l’app. GitHub vede l’indirizzo IP della richiesta, ma nulla delle tue note o del tuo account Google.</string>
 </resources>

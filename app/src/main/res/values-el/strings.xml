@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Δεν δόθηκε πρόσβαση. Χωρίς αυτήν, ο συγχρονισμός δεν μπορεί να λειτουργήσει.</string>
     <string name="drive_unreachable">Το Google Drive δεν είναι προσβάσιμο. Ελέγξτε τη σύνδεση.</string>
     <string name="my_drive">Το Drive μου</string>
-    <string name="folder_explanation">Ανοίξτε τον φάκελο με τις σημειώσεις σας. Συγχρονίζονται τα αρχεία .md και .txt που περιέχει, όχι όμως οι υποφάκελοι.</string>
+    <string name="folder_explanation">Ανοίξτε τον φάκελο με τις σημειώσεις σας ή δημιουργήστε έναν νέο. Συγχρονίζονται τα αρχεία .md και .txt που περιέχει, όχι όμως οι υποφάκελοι.</string>
     <string name="no_subfolders">Δεν υπάρχουν υποφάκελοι εδώ</string>
     <string name="use_this_folder">Χρήση αυτού του φακέλου</string>
     <string name="connect_folder">Σύνδεση φακέλου</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Έξοδος από πλήρη οθόνη</string>
     <string name="copy_as_utf8">Επεξεργάσιμο αντίγραφο</string>
     <string name="widget_description">Ξεκινά μια νέα σημείωση</string>
+    <string name="widget_note">Σημείωση</string>
+    <string name="widget_note_description">Εμφανίζει μία από τις σημειώσεις σας. Μπορείτε να σημειώνετε τα πλαίσιά της.</string>
+    <string name="widget_choose">Πατήστε για να επιλέξετε σημείωση</string>
+    <string name="widget_choose_title">Επιλέξτε σημείωση</string>
+    <string name="widget_no_notes">Δεν υπάρχουν ακόμα σημειώσεις. Γράψτε πρώτα μία στην εφαρμογή.</string>
+    <string name="widget_gone">Αυτή η σημείωση δεν υπάρχει πια στο τηλέφωνο. Πατήστε για να επιλέξετε άλλη.</string>
+    <string name="widget_unreadable">Δεν είναι δυνατή η ανάγνωση των σημειώσεων. Πατήστε για να ανοίξετε την εφαρμογή.</string>
+    <string name="widget_empty">Η σημείωση είναι κενή</string>
+    <string name="widget_end">Η σημείωση συνεχίζεται στην εφαρμογή</string>
+    <string name="widget_locked">Κλειδωμένο</string>
+    <string name="widget_changed">Η σημείωση άλλαξε. Δείτε την ξανά.</string>
+    <string name="widget_not_saved">Δεν αποθηκεύτηκε. Δοκιμάστε ξανά.</string>
+    <string name="widget_box_open">Δεν έγινε</string>
+    <string name="widget_box_done">Έγινε</string>
+    <string name="widget_sample_name">Λίστα για ψώνια</string>
+    <string name="widget_sample_1">Γάλα</string>
+    <string name="widget_sample_2">Ψωμί</string>
+    <string name="widget_sample_3">Μήλα</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Σύγκριση</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Ο φάκελος με τις σημειώσεις σας δεν ανήκει σε αυτόν τον λογαριασμό. Επιλέξτε τον λογαριασμό στον οποίο ανήκει ή κάντε πρώτα έξοδο από τις ρυθμίσεις.</string>
     <string name="sign_in_not_available">Η Google δεν επιτρέπει την είσοδο σε αυτό το τηλέφωνο ή για αυτήν την έκδοση της εφαρμογής. Απαιτούνται οι υπηρεσίες Google Play. Οι σημειώσεις σας μένουν στο τηλέφωνο.</string>
     <string name="message_setting_failed">Δεν ήταν δυνατή η αποθήκευση της ρύθμισης. Μήπως ο χώρος του τηλεφώνου είναι γεμάτος;</string>
+    <string name="replace_in_note">Αντικατάσταση στη σημείωση</string>
+    <string name="replace_with">Αντικατάσταση με</string>
+    <string name="replace">Αντικατάσταση</string>
+    <string name="replace_all_short">Όλα</string>
+    <string name="replace_all">Αντικατάσταση όλων</string>
+    <string name="boxes">Πλαίσια επιλογής</string>
+    <string name="boxes_selected">Πλαίσια στις επιλεγμένες γραμμές</string>
+    <string name="boxes_everywhere">Όλα τα πλαίσια της σημείωσης</string>
+    <string name="boxes_move_done">Μεταφορά ολοκληρωμένων στο τέλος</string>
+    <string name="boxes_uncheck">Αποεπιλογή όλων</string>
+    <string name="boxes_delete_done">Διαγραφή ολοκληρωμένων στοιχείων</string>
+    <string name="message_replaced">Αντικαταστάσεις: %1$s</string>
+    <string name="message_boxes_moved">Μεταφορές στο τέλος: %1$s</string>
+    <string name="message_boxes_unchecked">Αποεπιλογές: %1$s</string>
+    <string name="message_boxes_deleted">Διαγραμμένα στοιχεία: %1$s</string>
+    <string name="message_boxes_kept">Δεν διαγράφηκε τίποτα. Τα ολοκληρωμένα στοιχεία περιέχουν μη ολοκληρωμένα.</string>
+    <string name="message_nothing_to_change">Δεν υπάρχει τίποτα να αλλάξει</string>
+    <string name="message_too_large">Η σημείωση θα γινόταν μεγαλύτερη από 2 MB. Δεν άλλαξε τίποτα.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Νέος φάκελος</string>
+    <string name="create_folder_name">Σημειώσεις</string>
+    <string name="create">Δημιουργία</string>
+    <string name="create_folder_exists">Υπάρχει ήδη φάκελος «%1$s» εδώ.</string>
+    <string name="create_folder_failed">Το Google Drive δεν είναι προσβάσιμο ή απέρριψε το αίτημα. Μπορείτε να δοκιμάσετε ξανά: δεν θα δημιουργηθεί δεύτερος φάκελος.</string>
+    <string name="create_folder_not_allowed">Η Google δεν επιτρέπει να δημιουργήσετε φάκελο εδώ. Επιλέξτε άλλη θέση.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Νέες εκδόσεις</string>
+    <string name="updates_own_build">Αυτή η έκδοση ενημερώνεται από τον κάτοχό της. Οι εκδόσεις στο GitHub είναι διαφορετική εφαρμογή.</string>
+    <string name="updates_check">Έλεγχος για νέα έκδοση</string>
+    <string name="updates_check_explanation">Στέλνει ερώτημα στο GitHub. Δεν γίνεται λήψη ή εγκατάσταση χωρίς τη συγκατάθεσή σας.</string>
+    <string name="updates_checking">Έλεγχος…</string>
+    <string name="updates_none">Δεν υπάρχει νεότερη έκδοση</string>
+    <string name="updates_found">Διατίθεται η έκδοση %1$s</string>
+    <string name="updates_open">Άνοιγμα της σελίδας της έκδοσης</string>
+    <string name="updates_unreachable">Το GitHub δεν είναι προσβάσιμο. Ελέγξτε τη σύνδεση.</string>
+    <string name="updates_limited">Το GitHub δεν δέχεται άλλα αιτήματα από αυτό το δίκτυο προς το παρόν. Δοκιμάστε ξανά σε μία ώρα.</string>
+    <string name="updates_unreadable">Το GitHub έδωσε μη αναμενόμενη απάντηση. Πατήστε «Πηγαίος κώδικας» για να αναζητήσετε εκεί νέες εκδόσεις.</string>
+    <string name="updates_daily">Έλεγχος μία φορά την ημέρα</string>
+    <string name="updates_daily_explanation">Όταν ανοίγετε την εφαρμογή. Το GitHub βλέπει τη διεύθυνση IP του αιτήματος, αλλά τίποτα για τις σημειώσεις ή τον λογαριασμό σας Google.</string>
 </resources>

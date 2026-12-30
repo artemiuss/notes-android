@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Prístup nebol udelený. Bez neho synchronizácia nemôže fungovať.</string>
     <string name="drive_unreachable">Disk Google nie je dostupný. Skontrolujte pripojenie.</string>
     <string name="my_drive">Môj disk</string>
-    <string name="folder_explanation">Otvorte priečinok so svojimi poznámkami. Synchronizujú sa súbory .md a .txt priamo v ňom, podpriečinky nie.</string>
+    <string name="folder_explanation">Otvorte priečinok so svojimi poznámkami alebo vytvorte nový. Synchronizujú sa súbory .md a .txt priamo v ňom, podpriečinky nie.</string>
     <string name="no_subfolders">Nie sú tu žiadne podpriečinky</string>
     <string name="use_this_folder">Použiť tento priečinok</string>
     <string name="connect_folder">Pripojiť priečinok</string>
@@ -300,6 +300,24 @@
     <string name="leave_full_screen">Ukončiť celú obrazovku</string>
     <string name="copy_as_utf8">Vytvoriť kópiu na úpravy</string>
     <string name="widget_description">Založí novú poznámku</string>
+    <string name="widget_note">Poznámka</string>
+    <string name="widget_note_description">Zobrazuje jednu z vašich poznámok. Políčka v nej sa dajú začiarkavať.</string>
+    <string name="widget_choose">Klepnutím vyberte poznámku</string>
+    <string name="widget_choose_title">Vyberte poznámku</string>
+    <string name="widget_no_notes">Zatiaľ žiadne poznámky. Najprv nejakú napíšte v aplikácii.</string>
+    <string name="widget_gone">Táto poznámka už v telefóne nie je. Klepnutím vyberte inú.</string>
+    <string name="widget_unreadable">Poznámky sa nedajú prečítať. Klepnutím otvorte aplikáciu.</string>
+    <string name="widget_empty">Poznámka je prázdna</string>
+    <string name="widget_end">Poznámka pokračuje v aplikácii</string>
+    <string name="widget_locked">Zamknuté</string>
+    <string name="widget_changed">Poznámka sa zmenila. Pozrite sa znova.</string>
+    <string name="widget_not_saved">Neuložené. Skúste to znova.</string>
+    <string name="widget_box_open">Nehotové</string>
+    <string name="widget_box_done">Hotové</string>
+    <string name="widget_sample_name">Nákupný zoznam</string>
+    <string name="widget_sample_1">Mlieko</string>
+    <string name="widget_sample_2">Chlieb</string>
+    <string name="widget_sample_3">Jablká</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Porovnať</string>
@@ -370,4 +388,45 @@
     <string name="sign_in_other_account">Priečinok s vašimi poznámkami nepatrí k tomuto účtu. Vyberte účet, ku ktorému patrí, alebo sa najprv odhláste v nastaveniach.</string>
     <string name="sign_in_not_available">Google v tomto telefóne alebo pre túto verziu aplikácie prihlásenie nepovoľuje. Sú naň potrebné služby Google Play. Poznámky zostávajú v telefóne.</string>
     <string name="message_setting_failed">Nastavenie sa nepodarilo uložiť. Nie je úložisko telefónu plné?</string>
+    <string name="replace_in_note">Nahradiť v poznámke</string>
+    <string name="replace_with">Nahradiť textom</string>
+    <string name="replace">Nahradiť</string>
+    <string name="replace_all_short">Všetko</string>
+    <string name="replace_all">Nahradiť všetko</string>
+    <string name="boxes">Začiarkavacie políčka</string>
+    <string name="boxes_selected">Políčka vo vybraných riadkoch</string>
+    <string name="boxes_everywhere">Všetky políčka v poznámke</string>
+    <string name="boxes_move_done">Presunúť hotové na koniec</string>
+    <string name="boxes_uncheck">Zrušiť všetky začiarknutia</string>
+    <string name="boxes_delete_done">Odstrániť hotové položky</string>
+    <string name="message_replaced">Nahradené: %1$s</string>
+    <string name="message_boxes_moved">Presunuté na koniec: %1$s</string>
+    <string name="message_boxes_unchecked">Zrušené začiarknutia: %1$s</string>
+    <string name="message_boxes_deleted">Odstránené položky: %1$s</string>
+    <string name="message_boxes_kept">Nič sa neodstránilo. Vnútri hotových položiek sú nehotové.</string>
+    <string name="message_nothing_to_change">Nie je čo meniť</string>
+    <string name="message_too_large">Poznámka by bola väčšia ako 2 MB. Nič sa nezmenilo.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Nový priečinok</string>
+    <string name="create_folder_name">Poznámky</string>
+    <string name="create">Vytvoriť</string>
+    <string name="create_folder_exists">Priečinok „%1$s“ tu už je.</string>
+    <string name="create_folder_failed">Disk Google nie je dostupný alebo požiadavku odmietol. Môžete to skúsiť znova, druhý priečinok tým nevznikne.</string>
+    <string name="create_folder_not_allowed">Google tu nedovoľuje vytvoriť priečinok. Vyberte iné miesto.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nové verzie</string>
+    <string name="updates_own_build">Túto zostavu aktualizuje jej vlastník. Vydania na GitHube sú iná aplikácia.</string>
+    <string name="updates_check">Zistiť, či je nová verzia</string>
+    <string name="updates_check_explanation">Opýta sa GitHubu. Bez vášho súhlasu sa nič nestiahne ani nenainštaluje.</string>
+    <string name="updates_checking">Zisťuje sa…</string>
+    <string name="updates_none">Novšia verzia nie je</string>
+    <string name="updates_found">Je dostupná verzia %1$s</string>
+    <string name="updates_open">Otvoriť stránku vydania</string>
+    <string name="updates_unreachable">GitHub nie je dostupný. Skontrolujte pripojenie.</string>
+    <string name="updates_limited">GitHub teraz z tejto siete neprijíma ďalšie požiadavky. Skúste to znova o hodinu.</string>
+    <string name="updates_unreadable">GitHub odpovedal neočakávane. Klepnite na „Zdrojový kód“ a skúste nové verzie nájsť tam.</string>
+    <string name="updates_daily">Zisťovať raz denne</string>
+    <string name="updates_daily_explanation">Pri otvorení aplikácie. GitHub vidí IP adresu požiadavky, ale o vašich poznámkach ani účte Google sa nič nedozvie.</string>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">അപ്‌ഡേറ്റ് ചെയ്യുക</string>
+    <string name="update_allow">ക്രമീകരണം തുറക്കുക</string>
+    <string name="update_blocked">ഇത് ഇൻസ്റ്റാൾ ചെയ്യാൻ Android അനുവദിക്കുന്നില്ല. ഫോണിൽ ഇതിന് നിയന്ത്രണമുണ്ടായിരിക്കാം. ഒന്നും മാറിയിട്ടില്ല.</string>
+    <string name="update_close">അടയ്ക്കുക</string>
+    <string name="update_confirming">ആപ്പ് അപ്‌ഡേറ്റ് ചെയ്യണോ എന്ന് Android ചോദിക്കുന്നു. നിങ്ങളുടെ കുറിപ്പുകൾ സംരക്ഷിച്ചിട്ടുണ്ട്. അപ്‌ഡേറ്റിന് ശേഷം ആപ്പ് വീണ്ടും തുറക്കുക.</string>
+    <string name="update_continue">തുടരുക</string>
+    <string name="update_declined">അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല. ഒന്നും മാറിയിട്ടില്ല.</string>
+    <string name="update_download">ഡൗൺലോഡ് ചെയ്യുക</string>
+    <string name="update_downloading">പതിപ്പ് %1$s ഡൗൺലോഡ് ചെയ്യുന്നു, %2$s</string>
+    <string name="update_incompatible">ഈ പതിപ്പ് ഈ ഫോണിൽ പ്രവർത്തിക്കില്ല. ഒന്നും മാറിയിട്ടില്ല.</string>
+    <string name="update_installing">ഇൻസ്റ്റാൾ ചെയ്യുന്നു. നിങ്ങളുടെ കുറിപ്പുകൾ സംരക്ഷിച്ചിട്ടുണ്ട്. Android ഇപ്പോൾ ആപ്പ് അടയ്ക്കും; അപ്‌ഡേറ്റിന് ശേഷം അത് വീണ്ടും തുറക്കുക.</string>
+    <string name="update_metered">ഈ നെറ്റ്‌വർക്കിൽ ഡാറ്റയ്ക്ക് നിരക്ക് ഈടാക്കിയേക്കാം. പതിപ്പ് %1$s ഡൗൺലോഡിന്റെ വലുപ്പം %2$s ആണ്.</string>
+    <string name="update_no_space">ഫോണിൽ ആവശ്യത്തിന് ഒഴിഞ്ഞ ഇടമില്ല. ഒന്നും മാറിയിട്ടില്ല.</string>
+    <string name="update_not_allowed">Android ആദ്യം നിങ്ങളുടെ അനുമതി ചോദിക്കുന്നു. ഫോണിന്റെ ക്രമീകരണത്തിൽ ഈ ആപ്പിനുള്ള അനുമതി ഓണാക്കി മടങ്ങിവരുക. തുടർന്ന് അപ്‌ഡേറ്റ് സ്വയമേവ തുടരും.</string>
+    <string name="update_not_saved">തുറന്നിരിക്കുന്ന ഒരു കുറിപ്പിലെ ടെക്സ്റ്റ് സംരക്ഷിക്കാനായില്ല, അതിനാൽ അപ്‌ഡേറ്റ് നിർത്തി. ആദ്യം ആ കുറിപ്പിലേക്ക് മടങ്ങുക.</string>
+    <string name="update_refused">Android-ന് അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യാനായില്ല. ഒന്നും മാറിയിട്ടില്ല.</string>
+    <string name="update_unreadable">GitHub-ൽ നിന്ന് അപ്രതീക്ഷിതമായ മറുപടിയാണ് ലഭിച്ചത്. റിലീസ് പേജ് നോക്കുക.</string>
+    <string name="update_wrong_file">ഡൗൺലോഡ് ചെയ്ത ഫയൽ പ്രതീക്ഷിച്ച അപ്‌ഡേറ്റ് അല്ല. അത് ഇല്ലാതാക്കി, ഒന്നും മാറിയിട്ടില്ല.</string>
+    <string name="update_wrong_key">അപ്‌ഡേറ്റ് ഈ ആപ്പിന്റെ കീ ഉപയോഗിച്ച് സൈൻ ചെയ്തിട്ടില്ല, അതിനാൽ അത് ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല. ഒന്നും മാറിയിട്ടില്ല.</string>
+    <string name="update_title">ആപ്പ് അപ്‌ഡേറ്റ് ചെയ്യുക</string>
+</resources>

@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Accesul nu a fost acordat. Fără el, sincronizarea nu poate funcționa.</string>
     <string name="drive_unreachable">Google Drive nu a putut fi accesat. Verifică conexiunea.</string>
     <string name="my_drive">Contul meu Drive</string>
-    <string name="folder_explanation">Deschide dosarul cu notele tale. Se sincronizează fișierele .md și .txt din el, nu și subdosarele.</string>
+    <string name="folder_explanation">Deschide dosarul cu notele tale sau creează unul nou. Se sincronizează fișierele .md și .txt din el, nu și subdosarele.</string>
     <string name="no_subfolders">Aici nu sunt subdosare</string>
     <string name="use_this_folder">Folosește acest dosar</string>
     <string name="connect_folder">Conectează dosarul</string>
@@ -292,6 +292,24 @@
     <string name="leave_full_screen">Ieși din ecranul complet</string>
     <string name="copy_as_utf8">Creează o copie editabilă</string>
     <string name="widget_description">Începe o notă nouă</string>
+    <string name="widget_note">Notă</string>
+    <string name="widget_note_description">Afișează una dintre notele tale. Casetele din ea pot fi bifate.</string>
+    <string name="widget_choose">Atinge ca să alegi o notă</string>
+    <string name="widget_choose_title">Alege o notă</string>
+    <string name="widget_no_notes">Încă nu există note. Scrie mai întâi una în aplicație.</string>
+    <string name="widget_gone">Această notă nu mai este pe telefon. Atinge ca să alegi alta.</string>
+    <string name="widget_unreadable">Notele nu pot fi citite. Atinge ca să deschizi aplicația.</string>
+    <string name="widget_empty">Nota este goală</string>
+    <string name="widget_end">Nota continuă în aplicație</string>
+    <string name="widget_locked">Blocat</string>
+    <string name="widget_changed">Nota s-a modificat. Uită-te din nou.</string>
+    <string name="widget_not_saved">Nesalvat. Încearcă din nou.</string>
+    <string name="widget_box_open">Neterminat</string>
+    <string name="widget_box_done">Terminat</string>
+    <string name="widget_sample_name">Listă de cumpărături</string>
+    <string name="widget_sample_1">Lapte</string>
+    <string name="widget_sample_2">Pâine</string>
+    <string name="widget_sample_3">Mere</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Compară</string>
@@ -360,4 +378,45 @@
     <string name="sign_in_other_account">Dosarul cu notele tale nu aparține acestui cont. Alege contul căruia îi aparține sau deconectează-te mai întâi din setări.</string>
     <string name="sign_in_not_available">Google nu permite conectarea pe acest telefon sau pentru această versiune a aplicației. Sunt necesare serviciile Google Play. Notele tale rămân pe telefon.</string>
     <string name="message_setting_failed">Setarea nu a putut fi stocată. Este plin spațiul de stocare al telefonului?</string>
+    <string name="replace_in_note">Înlocuiește în notă</string>
+    <string name="replace_with">Înlocuiește cu</string>
+    <string name="replace">Înlocuiește</string>
+    <string name="replace_all_short">Toate</string>
+    <string name="replace_all">Înlocuiește toate</string>
+    <string name="boxes">Casete de bifat</string>
+    <string name="boxes_selected">Casetele din rândurile selectate</string>
+    <string name="boxes_everywhere">Toate casetele din notă</string>
+    <string name="boxes_move_done">Mută la sfârșit ce e terminat</string>
+    <string name="boxes_uncheck">Debifează toate</string>
+    <string name="boxes_delete_done">Șterge elementele terminate</string>
+    <string name="message_replaced">Înlocuiri: %1$s</string>
+    <string name="message_boxes_moved">Mutate la sfârșit: %1$s</string>
+    <string name="message_boxes_unchecked">Debifate: %1$s</string>
+    <string name="message_boxes_deleted">Elemente șterse: %1$s</string>
+    <string name="message_boxes_kept">Nu s-a șters nimic. Elementele terminate conțin altele neterminate.</string>
+    <string name="message_nothing_to_change">Nu este nimic de schimbat</string>
+    <string name="message_too_large">Nota ar depăși 2 MB. Nu s-a schimbat nimic.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Dosar nou</string>
+    <string name="create_folder_name">Note</string>
+    <string name="create">Creează</string>
+    <string name="create_folder_exists">Există deja un dosar „%1$s” aici.</string>
+    <string name="create_folder_failed">Google Drive nu a putut fi accesat sau a refuzat solicitarea. Poți încerca din nou: nu se creează un al doilea dosar.</string>
+    <string name="create_folder_not_allowed">Google nu îți permite să creezi un dosar aici. Alege alt loc.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Versiuni noi</string>
+    <string name="updates_own_build">Această versiune este actualizată de proprietarul ei. Versiunile de pe GitHub sunt o altă aplicație.</string>
+    <string name="updates_check">Verifică dacă există o versiune nouă</string>
+    <string name="updates_check_explanation">Întreabă GitHub. Nimic nu se descarcă și nu se instalează fără acordul tău.</string>
+    <string name="updates_checking">Se verifică…</string>
+    <string name="updates_none">Nu există o versiune mai nouă</string>
+    <string name="updates_found">Este disponibilă versiunea %1$s</string>
+    <string name="updates_open">Deschide pagina versiunii</string>
+    <string name="updates_unreachable">GitHub nu a putut fi accesat. Verifică conexiunea.</string>
+    <string name="updates_limited">Momentan, GitHub nu mai acceptă solicitări din această rețea. Încearcă din nou peste o oră.</string>
+    <string name="updates_unreadable">GitHub a dat un răspuns neașteptat. Atinge „Cod sursă” ca să cauți acolo versiuni noi.</string>
+    <string name="updates_daily">Verifică o dată pe zi</string>
+    <string name="updates_daily_explanation">Când deschizi aplicația. GitHub vede adresa IP a solicitării, dar nimic despre notele tale sau despre contul tău Google.</string>
 </resources>

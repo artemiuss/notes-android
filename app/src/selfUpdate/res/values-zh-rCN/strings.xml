@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">更新</string>
+    <string name="update_allow">打开设置</string>
+    <string name="update_blocked">Android 不允许此次安装，手机可能对此有限制。应用没有任何变化。</string>
+    <string name="update_close">关闭</string>
+    <string name="update_confirming">Android 会询问是否更新应用。您的笔记已保存。更新后，请重新打开应用。</string>
+    <string name="update_continue">继续</string>
+    <string name="update_declined">更新未安装。应用没有任何变化。</string>
+    <string name="update_download">下载</string>
+    <string name="update_downloading">正在下载版本 %1$s，%2$s</string>
+    <string name="update_incompatible">此版本无法在这部手机上运行。应用没有任何变化。</string>
+    <string name="update_installing">正在安装。您的笔记已保存。Android 现在会关闭应用，请在更新后重新打开。</string>
+    <string name="update_metered">此网络可能会收取流量费用。版本 %1$s 的下载大小为 %2$s。</string>
+    <string name="update_no_space">手机上没有足够的可用空间。应用没有任何变化。</string>
+    <string name="update_not_allowed">Android 需要先获得您的许可。请在手机设置中为此应用开启该权限，然后返回。更新随后会自动继续。</string>
+    <string name="update_not_saved">有一条打开的笔记无法保存内容，因此更新已停止。请先返回该笔记。</string>
+    <string name="update_refused">Android 无法安装此更新。应用没有任何变化。</string>
+    <string name="update_unreadable">GitHub 返回了意外的响应。请查看发布页面。</string>
+    <string name="update_wrong_file">下载的文件不是预期的更新。该文件已删除，应用没有任何变化。</string>
+    <string name="update_wrong_key">此更新未使用本应用的密钥签名，因此未安装。应用没有任何变化。</string>
+    <string name="update_title">更新应用</string>
+</resources>

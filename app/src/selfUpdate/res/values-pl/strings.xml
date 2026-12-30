@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Aktualizuj</string>
+    <string name="update_allow">Otwórz ustawienia</string>
+    <string name="update_blocked">Android nie pozwala na tę instalację. Być może na telefonie obowiązuje ograniczenie. Nic się nie zmieniło.</string>
+    <string name="update_close">Zamknij</string>
+    <string name="update_confirming">Android pyta, czy zaktualizować aplikację. Twoje notatki są zapisane. Po aktualizacji otwórz aplikację ponownie.</string>
+    <string name="update_continue">Kontynuuj</string>
+    <string name="update_declined">Aktualizacja nie została zainstalowana. Nic się nie zmieniło.</string>
+    <string name="update_download">Pobierz</string>
+    <string name="update_downloading">Pobieranie wersji %1$s, %2$s</string>
+    <string name="update_incompatible">Ta wersja nie działa na tym telefonie. Nic się nie zmieniło.</string>
+    <string name="update_installing">Instalowanie. Twoje notatki są zapisane. Android zamknie teraz aplikację; po aktualizacji otwórz ją ponownie.</string>
+    <string name="update_metered">W tej sieci transfer danych może być płatny. Rozmiar pobieranej wersji %1$s to %2$s.</string>
+    <string name="update_no_space">Na telefonie brakuje wolnego miejsca. Nic się nie zmieniło.</string>
+    <string name="update_not_allowed">Android najpierw prosi o Twoją zgodę. Włącz ją dla tej aplikacji w ustawieniach telefonu i wróć. Aktualizacja będzie potem kontynuowana automatycznie.</string>
+    <string name="update_not_saved">Nie udało się zapisać tekstu otwartej notatki, więc aktualizacja została zatrzymana. Najpierw wróć do tej notatki.</string>
+    <string name="update_refused">Android nie mógł zainstalować aktualizacji. Nic się nie zmieniło.</string>
+    <string name="update_unreadable">GitHub odpowiedział w nieoczekiwany sposób. Zajrzyj na stronę wydania.</string>
+    <string name="update_wrong_file">Pobrany plik nie jest oczekiwaną aktualizacją. Został usunięty i nic się nie zmieniło.</string>
+    <string name="update_wrong_key">Aktualizacja nie jest podpisana kluczem tej aplikacji, więc nie została zainstalowana. Nic się nie zmieniło.</string>
+    <string name="update_title">Aktualizacja aplikacji</string>
+</resources>

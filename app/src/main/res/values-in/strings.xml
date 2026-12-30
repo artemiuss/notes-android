@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Akses tidak diberikan. Tanpa akses, sinkronisasi tidak dapat berjalan.</string>
     <string name="drive_unreachable">Google Drive tidak dapat dihubungi. Periksa koneksi internet.</string>
     <string name="my_drive">Drive Saya</string>
-    <string name="folder_explanation">Buka folder yang berisi catatan Anda. File .md dan .txt di dalamnya disinkronkan; subfolder tidak.</string>
+    <string name="folder_explanation">Buka folder yang berisi catatan Anda, atau buat folder baru. File .md dan .txt di dalamnya disinkronkan; subfolder tidak.</string>
     <string name="no_subfolders">Tidak ada subfolder di sini</string>
     <string name="use_this_folder">Gunakan folder ini</string>
     <string name="connect_folder">Hubungkan folder</string>
@@ -276,6 +276,24 @@
     <string name="leave_full_screen">Keluar dari layar penuh</string>
     <string name="copy_as_utf8">Buat salinan untuk diedit</string>
     <string name="widget_description">Memulai catatan baru</string>
+    <string name="widget_note">Catatan</string>
+    <string name="widget_note_description">Menampilkan salah satu catatan Anda. Kotak di dalamnya dapat dicentang.</string>
+    <string name="widget_choose">Ketuk untuk memilih catatan</string>
+    <string name="widget_choose_title">Pilih catatan</string>
+    <string name="widget_no_notes">Belum ada catatan. Tulis catatan di aplikasi dahulu.</string>
+    <string name="widget_gone">Catatan ini sudah tidak ada di ponsel. Ketuk untuk memilih catatan lain.</string>
+    <string name="widget_unreadable">Catatan tidak dapat dibaca. Ketuk untuk membuka aplikasi.</string>
+    <string name="widget_empty">Catatan kosong</string>
+    <string name="widget_end">Lanjutan catatan ada di aplikasi</string>
+    <string name="widget_locked">Terkunci</string>
+    <string name="widget_changed">Catatan telah berubah. Lihat lagi.</string>
+    <string name="widget_not_saved">Tidak disimpan. Coba lagi.</string>
+    <string name="widget_box_open">Belum selesai</string>
+    <string name="widget_box_done">Selesai</string>
+    <string name="widget_sample_name">Daftar belanja</string>
+    <string name="widget_sample_1">Susu</string>
+    <string name="widget_sample_2">Roti</string>
+    <string name="widget_sample_3">Apel</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Bandingkan</string>
@@ -356,6 +374,30 @@
     <string name="message_boxes_moved">Dipindahkan ke akhir: %1$s</string>
     <string name="message_boxes_unchecked">Centang dihapus: %1$s</string>
     <string name="message_boxes_deleted">Item dihapus: %1$s</string>
+    <string name="message_boxes_kept">Tidak ada yang dihapus. Di dalam item yang selesai ada item yang belum selesai.</string>
     <string name="message_nothing_to_change">Tidak ada yang perlu diubah</string>
     <string name="message_too_large">Catatan akan menjadi lebih besar dari 2 MB. Tidak ada yang diubah.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Folder baru</string>
+    <string name="create_folder_name">Catatan</string>
+    <string name="create">Buat</string>
+    <string name="create_folder_exists">Sudah ada folder “%1$s” di sini.</string>
+    <string name="create_folder_failed">Google Drive tidak dapat dihubungi atau menolak permintaan. Anda dapat mencoba lagi: ini tidak akan membuat folder kedua.</string>
+    <string name="create_folder_not_allowed">Google tidak mengizinkan Anda membuat folder di sini. Pilih tempat lain.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Versi baru</string>
+    <string name="updates_own_build">Update untuk build ini berasal dari pembuatnya. Rilis di GitHub adalah aplikasi yang berbeda.</string>
+    <string name="updates_check">Periksa versi baru</string>
+    <string name="updates_check_explanation">Menghubungi GitHub. Tidak ada yang didownload atau diinstal tanpa persetujuan Anda.</string>
+    <string name="updates_checking">Memeriksa…</string>
+    <string name="updates_none">Tidak ada versi yang lebih baru</string>
+    <string name="updates_found">Versi %1$s tersedia</string>
+    <string name="updates_open">Buka halaman rilis</string>
+    <string name="updates_unreachable">GitHub tidak dapat dihubungi. Periksa koneksi internet.</string>
+    <string name="updates_limited">Untuk saat ini GitHub tidak menerima permintaan lagi dari jaringan ini. Coba lagi setelah satu jam.</string>
+    <string name="updates_unreadable">GitHub memberikan jawaban yang tidak terduga. Ketuk “Kode sumber” untuk mencari versi baru di sana.</string>
+    <string name="updates_daily">Periksa sekali sehari</string>
+    <string name="updates_daily_explanation">Saat Anda membuka aplikasi. GitHub melihat alamat IP permintaan, tetapi tidak mengetahui apa pun tentang catatan atau Akun Google Anda.</string>
 </resources>

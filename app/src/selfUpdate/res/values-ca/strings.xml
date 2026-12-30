@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Actualitza</string>
+    <string name="update_allow">Obre la configuració</string>
+    <string name="update_blocked">Android no permet aquesta instal·lació. Potser el telèfon hi té alguna restricció. No ha canviat res.</string>
+    <string name="update_close">Tanca</string>
+    <string name="update_confirming">Android pregunta si vols actualitzar l’aplicació. Les teves notes estan desades. Després de l’actualització, torna a obrir l’aplicació.</string>
+    <string name="update_continue">Continua</string>
+    <string name="update_declined">L’actualització no s’ha instal·lat. No ha canviat res.</string>
+    <string name="update_download">Baixa</string>
+    <string name="update_downloading">S’està baixant la versió %1$s, %2$s</string>
+    <string name="update_incompatible">Aquesta versió no funciona en aquest telèfon. No ha canviat res.</string>
+    <string name="update_installing">S’està instal·lant. Les teves notes estan desades. Ara Android tanca l’aplicació; torna-la a obrir després de l’actualització.</string>
+    <string name="update_metered">És possible que aquesta xarxa cobri per les dades. La baixada de la versió %1$s és de %2$s.</string>
+    <string name="update_no_space">No hi ha prou espai lliure al telèfon. No ha canviat res.</string>
+    <string name="update_not_allowed">Primer Android et demana permís. Activa’l per a aquesta aplicació a la configuració del telèfon i torna. Llavors l’actualització continuarà sola.</string>
+    <string name="update_not_saved">No s’ha pogut desar el text d’una nota oberta, així que s’ha aturat l’actualització. Primer torna a aquella nota.</string>
+    <string name="update_refused">Android no ha pogut instal·lar l’actualització. No ha canviat res.</string>
+    <string name="update_unreadable">GitHub ha donat una resposta inesperada. Mira la pàgina de la versió.</string>
+    <string name="update_wrong_file">El fitxer baixat no és l’actualització esperada. S’ha suprimit i no ha canviat res.</string>
+    <string name="update_wrong_key">L’actualització no està signada amb la clau d’aquesta aplicació, així que no s’ha instal·lat. No ha canviat res.</string>
+    <string name="update_title">Actualitza l’aplicació</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">اپ ڈیٹ کریں</string>
+    <string name="update_allow">ترتیبات کھولیں</string>
+    <string name="update_blocked">\u200FAndroid اس انسٹالیشن کی اجازت نہیں دیتا۔ ہو سکتا ہے کہ فون پر اس کے لیے کوئی پابندی ہو۔ ایپ میں کچھ بھی تبدیل نہیں ہوا۔</string>
+    <string name="update_close">بند کریں</string>
+    <string name="update_confirming">\u200FAndroid پوچھ رہا ہے کہ آیا ایپ کو اپ ڈیٹ کرنا ہے۔ آپ کے نوٹس محفوظ ہو چکے ہیں۔ اپ ڈیٹ کے بعد ایپ دوبارہ کھولیں۔</string>
+    <string name="update_continue">جاری رکھیں</string>
+    <string name="update_declined">اپ ڈیٹ انسٹال نہیں ہوئی۔ ایپ میں کچھ بھی تبدیل نہیں ہوا۔</string>
+    <string name="update_download">ڈاؤن لوڈ کریں</string>
+    <string name="update_downloading">ورژن \u2068%1$s\u2069 ڈاؤن لوڈ ہو رہا ہے، \u2068%2$s\u2069</string>
+    <string name="update_incompatible">یہ ورژن اس فون پر کام نہیں کرتا۔ ایپ میں کچھ بھی تبدیل نہیں ہوا۔</string>
+    <string name="update_installing">اپ ڈیٹ انسٹال ہو رہی ہے۔ آپ کے نوٹس محفوظ ہو چکے ہیں۔ Android اب ایپ بند کر دے گا؛ اپ ڈیٹ کے بعد اسے دوبارہ کھولیں۔</string>
+    <string name="update_metered">اس نیٹ ورک پر ڈیٹا کے چارجز لگ سکتے ہیں۔ ورژن \u2068%1$s\u2069 کے ڈاؤن لوڈ کا سائز \u2068%2$s\u2069 ہے۔</string>
+    <string name="update_no_space">فون پر کافی خالی جگہ نہیں ہے۔ ایپ میں کچھ بھی تبدیل نہیں ہوا۔</string>
+    <string name="update_not_allowed">\u200FAndroid پہلے آپ کی اجازت مانگتا ہے۔ فون کی ترتیبات میں اس ایپ کے لیے اسے آن کریں اور واپس آئیں۔ پھر اپ ڈیٹ خود بخود جاری رہے گی۔</string>
+    <string name="update_not_saved">ایک کھلے ہوئے نوٹ کا متن محفوظ نہیں ہو سکا، اس لیے اپ ڈیٹ روک دی گئی۔ پہلے اس نوٹ پر واپس جائیں۔</string>
+    <string name="update_refused">\u200FAndroid اپ ڈیٹ انسٹال نہیں کر سکا۔ ایپ میں کچھ بھی تبدیل نہیں ہوا۔</string>
+    <string name="update_unreadable">\u200FGitHub نے غیر متوقع جواب دیا۔ ریلیز کا صفحہ دیکھیں۔</string>
+    <string name="update_wrong_file">ڈاؤن لوڈ کی گئی فائل متوقع اپ ڈیٹ نہیں ہے۔ اسے حذف کر دیا گیا ہے اور ایپ میں کچھ بھی تبدیل نہیں ہوا۔</string>
+    <string name="update_wrong_key">اپ ڈیٹ پر اس ایپ کی کلید سے دستخط نہیں ہیں، اس لیے اسے انسٹال نہیں کیا گیا۔ ایپ میں کچھ بھی تبدیل نہیں ہوا۔</string>
+    <string name="update_title">ایپ کو اپ ڈیٹ کریں</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Cập nhật</string>
+    <string name="update_allow">Mở phần cài đặt</string>
+    <string name="update_blocked">Android không cho phép lượt cài đặt này. Có thể điện thoại có quy định hạn chế. Ứng dụng vẫn như cũ.</string>
+    <string name="update_close">Đóng</string>
+    <string name="update_confirming">Android sẽ hỏi bạn có muốn cập nhật ứng dụng không. Ghi chú của bạn đã được lưu. Sau khi cập nhật, hãy mở lại ứng dụng.</string>
+    <string name="update_continue">Tiếp tục</string>
+    <string name="update_declined">Bản cập nhật chưa được cài đặt. Ứng dụng vẫn như cũ.</string>
+    <string name="update_download">Tải xuống</string>
+    <string name="update_downloading">Đang tải phiên bản %1$s xuống, %2$s</string>
+    <string name="update_incompatible">Phiên bản này không hoạt động trên điện thoại này. Ứng dụng vẫn như cũ.</string>
+    <string name="update_installing">Đang cài đặt. Ghi chú của bạn đã được lưu. Android sẽ đóng ứng dụng ngay bây giờ; hãy mở lại sau khi cập nhật.</string>
+    <string name="update_metered">Mạng này có thể tính phí dữ liệu. Phiên bản %1$s có dung lượng tải xuống là %2$s.</string>
+    <string name="update_no_space">Điện thoại không còn đủ dung lượng trống. Ứng dụng vẫn như cũ.</string>
+    <string name="update_not_allowed">Trước tiên, Android cần bạn cấp quyền. Hãy bật quyền này cho ứng dụng trong phần cài đặt của điện thoại rồi quay lại. Sau đó, quá trình cập nhật sẽ tự tiếp tục.</string>
+    <string name="update_not_saved">Không lưu được nội dung của một ghi chú đang mở nên quá trình cập nhật đã dừng. Hãy quay lại ghi chú đó trước.</string>
+    <string name="update_refused">Android không cài đặt được bản cập nhật. Ứng dụng vẫn như cũ.</string>
+    <string name="update_unreadable">GitHub trả lời không như dự kiến. Hãy xem trang phát hành.</string>
+    <string name="update_wrong_file">Tệp đã tải xuống không phải là bản cập nhật như dự kiến. Tệp đó đã bị xóa và ứng dụng vẫn như cũ.</string>
+    <string name="update_wrong_key">Bản cập nhật không được ký bằng khóa của ứng dụng này nên không được cài đặt. Ứng dụng vẫn như cũ.</string>
+    <string name="update_title">Cập nhật ứng dụng</string>
+</resources>

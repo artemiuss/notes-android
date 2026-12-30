@@ -187,7 +187,7 @@
     <string name="sign_in_refused">ਪਹੁੰਚ ਨਹੀਂ ਦਿੱਤੀ ਗਈ। ਇਸ ਤੋਂ ਬਿਨਾਂ ਸਿੰਕ ਕੰਮ ਨਹੀਂ ਕਰ ਸਕਦਾ।</string>
     <string name="drive_unreachable">Google Drive ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
     <string name="my_drive">ਮੇਰੀ ਡਰਾਈਵ</string>
-    <string name="folder_explanation">ਆਪਣੇ ਨੋਟਾਂ ਵਾਲਾ ਫੋਲਡਰ ਖੋਲ੍ਹੋ। ਇਸ ਦੀਆਂ .md ਅਤੇ .txt ਫ਼ਾਈਲਾਂ ਸਿੰਕ ਹੁੰਦੀਆਂ ਹਨ, ਉਪ-ਫੋਲਡਰ ਸਿੰਕ ਨਹੀਂ ਹੁੰਦੇ।</string>
+    <string name="folder_explanation">ਆਪਣੇ ਨੋਟਾਂ ਵਾਲਾ ਫੋਲਡਰ ਖੋਲ੍ਹੋ ਜਾਂ ਨਵਾਂ ਫੋਲਡਰ ਬਣਾਓ। ਇਸ ਦੀਆਂ .md ਅਤੇ .txt ਫ਼ਾਈਲਾਂ ਸਿੰਕ ਹੁੰਦੀਆਂ ਹਨ, ਉਪ-ਫੋਲਡਰ ਸਿੰਕ ਨਹੀਂ ਹੁੰਦੇ।</string>
     <string name="no_subfolders">ਇੱਥੇ ਕੋਈ ਉਪ-ਫੋਲਡਰ ਨਹੀਂ ਹੈ</string>
     <string name="use_this_folder">ਇਹ ਫੋਲਡਰ ਵਰਤੋ</string>
     <string name="connect_folder">ਫੋਲਡਰ ਕਨੈਕਟ ਕਰੋ</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">ਪੂਰੀ ਸਕ੍ਰੀਨ ਤੋਂ ਬਾਹਰ ਜਾਓ</string>
     <string name="copy_as_utf8">ਸੰਪਾਦਨਯੋਗ ਕਾਪੀ ਬਣਾਓ</string>
     <string name="widget_description">ਨਵਾਂ ਨੋਟ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ</string>
+    <string name="widget_note">ਨੋਟ</string>
+    <string name="widget_note_description">ਤੁਹਾਡਾ ਕੋਈ ਇੱਕ ਨੋਟ ਦਿਖਾਉਂਦਾ ਹੈ। ਇਸ ਦੇ ਚੈੱਕਬਾਕਸਾਂ ’ਤੇ ਸਹੀ ਦਾ ਨਿਸ਼ਾਨ ਲਗਾਇਆ ਜਾ ਸਕਦਾ ਹੈ।</string>
+    <string name="widget_choose">ਨੋਟ ਚੁਣਨ ਲਈ ਟੈਪ ਕਰੋ</string>
+    <string name="widget_choose_title">ਨੋਟ ਚੁਣੋ</string>
+    <string name="widget_no_notes">ਹਾਲੇ ਕੋਈ ਨੋਟ ਨਹੀਂ ਹੈ। ਪਹਿਲਾਂ ਐਪ ਵਿੱਚ ਇੱਕ ਨੋਟ ਲਿਖੋ।</string>
+    <string name="widget_gone">ਇਹ ਨੋਟ ਹੁਣ ਫ਼ੋਨ ’ਤੇ ਨਹੀਂ ਹੈ। ਕੋਈ ਹੋਰ ਨੋਟ ਚੁਣਨ ਲਈ ਟੈਪ ਕਰੋ।</string>
+    <string name="widget_unreadable">ਨੋਟ ਪੜ੍ਹੇ ਨਹੀਂ ਜਾ ਸਕਦੇ। ਐਪ ਖੋਲ੍ਹਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
+    <string name="widget_empty">ਨੋਟ ਖਾਲੀ ਹੈ</string>
+    <string name="widget_end">ਨੋਟ ਦਾ ਬਾਕੀ ਹਿੱਸਾ ਐਪ ਵਿੱਚ ਹੈ</string>
+    <string name="widget_locked">ਲਾਕ ਹੈ</string>
+    <string name="widget_changed">ਨੋਟ ਬਦਲ ਗਿਆ ਹੈ। ਦੁਬਾਰਾ ਦੇਖੋ।</string>
+    <string name="widget_not_saved">ਰੱਖਿਅਤ ਨਹੀਂ ਹੋਇਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="widget_box_open">ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ</string>
+    <string name="widget_box_done">ਪੂਰਾ ਹੋਇਆ</string>
+    <string name="widget_sample_name">ਖਰੀਦਦਾਰੀ ਦੀ ਸੂਚੀ</string>
+    <string name="widget_sample_1">ਦੁੱਧ</string>
+    <string name="widget_sample_2">ਬ੍ਰੈੱਡ</string>
+    <string name="widget_sample_3">ਸੇਬ</string>
 
     <!-- Comparing two versions -->
     <string name="compare">ਤੁਲਨਾ ਕਰੋ</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">ਤੁਹਾਡੇ ਨੋਟਾਂ ਵਾਲਾ ਫੋਲਡਰ ਇਸ ਖਾਤੇ ਦਾ ਨਹੀਂ ਹੈ। ਉਸ ਫੋਲਡਰ ਵਾਲਾ ਖਾਤਾ ਚੁਣੋ ਜਾਂ ਪਹਿਲਾਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸਾਈਨ-ਆਊਟ ਕਰੋ।</string>
     <string name="sign_in_not_available">Google ਇਸ ਫ਼ੋਨ ’ਤੇ ਜਾਂ ਐਪ ਦੇ ਇਸ ਵਰਜਨ ਲਈ ਸਾਈਨ-ਇਨ ਕਰਨ ਦੀ ਆਗਿਆ ਨਹੀਂ ਦਿੰਦਾ। ਇਸ ਲਈ Google Play ਸੇਵਾਵਾਂ ਦੀ ਲੋੜ ਹੈ। ਤੁਹਾਡੇ ਨੋਟ ਫ਼ੋਨ ’ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ।</string>
     <string name="message_setting_failed">ਸੈਟਿੰਗ ਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ। ਕੀ ਫ਼ੋਨ ਦੀ ਸਟੋਰੇਜ ਭਰ ਗਈ ਹੈ?</string>
+    <string name="replace_in_note">ਨੋਟ ਵਿੱਚ ਬਦਲੋ</string>
+    <string name="replace_with">ਇਸ ਨਾਲ ਬਦਲੋ</string>
+    <string name="replace">ਬਦਲੋ</string>
+    <string name="replace_all_short">ਸਾਰੇ</string>
+    <string name="replace_all">ਸਾਰੇ ਬਦਲੋ</string>
+    <string name="boxes">ਚੈੱਕਬਾਕਸ</string>
+    <string name="boxes_selected">ਚੁਣੀਆਂ ਲਾਈਨਾਂ ਦੇ ਚੈੱਕਬਾਕਸ</string>
+    <string name="boxes_everywhere">ਨੋਟ ਦੇ ਸਾਰੇ ਚੈੱਕਬਾਕਸ</string>
+    <string name="boxes_move_done">ਪੂਰੀਆਂ ਹੋਈਆਂ ਆਈਟਮਾਂ ਅਖੀਰ ’ਤੇ ਲਿਜਾਓ</string>
+    <string name="boxes_uncheck">ਸਾਰੇ ਸਹੀ ਦੇ ਨਿਸ਼ਾਨ ਹਟਾਓ</string>
+    <string name="boxes_delete_done">ਪੂਰੀਆਂ ਹੋਈਆਂ ਆਈਟਮਾਂ ਮਿਟਾਓ</string>
+    <string name="message_replaced">ਬਦਲੇ ਗਏ: %1$s</string>
+    <string name="message_boxes_moved">ਅਖੀਰ ’ਤੇ ਲਿਜਾਈਆਂ ਗਈਆਂ: %1$s</string>
+    <string name="message_boxes_unchecked">ਹਟਾਏ ਗਏ ਸਹੀ ਦੇ ਨਿਸ਼ਾਨ: %1$s</string>
+    <string name="message_boxes_deleted">ਮਿਟਾਈਆਂ ਗਈਆਂ ਆਈਟਮਾਂ: %1$s</string>
+    <string name="message_boxes_kept">ਕੁਝ ਵੀ ਨਹੀਂ ਮਿਟਾਇਆ ਗਿਆ। ਪੂਰੀਆਂ ਹੋਈਆਂ ਆਈਟਮਾਂ ਦੇ ਅੰਦਰ ਅਜਿਹੀਆਂ ਆਈਟਮਾਂ ਹਨ ਜੋ ਪੂਰੀਆਂ ਨਹੀਂ ਹੋਈਆਂ।</string>
+    <string name="message_nothing_to_change">ਬਦਲਣ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ</string>
+    <string name="message_too_large">ਨੋਟ 2 MB ਤੋਂ ਵੱਡਾ ਹੋ ਜਾਂਦਾ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">ਨਵਾਂ ਫੋਲਡਰ</string>
+    <string name="create_folder_name">ਨੋਟ</string>
+    <string name="create">ਬਣਾਓ</string>
+    <string name="create_folder_exists">ਇੱਥੇ “%1$s” ਨਾਮ ਦਾ ਫੋਲਡਰ ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਹੈ।</string>
+    <string name="create_folder_failed">Google Drive ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ ਜਾਂ ਉਸ ਨੇ ਬੇਨਤੀ ਅਸਵੀਕਾਰ ਕਰ ਦਿੱਤੀ। ਤੁਸੀਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ: ਇਸ ਨਾਲ ਦੂਜਾ ਫੋਲਡਰ ਨਹੀਂ ਬਣਦਾ।</string>
+    <string name="create_folder_not_allowed">Google ਤੁਹਾਨੂੰ ਇੱਥੇ ਫੋਲਡਰ ਬਣਾਉਣ ਦੀ ਆਗਿਆ ਨਹੀਂ ਦਿੰਦਾ। ਕੋਈ ਹੋਰ ਥਾਂ ਚੁਣੋ।</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">ਨਵੇਂ ਵਰਜਨ</string>
+    <string name="updates_own_build">ਇਸ ਬਿਲਡ ਦੇ ਅੱਪਡੇਟ ਇਸ ਨੂੰ ਬਣਾਉਣ ਵਾਲੇ ਵਿਅਕਤੀ ਤੋਂ ਮਿਲਦੇ ਹਨ। GitHub ’ਤੇ ਮੌਜੂਦ ਰਿਲੀਜ਼ਾਂ ਇੱਕ ਵੱਖਰੀ ਐਪ ਹਨ।</string>
+    <string name="updates_check">ਜਾਂਚ ਕਰੋ ਕਿ ਨਵਾਂ ਵਰਜਨ ਹੈ ਜਾਂ ਨਹੀਂ</string>
+    <string name="updates_check_explanation">GitHub ਤੋਂ ਪੁੱਛਿਆ ਜਾਂਦਾ ਹੈ। ਤੁਹਾਡੀ ਸਹਿਮਤੀ ਤੋਂ ਬਿਨਾਂ ਕੁਝ ਵੀ ਡਾਊਨਲੋਡ ਜਾਂ ਸਥਾਪਤ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ।</string>
+    <string name="updates_checking">ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="updates_none">ਇਸ ਤੋਂ ਨਵਾਂ ਕੋਈ ਵਰਜਨ ਨਹੀਂ ਹੈ</string>
+    <string name="updates_found">ਵਰਜਨ %1$s ਉਪਲਬਧ ਹੈ</string>
+    <string name="updates_open">ਰਿਲੀਜ਼ ਦਾ ਪੰਨਾ ਖੋਲ੍ਹੋ</string>
+    <string name="updates_unreachable">GitHub ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
+    <string name="updates_limited">GitHub ਇਸ ਵੇਲੇ ਇਸ ਨੈੱਟਵਰਕ ਤੋਂ ਹੋਰ ਬੇਨਤੀਆਂ ਸਵੀਕਾਰ ਨਹੀਂ ਕਰ ਰਿਹਾ। ਇੱਕ ਘੰਟੇ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="updates_unreadable">GitHub ਤੋਂ ਅਣਕਿਆਸਿਆ ਜਵਾਬ ਮਿਲਿਆ। ਉੱਥੇ ਨਵੇਂ ਵਰਜਨ ਦੇਖਣ ਲਈ “ਸਰੋਤ ਕੋਡ” ’ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="updates_daily">ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ ਜਾਂਚ ਕਰੋ</string>
+    <string name="updates_daily_explanation">ਜਦੋਂ ਤੁਸੀਂ ਐਪ ਖੋਲ੍ਹਦੇ ਹੋ। GitHub ਨੂੰ ਬੇਨਤੀ ਦਾ IP ਪਤਾ ਦਿਸਦਾ ਹੈ, ਪਰ ਤੁਹਾਡੇ ਨੋਟਾਂ ਜਾਂ ਤੁਹਾਡੇ Google ਖਾਤੇ ਬਾਰੇ ਕੁਝ ਵੀ ਨਹੀਂ।</string>
 </resources>

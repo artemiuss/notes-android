@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Aggiorna</string>
+    <string name="update_allow">Apri le impostazioni</string>
+    <string name="update_blocked">Android non consente questa installazione. Il telefono potrebbe avere una restrizione al riguardo. Non è cambiato nulla.</string>
+    <string name="update_close">Chiudi</string>
+    <string name="update_confirming">Android chiede se aggiornare l’app. Le tue note sono salvate. Dopo l’aggiornamento, apri di nuovo l’app.</string>
+    <string name="update_continue">Continua</string>
+    <string name="update_declined">L’aggiornamento non è stato installato. Non è cambiato nulla.</string>
+    <string name="update_download">Scarica</string>
+    <string name="update_downloading">Download della versione %1$s, %2$s</string>
+    <string name="update_incompatible">Questa versione non funziona su questo telefono. Non è cambiato nulla.</string>
+    <string name="update_installing">Installazione. Le tue note sono salvate. Ora Android chiude l’app; aprila di nuovo dopo l’aggiornamento.</string>
+    <string name="update_metered">Questa rete potrebbe addebitare il traffico dati. Il download della versione %1$s è di %2$s.</string>
+    <string name="update_no_space">Non c’è abbastanza spazio libero sul telefono. Non è cambiato nulla.</string>
+    <string name="update_not_allowed">Prima Android chiede la tua autorizzazione. Attivala per questa app nelle impostazioni del telefono e torna qui. L’aggiornamento poi continuerà da solo.</string>
+    <string name="update_not_saved">Impossibile salvare il testo di una nota aperta, quindi l’aggiornamento è stato interrotto. Torna prima a quella nota.</string>
+    <string name="update_refused">Android non è riuscito a installare l’aggiornamento. Non è cambiato nulla.</string>
+    <string name="update_unreadable">GitHub ha dato una risposta inattesa. Guarda la pagina della versione.</string>
+    <string name="update_wrong_file">Il file scaricato non è l’aggiornamento previsto. È stato eliminato e non è cambiato nulla.</string>
+    <string name="update_wrong_key">L’aggiornamento non è firmato con la chiave di questa app, quindi non è stato installato. Non è cambiato nulla.</string>
+    <string name="update_title">Aggiorna l’app</string>
+</resources>

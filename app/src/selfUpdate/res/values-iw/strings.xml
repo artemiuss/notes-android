@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">עדכון</string>
+    <string name="update_allow">פתיחת ההגדרות</string>
+    <string name="update_blocked">מערכת Android לא מאפשרת את ההתקנה הזו. ייתכן שיש בטלפון הגבלה על כך. האפליקציה לא השתנתה.</string>
+    <string name="update_close">סגירה</string>
+    <string name="update_confirming">מערכת Android שואלת אם לעדכן את האפליקציה. הפתקים נשמרו. אחרי העדכון יש לפתוח שוב את האפליקציה.</string>
+    <string name="update_continue">המשך</string>
+    <string name="update_declined">העדכון לא הותקן. האפליקציה לא השתנתה.</string>
+    <string name="update_download">הורדה</string>
+    <string name="update_downloading">מתבצעת הורדה של גרסה \u2068%1$s\u2069, \u2068%2$s\u2069</string>
+    <string name="update_incompatible">הגרסה הזו לא פועלת בטלפון הזה. האפליקציה לא השתנתה.</string>
+    <string name="update_installing">מתבצעת התקנה. הפתקים נשמרו. מערכת Android סוגרת עכשיו את האפליקציה, ויש לפתוח אותה שוב אחרי העדכון.</string>
+    <string name="update_metered">ייתכן שיש חיוב על נתונים ברשת הזו. גודל ההורדה של גרסה \u2068%1$s\u2069 הוא \u2068%2$s\u2069.</string>
+    <string name="update_no_space">אין מספיק מקום פנוי בטלפון. האפליקציה לא השתנתה.</string>
+    <string name="update_not_allowed">קודם מערכת Android מבקשת את אישורך. יש להפעיל את ההרשאה לאפליקציה הזו בהגדרות הטלפון ולחזור לכאן. לאחר מכן העדכון ימשיך מעצמו.</string>
+    <string name="update_not_saved">לא ניתן היה לשמור את הטקסט של פתק פתוח, ולכן העדכון נעצר. קודם יש לחזור לפתק הזה.</string>
+    <string name="update_refused">מערכת Android לא הצליחה להתקין את העדכון. האפליקציה לא השתנתה.</string>
+    <string name="update_unreadable">התקבלה תשובה לא צפויה מ-GitHub. כדאי לבדוק את דף הגרסה.</string>
+    <string name="update_wrong_file">הקובץ שהורד אינו העדכון הצפוי. הקובץ נמחק, והאפליקציה לא השתנתה.</string>
+    <string name="update_wrong_key">העדכון לא חתום במפתח של האפליקציה הזו, ולכן לא הותקן. האפליקציה לא השתנתה.</string>
+    <string name="update_title">עדכון האפליקציה</string>
+</resources>

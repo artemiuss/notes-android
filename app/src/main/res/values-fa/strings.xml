@@ -187,7 +187,7 @@
     <string name="sign_in_refused">اجازه دسترسی داده نشد. بدون آن، همگام‌سازی کار نمی‌کند.</string>
     <string name="drive_unreachable">دسترسی به Google Drive ممکن نشد. اتصال اینترنت را بررسی کنید.</string>
     <string name="my_drive">\u200FMy Drive</string>
-    <string name="folder_explanation">پوشه‌ای را که یادداشت‌هایتان در آن است باز کنید. فایل‌های \u200E.md و \u200E.txt آن همگام‌سازی می‌شوند، اما زیرپوشه‌ها همگام‌سازی نمی‌شوند.</string>
+    <string name="folder_explanation">پوشه‌ای را که یادداشت‌هایتان در آن است باز کنید، یا پوشه جدیدی ایجاد کنید. فایل‌های \u200E.md و \u200E.txt آن همگام‌سازی می‌شوند، اما زیرپوشه‌ها همگام‌سازی نمی‌شوند.</string>
     <string name="no_subfolders">اینجا زیرپوشه‌ای نیست</string>
     <string name="use_this_folder">استفاده از این پوشه</string>
     <string name="connect_folder">اتصال پوشه</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">خروج از حالت تمام‌صفحه</string>
     <string name="copy_as_utf8">ایجاد کپی قابل‌ویرایش</string>
     <string name="widget_description">یادداشت جدیدی شروع می‌کند</string>
+    <string name="widget_note">یادداشت</string>
+    <string name="widget_note_description">یکی از یادداشت‌هایتان را نشان می‌دهد. می‌توان چارگوش‌های آن را علامت زد.</string>
+    <string name="widget_choose">برای انتخاب یادداشت ضربه بزنید</string>
+    <string name="widget_choose_title">انتخاب یادداشت</string>
+    <string name="widget_no_notes">هنوز یادداشتی وجود ندارد. ابتدا یادداشتی در برنامه بنویسید.</string>
+    <string name="widget_gone">این یادداشت دیگر در تلفن نیست. برای انتخاب یادداشتی دیگر ضربه بزنید.</string>
+    <string name="widget_unreadable">یادداشت‌ها خوانده نمی‌شوند. برای باز کردن برنامه ضربه بزنید.</string>
+    <string name="widget_empty">یادداشت خالی است</string>
+    <string name="widget_end">ادامه یادداشت در برنامه است</string>
+    <string name="widget_locked">قفل است</string>
+    <string name="widget_changed">یادداشت تغییر کرده است. دوباره ببینید.</string>
+    <string name="widget_not_saved">ذخیره نشد. دوباره امتحان کنید.</string>
+    <string name="widget_box_open">انجام‌نشده</string>
+    <string name="widget_box_done">انجام‌شده</string>
+    <string name="widget_sample_name">فهرست خرید</string>
+    <string name="widget_sample_1">شیر</string>
+    <string name="widget_sample_2">نان</string>
+    <string name="widget_sample_3">سیب</string>
 
     <!-- Comparing two versions -->
     <string name="compare">مقایسه</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">پوشه یادداشت‌هایتان به این حساب تعلق ندارد. حسابی را که پوشه به آن تعلق دارد انتخاب کنید، یا ابتدا در تنظیمات از سیستم خارج شوید.</string>
     <string name="sign_in_not_available">\u200FGoogle ورود به سیستم را در این تلفن یا برای این نسخه از برنامه مجاز نمی‌داند. این کار به خدمات Google Play نیاز دارد. یادداشت‌هایتان در تلفن می‌مانند.</string>
     <string name="message_setting_failed">تنظیم ذخیره نشد. آیا فضای ذخیره‌سازی تلفن پر است؟</string>
+    <string name="replace_in_note">جایگزینی در یادداشت</string>
+    <string name="replace_with">جایگزینی با</string>
+    <string name="replace">جایگزینی</string>
+    <string name="replace_all_short">همه</string>
+    <string name="replace_all">جایگزینی همه</string>
+    <string name="boxes">چارگوش‌های تأیید</string>
+    <string name="boxes_selected">چارگوش‌های سطرهای انتخاب‌شده</string>
+    <string name="boxes_everywhere">همه چارگوش‌های یادداشت</string>
+    <string name="boxes_move_done">انتقال موارد انجام‌شده به انتها</string>
+    <string name="boxes_uncheck">برداشتن همه علامت‌ها</string>
+    <string name="boxes_delete_done">حذف موارد انجام‌شده</string>
+    <string name="message_replaced">جایگزین‌شده: %1$s</string>
+    <string name="message_boxes_moved">منتقل‌شده به انتها: %1$s</string>
+    <string name="message_boxes_unchecked">علامت‌های برداشته‌شده: %1$s</string>
+    <string name="message_boxes_deleted">موارد حذف‌شده: %1$s</string>
+    <string name="message_boxes_kept">چیزی حذف نشد. درون موارد انجام‌شده، موارد انجام‌نشده وجود دارد.</string>
+    <string name="message_nothing_to_change">چیزی برای تغییر وجود ندارد</string>
+    <string name="message_too_large">حجم یادداشت از \u2066۲ MB\u2069 بیشتر می‌شد. چیزی تغییر نکرد.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">پوشه جدید</string>
+    <string name="create_folder_name">یادداشت‌ها</string>
+    <string name="create">ایجاد</string>
+    <string name="create_folder_exists">پوشه «\u2068%1$s\u2069» از قبل اینجا وجود دارد.</string>
+    <string name="create_folder_failed">دسترسی به Google Drive ممکن نشد یا Google Drive درخواست را رد کرد. می‌توانید دوباره امتحان کنید: با این کار پوشه دومی ایجاد نمی‌شود.</string>
+    <string name="create_folder_not_allowed">\u200FGoogle اجازه نمی‌دهد اینجا پوشه ایجاد کنید. جای دیگری را انتخاب کنید.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">نسخه‌های جدید</string>
+    <string name="updates_own_build">به‌روزرسانی‌های این نسخه را سازنده آن ارائه می‌دهد. نسخه‌های منتشرشده در GitHub برنامه دیگری هستند.</string>
+    <string name="updates_check">بررسی وجود نسخه جدید</string>
+    <string name="updates_check_explanation">از GitHub پرسیده می‌شود. بدون موافقت شما چیزی بارگیری یا نصب نمی‌شود.</string>
+    <string name="updates_checking">درحال بررسی…</string>
+    <string name="updates_none">نسخه جدیدتری وجود ندارد</string>
+    <string name="updates_found">نسخه \u2068%1$s\u2069 دردسترس است</string>
+    <string name="updates_open">باز کردن صفحه انتشار</string>
+    <string name="updates_unreachable">دسترسی به GitHub ممکن نشد. اتصال اینترنت را بررسی کنید.</string>
+    <string name="updates_limited">\u200FGitHub فعلاً درخواست دیگری از این شبکه نمی‌پذیرد. یک ساعت دیگر دوباره امتحان کنید.</string>
+    <string name="updates_unreadable">\u200FGitHub پاسخ غیرمنتظره‌ای داد. روی «کد منبع» ضربه بزنید تا نسخه‌های جدید را آنجا ببینید.</string>
+    <string name="updates_daily">بررسی یک بار در روز</string>
+    <string name="updates_daily_explanation">هنگام باز کردن برنامه. GitHub نشانی IP درخواست را می‌بیند، اما چیزی درباره یادداشت‌ها یا حساب Google شما نمی‌فهمد.</string>
 </resources>

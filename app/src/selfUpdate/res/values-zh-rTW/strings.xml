@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">更新</string>
+    <string name="update_allow">開啟設定</string>
+    <string name="update_blocked">Android 不允許這次安裝，手機可能對此設有限制。應用程式沒有任何變動。</string>
+    <string name="update_close">關閉</string>
+    <string name="update_confirming">Android 會詢問是否要更新應用程式。你的筆記已儲存。更新後，請重新開啟應用程式。</string>
+    <string name="update_continue">繼續</string>
+    <string name="update_declined">更新未安裝。應用程式沒有任何變動。</string>
+    <string name="update_download">下載</string>
+    <string name="update_downloading">正在下載版本 %1$s，%2$s</string>
+    <string name="update_incompatible">這個版本無法在這支手機上運作。應用程式沒有任何變動。</string>
+    <string name="update_installing">安裝中。你的筆記已儲存。Android 現在會關閉應用程式，請在更新後重新開啟。</string>
+    <string name="update_metered">這個網路可能會收取數據費用。版本 %1$s 的下載大小為 %2$s。</string>
+    <string name="update_no_space">手機的可用空間不足。應用程式沒有任何變動。</string>
+    <string name="update_not_allowed">Android 需要先取得你的許可。請在手機的設定中為這個應用程式開啟權限，然後返回。更新隨後會自動繼續。</string>
+    <string name="update_not_saved">有一則開啟中的筆記無法儲存內容，因此更新已停止。請先返回該筆記。</string>
+    <string name="update_refused">Android 無法安裝更新。應用程式沒有任何變動。</string>
+    <string name="update_unreadable">GitHub 傳回非預期的回應。請查看發布頁面。</string>
+    <string name="update_wrong_file">下載的檔案不是預期的更新。該檔案已刪除，應用程式沒有任何變動。</string>
+    <string name="update_wrong_key">這項更新並非以這個應用程式的金鑰簽署，因此未安裝。應用程式沒有任何變動。</string>
+    <string name="update_title">更新應用程式</string>
+</resources>

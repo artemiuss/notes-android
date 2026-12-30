@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Tilgang ble ikke gitt. Uten den kan ikke synkroniseringen fungere.</string>
     <string name="drive_unreachable">Google Disk kunne ikke nås. Sjekk tilkoblingen.</string>
     <string name="my_drive">Min disk</string>
-    <string name="folder_explanation">Åpne mappen med notatene dine. Filene av typen .md og .txt i den blir synkronisert, men ikke undermappene.</string>
+    <string name="folder_explanation">Åpne mappen med notatene dine, eller opprett en ny. Filene av typen .md og .txt i den blir synkronisert, men ikke undermappene.</string>
     <string name="no_subfolders">Ingen undermapper her</string>
     <string name="use_this_folder">Bruk denne mappen</string>
     <string name="connect_folder">Koble til mappen</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Avslutt fullskjerm</string>
     <string name="copy_as_utf8">Lag en redigerbar kopi</string>
     <string name="widget_description">Starter et nytt notat</string>
+    <string name="widget_note">Notat</string>
+    <string name="widget_note_description">Viser et av notatene dine. Avmerkingsboksene i det kan krysses av.</string>
+    <string name="widget_choose">Trykk for å velge et notat</string>
+    <string name="widget_choose_title">Velg et notat</string>
+    <string name="widget_no_notes">Ingen notater ennå. Skriv et i appen først.</string>
+    <string name="widget_gone">Dette notatet er ikke lenger på telefonen. Trykk for å velge et annet.</string>
+    <string name="widget_unreadable">Notatene kan ikke leses. Trykk for å åpne appen.</string>
+    <string name="widget_empty">Notatet er tomt</string>
+    <string name="widget_end">Notatet fortsetter i appen</string>
+    <string name="widget_locked">Låst</string>
+    <string name="widget_changed">Notatet er endret. Se igjen.</string>
+    <string name="widget_not_saved">Ikke lagret. Prøv igjen.</string>
+    <string name="widget_box_open">Ikke ferdig</string>
+    <string name="widget_box_done">Ferdig</string>
+    <string name="widget_sample_name">Handleliste</string>
+    <string name="widget_sample_1">Melk</string>
+    <string name="widget_sample_2">Brød</string>
+    <string name="widget_sample_3">Epler</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Sammenlign</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Dette er ikke kontoen som mappen med notatene dine tilhører. Velg den kontoen, eller logg av i innstillingene først.</string>
     <string name="sign_in_not_available">Google tillater ikke pålogging på denne telefonen eller for denne versjonen av appen. Det krever Google Play-tjenester. Notatene dine blir på telefonen.</string>
     <string name="message_setting_failed">Innstillingen kunne ikke lagres. Er lagringsplassen på telefonen full?</string>
+    <string name="replace_in_note">Erstatt i notatet</string>
+    <string name="replace_with">Erstatt med</string>
+    <string name="replace">Erstatt</string>
+    <string name="replace_all_short">Alle</string>
+    <string name="replace_all">Erstatt alle</string>
+    <string name="boxes">Avmerkingsbokser</string>
+    <string name="boxes_selected">Avmerkingsbokser i de valgte linjene</string>
+    <string name="boxes_everywhere">Alle avmerkingsbokser i notatet</string>
+    <string name="boxes_move_done">Flytt ferdige punkter til slutten</string>
+    <string name="boxes_uncheck">Fjern alle avkryssinger</string>
+    <string name="boxes_delete_done">Slett ferdige punkter</string>
+    <string name="message_replaced">Erstattet: %1$s</string>
+    <string name="message_boxes_moved">Flyttet til slutten: %1$s</string>
+    <string name="message_boxes_unchecked">Avkryssinger fjernet: %1$s</string>
+    <string name="message_boxes_deleted">Punkter slettet: %1$s</string>
+    <string name="message_boxes_kept">Ingenting ble slettet. De ferdige punktene inneholder punkter som ikke er ferdige.</string>
+    <string name="message_nothing_to_change">Det er ingenting å endre</string>
+    <string name="message_too_large">Notatet ville blitt større enn 2 MB. Ingenting er endret.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Ny mappe</string>
+    <string name="create_folder_name">Notater</string>
+    <string name="create">Opprett</string>
+    <string name="create_folder_exists">Det finnes allerede en mappe «%1$s» her.</string>
+    <string name="create_folder_failed">Google Disk kunne ikke nås eller avviste forespørselen. Du kan prøve igjen: Det lager ikke en mappe til.</string>
+    <string name="create_folder_not_allowed">Google lar deg ikke opprette en mappe her. Velg et annet sted.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nye versjoner</string>
+    <string name="updates_own_build">Denne varianten av appen får oppdateringene sine fra eieren sin. Utgivelsene på GitHub er en annen app.</string>
+    <string name="updates_check">Se etter en ny versjon</string>
+    <string name="updates_check_explanation">Spør GitHub. Ingenting lastes ned eller installeres uten ditt samtykke.</string>
+    <string name="updates_checking">Sjekker…</string>
+    <string name="updates_none">Det finnes ingen nyere versjon</string>
+    <string name="updates_found">Versjon %1$s er tilgjengelig</string>
+    <string name="updates_open">Åpne utgivelsessiden</string>
+    <string name="updates_unreachable">GitHub kunne ikke nås. Sjekk tilkoblingen.</string>
+    <string name="updates_limited">GitHub godtar ikke flere forespørsler fra dette nettverket akkurat nå. Prøv igjen om en time.</string>
+    <string name="updates_unreadable">GitHub ga et uventet svar. Trykk på «Kildekode» for å se etter nye versjoner der.</string>
+    <string name="updates_daily">Sjekk én gang om dagen</string>
+    <string name="updates_daily_explanation">Når du åpner appen. GitHub ser IP-adressen til forespørselen, men ingenting om notatene dine eller Google-kontoen din.</string>
 </resources>

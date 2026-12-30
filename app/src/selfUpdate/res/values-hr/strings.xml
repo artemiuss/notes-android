@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Ažuriraj</string>
+    <string name="update_allow">Otvori postavke</string>
+    <string name="update_blocked">Android ne dopušta ovu instalaciju. Možda telefon ima ograničenje za to. Ništa se nije promijenilo.</string>
+    <string name="update_close">Zatvori</string>
+    <string name="update_confirming">Android pita treba li ažurirati aplikaciju. Vaše su bilješke spremljene. Nakon ažuriranja ponovno otvorite aplikaciju.</string>
+    <string name="update_continue">Nastavi</string>
+    <string name="update_declined">Ažuriranje nije instalirano. Ništa se nije promijenilo.</string>
+    <string name="update_download">Preuzmi</string>
+    <string name="update_downloading">Preuzima se verzija %1$s, %2$s</string>
+    <string name="update_incompatible">Ova verzija ne radi na ovom telefonu. Ništa se nije promijenilo.</string>
+    <string name="update_installing">Instalira se. Vaše su bilješke spremljene. Android sada zatvara aplikaciju; ponovno je otvorite nakon ažuriranja.</string>
+    <string name="update_metered">Ova mreža možda naplaćuje podatkovni promet. Veličina preuzimanja verzije %1$s je %2$s.</string>
+    <string name="update_no_space">Na telefonu nema dovoljno slobodnog prostora. Ništa se nije promijenilo.</string>
+    <string name="update_not_allowed">Android najprije traži vaše dopuštenje. Uključite ga za ovu aplikaciju u postavkama telefona i vratite se. Ažuriranje se zatim samo nastavlja.</string>
+    <string name="update_not_saved">Tekst otvorene bilješke nije bilo moguće spremiti, pa je ažuriranje zaustavljeno. Najprije se vratite na tu bilješku.</string>
+    <string name="update_refused">Android nije mogao instalirati ažuriranje. Ništa se nije promijenilo.</string>
+    <string name="update_unreadable">GitHub je dao neočekivan odgovor. Pogledajte stranicu izdanja.</string>
+    <string name="update_wrong_file">Preuzeta datoteka nije očekivano ažuriranje. Izbrisana je i ništa se nije promijenilo.</string>
+    <string name="update_wrong_key">Ažuriranje nije potpisano ključem ove aplikacije, pa nije instalirano. Ništa se nije promijenilo.</string>
+    <string name="update_title">Ažuriranje aplikacije</string>
+</resources>

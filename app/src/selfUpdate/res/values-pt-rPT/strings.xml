@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Atualizar</string>
+    <string name="update_allow">Abrir as definições</string>
+    <string name="update_blocked">O Android não permite esta instalação. O telemóvel pode ter uma restrição para isso. Nada mudou.</string>
+    <string name="update_close">Fechar</string>
+    <string name="update_confirming">O Android pergunta se quer atualizar a app. As suas notas estão guardadas. Após a atualização, abra novamente a app.</string>
+    <string name="update_continue">Continuar</string>
+    <string name="update_declined">A atualização não foi instalada. Nada mudou.</string>
+    <string name="update_download">Transferir</string>
+    <string name="update_downloading">A transferir a versão %1$s, %2$s</string>
+    <string name="update_incompatible">Esta versão não funciona neste telemóvel. Nada mudou.</string>
+    <string name="update_installing">A instalar. As suas notas estão guardadas. O Android vai fechar a app agora; abra-a novamente após a atualização.</string>
+    <string name="update_metered">Esta rede pode cobrar pelos dados. A transferência da versão %1$s tem %2$s.</string>
+    <string name="update_no_space">Não existe espaço livre suficiente no telemóvel. Nada mudou.</string>
+    <string name="update_not_allowed">Primeiro, o Android pede a sua autorização. Ative-a para esta app nas definições do telemóvel e volte. Depois, a atualização continua sozinha.</string>
+    <string name="update_not_saved">Não foi possível guardar o texto de uma nota aberta, por isso a atualização foi interrompida. Volte primeiro a essa nota.</string>
+    <string name="update_refused">O Android não conseguiu instalar a atualização. Nada mudou.</string>
+    <string name="update_unreadable">O GitHub deu uma resposta inesperada. Veja a página da versão.</string>
+    <string name="update_wrong_file">O ficheiro transferido não é a atualização esperada. Foi eliminado e nada mudou.</string>
+    <string name="update_wrong_key">A atualização não está assinada com a chave desta app, por isso não foi instalada. Nada mudou.</string>
+    <string name="update_title">Atualizar a app</string>
+</resources>

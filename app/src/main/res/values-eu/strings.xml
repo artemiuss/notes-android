@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Ez da eman baimenik. Hura gabe, ezin da sinkronizatu.</string>
     <string name="drive_unreachable">Ezin izan da konektatu Google Drive-rekin. Egiaztatu konexioa.</string>
     <string name="my_drive">Nire unitatea</string>
-    <string name="folder_explanation">Ireki zure oharrak dituen karpeta. Bertako .md eta .txt fitxategiak sinkronizatzen dira; azpikarpetak, ez.</string>
+    <string name="folder_explanation">Ireki zure oharrak dituen karpeta, edo sortu berri bat. Bertako .md eta .txt fitxategiak sinkronizatzen dira; azpikarpetak, ez.</string>
     <string name="no_subfolders">Hemen ez dago azpikarpetarik</string>
     <string name="use_this_folder">Erabili karpeta hau</string>
     <string name="connect_folder">Konektatu karpeta</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Irten pantaila osotik</string>
     <string name="copy_as_utf8">Sortu kopia editagarri bat</string>
     <string name="widget_description">Ohar berri bat hasten du</string>
+    <string name="widget_note">Oharra</string>
+    <string name="widget_note_description">Zure oharretako bat erakusten du. Haren kontrol-laukiak marka daitezke.</string>
+    <string name="widget_choose">Sakatu ohar bat aukeratzeko</string>
+    <string name="widget_choose_title">Aukeratu ohar bat</string>
+    <string name="widget_no_notes">Oraindik ez dago oharrik. Lehenik, idatzi bat aplikazioan.</string>
+    <string name="widget_gone">Ohar hau ez dago jada telefonoan. Sakatu beste bat aukeratzeko.</string>
+    <string name="widget_unreadable">Ezin dira irakurri oharrak. Sakatu aplikazioa irekitzeko.</string>
+    <string name="widget_empty">Oharra hutsik dago</string>
+    <string name="widget_end">Oharrak aplikazioan jarraitzen du</string>
+    <string name="widget_locked">Blokeatuta</string>
+    <string name="widget_changed">Oharra aldatu egin da. Begiratu berriro.</string>
+    <string name="widget_not_saved">Ez da gorde. Saiatu berriro.</string>
+    <string name="widget_box_open">Egin gabe</string>
+    <string name="widget_box_done">Eginda</string>
+    <string name="widget_sample_name">Erosketa-zerrenda</string>
+    <string name="widget_sample_1">Esnea</string>
+    <string name="widget_sample_2">Ogia</string>
+    <string name="widget_sample_3">Sagarrak</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Konparatu</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Zure oharren karpeta beste kontu batena da. Aukeratu kontu hori, edo amaitu saioa ezarpenetan lehenik.</string>
     <string name="sign_in_not_available">Google-k ez du onartzen saioa hastea telefono honetan edo aplikazioaren bertsio honekin. Google Play Services behar da. Zure oharrak telefonoan geratuko dira.</string>
     <string name="message_setting_failed">Ezin izan da gorde ezarpena. Beteta dago telefonoaren biltegia?</string>
+    <string name="replace_in_note">Ordeztu oharrean</string>
+    <string name="replace_with">Ordeztu honekin</string>
+    <string name="replace">Ordeztu</string>
+    <string name="replace_all_short">Denak</string>
+    <string name="replace_all">Ordeztu denak</string>
+    <string name="boxes">Kontrol-laukiak</string>
+    <string name="boxes_selected">Hautatutako lerroetako laukiak</string>
+    <string name="boxes_everywhere">Oharraren lauki guztiak</string>
+    <string name="boxes_move_done">Eraman egindakoak amaierara</string>
+    <string name="boxes_uncheck">Kendu marka guztiak</string>
+    <string name="boxes_delete_done">Ezabatu egindakoak</string>
+    <string name="message_replaced">Ordeztuta: %1$s</string>
+    <string name="message_boxes_moved">Amaierara eramanda: %1$s</string>
+    <string name="message_boxes_unchecked">Kendutako markak: %1$s</string>
+    <string name="message_boxes_deleted">Ezabatutako elementuak: %1$s</string>
+    <string name="message_boxes_kept">Ez da ezer ezabatu. Egindako elementuen barruan egin gabeko beste batzuk daude.</string>
+    <string name="message_nothing_to_change">Ez dago ezer aldatzekorik</string>
+    <string name="message_too_large">Oharrak 2 MB baino gehiago izango lituzke. Ez da ezer aldatu.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Karpeta berria</string>
+    <string name="create_folder_name">Oharrak</string>
+    <string name="create">Sortu</string>
+    <string name="create_folder_exists">Badago jada izen hau duen karpeta bat hemen: “%1$s”.</string>
+    <string name="create_folder_failed">Ezin izan da konektatu Google Drive-rekin, edo eskaera baztertu du. Berriro saia zaitezke: ez da bigarren karpetarik sortuko.</string>
+    <string name="create_folder_not_allowed">Google-k ez dizu uzten hemen karpeta bat sortzen. Aukeratu beste leku bat.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Bertsio berriak</string>
+    <string name="updates_own_build">Konpilazio honek bere jabearengandik jasotzen ditu eguneratzeak. GitHub-en argitaratutako bertsioak beste aplikazio bat dira.</string>
+    <string name="updates_check">Egiaztatu bertsio berririk dagoen</string>
+    <string name="updates_check_explanation">GitHub-i galdetzen dio. Ez da ezer deskargatzen edo instalatzen zure baimenik gabe.</string>
+    <string name="updates_checking">Egiaztatzen…</string>
+    <string name="updates_none">Ez dago bertsio berriagorik</string>
+    <string name="updates_found">%1$s bertsioa erabilgarri dago</string>
+    <string name="updates_open">Ireki bertsioaren orria</string>
+    <string name="updates_unreachable">Ezin izan da konektatu GitHub-ekin. Egiaztatu konexioa.</string>
+    <string name="updates_limited">Une honetan, GitHub-ek ez du sare honetako eskaera gehiagorik onartzen. Saiatu berriro ordubete barru.</string>
+    <string name="updates_unreadable">GitHub-ek ustekabeko erantzun bat eman du. Sakatu “Iturburu-kodea” han bertsio berriak bilatzeko.</string>
+    <string name="updates_daily">Egiaztatu egunean behin</string>
+    <string name="updates_daily_explanation">Aplikazioa irekitzean. GitHub-ek eskaeraren IP helbidea ikusten du, baina ezer ez zure oharrei edo Google-ko kontuari buruz.</string>
 </resources>

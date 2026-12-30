@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</string>
+    <string name="update_allow">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="update_blocked">ಇದನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು Android ಅನುಮತಿಸುವುದಿಲ್ಲ. ಫೋನ್‌ನಲ್ಲಿ ಇದಕ್ಕೆ ನಿರ್ಬಂಧವಿರಬಹುದು. ಏನೂ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="update_close">ಮುಚ್ಚಿ</string>
+    <string name="update_confirming">ಆ್ಯಪ್ ಅನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಬೇಕೇ ಎಂದು Android ಕೇಳುತ್ತಿದೆ. ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳು ಸೇವ್ ಆಗಿವೆ. ಅಪ್‌ಡೇಟ್ ನಂತರ ಆ್ಯಪ್ ಅನ್ನು ಪುನಃ ತೆರೆಯಿರಿ.</string>
+    <string name="update_continue">ಮುಂದುವರಿಯಿರಿ</string>
+    <string name="update_declined">ಅಪ್‌ಡೇಟ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="update_download">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="update_downloading">ಆವೃತ್ತಿ %1$s ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ, %2$s</string>
+    <string name="update_incompatible">ಈ ಆವೃತ್ತಿಯು ಈ ಫೋನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="update_installing">ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತಿದೆ. ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳು ಸೇವ್ ಆಗಿವೆ. Android ಈಗ ಆ್ಯಪ್ ಅನ್ನು ಮುಚ್ಚುತ್ತದೆ; ಅಪ್‌ಡೇಟ್ ನಂತರ ಅದನ್ನು ಪುನಃ ತೆರೆಯಿರಿ.</string>
+    <string name="update_metered">ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಡೇಟಾಗೆ ಶುಲ್ಕ ವಿಧಿಸಬಹುದು. ಆವೃತ್ತಿ %1$s ಡೌನ್‌ಲೋಡ್‌ನ ಗಾತ್ರ %2$s.</string>
+    <string name="update_no_space">ಫೋನ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಖಾಲಿ ಸ್ಥಳವಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="update_not_allowed">Android ಮೊದಲು ನಿಮ್ಮ ಅನುಮತಿಯನ್ನು ಕೇಳುತ್ತದೆ. ಫೋನ್‌ನ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಈ ಆ್ಯಪ್‌ಗೆ ಅನುಮತಿಯನ್ನು ಆನ್ ಮಾಡಿ, ಹಿಂತಿರುಗಿ ಬನ್ನಿ. ಆಮೇಲೆ ಅಪ್‌ಡೇಟ್ ತಾನಾಗಿಯೇ ಮುಂದುವರಿಯುತ್ತದೆ.</string>
+    <string name="update_not_saved">ತೆರೆದಿರುವ ಟಿಪ್ಪಣಿಯ ಪಠ್ಯವನ್ನು ಸೇವ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಅಪ್‌ಡೇಟ್ ಅನ್ನು ನಿಲ್ಲಿಸಲಾಗಿದೆ. ಮೊದಲು ಆ ಟಿಪ್ಪಣಿಗೆ ಹಿಂತಿರುಗಿ.</string>
+    <string name="update_refused">ಅಪ್‌ಡೇಟ್ ಅನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು Android ಗೆ ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="update_unreadable">GitHub ನಿಂದ ಅನಿರೀಕ್ಷಿತ ಉತ್ತರ ಬಂದಿದೆ. ಬಿಡುಗಡೆಯ ಪುಟವನ್ನು ನೋಡಿ.</string>
+    <string name="update_wrong_file">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಫೈಲ್ ನಿರೀಕ್ಷಿತ ಅಪ್‌ಡೇಟ್ ಅಲ್ಲ. ಅದನ್ನು ಅಳಿಸಲಾಗಿದೆ ಮತ್ತು ಏನೂ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="update_wrong_key">ಅಪ್‌ಡೇಟ್‌ಗೆ ಈ ಆ್ಯಪ್‌ನ ಕೀಯಿಂದ ಸಹಿ ಮಾಡಲಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="update_title">ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</string>
+</resources>

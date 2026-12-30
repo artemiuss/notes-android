@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Az alkalmazás nem kapott hozzáférést. Enélkül a szinkronizálás nem működhet.</string>
     <string name="drive_unreachable">A Google Drive nem érhető el. Ellenőrizze a kapcsolatot.</string>
     <string name="my_drive">Saját meghajtó</string>
-    <string name="folder_explanation">Nyissa meg a jegyzeteit tartalmazó mappát. A benne lévő .md és .txt fájlok szinkronizálódnak, az almappák nem.</string>
+    <string name="folder_explanation">Nyissa meg a jegyzeteit tartalmazó mappát, vagy hozzon létre egy újat. A benne lévő .md és .txt fájlok szinkronizálódnak, az almappák nem.</string>
     <string name="no_subfolders">Itt nincsenek almappák</string>
     <string name="use_this_folder">Mappa használata</string>
     <string name="connect_folder">Mappa csatlakoztatása</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Kilépés a teljes képernyőből</string>
     <string name="copy_as_utf8">Szerkeszthető másolat készítése</string>
     <string name="widget_description">Új jegyzetet kezd</string>
+    <string name="widget_note">Jegyzet</string>
+    <string name="widget_note_description">Megjeleníti az egyik jegyzetét. A benne lévő négyzetek bejelölhetők.</string>
+    <string name="widget_choose">Koppintson egy jegyzet kiválasztásához</string>
+    <string name="widget_choose_title">Válasszon jegyzetet</string>
+    <string name="widget_no_notes">Még nincsenek jegyzetek. Előbb írjon egyet az alkalmazásban.</string>
+    <string name="widget_gone">Ez a jegyzet már nincs a telefonon. Koppintson egy másik kiválasztásához.</string>
+    <string name="widget_unreadable">A jegyzeteket nem lehet beolvasni. Koppintson az alkalmazás megnyitásához.</string>
+    <string name="widget_empty">A jegyzet üres</string>
+    <string name="widget_end">A jegyzet az alkalmazásban folytatódik</string>
+    <string name="widget_locked">Zárolva</string>
+    <string name="widget_changed">A jegyzet megváltozott. Nézze meg újra.</string>
+    <string name="widget_not_saved">Nincs mentve. Próbálja újra.</string>
+    <string name="widget_box_open">Nincs kész</string>
+    <string name="widget_box_done">Kész</string>
+    <string name="widget_sample_name">Bevásárlólista</string>
+    <string name="widget_sample_1">Tej</string>
+    <string name="widget_sample_2">Kenyér</string>
+    <string name="widget_sample_3">Alma</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Összehasonlítás</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">A jegyzetei mappája nem ehhez a fiókhoz tartozik. Válassza azt a fiókot, amelyikhez tartozik, vagy előbb jelentkezzen ki a beállításokban.</string>
     <string name="sign_in_not_available">A Google nem engedélyezi a bejelentkezést ezen a telefonon vagy az alkalmazás e verziójában. Ehhez Google Play-szolgáltatások szükségesek. A jegyzetei a telefonon maradnak.</string>
     <string name="message_setting_failed">A beállítást nem sikerült tárolni. Megtelt a telefon tárhelye?</string>
+    <string name="replace_in_note">Csere a jegyzetben</string>
+    <string name="replace_with">Csere erre</string>
+    <string name="replace">Csere</string>
+    <string name="replace_all_short">Összes</string>
+    <string name="replace_all">Összes cseréje</string>
+    <string name="boxes">Jelölőnégyzetek</string>
+    <string name="boxes_selected">Négyzetek a kijelölt sorokban</string>
+    <string name="boxes_everywhere">A jegyzet összes négyzete</string>
+    <string name="boxes_move_done">Készek áthelyezése a végére</string>
+    <string name="boxes_uncheck">Összes jelölés törlése</string>
+    <string name="boxes_delete_done">Kész elemek törlése</string>
+    <string name="message_replaced">Lecserélve: %1$s</string>
+    <string name="message_boxes_moved">A végére helyezve: %1$s</string>
+    <string name="message_boxes_unchecked">Jelölés törölve: %1$s</string>
+    <string name="message_boxes_deleted">Törölt elemek: %1$s</string>
+    <string name="message_boxes_kept">Semmi sem lett törölve. A kész elemeken belül vannak még nem készek.</string>
+    <string name="message_nothing_to_change">Nincs mit módosítani</string>
+    <string name="message_too_large">A jegyzet nagyobb lenne 2 MB-nál. Semmi sem változott.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Új mappa</string>
+    <string name="create_folder_name">Jegyzetek</string>
+    <string name="create">Létrehozás</string>
+    <string name="create_folder_exists">Itt már van „%1$s” nevű mappa.</string>
+    <string name="create_folder_failed">A Google Drive nem érhető el, vagy elutasította a kérést. Megpróbálhatja újra: ettől nem jön létre második mappa.</string>
+    <string name="create_folder_not_allowed">A Google nem engedi, hogy itt mappát hozzon létre. Válasszon másik helyet.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Új verziók</string>
+    <string name="updates_own_build">Ezt a buildet a tulajdonosa frissíti. A GitHubon lévő kiadások egy másik alkalmazáshoz tartoznak.</string>
+    <string name="updates_check">Új verzió keresése</string>
+    <string name="updates_check_explanation">Lekérdezi a GitHubot. Az Ön beleegyezése nélkül semmi sem töltődik le és semmi sem települ.</string>
+    <string name="updates_checking">Ellenőrzés…</string>
+    <string name="updates_none">Nincs újabb verzió</string>
+    <string name="updates_found">Elérhető a következő verzió: %1$s</string>
+    <string name="updates_open">A kiadás oldalának megnyitása</string>
+    <string name="updates_unreachable">A GitHub nem érhető el. Ellenőrizze a kapcsolatot.</string>
+    <string name="updates_limited">A GitHub jelenleg nem fogad több kérést erről a hálózatról. Próbálja újra egy óra múlva.</string>
+    <string name="updates_unreadable">A GitHub váratlan választ adott. Koppintson a „Forráskód” elemre, és ott keressen új verziót.</string>
+    <string name="updates_daily">Ellenőrzés naponta egyszer</string>
+    <string name="updates_daily_explanation">Az alkalmazás megnyitásakor. A GitHub látja a kérés IP-címét, de semmit sem tud meg a jegyzeteiről vagy a Google-fiókjáról.</string>
 </resources>

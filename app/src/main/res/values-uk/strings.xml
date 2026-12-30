@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Доступ не надано. Без нього синхронізація неможлива.</string>
     <string name="drive_unreachable">Google Диск недоступний. Перевірте з’єднання.</string>
     <string name="my_drive">Мій диск</string>
-    <string name="folder_explanation">Відкрийте папку зі своїми нотатками. Синхронізуються файли .md і .txt у ній, а вкладені папки — ні.</string>
+    <string name="folder_explanation">Відкрийте папку зі своїми нотатками або створіть нову. Синхронізуються файли .md і .txt у ній, а вкладені папки — ні.</string>
     <string name="no_subfolders">Вкладених папок немає</string>
     <string name="use_this_folder">Вибрати цю папку</string>
     <string name="connect_folder">Підключити папку</string>
@@ -300,6 +300,24 @@
     <string name="leave_full_screen">Вийти з повноекранного режиму</string>
     <string name="copy_as_utf8">Створити копію</string>
     <string name="widget_description">Створює нову нотатку</string>
+    <string name="widget_note">Нотатка</string>
+    <string name="widget_note_description">Показує одну з ваших нотаток. Прапорці в ній можна позначати.</string>
+    <string name="widget_choose">Торкніться, щоб вибрати нотатку</string>
+    <string name="widget_choose_title">Виберіть нотатку</string>
+    <string name="widget_no_notes">Нотаток ще немає. Спершу напишіть нотатку в застосунку.</string>
+    <string name="widget_gone">Цієї нотатки вже немає на телефоні. Торкніться, щоб вибрати іншу.</string>
+    <string name="widget_unreadable">Не вдається прочитати нотатки. Торкніться, щоб відкрити застосунок.</string>
+    <string name="widget_empty">Нотатка порожня</string>
+    <string name="widget_end">Решта нотатки — у застосунку</string>
+    <string name="widget_locked">Заблоковано</string>
+    <string name="widget_changed">Нотатка змінилася. Перегляньте її ще раз.</string>
+    <string name="widget_not_saved">Не збережено. Спробуйте ще раз.</string>
+    <string name="widget_box_open">Не виконано</string>
+    <string name="widget_box_done">Виконано</string>
+    <string name="widget_sample_name">Список покупок</string>
+    <string name="widget_sample_1">Молоко</string>
+    <string name="widget_sample_2">Хліб</string>
+    <string name="widget_sample_3">Яблука</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Порівняти</string>
@@ -370,4 +388,45 @@
     <string name="sign_in_other_account">Папка з вашими нотатками належить іншому обліковому запису. Виберіть той запис або спершу вийдіть із нього в налаштуваннях.</string>
     <string name="sign_in_not_available">Google не дозволяє вхід на цьому телефоні або в цій версії застосунку. Потрібні сервіси Google Play. Ваші нотатки залишаються на телефоні.</string>
     <string name="message_setting_failed">Не вдалося зберегти налаштування. Можливо, на телефоні закінчилося місце.</string>
+    <string name="replace_in_note">Замінити в нотатці</string>
+    <string name="replace_with">Замінити на</string>
+    <string name="replace">Замінити</string>
+    <string name="replace_all_short">Усі</string>
+    <string name="replace_all">Замінити всі</string>
+    <string name="boxes">Прапорці</string>
+    <string name="boxes_selected">Прапорці у вибраних рядках</string>
+    <string name="boxes_everywhere">Усі прапорці нотатки</string>
+    <string name="boxes_move_done">Виконані — у кінець списку</string>
+    <string name="boxes_uncheck">Зняти всі позначки</string>
+    <string name="boxes_delete_done">Видалити виконані пункти</string>
+    <string name="message_replaced">Замінено: %1$s</string>
+    <string name="message_boxes_moved">Переміщено в кінець: %1$s</string>
+    <string name="message_boxes_unchecked">Знято позначок: %1$s</string>
+    <string name="message_boxes_deleted">Видалено пунктів: %1$s</string>
+    <string name="message_boxes_kept">Нічого не видалено: усередині виконаних пунктів є невиконані.</string>
+    <string name="message_nothing_to_change">Немає чого змінювати</string>
+    <string name="message_too_large">Нотатка стала б більшою за 2 МБ. Нічого не змінено.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Нова папка</string>
+    <string name="create_folder_name">Нотатки</string>
+    <string name="create">Створити</string>
+    <string name="create_folder_exists">Папка «%1$s» тут уже є.</string>
+    <string name="create_folder_failed">Google Диск недоступний або відхилив запит. Можна спробувати ще раз: друга папка через це не з’явиться.</string>
+    <string name="create_folder_not_allowed">Google не дозволяє створити папку тут. Виберіть інше місце.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Нові версії</string>
+    <string name="updates_own_build">Цю збірку оновлює її власник. Випуски на GitHub — це інший застосунок.</string>
+    <string name="updates_check">Перевірити, чи є нова версія</string>
+    <string name="updates_check_explanation">Надсилає запит на GitHub. Без вашої згоди нічого не завантажується й не встановлюється.</string>
+    <string name="updates_checking">Перевіряємо…</string>
+    <string name="updates_none">Новішої версії немає</string>
+    <string name="updates_found">Доступна версія %1$s</string>
+    <string name="updates_open">Відкрити сторінку випуску</string>
+    <string name="updates_unreachable">GitHub недоступний. Перевірте з’єднання.</string>
+    <string name="updates_limited">GitHub поки що не приймає запитів із цієї мережі. Спробуйте ще раз за годину.</string>
+    <string name="updates_unreadable">GitHub дав неочікувану відповідь. Щоб пошукати нові версії там, торкніться «Початковий код».</string>
+    <string name="updates_daily">Перевіряти раз на день</string>
+    <string name="updates_daily_explanation">Коли ви відкриваєте застосунок. GitHub бачить IP-адресу запиту, але нічого не дізнається про ваші нотатки й обліковий запис Google.</string>
 </resources>

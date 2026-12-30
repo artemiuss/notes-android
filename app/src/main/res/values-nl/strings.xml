@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Er is geen toegang verleend. Zonder toegang werkt de synchronisatie niet.</string>
     <string name="drive_unreachable">Google Drive is niet bereikbaar. Controleer de verbinding.</string>
     <string name="my_drive">Mijn Drive</string>
-    <string name="folder_explanation">Open de map met je notities. De .md- en .txt-bestanden erin worden gesynchroniseerd, submappen niet.</string>
+    <string name="folder_explanation">Open de map met je notities of maak een nieuwe. De .md- en .txt-bestanden erin worden gesynchroniseerd, submappen niet.</string>
     <string name="no_subfolders">Geen submappen hier</string>
     <string name="use_this_folder">Deze map gebruiken</string>
     <string name="connect_folder">Map koppelen</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Volledig scherm sluiten</string>
     <string name="copy_as_utf8">Bewerkbare kopie maken</string>
     <string name="widget_description">Maakt een nieuwe notitie</string>
+    <string name="widget_note">Notitie</string>
+    <string name="widget_note_description">Toont een van je notities. De selectievakjes erin kun je aanvinken.</string>
+    <string name="widget_choose">Tik om een notitie te kiezen</string>
+    <string name="widget_choose_title">Notitie kiezen</string>
+    <string name="widget_no_notes">Nog geen notities. Schrijf er eerst een in de app.</string>
+    <string name="widget_gone">Deze notitie staat niet meer op de telefoon. Tik om een andere te kiezen.</string>
+    <string name="widget_unreadable">De notities kunnen niet worden gelezen. Tik om de app te openen.</string>
+    <string name="widget_empty">De notitie is leeg</string>
+    <string name="widget_end">De notitie gaat verder in de app</string>
+    <string name="widget_locked">Vergrendeld</string>
+    <string name="widget_changed">De notitie is gewijzigd. Kijk opnieuw.</string>
+    <string name="widget_not_saved">Niet opgeslagen. Probeer het opnieuw.</string>
+    <string name="widget_box_open">Niet afgerond</string>
+    <string name="widget_box_done">Afgerond</string>
+    <string name="widget_sample_name">Boodschappenlijst</string>
+    <string name="widget_sample_1">Melk</string>
+    <string name="widget_sample_2">Brood</string>
+    <string name="widget_sample_3">Appels</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Vergelijken</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">De map met je notities hoort bij een ander account. Kies dat account of log eerst uit bij de instellingen.</string>
     <string name="sign_in_not_available">Google staat inloggen op deze telefoon of met deze versie van de app niet toe. Daarvoor zijn Google Play-services nodig. Je notities blijven op de telefoon.</string>
     <string name="message_setting_failed">De instelling kan niet worden opgeslagen. Is de opslag van de telefoon vol?</string>
+    <string name="replace_in_note">Vervangen in de notitie</string>
+    <string name="replace_with">Vervangen door</string>
+    <string name="replace">Vervangen</string>
+    <string name="replace_all_short">Alles</string>
+    <string name="replace_all">Alles vervangen</string>
+    <string name="boxes">Selectievakjes</string>
+    <string name="boxes_selected">Selectievakjes in geselecteerde regels</string>
+    <string name="boxes_everywhere">Alle selectievakjes van de notitie</string>
+    <string name="boxes_move_done">Afgeronde items naar het einde</string>
+    <string name="boxes_uncheck">Alles uitvinken</string>
+    <string name="boxes_delete_done">Afgeronde items verwijderen</string>
+    <string name="message_replaced">Vervangen: %1$s</string>
+    <string name="message_boxes_moved">Naar het einde verplaatst: %1$s</string>
+    <string name="message_boxes_unchecked">Uitgevinkt: %1$s</string>
+    <string name="message_boxes_deleted">Items verwijderd: %1$s</string>
+    <string name="message_boxes_kept">Er is niets verwijderd. In de afgeronde items staan items die niet zijn afgerond.</string>
+    <string name="message_nothing_to_change">Er valt niets te wijzigen</string>
+    <string name="message_too_large">De notitie zou groter worden dan 2 MB. Er is niets gewijzigd.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Nieuwe map</string>
+    <string name="create_folder_name">Notities</string>
+    <string name="create">Maken</string>
+    <string name="create_folder_exists">Er is hier al een map ‘%1$s’.</string>
+    <string name="create_folder_failed">Google Drive is niet bereikbaar of heeft het verzoek geweigerd. Je kunt het opnieuw proberen: er komt daardoor geen tweede map.</string>
+    <string name="create_folder_not_allowed">Je mag hier van Google geen map maken. Kies een andere plek.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nieuwe versies</string>
+    <string name="updates_own_build">Deze build krijgt updates van de eigenaar ervan. De releases op GitHub zijn een andere app.</string>
+    <string name="updates_check">Controleren op een nieuwe versie</string>
+    <string name="updates_check_explanation">Vraagt het aan GitHub. Er wordt niets gedownload of geïnstalleerd zonder jouw toestemming.</string>
+    <string name="updates_checking">Controleren…</string>
+    <string name="updates_none">Er is geen nieuwere versie</string>
+    <string name="updates_found">Versie %1$s is beschikbaar</string>
+    <string name="updates_open">Releasepagina openen</string>
+    <string name="updates_unreachable">GitHub is niet bereikbaar. Controleer de verbinding.</string>
+    <string name="updates_limited">GitHub accepteert op dit moment geen verzoeken meer vanaf dit netwerk. Probeer het over een uur opnieuw.</string>
+    <string name="updates_unreadable">GitHub gaf een onverwacht antwoord. Tik op ‘Broncode’ om daar nieuwe versies te zoeken.</string>
+    <string name="updates_daily">Eén keer per dag controleren</string>
+    <string name="updates_daily_explanation">Als je de app opent. GitHub ziet het IP-adres van het verzoek, maar niets over je notities of je Google-account.</string>
 </resources>

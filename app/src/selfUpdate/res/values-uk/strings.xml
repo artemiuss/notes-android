@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Оновити</string>
+    <string name="update_allow">Відкрити налаштування</string>
+    <string name="update_blocked">Android не дозволяє це встановлення. Можливо, на телефоні діє обмеження. Нічого не змінилося.</string>
+    <string name="update_close">Закрити</string>
+    <string name="update_confirming">Android запитує, чи оновити застосунок. Ваші нотатки збережено. Після оновлення відкрийте застосунок знову.</string>
+    <string name="update_continue">Продовжити</string>
+    <string name="update_declined">Оновлення не встановлено. Нічого не змінилося.</string>
+    <string name="update_download">Завантажити</string>
+    <string name="update_downloading">Завантаження версії %1$s, %2$s</string>
+    <string name="update_incompatible">Ця версія не працює на цьому телефоні. Нічого не змінилося.</string>
+    <string name="update_installing">Установлення. Ваші нотатки збережено. Зараз Android закриє застосунок; відкрийте його знову після оновлення.</string>
+    <string name="update_metered">У цій мережі трафік може бути платним. Обсяг завантаження версії %1$s — %2$s.</string>
+    <string name="update_no_space">На телефоні бракує вільного місця. Нічого не змінилося.</string>
+    <string name="update_not_allowed">Спершу Android просить вашого дозволу. Увімкніть його для цього застосунку в налаштуваннях телефона й поверніться. Далі оновлення продовжиться саме.</string>
+    <string name="update_not_saved">Не вдалося зберегти текст відкритої нотатки, тому оновлення зупинено. Спершу поверніться до цієї нотатки.</string>
+    <string name="update_refused">Android не зміг встановити оновлення. Нічого не змінилося.</string>
+    <string name="update_unreadable">GitHub дав неочікувану відповідь. Перегляньте сторінку випуску.</string>
+    <string name="update_wrong_file">Завантажений файл — не те оновлення, яке очікувалося. Його видалено, нічого не змінилося.</string>
+    <string name="update_wrong_key">Оновлення підписано не ключем цього застосунку, тому його не встановлено. Нічого не змінилося.</string>
+    <string name="update_title">Оновлення застосунку</string>
+</resources>

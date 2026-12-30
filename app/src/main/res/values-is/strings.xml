@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Aðgangur var ekki veittur. Án hans virkar samstilling ekki.</string>
     <string name="drive_unreachable">Ekki náðist í Google Drive. Athugaðu tenginguna.</string>
     <string name="my_drive">Drifið mitt</string>
-    <string name="folder_explanation">Opnaðu möppuna með glósunum þínum. .md- og .txt-skrár í henni eru samstilltar en undirmöppur ekki.</string>
+    <string name="folder_explanation">Opnaðu möppuna með glósunum þínum eða búðu til nýja. .md- og .txt-skrár í henni eru samstilltar en undirmöppur ekki.</string>
     <string name="no_subfolders">Engar undirmöppur hér</string>
     <string name="use_this_folder">Nota þessa möppu</string>
     <string name="connect_folder">Tengja möppuna</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Hætta að nota allan skjáinn</string>
     <string name="copy_as_utf8">Búa til afrit sem má breyta</string>
     <string name="widget_description">Byrjar á nýrri glósu</string>
+    <string name="widget_note">Glósa</string>
+    <string name="widget_note_description">Sýnir eina af glósunum þínum. Hægt er að haka við gátreitina í henni.</string>
+    <string name="widget_choose">Ýttu til að velja glósu</string>
+    <string name="widget_choose_title">Veldu glósu</string>
+    <string name="widget_no_notes">Engar glósur enn. Skrifaðu fyrst glósu í forritinu.</string>
+    <string name="widget_gone">Þessi glósa er ekki lengur í símanum. Ýttu til að velja aðra.</string>
+    <string name="widget_unreadable">Ekki er hægt að lesa glósurnar. Ýttu til að opna forritið.</string>
+    <string name="widget_empty">Glósan er tóm</string>
+    <string name="widget_end">Glósan heldur áfram í forritinu</string>
+    <string name="widget_locked">Læst</string>
+    <string name="widget_changed">Glósunni var breytt. Skoðaðu hana aftur.</string>
+    <string name="widget_not_saved">Ekki vistað. Reyndu aftur.</string>
+    <string name="widget_box_open">Ekki lokið</string>
+    <string name="widget_box_done">Lokið</string>
+    <string name="widget_sample_name">Innkaupalisti</string>
+    <string name="widget_sample_1">Mjólk</string>
+    <string name="widget_sample_2">Brauð</string>
+    <string name="widget_sample_3">Epli</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Bera saman</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Mappan með glósunum þínum tilheyrir öðrum reikningi. Veldu þann reikning eða skráðu þig fyrst út í stillingunum.</string>
     <string name="sign_in_not_available">Google leyfir ekki innskráningu í þessum síma eða fyrir þessa útgáfu forritsins. Þjónusta Google Play er nauðsynleg. Glósurnar þínar verða áfram í símanum.</string>
     <string name="message_setting_failed">Ekki tókst að vista stillinguna. Er geymslurými símans fullt?</string>
+    <string name="replace_in_note">Skipta út í glósunni</string>
+    <string name="replace_with">Setja í staðinn</string>
+    <string name="replace">Skipta út</string>
+    <string name="replace_all_short">Allt</string>
+    <string name="replace_all">Skipta öllu út</string>
+    <string name="boxes">Gátreitir</string>
+    <string name="boxes_selected">Gátreitir í völdum línum</string>
+    <string name="boxes_everywhere">Allir gátreitir glósunnar</string>
+    <string name="boxes_move_done">Færa lokin atriði aftast</string>
+    <string name="boxes_uncheck">Fjarlægja öll hök</string>
+    <string name="boxes_delete_done">Eyða loknum atriðum</string>
+    <string name="message_replaced">Skipt út: %1$s</string>
+    <string name="message_boxes_moved">Fært aftast: %1$s</string>
+    <string name="message_boxes_unchecked">Hök fjarlægð: %1$s</string>
+    <string name="message_boxes_deleted">Atriðum eytt: %1$s</string>
+    <string name="message_boxes_kept">Engu var eytt. Undir loknu atriðunum eru atriði sem er ekki lokið.</string>
+    <string name="message_nothing_to_change">Það er engu að breyta</string>
+    <string name="message_too_large">Glósan yrði stærri en 2 MB. Engu var breytt.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Ný mappa</string>
+    <string name="create_folder_name">Glósur</string>
+    <string name="create">Búa til</string>
+    <string name="create_folder_exists">Hér er þegar til mappa sem heitir „%1$s“.</string>
+    <string name="create_folder_failed">Ekki náðist í Google Drive eða beiðninni var hafnað þar. Þú getur reynt aftur: það býr ekki til aðra möppu.</string>
+    <string name="create_folder_not_allowed">Google leyfir þér ekki að búa til möppu hér. Veldu annan stað.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nýjar útgáfur</string>
+    <string name="updates_own_build">Þessi gerð forritsins fær uppfærslur frá eiganda sínum. Útgáfurnar á GitHub eru annað forrit.</string>
+    <string name="updates_check">Athuga hvort ný útgáfa sé til</string>
+    <string name="updates_check_explanation">Spyr GitHub. Ekkert er sótt eða sett upp án þíns samþykkis.</string>
+    <string name="updates_checking">Athugar…</string>
+    <string name="updates_none">Engin nýrri útgáfa er til</string>
+    <string name="updates_found">Útgáfa %1$s er tiltæk</string>
+    <string name="updates_open">Opna útgáfusíðuna</string>
+    <string name="updates_unreachable">Ekki náðist í GitHub. Athugaðu tenginguna.</string>
+    <string name="updates_limited">GitHub tekur ekki við fleiri beiðnum frá þessu neti í bili. Reyndu aftur eftir klukkustund.</string>
+    <string name="updates_unreadable">Óvænt svar barst frá GitHub. Ýttu á „Frumkóði“ til að leita að nýjum útgáfum þar.</string>
+    <string name="updates_daily">Athuga einu sinni á dag</string>
+    <string name="updates_daily_explanation">Þegar þú opnar forritið. GitHub sér IP-tölu beiðninnar en ekkert um glósurnar þínar eða Google-reikninginn þinn.</string>
 </resources>

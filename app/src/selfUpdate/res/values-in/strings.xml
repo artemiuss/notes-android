@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Update</string>
+    <string name="update_allow">Buka setelan</string>
+    <string name="update_blocked">Android tidak mengizinkan penginstalan ini. Mungkin ada pembatasan di ponsel. Aplikasi tidak berubah.</string>
+    <string name="update_close">Tutup</string>
+    <string name="update_confirming">Android menanyakan apakah aplikasi akan diupdate. Catatan Anda sudah disimpan. Setelah update, buka lagi aplikasi.</string>
+    <string name="update_continue">Lanjutkan</string>
+    <string name="update_declined">Update tidak diinstal. Aplikasi tidak berubah.</string>
+    <string name="update_download">Download</string>
+    <string name="update_downloading">Mendownload versi %1$s, %2$s</string>
+    <string name="update_incompatible">Versi ini tidak berfungsi di ponsel ini. Aplikasi tidak berubah.</string>
+    <string name="update_installing">Menginstal. Catatan Anda sudah disimpan. Android akan menutup aplikasi sekarang; buka lagi setelah update.</string>
+    <string name="update_metered">Jaringan ini mungkin mengenakan biaya data. Ukuran download versi %1$s adalah %2$s.</string>
+    <string name="update_no_space">Ruang kosong di ponsel tidak cukup. Aplikasi tidak berubah.</string>
+    <string name="update_not_allowed">Android meminta izin Anda dahulu. Aktifkan izin untuk aplikasi ini di setelan ponsel, lalu kembali. Update kemudian berlanjut dengan sendirinya.</string>
+    <string name="update_not_saved">Teks catatan yang sedang terbuka tidak dapat disimpan, jadi update dihentikan. Kembali ke catatan itu dahulu.</string>
+    <string name="update_refused">Android tidak dapat menginstal update. Aplikasi tidak berubah.</string>
+    <string name="update_unreadable">GitHub memberikan jawaban yang tidak terduga. Lihat halaman rilis.</string>
+    <string name="update_wrong_file">File yang didownload bukan update yang diharapkan. File tersebut sudah dihapus, dan aplikasi tidak berubah.</string>
+    <string name="update_wrong_key">Update tidak ditandatangani dengan kunci aplikasi ini, jadi tidak diinstal. Aplikasi tidak berubah.</string>
+    <string name="update_title">Update aplikasi</string>
+</resources>

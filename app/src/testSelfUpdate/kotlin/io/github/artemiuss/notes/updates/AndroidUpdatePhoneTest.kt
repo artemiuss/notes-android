@@ -21,6 +21,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -147,6 +148,7 @@ class UpdateAnswerTest {
     private fun commit(): Pair<Int, ShadowPackageInstaller> {
         val file = app.cacheDir.resolve("test.apk").apply { writeText(APK_BYTES) }
         val sha256 = MessageDigest.getInstance("SHA-256").digest(APK_BYTES.toByteArray()).joinToString("") { "%02x".format(it) }
+        runBlocking { update.cleaning?.join() }   // it would end the session, and only the app itself waits for it
         val phone = AndroidUpdatePhone(app)
         val id = phone.stage(file, Release.of("v0.4.0", APK_BYTES.length.toLong(), sha256)!!.apk!!)
         phone.commit(id)

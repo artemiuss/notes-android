@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Der blev ikke givet adgang. Uden den kan synkroniseringen ikke fungere.</string>
     <string name="drive_unreachable">Google Drev kunne ikke nås. Tjek forbindelsen.</string>
     <string name="my_drive">Mit drev</string>
-    <string name="folder_explanation">Åbn mappen med dine noter. Dens .md- og .txt-filer synkroniseres, men undermapper gør ikke.</string>
+    <string name="folder_explanation">Åbn mappen med dine noter, eller opret en ny. Dens .md- og .txt-filer synkroniseres, men undermapper gør ikke.</string>
     <string name="no_subfolders">Ingen undermapper her</string>
     <string name="use_this_folder">Brug denne mappe</string>
     <string name="connect_folder">Tilknyt mappen</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Afslut fuld skærm</string>
     <string name="copy_as_utf8">Lav en redigerbar kopi</string>
     <string name="widget_description">Starter en ny note</string>
+    <string name="widget_note">Note</string>
+    <string name="widget_note_description">Viser en af dine noter. Du kan sætte flueben i dens afkrydsningsfelter.</string>
+    <string name="widget_choose">Tryk for at vælge en note</string>
+    <string name="widget_choose_title">Vælg en note</string>
+    <string name="widget_no_notes">Ingen noter endnu. Skriv først en i appen.</string>
+    <string name="widget_gone">Denne note er ikke længere på telefonen. Tryk for at vælge en anden.</string>
+    <string name="widget_unreadable">Noterne kan ikke læses. Tryk for at åbne appen.</string>
+    <string name="widget_empty">Noten er tom</string>
+    <string name="widget_end">Noten fortsætter i appen</string>
+    <string name="widget_locked">Låst</string>
+    <string name="widget_changed">Noten er blevet ændret. Se igen.</string>
+    <string name="widget_not_saved">Ikke gemt. Prøv igen.</string>
+    <string name="widget_box_open">Ikke færdig</string>
+    <string name="widget_box_done">Færdig</string>
+    <string name="widget_sample_name">Indkøbsliste</string>
+    <string name="widget_sample_1">Mælk</string>
+    <string name="widget_sample_2">Brød</string>
+    <string name="widget_sample_3">Æbler</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Sammenlign</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Dette er ikke den konto, som mappen med dine noter tilhører. Vælg den konto, eller log først ud i indstillingerne.</string>
     <string name="sign_in_not_available">Google tillader ikke login på denne telefon eller for denne version af appen. Det kræver Google Play-tjenester. Dine noter bliver på telefonen.</string>
     <string name="message_setting_failed">Indstillingen kunne ikke gemmes. Er telefonens lagerplads fuld?</string>
+    <string name="replace_in_note">Erstat i noten</string>
+    <string name="replace_with">Erstat med</string>
+    <string name="replace">Erstat</string>
+    <string name="replace_all_short">Alle</string>
+    <string name="replace_all">Erstat alle</string>
+    <string name="boxes">Afkrydsningsfelter</string>
+    <string name="boxes_selected">Afkrydsningsfelter i de valgte linjer</string>
+    <string name="boxes_everywhere">Alle afkrydsningsfelter i noten</string>
+    <string name="boxes_move_done">Flyt færdige punkter til slutningen</string>
+    <string name="boxes_uncheck">Fjern alle flueben</string>
+    <string name="boxes_delete_done">Slet færdige punkter</string>
+    <string name="message_replaced">Erstattet: %1$s</string>
+    <string name="message_boxes_moved">Flyttet til slutningen: %1$s</string>
+    <string name="message_boxes_unchecked">Flueben fjernet: %1$s</string>
+    <string name="message_boxes_deleted">Punkter slettet: %1$s</string>
+    <string name="message_boxes_kept">Intet blev slettet. De færdige punkter indeholder punkter, der ikke er færdige.</string>
+    <string name="message_nothing_to_change">Der er intet at ændre</string>
+    <string name="message_too_large">Noten ville blive større end 2 MB. Intet er ændret.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Ny mappe</string>
+    <string name="create_folder_name">Noter</string>
+    <string name="create">Opret</string>
+    <string name="create_folder_exists">Der er allerede en mappe ”%1$s” her.</string>
+    <string name="create_folder_failed">Google Drev kunne ikke nås eller afviste anmodningen. Du kan prøve igen: Der bliver ikke oprettet en mappe nummer to.</string>
+    <string name="create_folder_not_allowed">Google tillader ikke, at du opretter en mappe her. Vælg et andet sted.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nye versioner</string>
+    <string name="updates_own_build">Denne udgave af appen får sine opdateringer fra sin ejer. Udgivelserne på GitHub er en anden app.</string>
+    <string name="updates_check">Søg efter en ny version</string>
+    <string name="updates_check_explanation">Spørger GitHub. Intet downloades eller installeres uden dit samtykke.</string>
+    <string name="updates_checking">Tjekker…</string>
+    <string name="updates_none">Der er ingen nyere version</string>
+    <string name="updates_found">Version %1$s er tilgængelig</string>
+    <string name="updates_open">Åbn siden med udgivelsen</string>
+    <string name="updates_unreachable">GitHub kunne ikke nås. Tjek forbindelsen.</string>
+    <string name="updates_limited">GitHub tager ikke imod flere anmodninger fra dette netværk lige nu. Prøv igen om en time.</string>
+    <string name="updates_unreadable">GitHub gav et uventet svar. Tryk på ”Kildekode” for at se efter nye versioner der.</string>
+    <string name="updates_daily">Tjek én gang om dagen</string>
+    <string name="updates_daily_explanation">Når du åbner appen. GitHub ser anmodningens IP-adresse, men intet om dine noter eller din Google-konto.</string>
 </resources>

@@ -187,7 +187,7 @@
     <string name="sign_in_refused">ऐक्सेस नहीं दिया गया। इसके बिना सिंक नहीं हो सकता।</string>
     <string name="drive_unreachable">Google Drive से संपर्क नहीं हो सका। इंटरनेट कनेक्शन देखें।</string>
     <string name="my_drive">मेरी ड्राइव</string>
-    <string name="folder_explanation">अपने नोट वाला फ़ोल्डर खोलें। उसकी .md और .txt फ़ाइलें सिंक होती हैं, सबफ़ोल्डर नहीं।</string>
+    <string name="folder_explanation">अपने नोट वाला फ़ोल्डर खोलें या नया फ़ोल्डर बनाएं। उसकी .md और .txt फ़ाइलें सिंक होती हैं, सबफ़ोल्डर नहीं।</string>
     <string name="no_subfolders">यहां कोई सबफ़ोल्डर नहीं है</string>
     <string name="use_this_folder">यही फ़ोल्डर चुनें</string>
     <string name="connect_folder">फ़ोल्डर कनेक्ट करें</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">फ़ुल स्क्रीन से बाहर निकलें</string>
     <string name="copy_as_utf8">बदलाव करने लायक कॉपी बनाएं</string>
     <string name="widget_description">नया नोट शुरू करता है</string>
+    <string name="widget_note">नोट</string>
+    <string name="widget_note_description">आपका कोई एक नोट दिखाता है। उसके चेकबॉक्स पर सही का निशान लगाया जा सकता है।</string>
+    <string name="widget_choose">नोट चुनने के लिए टैप करें</string>
+    <string name="widget_choose_title">नोट चुनें</string>
+    <string name="widget_no_notes">अभी कोई नोट नहीं है। पहले ऐप्लिकेशन में एक नोट लिखें।</string>
+    <string name="widget_gone">यह नोट अब फ़ोन पर नहीं है। कोई दूसरा नोट चुनने के लिए टैप करें।</string>
+    <string name="widget_unreadable">नोट पढ़े नहीं जा सकते। ऐप्लिकेशन खोलने के लिए टैप करें।</string>
+    <string name="widget_empty">नोट खाली है</string>
+    <string name="widget_end">नोट का बाकी हिस्सा ऐप्लिकेशन में है</string>
+    <string name="widget_locked">लॉक है</string>
+    <string name="widget_changed">नोट बदल गया है। फिर से देखें।</string>
+    <string name="widget_not_saved">सेव नहीं हुआ। फिर से कोशिश करें।</string>
+    <string name="widget_box_open">पूरा नहीं हुआ</string>
+    <string name="widget_box_done">पूरा हुआ</string>
+    <string name="widget_sample_name">खरीदारी की सूची</string>
+    <string name="widget_sample_1">दूध</string>
+    <string name="widget_sample_2">ब्रेड</string>
+    <string name="widget_sample_3">सेब</string>
 
     <!-- Comparing two versions -->
     <string name="compare">तुलना करें</string>
@@ -366,6 +384,30 @@
     <string name="message_boxes_moved">आखिर में ले जाए गए: %1$s</string>
     <string name="message_boxes_unchecked">सही का निशान हटाया गया: %1$s</string>
     <string name="message_boxes_deleted">मिटाए गए आइटम: %1$s</string>
+    <string name="message_boxes_kept">कुछ भी नहीं मिटाया गया। पूरे हो चुके आइटम के अंदर ऐसे आइटम हैं जो पूरे नहीं हुए।</string>
     <string name="message_nothing_to_change">बदलने के लिए कुछ नहीं है</string>
     <string name="message_too_large">नोट 2 MB से बड़ा हो जाता। कुछ भी नहीं बदला गया।</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">नया फ़ोल्डर</string>
+    <string name="create_folder_name">नोट</string>
+    <string name="create">बनाएं</string>
+    <string name="create_folder_exists">यहां “%1$s” नाम का फ़ोल्डर पहले से मौजूद है।</string>
+    <string name="create_folder_failed">Google Drive से संपर्क नहीं हो सका या उसने अनुरोध अस्वीकार कर दिया। आप फिर से कोशिश कर सकते हैं: इससे दूसरा फ़ोल्डर नहीं बनेगा।</string>
+    <string name="create_folder_not_allowed">Google आपको यहां फ़ोल्डर बनाने की अनुमति नहीं देता। कोई दूसरी जगह चुनें।</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">नए वर्शन</string>
+    <string name="updates_own_build">इस बिल्ड के अपडेट इसे बनाने वाले व्यक्ति से मिलते हैं। GitHub पर मौजूद रिलीज़ एक अलग ऐप्लिकेशन हैं।</string>
+    <string name="updates_check">देखें कि नया वर्शन है या नहीं</string>
+    <string name="updates_check_explanation">GitHub से पूछा जाता है। आपकी सहमति के बिना कुछ भी डाउनलोड या इंस्टॉल नहीं होता।</string>
+    <string name="updates_checking">देखा जा रहा है…</string>
+    <string name="updates_none">इससे नया कोई वर्शन नहीं है</string>
+    <string name="updates_found">वर्शन %1$s उपलब्ध है</string>
+    <string name="updates_open">रिलीज़ का पेज खोलें</string>
+    <string name="updates_unreachable">GitHub से संपर्क नहीं हो सका। इंटरनेट कनेक्शन देखें।</string>
+    <string name="updates_limited">GitHub फ़िलहाल इस नेटवर्क से और अनुरोध स्वीकार नहीं कर रहा है। एक घंटे बाद फिर से कोशिश करें।</string>
+    <string name="updates_unreadable">GitHub से ऐसा जवाब मिला जिसकी उम्मीद नहीं थी। वहां नए वर्शन देखने के लिए “सोर्स कोड” पर टैप करें।</string>
+    <string name="updates_daily">दिन में एक बार देखें</string>
+    <string name="updates_daily_explanation">ऐप्लिकेशन खोलने पर। GitHub को अनुरोध का आईपी पता दिखता है, लेकिन आपके नोट या आपके Google खाते के बारे में कुछ भी नहीं।</string>
 </resources>

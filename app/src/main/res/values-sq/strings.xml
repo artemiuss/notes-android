@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Qasja nuk u dha. Pa të, sinkronizimi nuk mund të funksionojë.</string>
     <string name="drive_unreachable">Disku i Google nuk mund të arrihej. Kontrollo lidhjen.</string>
     <string name="my_drive">Disku im</string>
-    <string name="folder_explanation">Hap dosjen ku janë shënimet e tua. Skedarët .md dhe .txt në të sinkronizohen; nëndosjet jo.</string>
+    <string name="folder_explanation">Hap dosjen ku janë shënimet e tua ose krijo një të re. Skedarët .md dhe .txt në të sinkronizohen; nëndosjet jo.</string>
     <string name="no_subfolders">Këtu nuk ka nëndosje</string>
     <string name="use_this_folder">Përdor këtë dosje</string>
     <string name="connect_folder">Lidh dosjen</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Dil nga ekrani i plotë</string>
     <string name="copy_as_utf8">Krijo një kopje të redaktueshme</string>
     <string name="widget_description">Fillon një shënim të ri</string>
+    <string name="widget_note">Shënim</string>
+    <string name="widget_note_description">Shfaq një nga shënimet e tua. Kutitë në të mund të shënohen.</string>
+    <string name="widget_choose">Trokit për të zgjedhur një shënim</string>
+    <string name="widget_choose_title">Zgjidh një shënim</string>
+    <string name="widget_no_notes">Ende nuk ka shënime. Shkruaj më parë një në aplikacion.</string>
+    <string name="widget_gone">Ky shënim nuk është më në telefon. Trokit për të zgjedhur një tjetër.</string>
+    <string name="widget_unreadable">Shënimet nuk mund të lexohen. Trokit për të hapur aplikacionin.</string>
+    <string name="widget_empty">Shënimi është bosh</string>
+    <string name="widget_end">Shënimi vazhdon në aplikacion</string>
+    <string name="widget_locked">Kyçur</string>
+    <string name="widget_changed">Shënimi ndryshoi. Shikoje përsëri.</string>
+    <string name="widget_not_saved">Nuk u ruajt. Provo përsëri.</string>
+    <string name="widget_box_open">Nuk është kryer</string>
+    <string name="widget_box_done">Kryer</string>
+    <string name="widget_sample_name">Lista e blerjeve</string>
+    <string name="widget_sample_1">Qumësht</string>
+    <string name="widget_sample_2">Bukë</string>
+    <string name="widget_sample_3">Mollë</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Krahaso</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Dosja e shënimeve të tua i përket një llogarie tjetër. Zgjidh atë llogari ose dil më parë nga llogaria te cilësimet.</string>
     <string name="sign_in_not_available">Google nuk e lejon identifikimin në këtë telefon ose për këtë version të aplikacionit. Nevojiten Shërbimet e Google Play. Shënimet e tua mbeten në telefon.</string>
     <string name="message_setting_failed">Cilësimi nuk mund të ruhej. Mos është plot hapësira ruajtëse e telefonit?</string>
+    <string name="replace_in_note">Zëvendëso në shënim</string>
+    <string name="replace_with">Zëvendëso me</string>
+    <string name="replace">Zëvendëso</string>
+    <string name="replace_all_short">Të gjitha</string>
+    <string name="replace_all">Zëvendëso të gjitha</string>
+    <string name="boxes">Kutitë e zgjedhjes</string>
+    <string name="boxes_selected">Kutitë në rreshtat e zgjedhur</string>
+    <string name="boxes_everywhere">Të gjitha kutitë e shënimit</string>
+    <string name="boxes_move_done">Zhvendos të kryerat në fund</string>
+    <string name="boxes_uncheck">Hiq të gjitha shenjat</string>
+    <string name="boxes_delete_done">Fshi artikujt e kryer</string>
+    <string name="message_replaced">Zëvendësuar: %1$s</string>
+    <string name="message_boxes_moved">Zhvendosur në fund: %1$s</string>
+    <string name="message_boxes_unchecked">Shenja të hequra: %1$s</string>
+    <string name="message_boxes_deleted">Artikuj të fshirë: %1$s</string>
+    <string name="message_boxes_kept">Asgjë nuk u fshi. Brenda artikujve të kryer ka të pakryer.</string>
+    <string name="message_nothing_to_change">Nuk ka asgjë për të ndryshuar</string>
+    <string name="message_too_large">Shënimi do të bëhej më i madh se 2 MB. Asgjë nuk u ndryshua.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Dosje e re</string>
+    <string name="create_folder_name">Shënime</string>
+    <string name="create">Krijo</string>
+    <string name="create_folder_exists">Këtu ka tashmë një dosje “%1$s”.</string>
+    <string name="create_folder_failed">Disku i Google nuk mund të arrihej ose e refuzoi kërkesën. Mund të provosh përsëri: kjo nuk krijon një dosje të dytë.</string>
+    <string name="create_folder_not_allowed">Google nuk të lejon të krijosh një dosje këtu. Zgjidh një vend tjetër.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Versione të reja</string>
+    <string name="updates_own_build">Këtë version e përditëson pronari i tij. Versionet në GitHub janë një aplikacion tjetër.</string>
+    <string name="updates_check">Kontrollo për version të ri</string>
+    <string name="updates_check_explanation">Pyet GitHub-in. Asgjë nuk shkarkohet dhe nuk instalohet pa pëlqimin tënd.</string>
+    <string name="updates_checking">Po kontrollohet…</string>
+    <string name="updates_none">Nuk ka version më të ri</string>
+    <string name="updates_found">Ofrohet versioni %1$s</string>
+    <string name="updates_open">Hap faqen e versionit</string>
+    <string name="updates_unreachable">GitHub nuk mund të arrihej. Kontrollo lidhjen.</string>
+    <string name="updates_limited">Për momentin GitHub nuk pranon më kërkesa nga ky rrjet. Provo përsëri pas një ore.</string>
+    <string name="updates_unreadable">GitHub dha një përgjigje të papritur. Trokit te “Kodi burimor” për të kërkuar atje versione të reja.</string>
+    <string name="updates_daily">Kontrollo një herë në ditë</string>
+    <string name="updates_daily_explanation">Kur hap aplikacionin. GitHub sheh adresën IP të kërkesës, por asgjë për shënimet e tua ose llogarinë tënde të Google.</string>
 </resources>

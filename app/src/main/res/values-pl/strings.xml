@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Nie przyznano dostępu. Bez niego synchronizacja nie może działać.</string>
     <string name="drive_unreachable">Dysk Google jest niedostępny. Sprawdź połączenie.</string>
     <string name="my_drive">Mój dysk</string>
-    <string name="folder_explanation">Otwórz folder ze swoimi notatkami. Synchronizowane są jego pliki .md i .txt, a podfoldery nie.</string>
+    <string name="folder_explanation">Otwórz folder ze swoimi notatkami lub utwórz nowy. Synchronizowane są jego pliki .md i .txt, a podfoldery nie.</string>
     <string name="no_subfolders">Nie ma tu podfolderów</string>
     <string name="use_this_folder">Użyj tego folderu</string>
     <string name="connect_folder">Połącz z folderem</string>
@@ -300,6 +300,24 @@
     <string name="leave_full_screen">Zamknij pełny ekran</string>
     <string name="copy_as_utf8">Utwórz kopię do edycji</string>
     <string name="widget_description">Tworzy nową notatkę</string>
+    <string name="widget_note">Notatka</string>
+    <string name="widget_note_description">Pokazuje jedną z Twoich notatek. Pola wyboru można w niej zaznaczać.</string>
+    <string name="widget_choose">Dotknij, aby wybrać notatkę</string>
+    <string name="widget_choose_title">Wybierz notatkę</string>
+    <string name="widget_no_notes">Nie ma jeszcze notatek. Najpierw napisz notatkę w aplikacji.</string>
+    <string name="widget_gone">Tej notatki nie ma już na telefonie. Dotknij, aby wybrać inną.</string>
+    <string name="widget_unreadable">Nie można odczytać notatek. Dotknij, aby otworzyć aplikację.</string>
+    <string name="widget_empty">Notatka jest pusta</string>
+    <string name="widget_end">Dalszy ciąg notatki jest w aplikacji</string>
+    <string name="widget_locked">Zablokowano</string>
+    <string name="widget_changed">Notatka się zmieniła. Spójrz jeszcze raz.</string>
+    <string name="widget_not_saved">Nie zapisano. Spróbuj ponownie.</string>
+    <string name="widget_box_open">Niezrobione</string>
+    <string name="widget_box_done">Zrobione</string>
+    <string name="widget_sample_name">Lista zakupów</string>
+    <string name="widget_sample_1">Mleko</string>
+    <string name="widget_sample_2">Chleb</string>
+    <string name="widget_sample_3">Jabłka</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Porównaj</string>
@@ -370,4 +388,45 @@
     <string name="sign_in_other_account">Folder z Twoimi notatkami należy do innego konta. Wybierz tamto konto albo najpierw wyloguj się z niego w ustawieniach.</string>
     <string name="sign_in_not_available">Google nie pozwala na logowanie na tym telefonie lub w tej wersji aplikacji. Potrzebne są Usługi Google Play. Twoje notatki pozostają na telefonie.</string>
     <string name="message_setting_failed">Nie udało się zapisać ustawienia. Czy pamięć telefonu jest pełna?</string>
+    <string name="replace_in_note">Zamień w notatce</string>
+    <string name="replace_with">Zamień na</string>
+    <string name="replace">Zamień</string>
+    <string name="replace_all_short">Wszystkie</string>
+    <string name="replace_all">Zamień wszystkie</string>
+    <string name="boxes">Pola wyboru</string>
+    <string name="boxes_selected">Pola wyboru w zaznaczonych wierszach</string>
+    <string name="boxes_everywhere">Wszystkie pola wyboru w notatce</string>
+    <string name="boxes_move_done">Przenieś zrobione na koniec listy</string>
+    <string name="boxes_uncheck">Odznacz wszystkie</string>
+    <string name="boxes_delete_done">Usuń zrobione elementy</string>
+    <string name="message_replaced">Zamieniono: %1$s</string>
+    <string name="message_boxes_moved">Przeniesiono na koniec: %1$s</string>
+    <string name="message_boxes_unchecked">Odznaczono: %1$s</string>
+    <string name="message_boxes_deleted">Usunięte elementy: %1$s</string>
+    <string name="message_boxes_kept">Nic nie zostało usunięte. Wewnątrz zrobionych elementów są niezrobione.</string>
+    <string name="message_nothing_to_change">Nie ma nic do zmiany</string>
+    <string name="message_too_large">Notatka miałaby ponad 2 MB. Nic nie zostało zmienione.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Nowy folder</string>
+    <string name="create_folder_name">Notatki</string>
+    <string name="create">Utwórz</string>
+    <string name="create_folder_exists">Folder „%1$s” już tu jest.</string>
+    <string name="create_folder_failed">Dysk Google jest niedostępny lub odrzucił żądanie. Możesz spróbować ponownie: drugi folder przez to nie powstanie.</string>
+    <string name="create_folder_not_allowed">Google nie pozwala utworzyć tu folderu. Wybierz inne miejsce.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nowe wersje</string>
+    <string name="updates_own_build">Tę kompilację aktualizuje jej właściciel. Wydania na GitHubie to inna aplikacja.</string>
+    <string name="updates_check">Sprawdź, czy jest nowa wersja</string>
+    <string name="updates_check_explanation">Wysyła zapytanie do GitHuba. Bez Twojej zgody nic nie jest pobierane ani instalowane.</string>
+    <string name="updates_checking">Sprawdzanie…</string>
+    <string name="updates_none">Nie ma nowszej wersji</string>
+    <string name="updates_found">Dostępna jest wersja %1$s</string>
+    <string name="updates_open">Otwórz stronę wydania</string>
+    <string name="updates_unreachable">GitHub jest niedostępny. Sprawdź połączenie.</string>
+    <string name="updates_limited">GitHub nie przyjmuje teraz więcej zapytań z tej sieci. Spróbuj ponownie za godzinę.</string>
+    <string name="updates_unreadable">GitHub odpowiedział w nieoczekiwany sposób. Dotknij „Kod źródłowy”, aby poszukać tam nowych wersji.</string>
+    <string name="updates_daily">Sprawdzaj raz dziennie</string>
+    <string name="updates_daily_explanation">Przy otwieraniu aplikacji. GitHub widzi adres IP zapytania, ale nie dowiaduje się niczego o Twoich notatkach ani koncie Google.</string>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Ažuriraj</string>
+    <string name="update_allow">Otvori postavke</string>
+    <string name="update_blocked">Android ne dozvoljava ovu instalaciju. Možda telefon ima ograničenje za to. Ništa se nije promijenilo.</string>
+    <string name="update_close">Zatvori</string>
+    <string name="update_confirming">Android pita treba li ažurirati aplikaciju. Vaše bilješke su sačuvane. Nakon ažuriranja ponovo otvorite aplikaciju.</string>
+    <string name="update_continue">Nastavi</string>
+    <string name="update_declined">Ažuriranje nije instalirano. Ništa se nije promijenilo.</string>
+    <string name="update_download">Preuzmi</string>
+    <string name="update_downloading">Preuzima se verzija %1$s, %2$s</string>
+    <string name="update_incompatible">Ova verzija ne radi na ovom telefonu. Ništa se nije promijenilo.</string>
+    <string name="update_installing">Instalira se. Vaše bilješke su sačuvane. Android sada zatvara aplikaciju; ponovo je otvorite nakon ažuriranja.</string>
+    <string name="update_metered">Ova mreža možda naplaćuje prijenos podataka. Veličina preuzimanja verzije %1$s je %2$s.</string>
+    <string name="update_no_space">Na telefonu nema dovoljno slobodnog prostora. Ništa se nije promijenilo.</string>
+    <string name="update_not_allowed">Android prvo traži vaše odobrenje. Uključite ga za ovu aplikaciju u postavkama telefona i vratite se. Ažuriranje se zatim samo nastavlja.</string>
+    <string name="update_not_saved">Nije bilo moguće sačuvati tekst otvorene bilješke, pa je ažuriranje zaustavljeno. Prvo se vratite na tu bilješku.</string>
+    <string name="update_refused">Android nije mogao instalirati ažuriranje. Ništa se nije promijenilo.</string>
+    <string name="update_unreadable">GitHub je dao neočekivan odgovor. Pogledajte stranicu izdanja.</string>
+    <string name="update_wrong_file">Preuzeti fajl nije očekivano ažuriranje. Izbrisan je i ništa se nije promijenilo.</string>
+    <string name="update_wrong_key">Ažuriranje nije potpisano ključem ove aplikacije, pa nije instalirano. Ništa se nije promijenilo.</string>
+    <string name="update_title">Ažuriranje aplikacije</string>
+</resources>

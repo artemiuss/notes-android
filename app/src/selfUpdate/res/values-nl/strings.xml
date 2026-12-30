@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Updaten</string>
+    <string name="update_allow">Instellingen openen</string>
+    <string name="update_blocked">Android staat deze installatie niet toe. Misschien geldt er een beperking op de telefoon. Er is niets veranderd.</string>
+    <string name="update_close">Sluiten</string>
+    <string name="update_confirming">Android vraagt of je de app wilt updaten. Je notities zijn opgeslagen. Open de app opnieuw na de update.</string>
+    <string name="update_continue">Doorgaan</string>
+    <string name="update_declined">De update is niet geïnstalleerd. Er is niets veranderd.</string>
+    <string name="update_download">Downloaden</string>
+    <string name="update_downloading">Versie %1$s downloaden, %2$s</string>
+    <string name="update_incompatible">Deze versie werkt niet op deze telefoon. Er is niets veranderd.</string>
+    <string name="update_installing">Installeren. Je notities zijn opgeslagen. Android sluit de app nu. Open die opnieuw na de update.</string>
+    <string name="update_metered">Op dit netwerk kunnen datakosten gelden. De download van versie %1$s is %2$s.</string>
+    <string name="update_no_space">Er is niet genoeg vrije ruimte op de telefoon. Er is niets veranderd.</string>
+    <string name="update_not_allowed">Android vraagt eerst om je toestemming. Zet die voor deze app aan bij de instellingen van de telefoon en kom terug. De update gaat dan vanzelf verder.</string>
+    <string name="update_not_saved">De tekst van een geopende notitie kan niet worden opgeslagen, dus de update is gestopt. Ga eerst terug naar die notitie.</string>
+    <string name="update_refused">Android kan de update niet installeren. Er is niets veranderd.</string>
+    <string name="update_unreadable">GitHub gaf een onverwacht antwoord. Bekijk de releasepagina.</string>
+    <string name="update_wrong_file">Het gedownloade bestand is niet de verwachte update. Het is verwijderd en er is niets veranderd.</string>
+    <string name="update_wrong_key">De update is niet ondertekend met de sleutel van deze app en is daarom niet geïnstalleerd. Er is niets veranderd.</string>
+    <string name="update_title">App updaten</string>
+</resources>

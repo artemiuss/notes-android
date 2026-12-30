@@ -98,7 +98,8 @@ class SelfUpdate(
     val state: StateFlow<State> = mutableState.asStateFlow()
 
     private val file get() = directory.resolve("update.apk")
-    private var cleaning: Job? = null
+    internal var cleaning: Job? = null
+        private set
     private var work: Job? = null
     private var session: Int? = null
 

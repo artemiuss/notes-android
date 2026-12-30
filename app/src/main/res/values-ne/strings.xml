@@ -187,7 +187,7 @@
     <string name="sign_in_refused">एक्सेस दिइएन। एक्सेसविना सिंक चल्न सक्दैन।</string>
     <string name="drive_unreachable">Google Drive सम्म पुग्न सकिएन। इन्टरनेट कनेक्सन जाँच्नुहोस्।</string>
     <string name="my_drive">मेरो ड्राइभ</string>
-    <string name="folder_explanation">तपाईंका नोटहरू भएको फोल्डर खोल्नुहोस्। त्यसका .md र .txt फाइलहरू सिंक हुन्छन्, सबफोल्डरहरू सिंक हुँदैनन्।</string>
+    <string name="folder_explanation">तपाईंका नोटहरू भएको फोल्डर खोल्नुहोस् वा नयाँ फोल्डर बनाउनुहोस्। त्यसका .md र .txt फाइलहरू सिंक हुन्छन्, सबफोल्डरहरू सिंक हुँदैनन्।</string>
     <string name="no_subfolders">यहाँ कुनै सबफोल्डर छैन</string>
     <string name="use_this_folder">यो फोल्डर प्रयोग गर्नुहोस्</string>
     <string name="connect_folder">फोल्डर कनेक्ट गर्नुहोस्</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">फुल स्क्रिनबाट बाहिर निस्कनुहोस्</string>
     <string name="copy_as_utf8">सम्पादन गर्न मिल्ने प्रति बनाउनुहोस्</string>
     <string name="widget_description">नयाँ नोट सुरु गर्छ</string>
+    <string name="widget_note">नोट</string>
+    <string name="widget_note_description">तपाईंको एउटा नोट देखाउँछ। त्यसका चेकबक्समा चिन्ह लगाउन सकिन्छ।</string>
+    <string name="widget_choose">नोट छान्न ट्याप गर्नुहोस्</string>
+    <string name="widget_choose_title">नोट छान्नुहोस्</string>
+    <string name="widget_no_notes">अहिलेसम्म कुनै नोट छैन। पहिले एपमा एउटा नोट लेख्नुहोस्।</string>
+    <string name="widget_gone">यो नोट अब फोनमा छैन। अर्को नोट छान्न ट्याप गर्नुहोस्।</string>
+    <string name="widget_unreadable">नोटहरू पढ्न सकिएन। एप खोल्न ट्याप गर्नुहोस्।</string>
+    <string name="widget_empty">नोट खाली छ</string>
+    <string name="widget_end">नोटको बाँकी भाग एपमा छ</string>
+    <string name="widget_locked">लक गरिएको छ</string>
+    <string name="widget_changed">नोट परिवर्तन भएको छ। फेरि हेर्नुहोस्।</string>
+    <string name="widget_not_saved">सेभ भएको छैन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="widget_box_open">पूरा भएको छैन</string>
+    <string name="widget_box_done">पूरा भयो</string>
+    <string name="widget_sample_name">किनमेलको सूची</string>
+    <string name="widget_sample_1">दूध</string>
+    <string name="widget_sample_2">पाउरोटी</string>
+    <string name="widget_sample_3">स्याउ</string>
 
     <!-- Comparing two versions -->
     <string name="compare">तुलना गर्नुहोस्</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">तपाईंका नोटहरूको फोल्डर यस खाताको होइन। त्यो फोल्डर भएको खाता छान्नुहोस् वा पहिले सेटिङमा गई साइन आउट गर्नुहोस्।</string>
     <string name="sign_in_not_available">Google ले यस फोनमा वा एपको यस संस्करणका लागि साइन इन गर्न दिँदैन। यसका लागि Google Play सेवाहरू आवश्यक पर्छन्। तपाईंका नोटहरू फोनमै रहन्छन्।</string>
     <string name="message_setting_failed">सेटिङ सेभ गर्न सकिएन। के फोनको भण्डारण भरिएको छ?</string>
+    <string name="replace_in_note">नोटमा बदल्नुहोस्</string>
+    <string name="replace_with">यसले बदल्नुहोस्</string>
+    <string name="replace">बदल्नुहोस्</string>
+    <string name="replace_all_short">सबै</string>
+    <string name="replace_all">सबै बदल्नुहोस्</string>
+    <string name="boxes">चेकबक्सहरू</string>
+    <string name="boxes_selected">चयन गरिएका लाइनका चेकबक्सहरू</string>
+    <string name="boxes_everywhere">नोटका सबै चेकबक्स</string>
+    <string name="boxes_move_done">पूरा भएका वस्तु अन्त्यमा सार्नुहोस्</string>
+    <string name="boxes_uncheck">सबै चिन्ह हटाउनुहोस्</string>
+    <string name="boxes_delete_done">पूरा भएका वस्तु मेटाउनुहोस्</string>
+    <string name="message_replaced">बदलियो: %1$s</string>
+    <string name="message_boxes_moved">अन्त्यमा सारियो: %1$s</string>
+    <string name="message_boxes_unchecked">हटाइएका चिन्ह: %1$s</string>
+    <string name="message_boxes_deleted">मेटाइएका वस्तु: %1$s</string>
+    <string name="message_boxes_kept">केही पनि मेटाइएको छैन। पूरा भएका वस्तुभित्र पूरा नभएका वस्तु छन्।</string>
+    <string name="message_nothing_to_change">परिवर्तन गर्नुपर्ने केही छैन</string>
+    <string name="message_too_large">नोट २ MB भन्दा ठुलो हुने थियो। केही पनि परिवर्तन भएको छैन।</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">नयाँ फोल्डर</string>
+    <string name="create_folder_name">नोटहरू</string>
+    <string name="create">बनाउनुहोस्</string>
+    <string name="create_folder_exists">यहाँ “%1$s” नामको फोल्डर पहिलेदेखि नै छ।</string>
+    <string name="create_folder_failed">Google Drive सम्म पुग्न सकिएन वा त्यसले अनुरोध अस्वीकार गर्‍यो। तपाईं फेरि प्रयास गर्न सक्नुहुन्छ: यसो गर्दा दोस्रो फोल्डर बन्दैन।</string>
+    <string name="create_folder_not_allowed">Google ले तपाईंलाई यहाँ फोल्डर बनाउन दिँदैन। अर्को ठाउँ छान्नुहोस्।</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">नयाँ संस्करणहरू</string>
+    <string name="updates_own_build">यस बिल्डका अपडेटहरू यसलाई बनाउने व्यक्तिबाट आउँछन्। GitHub मा भएका रिलिजहरू अर्कै एप हुन्।</string>
+    <string name="updates_check">नयाँ संस्करण छ कि छैन जाँच्नुहोस्</string>
+    <string name="updates_check_explanation">GitHub लाई सोध्छ। तपाईंको सहमतिविना केही पनि डाउनलोड वा इन्स्टल गरिँदैन।</string>
+    <string name="updates_checking">जाँचिँदै छ…</string>
+    <string name="updates_none">योभन्दा नयाँ संस्करण छैन</string>
+    <string name="updates_found">संस्करण %1$s उपलब्ध छ</string>
+    <string name="updates_open">रिलिजको पेज खोल्नुहोस्</string>
+    <string name="updates_unreachable">GitHub सम्म पुग्न सकिएन। इन्टरनेट कनेक्सन जाँच्नुहोस्।</string>
+    <string name="updates_limited">GitHub ले अहिले यस नेटवर्कबाट थप अनुरोध स्वीकार गरिरहेको छैन। एक घण्टापछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="updates_unreadable">GitHub बाट अनपेक्षित जवाफ आयो। त्यहाँ नयाँ संस्करण हेर्न “सोर्स कोड” मा ट्याप गर्नुहोस्।</string>
+    <string name="updates_daily">दिनको एक पटक जाँच्नुहोस्</string>
+    <string name="updates_daily_explanation">तपाईंले एप खोल्दा। GitHub ले अनुरोधको IP ठेगाना देख्छ, तर तपाईंका नोटहरू वा तपाईंको Google खाताबारे केही पनि देख्दैन।</string>
 </resources>

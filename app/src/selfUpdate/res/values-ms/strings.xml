@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Kemas kini</string>
+    <string name="update_allow">Buka tetapan</string>
+    <string name="update_blocked">Android tidak membenarkan pemasangan ini. Mungkin ada sekatan pada telefon. Apl tidak berubah.</string>
+    <string name="update_close">Tutup</string>
+    <string name="update_confirming">Android bertanya sama ada apl hendak dikemas kini. Nota anda telah disimpan. Selepas kemas kini, buka apl semula.</string>
+    <string name="update_continue">Teruskan</string>
+    <string name="update_declined">Kemas kini tidak dipasang. Apl tidak berubah.</string>
+    <string name="update_download">Muat turun</string>
+    <string name="update_downloading">Memuat turun versi %1$s, %2$s</string>
+    <string name="update_incompatible">Versi ini tidak berfungsi pada telefon ini. Apl tidak berubah.</string>
+    <string name="update_installing">Memasang. Nota anda telah disimpan. Android akan menutup apl sekarang; buka semula selepas kemas kini.</string>
+    <string name="update_metered">Rangkaian ini mungkin mengenakan caj data. Saiz muat turun versi %1$s ialah %2$s.</string>
+    <string name="update_no_space">Ruang kosong pada telefon tidak mencukupi. Apl tidak berubah.</string>
+    <string name="update_not_allowed">Android meminta kebenaran anda dahulu. Hidupkan kebenaran untuk apl ini dalam tetapan telefon, kemudian kembali ke sini. Kemas kini akan diteruskan dengan sendirinya.</string>
+    <string name="update_not_saved">Teks nota yang terbuka tidak dapat disimpan, jadi kemas kini telah dihentikan. Kembali ke nota itu dahulu.</string>
+    <string name="update_refused">Android tidak dapat memasang kemas kini. Apl tidak berubah.</string>
+    <string name="update_unreadable">GitHub memberikan jawapan yang tidak dijangka. Lihat halaman keluaran.</string>
+    <string name="update_wrong_file">Fail yang dimuat turun bukan kemas kini yang dijangka. Fail itu telah dipadam dan apl tidak berubah.</string>
+    <string name="update_wrong_key">Kemas kini tidak ditandatangani dengan kunci apl ini, jadi kemas kini tidak dipasang. Apl tidak berubah.</string>
+    <string name="update_title">Kemas kini apl</string>
+</resources>

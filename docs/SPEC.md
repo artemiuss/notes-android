@@ -150,7 +150,7 @@ The choice of the folder can also create one, in the folder that is shown or in 
 - **My Drive** is asked for its real ID, which is then used as the parent.
 - **Nothing happens by itself:** a request that was running when the app was stopped is not sent again until the user taps "Create". The app does not rename or delete folders, so one that is not needed has to be removed in Drive.
 
-`./gradlew :drive:realDriveCheck` checks this in the test folder: the creation, the second one with the same ID, the list, and the ID of My Drive, which it only reads. This part has not run against the real Drive yet.
+`./gradlew :drive:realDriveCheck` checks this in the test folder: the creation, the second one with the same ID, the list, and the ID of My Drive, which it only reads. It passed on 2026-12-30. An ID stays in use while its folder is in the trash.
 
 ### Google Cloud projects
 

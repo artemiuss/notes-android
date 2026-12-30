@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Ажурирај</string>
+    <string name="update_allow">Отвори подешавања</string>
+    <string name="update_blocked">Android не дозвољава ову инсталацију. Можда телефон има ограничење за то. Ништа се није променило.</string>
+    <string name="update_close">Затвори</string>
+    <string name="update_confirming">Android пита да ли да ажурира апликацију. Ваше белешке су сачуване. После ажурирања поново отворите апликацију.</string>
+    <string name="update_continue">Настави</string>
+    <string name="update_declined">Ажурирање није инсталирано. Ништа се није променило.</string>
+    <string name="update_download">Преузми</string>
+    <string name="update_downloading">Преузима се верзија %1$s, %2$s</string>
+    <string name="update_incompatible">Ова верзија не ради на овом телефону. Ништа се није променило.</string>
+    <string name="update_installing">Инсталира се. Ваше белешке су сачуване. Android сада затвара апликацију; отворите је поново после ажурирања.</string>
+    <string name="update_metered">Ова мрежа можда наплаћује пренос података. Величина преузимања верзије %1$s је %2$s.</string>
+    <string name="update_no_space">На телефону нема довољно слободног простора. Ништа се није променило.</string>
+    <string name="update_not_allowed">Android прво тражи вашу дозволу. Укључите је за ову апликацију у подешавањима телефона и вратите се. Ажурирање се затим само наставља.</string>
+    <string name="update_not_saved">Чување текста отворене белешке није успело, па је ажурирање заустављено. Прво се вратите на ту белешку.</string>
+    <string name="update_refused">Android није могао да инсталира ажурирање. Ништа се није променило.</string>
+    <string name="update_unreadable">GitHub је дао неочекиван одговор. Погледајте страницу издања.</string>
+    <string name="update_wrong_file">Преузети фајл није очекивано ажурирање. Избрисан је и ништа се није променило.</string>
+    <string name="update_wrong_key">Ажурирање није потписано кључем ове апликације, па није инсталирано. Ништа се није променило.</string>
+    <string name="update_title">Ажурирање апликације</string>
+</resources>

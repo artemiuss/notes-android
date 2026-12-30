@@ -187,7 +187,7 @@
     <string name="sign_in_refused">ઍક્સેસ આપવામાં આવ્યો નથી. તેના વિના સિંક થઈ શકતું નથી.</string>
     <string name="drive_unreachable">Google Drive સુધી પહોંચી શકાયું નથી. ઇન્ટરનેટ કનેક્શન ચેક કરો.</string>
     <string name="my_drive">મારી ડ્રાઇવ</string>
-    <string name="folder_explanation">તમારી નોંધોવાળું ફોલ્ડર ખોલો. તેની .md અને .txt ફાઇલો સિંક થાય છે; સબફોલ્ડર સિંક થતાં નથી.</string>
+    <string name="folder_explanation">તમારી નોંધોવાળું ફોલ્ડર ખોલો અથવા નવું ફોલ્ડર બનાવો. તેની .md અને .txt ફાઇલો સિંક થાય છે; સબફોલ્ડર સિંક થતાં નથી.</string>
     <string name="no_subfolders">અહીં કોઈ સબફોલ્ડર નથી</string>
     <string name="use_this_folder">આ ફોલ્ડર વાપરો</string>
     <string name="connect_folder">ફોલ્ડર કનેક્ટ કરો</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">પૂર્ણ સ્ક્રીનમાંથી બહાર નીકળો</string>
     <string name="copy_as_utf8">ફેરફાર કરી શકાય તેવી કૉપિ બનાવો</string>
     <string name="widget_description">નવી નોંધ શરૂ કરે છે</string>
+    <string name="widget_note">નોંધ</string>
+    <string name="widget_note_description">તમારી એક નોંધ બતાવે છે. તેના ચેકબૉક્સમાં ટિક કરી શકાય છે.</string>
+    <string name="widget_choose">નોંધ પસંદ કરવા માટે ટૅપ કરો</string>
+    <string name="widget_choose_title">નોંધ પસંદ કરો</string>
+    <string name="widget_no_notes">હજી કોઈ નોંધ નથી. પહેલાં ઍપમાં એક નોંધ લખો.</string>
+    <string name="widget_gone">આ નોંધ હવે ફોન પર નથી. બીજી નોંધ પસંદ કરવા માટે ટૅપ કરો.</string>
+    <string name="widget_unreadable">નોંધો વાંચી શકાતી નથી. ઍપ ખોલવા માટે ટૅપ કરો.</string>
+    <string name="widget_empty">નોંધ ખાલી છે</string>
+    <string name="widget_end">નોંધનો બાકીનો ભાગ ઍપમાં છે</string>
+    <string name="widget_locked">લૉક કરેલું છે</string>
+    <string name="widget_changed">નોંધ બદલાઈ છે. ફરી જુઓ.</string>
+    <string name="widget_not_saved">સાચવ્યું નથી. ફરી પ્રયાસ કરો.</string>
+    <string name="widget_box_open">પૂર્ણ થયું નથી</string>
+    <string name="widget_box_done">પૂર્ણ થયું</string>
+    <string name="widget_sample_name">ખરીદીની સૂચિ</string>
+    <string name="widget_sample_1">દૂધ</string>
+    <string name="widget_sample_2">બ્રેડ</string>
+    <string name="widget_sample_3">સફરજન</string>
 
     <!-- Comparing two versions -->
     <string name="compare">સરખાવો</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">તમારી નોંધોનું ફોલ્ડર આ એકાઉન્ટનું નથી. તે ફોલ્ડરવાળું એકાઉન્ટ પસંદ કરો અથવા પહેલાં સેટિંગમાં સાઇન આઉટ કરો.</string>
     <string name="sign_in_not_available">Google આ ફોન પર અથવા ઍપના આ વર્ઝન માટે સાઇન ઇન કરવાની મંજૂરી આપતું નથી. તેના માટે Google Play સેવાઓ જરૂરી છે. તમારી નોંધો ફોન પર જ રહે છે.</string>
     <string name="message_setting_failed">સેટિંગ સાચવી શકાયું નથી. શું ફોનનું સ્ટોરેજ ભરાઈ ગયું છે?</string>
+    <string name="replace_in_note">નોંધમાં બદલો</string>
+    <string name="replace_with">આનાથી બદલો</string>
+    <string name="replace">બદલો</string>
+    <string name="replace_all_short">બધા</string>
+    <string name="replace_all">બધા બદલો</string>
+    <string name="boxes">ચેકબૉક્સ</string>
+    <string name="boxes_selected">પસંદ કરેલી લાઇનના ચેકબૉક્સ</string>
+    <string name="boxes_everywhere">નોંધના બધા ચેકબૉક્સ</string>
+    <string name="boxes_move_done">પૂર્ણ થયેલી આઇટમ અંતે ખસેડો</string>
+    <string name="boxes_uncheck">બધી ટિક દૂર કરો</string>
+    <string name="boxes_delete_done">પૂર્ણ થયેલી આઇટમ ડિલીટ કરો</string>
+    <string name="message_replaced">બદલેલા: %1$s</string>
+    <string name="message_boxes_moved">અંતે ખસેડેલી: %1$s</string>
+    <string name="message_boxes_unchecked">દૂર કરેલી ટિક: %1$s</string>
+    <string name="message_boxes_deleted">ડિલીટ કરેલી આઇટમ: %1$s</string>
+    <string name="message_boxes_kept">કશું ડિલીટ કર્યું નથી. પૂર્ણ થયેલી આઇટમની અંદર પૂર્ણ ન થયેલી આઇટમ છે.</string>
+    <string name="message_nothing_to_change">બદલવા જેવું કશું નથી</string>
+    <string name="message_too_large">નોંધ 2 MB કરતાં મોટી થઈ જાત. કશું બદલાયું નથી.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">નવું ફોલ્ડર</string>
+    <string name="create_folder_name">નોંધો</string>
+    <string name="create">બનાવો</string>
+    <string name="create_folder_exists">અહીં “%1$s” નામનું ફોલ્ડર પહેલેથી છે.</string>
+    <string name="create_folder_failed">Google Drive સુધી પહોંચી શકાયું નથી અથવા તેણે વિનંતી નકારી. તમે ફરી પ્રયાસ કરી શકો છો: તેનાથી બીજું ફોલ્ડર બનતું નથી.</string>
+    <string name="create_folder_not_allowed">Google તમને અહીં ફોલ્ડર બનાવવાની મંજૂરી આપતું નથી. બીજી જગ્યા પસંદ કરો.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">નવા વર્ઝન</string>
+    <string name="updates_own_build">આ બિલ્ડના અપડેટ તેને બનાવનાર વ્યક્તિ પાસેથી મળે છે. GitHub પરની રિલીઝ એક અલગ ઍપ છે.</string>
+    <string name="updates_check">નવું વર્ઝન છે કે નહીં તે ચેક કરો</string>
+    <string name="updates_check_explanation">GitHubને પૂછે છે. તમારી સંમતિ વિના કશું ડાઉનલોડ કે ઇન્સ્ટૉલ થતું નથી.</string>
+    <string name="updates_checking">ચેક કરી રહ્યાં છીએ…</string>
+    <string name="updates_none">આનાથી નવું કોઈ વર્ઝન નથી</string>
+    <string name="updates_found">વર્ઝન %1$s ઉપલબ્ધ છે</string>
+    <string name="updates_open">રિલીઝનું પેજ ખોલો</string>
+    <string name="updates_unreachable">GitHub સુધી પહોંચી શકાયું નથી. ઇન્ટરનેટ કનેક્શન ચેક કરો.</string>
+    <string name="updates_limited">GitHub હાલમાં આ નેટવર્ક પરથી વધુ વિનંતીઓ સ્વીકારતું નથી. એક કલાક પછી ફરી પ્રયાસ કરો.</string>
+    <string name="updates_unreadable">GitHub તરફથી અણધાર્યો જવાબ મળ્યો. ત્યાં નવા વર્ઝન જોવા માટે “સોર્સ કોડ” પર ટૅપ કરો.</string>
+    <string name="updates_daily">દિવસમાં એક વાર ચેક કરો</string>
+    <string name="updates_daily_explanation">તમે ઍપ ખોલો ત્યારે. GitHubને વિનંતીનું IP ઍડ્રેસ દેખાય છે, પણ તમારી નોંધો કે તમારા Google એકાઉન્ટ વિશે કશું દેખાતું નથી.</string>
 </resources>

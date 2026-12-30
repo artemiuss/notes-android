@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">అప్‌డేట్ చేయండి</string>
+    <string name="update_allow">సెట్టింగ్‌లను తెరవండి</string>
+    <string name="update_blocked">దీన్ని ఇన్‌స్టాల్ చేయడానికి Android అనుమతించడం లేదు. ఫోన్‌లో దీనిపై పరిమితి ఉండవచ్చు. ఏదీ మారలేదు.</string>
+    <string name="update_close">మూసివేయండి</string>
+    <string name="update_confirming">యాప్‌ను అప్‌డేట్ చేయాలా అని Android అడుగుతోంది. మీ నోట్స్ సేవ్ చేయబడ్డాయి. అప్‌డేట్ తర్వాత యాప్‌ను మళ్లీ తెరవండి.</string>
+    <string name="update_continue">కొనసాగండి</string>
+    <string name="update_declined">అప్‌డేట్ ఇన్‌స్టాల్ కాలేదు. ఏదీ మారలేదు.</string>
+    <string name="update_download">డౌన్‌లోడ్ చేయండి</string>
+    <string name="update_downloading">వెర్షన్ %1$s డౌన్‌లోడ్ అవుతోంది, %2$s</string>
+    <string name="update_incompatible">ఈ వెర్షన్ ఈ ఫోన్‌లో పని చేయదు. ఏదీ మారలేదు.</string>
+    <string name="update_installing">ఇన్‌స్టాల్ అవుతోంది. మీ నోట్స్ సేవ్ చేయబడ్డాయి. Android ఇప్పుడు యాప్‌ను మూసివేస్తుంది; అప్‌డేట్ తర్వాత దాన్ని మళ్లీ తెరవండి.</string>
+    <string name="update_metered">ఈ నెట్‌వర్క్‌లో డేటాకు ఛార్జీలు పడవచ్చు. వెర్షన్ %1$s డౌన్‌లోడ్ సైజ్ %2$s.</string>
+    <string name="update_no_space">ఫోన్‌లో తగినంత ఖాళీ స్థలం లేదు. ఏదీ మారలేదు.</string>
+    <string name="update_not_allowed">Android ముందుగా మీ అనుమతిని అడుగుతుంది. ఫోన్ సెట్టింగ్‌లలో ఈ యాప్‌కు అనుమతిని ఆన్ చేసి, తిరిగి రండి. ఆ తర్వాత అప్‌డేట్ దానంతట అదే కొనసాగుతుంది.</string>
+    <string name="update_not_saved">తెరిచి ఉన్న ఒక నోట్ టెక్స్ట్‌ను సేవ్ చేయడం సాధ్యపడలేదు, కాబట్టి అప్‌డేట్ ఆపివేయబడింది. ముందుగా ఆ నోట్‌కు తిరిగి వెళ్లండి.</string>
+    <string name="update_refused">Android అప్‌డేట్‌ను ఇన్‌స్టాల్ చేయలేకపోయింది. ఏదీ మారలేదు.</string>
+    <string name="update_unreadable">GitHub నుండి ఊహించని సమాధానం వచ్చింది. రిలీజ్ పేజీని చూడండి.</string>
+    <string name="update_wrong_file">డౌన్‌లోడ్ చేసిన ఫైల్ ఆశించిన అప్‌డేట్ కాదు. అది తొలగించబడింది, ఏదీ మారలేదు.</string>
+    <string name="update_wrong_key">అప్‌డేట్ ఈ యాప్ కీతో సైన్ చేయబడలేదు, కాబట్టి అది ఇన్‌స్టాల్ చేయబడలేదు. ఏదీ మారలేదు.</string>
+    <string name="update_title">యాప్‌ను అప్‌డేట్ చేయండి</string>
+</resources>

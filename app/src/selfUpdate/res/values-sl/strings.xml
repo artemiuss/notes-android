@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Posodobi</string>
+    <string name="update_allow">Odpri nastavitve</string>
+    <string name="update_blocked">Android ne dovoli te namestitve. Morda ima telefon zanjo omejitev. Nič se ni spremenilo.</string>
+    <string name="update_close">Zapri</string>
+    <string name="update_confirming">Android sprašuje, ali naj posodobi aplikacijo. Vaši zapiski so shranjeni. Po posodobitvi znova odprite aplikacijo.</string>
+    <string name="update_continue">Nadaljuj</string>
+    <string name="update_declined">Posodobitev ni bila nameščena. Nič se ni spremenilo.</string>
+    <string name="update_download">Prenesi</string>
+    <string name="update_downloading">Prenašanje različice %1$s, %2$s</string>
+    <string name="update_incompatible">Ta različica ne deluje v tem telefonu. Nič se ni spremenilo.</string>
+    <string name="update_installing">Nameščanje. Vaši zapiski so shranjeni. Android bo zdaj zaprl aplikacijo; po posodobitvi jo znova odprite.</string>
+    <string name="update_metered">Prenos podatkov v tem omrežju je morda plačljiv. Velikost prenosa različice %1$s je %2$s.</string>
+    <string name="update_no_space">V telefonu ni dovolj prostora. Nič se ni spremenilo.</string>
+    <string name="update_not_allowed">Android najprej potrebuje vaše dovoljenje. Vklopite ga za to aplikacijo v nastavitvah telefona in se vrnite. Posodobitev se bo nato nadaljevala sama.</string>
+    <string name="update_not_saved">Besedila odprtega zapiska ni bilo mogoče shraniti, zato je bila posodobitev ustavljena. Najprej se vrnite k temu zapisku.</string>
+    <string name="update_refused">Android ni mogel namestiti posodobitve. Nič se ni spremenilo.</string>
+    <string name="update_unreadable">GitHub je poslal nepričakovan odgovor. Oglejte si stran izdaje.</string>
+    <string name="update_wrong_file">Prenesena datoteka ni pričakovana posodobitev. Bila je izbrisana in nič se ni spremenilo.</string>
+    <string name="update_wrong_key">Posodobitev ni podpisana s ključem te aplikacije, zato ni bila nameščena. Nič se ni spremenilo.</string>
+    <string name="update_title">Posodobitev aplikacije</string>
+</resources>

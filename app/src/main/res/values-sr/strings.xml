@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Приступ није одобрен. Без њега синхронизација не може да ради.</string>
     <string name="drive_unreachable">Google диск није доступан. Проверите везу.</string>
     <string name="my_drive">Мој диск</string>
-    <string name="folder_explanation">Отворите фолдер са својим белешкама. Синхронизују се .md и .txt фајлови у њему, а потфолдери се не синхронизују.</string>
+    <string name="folder_explanation">Отворите фолдер са својим белешкама или направите нови. Синхронизују се .md и .txt фајлови у њему, а потфолдери се не синхронизују.</string>
     <string name="no_subfolders">Овде нема потфолдера</string>
     <string name="use_this_folder">Користи овај фолдер</string>
     <string name="connect_folder">Повежи фолдер</string>
@@ -292,6 +292,24 @@
     <string name="leave_full_screen">Изађи из целог екрана</string>
     <string name="copy_as_utf8">Направи копију за измене</string>
     <string name="widget_description">Започиње нову белешку</string>
+    <string name="widget_note">Белешка</string>
+    <string name="widget_note_description">Приказује једну од ваших бележака. Поља у њој могу да се означавају.</string>
+    <string name="widget_choose">Додирните да бисте изабрали белешку</string>
+    <string name="widget_choose_title">Изаберите белешку</string>
+    <string name="widget_no_notes">Још нема бележака. Прво напишите белешку у апликацији.</string>
+    <string name="widget_gone">Ова белешка више није на телефону. Додирните да бисте изабрали другу.</string>
+    <string name="widget_unreadable">Белешке не могу да се прочитају. Додирните да бисте отворили апликацију.</string>
+    <string name="widget_empty">Белешка је празна</string>
+    <string name="widget_end">Наставак белешке је у апликацији</string>
+    <string name="widget_locked">Закључано</string>
+    <string name="widget_changed">Белешка се променила. Погледајте поново.</string>
+    <string name="widget_not_saved">Није сачувано. Пробајте поново.</string>
+    <string name="widget_box_open">Није урађено</string>
+    <string name="widget_box_done">Урађено</string>
+    <string name="widget_sample_name">Списак за куповину</string>
+    <string name="widget_sample_1">Млеко</string>
+    <string name="widget_sample_2">Хлеб</string>
+    <string name="widget_sample_3">Јабуке</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Упореди</string>
@@ -360,4 +378,45 @@
     <string name="sign_in_other_account">Фолдер са вашим белешкама не припада овом налогу. Изаберите налог коме припада или се прво одјавите у подешавањима.</string>
     <string name="sign_in_not_available">Google не дозвољава пријаву на овом телефону или за ову верзију апликације. Потребне су Google Play услуге. Ваше белешке остају на телефону.</string>
     <string name="message_setting_failed">Подешавање није могло да се сачува. Да ли је меморијски простор телефона пун?</string>
+    <string name="replace_in_note">Замени у белешци</string>
+    <string name="replace_with">Замени са</string>
+    <string name="replace">Замени</string>
+    <string name="replace_all_short">Све</string>
+    <string name="replace_all">Замени све</string>
+    <string name="boxes">Поља за потврду</string>
+    <string name="boxes_selected">Поља у изабраним редовима</string>
+    <string name="boxes_everywhere">Сва поља у белешци</string>
+    <string name="boxes_move_done">Премести урађене на крај</string>
+    <string name="boxes_uncheck">Поништи све ознаке</string>
+    <string name="boxes_delete_done">Избриши урађене ставке</string>
+    <string name="message_replaced">Замењено: %1$s</string>
+    <string name="message_boxes_moved">Премештено на крај: %1$s</string>
+    <string name="message_boxes_unchecked">Поништене ознаке: %1$s</string>
+    <string name="message_boxes_deleted">Избрисане ставке: %1$s</string>
+    <string name="message_boxes_kept">Ништа није избрисано. Унутар урађених ставки има неурађених.</string>
+    <string name="message_nothing_to_change">Нема шта да се промени</string>
+    <string name="message_too_large">Белешка би постала већа од 2 MB. Ништа није промењено.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Нови фолдер</string>
+    <string name="create_folder_name">Белешке</string>
+    <string name="create">Направи</string>
+    <string name="create_folder_exists">Овде већ постоји фолдер „%1$s“.</string>
+    <string name="create_folder_failed">Google диск није доступан или је одбио захтев. Можете да пробате поново: тиме неће настати други фолдер.</string>
+    <string name="create_folder_not_allowed">Google не дозвољава да овде направите фолдер. Изаберите друго место.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Нове верзије</string>
+    <string name="updates_own_build">Ову верзију ажурира њен власник. Издања на GitHub-у су друга апликација.</string>
+    <string name="updates_check">Провери да ли има нове верзије</string>
+    <string name="updates_check_explanation">Шаље упит GitHub-у. Ништа се не преузима и не инсталира без ваше сагласности.</string>
+    <string name="updates_checking">Проверава се…</string>
+    <string name="updates_none">Нема новије верзије</string>
+    <string name="updates_found">Доступна је верзија %1$s</string>
+    <string name="updates_open">Отвори страницу издања</string>
+    <string name="updates_unreachable">GitHub није доступан. Проверите везу.</string>
+    <string name="updates_limited">GitHub тренутно не прихвата више захтева са ове мреже. Пробајте поново за сат времена.</string>
+    <string name="updates_unreadable">GitHub је дао неочекиван одговор. Додирните „Изворни кôд“ да бисте тамо потражили нове верзије.</string>
+    <string name="updates_daily">Проверавај једном дневно</string>
+    <string name="updates_daily_explanation">Када отворите апликацију. GitHub види IP адресу захтева, али ништа о вашим белешкама ни о Google налогу.</string>
 </resources>

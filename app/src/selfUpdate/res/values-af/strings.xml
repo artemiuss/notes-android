@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Dateer op</string>
+    <string name="update_allow">Maak die instellings oop</string>
+    <string name="update_blocked">Android laat nie hierdie installasie toe nie. Die foon het dalk ’n beperking daarvoor. Niks het verander nie.</string>
+    <string name="update_close">Maak toe</string>
+    <string name="update_confirming">Android vra of die app opgedateer moet word. Jou notas is gestoor. Maak die app ná die opdatering weer oop.</string>
+    <string name="update_continue">Gaan voort</string>
+    <string name="update_declined">Die opdatering is nie geïnstalleer nie. Niks het verander nie.</string>
+    <string name="update_download">Laai af</string>
+    <string name="update_downloading">Laai tans weergawe %1$s af, %2$s</string>
+    <string name="update_incompatible">Hierdie weergawe werk nie op hierdie foon nie. Niks het verander nie.</string>
+    <string name="update_installing">Installeer tans. Jou notas is gestoor. Android maak die app nou toe; maak dit ná die opdatering weer oop.</string>
+    <string name="update_metered">Hierdie netwerk kan dalk vir data geld vra. Die aflaai van weergawe %1$s is %2$s.</string>
+    <string name="update_no_space">Daar is nie genoeg vry spasie op die foon nie. Niks het verander nie.</string>
+    <string name="update_not_allowed">Android vra eers jou toestemming. Skakel dit vir hierdie app in die foon se instellings aan en kom terug. Die opdatering gaan dan vanself voort.</string>
+    <string name="update_not_saved">Die teks van ’n oop nota kon nie gestoor word nie, dus is die opdatering gestop. Gaan eers terug na daardie nota.</string>
+    <string name="update_refused">Android kon nie die opdatering installeer nie. Niks het verander nie.</string>
+    <string name="update_unreadable">GitHub het ’n onverwagte antwoord gegee. Kyk op die vrystellingsbladsy.</string>
+    <string name="update_wrong_file">Die afgelaaide lêer is nie die verwagte opdatering nie. Dit is uitgevee, en niks het verander nie.</string>
+    <string name="update_wrong_key">Die opdatering is nie met hierdie app se sleutel onderteken nie, dus is dit nie geïnstalleer nie. Niks het verander nie.</string>
+    <string name="update_title">Dateer die app op</string>
+</resources>

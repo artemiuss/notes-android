@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Пристапот не е одобрен. Без него синхронизацијата не може да работи.</string>
     <string name="drive_unreachable">Google Drive не е достапен. Проверете ја врската.</string>
     <string name="my_drive">Мојот Drive</string>
-    <string name="folder_explanation">Отворете ја папката со вашите белешки. Се синхронизираат нејзините датотеки .md и .txt, а потпапките не се синхронизираат.</string>
+    <string name="folder_explanation">Отворете ја папката со вашите белешки или создајте нова. Се синхронизираат нејзините датотеки .md и .txt, а потпапките не се синхронизираат.</string>
     <string name="no_subfolders">Овде нема потпапки</string>
     <string name="use_this_folder">Користи ја оваа папка</string>
     <string name="connect_folder">Поврзи ја папката</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Излези од цел екран</string>
     <string name="copy_as_utf8">Направи копија за уредување</string>
     <string name="widget_description">Започнува нова белешка</string>
+    <string name="widget_note">Белешка</string>
+    <string name="widget_note_description">Прикажува една од вашите белешки. Полињата во неа може да се штиклираат.</string>
+    <string name="widget_choose">Допрете за да изберете белешка</string>
+    <string name="widget_choose_title">Изберете белешка</string>
+    <string name="widget_no_notes">Сѐ уште нема белешки. Прво напишете белешка во апликацијата.</string>
+    <string name="widget_gone">Оваа белешка веќе не е на телефонот. Допрете за да изберете друга.</string>
+    <string name="widget_unreadable">Белешките не може да се прочитаат. Допрете за да ја отворите апликацијата.</string>
+    <string name="widget_empty">Белешката е празна</string>
+    <string name="widget_end">Белешката продолжува во апликацијата</string>
+    <string name="widget_locked">Заклучено</string>
+    <string name="widget_changed">Белешката се промени. Погледнете повторно.</string>
+    <string name="widget_not_saved">Не е зачувано. Обидете се повторно.</string>
+    <string name="widget_box_open">Не е завршено</string>
+    <string name="widget_box_done">Завршено</string>
+    <string name="widget_sample_name">Список за купување</string>
+    <string name="widget_sample_1">Млеко</string>
+    <string name="widget_sample_2">Леб</string>
+    <string name="widget_sample_3">Јаболка</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Спореди</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Папката со вашите белешки не припаѓа на оваа сметка. Изберете ја сметката на која ѝ припаѓа или прво одјавете се во поставките.</string>
     <string name="sign_in_not_available">Google не дозволува најавување на овој телефон или за оваа верзија на апликацијата. Потребни се услугите на Google Play. Вашите белешки остануваат на телефонот.</string>
     <string name="message_setting_failed">Поставката не можеше да се зачува. Дали меморијата на телефонот е полна?</string>
+    <string name="replace_in_note">Замени во белешката</string>
+    <string name="replace_with">Замени со</string>
+    <string name="replace">Замени</string>
+    <string name="replace_all_short">Сите</string>
+    <string name="replace_all">Замени ги сите</string>
+    <string name="boxes">Полиња за избор</string>
+    <string name="boxes_selected">Полиња во избраните редови</string>
+    <string name="boxes_everywhere">Сите полиња во белешката</string>
+    <string name="boxes_move_done">Премести ги завршените на крајот</string>
+    <string name="boxes_uncheck">Отштиклирај ги сите</string>
+    <string name="boxes_delete_done">Избриши ги завршените ставки</string>
+    <string name="message_replaced">Заменето: %1$s</string>
+    <string name="message_boxes_moved">Преместено на крајот: %1$s</string>
+    <string name="message_boxes_unchecked">Отштиклирано: %1$s</string>
+    <string name="message_boxes_deleted">Избришани ставки: %1$s</string>
+    <string name="message_boxes_kept">Ништо не е избришано. Во завршените ставки има незавршени.</string>
+    <string name="message_nothing_to_change">Нема што да се промени</string>
+    <string name="message_too_large">Белешката би станала поголема од 2 MB. Ништо не е променето.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Нова папка</string>
+    <string name="create_folder_name">Белешки</string>
+    <string name="create">Создај</string>
+    <string name="create_folder_exists">Овде веќе има папка „%1$s“.</string>
+    <string name="create_folder_failed">Google Drive не беше достапен или го одби барањето. Може да се обидете повторно: со тоа нема да се создаде втора папка.</string>
+    <string name="create_folder_not_allowed">Google не дозволува да создадете папка овде. Изберете друго место.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Нови верзии</string>
+    <string name="updates_own_build">Оваа верзија ја ажурира нејзиниот сопственик. Изданијата на GitHub се друга апликација.</string>
+    <string name="updates_check">Провери дали има нова верзија</string>
+    <string name="updates_check_explanation">Испраќа барање до GitHub. Ништо не се презема и не се инсталира без ваша согласност.</string>
+    <string name="updates_checking">Се проверува…</string>
+    <string name="updates_none">Нема понова верзија</string>
+    <string name="updates_found">Достапна е верзијата %1$s</string>
+    <string name="updates_open">Отвори ја страницата на изданието</string>
+    <string name="updates_unreachable">GitHub не е достапен. Проверете ја врската.</string>
+    <string name="updates_limited">GitHub моментално не прифаќа повеќе барања од оваа мрежа. Обидете се повторно за еден час.</string>
+    <string name="updates_unreadable">GitHub даде неочекуван одговор. Допрете „Изворен код“ за да побарате нови верзии таму.</string>
+    <string name="updates_daily">Проверувај еднаш дневно</string>
+    <string name="updates_daily_explanation">Кога ја отворате апликацијата. GitHub ја гледа IP-адресата на барањето, но не дознава ништо за вашите белешки или сметката на Google.</string>
 </resources>

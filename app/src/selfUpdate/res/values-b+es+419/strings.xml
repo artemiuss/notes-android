@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Actualizar</string>
+    <string name="update_allow">Abrir la configuración</string>
+    <string name="update_blocked">Android no permite esta instalación. Es posible que el teléfono tenga una restricción al respecto. No cambió nada.</string>
+    <string name="update_close">Cerrar</string>
+    <string name="update_confirming">Android pregunta si quieres actualizar la app. Tus notas están guardadas. Después de la actualización, vuelve a abrir la app.</string>
+    <string name="update_continue">Continuar</string>
+    <string name="update_declined">La actualización no se instaló. No cambió nada.</string>
+    <string name="update_download">Descargar</string>
+    <string name="update_downloading">Descargando la versión %1$s, %2$s</string>
+    <string name="update_incompatible">Esta versión no funciona en este teléfono. No cambió nada.</string>
+    <string name="update_installing">Instalando. Tus notas están guardadas. Android cierra ahora la app; vuelve a abrirla después de la actualización.</string>
+    <string name="update_metered">Es posible que esta red cobre por los datos. La descarga de la versión %1$s pesa %2$s.</string>
+    <string name="update_no_space">No hay suficiente espacio libre en el teléfono. No cambió nada.</string>
+    <string name="update_not_allowed">Primero, Android te pide permiso. Actívalo para esta app en la configuración del teléfono y vuelve. La actualización continuará sola.</string>
+    <string name="update_not_saved">No se pudo guardar el texto de una nota abierta, así que se detuvo la actualización. Primero vuelve a esa nota.</string>
+    <string name="update_refused">Android no pudo instalar la actualización. No cambió nada.</string>
+    <string name="update_unreadable">GitHub dio una respuesta inesperada. Consulta la página de la versión.</string>
+    <string name="update_wrong_file">El archivo descargado no es la actualización esperada. Se eliminó y no cambió nada.</string>
+    <string name="update_wrong_key">La actualización no está firmada con la clave de esta app, así que no se instaló. No cambió nada.</string>
+    <string name="update_title">Actualizar la app</string>
+</resources>

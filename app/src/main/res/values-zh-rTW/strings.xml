@@ -187,7 +187,7 @@
     <string name="sign_in_refused">未取得存取權，因此無法同步處理。</string>
     <string name="drive_unreachable">無法連上 Google 雲端硬碟。請檢查網路連線。</string>
     <string name="my_drive">我的雲端硬碟</string>
-    <string name="folder_explanation">請開啟存放筆記的資料夾。系統會同步處理其中的 .md 和 .txt 檔案，但不包括子資料夾。</string>
+    <string name="folder_explanation">請開啟存放筆記的資料夾，或新增一個資料夾。系統會同步處理其中的 .md 和 .txt 檔案，但不包括子資料夾。</string>
     <string name="no_subfolders">這裡沒有子資料夾</string>
     <string name="use_this_folder">使用這個資料夾</string>
     <string name="connect_folder">連結資料夾</string>
@@ -276,6 +276,24 @@
     <string name="leave_full_screen">離開全螢幕</string>
     <string name="copy_as_utf8">建立可編輯的副本</string>
     <string name="widget_description">建立新筆記</string>
+    <string name="widget_note">筆記</string>
+    <string name="widget_note_description">顯示你的一則筆記，可以勾選其中的核取方塊。</string>
+    <string name="widget_choose">輕觸即可選擇筆記</string>
+    <string name="widget_choose_title">選擇筆記</string>
+    <string name="widget_no_notes">目前沒有筆記。請先在應用程式中撰寫一則。</string>
+    <string name="widget_gone">這則筆記已不在手機上。輕觸即可選擇其他筆記。</string>
+    <string name="widget_unreadable">無法讀取筆記。輕觸即可開啟應用程式。</string>
+    <string name="widget_empty">這則筆記是空的</string>
+    <string name="widget_end">其餘內容請在應用程式中查看</string>
+    <string name="widget_locked">已鎖定</string>
+    <string name="widget_changed">筆記已變更，請重新查看。</string>
+    <string name="widget_not_saved">未儲存，請再試一次。</string>
+    <string name="widget_box_open">未完成</string>
+    <string name="widget_box_done">已完成</string>
+    <string name="widget_sample_name">購物清單</string>
+    <string name="widget_sample_1">牛奶</string>
+    <string name="widget_sample_2">麵包</string>
+    <string name="widget_sample_3">蘋果</string>
 
     <!-- Comparing two versions -->
     <string name="compare">比較</string>
@@ -340,4 +358,45 @@
     <string name="sign_in_other_account">筆記資料夾不屬於這個帳戶。請選擇資料夾所屬的帳戶，或先在設定中登出。</string>
     <string name="sign_in_not_available">Google 不允許在這支手機上登入，或不允許這個版本的應用程式登入。這項功能需要 Google Play 服務。你的筆記會保留在手機上。</string>
     <string name="message_setting_failed">無法儲存設定。手機的儲存空間是否已滿？</string>
+    <string name="replace_in_note">在筆記中取代</string>
+    <string name="replace_with">取代為</string>
+    <string name="replace">取代</string>
+    <string name="replace_all_short">全部</string>
+    <string name="replace_all">全部取代</string>
+    <string name="boxes">核取方塊</string>
+    <string name="boxes_selected">所選行中的核取方塊</string>
+    <string name="boxes_everywhere">筆記中的所有核取方塊</string>
+    <string name="boxes_move_done">將已完成的項目移到最後</string>
+    <string name="boxes_uncheck">全部取消勾選</string>
+    <string name="boxes_delete_done">刪除已完成的項目</string>
+    <string name="message_replaced">已取代：%1$s</string>
+    <string name="message_boxes_moved">已移到最後：%1$s</string>
+    <string name="message_boxes_unchecked">已取消勾選：%1$s</string>
+    <string name="message_boxes_deleted">已刪除的項目：%1$s</string>
+    <string name="message_boxes_kept">未刪除任何內容。已完成的項目中還有未完成的項目。</string>
+    <string name="message_nothing_to_change">沒有可變更的內容</string>
+    <string name="message_too_large">筆記會因此超過 2 MB。未做任何變更。</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">新增資料夾</string>
+    <string name="create_folder_name">筆記</string>
+    <string name="create">建立</string>
+    <string name="create_folder_exists">這裡已有名為「%1$s」的資料夾。</string>
+    <string name="create_folder_failed">無法連上 Google 雲端硬碟，或是 Google 雲端硬碟拒絕了要求。你可以再試一次，不會因此多出第二個資料夾。</string>
+    <string name="create_folder_not_allowed">Google 不允許你在這裡建立資料夾。請選擇其他位置。</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">新版本</string>
+    <string name="updates_own_build">這個版本由其建置者提供更新。GitHub 上發布的是另一個應用程式。</string>
+    <string name="updates_check">檢查是否有新版本</string>
+    <string name="updates_check_explanation">會向 GitHub 查詢。未經你同意，不會下載或安裝任何內容。</string>
+    <string name="updates_checking">檢查中…</string>
+    <string name="updates_none">沒有更新的版本</string>
+    <string name="updates_found">版本 %1$s 已可使用</string>
+    <string name="updates_open">開啟發布頁面</string>
+    <string name="updates_unreachable">無法連上 GitHub。請檢查網路連線。</string>
+    <string name="updates_limited">GitHub 目前不再接受來自這個網路的要求。請於一小時後再試一次。</string>
+    <string name="updates_unreadable">GitHub 傳回非預期的回應。請輕觸「原始碼」，在那裡查看是否有新版本。</string>
+    <string name="updates_daily">每天檢查一次</string>
+    <string name="updates_daily_explanation">在你開啟應用程式時檢查。GitHub 會看到要求的 IP 位址，但不會得知任何與你的筆記或 Google 帳戶有關的資訊。</string>
 </resources>

@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Pääsyä ei myönnetty. Ilman sitä synkronointi ei voi toimia.</string>
     <string name="drive_unreachable">Google Driveen ei saatu yhteyttä. Tarkista yhteys.</string>
     <string name="my_drive">Oma Drive</string>
-    <string name="folder_explanation">Avaa kansio, jossa muistiinpanosi ovat. Sen .md- ja .txt-tiedostot synkronoidaan, alikansioita ei.</string>
+    <string name="folder_explanation">Avaa kansio, jossa muistiinpanosi ovat, tai luo uusi. Sen .md- ja .txt-tiedostot synkronoidaan, alikansioita ei.</string>
     <string name="no_subfolders">Ei alikansioita täällä</string>
     <string name="use_this_folder">Käytä tätä kansiota</string>
     <string name="connect_folder">Yhdistä kansio</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Poistu koko näytöstä</string>
     <string name="copy_as_utf8">Tee muokattava kopio</string>
     <string name="widget_description">Aloittaa uuden muistiinpanon</string>
+    <string name="widget_note">Muistiinpano</string>
+    <string name="widget_note_description">Näyttää yhden muistiinpanoistasi. Sen ruutuja voi merkitä.</string>
+    <string name="widget_choose">Valitse muistiinpano napauttamalla</string>
+    <string name="widget_choose_title">Valitse muistiinpano</string>
+    <string name="widget_no_notes">Ei vielä muistiinpanoja. Kirjoita ensin yksi sovelluksessa.</string>
+    <string name="widget_gone">Tätä muistiinpanoa ei enää ole puhelimessa. Valitse toinen napauttamalla.</string>
+    <string name="widget_unreadable">Muistiinpanoja ei voi lukea. Avaa sovellus napauttamalla.</string>
+    <string name="widget_empty">Muistiinpano on tyhjä</string>
+    <string name="widget_end">Muistiinpano jatkuu sovelluksessa</string>
+    <string name="widget_locked">Lukittu</string>
+    <string name="widget_changed">Muistiinpano muuttui. Katso uudelleen.</string>
+    <string name="widget_not_saved">Ei tallennettu. Yritä uudelleen.</string>
+    <string name="widget_box_open">Ei tehty</string>
+    <string name="widget_box_done">Tehty</string>
+    <string name="widget_sample_name">Ostoslista</string>
+    <string name="widget_sample_1">Maito</string>
+    <string name="widget_sample_2">Leipä</string>
+    <string name="widget_sample_3">Omenat</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Vertaa</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Muistiinpanojesi kansio ei kuulu tähän tiliin. Valitse tili, johon se kuuluu, tai kirjaudu ensin ulos asetuksissa.</string>
     <string name="sign_in_not_available">Google ei salli kirjautumista tässä puhelimessa tai tällä sovelluksen versiolla. Se vaatii Google Play Palvelut. Muistiinpanosi pysyvät puhelimessa.</string>
     <string name="message_setting_failed">Asetusta ei voitu tallentaa. Onko puhelimen tallennustila täynnä?</string>
+    <string name="replace_in_note">Korvaa muistiinpanossa</string>
+    <string name="replace_with">Korvaava teksti</string>
+    <string name="replace">Korvaa</string>
+    <string name="replace_all_short">Kaikki</string>
+    <string name="replace_all">Korvaa kaikki</string>
+    <string name="boxes">Valintaruudut</string>
+    <string name="boxes_selected">Valittujen rivien ruudut</string>
+    <string name="boxes_everywhere">Kaikki muistiinpanon ruudut</string>
+    <string name="boxes_move_done">Siirrä tehdyt loppuun</string>
+    <string name="boxes_uncheck">Poista kaikki merkinnät</string>
+    <string name="boxes_delete_done">Poista tehdyt kohdat</string>
+    <string name="message_replaced">Korvattu: %1$s</string>
+    <string name="message_boxes_moved">Siirretty loppuun: %1$s</string>
+    <string name="message_boxes_unchecked">Merkintöjä poistettu: %1$s</string>
+    <string name="message_boxes_deleted">Kohtia poistettu: %1$s</string>
+    <string name="message_boxes_kept">Mitään ei poistettu. Tehtyjen kohtien sisällä on tekemättömiä.</string>
+    <string name="message_nothing_to_change">Ei mitään muutettavaa</string>
+    <string name="message_too_large">Muistiinpanosta tulisi yli 2 Mt:n kokoinen. Mitään ei muutettu.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Uusi kansio</string>
+    <string name="create_folder_name">Muistiinpanot</string>
+    <string name="create">Luo</string>
+    <string name="create_folder_exists">Täällä on jo kansio ”%1$s”.</string>
+    <string name="create_folder_failed">Google Driveen ei saatu yhteyttä, tai se hylkäsi pyynnön. Voit yrittää uudelleen: toista kansiota ei synny.</string>
+    <string name="create_folder_not_allowed">Google ei salli kansion luomista tänne. Valitse toinen paikka.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Uudet versiot</string>
+    <string name="updates_own_build">Tämän koontiversion päivittää sen omistaja. GitHubin julkaisut ovat eri sovellus.</string>
+    <string name="updates_check">Tarkista, onko uutta versiota</string>
+    <string name="updates_check_explanation">Lähettää kyselyn GitHubiin. Mitään ei ladata eikä asenneta ilman suostumustasi.</string>
+    <string name="updates_checking">Tarkistetaan…</string>
+    <string name="updates_none">Uudempaa versiota ei ole</string>
+    <string name="updates_found">Versio %1$s on saatavilla</string>
+    <string name="updates_open">Avaa julkaisun sivu</string>
+    <string name="updates_unreachable">GitHubiin ei saatu yhteyttä. Tarkista yhteys.</string>
+    <string name="updates_limited">GitHub ei juuri nyt ota vastaan enempää pyyntöjä tästä verkosta. Yritä uudelleen tunnin kuluttua.</string>
+    <string name="updates_unreadable">GitHub antoi odottamattoman vastauksen. Napauta ”Lähdekoodi” ja etsi uusia versioita sieltä.</string>
+    <string name="updates_daily">Tarkista kerran päivässä</string>
+    <string name="updates_daily_explanation">Kun avaat sovelluksen. GitHub näkee pyynnön IP-osoitteen, mutta ei mitään muistiinpanoistasi tai Google-tilistäsi.</string>
 </resources>

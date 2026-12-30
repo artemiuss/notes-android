@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Päivitä</string>
+    <string name="update_allow">Avaa asetukset</string>
+    <string name="update_blocked">Android ei salli tätä asennusta. Puhelimessa voi olla sitä koskeva rajoitus. Mikään ei ole muuttunut.</string>
+    <string name="update_close">Sulje</string>
+    <string name="update_confirming">Android kysyy, päivitetäänkö sovellus. Muistiinpanosi on tallennettu. Avaa sovellus uudelleen päivityksen jälkeen.</string>
+    <string name="update_continue">Jatka</string>
+    <string name="update_declined">Päivitystä ei asennettu. Mikään ei ole muuttunut.</string>
+    <string name="update_download">Lataa</string>
+    <string name="update_downloading">Ladataan versiota %1$s, %2$s</string>
+    <string name="update_incompatible">Tämä versio ei toimi tässä puhelimessa. Mikään ei ole muuttunut.</string>
+    <string name="update_installing">Asennetaan. Muistiinpanosi on tallennettu. Android sulkee nyt sovelluksen; avaa se uudelleen päivityksen jälkeen.</string>
+    <string name="update_metered">Tässä verkossa tiedonsiirto voi olla maksullista. Version %1$s latauskoko on %2$s.</string>
+    <string name="update_no_space">Puhelimessa ei ole tarpeeksi vapaata tilaa. Mikään ei ole muuttunut.</string>
+    <string name="update_not_allowed">Android pyytää ensin lupaasi. Ota se käyttöön tälle sovellukselle puhelimen asetuksissa ja palaa takaisin. Päivitys jatkuu sitten itsestään.</string>
+    <string name="update_not_saved">Avoinna olevan muistiinpanon tekstiä ei voitu tallentaa, joten päivitys keskeytettiin. Palaa ensin siihen muistiinpanoon.</string>
+    <string name="update_refused">Android ei voinut asentaa päivitystä. Mikään ei ole muuttunut.</string>
+    <string name="update_unreadable">GitHub antoi odottamattoman vastauksen. Katso julkaisun sivua.</string>
+    <string name="update_wrong_file">Ladattu tiedosto ei ole odotettu päivitys. Se poistettiin, eikä mikään ole muuttunut.</string>
+    <string name="update_wrong_key">Päivitystä ei ole allekirjoitettu tämän sovelluksen avaimella, joten sitä ei asennettu. Mikään ei ole muuttunut.</string>
+    <string name="update_title">Sovelluksen päivitys</string>
+</resources>

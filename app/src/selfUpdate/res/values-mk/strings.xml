@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Ажурирај</string>
+    <string name="update_allow">Отвори ги поставките</string>
+    <string name="update_blocked">Android не ја дозволува оваа инсталација. Можеби телефонот има ограничување за тоа. Ништо не се промени.</string>
+    <string name="update_close">Затвори</string>
+    <string name="update_confirming">Android прашува дали да се ажурира апликацијата. Вашите белешки се зачувани. По ажурирањето повторно отворете ја апликацијата.</string>
+    <string name="update_continue">Продолжи</string>
+    <string name="update_declined">Ажурирањето не е инсталирано. Ништо не се промени.</string>
+    <string name="update_download">Преземи</string>
+    <string name="update_downloading">Се презема верзијата %1$s, %2$s</string>
+    <string name="update_incompatible">Оваа верзија не работи на овој телефон. Ништо не се промени.</string>
+    <string name="update_installing">Се инсталира. Вашите белешки се зачувани. Android сега ќе ја затвори апликацијата; отворете ја повторно по ажурирањето.</string>
+    <string name="update_metered">На оваа мрежа сообраќајот може да се наплаќа. Големината за преземање на верзијата %1$s е %2$s.</string>
+    <string name="update_no_space">На телефонот нема доволно слободен простор. Ништо не се промени.</string>
+    <string name="update_not_allowed">Android прво бара ваша дозвола. Вклучете ја за оваа апликација во поставките на телефонот и вратете се. Потоа ажурирањето ќе продолжи само.</string>
+    <string name="update_not_saved">Текстот на отворена белешка не можеше да се зачува, па ажурирањето е запрено. Прво вратете се на таа белешка.</string>
+    <string name="update_refused">Android не можеше да го инсталира ажурирањето. Ништо не се промени.</string>
+    <string name="update_unreadable">GitHub даде неочекуван одговор. Погледнете ја страницата на изданието.</string>
+    <string name="update_wrong_file">Преземената датотека не е очекуваното ажурирање. Таа е избришана и ништо не се промени.</string>
+    <string name="update_wrong_key">Ажурирањето не е потпишано со клучот на оваа апликација, па не е инсталирано. Ништо не се промени.</string>
+    <string name="update_title">Ажурирање на апликацијата</string>
+</resources>

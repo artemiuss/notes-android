@@ -187,7 +187,7 @@
     <string name="sign_in_refused">O acesso não foi concedido. Sem ele, a sincronização não funciona.</string>
     <string name="drive_unreachable">Não foi possível acessar o Google Drive. Verifique a conexão.</string>
     <string name="my_drive">Meu Drive</string>
-    <string name="folder_explanation">Abra a pasta com suas notas. Os arquivos .md e .txt dela são sincronizados; as subpastas, não.</string>
+    <string name="folder_explanation">Abra a pasta com suas notas ou crie uma nova. Os arquivos .md e .txt dela são sincronizados; as subpastas, não.</string>
     <string name="no_subfolders">Não há subpastas aqui</string>
     <string name="use_this_folder">Usar esta pasta</string>
     <string name="connect_folder">Conectar a pasta</string>
@@ -292,6 +292,24 @@
     <string name="leave_full_screen">Sair da tela cheia</string>
     <string name="copy_as_utf8">Criar uma cópia editável</string>
     <string name="widget_description">Cria uma nova nota</string>
+    <string name="widget_note">Nota</string>
+    <string name="widget_note_description">Mostra uma das suas notas. As caixas dela podem ser marcadas.</string>
+    <string name="widget_choose">Toque para escolher uma nota</string>
+    <string name="widget_choose_title">Escolher uma nota</string>
+    <string name="widget_no_notes">Ainda não há notas. Primeiro, escreva uma no app.</string>
+    <string name="widget_gone">Esta nota não está mais no celular. Toque para escolher outra.</string>
+    <string name="widget_unreadable">Não é possível ler as notas. Toque para abrir o app.</string>
+    <string name="widget_empty">A nota está vazia</string>
+    <string name="widget_end">A nota continua no app</string>
+    <string name="widget_locked">Bloqueado</string>
+    <string name="widget_changed">A nota foi alterada. Olhe de novo.</string>
+    <string name="widget_not_saved">Não foi salvo. Tente novamente.</string>
+    <string name="widget_box_open">Não concluído</string>
+    <string name="widget_box_done">Concluído</string>
+    <string name="widget_sample_name">Lista de compras</string>
+    <string name="widget_sample_1">Leite</string>
+    <string name="widget_sample_2">Pão</string>
+    <string name="widget_sample_3">Maçãs</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Comparar</string>
@@ -360,4 +378,45 @@
     <string name="sign_in_other_account">A pasta das suas notas pertence a outra conta. Escolha aquela conta ou saia dela primeiro nas configurações.</string>
     <string name="sign_in_not_available">O Google não permite o login neste celular ou nesta versão do app. É preciso ter o Google Play Services. Suas notas ficam no celular.</string>
     <string name="message_setting_failed">Não foi possível salvar a configuração. O armazenamento do celular está cheio?</string>
+    <string name="replace_in_note">Substituir na nota</string>
+    <string name="replace_with">Substituir por</string>
+    <string name="replace">Substituir</string>
+    <string name="replace_all_short">Tudo</string>
+    <string name="replace_all">Substituir tudo</string>
+    <string name="boxes">Caixas de seleção</string>
+    <string name="boxes_selected">Caixas nas linhas selecionadas</string>
+    <string name="boxes_everywhere">Todas as caixas da nota</string>
+    <string name="boxes_move_done">Mover itens concluídos para o fim</string>
+    <string name="boxes_uncheck">Desmarcar tudo</string>
+    <string name="boxes_delete_done">Excluir itens concluídos</string>
+    <string name="message_replaced">Substituições: %1$s</string>
+    <string name="message_boxes_moved">Movidos para o fim: %1$s</string>
+    <string name="message_boxes_unchecked">Caixas desmarcadas: %1$s</string>
+    <string name="message_boxes_deleted">Itens excluídos: %1$s</string>
+    <string name="message_boxes_kept">Nada foi excluído. Há itens não concluídos dentro dos concluídos.</string>
+    <string name="message_nothing_to_change">Não há nada para alterar</string>
+    <string name="message_too_large">A nota passaria de 2 MB. Nada foi alterado.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Nova pasta</string>
+    <string name="create_folder_name">Notas</string>
+    <string name="create">Criar</string>
+    <string name="create_folder_exists">Já existe uma pasta “%1$s” aqui.</string>
+    <string name="create_folder_failed">Não foi possível acessar o Google Drive, ou ele recusou a solicitação. Você pode tentar novamente: isso não cria uma segunda pasta.</string>
+    <string name="create_folder_not_allowed">O Google não permite que você crie uma pasta aqui. Escolha outro lugar.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Novas versões</string>
+    <string name="updates_own_build">Esta compilação recebe as atualizações do proprietário dela. As versões publicadas no GitHub são outro app.</string>
+    <string name="updates_check">Verificar se há uma nova versão</string>
+    <string name="updates_check_explanation">Consulta o GitHub. Nada é baixado nem instalado sem o seu consentimento.</string>
+    <string name="updates_checking">Verificando…</string>
+    <string name="updates_none">Não há versão mais recente</string>
+    <string name="updates_found">A versão %1$s está disponível</string>
+    <string name="updates_open">Abrir a página da versão</string>
+    <string name="updates_unreachable">Não foi possível acessar o GitHub. Verifique a conexão.</string>
+    <string name="updates_limited">No momento, o GitHub não aceita mais solicitações desta rede. Tente novamente em uma hora.</string>
+    <string name="updates_unreadable">O GitHub deu uma resposta inesperada. Toque em “Código-fonte” para procurar novas versões lá.</string>
+    <string name="updates_daily">Verificar uma vez por dia</string>
+    <string name="updates_daily_explanation">Quando você abre o app. O GitHub vê o endereço IP da solicitação, mas nada sobre suas notas nem sobre sua Conta do Google.</string>
 </resources>

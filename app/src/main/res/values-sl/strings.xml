@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Dostop ni bil odobren. Brez njega sinhronizacija ne more delovati.</string>
     <string name="drive_unreachable">Google Drive ni dosegljiv. Preverite povezavo.</string>
     <string name="my_drive">Moj disk</string>
-    <string name="folder_explanation">Odprite mapo s svojimi zapiski. Sinhronizirajo se datoteke .md in .txt v njej, podmape pa ne.</string>
+    <string name="folder_explanation">Odprite mapo s svojimi zapiski ali ustvarite novo. Sinhronizirajo se datoteke .md in .txt v njej, podmape pa ne.</string>
     <string name="no_subfolders">Tu ni podmap</string>
     <string name="use_this_folder">Uporabi to mapo</string>
     <string name="connect_folder">Poveži mapo</string>
@@ -300,6 +300,24 @@
     <string name="leave_full_screen">Zapri celozaslonski način</string>
     <string name="copy_as_utf8">Ustvari kopijo za urejanje</string>
     <string name="widget_description">Začne nov zapisek</string>
+    <string name="widget_note">Zapisek</string>
+    <string name="widget_note_description">Prikazuje enega od vaših zapiskov. Polja v njem je mogoče označevati.</string>
+    <string name="widget_choose">Dotaknite se, da izberete zapisek</string>
+    <string name="widget_choose_title">Izberite zapisek</string>
+    <string name="widget_no_notes">Zapiskov še ni. Najprej napišite zapisek v aplikaciji.</string>
+    <string name="widget_gone">Tega zapiska ni več v telefonu. Dotaknite se, da izberete drugega.</string>
+    <string name="widget_unreadable">Zapiskov ni mogoče prebrati. Dotaknite se, da odprete aplikacijo.</string>
+    <string name="widget_empty">Zapisek je prazen</string>
+    <string name="widget_end">Zapisek se nadaljuje v aplikaciji</string>
+    <string name="widget_locked">Zaklenjeno</string>
+    <string name="widget_changed">Zapisek se je spremenil. Poglejte znova.</string>
+    <string name="widget_not_saved">Ni shranjeno. Poskusite znova.</string>
+    <string name="widget_box_open">Ni opravljeno</string>
+    <string name="widget_box_done">Opravljeno</string>
+    <string name="widget_sample_name">Nakupovalni seznam</string>
+    <string name="widget_sample_1">Mleko</string>
+    <string name="widget_sample_2">Kruh</string>
+    <string name="widget_sample_3">Jabolka</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Primerjaj</string>
@@ -370,4 +388,45 @@
     <string name="sign_in_other_account">Mapa z vašimi zapiski ne pripada temu računu. Izberite račun, ki mu pripada, ali se najprej odjavite v nastavitvah.</string>
     <string name="sign_in_not_available">Google ne dovoli prijave v tem telefonu ali za to različico aplikacije. Potrebne so storitve Google Play. Vaši zapiski ostanejo v telefonu.</string>
     <string name="message_setting_failed">Nastavitve ni bilo mogoče shraniti. Je shramba telefona polna?</string>
+    <string name="replace_in_note">Zamenjaj v zapisku</string>
+    <string name="replace_with">Zamenjaj z</string>
+    <string name="replace">Zamenjaj</string>
+    <string name="replace_all_short">Vse</string>
+    <string name="replace_all">Zamenjaj vse</string>
+    <string name="boxes">Potrditvena polja</string>
+    <string name="boxes_selected">Polja v izbranih vrsticah</string>
+    <string name="boxes_everywhere">Vsa polja v zapisku</string>
+    <string name="boxes_move_done">Premakni opravljene na konec</string>
+    <string name="boxes_uncheck">Počisti vse oznake</string>
+    <string name="boxes_delete_done">Izbriši opravljene elemente</string>
+    <string name="message_replaced">Zamenjano: %1$s</string>
+    <string name="message_boxes_moved">Premaknjeno na konec: %1$s</string>
+    <string name="message_boxes_unchecked">Počiščene oznake: %1$s</string>
+    <string name="message_boxes_deleted">Izbrisani elementi: %1$s</string>
+    <string name="message_boxes_kept">Nič ni bilo izbrisano. Znotraj opravljenih elementov so neopravljeni.</string>
+    <string name="message_nothing_to_change">Ni česa spremeniti</string>
+    <string name="message_too_large">Zapisek bi postal večji od 2 MB. Nič ni bilo spremenjeno.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Nova mapa</string>
+    <string name="create_folder_name">Zapiski</string>
+    <string name="create">Ustvari</string>
+    <string name="create_folder_exists">Tu že obstaja mapa »%1$s«.</string>
+    <string name="create_folder_failed">Google Drive ni dosegljiv ali pa je zavrnil zahtevo. Lahko poskusite znova: druga mapa zaradi tega ne bo nastala.</string>
+    <string name="create_folder_not_allowed">Google ne dovoli, da tu ustvarite mapo. Izberite drugo mesto.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nove različice</string>
+    <string name="updates_own_build">To različico posodablja njen lastnik. Izdaje na GitHubu so druga aplikacija.</string>
+    <string name="updates_check">Preveri, ali je na voljo nova različica</string>
+    <string name="updates_check_explanation">Pošlje zahtevo GitHubu. Brez vašega soglasja se nič ne prenese in ne namesti.</string>
+    <string name="updates_checking">Preverjanje…</string>
+    <string name="updates_none">Novejše različice ni</string>
+    <string name="updates_found">Na voljo je različica %1$s</string>
+    <string name="updates_open">Odpri stran izdaje</string>
+    <string name="updates_unreachable">GitHub ni dosegljiv. Preverite povezavo.</string>
+    <string name="updates_limited">GitHub trenutno ne sprejema več zahtev iz tega omrežja. Poskusite znova čez eno uro.</string>
+    <string name="updates_unreadable">GitHub je poslal nepričakovan odgovor. Dotaknite se možnosti »Izvorna koda« in tam poiščite nove različice.</string>
+    <string name="updates_daily">Preverjaj enkrat na dan</string>
+    <string name="updates_daily_explanation">Ko odprete aplikacijo. GitHub vidi naslov IP zahteve, o vaših zapiskih ali računu Google pa ne izve ničesar.</string>
 </resources>

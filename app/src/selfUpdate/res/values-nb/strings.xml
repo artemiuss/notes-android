@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Oppdater</string>
+    <string name="update_allow">Åpne innstillingene</string>
+    <string name="update_blocked">Android tillater ikke denne installasjonen. Telefonen kan ha en begrensning for dette. Ingenting er endret.</string>
+    <string name="update_close">Lukk</string>
+    <string name="update_confirming">Android spør om appen skal oppdateres. Notatene dine er lagret. Åpne appen igjen etter oppdateringen.</string>
+    <string name="update_continue">Fortsett</string>
+    <string name="update_declined">Oppdateringen ble ikke installert. Ingenting er endret.</string>
+    <string name="update_download">Last ned</string>
+    <string name="update_downloading">Laster ned versjon %1$s, %2$s</string>
+    <string name="update_incompatible">Denne versjonen fungerer ikke på denne telefonen. Ingenting er endret.</string>
+    <string name="update_installing">Installerer. Notatene dine er lagret. Android lukker appen nå. Åpne den igjen etter oppdateringen.</string>
+    <string name="update_metered">Dette nettverket kan ta betalt for data. Nedlastingen av versjon %1$s er på %2$s.</string>
+    <string name="update_no_space">Det er ikke nok ledig plass på telefonen. Ingenting er endret.</string>
+    <string name="update_not_allowed">Android ber først om tillatelse fra deg. Slå den på for denne appen i telefonens innstillinger og kom tilbake. Oppdateringen fortsetter deretter av seg selv.</string>
+    <string name="update_not_saved">Teksten i et åpent notat kunne ikke lagres, så oppdateringen ble stoppet. Gå tilbake til det notatet først.</string>
+    <string name="update_refused">Android kunne ikke installere oppdateringen. Ingenting er endret.</string>
+    <string name="update_unreadable">GitHub ga et uventet svar. Se på utgivelsessiden.</string>
+    <string name="update_wrong_file">Den nedlastede filen er ikke den forventede oppdateringen. Den ble slettet, og ingenting er endret.</string>
+    <string name="update_wrong_key">Oppdateringen er ikke signert med nøkkelen til denne appen, så den ble ikke installert. Ingenting er endret.</string>
+    <string name="update_title">Oppdater appen</string>
+</resources>

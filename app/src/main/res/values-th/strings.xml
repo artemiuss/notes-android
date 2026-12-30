@@ -187,7 +187,7 @@
     <string name="sign_in_refused">ไม่ได้รับสิทธิ์เข้าถึง หากไม่มีสิทธิ์นี้ การซิงค์จะทำงานไม่ได้</string>
     <string name="drive_unreachable">เข้าถึง Google ไดรฟ์ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="my_drive">ไดรฟ์ของฉัน</string>
-    <string name="folder_explanation">เปิดโฟลเดอร์ที่มีโน้ตของคุณ ระบบจะซิงค์ไฟล์ .md และ .txt ในโฟลเดอร์นี้ แต่ไม่ซิงค์โฟลเดอร์ย่อย</string>
+    <string name="folder_explanation">เปิดโฟลเดอร์ที่มีโน้ตของคุณ หรือสร้างโฟลเดอร์ใหม่ ระบบจะซิงค์ไฟล์ .md และ .txt ในโฟลเดอร์นี้ แต่ไม่ซิงค์โฟลเดอร์ย่อย</string>
     <string name="no_subfolders">ไม่มีโฟลเดอร์ย่อยที่นี่</string>
     <string name="use_this_folder">ใช้โฟลเดอร์นี้</string>
     <string name="connect_folder">เชื่อมต่อโฟลเดอร์</string>
@@ -276,6 +276,24 @@
     <string name="leave_full_screen">ออกจากโหมดเต็มหน้าจอ</string>
     <string name="copy_as_utf8">ทำสำเนาที่แก้ไขได้</string>
     <string name="widget_description">เริ่มโน้ตใหม่</string>
+    <string name="widget_note">โน้ต</string>
+    <string name="widget_note_description">แสดงโน้ตหนึ่งรายการของคุณ และทำเครื่องหมายในช่องได้</string>
+    <string name="widget_choose">แตะเพื่อเลือกโน้ต</string>
+    <string name="widget_choose_title">เลือกโน้ต</string>
+    <string name="widget_no_notes">ยังไม่มีโน้ต เขียนโน้ตในแอปก่อน</string>
+    <string name="widget_gone">ไม่มีโน้ตนี้ในโทรศัพท์แล้ว แตะเพื่อเลือกโน้ตอื่น</string>
+    <string name="widget_unreadable">อ่านโน้ตไม่ได้ แตะเพื่อเปิดแอป</string>
+    <string name="widget_empty">โน้ตว่างเปล่า</string>
+    <string name="widget_end">อ่านส่วนที่เหลือของโน้ตในแอป</string>
+    <string name="widget_locked">ล็อกอยู่</string>
+    <string name="widget_changed">โน้ตมีการเปลี่ยนแปลง โปรดดูอีกครั้ง</string>
+    <string name="widget_not_saved">ไม่ได้บันทึก ลองอีกครั้ง</string>
+    <string name="widget_box_open">ยังไม่เสร็จ</string>
+    <string name="widget_box_done">เสร็จแล้ว</string>
+    <string name="widget_sample_name">รายการซื้อของ</string>
+    <string name="widget_sample_1">นม</string>
+    <string name="widget_sample_2">ขนมปัง</string>
+    <string name="widget_sample_3">แอปเปิล</string>
 
     <!-- Comparing two versions -->
     <string name="compare">เปรียบเทียบ</string>
@@ -340,4 +358,45 @@
     <string name="sign_in_other_account">นี่ไม่ใช่บัญชีที่เป็นเจ้าของโฟลเดอร์โน้ตของคุณ เลือกบัญชีที่เป็นเจ้าของ หรือออกจากระบบในการตั้งค่าก่อน</string>
     <string name="sign_in_not_available">Google ไม่อนุญาตให้ลงชื่อเข้าใช้ในโทรศัพท์เครื่องนี้หรือสำหรับแอปเวอร์ชันนี้ การลงชื่อเข้าใช้ต้องใช้บริการ Google Play โน้ตของคุณจะยังอยู่ในโทรศัพท์</string>
     <string name="message_setting_failed">จัดเก็บการตั้งค่าไม่ได้ พื้นที่เก็บข้อมูลของโทรศัพท์เต็มหรือไม่</string>
+    <string name="replace_in_note">แทนที่ในโน้ต</string>
+    <string name="replace_with">แทนที่ด้วย</string>
+    <string name="replace">แทนที่</string>
+    <string name="replace_all_short">ทั้งหมด</string>
+    <string name="replace_all">แทนที่ทั้งหมด</string>
+    <string name="boxes">ช่องทำเครื่องหมาย</string>
+    <string name="boxes_selected">ช่องทำเครื่องหมายในบรรทัดที่เลือก</string>
+    <string name="boxes_everywhere">ช่องทำเครื่องหมายทั้งหมดในโน้ต</string>
+    <string name="boxes_move_done">ย้ายรายการที่เสร็จแล้วไปท้ายสุด</string>
+    <string name="boxes_uncheck">ยกเลิกเครื่องหมายทั้งหมด</string>
+    <string name="boxes_delete_done">ลบรายการที่เสร็จแล้ว</string>
+    <string name="message_replaced">แทนที่แล้ว: %1$s</string>
+    <string name="message_boxes_moved">ย้ายไปท้ายสุดแล้ว: %1$s</string>
+    <string name="message_boxes_unchecked">ยกเลิกเครื่องหมายแล้ว: %1$s</string>
+    <string name="message_boxes_deleted">รายการที่ลบแล้ว: %1$s</string>
+    <string name="message_boxes_kept">ไม่มีการลบใดๆ เพราะในรายการที่เสร็จแล้วมีรายการที่ยังไม่เสร็จอยู่</string>
+    <string name="message_nothing_to_change">ไม่มีสิ่งที่ต้องเปลี่ยนแปลง</string>
+    <string name="message_too_large">โน้ตจะมีขนาดใหญ่กว่า 2 MB จึงไม่มีการเปลี่ยนแปลงใดๆ</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">โฟลเดอร์ใหม่</string>
+    <string name="create_folder_name">โน้ต</string>
+    <string name="create">สร้าง</string>
+    <string name="create_folder_exists">มีโฟลเดอร์ “%1$s” ที่นี่อยู่แล้ว</string>
+    <string name="create_folder_failed">เข้าถึง Google ไดรฟ์ไม่ได้ หรือ Google ไดรฟ์ปฏิเสธคำขอ คุณลองอีกครั้งได้โดยจะไม่มีการสร้างโฟลเดอร์ที่สอง</string>
+    <string name="create_folder_not_allowed">Google ไม่อนุญาตให้คุณสร้างโฟลเดอร์ที่นี่ เลือกตำแหน่งอื่น</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">เวอร์ชันใหม่</string>
+    <string name="updates_own_build">บิลด์นี้ได้รับการอัปเดตจากผู้ที่สร้างบิลด์ ส่วนรุ่นที่เผยแพร่ใน GitHub เป็นคนละแอปกัน</string>
+    <string name="updates_check">ตรวจหาเวอร์ชันใหม่</string>
+    <string name="updates_check_explanation">ส่งคำขอไปยัง GitHub จะไม่มีการดาวน์โหลดหรือติดตั้งสิ่งใดหากคุณไม่ยินยอม</string>
+    <string name="updates_checking">กำลังตรวจสอบ…</string>
+    <string name="updates_none">ไม่มีเวอร์ชันที่ใหม่กว่า</string>
+    <string name="updates_found">เวอร์ชัน %1$s พร้อมให้ใช้งาน</string>
+    <string name="updates_open">เปิดหน้าการเผยแพร่</string>
+    <string name="updates_unreachable">เข้าถึง GitHub ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="updates_limited">ขณะนี้ GitHub ไม่รับคำขอจากเครือข่ายนี้เพิ่มอีก ลองอีกครั้งในอีก 1 ชั่วโมง</string>
+    <string name="updates_unreadable">GitHub ตอบกลับไม่ตรงตามที่คาดไว้ แตะ “ซอร์สโค้ด” เพื่อดูเวอร์ชันใหม่ที่นั่น</string>
+    <string name="updates_daily">ตรวจสอบวันละครั้ง</string>
+    <string name="updates_daily_explanation">ตรวจสอบเมื่อคุณเปิดแอป โดย GitHub จะเห็นที่อยู่ IP ของคำขอ แต่จะไม่ทราบข้อมูลใดๆ เกี่ยวกับโน้ตหรือบัญชี Google ของคุณ</string>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">I-update</string>
+    <string name="update_allow">Buksan ang mga setting</string>
+    <string name="update_blocked">Hindi pinapayagan ng Android ang pag-install na ito. Posibleng may paghihigpit ang telepono para dito. Walang nagbago sa app.</string>
+    <string name="update_close">Isara</string>
+    <string name="update_confirming">Itatanong ng Android kung ia-update ang app. Naka-save ang iyong mga tala. Pagkatapos ng update, buksan ulit ang app.</string>
+    <string name="update_continue">Magpatuloy</string>
+    <string name="update_declined">Hindi na-install ang update. Walang nagbago sa app.</string>
+    <string name="update_download">I-download</string>
+    <string name="update_downloading">Dina-download ang bersyon %1$s, %2$s</string>
+    <string name="update_incompatible">Hindi gumagana sa teleponong ito ang bersyong ito. Walang nagbago sa app.</string>
+    <string name="update_installing">Nag-i-install. Naka-save ang iyong mga tala. Isasara na ng Android ang app; buksan ito ulit pagkatapos ng update.</string>
+    <string name="update_metered">Posibleng maningil para sa data ang network na ito. %2$s ang laki ng ida-download para sa bersyon %1$s.</string>
+    <string name="update_no_space">Kulang ang bakanteng espasyo sa telepono. Walang nagbago sa app.</string>
+    <string name="update_not_allowed">Hinihingi muna ng Android ang iyong pahintulot. I-on ito para sa app na ito sa mga setting ng telepono at bumalik dito. Kusa nang magpapatuloy ang update.</string>
+    <string name="update_not_saved">Hindi ma-save ang text ng isang nakabukas na tala, kaya inihinto ang update. Bumalik muna sa talang iyon.</string>
+    <string name="update_refused">Hindi ma-install ng Android ang update. Walang nagbago sa app.</string>
+    <string name="update_unreadable">Hindi inaasahan ang sagot ng GitHub. Tingnan ang page ng release.</string>
+    <string name="update_wrong_file">Hindi ang inaasahang update ang na-download na file. Na-delete na ito, at walang nagbago sa app.</string>
+    <string name="update_wrong_key">Hindi nilagdaan gamit ang key ng app na ito ang update, kaya hindi ito na-install. Walang nagbago sa app.</string>
+    <string name="update_title">I-update ang app</string>
+</resources>

@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Доступ не дадзены. Без яго сінхранізацыя немагчымая.</string>
     <string name="drive_unreachable">Google Дыск недаступны. Праверце падключэнне.</string>
     <string name="my_drive">Мой дыск</string>
-    <string name="folder_explanation">Адкрыйце папку з вашымі нататкамі. Сінхранізуюцца файлы .md і .txt у ёй, а ўкладзеныя папкі — не.</string>
+    <string name="folder_explanation">Адкрыйце папку з вашымі нататкамі або стварыце новую. Сінхранізуюцца файлы .md і .txt у ёй, а ўкладзеныя папкі — не.</string>
     <string name="no_subfolders">Укладзеных папак няма</string>
     <string name="use_this_folder">Выкарыстаць гэту папку</string>
     <string name="connect_folder">Падключыць папку</string>
@@ -300,6 +300,24 @@
     <string name="leave_full_screen">Выйсці з поўнаэкраннага рэжыму</string>
     <string name="copy_as_utf8">Стварыць копію для праўкі</string>
     <string name="widget_description">Стварае новую нататку</string>
+    <string name="widget_note">Нататка</string>
+    <string name="widget_note_description">Паказвае адну з вашых нататак. Сцяжкі ў ёй можна адзначаць.</string>
+    <string name="widget_choose">Націсніце, каб выбраць нататку</string>
+    <string name="widget_choose_title">Выберыце нататку</string>
+    <string name="widget_no_notes">Нататак пакуль няма. Спачатку напішыце нататку ў праграме.</string>
+    <string name="widget_gone">Гэтай нататкі больш няма на тэлефоне. Націсніце, каб выбраць іншую.</string>
+    <string name="widget_unreadable">Не ўдаецца прачытаць нататкі. Націсніце, каб адкрыць праграму.</string>
+    <string name="widget_empty">Нататка пустая</string>
+    <string name="widget_end">Працяг нататкі — у праграме</string>
+    <string name="widget_locked">Заблакіравана</string>
+    <string name="widget_changed">Нататка змянілася. Паглядзіце яшчэ раз.</string>
+    <string name="widget_not_saved">Не захавана. Паўтарыце спробу.</string>
+    <string name="widget_box_open">Не зроблена</string>
+    <string name="widget_box_done">Зроблена</string>
+    <string name="widget_sample_name">Спіс пакупак</string>
+    <string name="widget_sample_1">Малако</string>
+    <string name="widget_sample_2">Хлеб</string>
+    <string name="widget_sample_3">Яблыкі</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Параўнаць</string>
@@ -370,4 +388,45 @@
     <string name="sign_in_other_account">Папка з вашымі нататкамі належыць іншаму ўліковаму запісу. Выберыце той уліковы запіс або спачатку выйдзіце з цяперашняга ў наладах.</string>
     <string name="sign_in_not_available">Google не дазваляе ўваход на гэтым тэлефоне або ў гэтай версіі праграмы. Патрэбны сэрвісы Google Play. Вашы нататкі застаюцца на тэлефоне.</string>
     <string name="message_setting_failed">Не ўдалося захаваць наладу. Магчыма, на тэлефоне няма месца.</string>
+    <string name="replace_in_note">Замяніць у нататцы</string>
+    <string name="replace_with">Замяніць на</string>
+    <string name="replace">Замяніць</string>
+    <string name="replace_all_short">Усе</string>
+    <string name="replace_all">Замяніць усе</string>
+    <string name="boxes">Сцяжкі</string>
+    <string name="boxes_selected">Сцяжкі ў выбраных радках</string>
+    <string name="boxes_everywhere">Усе сцяжкі нататкі</string>
+    <string name="boxes_move_done">Зробленыя — у канец спіса</string>
+    <string name="boxes_uncheck">Зняць усе сцяжкі</string>
+    <string name="boxes_delete_done">Выдаліць зробленыя пункты</string>
+    <string name="message_replaced">Заменена: %1$s</string>
+    <string name="message_boxes_moved">Перамешчана ў канец: %1$s</string>
+    <string name="message_boxes_unchecked">Знята сцяжкоў: %1$s</string>
+    <string name="message_boxes_deleted">Выдалена пунктаў: %1$s</string>
+    <string name="message_boxes_kept">Нічога не выдалена: унутры зробленых пунктаў ёсць нязробленыя.</string>
+    <string name="message_nothing_to_change">Няма чаго змяняць</string>
+    <string name="message_too_large">Нататка стала б большай за 2 МБ. Нічога не зменена.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Новая папка</string>
+    <string name="create_folder_name">Нататкі</string>
+    <string name="create">Стварыць</string>
+    <string name="create_folder_exists">Папка «%1$s» тут ужо ёсць.</string>
+    <string name="create_folder_failed">Google Дыск недаступны або адхіліў запыт. Можна паўтарыць спробу: другая папка ад гэтага не з’явіцца.</string>
+    <string name="create_folder_not_allowed">Google не дазваляе стварыць папку тут. Выберыце іншае месца.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Новыя версіі</string>
+    <string name="updates_own_build">Гэту зборку абнаўляе яе ўладальнік. Выпускі на GitHub — гэта іншая праграма.</string>
+    <string name="updates_check">Праверыць, ці ёсць новая версія</string>
+    <string name="updates_check_explanation">Адпраўляе запыт на GitHub. Без вашай згоды нічога не спампоўваецца і не ўсталёўваецца.</string>
+    <string name="updates_checking">Правяраем…</string>
+    <string name="updates_none">Навейшай версіі няма</string>
+    <string name="updates_found">Даступна версія %1$s</string>
+    <string name="updates_open">Адкрыць старонку выпуску</string>
+    <string name="updates_unreachable">GitHub недаступны. Праверце падключэнне.</string>
+    <string name="updates_limited">GitHub пакуль не прымае запыты з гэтай сеткі. Паўтарыце спробу праз гадзіну.</string>
+    <string name="updates_unreadable">GitHub даў нечаканы адказ. Каб пашукаць новыя версіі там, націсніце «Зыходны код».</string>
+    <string name="updates_daily">Правяраць раз на дзень</string>
+    <string name="updates_daily_explanation">Калі вы адкрываеце праграму. GitHub бачыць IP-адрас запыту, але нічога не даведваецца пра вашы нататкі і ўліковы запіс Google.</string>
 </resources>

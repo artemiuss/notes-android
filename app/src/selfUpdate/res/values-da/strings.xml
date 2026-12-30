@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Opdater</string>
+    <string name="update_allow">Åbn indstillingerne</string>
+    <string name="update_blocked">Android tillader ikke denne installation. Telefonen har måske en begrænsning for det. Intet har ændret sig.</string>
+    <string name="update_close">Luk</string>
+    <string name="update_confirming">Android spørger, om appen skal opdateres. Dine noter er gemt. Åbn appen igen efter opdateringen.</string>
+    <string name="update_continue">Fortsæt</string>
+    <string name="update_declined">Opdateringen blev ikke installeret. Intet har ændret sig.</string>
+    <string name="update_download">Download</string>
+    <string name="update_downloading">Downloader version %1$s, %2$s</string>
+    <string name="update_incompatible">Denne version virker ikke på denne telefon. Intet har ændret sig.</string>
+    <string name="update_installing">Installerer. Dine noter er gemt. Android lukker appen nu. Åbn den igen efter opdateringen.</string>
+    <string name="update_metered">Dette netværk kan opkræve betaling for data. Downloaden af version %1$s er på %2$s.</string>
+    <string name="update_no_space">Der er ikke nok ledig plads på telefonen. Intet har ændret sig.</string>
+    <string name="update_not_allowed">Android beder først om din tilladelse. Slå den til for denne app i telefonens indstillinger, og kom tilbage. Opdateringen fortsætter derefter af sig selv.</string>
+    <string name="update_not_saved">Teksten i en åben note kunne ikke gemmes, så opdateringen blev stoppet. Gå først tilbage til den note.</string>
+    <string name="update_refused">Android kunne ikke installere opdateringen. Intet har ændret sig.</string>
+    <string name="update_unreadable">GitHub gav et uventet svar. Se på siden med udgivelsen.</string>
+    <string name="update_wrong_file">Den downloadede fil er ikke den forventede opdatering. Den blev slettet, og intet har ændret sig.</string>
+    <string name="update_wrong_key">Opdateringen er ikke signeret med denne apps nøgle, så den blev ikke installeret. Intet har ændret sig.</string>
+    <string name="update_title">Opdater appen</string>
+</resources>

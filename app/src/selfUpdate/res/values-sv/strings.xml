@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Uppdatera</string>
+    <string name="update_allow">Öppna inställningarna</string>
+    <string name="update_blocked">Android tillåter inte den här installationen. Telefonen kanske har en begränsning för det. Inget har ändrats.</string>
+    <string name="update_close">Stäng</string>
+    <string name="update_confirming">Android frågar om appen ska uppdateras. Dina anteckningar är sparade. Öppna appen igen efter uppdateringen.</string>
+    <string name="update_continue">Fortsätt</string>
+    <string name="update_declined">Uppdateringen installerades inte. Inget har ändrats.</string>
+    <string name="update_download">Ladda ned</string>
+    <string name="update_downloading">Laddar ned version %1$s, %2$s</string>
+    <string name="update_incompatible">Den här versionen fungerar inte på den här telefonen. Inget har ändrats.</string>
+    <string name="update_installing">Installerar. Dina anteckningar är sparade. Android stänger appen nu. Öppna den igen efter uppdateringen.</string>
+    <string name="update_metered">Det här nätverket kan ta betalt för data. Nedladdningen av version %1$s är på %2$s.</string>
+    <string name="update_no_space">Det finns inte tillräckligt med ledigt utrymme på telefonen. Inget har ändrats.</string>
+    <string name="update_not_allowed">Android ber först om din tillåtelse. Aktivera den för den här appen i telefonens inställningar och kom tillbaka. Uppdateringen fortsätter sedan av sig själv.</string>
+    <string name="update_not_saved">Texten i en öppen anteckning kunde inte sparas, så uppdateringen stoppades. Gå tillbaka till den anteckningen först.</string>
+    <string name="update_refused">Android kunde inte installera uppdateringen. Inget har ändrats.</string>
+    <string name="update_unreadable">GitHub gav ett oväntat svar. Titta på sidan för utgåvan.</string>
+    <string name="update_wrong_file">Den nedladdade filen är inte den förväntade uppdateringen. Den togs bort och inget har ändrats.</string>
+    <string name="update_wrong_key">Uppdateringen är inte signerad med den här appens nyckel, så den installerades inte. Inget har ändrats.</string>
+    <string name="update_title">Uppdatera appen</string>
+</resources>

@@ -187,7 +187,7 @@
     <string name="sign_in_refused">لم يتم منح إذن الوصول. لا يمكن أن تعمل المزامنة بدونه.</string>
     <string name="drive_unreachable">تعذّر الوصول إلى Google Drive. تحقَّق من الاتصال بالإنترنت.</string>
     <string name="my_drive">ملفاتي</string>
-    <string name="folder_explanation">افتح المجلد الذي يحتوي على ملاحظاتك. تتم مزامنة ملفات \u2066.md\u2069 و\u2066.txt\u2069 الموجودة فيه، ولا تتم مزامنة المجلدات الفرعية.</string>
+    <string name="folder_explanation">افتح المجلد الذي يحتوي على ملاحظاتك، أو أنشئ مجلدًا جديدًا. تتم مزامنة ملفات \u2066.md\u2069 و\u2066.txt\u2069 الموجودة فيه، ولا تتم مزامنة المجلدات الفرعية.</string>
     <string name="no_subfolders">لا توجد مجلدات فرعية هنا</string>
     <string name="use_this_folder">استخدام هذا المجلد</string>
     <string name="connect_folder">ربط المجلد</string>
@@ -316,6 +316,24 @@
     <string name="leave_full_screen">الخروج من وضع ملء الشاشة</string>
     <string name="copy_as_utf8">إنشاء نسخة قابلة للتعديل</string>
     <string name="widget_description">لبدء ملاحظة جديدة</string>
+    <string name="widget_note">ملاحظة</string>
+    <string name="widget_note_description">تعرض إحدى ملاحظاتك. يمكن وضع علامة في مربّعاتها.</string>
+    <string name="widget_choose">انقر لاختيار ملاحظة</string>
+    <string name="widget_choose_title">اختيار ملاحظة</string>
+    <string name="widget_no_notes">لا توجد ملاحظات بعد. اكتب ملاحظة في التطبيق أولًا.</string>
+    <string name="widget_gone">لم تعُد هذه الملاحظة موجودة على الهاتف. انقر لاختيار ملاحظة أخرى.</string>
+    <string name="widget_unreadable">تعذّرت قراءة الملاحظات. انقر لفتح التطبيق.</string>
+    <string name="widget_empty">الملاحظة فارغة</string>
+    <string name="widget_end">بقية الملاحظة في التطبيق</string>
+    <string name="widget_locked">مقفلة</string>
+    <string name="widget_changed">تغيّرت الملاحظة. راجِعها مرة أخرى.</string>
+    <string name="widget_not_saved">لم يتم الحفظ. أعِد المحاولة.</string>
+    <string name="widget_box_open">غير مكتمل</string>
+    <string name="widget_box_done">مكتمل</string>
+    <string name="widget_sample_name">قائمة التسوّق</string>
+    <string name="widget_sample_1">حليب</string>
+    <string name="widget_sample_2">خبز</string>
+    <string name="widget_sample_3">تفاح</string>
 
     <!-- Comparing two versions -->
     <string name="compare">مقارنة</string>
@@ -400,12 +418,36 @@
     <string name="boxes_selected">المربّعات في الأسطر المحددة</string>
     <string name="boxes_everywhere">كل المربّعات في الملاحظة</string>
     <string name="boxes_move_done">نقل العناصر المكتملة إلى النهاية</string>
-    <string name="boxes_uncheck">إلغاء تحديد الكل</string>
+    <string name="boxes_uncheck">إزالة كل العلامات</string>
     <string name="boxes_delete_done">حذف العناصر المكتملة</string>
     <string name="message_replaced">تم الاستبدال: %1$s</string>
     <string name="message_boxes_moved">تم النقل إلى النهاية: %1$s</string>
-    <string name="message_boxes_unchecked">تم إلغاء التحديد: %1$s</string>
+    <string name="message_boxes_unchecked">العلامات التي أُزيلت: %1$s</string>
     <string name="message_boxes_deleted">العناصر المحذوفة: %1$s</string>
+    <string name="message_boxes_kept">لم يُحذف أي شيء. توجد عناصر غير مكتملة داخل العناصر المكتملة.</string>
     <string name="message_nothing_to_change">لا يوجد ما يمكن تغييره</string>
-    <string name="message_too_large">سيتجاوز حجم الملاحظة 2 ميغابايت. لم يتغيّر أي شيء.</string>
+    <string name="message_too_large">كان حجم الملاحظة سيتجاوز 2 ميغابايت. لم يتغيّر أي شيء.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">مجلد جديد</string>
+    <string name="create_folder_name">الملاحظات</string>
+    <string name="create">إنشاء</string>
+    <string name="create_folder_exists">يوجد هنا بالفعل مجلد باسم «\u2068%1$s\u2069».</string>
+    <string name="create_folder_failed">تعذّر الوصول إلى Google Drive أو تم رفض الطلب. يمكنك إعادة المحاولة، ولن يؤدي ذلك إلى إنشاء مجلد ثانٍ.</string>
+    <string name="create_folder_not_allowed">لا يسمح لك Google بإنشاء مجلد هنا. اختَر مكانًا آخر.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">الإصدارات الجديدة</string>
+    <string name="updates_own_build">يحصل هذا الإصدار على تحديثاته من الشخص الذي أنشأه. الإصدارات المنشورة على GitHub هي تطبيق مختلف.</string>
+    <string name="updates_check">البحث عن إصدار جديد</string>
+    <string name="updates_check_explanation">يُرسَل الطلب إلى GitHub. لا يتم تنزيل أي شيء أو تثبيته بدون موافقتك.</string>
+    <string name="updates_checking">جارٍ البحث…</string>
+    <string name="updates_none">لا يوجد إصدار أحدث</string>
+    <string name="updates_found">يتوفّر الإصدار \u2068%1$s\u2069</string>
+    <string name="updates_open">فتح صفحة الإصدار</string>
+    <string name="updates_unreachable">تعذّر الوصول إلى GitHub. تحقَّق من الاتصال بالإنترنت.</string>
+    <string name="updates_limited">لا يقبل GitHub حاليًا المزيد من الطلبات من هذه الشبكة. أعِد المحاولة بعد ساعة.</string>
+    <string name="updates_unreadable">وصل ردّ غير متوقّع من GitHub. انقر على «الرمز المصدر» للبحث عن إصدارات جديدة هناك.</string>
+    <string name="updates_daily">البحث مرة واحدة يوميًا</string>
+    <string name="updates_daily_explanation">عند فتح التطبيق. يرى GitHub عنوان IP الخاص بالطلب، ولكنه لا يعرف أي شيء عن ملاحظاتك أو حسابك على Google.</string>
 </resources>

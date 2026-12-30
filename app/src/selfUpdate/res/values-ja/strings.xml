@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">更新</string>
+    <string name="update_allow">設定を開く</string>
+    <string name="update_blocked">Android がこのインストールを許可していません。スマートフォンで制限されている可能性があります。アプリは元のままです。</string>
+    <string name="update_close">閉じる</string>
+    <string name="update_confirming">アプリを更新するかどうかを Android が確認します。メモは保存されています。更新後、アプリをもう一度開いてください。</string>
+    <string name="update_continue">続行</string>
+    <string name="update_declined">更新はインストールされませんでした。アプリは元のままです。</string>
+    <string name="update_download">ダウンロード</string>
+    <string name="update_downloading">バージョン %1$s をダウンロード中、%2$s</string>
+    <string name="update_incompatible">このバージョンは、このスマートフォンでは動作しません。アプリは元のままです。</string>
+    <string name="update_installing">インストール中です。メモは保存されています。これから Android がアプリを閉じます。更新後にもう一度開いてください。</string>
+    <string name="update_metered">このネットワークではデータ通信料がかかる可能性があります。バージョン %1$s のダウンロードサイズは %2$s です。</string>
+    <string name="update_no_space">スマートフォンの空き容量が不足しています。アプリは元のままです。</string>
+    <string name="update_not_allowed">先に Android での許可が必要です。スマートフォンの設定でこのアプリに対する許可をオンにして、戻ってきてください。その後、更新は自動的に続行されます。</string>
+    <string name="update_not_saved">開いているメモのテキストを保存できなかったため、更新を中止しました。先にそのメモに戻ってください。</string>
+    <string name="update_refused">Android が更新をインストールできませんでした。アプリは元のままです。</string>
+    <string name="update_unreadable">GitHub から予期しない応答がありました。リリースページを確認してください。</string>
+    <string name="update_wrong_file">ダウンロードしたファイルは、想定された更新ではありません。ファイルは削除されました。アプリは元のままです。</string>
+    <string name="update_wrong_key">更新がこのアプリの鍵で署名されていないため、インストールされませんでした。アプリは元のままです。</string>
+    <string name="update_title">アプリの更新</string>
+</resources>

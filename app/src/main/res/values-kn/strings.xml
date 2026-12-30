@@ -187,7 +187,7 @@
     <string name="sign_in_refused">ಆ್ಯಕ್ಸೆಸ್ ನೀಡಲಾಗಿಲ್ಲ. ಅದಿಲ್ಲದೆ ಸಿಂಕ್ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.</string>
     <string name="drive_unreachable">Google Drive ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಕನೆಕ್ಷನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
     <string name="my_drive">ನನ್ನ ಡ್ರೈವ್</string>
-    <string name="folder_explanation">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳಿರುವ ಫೋಲ್ಡರ್ ಅನ್ನು ತೆರೆಯಿರಿ. ಅದರಲ್ಲಿನ .md ಮತ್ತು .txt ಫೈಲ್‌ಗಳು ಸಿಂಕ್ ಆಗುತ್ತವೆ; ಸಬ್‌ಫೋಲ್ಡರ್‌ಗಳು ಸಿಂಕ್ ಆಗುವುದಿಲ್ಲ.</string>
+    <string name="folder_explanation">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳಿರುವ ಫೋಲ್ಡರ್ ಅನ್ನು ತೆರೆಯಿರಿ ಅಥವಾ ಹೊಸ ಫೋಲ್ಡರ್ ರಚಿಸಿ. ಅದರಲ್ಲಿನ .md ಮತ್ತು .txt ಫೈಲ್‌ಗಳು ಸಿಂಕ್ ಆಗುತ್ತವೆ; ಸಬ್‌ಫೋಲ್ಡರ್‌ಗಳು ಸಿಂಕ್ ಆಗುವುದಿಲ್ಲ.</string>
     <string name="no_subfolders">ಇಲ್ಲಿ ಯಾವುದೇ ಸಬ್‌ಫೋಲ್ಡರ್‌ಗಳಿಲ್ಲ</string>
     <string name="use_this_folder">ಈ ಫೋಲ್ಡರ್ ಬಳಸಿ</string>
     <string name="connect_folder">ಫೋಲ್ಡರ್ ಕನೆಕ್ಟ್ ಮಾಡಿ</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">ಪೂರ್ಣ ಸ್ಕ್ರೀನ್‌ನಿಂದ ನಿರ್ಗಮಿಸಿ</string>
     <string name="copy_as_utf8">ಎಡಿಟ್ ಮಾಡಬಹುದಾದ ಪ್ರತಿಯನ್ನು ರಚಿಸಿ</string>
     <string name="widget_description">ಹೊಸ ಟಿಪ್ಪಣಿಯನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ</string>
+    <string name="widget_note">ಟಿಪ್ಪಣಿ</string>
+    <string name="widget_note_description">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳಲ್ಲಿ ಒಂದನ್ನು ತೋರಿಸುತ್ತದೆ. ಅದರ ಚೆಕ್‌ಬಾಕ್ಸ್‌ಗಳಿಗೆ ಟಿಕ್ ಹಾಕಬಹುದು.</string>
+    <string name="widget_choose">ಟಿಪ್ಪಣಿಯನ್ನು ಆಯ್ಕೆಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="widget_choose_title">ಟಿಪ್ಪಣಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="widget_no_notes">ಇನ್ನೂ ಯಾವುದೇ ಟಿಪ್ಪಣಿಗಳಿಲ್ಲ. ಮೊದಲು ಆ್ಯಪ್‌ನಲ್ಲಿ ಒಂದು ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ.</string>
+    <string name="widget_gone">ಈ ಟಿಪ್ಪಣಿ ಈಗ ಫೋನ್‌ನಲ್ಲಿ ಇಲ್ಲ. ಬೇರೊಂದನ್ನು ಆಯ್ಕೆಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="widget_unreadable">ಟಿಪ್ಪಣಿಗಳನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಆ್ಯಪ್ ಅನ್ನು ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="widget_empty">ಟಿಪ್ಪಣಿ ಖಾಲಿಯಾಗಿದೆ</string>
+    <string name="widget_end">ಟಿಪ್ಪಣಿಯ ಉಳಿದ ಭಾಗ ಆ್ಯಪ್‌ನಲ್ಲಿದೆ</string>
+    <string name="widget_locked">ಲಾಕ್ ಆಗಿದೆ</string>
+    <string name="widget_changed">ಟಿಪ್ಪಣಿ ಬದಲಾಗಿದೆ. ಪುನಃ ನೋಡಿ.</string>
+    <string name="widget_not_saved">ಸೇವ್ ಆಗಿಲ್ಲ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="widget_box_open">ಪೂರ್ಣಗೊಂಡಿಲ್ಲ</string>
+    <string name="widget_box_done">ಪೂರ್ಣಗೊಂಡಿದೆ</string>
+    <string name="widget_sample_name">ಶಾಪಿಂಗ್ ಪಟ್ಟಿ</string>
+    <string name="widget_sample_1">ಹಾಲು</string>
+    <string name="widget_sample_2">ಬ್ರೆಡ್</string>
+    <string name="widget_sample_3">ಸೇಬು</string>
 
     <!-- Comparing two versions -->
     <string name="compare">ಹೋಲಿಸಿ</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳ ಫೋಲ್ಡರ್ ಈ ಖಾತೆಗೆ ಸೇರಿಲ್ಲ. ಆ ಫೋಲ್ಡರ್ ಇರುವ ಖಾತೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಮೊದಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸೈನ್ ಔಟ್ ಮಾಡಿ.</string>
     <string name="sign_in_not_available">ಈ ಫೋನ್‌ನಲ್ಲಿ ಅಥವಾ ಆ್ಯಪ್‌ನ ಈ ಆವೃತ್ತಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಲು Google ಅನುಮತಿಸುವುದಿಲ್ಲ. ಅದಕ್ಕೆ Google Play ಸೇವೆಗಳ ಅಗತ್ಯವಿದೆ. ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳು ಫೋನ್‌ನಲ್ಲಿಯೇ ಇರುತ್ತವೆ.</string>
     <string name="message_setting_failed">ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಸೇವ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಫೋನ್‌ನ ಸಂಗ್ರಹಣೆ ತುಂಬಿದೆಯೇ?</string>
+    <string name="replace_in_note">ಟಿಪ್ಪಣಿಯಲ್ಲಿ ಬದಲಾಯಿಸಿ</string>
+    <string name="replace_with">ಇದರಿಂದ ಬದಲಾಯಿಸಿ</string>
+    <string name="replace">ಬದಲಾಯಿಸಿ</string>
+    <string name="replace_all_short">ಎಲ್ಲಾ</string>
+    <string name="replace_all">ಎಲ್ಲವನ್ನೂ ಬದಲಾಯಿಸಿ</string>
+    <string name="boxes">ಚೆಕ್‌ಬಾಕ್ಸ್‌ಗಳು</string>
+    <string name="boxes_selected">ಆಯ್ಕೆಮಾಡಿದ ಸಾಲುಗಳ ಚೆಕ್‌ಬಾಕ್ಸ್‌ಗಳು</string>
+    <string name="boxes_everywhere">ಟಿಪ್ಪಣಿಯ ಎಲ್ಲಾ ಚೆಕ್‌ಬಾಕ್ಸ್‌ಗಳು</string>
+    <string name="boxes_move_done">ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ಕೊನೆಗೆ ಸರಿಸಿ</string>
+    <string name="boxes_uncheck">ಎಲ್ಲಾ ಟಿಕ್‌ಗಳನ್ನು ತೆಗೆಯಿರಿ</string>
+    <string name="boxes_delete_done">ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳನ್ನು ಅಳಿಸಿ</string>
+    <string name="message_replaced">ಬದಲಾಯಿಸಿರುವುದು: %1$s</string>
+    <string name="message_boxes_moved">ಕೊನೆಗೆ ಸರಿಸಿರುವುದು: %1$s</string>
+    <string name="message_boxes_unchecked">ತೆಗೆದುಹಾಕಿದ ಟಿಕ್‌ಗಳು: %1$s</string>
+    <string name="message_boxes_deleted">ಅಳಿಸಿದ ಐಟಂಗಳು: %1$s</string>
+    <string name="message_boxes_kept">ಏನನ್ನೂ ಅಳಿಸಿಲ್ಲ. ಪೂರ್ಣಗೊಂಡ ಐಟಂಗಳ ಒಳಗೆ ಪೂರ್ಣಗೊಳ್ಳದ ಐಟಂಗಳಿವೆ.</string>
+    <string name="message_nothing_to_change">ಬದಲಾಯಿಸಲು ಏನೂ ಇಲ್ಲ</string>
+    <string name="message_too_large">ಟಿಪ್ಪಣಿಯು 2 MB ಗಿಂತ ದೊಡ್ಡದಾಗುತ್ತಿತ್ತು. ಏನನ್ನೂ ಬದಲಾಯಿಸಿಲ್ಲ.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">ಹೊಸ ಫೋಲ್ಡರ್</string>
+    <string name="create_folder_name">ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="create">ರಚಿಸಿ</string>
+    <string name="create_folder_exists">ಇಲ್ಲಿ “%1$s” ಹೆಸರಿನ ಫೋಲ್ಡರ್ ಈಗಾಗಲೇ ಇದೆ.</string>
+    <string name="create_folder_failed">Google Drive ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ ಅಥವಾ ಅದು ವಿನಂತಿಯನ್ನು ನಿರಾಕರಿಸಿದೆ. ನೀವು ಪುನಃ ಪ್ರಯತ್ನಿಸಬಹುದು: ಇದರಿಂದ ಎರಡನೇ ಫೋಲ್ಡರ್ ರಚನೆಯಾಗುವುದಿಲ್ಲ.</string>
+    <string name="create_folder_not_allowed">ಇಲ್ಲಿ ಫೋಲ್ಡರ್ ರಚಿಸಲು Google ನಿಮಗೆ ಅನುಮತಿಸುವುದಿಲ್ಲ. ಬೇರೆ ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">ಹೊಸ ಆವೃತ್ತಿಗಳು</string>
+    <string name="updates_own_build">ಈ ಬಿಲ್ಡ್‌ಗೆ ಅಪ್‌ಡೇಟ್‌ಗಳು ಇದನ್ನು ತಯಾರಿಸಿದ ವ್ಯಕ್ತಿಯಿಂದ ಬರುತ್ತವೆ. GitHub ನಲ್ಲಿರುವ ಬಿಡುಗಡೆಗಳು ಬೇರೆಯೇ ಆ್ಯಪ್ ಆಗಿವೆ.</string>
+    <string name="updates_check">ಹೊಸ ಆವೃತ್ತಿ ಇದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ</string>
+    <string name="updates_check_explanation">GitHub ಅನ್ನು ಕೇಳುತ್ತದೆ. ನಿಮ್ಮ ಸಮ್ಮತಿಯಿಲ್ಲದೆ ಏನನ್ನೂ ಡೌನ್‌ಲೋಡ್ ಅಥವಾ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವುದಿಲ್ಲ.</string>
+    <string name="updates_checking">ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="updates_none">ಇದಕ್ಕಿಂತ ಹೊಸ ಆವೃತ್ತಿ ಇಲ್ಲ</string>
+    <string name="updates_found">ಆವೃತ್ತಿ %1$s ಲಭ್ಯವಿದೆ</string>
+    <string name="updates_open">ಬಿಡುಗಡೆಯ ಪುಟವನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="updates_unreachable">GitHub ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಕನೆಕ್ಷನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="updates_limited">GitHub ಸದ್ಯಕ್ಕೆ ಈ ನೆಟ್‌ವರ್ಕ್‌ನಿಂದ ಇನ್ನಷ್ಟು ವಿನಂತಿಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತಿಲ್ಲ. ಒಂದು ಗಂಟೆಯ ನಂತರ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="updates_unreadable">GitHub ನಿಂದ ಅನಿರೀಕ್ಷಿತ ಉತ್ತರ ಬಂದಿದೆ. ಅಲ್ಲಿ ಹೊಸ ಆವೃತ್ತಿಗಳನ್ನು ನೋಡಲು “ಸೋರ್ಸ್ ಕೋಡ್” ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="updates_daily">ದಿನಕ್ಕೊಮ್ಮೆ ಪರಿಶೀಲಿಸಿ</string>
+    <string name="updates_daily_explanation">ನೀವು ಆ್ಯಪ್ ಅನ್ನು ತೆರೆದಾಗ. GitHub ಗೆ ವಿನಂತಿಯ IP ವಿಳಾಸ ಕಾಣಿಸುತ್ತದೆ, ಆದರೆ ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳು ಅಥವಾ ನಿಮ್ಮ Google ಖಾತೆಯ ಬಗ್ಗೆ ಏನೂ ಕಾಣಿಸುವುದಿಲ್ಲ.</string>
 </resources>

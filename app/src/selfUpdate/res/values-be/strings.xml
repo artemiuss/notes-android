@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Абнавіць</string>
+    <string name="update_allow">Адкрыць налады</string>
+    <string name="update_blocked">Android не дазваляе гэта ўсталяванне. Магчыма, на тэлефоне ёсць абмежаванне. Нічога не змянілася.</string>
+    <string name="update_close">Закрыць</string>
+    <string name="update_confirming">Android пытаецца, ці абнавіць праграму. Вашы нататкі захаваны. Пасля абнаўлення адкрыйце праграму зноў.</string>
+    <string name="update_continue">Працягнуць</string>
+    <string name="update_declined">Абнаўленне не ўсталявана. Нічога не змянілася.</string>
+    <string name="update_download">Спампаваць</string>
+    <string name="update_downloading">Спампоўваецца версія %1$s, %2$s</string>
+    <string name="update_incompatible">Гэта версія не працуе на гэтым тэлефоне. Нічога не змянілася.</string>
+    <string name="update_installing">Усталяванне. Вашы нататкі захаваны. Зараз Android закрые праграму; адкрыйце яе зноў пасля абнаўлення.</string>
+    <string name="update_metered">У гэтай сетцы трафік можа быць платным. Памер спампоўкі версіі %1$s — %2$s.</string>
+    <string name="update_no_space">На тэлефоне не хапае вольнага месца. Нічога не змянілася.</string>
+    <string name="update_not_allowed">Спачатку Android просіць вашага дазволу. Уключыце яго для гэтай праграмы ў наладах тэлефона і вярніцеся. Далей абнаўленне працягнецца само.</string>
+    <string name="update_not_saved">Не ўдалося захаваць тэкст адкрытай нататкі, таму абнаўленне спынена. Спачатку вярніцеся да гэтай нататкі.</string>
+    <string name="update_refused">Android не змог усталяваць абнаўленне. Нічога не змянілася.</string>
+    <string name="update_unreadable">GitHub даў нечаканы адказ. Паглядзіце старонку выпуску.</string>
+    <string name="update_wrong_file">Спампаваны файл — не тое абнаўленне, якое чакалася. Ён выдалены, нічога не змянілася.</string>
+    <string name="update_wrong_key">Абнаўленне падпісана не ключом гэтай праграмы, таму яно не ўсталявана. Нічога не змянілася.</string>
+    <string name="update_title">Абнаўленне праграмы</string>
+</resources>

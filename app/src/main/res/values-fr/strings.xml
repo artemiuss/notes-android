@@ -187,7 +187,7 @@
     <string name="sign_in_refused">L’accès n’a pas été accordé. Sans lui, la synchronisation est impossible.</string>
     <string name="drive_unreachable">Google Drive est injoignable. Vérifiez la connexion.</string>
     <string name="my_drive">Mon Drive</string>
-    <string name="folder_explanation">Ouvrez le dossier qui contient vos notes. Ses fichiers .md et .txt sont synchronisés, mais pas ses sous-dossiers.</string>
+    <string name="folder_explanation">Ouvrez le dossier qui contient vos notes ou créez-en un. Ses fichiers .md et .txt sont synchronisés, mais pas ses sous-dossiers.</string>
     <string name="no_subfolders">Aucun sous-dossier ici</string>
     <string name="use_this_folder">Utiliser ce dossier</string>
     <string name="connect_folder">Connecter le dossier</string>
@@ -292,6 +292,24 @@
     <string name="leave_full_screen">Quitter le plein écran</string>
     <string name="copy_as_utf8">Créer une copie modifiable</string>
     <string name="widget_description">Crée une note</string>
+    <string name="widget_note">Note</string>
+    <string name="widget_note_description">Affiche l’une de vos notes. Ses cases peuvent être cochées.</string>
+    <string name="widget_choose">Appuyez pour choisir une note</string>
+    <string name="widget_choose_title">Choisir une note</string>
+    <string name="widget_no_notes">Aucune note pour l’instant. Écrivez-en d’abord une dans l’application.</string>
+    <string name="widget_gone">Cette note n’est plus sur le téléphone. Appuyez pour en choisir une autre.</string>
+    <string name="widget_unreadable">Impossible de lire les notes. Appuyez pour ouvrir l’application.</string>
+    <string name="widget_empty">La note est vide</string>
+    <string name="widget_end">La suite de la note est dans l’application</string>
+    <string name="widget_locked">Verrouillé</string>
+    <string name="widget_changed">La note a été modifiée. Regardez de nouveau.</string>
+    <string name="widget_not_saved">Non enregistré. Réessayez.</string>
+    <string name="widget_box_open">Pas fait</string>
+    <string name="widget_box_done">Fait</string>
+    <string name="widget_sample_name">Liste de courses</string>
+    <string name="widget_sample_1">Lait</string>
+    <string name="widget_sample_2">Pain</string>
+    <string name="widget_sample_3">Pommes</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Comparer</string>
@@ -360,4 +378,45 @@
     <string name="sign_in_other_account">Le dossier de vos notes appartient à un autre compte. Choisissez ce compte-là, ou déconnectez-vous d’abord dans les paramètres.</string>
     <string name="sign_in_not_available">Google n’autorise pas la connexion sur ce téléphone ou pour cette version de l’application. Les services Google Play sont nécessaires. Vos notes restent sur le téléphone.</string>
     <string name="message_setting_failed">Impossible d’enregistrer ce paramètre. La mémoire du téléphone est-elle pleine\u00A0?</string>
+    <string name="replace_in_note">Remplacer dans la note</string>
+    <string name="replace_with">Remplacer par</string>
+    <string name="replace">Remplacer</string>
+    <string name="replace_all_short">Tout</string>
+    <string name="replace_all">Tout remplacer</string>
+    <string name="boxes">Cases à cocher</string>
+    <string name="boxes_selected">Cases des lignes sélectionnées</string>
+    <string name="boxes_everywhere">Toutes les cases de la note</string>
+    <string name="boxes_move_done">Mettre les éléments faits à la fin</string>
+    <string name="boxes_uncheck">Tout décocher</string>
+    <string name="boxes_delete_done">Supprimer les éléments faits</string>
+    <string name="message_replaced">Remplacements\u00A0: %1$s</string>
+    <string name="message_boxes_moved">Éléments déplacés à la fin\u00A0: %1$s</string>
+    <string name="message_boxes_unchecked">Cases décochées\u00A0: %1$s</string>
+    <string name="message_boxes_deleted">Éléments supprimés\u00A0: %1$s</string>
+    <string name="message_boxes_kept">Rien n’a été supprimé. Les éléments faits en contiennent d’autres qui ne sont pas faits.</string>
+    <string name="message_nothing_to_change">Il n’y a rien à modifier</string>
+    <string name="message_too_large">La note dépasserait 2 Mo. Rien n’a été modifié.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Nouveau dossier</string>
+    <string name="create_folder_name">Notes</string>
+    <string name="create">Créer</string>
+    <string name="create_folder_exists">Il y a déjà un dossier «\u00A0%1$s\u00A0» ici.</string>
+    <string name="create_folder_failed">Google Drive est injoignable ou a refusé la demande. Vous pouvez réessayer\u00A0: cela ne créera pas de deuxième dossier.</string>
+    <string name="create_folder_not_allowed">Google ne vous autorise pas à créer un dossier ici. Choisissez un autre emplacement.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Nouvelles versions</string>
+    <string name="updates_own_build">Cette version compilée reçoit ses mises à jour de son propriétaire. Les versions publiées sur GitHub sont une autre application.</string>
+    <string name="updates_check">Rechercher une nouvelle version</string>
+    <string name="updates_check_explanation">Interroge GitHub. Rien n’est téléchargé ni installé sans votre accord.</string>
+    <string name="updates_checking">Vérification…</string>
+    <string name="updates_none">Il n’y a pas de version plus récente</string>
+    <string name="updates_found">La version %1$s est disponible</string>
+    <string name="updates_open">Ouvrir la page de la version</string>
+    <string name="updates_unreachable">GitHub est injoignable. Vérifiez la connexion.</string>
+    <string name="updates_limited">GitHub n’accepte plus de demandes de ce réseau pour le moment. Réessayez dans une heure.</string>
+    <string name="updates_unreadable">GitHub a donné une réponse inattendue. Appuyez sur «\u00A0Code source\u00A0» pour y chercher les nouvelles versions.</string>
+    <string name="updates_daily">Vérifier une fois par jour</string>
+    <string name="updates_daily_explanation">À l’ouverture de l’application. GitHub voit l’adresse IP de la demande, mais rien de vos notes ni de votre compte Google.</string>
 </resources>

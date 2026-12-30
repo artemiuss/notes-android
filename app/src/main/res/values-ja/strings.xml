@@ -39,8 +39,8 @@
     <string name="message_settings_lost">設定が破損していたため、初期設定に戻しました。メモの固定は解除されましたが、メモ自体に影響はありません。</string>
 
     <!-- States of a note -->
-    <string name="state_conflict_drive">競合: ドライブのバージョン</string>
-    <string name="state_conflict_phone">競合: スマートフォンのバージョン</string>
+    <string name="state_conflict_drive">競合: ドライブ版</string>
+    <string name="state_conflict_phone">競合: スマートフォン版</string>
     <string name="state_damaged">このスマートフォン上で破損</string>
     <string name="state_not_in_drive">ドライブになし</string>
     <string name="state_only_on_phone">このスマートフォンのみ</string>
@@ -187,7 +187,7 @@
     <string name="sign_in_refused">アクセスが許可されませんでした。許可がないと同期できません。</string>
     <string name="drive_unreachable">Google ドライブに接続できませんでした。ネットワーク接続を確認してください。</string>
     <string name="my_drive">マイドライブ</string>
-    <string name="folder_explanation">メモが入っているフォルダを開いてください。フォルダ内の .md ファイルと .txt ファイルが同期されます。サブフォルダは同期されません。</string>
+    <string name="folder_explanation">メモが入っているフォルダを開くか、新しいフォルダを作成してください。フォルダ内の .md ファイルと .txt ファイルが同期されます。サブフォルダは同期されません。</string>
     <string name="no_subfolders">サブフォルダはありません</string>
     <string name="use_this_folder">このフォルダを使用</string>
     <string name="connect_folder">フォルダに接続</string>
@@ -276,6 +276,24 @@
     <string name="leave_full_screen">全画面表示を終了</string>
     <string name="copy_as_utf8">編集できるコピーを作成</string>
     <string name="widget_description">新しいメモを作成します</string>
+    <string name="widget_note">メモ</string>
+    <string name="widget_note_description">メモを 1 つ表示します。チェックボックスにチェックを入れることもできます。</string>
+    <string name="widget_choose">タップしてメモを選択</string>
+    <string name="widget_choose_title">メモを選択</string>
+    <string name="widget_no_notes">メモはまだありません。先にアプリでメモを書いてください。</string>
+    <string name="widget_gone">このメモはもうスマートフォンにありません。タップして別のメモを選択してください。</string>
+    <string name="widget_unreadable">メモを読み込めません。タップしてアプリを開いてください。</string>
+    <string name="widget_empty">メモは空です</string>
+    <string name="widget_end">メモの続きはアプリにあります</string>
+    <string name="widget_locked">ロック中</string>
+    <string name="widget_changed">メモが変更されました。もう一度確認してください。</string>
+    <string name="widget_not_saved">保存されていません。もう一度お試しください。</string>
+    <string name="widget_box_open">未完了</string>
+    <string name="widget_box_done">完了</string>
+    <string name="widget_sample_name">買い物リスト</string>
+    <string name="widget_sample_1">牛乳</string>
+    <string name="widget_sample_2">パン</string>
+    <string name="widget_sample_3">りんご</string>
 
     <!-- Comparing two versions -->
     <string name="compare">比較</string>
@@ -356,6 +374,30 @@
     <string name="message_boxes_moved">末尾に移動しました: %1$s</string>
     <string name="message_boxes_unchecked">チェックを外しました: %1$s</string>
     <string name="message_boxes_deleted">項目を削除しました: %1$s</string>
+    <string name="message_boxes_kept">何も削除されていません。完了した項目の中に未完了の項目があります。</string>
     <string name="message_nothing_to_change">変更する箇所はありません</string>
     <string name="message_too_large">メモが 2 MB を超えてしまいます。何も変更されていません。</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">新しいフォルダ</string>
+    <string name="create_folder_name">メモ</string>
+    <string name="create">作成</string>
+    <string name="create_folder_exists">ここにはすでにフォルダ「%1$s」があります。</string>
+    <string name="create_folder_failed">Google ドライブに接続できないか、リクエストが拒否されました。もう一度お試しいただけます。それによってフォルダが 2 つできることはありません。</string>
+    <string name="create_folder_not_allowed">Google により、ここにフォルダを作成することは許可されていません。別の場所を選択してください。</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">新しいバージョン</string>
+    <string name="updates_own_build">このビルドの更新は、ビルドした人が提供します。GitHub で公開されているリリースは別のアプリです。</string>
+    <string name="updates_check">新しいバージョンを確認</string>
+    <string name="updates_check_explanation">GitHub に問い合わせます。同意なしにダウンロードやインストールが行われることはありません。</string>
+    <string name="updates_checking">確認中…</string>
+    <string name="updates_none">新しいバージョンはありません</string>
+    <string name="updates_found">バージョン %1$s を利用できます</string>
+    <string name="updates_open">リリースページを開く</string>
+    <string name="updates_unreachable">GitHub に接続できませんでした。ネットワーク接続を確認してください。</string>
+    <string name="updates_limited">現在、GitHub はこのネットワークからのリクエストをこれ以上受け付けていません。1 時間後にもう一度お試しください。</string>
+    <string name="updates_unreadable">GitHub から予期しない応答がありました。「ソースコード」をタップし、そこで新しいバージョンを確認してください。</string>
+    <string name="updates_daily">1 日 1 回確認</string>
+    <string name="updates_daily_explanation">アプリを開いたときに確認します。GitHub にはリクエストの IP アドレスが伝わりますが、メモや Google アカウントに関する情報は一切伝わりません。</string>
 </resources>

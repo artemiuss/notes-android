@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Uppfæra</string>
+    <string name="update_allow">Opna stillingarnar</string>
+    <string name="update_blocked">Android leyfir ekki þessa uppsetningu. Hugsanlega er takmörkun á henni í símanum. Ekkert hefur breyst.</string>
+    <string name="update_close">Loka</string>
+    <string name="update_confirming">Android spyr hvort uppfæra eigi forritið. Glósurnar þínar eru vistaðar. Opnaðu forritið aftur eftir uppfærsluna.</string>
+    <string name="update_continue">Halda áfram</string>
+    <string name="update_declined">Uppfærslan var ekki sett upp. Ekkert hefur breyst.</string>
+    <string name="update_download">Sækja</string>
+    <string name="update_downloading">Sækir útgáfu %1$s, %2$s</string>
+    <string name="update_incompatible">Þessi útgáfa virkar ekki í þessum síma. Ekkert hefur breyst.</string>
+    <string name="update_installing">Setur upp. Glósurnar þínar eru vistaðar. Android lokar forritinu núna. Opnaðu það aftur eftir uppfærsluna.</string>
+    <string name="update_metered">Gagnanotkun á þessu neti gæti kostað. Niðurhal á útgáfu %1$s er %2$s.</string>
+    <string name="update_no_space">Ekki er nóg laust pláss í símanum. Ekkert hefur breyst.</string>
+    <string name="update_not_allowed">Android biður fyrst um leyfi þitt. Kveiktu á því fyrir þetta forrit í stillingum símans og komdu til baka. Þá heldur uppfærslan sjálfkrafa áfram.</string>
+    <string name="update_not_saved">Ekki tókst að vista textann í opinni glósu og því var uppfærslan stöðvuð. Farðu fyrst aftur í þá glósu.</string>
+    <string name="update_refused">Android gat ekki sett uppfærsluna upp. Ekkert hefur breyst.</string>
+    <string name="update_unreadable">Óvænt svar barst frá GitHub. Skoðaðu útgáfusíðuna.</string>
+    <string name="update_wrong_file">Skráin sem var sótt er ekki uppfærslan sem búist var við. Henni var eytt og ekkert hefur breyst.</string>
+    <string name="update_wrong_key">Uppfærslan er ekki undirrituð með lykli þessa forrits og var því ekki sett upp. Ekkert hefur breyst.</string>
+    <string name="update_title">Uppfæra forritið</string>
+</resources>

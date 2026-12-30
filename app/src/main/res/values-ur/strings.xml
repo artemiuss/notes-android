@@ -187,7 +187,7 @@
     <string name="sign_in_refused">رسائی نہیں دی گئی۔ اس کے بغیر مطابقت پذیری کام نہیں کر سکتی۔</string>
     <string name="drive_unreachable">\u200FGoogle Drive تک رسائی نہیں ہو سکی۔ انٹرنیٹ کنکشن چیک کریں۔</string>
     <string name="my_drive">میری ڈرائیو</string>
-    <string name="folder_explanation">وہ فولڈر کھولیں جس میں آپ کے نوٹس ہیں۔ اس کی \u200E.md اور \u200E.txt فائلوں کی مطابقت پذیری ہوتی ہے؛ ذیلی فولڈرز کی نہیں ہوتی۔</string>
+    <string name="folder_explanation">وہ فولڈر کھولیں جس میں آپ کے نوٹس ہیں، یا نیا فولڈر بنائیں۔ اس کی \u200E.md اور \u200E.txt فائلوں کی مطابقت پذیری ہوتی ہے؛ ذیلی فولڈرز کی نہیں ہوتی۔</string>
     <string name="no_subfolders">یہاں کوئی ذیلی فولڈر نہیں ہے</string>
     <string name="use_this_folder">یہ فولڈر استعمال کریں</string>
     <string name="connect_folder">فولڈر منسلک کریں</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">پوری اسکرین سے باہر نکلیں</string>
     <string name="copy_as_utf8">قابل ترمیم کاپی بنائیں</string>
     <string name="widget_description">نیا نوٹ شروع کرتا ہے</string>
+    <string name="widget_note">نوٹ</string>
+    <string name="widget_note_description">آپ کا ایک نوٹ دکھاتا ہے۔ اس کے چیک باکسز پر نشان لگایا جا سکتا ہے۔</string>
+    <string name="widget_choose">نوٹ منتخب کرنے کے لیے تھپتھپائیں</string>
+    <string name="widget_choose_title">نوٹ منتخب کریں</string>
+    <string name="widget_no_notes">ابھی کوئی نوٹ نہیں ہے۔ پہلے ایپ میں ایک نوٹ لکھیں۔</string>
+    <string name="widget_gone">یہ نوٹ اب فون پر موجود نہیں ہے۔ دوسرا نوٹ منتخب کرنے کے لیے تھپتھپائیں۔</string>
+    <string name="widget_unreadable">نوٹس پڑھے نہیں جا سکتے۔ ایپ کھولنے کے لیے تھپتھپائیں۔</string>
+    <string name="widget_empty">نوٹ خالی ہے</string>
+    <string name="widget_end">باقی نوٹ ایپ میں ہے</string>
+    <string name="widget_locked">مقفل ہے</string>
+    <string name="widget_changed">نوٹ تبدیل ہو گیا ہے۔ دوبارہ دیکھیں۔</string>
+    <string name="widget_not_saved">محفوظ نہیں ہوا۔ پھر کوشش کریں۔</string>
+    <string name="widget_box_open">نامکمل</string>
+    <string name="widget_box_done">مکمل</string>
+    <string name="widget_sample_name">خریداری کی فہرست</string>
+    <string name="widget_sample_1">دودھ</string>
+    <string name="widget_sample_2">ڈبل روٹی</string>
+    <string name="widget_sample_3">سیب</string>
 
     <!-- Comparing two versions -->
     <string name="compare">موازنہ کریں</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">آپ کے نوٹس کا فولڈر اس اکاؤنٹ کا نہیں ہے۔ وہ اکاؤنٹ منتخب کریں جس کا یہ فولڈر ہے، یا پہلے ترتیبات میں سائن آؤٹ کریں۔</string>
     <string name="sign_in_not_available">\u200FGoogle اس فون پر یا ایپ کے اس ورژن کے لیے سائن ان کی اجازت نہیں دیتا۔ اس کے لیے Google Play سروسز ضروری ہیں۔ آپ کے نوٹس فون پر ہی رہیں گے۔</string>
     <string name="message_setting_failed">ترتیب اسٹور نہیں ہو سکی۔ کیا فون کا اسٹوریج بھر گیا ہے؟</string>
+    <string name="replace_in_note">نوٹ میں تبدیل کریں</string>
+    <string name="replace_with">اس سے تبدیل کریں</string>
+    <string name="replace">تبدیل کریں</string>
+    <string name="replace_all_short">سبھی</string>
+    <string name="replace_all">سبھی تبدیل کریں</string>
+    <string name="boxes">چیک باکسز</string>
+    <string name="boxes_selected">منتخب سطروں کے چیک باکسز</string>
+    <string name="boxes_everywhere">نوٹ کے تمام چیک باکسز</string>
+    <string name="boxes_move_done">مکمل آئٹمز آخر میں لے جائیں</string>
+    <string name="boxes_uncheck">تمام نشان ہٹائیں</string>
+    <string name="boxes_delete_done">مکمل آئٹمز حذف کریں</string>
+    <string name="message_replaced">تبدیل شدہ: %1$s</string>
+    <string name="message_boxes_moved">آخر میں منتقل شدہ: %1$s</string>
+    <string name="message_boxes_unchecked">ہٹائے گئے نشان: %1$s</string>
+    <string name="message_boxes_deleted">حذف شدہ آئٹمز: %1$s</string>
+    <string name="message_boxes_kept">کچھ بھی حذف نہیں ہوا۔ مکمل آئٹمز کے اندر نامکمل آئٹمز موجود ہیں۔</string>
+    <string name="message_nothing_to_change">تبدیل کرنے کے لیے کچھ نہیں ہے</string>
+    <string name="message_too_large">نوٹ \u20662 MB\u2069 سے بڑا ہو جاتا۔ کچھ بھی تبدیل نہیں ہوا۔</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">نیا فولڈر</string>
+    <string name="create_folder_name">نوٹس</string>
+    <string name="create">بنائیں</string>
+    <string name="create_folder_exists">یہاں ”\u2068%1$s\u2069“ نام کا فولڈر پہلے سے موجود ہے۔</string>
+    <string name="create_folder_failed">\u200FGoogle Drive تک رسائی نہیں ہو سکی یا اس نے درخواست مسترد کر دی۔ آپ پھر کوشش کر سکتے ہیں: اس سے دوسرا فولڈر نہیں بنے گا۔</string>
+    <string name="create_folder_not_allowed">\u200FGoogle آپ کو یہاں فولڈر بنانے کی اجازت نہیں دیتا۔ کوئی اور جگہ منتخب کریں۔</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">نئے ورژنز</string>
+    <string name="updates_own_build">اس بلڈ کی اپ ڈیٹس اسے بنانے والے کی طرف سے آتی ہیں۔ GitHub پر جاری کردہ ورژنز ایک الگ ایپ ہیں۔</string>
+    <string name="updates_check">نیا ورژن چیک کریں</string>
+    <string name="updates_check_explanation">\u200FGitHub سے پوچھتا ہے۔ آپ کی رضامندی کے بغیر کچھ بھی ڈاؤن لوڈ یا انسٹال نہیں ہوتا۔</string>
+    <string name="updates_checking">چیک کیا جا رہا ہے…</string>
+    <string name="updates_none">کوئی نیا ورژن نہیں ہے</string>
+    <string name="updates_found">ورژن \u2068%1$s\u2069 دستیاب ہے</string>
+    <string name="updates_open">ریلیز کا صفحہ کھولیں</string>
+    <string name="updates_unreachable">\u200FGitHub تک رسائی نہیں ہو سکی۔ انٹرنیٹ کنکشن چیک کریں۔</string>
+    <string name="updates_limited">\u200FGitHub فی الحال اس نیٹ ورک سے مزید درخواستیں قبول نہیں کر رہا۔ ایک گھنٹے بعد پھر کوشش کریں۔</string>
+    <string name="updates_unreadable">\u200FGitHub نے غیر متوقع جواب دیا۔ وہاں نئے ورژنز دیکھنے کے لیے ”سورس کوڈ“ پر تھپتھپائیں۔</string>
+    <string name="updates_daily">دن میں ایک بار چیک کریں</string>
+    <string name="updates_daily_explanation">جب آپ ایپ کھولتے ہیں۔ GitHub کو درخواست کا IP پتہ نظر آتا ہے، لیکن آپ کے نوٹس یا Google اکاؤنٹ کے بارے میں کچھ معلوم نہیں ہوتا۔</string>
 </resources>

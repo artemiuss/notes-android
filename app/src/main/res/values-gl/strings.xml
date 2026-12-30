@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Non se concedeu o acceso. Sen el, non se pode sincronizar.</string>
     <string name="drive_unreachable">Non se puido acceder a Google Drive. Comproba a conexión.</string>
     <string name="my_drive">A miña unidade</string>
-    <string name="folder_explanation">Abre o cartafol que contén as túas notas. Sincronízanse os seus ficheiros .md e .txt, pero non os subcartafoles.</string>
+    <string name="folder_explanation">Abre o cartafol que contén as túas notas ou crea un novo. Sincronízanse os seus ficheiros .md e .txt, pero non os subcartafoles.</string>
     <string name="no_subfolders">Aquí non hai subcartafoles</string>
     <string name="use_this_folder">Usar este cartafol</string>
     <string name="connect_folder">Conectar o cartafol</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Saír da pantalla completa</string>
     <string name="copy_as_utf8">Crear unha copia editable</string>
     <string name="widget_description">Crea unha nota nova</string>
+    <string name="widget_note">Nota</string>
+    <string name="widget_note_description">Mostra unha das túas notas. As súas caixas pódense marcar.</string>
+    <string name="widget_choose">Toca para escoller unha nota</string>
+    <string name="widget_choose_title">Escoller unha nota</string>
+    <string name="widget_no_notes">Aínda non hai notas. Escribe primeiro unha na aplicación.</string>
+    <string name="widget_gone">Esta nota xa non está no teléfono. Toca para escoller outra.</string>
+    <string name="widget_unreadable">Non se poden ler as notas. Toca para abrir a aplicación.</string>
+    <string name="widget_empty">A nota está baleira</string>
+    <string name="widget_end">A nota continúa na aplicación</string>
+    <string name="widget_locked">Bloqueado</string>
+    <string name="widget_changed">A nota cambiou. Mira de novo.</string>
+    <string name="widget_not_saved">Non se gardou. Téntao de novo.</string>
+    <string name="widget_box_open">Sen facer</string>
+    <string name="widget_box_done">Feito</string>
+    <string name="widget_sample_name">Lista da compra</string>
+    <string name="widget_sample_1">Leite</string>
+    <string name="widget_sample_2">Pan</string>
+    <string name="widget_sample_3">Mazás</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Comparar</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">O cartafol das túas notas pertence a outra conta. Escolle esa conta ou pecha sesión primeiro na configuración.</string>
     <string name="sign_in_not_available">Google non permite iniciar sesión neste teléfono ou con esta versión da aplicación. Necesítanse os Servizos de Google Play. As túas notas quedan no teléfono.</string>
     <string name="message_setting_failed">Non se puido gardar a configuración. Está cheo o almacenamento do teléfono?</string>
+    <string name="replace_in_note">Substituír na nota</string>
+    <string name="replace_with">Substituír por</string>
+    <string name="replace">Substituír</string>
+    <string name="replace_all_short">Todo</string>
+    <string name="replace_all">Substituír todo</string>
+    <string name="boxes">Caixas de verificación</string>
+    <string name="boxes_selected">Caixas das liñas seleccionadas</string>
+    <string name="boxes_everywhere">Todas as caixas da nota</string>
+    <string name="boxes_move_done">Mover os elementos feitos ao final</string>
+    <string name="boxes_uncheck">Desmarcar todo</string>
+    <string name="boxes_delete_done">Eliminar os elementos feitos</string>
+    <string name="message_replaced">Substitucións: %1$s</string>
+    <string name="message_boxes_moved">Movidos ao final: %1$s</string>
+    <string name="message_boxes_unchecked">Caixas desmarcadas: %1$s</string>
+    <string name="message_boxes_deleted">Elementos eliminados: %1$s</string>
+    <string name="message_boxes_kept">Non se eliminou nada. Dentro dos elementos feitos hai outros sen facer.</string>
+    <string name="message_nothing_to_change">Non hai nada que cambiar</string>
+    <string name="message_too_large">A nota ocuparía máis de 2 MB. Non se cambiou nada.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Novo cartafol</string>
+    <string name="create_folder_name">Notas</string>
+    <string name="create">Crear</string>
+    <string name="create_folder_exists">Aquí xa hai un cartafol “%1$s”.</string>
+    <string name="create_folder_failed">Non se puido acceder a Google Drive ou este rexeitou a solicitude. Podes tentalo de novo: non se creará un segundo cartafol.</string>
+    <string name="create_folder_not_allowed">Google non che permite crear un cartafol aquí. Escolle outro lugar.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Versións novas</string>
+    <string name="updates_own_build">Esta compilación recibe as actualizacións do seu propietario. As versións publicadas en GitHub son outra aplicación.</string>
+    <string name="updates_check">Comprobar se hai unha versión nova</string>
+    <string name="updates_check_explanation">Consúltase a GitHub. Non se descarga nin se instala nada sen o teu consentimento.</string>
+    <string name="updates_checking">Comprobando…</string>
+    <string name="updates_none">Non hai ningunha versión máis recente</string>
+    <string name="updates_found">A versión %1$s está dispoñible</string>
+    <string name="updates_open">Abrir a páxina da versión</string>
+    <string name="updates_unreachable">Non se puido acceder a GitHub. Comproba a conexión.</string>
+    <string name="updates_limited">Neste momento, GitHub non acepta máis solicitudes desta rede. Téntao de novo dentro dunha hora.</string>
+    <string name="updates_unreadable">GitHub deu unha resposta inesperada. Toca “Código fonte” para buscar alí versións novas.</string>
+    <string name="updates_daily">Comprobar unha vez ao día</string>
+    <string name="updates_daily_explanation">Ao abrir a aplicación. GitHub ve o enderezo IP da solicitude, pero nada sobre as túas notas nin a túa conta de Google.</string>
 </resources>

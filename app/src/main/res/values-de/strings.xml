@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Der Zugriff wurde nicht gewährt. Ohne ihn ist keine Synchronisierung möglich.</string>
     <string name="drive_unreachable">Google Drive ist nicht erreichbar. Prüfe die Verbindung.</string>
     <string name="my_drive">Meine Ablage</string>
-    <string name="folder_explanation">Öffne den Ordner mit deinen Notizen. Die .md- und .txt-Dateien darin werden synchronisiert, Unterordner nicht.</string>
+    <string name="folder_explanation">Öffne den Ordner mit deinen Notizen oder erstelle einen neuen. Die .md- und .txt-Dateien darin werden synchronisiert, Unterordner nicht.</string>
     <string name="no_subfolders">Hier gibt es keine Unterordner</string>
     <string name="use_this_folder">Ordner verwenden</string>
     <string name="connect_folder">Ordner verbinden</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Vollbild beenden</string>
     <string name="copy_as_utf8">Bearbeitbare Kopie erstellen</string>
     <string name="widget_description">Erstellt eine neue Notiz</string>
+    <string name="widget_note">Notiz</string>
+    <string name="widget_note_description">Zeigt eine deiner Notizen an. Die Kästchen darin lassen sich abhaken.</string>
+    <string name="widget_choose">Tippe, um eine Notiz auszuwählen</string>
+    <string name="widget_choose_title">Notiz auswählen</string>
+    <string name="widget_no_notes">Noch keine Notizen. Schreibe zuerst eine in der App.</string>
+    <string name="widget_gone">Diese Notiz ist nicht mehr auf dem Smartphone. Tippe, um eine andere auszuwählen.</string>
+    <string name="widget_unreadable">Die Notizen können nicht gelesen werden. Tippe, um die App zu öffnen.</string>
+    <string name="widget_empty">Die Notiz ist leer</string>
+    <string name="widget_end">Die Notiz geht in der App weiter</string>
+    <string name="widget_locked">Gesperrt</string>
+    <string name="widget_changed">Die Notiz wurde geändert. Sieh noch einmal nach.</string>
+    <string name="widget_not_saved">Nicht gespeichert. Versuche es erneut.</string>
+    <string name="widget_box_open">Nicht erledigt</string>
+    <string name="widget_box_done">Erledigt</string>
+    <string name="widget_sample_name">Einkaufsliste</string>
+    <string name="widget_sample_1">Milch</string>
+    <string name="widget_sample_2">Brot</string>
+    <string name="widget_sample_3">Äpfel</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Vergleichen</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Der Ordner mit deinen Notizen gehört zu einem anderen Konto. Wähle das andere Konto aus oder melde dich zuerst in den Einstellungen ab.</string>
     <string name="sign_in_not_available">Google erlaubt die Anmeldung auf diesem Smartphone oder für diese Version der App nicht. Dafür sind die Google Play-Dienste nötig. Deine Notizen bleiben auf dem Smartphone.</string>
     <string name="message_setting_failed">Die Einstellung konnte nicht gespeichert werden. Ist der Speicher des Smartphones voll?</string>
+    <string name="replace_in_note">In der Notiz ersetzen</string>
+    <string name="replace_with">Ersetzen durch</string>
+    <string name="replace">Ersetzen</string>
+    <string name="replace_all_short">Alle</string>
+    <string name="replace_all">Alle ersetzen</string>
+    <string name="boxes">Kästchen</string>
+    <string name="boxes_selected">Kästchen in den ausgewählten Zeilen</string>
+    <string name="boxes_everywhere">Alle Kästchen der Notiz</string>
+    <string name="boxes_move_done">Erledigte Einträge ans Ende</string>
+    <string name="boxes_uncheck">Alle Häkchen entfernen</string>
+    <string name="boxes_delete_done">Erledigte Einträge löschen</string>
+    <string name="message_replaced">Ersetzt: %1$s</string>
+    <string name="message_boxes_moved">Ans Ende verschoben: %1$s</string>
+    <string name="message_boxes_unchecked">Häkchen entfernt: %1$s</string>
+    <string name="message_boxes_deleted">Einträge gelöscht: %1$s</string>
+    <string name="message_boxes_kept">Es wurde nichts gelöscht. In den erledigten Einträgen sind noch nicht erledigte enthalten.</string>
+    <string name="message_nothing_to_change">Es gibt nichts zu ändern</string>
+    <string name="message_too_large">Die Notiz würde größer als 2 MB werden. Es wurde nichts geändert.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Neuer Ordner</string>
+    <string name="create_folder_name">Notizen</string>
+    <string name="create">Erstellen</string>
+    <string name="create_folder_exists">Hier gibt es schon einen Ordner „%1$s“.</string>
+    <string name="create_folder_failed">Google Drive war nicht erreichbar oder hat die Anfrage abgelehnt. Du kannst es erneut versuchen: Dadurch entsteht kein zweiter Ordner.</string>
+    <string name="create_folder_not_allowed">Google erlaubt dir nicht, hier einen Ordner zu erstellen. Wähle einen anderen Ort aus.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Neue Versionen</string>
+    <string name="updates_own_build">Dieser Build erhält seine Updates von seinem Eigentümer. Die Releases auf GitHub sind eine andere App.</string>
+    <string name="updates_check">Nach einer neuen Version suchen</string>
+    <string name="updates_check_explanation">Fragt bei GitHub nach. Ohne deine Zustimmung wird nichts heruntergeladen oder installiert.</string>
+    <string name="updates_checking">Wird geprüft…</string>
+    <string name="updates_none">Es gibt keine neuere Version</string>
+    <string name="updates_found">Version %1$s ist verfügbar</string>
+    <string name="updates_open">Release-Seite öffnen</string>
+    <string name="updates_unreachable">GitHub ist nicht erreichbar. Prüfe die Verbindung.</string>
+    <string name="updates_limited">GitHub nimmt aus diesem Netzwerk im Moment keine Anfragen mehr an. Versuche es in einer Stunde erneut.</string>
+    <string name="updates_unreadable">GitHub hat unerwartet geantwortet. Tippe auf „Quellcode“, um dort nach neuen Versionen zu suchen.</string>
+    <string name="updates_daily">Einmal am Tag prüfen</string>
+    <string name="updates_daily_explanation">Beim Öffnen der App. GitHub sieht die IP-Adresse der Anfrage, erfährt aber nichts über deine Notizen oder dein Google-Konto.</string>
 </resources>

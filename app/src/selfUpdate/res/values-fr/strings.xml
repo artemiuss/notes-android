@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Mettre à jour</string>
+    <string name="update_allow">Ouvrir les paramètres</string>
+    <string name="update_blocked">Android n’autorise pas cette installation. Le téléphone a peut-être une restriction à ce sujet. Rien n’a changé.</string>
+    <string name="update_close">Fermer</string>
+    <string name="update_confirming">Android demande s’il faut mettre à jour l’application. Vos notes sont enregistrées. Après la mise à jour, rouvrez l’application.</string>
+    <string name="update_continue">Continuer</string>
+    <string name="update_declined">La mise à jour n’a pas été installée. Rien n’a changé.</string>
+    <string name="update_download">Télécharger</string>
+    <string name="update_downloading">Téléchargement de la version %1$s, %2$s</string>
+    <string name="update_incompatible">Cette version ne fonctionne pas sur ce téléphone. Rien n’a changé.</string>
+    <string name="update_installing">Installation en cours. Vos notes sont enregistrées. Android ferme maintenant l’application\u00A0; rouvrez-la après la mise à jour.</string>
+    <string name="update_metered">Les données peuvent être payantes sur ce réseau. Le téléchargement de la version %1$s fait %2$s.</string>
+    <string name="update_no_space">Il n’y a pas assez d’espace libre sur le téléphone. Rien n’a changé.</string>
+    <string name="update_not_allowed">Android demande d’abord votre autorisation. Activez-la pour cette application dans les paramètres du téléphone, puis revenez. La mise à jour continuera alors toute seule.</string>
+    <string name="update_not_saved">Impossible d’enregistrer le texte d’une note ouverte, la mise à jour a donc été arrêtée. Revenez d’abord à cette note.</string>
+    <string name="update_refused">Android n’a pas pu installer la mise à jour. Rien n’a changé.</string>
+    <string name="update_unreadable">GitHub a donné une réponse inattendue. Consultez la page de la version.</string>
+    <string name="update_wrong_file">Le fichier téléchargé n’est pas la mise à jour attendue. Il a été supprimé et rien n’a changé.</string>
+    <string name="update_wrong_key">La mise à jour n’est pas signée avec la clé de cette application, elle n’a donc pas été installée. Rien n’a changé.</string>
+    <string name="update_title">Mettre à jour l’application</string>
+</resources>

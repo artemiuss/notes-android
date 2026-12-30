@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Aktualizovať</string>
+    <string name="update_allow">Otvoriť nastavenia</string>
+    <string name="update_blocked">Android túto inštaláciu nepovoľuje. Možno ju v telefóne niečo obmedzuje. Nič sa nezmenilo.</string>
+    <string name="update_close">Zavrieť</string>
+    <string name="update_confirming">Android sa pýta, či aplikáciu aktualizovať. Poznámky sú uložené. Po aktualizácii aplikáciu znova otvorte.</string>
+    <string name="update_continue">Pokračovať</string>
+    <string name="update_declined">Aktualizácia sa nenainštalovala. Nič sa nezmenilo.</string>
+    <string name="update_download">Stiahnuť</string>
+    <string name="update_downloading">Sťahuje sa verzia %1$s, %2$s</string>
+    <string name="update_incompatible">Táto verzia v tomto telefóne nefunguje. Nič sa nezmenilo.</string>
+    <string name="update_installing">Inštaluje sa. Poznámky sú uložené. Android teraz aplikáciu zavrie; po aktualizácii ju znova otvorte.</string>
+    <string name="update_metered">V tejto sieti sa môžu prenesené dáta účtovať. Veľkosť sťahovanej verzie %1$s je %2$s.</string>
+    <string name="update_no_space">V telefóne nie je dosť voľného miesta. Nič sa nezmenilo.</string>
+    <string name="update_not_allowed">Android najprv potrebuje vaše povolenie. Zapnite ho pre túto aplikáciu v nastaveniach telefónu a vráťte sa. Aktualizácia potom bude pokračovať sama.</string>
+    <string name="update_not_saved">Text otvorenej poznámky sa nepodarilo uložiť, preto sa aktualizácia zastavila. Najprv sa k tej poznámke vráťte.</string>
+    <string name="update_refused">Android nemohol aktualizáciu nainštalovať. Nič sa nezmenilo.</string>
+    <string name="update_unreadable">GitHub odpovedal neočakávane. Pozrite si stránku vydania.</string>
+    <string name="update_wrong_file">Stiahnutý súbor nie je očakávaná aktualizácia. Bol odstránený a nič sa nezmenilo.</string>
+    <string name="update_wrong_key">Aktualizácia nie je podpísaná kľúčom tejto aplikácie, preto sa nenainštalovala. Nič sa nezmenilo.</string>
+    <string name="update_title">Aktualizácia aplikácie</string>
+</resources>

@@ -187,7 +187,7 @@
     <string name="sign_in_refused">அணுகல் வழங்கப்படவில்லை. அது இல்லாமல் ஒத்திசைவு வேலை செய்யாது.</string>
     <string name="drive_unreachable">Google Driveவை அணுக முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.</string>
     <string name="my_drive">எனது Drive</string>
-    <string name="folder_explanation">உங்கள் குறிப்புகள் உள்ள ஃபோல்டரைத் திறக்கவும். அதிலுள்ள .md மற்றும் .txt ஃபைல்கள் ஒத்திசைக்கப்படும்; துணை ஃபோல்டர்கள் ஒத்திசைக்கப்படாது.</string>
+    <string name="folder_explanation">உங்கள் குறிப்புகள் உள்ள ஃபோல்டரைத் திறக்கவும் அல்லது புதிய ஃபோல்டரை உருவாக்கவும். அதிலுள்ள .md மற்றும் .txt ஃபைல்கள் ஒத்திசைக்கப்படும்; துணை ஃபோல்டர்கள் ஒத்திசைக்கப்படாது.</string>
     <string name="no_subfolders">இங்கே துணை ஃபோல்டர்கள் இல்லை</string>
     <string name="use_this_folder">இந்த ஃபோல்டரைப் பயன்படுத்து</string>
     <string name="connect_folder">ஃபோல்டரை இணை</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">முழுத்திரையிலிருந்து வெளியேறு</string>
     <string name="copy_as_utf8">திருத்தக்கூடிய நகலை உருவாக்கு</string>
     <string name="widget_description">புதிய குறிப்பைத் தொடங்கும்</string>
+    <string name="widget_note">குறிப்பு</string>
+    <string name="widget_note_description">உங்கள் குறிப்புகளில் ஒன்றைக் காட்டும். அதிலுள்ள தேர்வுப்பெட்டிகளில் குறியிடலாம்.</string>
+    <string name="widget_choose">குறிப்பைத் தேர்வுசெய்யத் தட்டவும்</string>
+    <string name="widget_choose_title">குறிப்பைத் தேர்வுசெய்</string>
+    <string name="widget_no_notes">குறிப்புகள் எதுவும் இல்லை. முதலில் ஆப்ஸில் ஒரு குறிப்பை எழுதவும்.</string>
+    <string name="widget_gone">இந்தக் குறிப்பு இப்போது மொபைலில் இல்லை. வேறொன்றைத் தேர்வுசெய்யத் தட்டவும்.</string>
+    <string name="widget_unreadable">குறிப்புகளைப் படிக்க முடியவில்லை. ஆப்ஸைத் திறக்கத் தட்டவும்.</string>
+    <string name="widget_empty">குறிப்பில் எதுவும் இல்லை</string>
+    <string name="widget_end">குறிப்பின் தொடர்ச்சி ஆப்ஸில் உள்ளது</string>
+    <string name="widget_locked">பூட்டப்பட்டுள்ளது</string>
+    <string name="widget_changed">குறிப்பு மாறிவிட்டது. மீண்டும் பார்க்கவும்.</string>
+    <string name="widget_not_saved">சேமிக்கப்படவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="widget_box_open">முடிக்கப்படவில்லை</string>
+    <string name="widget_box_done">முடிக்கப்பட்டது</string>
+    <string name="widget_sample_name">ஷாப்பிங் பட்டியல்</string>
+    <string name="widget_sample_1">பால்</string>
+    <string name="widget_sample_2">பிரெட்</string>
+    <string name="widget_sample_3">ஆப்பிள்கள்</string>
 
     <!-- Comparing two versions -->
     <string name="compare">ஒப்பிடு</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">உங்கள் குறிப்புகளின் ஃபோல்டர் இந்தக் கணக்குக்கு உரியது அல்ல. அதற்குரிய கணக்கைத் தேர்வுசெய்யவும் அல்லது முதலில் அமைப்புகளில் வெளியேறவும்.</string>
     <string name="sign_in_not_available">இந்த மொபைலிலோ ஆப்ஸின் இந்தப் பதிப்பிலோ உள்நுழைவதை Google அனுமதிக்கவில்லை. இதற்கு Google Play சேவைகள் தேவை. உங்கள் குறிப்புகள் மொபைலிலேயே இருக்கும்.</string>
     <string name="message_setting_failed">அமைப்பைச் சேமிக்க முடியவில்லை. மொபைலின் சேமிப்பகம் நிரம்பிவிட்டதா?</string>
+    <string name="replace_in_note">குறிப்பில் மாற்று</string>
+    <string name="replace_with">இதைக்கொண்டு மாற்று</string>
+    <string name="replace">மாற்று</string>
+    <string name="replace_all_short">எல்லாம்</string>
+    <string name="replace_all">எல்லாவற்றையும் மாற்று</string>
+    <string name="boxes">தேர்வுப்பெட்டிகள்</string>
+    <string name="boxes_selected">தேர்ந்தெடுத்த வரிகளின் தேர்வுப்பெட்டிகள்</string>
+    <string name="boxes_everywhere">குறிப்பின் எல்லாத் தேர்வுப்பெட்டிகளும்</string>
+    <string name="boxes_move_done">முடித்தவற்றை இறுதிக்கு நகர்த்து</string>
+    <string name="boxes_uncheck">எல்லாக் குறிகளையும் அகற்று</string>
+    <string name="boxes_delete_done">முடித்தவற்றை நீக்கு</string>
+    <string name="message_replaced">மாற்றப்பட்டவை: %1$s</string>
+    <string name="message_boxes_moved">இறுதிக்கு நகர்த்தப்பட்டவை: %1$s</string>
+    <string name="message_boxes_unchecked">அகற்றப்பட்ட குறிகள்: %1$s</string>
+    <string name="message_boxes_deleted">நீக்கப்பட்ட உருப்படிகள்: %1$s</string>
+    <string name="message_boxes_kept">எதுவும் நீக்கப்படவில்லை. முடித்த உருப்படிகளுக்குள் முடிக்காதவை உள்ளன.</string>
+    <string name="message_nothing_to_change">மாற்றுவதற்கு எதுவும் இல்லை</string>
+    <string name="message_too_large">குறிப்பு 2 MB அளவைவிடப் பெரியதாகியிருக்கும். எதுவும் மாற்றப்படவில்லை.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">புதிய ஃபோல்டர்</string>
+    <string name="create_folder_name">குறிப்புகள்</string>
+    <string name="create">உருவாக்கு</string>
+    <string name="create_folder_exists">“%1$s” என்ற ஃபோல்டர் ஏற்கெனவே இங்கே உள்ளது.</string>
+    <string name="create_folder_failed">Google Driveவை அணுக முடியவில்லை அல்லது அது கோரிக்கையை நிராகரித்தது. நீங்கள் மீண்டும் முயலலாம்: இதனால் இரண்டாவது ஃபோல்டர் உருவாகாது.</string>
+    <string name="create_folder_not_allowed">இங்கே ஃபோல்டரை உருவாக்க Google உங்களை அனுமதிக்கவில்லை. வேறு இடத்தைத் தேர்வுசெய்யவும்.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">புதிய பதிப்புகள்</string>
+    <string name="updates_own_build">இந்த பில்டுக்கான புதுப்பிப்புகள் இதை உருவாக்கியவரிடமிருந்து கிடைக்கும். GitHub தளத்தில் உள்ள வெளியீடுகள் வேறொரு ஆப்ஸ் ஆகும்.</string>
+    <string name="updates_check">புதிய பதிப்பு உள்ளதா எனச் சரிபார்</string>
+    <string name="updates_check_explanation">GitHub தளத்திடம் கேட்கும். உங்கள் சம்மதம் இல்லாமல் எதுவும் பதிவிறக்கப்படாது, நிறுவப்படாது.</string>
+    <string name="updates_checking">சரிபார்க்கிறது…</string>
+    <string name="updates_none">இதைவிடப் புதிய பதிப்பு இல்லை</string>
+    <string name="updates_found">பதிப்பு %1$s கிடைக்கிறது</string>
+    <string name="updates_open">வெளியீட்டுப் பக்கத்தைத் திற</string>
+    <string name="updates_unreachable">GitHub தளத்தை அணுக முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.</string>
+    <string name="updates_limited">இந்த நெட்வொர்க்கிலிருந்து மேலும் கோரிக்கைகளை GitHub இப்போது ஏற்கவில்லை. ஒரு மணிநேரம் கழித்து மீண்டும் முயலவும்.</string>
+    <string name="updates_unreadable">GitHub தளத்திலிருந்து எதிர்பாராத பதில் வந்தது. புதிய பதிப்புகளை அங்கே பார்க்க, “மூலக் குறியீடு” என்பதைத் தட்டவும்.</string>
+    <string name="updates_daily">தினமும் ஒருமுறை சரிபார்</string>
+    <string name="updates_daily_explanation">ஆப்ஸைத் திறக்கும்போது சரிபார்க்கும். கோரிக்கையின் IP முகவரி GitHub தளத்துக்குத் தெரியும், ஆனால் உங்கள் குறிப்புகள் பற்றியோ Google கணக்கு பற்றியோ எதுவும் தெரியாது.</string>
 </resources>

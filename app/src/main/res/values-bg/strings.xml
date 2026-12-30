@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Достъпът не е разрешен. Без него синхронизирането не може да работи.</string>
     <string name="drive_unreachable">Няма връзка с Google Диск. Проверете връзката с интернет.</string>
     <string name="my_drive">Моят диск</string>
-    <string name="folder_explanation">Отворете папката с вашите бележки. Синхронизират се файловете .md и .txt в нея, но не и подпапките.</string>
+    <string name="folder_explanation">Отворете папката с вашите бележки или създайте нова. Синхронизират се файловете .md и .txt в нея, но не и подпапките.</string>
     <string name="no_subfolders">Тук няма подпапки</string>
     <string name="use_this_folder">Използване на тази папка</string>
     <string name="connect_folder">Свързване на папката</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Изход от цял екран</string>
     <string name="copy_as_utf8">Създаване на копие за редактиране</string>
     <string name="widget_description">Започва нова бележка</string>
+    <string name="widget_note">Бележка</string>
+    <string name="widget_note_description">Показва една от вашите бележки. Квадратчетата в нея могат да се отмятат.</string>
+    <string name="widget_choose">Докоснете, за да изберете бележка</string>
+    <string name="widget_choose_title">Изберете бележка</string>
+    <string name="widget_no_notes">Още няма бележки. Първо напишете бележка в приложението.</string>
+    <string name="widget_gone">Тази бележка вече не е на телефона. Докоснете, за да изберете друга.</string>
+    <string name="widget_unreadable">Бележките не могат да бъдат прочетени. Докоснете, за да отворите приложението.</string>
+    <string name="widget_empty">Бележката е празна</string>
+    <string name="widget_end">Бележката продължава в приложението</string>
+    <string name="widget_locked">Заключено</string>
+    <string name="widget_changed">Бележката се промени. Погледнете отново.</string>
+    <string name="widget_not_saved">Не е запазено. Опитайте отново.</string>
+    <string name="widget_box_open">Не е готово</string>
+    <string name="widget_box_done">Готово</string>
+    <string name="widget_sample_name">Списък за пазаруване</string>
+    <string name="widget_sample_1">Мляко</string>
+    <string name="widget_sample_2">Хляб</string>
+    <string name="widget_sample_3">Ябълки</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Сравняване</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Папката с бележките ви не принадлежи на този профил. Изберете профила, на който принадлежи, или първо излезте от профила в настройките.</string>
     <string name="sign_in_not_available">Google не разрешава влизането на този телефон или за тази версия на приложението. Нужни са услугите за Google Play. Бележките ви остават на телефона.</string>
     <string name="message_setting_failed">Настройката не можа да бъде запазена. Пълно ли е хранилището на телефона?</string>
+    <string name="replace_in_note">Замяна в бележката</string>
+    <string name="replace_with">Замяна с</string>
+    <string name="replace">Замяна</string>
+    <string name="replace_all_short">Всички</string>
+    <string name="replace_all">Замяна на всички</string>
+    <string name="boxes">Квадратчета за отметка</string>
+    <string name="boxes_selected">Квадратчета в избраните редове</string>
+    <string name="boxes_everywhere">Всички квадратчета в бележката</string>
+    <string name="boxes_move_done">Преместване на готовите в края</string>
+    <string name="boxes_uncheck">Премахване на всички отметки</string>
+    <string name="boxes_delete_done">Изтриване на готовите елементи</string>
+    <string name="message_replaced">Заменено: %1$s</string>
+    <string name="message_boxes_moved">Преместено в края: %1$s</string>
+    <string name="message_boxes_unchecked">Премахнати отметки: %1$s</string>
+    <string name="message_boxes_deleted">Изтрити елементи: %1$s</string>
+    <string name="message_boxes_kept">Нищо не е изтрито. В готовите елементи има неготови.</string>
+    <string name="message_nothing_to_change">Няма нищо за промяна</string>
+    <string name="message_too_large">Бележката би станала по-голяма от 2 МБ. Нищо не е променено.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Нова папка</string>
+    <string name="create_folder_name">Бележки</string>
+    <string name="create">Създаване</string>
+    <string name="create_folder_exists">Тук вече има папка „%1$s“.</string>
+    <string name="create_folder_failed">Няма връзка с Google Диск или той отказа заявката. Можете да опитате отново: така няма да се появи втора папка.</string>
+    <string name="create_folder_not_allowed">Google не позволява да създадете папка тук. Изберете друго място.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Нови версии</string>
+    <string name="updates_own_build">Тази компилация се актуализира от собственика си. Версиите в GitHub са друго приложение.</string>
+    <string name="updates_check">Проверка за нова версия</string>
+    <string name="updates_check_explanation">Изпраща заявка до GitHub. Без ваше съгласие нищо не се изтегля и не се инсталира.</string>
+    <string name="updates_checking">Проверява се…</string>
+    <string name="updates_none">Няма по-нова версия</string>
+    <string name="updates_found">Налична е версия %1$s</string>
+    <string name="updates_open">Отваряне на страницата на версията</string>
+    <string name="updates_unreachable">Няма връзка с GitHub. Проверете връзката с интернет.</string>
+    <string name="updates_limited">В момента GitHub не приема повече заявки от тази мрежа. Опитайте отново след час.</string>
+    <string name="updates_unreadable">GitHub даде неочакван отговор. Докоснете „Изходен код“, за да потърсите нови версии там.</string>
+    <string name="updates_daily">Проверка веднъж на ден</string>
+    <string name="updates_daily_explanation">Когато отваряте приложението. GitHub вижда IP адреса на заявката, но нищо за бележките или профила ви в Google.</string>
 </resources>

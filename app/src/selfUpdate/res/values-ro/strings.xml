@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Actualizează</string>
+    <string name="update_allow">Deschide setările</string>
+    <string name="update_blocked">Android nu permite această instalare. Poate că telefonul are o restricție pentru ea. Nu s-a schimbat nimic.</string>
+    <string name="update_close">Închide</string>
+    <string name="update_confirming">Android întreabă dacă să actualizeze aplicația. Notele tale sunt salvate. După actualizare, deschide din nou aplicația.</string>
+    <string name="update_continue">Continuă</string>
+    <string name="update_declined">Actualizarea nu a fost instalată. Nu s-a schimbat nimic.</string>
+    <string name="update_download">Descarcă</string>
+    <string name="update_downloading">Se descarcă versiunea %1$s, %2$s</string>
+    <string name="update_incompatible">Această versiune nu funcționează pe acest telefon. Nu s-a schimbat nimic.</string>
+    <string name="update_installing">Se instalează. Notele tale sunt salvate. Android închide acum aplicația; deschide-o din nou după actualizare.</string>
+    <string name="update_metered">În această rețea, traficul de date poate fi taxat. Descărcarea versiunii %1$s are %2$s.</string>
+    <string name="update_no_space">Nu este suficient spațiu liber pe telefon. Nu s-a schimbat nimic.</string>
+    <string name="update_not_allowed">Android îți cere mai întâi permisiunea. Activeaz-o pentru această aplicație în setările telefonului și revino. Actualizarea continuă apoi singură.</string>
+    <string name="update_not_saved">Textul unei note deschise nu a putut fi salvat, așa că actualizarea a fost oprită. Întoarce-te mai întâi la acea notă.</string>
+    <string name="update_refused">Android nu a putut instala actualizarea. Nu s-a schimbat nimic.</string>
+    <string name="update_unreadable">GitHub a dat un răspuns neașteptat. Uită-te la pagina versiunii.</string>
+    <string name="update_wrong_file">Fișierul descărcat nu este actualizarea așteptată. A fost șters și nu s-a schimbat nimic.</string>
+    <string name="update_wrong_key">Actualizarea nu este semnată cu cheia acestei aplicații, așa că nu a fost instalată. Nu s-a schimbat nimic.</string>
+    <string name="update_title">Actualizarea aplicației</string>
+</resources>

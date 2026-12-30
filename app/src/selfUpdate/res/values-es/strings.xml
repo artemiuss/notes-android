@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Actualizar</string>
+    <string name="update_allow">Abrir los ajustes</string>
+    <string name="update_blocked">Android no permite esta instalación. Puede que el teléfono tenga una restricción al respecto. No ha cambiado nada.</string>
+    <string name="update_close">Cerrar</string>
+    <string name="update_confirming">Android pregunta si quieres actualizar la aplicación. Tus notas están guardadas. Después de la actualización, vuelve a abrir la aplicación.</string>
+    <string name="update_continue">Continuar</string>
+    <string name="update_declined">La actualización no se ha instalado. No ha cambiado nada.</string>
+    <string name="update_download">Descargar</string>
+    <string name="update_downloading">Descargando la versión %1$s, %2$s</string>
+    <string name="update_incompatible">Esta versión no funciona en este teléfono. No ha cambiado nada.</string>
+    <string name="update_installing">Instalando. Tus notas están guardadas. Android cierra ahora la aplicación; vuelve a abrirla después de la actualización.</string>
+    <string name="update_metered">Puede que esta red cobre por los datos. La descarga de la versión %1$s ocupa %2$s.</string>
+    <string name="update_no_space">No hay suficiente espacio libre en el teléfono. No ha cambiado nada.</string>
+    <string name="update_not_allowed">Primero, Android te pide permiso. Actívalo para esta aplicación en los ajustes del teléfono y vuelve. La actualización continuará sola.</string>
+    <string name="update_not_saved">No se ha podido guardar el texto de una nota abierta, así que se ha detenido la actualización. Vuelve primero a esa nota.</string>
+    <string name="update_refused">Android no ha podido instalar la actualización. No ha cambiado nada.</string>
+    <string name="update_unreadable">GitHub ha dado una respuesta inesperada. Consulta la página de la versión.</string>
+    <string name="update_wrong_file">El archivo descargado no es la actualización esperada. Se ha eliminado y no ha cambiado nada.</string>
+    <string name="update_wrong_key">La actualización no está firmada con la clave de esta aplicación, así que no se ha instalado. No ha cambiado nada.</string>
+    <string name="update_title">Actualizar la aplicación</string>
+</resources>

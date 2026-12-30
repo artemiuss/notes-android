@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Chưa được cấp quyền truy cập. Nếu không có quyền này thì không thể đồng bộ.</string>
     <string name="drive_unreachable">Không kết nối được với Google Drive. Hãy kiểm tra kết nối mạng.</string>
     <string name="my_drive">Drive của tôi</string>
-    <string name="folder_explanation">Hãy mở thư mục có ghi chú của bạn. Các tệp .md và .txt trong đó sẽ được đồng bộ, còn thư mục con thì không.</string>
+    <string name="folder_explanation">Hãy mở thư mục có ghi chú của bạn hoặc tạo thư mục mới. Các tệp .md và .txt trong đó sẽ được đồng bộ, còn thư mục con thì không.</string>
     <string name="no_subfolders">Không có thư mục con ở đây</string>
     <string name="use_this_folder">Dùng thư mục này</string>
     <string name="connect_folder">Kết nối thư mục</string>
@@ -276,6 +276,24 @@
     <string name="leave_full_screen">Thoát chế độ toàn màn hình</string>
     <string name="copy_as_utf8">Tạo bản sao để chỉnh sửa</string>
     <string name="widget_description">Tạo một ghi chú mới</string>
+    <string name="widget_note">Ghi chú</string>
+    <string name="widget_note_description">Hiện một ghi chú của bạn. Bạn có thể đánh dấu các hộp trong đó.</string>
+    <string name="widget_choose">Nhấn để chọn ghi chú</string>
+    <string name="widget_choose_title">Chọn ghi chú</string>
+    <string name="widget_no_notes">Chưa có ghi chú nào. Trước tiên, hãy viết một ghi chú trong ứng dụng.</string>
+    <string name="widget_gone">Ghi chú này không còn trên điện thoại nữa. Nhấn để chọn ghi chú khác.</string>
+    <string name="widget_unreadable">Không đọc được ghi chú. Nhấn để mở ứng dụng.</string>
+    <string name="widget_empty">Ghi chú trống</string>
+    <string name="widget_end">Xem phần còn lại trong ứng dụng</string>
+    <string name="widget_locked">Đã khóa</string>
+    <string name="widget_changed">Ghi chú đã thay đổi. Hãy xem lại.</string>
+    <string name="widget_not_saved">Chưa lưu được. Hãy thử lại.</string>
+    <string name="widget_box_open">Chưa xong</string>
+    <string name="widget_box_done">Đã xong</string>
+    <string name="widget_sample_name">Danh sách mua sắm</string>
+    <string name="widget_sample_1">Sữa</string>
+    <string name="widget_sample_2">Bánh mì</string>
+    <string name="widget_sample_3">Táo</string>
 
     <!-- Comparing two versions -->
     <string name="compare">So sánh</string>
@@ -356,6 +374,30 @@
     <string name="message_boxes_moved">Đã chuyển xuống cuối: %1$s</string>
     <string name="message_boxes_unchecked">Đã bỏ đánh dấu: %1$s</string>
     <string name="message_boxes_deleted">Số mục đã xóa: %1$s</string>
+    <string name="message_boxes_kept">Không có gì bị xóa. Bên trong các mục đã xong còn có mục chưa xong.</string>
     <string name="message_nothing_to_change">Không có gì để thay đổi</string>
     <string name="message_too_large">Ghi chú sẽ lớn hơn 2 MB. Không có gì thay đổi.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Thư mục mới</string>
+    <string name="create_folder_name">Ghi chú</string>
+    <string name="create">Tạo</string>
+    <string name="create_folder_exists">Ở đây đã có thư mục “%1$s”.</string>
+    <string name="create_folder_failed">Không kết nối được với Google Drive hoặc yêu cầu bị từ chối. Bạn có thể thử lại: việc này không tạo ra thư mục thứ hai.</string>
+    <string name="create_folder_not_allowed">Google không cho phép bạn tạo thư mục ở đây. Hãy chọn vị trí khác.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Phiên bản mới</string>
+    <string name="updates_own_build">Bản dựng này do người tạo ra nó cập nhật. Các bản phát hành trên GitHub là một ứng dụng khác.</string>
+    <string name="updates_check">Kiểm tra phiên bản mới</string>
+    <string name="updates_check_explanation">Gửi yêu cầu đến GitHub. Không có gì được tải xuống hoặc cài đặt nếu bạn chưa đồng ý.</string>
+    <string name="updates_checking">Đang kiểm tra…</string>
+    <string name="updates_none">Không có phiên bản nào mới hơn</string>
+    <string name="updates_found">Đã có phiên bản %1$s</string>
+    <string name="updates_open">Mở trang phát hành</string>
+    <string name="updates_unreachable">Không kết nối được với GitHub. Hãy kiểm tra kết nối mạng.</string>
+    <string name="updates_limited">Hiện GitHub không nhận thêm yêu cầu từ mạng này. Hãy thử lại sau một giờ.</string>
+    <string name="updates_unreadable">GitHub trả lời không như dự kiến. Hãy nhấn vào “Mã nguồn” để tìm phiên bản mới ở đó.</string>
+    <string name="updates_daily">Kiểm tra mỗi ngày một lần</string>
+    <string name="updates_daily_explanation">Khi bạn mở ứng dụng. GitHub thấy địa chỉ IP của yêu cầu, nhưng không biết gì về ghi chú hay Tài khoản Google của bạn.</string>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">अपडेट करा</string>
+    <string name="update_allow">सेटिंग्ज उघडा</string>
+    <string name="update_blocked">Android हे इंस्टॉल करण्याची परवानगी देत नाही. कदाचित फोनवर यासाठी निर्बंध आहे. काहीही बदललेले नाही.</string>
+    <string name="update_close">बंद करा</string>
+    <string name="update_confirming">अ‍ॅप अपडेट करायचे का हे Android विचारत आहे. तुमच्या नोट्स सेव्ह केलेल्या आहेत. अपडेटनंतर अ‍ॅप पुन्हा उघडा.</string>
+    <string name="update_continue">पुढे जा</string>
+    <string name="update_declined">अपडेट इंस्टॉल केलेले नाही. काहीही बदललेले नाही.</string>
+    <string name="update_download">डाउनलोड करा</string>
+    <string name="update_downloading">आवृत्ती %1$s डाउनलोड होत आहे, %2$s</string>
+    <string name="update_incompatible">ही आवृत्ती या फोनवर काम करत नाही. काहीही बदललेले नाही.</string>
+    <string name="update_installing">इंस्टॉल होत आहे. तुमच्या नोट्स सेव्ह केलेल्या आहेत. Android आता अ‍ॅप बंद करेल; अपडेटनंतर ते पुन्हा उघडा.</string>
+    <string name="update_metered">या नेटवर्कवर डेटासाठी शुल्क लागू शकते. आवृत्ती %1$s च्या डाउनलोडचा आकार %2$s आहे.</string>
+    <string name="update_no_space">फोनवर पुरेशी मोकळी जागा नाही. काहीही बदललेले नाही.</string>
+    <string name="update_not_allowed">Android ला आधी तुमची परवानगी हवी आहे. फोनच्या सेटिंग्जमध्ये या अ‍ॅपसाठी परवानगी सुरू करा आणि परत या. त्यानंतर अपडेट आपोआप पुढे सुरू राहील.</string>
+    <string name="update_not_saved">उघडलेल्या एका नोटचा मजकूर सेव्ह करता आला नाही, त्यामुळे अपडेट थांबवले आहे. आधी त्या नोटवर परत जा.</string>
+    <string name="update_refused">Android ला अपडेट इंस्टॉल करता आले नाही. काहीही बदललेले नाही.</string>
+    <string name="update_unreadable">GitHub कडून अनपेक्षित उत्तर मिळाले. रिलीझचे पेज पहा.</string>
+    <string name="update_wrong_file">डाउनलोड केलेली फाइल अपेक्षित अपडेट नाही. ती हटवली आहे आणि काहीही बदललेले नाही.</string>
+    <string name="update_wrong_key">अपडेट या अ‍ॅपची की वापरून साइन केलेले नाही, त्यामुळे ते इंस्टॉल केले नाही. काहीही बदललेले नाही.</string>
+    <string name="update_title">अ‍ॅप अपडेट करा</string>
+</resources>

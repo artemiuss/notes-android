@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Hindi ibinigay ang access. Kung wala ito, hindi gagana ang pag-sync.</string>
     <string name="drive_unreachable">Hindi maabot ang Google Drive. Tingnan ang koneksyon.</string>
     <string name="my_drive">Aking Drive</string>
-    <string name="folder_explanation">Buksan ang folder kung nasaan ang iyong mga tala. Sini-sync ang mga .md at .txt file nito; hindi sini-sync ang mga subfolder.</string>
+    <string name="folder_explanation">Buksan ang folder kung nasaan ang iyong mga tala, o gumawa ng bago. Sini-sync ang mga .md at .txt file nito; hindi sini-sync ang mga subfolder.</string>
     <string name="no_subfolders">Walang subfolder dito</string>
     <string name="use_this_folder">Gamitin ang folder na ito</string>
     <string name="connect_folder">Ikonekta ang folder</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">Umalis sa full screen</string>
     <string name="copy_as_utf8">Gumawa ng nae-edit na kopya</string>
     <string name="widget_description">Nagsisimula ng bagong tala</string>
+    <string name="widget_note">Tala</string>
+    <string name="widget_note_description">Ipinapakita ang isa sa iyong mga tala. Puwedeng lagyan ng check ang mga checkbox nito.</string>
+    <string name="widget_choose">I-tap para pumili ng tala</string>
+    <string name="widget_choose_title">Pumili ng tala</string>
+    <string name="widget_no_notes">Wala pang tala. Magsulat muna ng tala sa app.</string>
+    <string name="widget_gone">Wala na sa telepono ang talang ito. I-tap para pumili ng iba.</string>
+    <string name="widget_unreadable">Hindi mabasa ang mga tala. I-tap para buksan ang app.</string>
+    <string name="widget_empty">Walang laman ang tala</string>
+    <string name="widget_end">Nasa app ang karugtong ng tala</string>
+    <string name="widget_locked">Naka-lock</string>
+    <string name="widget_changed">Nagbago ang tala. Tingnan ulit.</string>
+    <string name="widget_not_saved">Hindi na-save. Subukan ulit.</string>
+    <string name="widget_box_open">Hindi pa tapos</string>
+    <string name="widget_box_done">Tapos na</string>
+    <string name="widget_sample_name">Listahan ng bibilhin</string>
+    <string name="widget_sample_1">Gatas</string>
+    <string name="widget_sample_2">Tinapay</string>
+    <string name="widget_sample_3">Mansanas</string>
 
     <!-- Comparing two versions -->
     <string name="compare">Ihambing</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">Hindi ito ang account na may-ari ng folder ng iyong mga tala. Piliin ang account na iyon, o mag-sign out muna sa mga setting.</string>
     <string name="sign_in_not_available">Hindi pinapayagan ng Google ang pag-sign in sa teleponong ito o para sa bersyong ito ng app. Kailangan nito ang mga serbisyo ng Google Play. Mananatili sa telepono ang iyong mga tala.</string>
     <string name="message_setting_failed">Hindi ma-store ang setting. Puno na ba ang storage ng telepono?</string>
+    <string name="replace_in_note">Magpalit sa tala</string>
+    <string name="replace_with">Palitan ng</string>
+    <string name="replace">Palitan</string>
+    <string name="replace_all_short">Lahat</string>
+    <string name="replace_all">Palitan lahat</string>
+    <string name="boxes">Mga checkbox</string>
+    <string name="boxes_selected">Mga checkbox sa mga napiling linya</string>
+    <string name="boxes_everywhere">Lahat ng checkbox sa tala</string>
+    <string name="boxes_move_done">Ilipat sa dulo ang mga tapos na</string>
+    <string name="boxes_uncheck">Alisin ang lahat ng check</string>
+    <string name="boxes_delete_done">I-delete ang mga tapos na</string>
+    <string name="message_replaced">Napalitan: %1$s</string>
+    <string name="message_boxes_moved">Inilipat sa dulo: %1$s</string>
+    <string name="message_boxes_unchecked">Inalisan ng check: %1$s</string>
+    <string name="message_boxes_deleted">Mga na-delete na item: %1$s</string>
+    <string name="message_boxes_kept">Walang na-delete. May mga hindi pa tapos na item sa loob ng mga tapos na.</string>
+    <string name="message_nothing_to_change">Walang babaguhin</string>
+    <string name="message_too_large">Lalampas sa 2 MB ang tala. Walang binago.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Bagong folder</string>
+    <string name="create_folder_name">Mga Tala</string>
+    <string name="create">Gumawa</string>
+    <string name="create_folder_exists">Mayroon nang folder na “%1$s” dito.</string>
+    <string name="create_folder_failed">Hindi maabot ang Google Drive o tinanggihan nito ang kahilingan. Puwede mong subukan ulit: hindi ito gagawa ng pangalawang folder.</string>
+    <string name="create_folder_not_allowed">Hindi ka pinapayagan ng Google na gumawa ng folder dito. Pumili ng ibang lugar.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Mga bagong bersyon</string>
+    <string name="updates_own_build">Nagmumula ang mga update ng build na ito sa gumawa nito. Ibang app ang mga release sa GitHub.</string>
+    <string name="updates_check">Tingnan kung may bagong bersyon</string>
+    <string name="updates_check_explanation">Magtatanong sa GitHub. Walang ida-download o ii-install nang wala ang iyong pahintulot.</string>
+    <string name="updates_checking">Tinitingnan…</string>
+    <string name="updates_none">Walang mas bagong bersyon</string>
+    <string name="updates_found">Available ang bersyon %1$s</string>
+    <string name="updates_open">Buksan ang page ng release</string>
+    <string name="updates_unreachable">Hindi maabot ang GitHub. Tingnan ang koneksyon.</string>
+    <string name="updates_limited">Hindi na muna tumatanggap ang GitHub ng mga kahilingan mula sa network na ito. Subukan ulit pagkalipas ng isang oras.</string>
+    <string name="updates_unreadable">Hindi inaasahan ang sagot ng GitHub. I-tap ang “Source code” para maghanap doon ng mga bagong bersyon.</string>
+    <string name="updates_daily">Tumingin isang beses sa isang araw</string>
+    <string name="updates_daily_explanation">Kapag binuksan mo ang app. Nakikita ng GitHub ang IP address ng kahilingan, pero wala itong malalaman tungkol sa iyong mga tala o Google Account.</string>
 </resources>

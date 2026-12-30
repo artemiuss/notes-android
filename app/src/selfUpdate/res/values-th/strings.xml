@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">อัปเดต</string>
+    <string name="update_allow">เปิดการตั้งค่า</string>
+    <string name="update_blocked">Android ไม่อนุญาตการติดตั้งนี้ โทรศัพท์อาจมีข้อจำกัดในเรื่องนี้ แอปยังคงเหมือนเดิม</string>
+    <string name="update_close">ปิด</string>
+    <string name="update_confirming">Android จะถามว่าต้องการอัปเดตแอปหรือไม่ โน้ตของคุณบันทึกไว้แล้ว หลังจากอัปเดต ให้เปิดแอปอีกครั้ง</string>
+    <string name="update_continue">ดำเนินการต่อ</string>
+    <string name="update_declined">ไม่ได้ติดตั้งการอัปเดต แอปยังคงเหมือนเดิม</string>
+    <string name="update_download">ดาวน์โหลด</string>
+    <string name="update_downloading">กำลังดาวน์โหลดเวอร์ชัน %1$s, %2$s</string>
+    <string name="update_incompatible">เวอร์ชันนี้ใช้กับโทรศัพท์เครื่องนี้ไม่ได้ แอปยังคงเหมือนเดิม</string>
+    <string name="update_installing">กำลังติดตั้ง โน้ตของคุณบันทึกไว้แล้ว Android จะปิดแอปตอนนี้ เปิดแอปอีกครั้งหลังจากอัปเดต</string>
+    <string name="update_metered">เครือข่ายนี้อาจคิดค่าบริการอินเทอร์เน็ต ขนาดดาวน์โหลดของเวอร์ชัน %1$s คือ %2$s</string>
+    <string name="update_no_space">โทรศัพท์มีพื้นที่ว่างไม่พอ แอปยังคงเหมือนเดิม</string>
+    <string name="update_not_allowed">Android ต้องขอสิทธิ์จากคุณก่อน เปิดสิทธิ์ให้แอปนี้ในการตั้งค่าของโทรศัพท์แล้วกลับมา จากนั้นการอัปเดตจะดำเนินการต่อเอง</string>
+    <string name="update_not_saved">บันทึกข้อความของโน้ตที่เปิดอยู่ไม่ได้ การอัปเดตจึงหยุดลง กลับไปที่โน้ตนั้นก่อน</string>
+    <string name="update_refused">Android ติดตั้งการอัปเดตไม่ได้ แอปยังคงเหมือนเดิม</string>
+    <string name="update_unreadable">GitHub ตอบกลับไม่ตรงตามที่คาดไว้ โปรดดูหน้าการเผยแพร่</string>
+    <string name="update_wrong_file">ไฟล์ที่ดาวน์โหลดไม่ใช่การอัปเดตที่คาดไว้ ลบไฟล์นั้นแล้ว และแอปยังคงเหมือนเดิม</string>
+    <string name="update_wrong_key">การอัปเดตไม่ได้ลงนามด้วยคีย์ของแอปนี้ จึงไม่ได้ติดตั้ง แอปยังคงเหมือนเดิม</string>
+    <string name="update_title">อัปเดตแอป</string>
+</resources>

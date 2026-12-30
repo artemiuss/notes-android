@@ -187,7 +187,7 @@
     <string name="sign_in_refused">לא ניתנה גישה. בלי גישה אי אפשר לסנכרן.</string>
     <string name="drive_unreachable">לא ניתן היה להתחבר ל-Google Drive. כדאי לבדוק את החיבור לאינטרנט.</string>
     <string name="my_drive">האחסון שלי</string>
-    <string name="folder_explanation">יש לפתוח את התיקייה שבה נמצאים הפתקים. קובצי \u2066.md\u2069 ו-\u2066.txt\u2069 שבה מסתנכרנים, תיקיות משנה לא.</string>
+    <string name="folder_explanation">יש לפתוח את התיקייה שבה נמצאים הפתקים, או ליצור תיקייה חדשה. קובצי \u2066.md\u2069 ו-\u2066.txt\u2069 שבה מסתנכרנים, תיקיות משנה לא.</string>
     <string name="no_subfolders">אין כאן תיקיות משנה</string>
     <string name="use_this_folder">שימוש בתיקייה הזו</string>
     <string name="connect_folder">חיבור התיקייה</string>
@@ -292,6 +292,24 @@
     <string name="leave_full_screen">יציאה ממסך מלא</string>
     <string name="copy_as_utf8">יצירת עותק לעריכה</string>
     <string name="widget_description">יצירת פתק חדש</string>
+    <string name="widget_note">פתק</string>
+    <string name="widget_note_description">הצגה של אחד הפתקים. אפשר לסמן את התיבות שבו.</string>
+    <string name="widget_choose">יש להקיש כדי לבחור פתק</string>
+    <string name="widget_choose_title">בחירת פתק</string>
+    <string name="widget_no_notes">עדיין אין פתקים. קודם יש לכתוב פתק באפליקציה.</string>
+    <string name="widget_gone">הפתק הזה כבר לא נמצא בטלפון. יש להקיש כדי לבחור פתק אחר.</string>
+    <string name="widget_unreadable">לא ניתן לקרוא את הפתקים. יש להקיש כדי לפתוח את האפליקציה.</string>
+    <string name="widget_empty">הפתק ריק</string>
+    <string name="widget_end">המשך הפתק נמצא באפליקציה</string>
+    <string name="widget_locked">נעול</string>
+    <string name="widget_changed">הפתק השתנה. כדאי לבדוק אותו שוב.</string>
+    <string name="widget_not_saved">לא נשמר. יש לנסות שוב.</string>
+    <string name="widget_box_open">לא בוצע</string>
+    <string name="widget_box_done">בוצע</string>
+    <string name="widget_sample_name">רשימת קניות</string>
+    <string name="widget_sample_1">חלב</string>
+    <string name="widget_sample_2">לחם</string>
+    <string name="widget_sample_3">תפוחים</string>
 
     <!-- Comparing two versions -->
     <string name="compare">השוואה</string>
@@ -376,6 +394,30 @@
     <string name="message_boxes_moved">הועברו לסוף: %1$s</string>
     <string name="message_boxes_unchecked">הסימון בוטל: %1$s</string>
     <string name="message_boxes_deleted">פריטים שנמחקו: %1$s</string>
+    <string name="message_boxes_kept">שום דבר לא נמחק. בתוך הפריטים שסומנו יש פריטים שלא סומנו.</string>
     <string name="message_nothing_to_change">אין מה לשנות</string>
     <string name="message_too_large">הפתק היה גדל ליותר מ-2 מגה-בייט. שום דבר לא השתנה.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">תיקייה חדשה</string>
+    <string name="create_folder_name">פתקים</string>
+    <string name="create">יצירה</string>
+    <string name="create_folder_exists">כבר יש כאן תיקייה בשם \"\u2068%1$s\u2069\".</string>
+    <string name="create_folder_failed">לא ניתן היה להתחבר ל-Google Drive, או שהבקשה נדחתה. אפשר לנסות שוב: לא תיווצר בגלל זה תיקייה שנייה.</string>
+    <string name="create_folder_not_allowed">אין הרשאה מ-Google ליצור תיקייה כאן. יש לבחור מקום אחר.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">גרסאות חדשות</string>
+    <string name="updates_own_build">העדכונים של הגרסה הזו מגיעים ממי שבנה אותה. הגרסאות שמתפרסמות ב-GitHub הן אפליקציה אחרת.</string>
+    <string name="updates_check">בדיקה אם יש גרסה חדשה</string>
+    <string name="updates_check_explanation">הבקשה נשלחת ל-GitHub. שום דבר לא יורד או מותקן בלי הסכמתך.</string>
+    <string name="updates_checking">מתבצעת בדיקה…</string>
+    <string name="updates_none">אין גרסה חדשה יותר</string>
+    <string name="updates_found">גרסה \u2068%1$s\u2069 זמינה</string>
+    <string name="updates_open">פתיחת דף הגרסה</string>
+    <string name="updates_unreachable">לא ניתן היה להתחבר ל-GitHub. כדאי לבדוק את החיבור לאינטרנט.</string>
+    <string name="updates_limited">כרגע לא מתקבלות ב-GitHub בקשות נוספות מהרשת הזו. אפשר לנסות שוב בעוד שעה.</string>
+    <string name="updates_unreadable">התקבלה תשובה לא צפויה מ-GitHub. אפשר להקיש על \"קוד מקור\" ולחפש שם גרסאות חדשות.</string>
+    <string name="updates_daily">בדיקה פעם ביום</string>
+    <string name="updates_daily_explanation">בפתיחת האפליקציה. כתובת ה-IP של הבקשה גלויה ל-GitHub, אבל שום מידע על הפתקים או על חשבון Google שלך לא נמסר.</string>
 </resources>

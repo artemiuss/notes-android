@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Aktualisieren</string>
+    <string name="update_allow">Einstellungen öffnen</string>
+    <string name="update_blocked">Android lässt diese Installation nicht zu. Vielleicht gibt es auf dem Smartphone eine Einschränkung dafür. Es hat sich nichts geändert.</string>
+    <string name="update_close">Schließen</string>
+    <string name="update_confirming">Android fragt, ob die App aktualisiert werden soll. Deine Notizen sind gespeichert. Öffne die App nach dem Update wieder.</string>
+    <string name="update_continue">Weiter</string>
+    <string name="update_declined">Das Update wurde nicht installiert. Es hat sich nichts geändert.</string>
+    <string name="update_download">Herunterladen</string>
+    <string name="update_downloading">Version %1$s wird heruntergeladen, %2$s</string>
+    <string name="update_incompatible">Diese Version funktioniert auf diesem Smartphone nicht. Es hat sich nichts geändert.</string>
+    <string name="update_installing">Wird installiert. Deine Notizen sind gespeichert. Android schließt die App jetzt. Öffne sie nach dem Update wieder.</string>
+    <string name="update_metered">In diesem Netzwerk können Datenkosten anfallen. Der Download von Version %1$s ist %2$s groß.</string>
+    <string name="update_no_space">Auf dem Smartphone ist nicht genug Speicherplatz frei. Es hat sich nichts geändert.</string>
+    <string name="update_not_allowed">Android verlangt zuerst deine Erlaubnis. Aktiviere sie für diese App in den Einstellungen des Smartphones und kehre hierher zurück. Das Update geht dann von selbst weiter.</string>
+    <string name="update_not_saved">Der Text einer geöffneten Notiz konnte nicht gespeichert werden, deshalb wurde das Update angehalten. Kehre zuerst zu dieser Notiz zurück.</string>
+    <string name="update_refused">Android konnte das Update nicht installieren. Es hat sich nichts geändert.</string>
+    <string name="update_unreadable">GitHub hat unerwartet geantwortet. Sieh auf der Release-Seite nach.</string>
+    <string name="update_wrong_file">Die heruntergeladene Datei ist nicht das erwartete Update. Sie wurde gelöscht, und es hat sich nichts geändert.</string>
+    <string name="update_wrong_key">Das Update ist nicht mit dem Schlüssel dieser App signiert und wurde deshalb nicht installiert. Es hat sich nichts geändert.</string>
+    <string name="update_title">App aktualisieren</string>
+</resources>

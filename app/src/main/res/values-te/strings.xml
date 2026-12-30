@@ -187,7 +187,7 @@
     <string name="sign_in_refused">యాక్సెస్ ఇవ్వబడలేదు. అది లేకుండా సింక్ పని చేయదు.</string>
     <string name="drive_unreachable">Google Driveను చేరుకోవడం సాధ్యపడలేదు. కనెక్షన్‌ను చెక్ చేయండి.</string>
     <string name="my_drive">నా డ్రైవ్</string>
-    <string name="folder_explanation">మీ నోట్స్ ఉన్న ఫోల్డర్‌ను తెరవండి. అందులోని .md, .txt ఫైల్స్ సింక్ చేయబడతాయి; సబ్‌ఫోల్డర్‌లు సింక్ చేయబడవు.</string>
+    <string name="folder_explanation">మీ నోట్స్ ఉన్న ఫోల్డర్‌ను తెరవండి లేదా కొత్త ఫోల్డర్‌ను క్రియేట్ చేయండి. అందులోని .md, .txt ఫైల్స్ సింక్ చేయబడతాయి; సబ్‌ఫోల్డర్‌లు సింక్ చేయబడవు.</string>
     <string name="no_subfolders">ఇక్కడ సబ్‌ఫోల్డర్‌లు లేవు</string>
     <string name="use_this_folder">ఈ ఫోల్డర్‌ను ఉపయోగించండి</string>
     <string name="connect_folder">ఫోల్డర్‌ను కనెక్ట్ చేయండి</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">ఫుల్ స్క్రీన్ నుండి బయటకు రండి</string>
     <string name="copy_as_utf8">ఎడిట్ చేయగల కాపీని క్రియేట్ చేయండి</string>
     <string name="widget_description">కొత్త నోట్‌ను ప్రారంభిస్తుంది</string>
+    <string name="widget_note">నోట్</string>
+    <string name="widget_note_description">మీ నోట్స్‌లో ఒకదాన్ని చూపిస్తుంది. అందులోని చెక్‌బాక్స్‌లకు టిక్ పెట్టవచ్చు.</string>
+    <string name="widget_choose">నోట్‌ను ఎంచుకోవడానికి ట్యాప్ చేయండి</string>
+    <string name="widget_choose_title">నోట్‌ను ఎంచుకోండి</string>
+    <string name="widget_no_notes">ఇంకా నోట్స్ లేవు. ముందుగా యాప్‌లో ఒక నోట్ రాయండి.</string>
+    <string name="widget_gone">ఈ నోట్ ఇప్పుడు ఫోన్‌లో లేదు. మరొక నోట్‌ను ఎంచుకోవడానికి ట్యాప్ చేయండి.</string>
+    <string name="widget_unreadable">నోట్స్‌ను చదవడం సాధ్యపడడం లేదు. యాప్‌ను తెరవడానికి ట్యాప్ చేయండి.</string>
+    <string name="widget_empty">నోట్ ఖాళీగా ఉంది</string>
+    <string name="widget_end">నోట్‌లోని మిగతా భాగం యాప్‌లో ఉంది</string>
+    <string name="widget_locked">లాక్ చేయబడింది</string>
+    <string name="widget_changed">నోట్ మారింది. మళ్లీ చూడండి.</string>
+    <string name="widget_not_saved">సేవ్ కాలేదు. మళ్లీ ట్రై చేయండి.</string>
+    <string name="widget_box_open">పూర్తి కాలేదు</string>
+    <string name="widget_box_done">పూర్తయింది</string>
+    <string name="widget_sample_name">షాపింగ్ లిస్ట్</string>
+    <string name="widget_sample_1">పాలు</string>
+    <string name="widget_sample_2">బ్రెడ్</string>
+    <string name="widget_sample_3">యాపిల్స్</string>
 
     <!-- Comparing two versions -->
     <string name="compare">పోల్చండి</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">మీ నోట్స్ ఫోల్డర్ ఈ ఖాతాకు చెందినది కాదు. ఫోల్డర్ ఏ ఖాతాకు చెందినదో ఆ ఖాతాను ఎంచుకోండి లేదా ముందుగా సెట్టింగ్‌లలో సైన్ అవుట్ చేయండి.</string>
     <string name="sign_in_not_available">ఈ ఫోన్‌లో లేదా ఈ యాప్ వెర్షన్‌లో సైన్ ఇన్ చేయడానికి Google అనుమతించడం లేదు. దీనికి Google Play సేవలు అవసరం. మీ నోట్స్ ఫోన్‌లోనే ఉంటాయి.</string>
     <string name="message_setting_failed">సెట్టింగ్‌ను స్టోర్ చేయడం సాధ్యపడలేదు. ఫోన్ స్టోరేజ్ నిండిపోయిందా?</string>
+    <string name="replace_in_note">నోట్‌లో భర్తీ చేయండి</string>
+    <string name="replace_with">దీనితో భర్తీ చేయండి</string>
+    <string name="replace">భర్తీ చేయండి</string>
+    <string name="replace_all_short">అన్నీ</string>
+    <string name="replace_all">అన్నింటినీ భర్తీ చేయండి</string>
+    <string name="boxes">చెక్‌బాక్స్‌లు</string>
+    <string name="boxes_selected">ఎంచుకున్న లైన్‌లలోని చెక్‌బాక్స్‌లు</string>
+    <string name="boxes_everywhere">నోట్‌లోని అన్ని చెక్‌బాక్స్‌లు</string>
+    <string name="boxes_move_done">పూర్తయిన ఐటెమ్‌లను చివరకు తరలించండి</string>
+    <string name="boxes_uncheck">అన్ని టిక్‌లను తీసివేయండి</string>
+    <string name="boxes_delete_done">పూర్తయిన ఐటెమ్‌లను తొలగించండి</string>
+    <string name="message_replaced">భర్తీ చేసినవి: %1$s</string>
+    <string name="message_boxes_moved">చివరకు తరలించినవి: %1$s</string>
+    <string name="message_boxes_unchecked">తీసివేసిన టిక్‌లు: %1$s</string>
+    <string name="message_boxes_deleted">తొలగించిన ఐటెమ్‌లు: %1$s</string>
+    <string name="message_boxes_kept">ఏదీ తొలగించబడలేదు. పూర్తయిన ఐటెమ్‌ల లోపల పూర్తి కానివి ఉన్నాయి.</string>
+    <string name="message_nothing_to_change">మార్చడానికి ఏమీ లేదు</string>
+    <string name="message_too_large">నోట్ 2 MB కంటే పెద్దది అయ్యేది. ఏదీ మార్చబడలేదు.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">కొత్త ఫోల్డర్</string>
+    <string name="create_folder_name">నోట్స్</string>
+    <string name="create">క్రియేట్ చేయండి</string>
+    <string name="create_folder_exists">ఇక్కడ “%1$s” అనే ఫోల్డర్ ఇప్పటికే ఉంది.</string>
+    <string name="create_folder_failed">Google Driveను చేరుకోవడం సాధ్యపడలేదు లేదా అది రిక్వెస్ట్‌ను తిరస్కరించింది. మీరు మళ్లీ ట్రై చేయవచ్చు: దీని వల్ల రెండో ఫోల్డర్ క్రియేట్ అవ్వదు.</string>
+    <string name="create_folder_not_allowed">ఇక్కడ ఫోల్డర్‌ను క్రియేట్ చేయడానికి Google మిమ్మల్ని అనుమతించడం లేదు. వేరే చోటును ఎంచుకోండి.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">కొత్త వెర్షన్‌లు</string>
+    <string name="updates_own_build">ఈ బిల్డ్‌కు అప్‌డేట్‌లు దీన్ని తయారు చేసిన వ్యక్తి నుండి వస్తాయి. GitHubలోని రిలీజ్‌లు వేరే యాప్.</string>
+    <string name="updates_check">కొత్త వెర్షన్ ఉందేమో చెక్ చేయండి</string>
+    <string name="updates_check_explanation">GitHubను అడుగుతుంది. మీ సమ్మతి లేకుండా ఏదీ డౌన్‌లోడ్ లేదా ఇన్‌స్టాల్ చేయబడదు.</string>
+    <string name="updates_checking">చెక్ చేస్తోంది…</string>
+    <string name="updates_none">ఇంతకంటే కొత్త వెర్షన్ లేదు</string>
+    <string name="updates_found">వెర్షన్ %1$s అందుబాటులో ఉంది</string>
+    <string name="updates_open">రిలీజ్ పేజీని తెరవండి</string>
+    <string name="updates_unreachable">GitHubను చేరుకోవడం సాధ్యపడలేదు. కనెక్షన్‌ను చెక్ చేయండి.</string>
+    <string name="updates_limited">ఈ నెట్‌వర్క్ నుండి మరిన్ని రిక్వెస్ట్‌లను GitHub ప్రస్తుతం అంగీకరించడం లేదు. ఒక గంట తర్వాత మళ్లీ ట్రై చేయండి.</string>
+    <string name="updates_unreadable">GitHub నుండి ఊహించని సమాధానం వచ్చింది. అక్కడ కొత్త వెర్షన్‌ల కోసం చూడటానికి “సోర్స్ కోడ్”ను ట్యాప్ చేయండి.</string>
+    <string name="updates_daily">రోజుకు ఒకసారి చెక్ చేయండి</string>
+    <string name="updates_daily_explanation">మీరు యాప్‌ను తెరిచినప్పుడు. GitHubకు రిక్వెస్ట్ IP అడ్రస్ కనిపిస్తుంది, కానీ మీ నోట్స్ గురించి లేదా మీ Google ఖాతా గురించి ఏదీ కనిపించదు.</string>
 </resources>

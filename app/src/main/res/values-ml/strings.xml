@@ -187,7 +187,7 @@
     <string name="sign_in_refused">ആക്സസ് നൽകിയില്ല. അതില്ലാതെ സമന്വയം പ്രവർത്തിക്കില്ല.</string>
     <string name="drive_unreachable">Google Drive-ലേക്ക് എത്താനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.</string>
     <string name="my_drive">എന്റെ ഡ്രൈവ്</string>
-    <string name="folder_explanation">നിങ്ങളുടെ കുറിപ്പുകളുള്ള ഫോൾഡർ തുറക്കുക. അതിലെ .md, .txt ഫയലുകൾ സമന്വയിപ്പിക്കും; ഉപഫോൾഡറുകൾ സമന്വയിപ്പിക്കില്ല.</string>
+    <string name="folder_explanation">നിങ്ങളുടെ കുറിപ്പുകളുള്ള ഫോൾഡർ തുറക്കുക, അല്ലെങ്കിൽ പുതിയ ഫോൾഡർ ഉണ്ടാക്കുക. അതിലെ .md, .txt ഫയലുകൾ സമന്വയിപ്പിക്കും; ഉപഫോൾഡറുകൾ സമന്വയിപ്പിക്കില്ല.</string>
     <string name="no_subfolders">ഇവിടെ ഉപഫോൾഡറുകളൊന്നുമില്ല</string>
     <string name="use_this_folder">ഈ ഫോൾഡർ ഉപയോഗിക്കുക</string>
     <string name="connect_folder">ഫോൾഡർ കണക്റ്റ് ചെയ്യുക</string>
@@ -284,6 +284,24 @@
     <string name="leave_full_screen">പൂർണ്ണ സ്ക്രീനിൽ നിന്ന് പുറത്തുകടക്കുക</string>
     <string name="copy_as_utf8">എഡിറ്റ് ചെയ്യാവുന്ന പകർപ്പ് ഉണ്ടാക്കുക</string>
     <string name="widget_description">ഒരു പുതിയ കുറിപ്പ് തുടങ്ങുന്നു</string>
+    <string name="widget_note">കുറിപ്പ്</string>
+    <string name="widget_note_description">നിങ്ങളുടെ കുറിപ്പുകളിലൊന്ന് കാണിക്കുന്നു. അതിലെ ചെക്ക് ബോക്സുകളിൽ ടിക്ക് ഇടാം.</string>
+    <string name="widget_choose">കുറിപ്പ് തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="widget_choose_title">കുറിപ്പ് തിരഞ്ഞെടുക്കുക</string>
+    <string name="widget_no_notes">ഇതുവരെ കുറിപ്പുകളൊന്നുമില്ല. ആദ്യം ആപ്പിൽ ഒരു കുറിപ്പ് എഴുതുക.</string>
+    <string name="widget_gone">ഈ കുറിപ്പ് ഇപ്പോൾ ഫോണിലില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="widget_unreadable">കുറിപ്പുകൾ വായിക്കാനാകുന്നില്ല. ആപ്പ് തുറക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="widget_empty">കുറിപ്പ് ശൂന്യമാണ്</string>
+    <string name="widget_end">കുറിപ്പിന്റെ ബാക്കി ഭാഗം ആപ്പിലുണ്ട്</string>
+    <string name="widget_locked">ലോക്ക് ചെയ്തിരിക്കുന്നു</string>
+    <string name="widget_changed">കുറിപ്പ് മാറിയിട്ടുണ്ട്. വീണ്ടും നോക്കുക.</string>
+    <string name="widget_not_saved">സംരക്ഷിച്ചിട്ടില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="widget_box_open">പൂർത്തിയായിട്ടില്ല</string>
+    <string name="widget_box_done">പൂർത്തിയായി</string>
+    <string name="widget_sample_name">ഷോപ്പിംഗ് ലിസ്റ്റ്</string>
+    <string name="widget_sample_1">പാൽ</string>
+    <string name="widget_sample_2">ബ്രെഡ്</string>
+    <string name="widget_sample_3">ആപ്പിൾ</string>
 
     <!-- Comparing two versions -->
     <string name="compare">താരതമ്യം ചെയ്യുക</string>
@@ -350,4 +368,45 @@
     <string name="sign_in_other_account">നിങ്ങളുടെ കുറിപ്പുകളുടെ ഫോൾഡർ ഈ അക്കൗണ്ടിലേതല്ല. ആ ഫോൾഡറുള്ള അക്കൗണ്ട് തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ആദ്യം ക്രമീകരണത്തിൽ സൈൻ ഔട്ട് ചെയ്യുക.</string>
     <string name="sign_in_not_available">ഈ ഫോണിലോ ആപ്പിന്റെ ഈ പതിപ്പിലോ സൈൻ ഇൻ ചെയ്യാൻ Google അനുവദിക്കുന്നില്ല. അതിന് Google Play സേവനങ്ങൾ ആവശ്യമാണ്. നിങ്ങളുടെ കുറിപ്പുകൾ ഫോണിൽ തന്നെ തുടരും.</string>
     <string name="message_setting_failed">ക്രമീകരണം സംരക്ഷിക്കാനായില്ല. ഫോണിന്റെ സ്റ്റോറേജ് നിറഞ്ഞോ?</string>
+    <string name="replace_in_note">കുറിപ്പിൽ പകരം വയ്ക്കുക</string>
+    <string name="replace_with">പുതിയ ടെക്സ്റ്റ്</string>
+    <string name="replace">പകരം വയ്ക്കുക</string>
+    <string name="replace_all_short">എല്ലാം</string>
+    <string name="replace_all">എല്ലാം പകരം വയ്ക്കുക</string>
+    <string name="boxes">ചെക്ക് ബോക്സുകൾ</string>
+    <string name="boxes_selected">തിരഞ്ഞെടുത്ത വരികളിലെ ചെക്ക് ബോക്സുകൾ</string>
+    <string name="boxes_everywhere">കുറിപ്പിലെ എല്ലാ ചെക്ക് ബോക്സുകളും</string>
+    <string name="boxes_move_done">പൂർത്തിയായവ അവസാനത്തേക്ക് നീക്കുക</string>
+    <string name="boxes_uncheck">എല്ലാ ടിക്കുകളും നീക്കം ചെയ്യുക</string>
+    <string name="boxes_delete_done">പൂർത്തിയായവ ഇല്ലാതാക്കുക</string>
+    <string name="message_replaced">പകരം വച്ചവ: %1$s</string>
+    <string name="message_boxes_moved">അവസാനത്തേക്ക് നീക്കിയവ: %1$s</string>
+    <string name="message_boxes_unchecked">നീക്കം ചെയ്ത ടിക്കുകൾ: %1$s</string>
+    <string name="message_boxes_deleted">ഇല്ലാതാക്കിയ ഇനങ്ങൾ: %1$s</string>
+    <string name="message_boxes_kept">ഒന്നും ഇല്ലാതാക്കിയിട്ടില്ല. പൂർത്തിയായ ഇനങ്ങൾക്കുള്ളിൽ പൂർത്തിയാകാത്തവയുണ്ട്.</string>
+    <string name="message_nothing_to_change">മാറ്റാൻ ഒന്നുമില്ല</string>
+    <string name="message_too_large">കുറിപ്പ് 2 MB-യേക്കാൾ വലുതാകുമായിരുന്നു. ഒന്നും മാറ്റിയിട്ടില്ല.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">പുതിയ ഫോൾഡർ</string>
+    <string name="create_folder_name">കുറിപ്പുകൾ</string>
+    <string name="create">ഉണ്ടാക്കുക</string>
+    <string name="create_folder_exists">“%1$s” എന്ന ഫോൾഡർ ഇവിടെ ഇതിനകം ഉണ്ട്.</string>
+    <string name="create_folder_failed">Google Drive-ലേക്ക് എത്താനായില്ല, അല്ലെങ്കിൽ അത് അഭ്യർത്ഥന നിരസിച്ചു. നിങ്ങൾക്ക് വീണ്ടും ശ്രമിക്കാം: ഇതുകൊണ്ട് രണ്ടാമതൊരു ഫോൾഡർ ഉണ്ടാകില്ല.</string>
+    <string name="create_folder_not_allowed">ഇവിടെ ഫോൾഡർ ഉണ്ടാക്കാൻ Google നിങ്ങളെ അനുവദിക്കുന്നില്ല. മറ്റൊരു സ്ഥലം തിരഞ്ഞെടുക്കുക.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">പുതിയ പതിപ്പുകൾ</string>
+    <string name="updates_own_build">ഈ ബിൽഡിന്റെ അപ്‌ഡേറ്റുകൾ ഇത് നിർമ്മിച്ച വ്യക്തിയിൽ നിന്നാണ് ലഭിക്കുന്നത്. GitHub-ലെ റിലീസുകൾ മറ്റൊരു ആപ്പാണ്.</string>
+    <string name="updates_check">പുതിയ പതിപ്പുണ്ടോ എന്ന് പരിശോധിക്കുക</string>
+    <string name="updates_check_explanation">GitHub-നോട് ചോദിക്കുന്നു. നിങ്ങളുടെ സമ്മതമില്ലാതെ ഒന്നും ഡൗൺലോഡ് ചെയ്യുകയോ ഇൻസ്റ്റാൾ ചെയ്യുകയോ ഇല്ല.</string>
+    <string name="updates_checking">പരിശോധിക്കുന്നു…</string>
+    <string name="updates_none">ഇതിലും പുതിയ പതിപ്പില്ല</string>
+    <string name="updates_found">പതിപ്പ് %1$s ലഭ്യമാണ്</string>
+    <string name="updates_open">റിലീസ് പേജ് തുറക്കുക</string>
+    <string name="updates_unreachable">GitHub-ലേക്ക് എത്താനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.</string>
+    <string name="updates_limited">ഈ നെറ്റ്‌വർക്കിൽ നിന്ന് കൂടുതൽ അഭ്യർത്ഥനകൾ GitHub ഇപ്പോൾ സ്വീകരിക്കുന്നില്ല. ഒരു മണിക്കൂർ കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="updates_unreadable">GitHub-ൽ നിന്ന് അപ്രതീക്ഷിതമായ മറുപടിയാണ് ലഭിച്ചത്. അവിടെ പുതിയ പതിപ്പുകൾ നോക്കാൻ “സോഴ്സ് കോഡ്” ടാപ്പ് ചെയ്യുക.</string>
+    <string name="updates_daily">ദിവസത്തിൽ ഒരിക്കൽ പരിശോധിക്കുക</string>
+    <string name="updates_daily_explanation">നിങ്ങൾ ആപ്പ് തുറക്കുമ്പോൾ. GitHub അഭ്യർത്ഥനയുടെ IP വിലാസം കാണുന്നു, എന്നാൽ നിങ്ങളുടെ കുറിപ്പുകളെയോ Google അക്കൗണ്ടിനെയോ കുറിച്ച് ഒന്നും കാണുന്നില്ല.</string>
 </resources>

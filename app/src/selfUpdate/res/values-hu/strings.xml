@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update">Frissítés</string>
+    <string name="update_allow">Beállítások megnyitása</string>
+    <string name="update_blocked">Az Android nem engedélyezi ezt a telepítést. Lehet, hogy a telefonon korlátozás van érvényben. Semmi sem változott.</string>
+    <string name="update_close">Bezárás</string>
+    <string name="update_confirming">Az Android rákérdez, hogy frissüljön-e az alkalmazás. A jegyzetei mentve vannak. A frissítés után nyissa meg újra az alkalmazást.</string>
+    <string name="update_continue">Folytatás</string>
+    <string name="update_declined">A frissítés nem lett telepítve. Semmi sem változott.</string>
+    <string name="update_download">Letöltés</string>
+    <string name="update_downloading">%1$s verzió letöltése, %2$s</string>
+    <string name="update_incompatible">Ez a verzió nem működik ezen a telefonon. Semmi sem változott.</string>
+    <string name="update_installing">Telepítés. A jegyzetei mentve vannak. Az Android most bezárja az alkalmazást; a frissítés után nyissa meg újra.</string>
+    <string name="update_metered">Ezen a hálózaton az adatforgalom díjköteles lehet. A letöltés mérete (%1$s verzió): %2$s.</string>
+    <string name="update_no_space">Nincs elég szabad hely a telefonon. Semmi sem változott.</string>
+    <string name="update_not_allowed">Az Android előbb az Ön engedélyét kéri. Kapcsolja be ennél az alkalmazásnál a telefon beállításaiban, majd térjen vissza. A frissítés ezután magától folytatódik.</string>
+    <string name="update_not_saved">Egy nyitott jegyzet szövegét nem sikerült menteni, ezért a frissítés leállt. Előbb térjen vissza ahhoz a jegyzethez.</string>
+    <string name="update_refused">Az Android nem tudta telepíteni a frissítést. Semmi sem változott.</string>
+    <string name="update_unreadable">A GitHub váratlan választ adott. Nézze meg a kiadás oldalát.</string>
+    <string name="update_wrong_file">A letöltött fájl nem a várt frissítés. A fájl törölve lett, és semmi sem változott.</string>
+    <string name="update_wrong_key">A frissítés nem ennek az alkalmazásnak a kulcsával van aláírva, ezért nem lett telepítve. Semmi sem változott.</string>
+    <string name="update_title">Az alkalmazás frissítése</string>
+</resources>
