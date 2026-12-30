@@ -46,7 +46,7 @@
     <string name="state_only_on_phone">କେବଳ ଏହି ଫୋନରେ</string>
     <string name="state_recovered">ଉଦ୍ଧାର ହୋଇଥିବା ଟେକ୍ସଟ</string>
     <string name="state_removal_approved">ପରବର୍ତ୍ତୀ ସିଙ୍କରେ କାଢ଼ି ଦିଆଯିବ</string>
-    <string name="state_removal_asked">Driveରୁ କାଢ଼ି ଦିଆଯାଇଛି?</string>
+    <string name="state_removal_asked">Driveରୁ କାଢ଼ି ଦିଆଯାଇଛି କି?</string>
     <string name="state_synced">ସିଙ୍କ ହୋଇଛି</string>
     <string name="state_waiting">ଅପଲୋଡ ହେବା ବାକି ଅଛି</string>
 
@@ -117,7 +117,7 @@
     <string name="result_folder_unavailable">ଫୋଲ୍ଡର Driveରେ ଉପଲବ୍ଧ ନାହିଁ କିମ୍ବା ସେଠାକାର ଟ୍ରାସରେ ଅଛି। ଏହି କାରଣରୁ କୌଣସି ନୋଟ ବଦଳାଯାଇନାହିଁ।</string>
     <string name="result_sign_in_needed">Google ଆପଣଙ୍କୁ ପୁଣି ସାଇନ ଇନ କରିବାକୁ କହୁଛି। ସେପର୍ଯ୍ୟନ୍ତ ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ଫୋନରେ ରହିବ।</string>
     <string name="result_drive_error">Google Drive ସହ ଯୋଗାଯୋଗ ହୋଇପାରିଲା ନାହିଁ କିମ୍ବା ଏହା ଅନୁରୋଧକୁ ଅଗ୍ରାହ୍ୟ କଲା। ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ଫୋନରେ ରହିବ ଏବଂ ପରେ ପଠାଯିବ।</string>
-    <string name="database_unreadable">ଏହି ଫୋନରେ ଥିବା ନୋଟଗୁଡ଼ିକ ପଢ଼ାଯାଇପାରୁନାହିଁ। ଆପ କିଛି ବଦଳାଇ ନାହିଁ କିମ୍ବା ଡିଲିଟ କରିନାହିଁ। ଆପ ବନ୍ଦ କରି ପୁଣି ଖୋଲନ୍ତୁ। ଆପଣ ଯଦି ପୁରୁଣା ଭର୍ସନ ଇନଷ୍ଟଲ କରିଛନ୍ତି, ତେବେ ନୂଆ ଭର୍ସନ ପୁଣି ଇନଷ୍ଟଲ କରନ୍ତୁ।</string>
+    <string name="database_unreadable">ଏହି ଫୋନରେ ଥିବା ନୋଟଗୁଡ଼ିକ ପଢ଼ାଯାଇପାରୁନାହିଁ। ଆପ କିଛି ବଦଳାଇନାହିଁ କିମ୍ବା ଡିଲିଟ କରିନାହିଁ। ଆପ ବନ୍ଦ କରି ପୁଣି ଖୋଲନ୍ତୁ। ଆପଣ ଯଦି ପୁରୁଣା ଭର୍ସନ ଇନଷ୍ଟଲ କରିଛନ୍ତି, ତେବେ ନୂଆ ଭର୍ସନ ପୁଣି ଇନଷ୍ଟଲ କରନ୍ତୁ।</string>
     <string name="result_storage_error">ଫୋନ ନୋଟଗୁଡ଼ିକୁ ସେଭ କରିପାରିଲା ନାହିଁ। ଖାଲି ସ୍ଥାନ ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
     <string name="not_in_drive_explanation">ଫାଇଲକୁ ସବୁଦିନ ପାଇଁ ଡିଲିଟ କରାଯାଇଛି କିମ୍ବା ଆପ ପାଖରେ ଏହାର ଆକ୍ସେସ ଆଉ ନାହିଁ। ନୋଟ ଏବେ ବି ଏହି ଫୋନରେ ଅଛି।</string>
     <string name="delete_from_phone">ଫୋନରୁ ଡିଲିଟ କରନ୍ତୁ</string>
