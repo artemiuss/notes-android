@@ -33,8 +33,8 @@
     <string name="message_deleted">הועבר לאשפה</string>
     <string name="message_connect_first">כדי לסנכרן את הפתקים, צריך להתחבר ל-Google Drive</string>
     <string name="message_failed">הפעולה לא הצליחה. שום דבר לא השתנה.</string>
-    <string name="message_folder">בוצע חיבור לתיקייה ״\u2068%1$s\u2069״</string>
-    <string name="message_restored">שוחזר בשם ״\u2068%1$s\u2069״</string>
+    <string name="message_folder">בוצע חיבור לתיקייה \"\u2068%1$s\u2069\"</string>
+    <string name="message_restored">שוחזר בשם \"\u2068%1$s\u2069\"</string>
     <string name="message_signed_out">יצאת מהחשבון</string>
     <string name="message_settings_lost">ההגדרות נפגמו והוחזרו לברירת המחדל. ההצמדות בוטלו, אבל הפתקים עצמם לא הושפעו.</string>
 
@@ -64,8 +64,8 @@
     <string name="search">חיפוש</string>
     <string name="search_hint">חיפוש בשמות ובטקסטים</string>
     <string name="close_search">סגירת החיפוש</string>
-    <string name="nothing_found">לא נמצאו תוצאות עבור ״\u2068%1$s\u2069״</string>
-    <string name="banner_unsaved">לא ניתן היה לשמור את הטקסט של ״\u2068%1$s\u2069״. אין לסגור את האפליקציה, היא ממשיכה לנסות.</string>
+    <string name="nothing_found">לא נמצאו תוצאות עבור \"\u2068%1$s\u2069\"</string>
+    <string name="banner_unsaved">לא ניתן היה לשמור את הטקסט של \"\u2068%1$s\u2069\". אין לסגור את האפליקציה, היא ממשיכה לנסות.</string>
     <string name="banner_sign_in">הסנכרון נעצר: Google מבקשת להיכנס שוב לחשבון. הפתקים שמורים בבטחה בטלפון הזה.</string>
     <string name="banner_not_connected">הפתקים נמצאים רק בטלפון הזה. כדי לסנכרן אותם, צריך להתחבר ל-Google Drive.</string>
     <string name="banner_no_folder">יש לבחור את התיקייה ב-Google Drive שבה נמצאים הפתקים.</string>
@@ -76,7 +76,7 @@
     <string name="editor_waiting">נשמר בטלפון, בהמתנה להעלאה</string>
     <string name="save_failed">לא ניתן היה לשמור את הטקסט בטלפון. ייתכן שאין מקום פנוי. הטקסט עדיין כאן, והאפליקציה ממשיכה לנסות. אין לסגור את האפליקציה.</string>
     <string name="notice_conflict_copy">הפתק הזה השתנה ב-Drive בזמן ההקלדה. הטקסט שהקלדת נמצא עכשיו בעותק הנפרד הזה, ובפתק המקורי נמצאת הגרסה מ-Drive.</string>
-    <string name="notice_new_note">הפתק המקורי הוסר בזמן ההקלדה. הטקסט שהקלדת נשמר כפתק חדש בשם ״\u2068%1$s\u2069״.</string>
+    <string name="notice_new_note">הפתק המקורי הוסר בזמן ההקלדה. הטקסט שהקלדת נשמר כפתק חדש בשם \"\u2068%1$s\u2069\".</string>
     <string name="notice_removed">הפתק הזה הוסר ונמצא באשפה. אם הטקסט ישתנה, הוא יהפוך לפתק חדש.</string>
     <string name="mark_conflict_phone">הפתק השתנה גם בטלפון הזה וגם ב-Drive. בעותק הזה נמצאת הגרסה מהטלפון הזה, ובפתק המקורי נמצאת הגרסה מ-Drive. שתי הגרסאות נשמרו.</string>
     <string name="mark_conflict_drive">הפתק השתנה גם בטלפון הזה וגם ב-Drive. זוהי הגרסה מ-Drive, והגרסה מהטלפון הזה נמצאת בעותק נפרד. שתי הגרסאות נשמרו.</string>
@@ -96,7 +96,7 @@
     <string name="current_line">הדגשת השורה הנוכחית</string>
     <string name="highlight">הדגשת Markdown</string>
     <string name="auto_indent">הזחת שורות חדשות כמו השורה הקודמת</string>
-    <string name="auto_capitals">אות גדולה בתחילת משפט (בשפות לטיניות)</string>
+    <string name="auto_capitals">אות גדולה בתחילת משפט (באותיות לטיניות)</string>
     <string name="suggestions">הצעת מילים ותיקון שלהן</string>
     <string name="line_spacing">מרווח בין השורות</string>
     <string name="line_spacing_tight">צפוף</string>
@@ -143,7 +143,7 @@
     <!-- Trash and versions -->
     <string name="trash_hint">פתקים נשארים באשפה הזו למשך 30 יום.</string>
     <string name="trash_empty">האשפה ריקה. פתקים שנמחקו נשארים כאן למשך 30 יום.</string>
-    <string name="versions_hint">טקסטים שהוחלפו בסנכרון ושינויים שלא שמרת נשארים כאן למשך 30 יום. הקשה על ״שחזור״ יוצרת פתק חדש.</string>
+    <string name="versions_hint">טקסטים שהוחלפו בסנכרון ושינויים שלא שמרת נשארים כאן למשך 30 יום. הקשה על \"שחזור\" יוצרת פתק חדש.</string>
     <string name="versions_empty">אין גרסאות קודמות. טקסטים שמוחלפים בסנכרון ושינויים שלא נשמרים נשארים כאן למשך 30 יום.</string>
     <string name="reason_deleted_on_phone">נמחק בטלפון הזה</string>
     <string name="reason_removed_in_drive">נמחק או הועבר ב-Drive</string>
@@ -298,16 +298,16 @@
     <string name="compare_with_other">השוואה לגרסה האחרת</string>
     <string name="compare_from_drive">מ-Drive</string>
     <string name="compare_from_phone">מהטלפון הזה</string>
-    <string name="compare_from_device">מהמכשיר ״\u2068%1$s\u2069״</string>
+    <string name="compare_from_device">מהמכשיר \"\u2068%1$s\u2069\"</string>
     <string name="compare_original">הפתק המקורי</string>
     <string name="compare_copy">עותק מהתנגשות</string>
     <string name="compare_previous">גרסה קודמת</string>
     <string name="compare_current">הטקסט הנוכחי</string>
-    <string name="compare_choose">לפתק ״\u2068%1$s\u2069״ יש כמה גרסאות אחרות. לאיזו מהן להשוות אותו?</string>
+    <string name="compare_choose">לפתק \"\u2068%1$s\u2069\" יש כמה גרסאות אחרות. לאיזו מהן להשוות אותו?</string>
     <string name="compare_nothing">אין יותר גרסה אחרת של הפתק הזה. ייתכן ששמה שונה, או שהיא הועברה או נמחקה.</string>
-    <string name="compare_gone">הפתק ״\u2068%1$s\u2069״ כבר לא קיים. כדאי לחפש אותו באשפה.</string>
-    <string name="compare_damaged">הטקסט של ״\u2068%1$s\u2069״ פגום בטלפון הזה, ולכן לא ניתן להשוות אותו.</string>
-    <string name="compare_open">פתיחת ״\u2068%1$s\u2069״</string>
+    <string name="compare_gone">הפתק \"\u2068%1$s\u2069\" כבר לא קיים. כדאי לחפש אותו באשפה.</string>
+    <string name="compare_damaged">הטקסט של \"\u2068%1$s\u2069\" פגום בטלפון הזה, ולכן לא ניתן להשוות אותו.</string>
+    <string name="compare_open">פתיחת \"\u2068%1$s\u2069\"</string>
     <string name="compare_same">הטקסטים זהים.</string>
     <string name="compare_same_line_breaks">הטקסטים זהים. הקבצים נבדלים רק באופן שבו נשמרים מעברי השורה: כמו ב-Windows או כמו במערכות אחרות.</string>
     <string name="compare_same_mark">הטקסטים זהים. הקבצים נבדלים רק באופן שבו נשמרים מעברי השורה או בסימן בלתי נראה בהתחלה.</string>
@@ -324,7 +324,7 @@
     <string name="compare_unfold">הצגת השורות האלה</string>
     <string name="compare_keep">להשאיר את הגרסה הזו</string>
     <string name="compare_keep_title">להשאיר רק גרסה אחת?</string>
-    <string name="compare_keep_text">הפתק ״\u2068%1$s\u2069״ יועבר לאשפה, ואפשר יהיה לשחזר אותו משם במשך 30 יום.\n\nהפתק ״\u2068%2$s\u2069״ יישאר כפי שהוא.</string>
+    <string name="compare_keep_text">הפתק \"\u2068%1$s\u2069\" יועבר לאשפה, ואפשר יהיה לשחזר אותו משם במשך 30 יום.\n\nהפתק \"\u2068%2$s\u2069\" יישאר כפי שהוא.</string>
     <string name="compare_move_to_trash">העברה לאשפה</string>
     <string name="compare_changed">אחד הפתקים השתנה הרגע, ולכן שום דבר לא הועבר. כדאי לבדוק שוב את ההשוואה.</string>
     <plurals name="compare_only_here">
@@ -350,12 +350,12 @@
     <string name="save">שמירה</string>
     <string name="do_not_save">לא לשמור</string>
     <string name="save_question">לשמור את השינויים?</string>
-    <string name="save_question_text">בלי שמירה, הפתק יחזור לטקסט הקודם. מה שהקלדת יישאר תחת ״גרסאות קודמות״ למשך 30 יום.</string>
+    <string name="save_question_text">בלי שמירה, הפתק יחזור לטקסט הקודם. מה שהקלדת יישאר תחת \"גרסאות קודמות\" למשך 30 יום.</string>
     <string name="save_question_new">בלי שמירה, הפתק החדש יועבר לאשפה ויישאר שם למשך 30 יום.</string>
     <string name="message_discarded">השינויים לא נשמרו</string>
     <string name="reason_discarded">לא נשמר בסגירת הפתק</string>
     <string name="confirm_changes">לשאול לפני סגירה של פתק שהשתנה</string>
-    <string name="confirm_changes_explanation">השאלה לא תופיע אחרי הקשה על ״שמירה״. הטקסט נשמר גם באופן אוטומטי בזמן ההקלדה, כך ששום דבר לא הולך לאיבוד אם האפליקציה נעצרת.</string>
+    <string name="confirm_changes_explanation">השאלה לא תופיע אחרי הקשה על \"שמירה\". הטקסט נשמר גם באופן אוטומטי בזמן ההקלדה, כך ששום דבר לא הולך לאיבוד אם האפליקציה נעצרת.</string>
     <string name="separators">קווים בין הפתקים</string>
     <string name="sign_in_other_account">זה לא החשבון שאליו שייכת תיקיית הפתקים. יש לבחור את החשבון ההוא, או קודם לצאת מהחשבון בהגדרות.</string>
     <string name="sign_in_not_available">הכניסה באמצעות Google אינה מותרת בטלפון הזה או בגרסה הזו של האפליקציה. נדרשים שירותי Google Play. הפתקים נשארים בטלפון.</string>

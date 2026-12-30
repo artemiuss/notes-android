@@ -39,8 +39,8 @@
     <string name="message_settings_lost">設定が破損していたため、初期設定に戻しました。メモの固定は解除されましたが、メモ自体に影響はありません。</string>
 
     <!-- States of a note -->
-    <string name="state_conflict_drive">競合: ドライブ側</string>
-    <string name="state_conflict_phone">競合: スマートフォン側</string>
+    <string name="state_conflict_drive">競合: ドライブのバージョン</string>
+    <string name="state_conflict_phone">競合: スマートフォンのバージョン</string>
     <string name="state_damaged">このスマートフォン上で破損</string>
     <string name="state_not_in_drive">ドライブになし</string>
     <string name="state_only_on_phone">このスマートフォンのみ</string>

@@ -26,7 +26,7 @@
     <string name="try_again">Coba lagi</string>
     <string name="undo">Urungkan</string>
     <string name="yesterday">Kemarin</string>
-    <string name="last_sync">Sinkron terakhir: %1$s</string>
+    <string name="last_sync">Sinkronisasi terakhir: %1$s</string>
     <string name="note_text">Teks catatan</string>
 
     <!-- Messages -->
@@ -44,10 +44,10 @@
     <string name="state_damaged">Rusak di ponsel ini</string>
     <string name="state_not_in_drive">Tidak ada di Drive</string>
     <string name="state_only_on_phone">Hanya di ponsel ini</string>
-    <string name="state_recovered">Teks terselamatkan</string>
+    <string name="state_recovered">Teks yang diselamatkan</string>
     <string name="state_removal_approved">Akan dihapus saat sinkronisasi berikutnya</string>
     <string name="state_removal_asked">Dihapus di Drive?</string>
-    <string name="state_synced">Tersinkron</string>
+    <string name="state_synced">Disinkronkan</string>
     <string name="state_waiting">Menunggu diupload</string>
 
     <!-- Note list -->

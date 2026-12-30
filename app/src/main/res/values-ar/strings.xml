@@ -73,7 +73,7 @@
     <!-- Editor -->
     <string name="editor_not_saved">غير محفوظ</string>
     <string name="editor_saving">جارٍ الحفظ…</string>
-    <string name="editor_waiting">محفوظة على الهاتف، في انتظار الرفع</string>
+    <string name="editor_waiting">محفوظ على الهاتف، في انتظار الرفع</string>
     <string name="save_failed">تعذّر حفظ النص على الهاتف. قد لا تكون هناك مساحة فارغة. لا يزال النص هنا، والتطبيق يواصل المحاولة. لا تُغلق التطبيق.</string>
     <string name="notice_conflict_copy">تغيّرت هذه الملاحظة في Drive أثناء الكتابة. أصبح النص الذي كتبته الآن في هذه النسخة المنفصلة، وتحتوي الملاحظة الأصلية على الإصدار من Drive.</string>
     <string name="notice_new_note">أُزيلت الملاحظة الأصلية أثناء الكتابة. تم حفظ النص الذي كتبته في الملاحظة الجديدة «\u2068%1$s\u2069».</string>
@@ -96,7 +96,7 @@
     <string name="current_line">تمييز السطر الحالي</string>
     <string name="highlight">تمييز Markdown</string>
     <string name="auto_indent">مسافة بادئة للسطر الجديد مثل السطر السابق</string>
-    <string name="auto_capitals">بدء الجمل بحرف كبير (للغات اللاتينية)</string>
+    <string name="auto_capitals">بدء الجمل بحرف كبير (للأحرف اللاتينية)</string>
     <string name="suggestions">اقتراح الكلمات وتصحيحها</string>
     <string name="line_spacing">تباعد الأسطر</string>
     <string name="line_spacing_tight">ضيّق</string>
@@ -340,8 +340,8 @@
     <string name="compare_not_utf8">الترميز ليس UTF-8، قد تكون بعض الأحرف خاطئة</string>
     <string name="compare_unsaved">لم يُحفظ بعد. حتى يتم حفظه، يجب أن يبقى الإصداران.</string>
     <string name="compare_with_current">مقارنة بالنص الحالي</string>
-    <string name="compare_removed_lines">الأسطر المُزالة من هذا الإصدار:</string>
-    <string name="compare_added_lines">الأسطر المُضافة من هذا الإصدار:</string>
+    <string name="compare_removed_lines">الأسطر المُزالة هي من هذا الإصدار:</string>
+    <string name="compare_added_lines">الأسطر المُضافة هي من هذا الإصدار:</string>
     <string name="compare_removed_line">مُزال: %1$s</string>
     <string name="compare_added_line">مُضاف: %1$s</string>
     <string name="compare_empty_line">سطر فارغ</string>
