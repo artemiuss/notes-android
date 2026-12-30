@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">កំណត់ចំណាំ</string>
+    <string name="back">ថយក្រោយ</string>
+    <string name="cancel">បោះបង់</string>
+    <string name="clear">សម្អាត</string>
+    <string name="connect">ភ្ជាប់ Google Drive</string>
+    <string name="connect_short">ភ្ជាប់</string>
+    <string name="choose_folder">ជ្រើសរើសថត</string>
+    <string name="decide">សម្រេចចិត្ត</string>
+    <string name="delete">លុប</string>
+    <string name="got_it">យល់ហើយ</string>
+    <string name="more_options">ជម្រើសច្រើនទៀត</string>
+    <string name="name">ឈ្មោះ</string>
+    <string name="open">បើក</string>
+    <string name="previous_versions">កំណែមុនៗ</string>
+    <string name="rename">ប្ដូរឈ្មោះ</string>
+    <string name="restore">ស្ដារ</string>
+    <string name="sort_selected">បានជ្រើសរើស</string>
+    <string name="sign_in">ចូលគណនី</string>
+    <string name="sign_out">ចេញពីគណនី</string>
+    <string name="sync">សមកាលកម្ម</string>
+    <string name="syncing">កំពុងធ្វើសមកាលកម្ម…</string>
+    <string name="trash">ធុងសំរាម</string>
+    <string name="try_again">ព្យាយាមម្ដងទៀត</string>
+    <string name="undo">មិនធ្វើវិញ</string>
+    <string name="yesterday">ម្សិលមិញ</string>
+    <string name="last_sync">សមកាលកម្មចុងក្រោយ៖ %1$s</string>
+    <string name="note_text">អត្ថបទកំណត់ចំណាំ</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">បានផ្លាស់ទីទៅធុងសំរាម</string>
+    <string name="message_connect_first">ភ្ជាប់ Google Drive ដើម្បីធ្វើសមកាលកម្មកំណត់ចំណាំ</string>
+    <string name="message_failed">ធ្វើមិនបានសម្រេចទេ។ គ្មានអ្វីត្រូវបានផ្លាស់ប្ដូរទេ។</string>
+    <string name="message_folder">បានភ្ជាប់ទៅថត “%1$s”</string>
+    <string name="message_restored">បានស្ដារជា “%1$s”</string>
+    <string name="message_signed_out">បានចេញពីគណនី</string>
+    <string name="message_settings_lost">ការកំណត់បានខូច ហើយត្រូវបានកំណត់ទៅលំនាំដើមវិញ។ កំណត់ចំណាំដែលបានខ្ទាស់ លែងត្រូវបានខ្ទាស់ទៀតហើយ ប៉ុន្តែកំណត់ចំណាំខ្លួនឯងមិនប៉ះពាល់ទេ។</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">ទំនាស់៖ កំណែពី Drive</string>
+    <string name="state_conflict_phone">ទំនាស់៖ កំណែពីទូរសព្ទ</string>
+    <string name="state_damaged">ខូចនៅលើទូរសព្ទនេះ</string>
+    <string name="state_not_in_drive">មិនមាននៅក្នុង Drive ទេ</string>
+    <string name="state_only_on_phone">មានតែនៅលើទូរសព្ទនេះ</string>
+    <string name="state_recovered">អត្ថបទដែលបានសង្គ្រោះ</string>
+    <string name="state_removal_approved">នឹងត្រូវដកចេញនៅពេលធ្វើសមកាលកម្មលើកក្រោយ</string>
+    <string name="state_removal_asked">ត្រូវបានដកចេញពី Drive មែនទេ?</string>
+    <string name="state_synced">បានធ្វើសមកាលកម្ម</string>
+    <string name="state_waiting">កំពុងរង់ចាំផ្ទុកឡើង</string>
+
+    <!-- Note list -->
+    <string name="notes">កំណត់ចំណាំ</string>
+    <string name="new_note">កំណត់ចំណាំថ្មី</string>
+    <string name="new_note_name">កំណត់ចំណាំថ្មី.md</string>
+    <string name="no_notes">មិនទាន់មានកំណត់ចំណាំនៅឡើយទេ។ សូមចុច + ដើម្បីសរសេរកំណត់ចំណាំដំបូង។</string>
+    <string name="date">កាលបរិច្ឆេទ</string>
+    <string name="sorted">លំដាប់៖ %1$s</string>
+    <string name="sort_newest">ថ្មីបំផុតមុនគេ</string>
+    <string name="sort_oldest">ចាស់បំផុតមុនគេ</string>
+    <string name="sort_a_z">ឈ្មោះ A ដល់ Z</string>
+    <string name="sort_z_a">ឈ្មោះ Z ដល់ A</string>
+    <string name="search">ស្វែងរក</string>
+    <string name="search_hint">ស្វែងរកក្នុងឈ្មោះ និងអត្ថបទ</string>
+    <string name="close_search">បិទការស្វែងរក</string>
+    <string name="nothing_found">រកមិនឃើញអ្វីសម្រាប់ “%1$s” ទេ</string>
+    <string name="banner_unsaved">មិនអាចរក្សាទុកអត្ថបទរបស់ “%1$s” បានទេ។ សូមកុំបិទកម្មវិធី វានៅតែបន្តព្យាយាម។</string>
+    <string name="banner_sign_in">សមកាលកម្មបានឈប់ហើយ៖ Google សុំឱ្យអ្នកចូលគណនីម្ដងទៀត។ កំណត់ចំណាំរបស់អ្នកមានសុវត្ថិភាពនៅលើទូរសព្ទនេះ។</string>
+    <string name="banner_not_connected">កំណត់ចំណាំរបស់អ្នកមានតែនៅលើទូរសព្ទនេះប៉ុណ្ណោះ។ សូមភ្ជាប់ Google Drive ដើម្បីធ្វើសមកាលកម្មវា។</string>
+    <string name="banner_no_folder">សូមជ្រើសរើសថត Google Drive ដែលមានកំណត់ចំណាំរបស់អ្នក។</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">មិនទាន់បានរក្សាទុក</string>
+    <string name="editor_saving">កំពុងរក្សាទុក…</string>
+    <string name="editor_waiting">បានរក្សាទុកលើទូរសព្ទ កំពុងរង់ចាំផ្ទុកឡើង</string>
+    <string name="save_failed">មិនអាចរក្សាទុកអត្ថបទនៅលើទូរសព្ទបានទេ។ ប្រហែលជាគ្មានទំហំទំនេរទេ។ អត្ថបទនៅតែមាននៅទីនេះ ហើយកម្មវិធីនៅតែបន្តព្យាយាម។ សូមកុំបិទកម្មវិធី។</string>
+    <string name="notice_conflict_copy">កំណត់ចំណាំនេះបានផ្លាស់ប្ដូរនៅក្នុង Drive ខណៈពេលដែលអ្នកកំពុងវាយអត្ថបទ។ ឥឡូវនេះ អត្ថបទរបស់អ្នកស្ថិតនៅក្នុងច្បាប់ចម្លងដាច់ដោយឡែកនេះ។ កំណត់ចំណាំដើមមានកំណែពី Drive។</string>
+    <string name="notice_new_note">កំណត់ចំណាំដើមត្រូវបានដកចេញ ខណៈពេលដែលអ្នកកំពុងវាយអត្ថបទ។ អត្ថបទរបស់អ្នកត្រូវបានរក្សាទុកជាកំណត់ចំណាំថ្មី “%1$s”។</string>
+    <string name="notice_removed">កំណត់ចំណាំនេះត្រូវបានដកចេញ ហើយស្ថិតនៅក្នុងធុងសំរាម។ ប្រសិនបើអ្នកកែអត្ថបទ វានឹងក្លាយជាកំណត់ចំណាំថ្មី។</string>
+    <string name="mark_conflict_phone">កំណត់ចំណាំនេះត្រូវបានផ្លាស់ប្ដូរទាំងនៅលើទូរសព្ទនេះ និងនៅក្នុង Drive។ ច្បាប់ចម្លងនេះមានកំណែពីទូរសព្ទនេះ ហើយកំណត់ចំណាំដើមមានកំណែពី Drive។ កំណែទាំងពីរត្រូវបានរក្សាទុក។</string>
+    <string name="mark_conflict_drive">កំណត់ចំណាំនេះត្រូវបានផ្លាស់ប្ដូរទាំងនៅលើទូរសព្ទនេះ និងនៅក្នុង Drive។ នេះគឺជាកំណែពី Drive ហើយកំណែពីទូរសព្ទនេះស្ថិតនៅក្នុងច្បាប់ចម្លងដាច់ដោយឡែក។ កំណែទាំងពីរត្រូវបានរក្សាទុក។</string>
+    <string name="mark_recovered">អត្ថបទនេះត្រូវបានសរសេរនៅលើឧបករណ៍ផ្សេង ហើយត្រូវបានការផ្ទុកឡើងមួយសរសេរជាន់ពីលើ។ កម្មវិធីបានរក្សាទុកវាជាកំណត់ចំណាំដាច់ដោយឡែក។</string>
+    <string name="mark_recovered_several">ការផ្ទុកឡើងមួយប្រហែលជាបានសរសេរជាន់ពីលើអត្ថបទពីឧបករណ៍ផ្សេង។ អត្ថបទទាំងនោះស្ថិតក្នុងចំណោមកំណែមុនៗនៃកំណត់ចំណាំនេះរយៈពេល 30 ថ្ងៃ។</string>
+    <string name="mark_removal_asked">កំណត់ចំណាំជាច្រើនបានបាត់ពីថត Drive ក្នុងពេលតែមួយ ហើយនេះគឺជាកំណត់ចំណាំមួយក្នុងចំណោមនោះ។</string>
+    <string name="read_only_not_utf8">ឯកសារនេះមិនមែនជា UTF-8 ទេ ដូច្នេះវាអាចត្រឹមតែអាននៅទីនេះប៉ុណ្ណោះ។ តួអក្សរមួយចំនួនអាចមិនត្រឹមត្រូវ។ ច្បាប់ចម្លងជា UTF-8 អាចកែបាន ហើយឯកសារនេះនៅដដែល។</string>
+    <string name="read_only_too_large">ឯកសារនេះធំជាង 2 MB ដូច្នេះវាអាចត្រឹមតែអាននៅទីនេះប៉ុណ្ណោះ។</string>
+    <string name="damaged_explanation">អត្ថបទនៃកំណត់ចំណាំនេះបានខូចនៅលើទូរសព្ទនេះ។ ប្រសិនបើកំណត់ចំណាំនេះមាននៅក្នុង Drive សមកាលកម្មលើកក្រោយនឹងទាញយកវាម្ដងទៀត។ សូមមើលកំណែមុនៗផងដែរ។</string>
+    <string name="note_missing">កំណត់ចំណាំនេះលែងមានទៀតហើយ។ សូមរកមើលក្នុងធុងសំរាម។</string>
+    <string name="redo">ធ្វើវិញ</string>
+    <string name="find_in_note">ស្វែងរកក្នុងកំណត់ចំណាំ</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">លទ្ធផលមុន</string>
+    <string name="find_next">លទ្ធផលបន្ទាប់</string>
+    <string name="line_numbers">លេខបន្ទាត់</string>
+    <string name="current_line">រំលេចបន្ទាត់បច្ចុប្បន្ន</string>
+    <string name="highlight">រំលេច Markdown</string>
+    <string name="auto_indent">ចូលបន្ទាត់ថ្មីឱ្យដូចបន្ទាត់មុន</string>
+    <string name="auto_capitals">ចាប់ផ្ដើមប្រយោគដោយអក្សរធំ</string>
+    <string name="suggestions">ណែនាំ និងកែពាក្យ</string>
+    <string name="line_spacing">គម្លាតបន្ទាត់</string>
+    <string name="line_spacing_tight">តូច</string>
+    <string name="line_spacing_normal">ធម្មតា</string>
+    <string name="line_spacing_wide">ធំ</string>
+
+    <!-- Sync -->
+    <string name="sync_now">ធ្វើសមកាលកម្មឥឡូវ</string>
+    <string name="never_synced">មិនទាន់បានធ្វើសមកាលកម្មនៅឡើយ</string>
+    <string name="last_success">សមកាលកម្មជោគជ័យចុងក្រោយ៖ %1$s</string>
+    <string name="needs_attention">ត្រូវការការយកចិត្តទុកដាក់</string>
+    <string name="activity">សកម្មភាព</string>
+    <string name="no_activity">មិនទាន់មានអ្វីកើតឡើងនៅឡើយទេ។</string>
+    <string name="result_finished">បានបញ្ចប់ដោយគ្មានបញ្ហា</string>
+    <string name="result_no_folder">មិនបានភ្ជាប់ថត Google Drive ទេ។ កំណត់ចំណាំមានតែនៅលើទូរសព្ទនេះប៉ុណ្ណោះ។</string>
+    <string name="result_already_running">សមកាលកម្មមួយផ្សេងទៀតនៅតែកំពុងដំណើរការ។</string>
+    <string name="result_cancelled">សមកាលកម្មត្រូវបានរំខាន។ លើកក្រោយនឹងបន្ត។</string>
+    <string name="result_folder_unavailable">ថតមិនអាចប្រើបាននៅក្នុង Drive ឬស្ថិតនៅក្នុងធុងសំរាមនៅទីនោះ។ គ្មានកំណត់ចំណាំណាមួយត្រូវបានផ្លាស់ប្ដូរដោយសារបញ្ហានេះទេ។</string>
+    <string name="result_sign_in_needed">Google សុំឱ្យអ្នកចូលគណនីម្ដងទៀត។ រហូតដល់ពេលនោះ ការផ្លាស់ប្ដូរស្ថិតនៅលើទូរសព្ទ។</string>
+    <string name="result_drive_error">មិនអាចទាក់ទង Google Drive បានទេ ឬវាបានបដិសេធសំណើ។ ការផ្លាស់ប្ដូរស្ថិតនៅលើទូរសព្ទ ហើយនឹងត្រូវបានផ្ញើនៅពេលក្រោយ។</string>
+    <string name="database_unreadable">មិនអាចអានកំណត់ចំណាំនៅលើទូរសព្ទនេះបានទេ។ កម្មវិធីមិនបានផ្លាស់ប្ដូរ ឬលុបអ្វីទេ។ សូមបិទកម្មវិធី រួចបើកវាម្ដងទៀត។ ប្រសិនបើអ្នកបានដំឡើងកំណែចាស់ សូមដំឡើងកំណែថ្មីម្ដងទៀត។</string>
+    <string name="result_storage_error">ទូរសព្ទមិនអាចរក្សាទុកកំណត់ចំណាំបានទេ។ សូមពិនិត្យមើលទំហំទំនេរ។</string>
+    <string name="not_in_drive_explanation">ឯកសារត្រូវបានលុបជាអចិន្ត្រៃយ៍ ឬកម្មវិធីលែងមានសិទ្ធិចូលប្រើវាទៀតហើយ។ កំណត់ចំណាំនៅតែមាននៅលើទូរសព្ទនេះ។</string>
+    <string name="delete_from_phone">លុបចេញពីទូរសព្ទ</string>
+    <string name="upload_again">ផ្ទុកឡើងទៅ Drive ម្ដងទៀត</string>
+    <string name="removals_explanation">កំណត់ចំណាំទាំងនោះនៅតែមាននៅលើទូរសព្ទនេះ។ តើវាត្រូវបានដកចេញដោយចេតនាមែនទេ?</string>
+    <string name="remove_from_phone">មែន ផ្លាស់ទីទៅធុងសំរាម</string>
+    <string name="keep_and_upload">ទេ ផ្ទុកឡើងម្ដងទៀត</string>
+    <string name="event_uploaded">បានផ្ទុកឡើង</string>
+    <string name="event_downloaded">បានទាញយក</string>
+    <string name="event_created">បានបង្កើតនៅក្នុង Drive</string>
+    <string name="event_trashed">បានផ្លាស់ទីទៅធុងសំរាមនៅក្នុង Drive</string>
+    <string name="event_removed">បានផ្លាស់ទីទៅធុងសំរាមនៅលើទូរសព្ទនេះ</string>
+    <string name="event_deletion_cancelled">បានបោះបង់ការលុប កំណត់ចំណាំត្រូវបានផ្លាស់ប្ដូរនៅក្នុង Drive</string>
+    <string name="event_conflict">ទំនាស់ បានរក្សាទុកកំណែទាំងពីរ</string>
+    <string name="event_recovered">បានសង្គ្រោះអត្ថបទដែលត្រូវបានសរសេរជាន់ពីលើ</string>
+    <string name="event_renamed">បានប្ដូរឈ្មោះនៅក្នុង Drive</string>
+    <string name="event_name_replaced">បានប្ដូរឈ្មោះទាំងសងខាង បានរក្សាទុកឈ្មោះពី Drive</string>
+    <string name="event_previous_name">ឈ្មោះនៅលើទូរសព្ទ៖ %1$s</string>
+    <string name="event_not_in_drive">រកមិនឃើញនៅក្នុង Drive</string>
+    <string name="event_history_unavailable">មិនអាចពិនិត្យថាតើការកែណាមួយត្រូវបានសរសេរជាន់ពីលើឬអត់</string>
+    <string name="event_failed">មិនបានធ្វើសមកាលកម្ម</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">កំណត់ចំណាំស្ថិតនៅក្នុងធុងសំរាមនេះរយៈពេល 30 ថ្ងៃ។</string>
+    <string name="trash_empty">ធុងសំរាមទទេ។ កំណត់ចំណាំដែលបានលុបស្ថិតនៅទីនេះរយៈពេល 30 ថ្ងៃ។</string>
+    <string name="versions_hint">អត្ថបទដែលត្រូវបានជំនួសដោយសមកាលកម្ម និងការផ្លាស់ប្ដូរដែលអ្នកមិនបានរក្សាទុក ស្ថិតនៅទីនេះរយៈពេល 30 ថ្ងៃ។ ការចុច “ស្ដារ” បង្កើតកំណត់ចំណាំថ្មីមួយ។</string>
+    <string name="versions_empty">គ្មានកំណែមុនៗទេ។ អត្ថបទដែលត្រូវបានជំនួសដោយសមកាលកម្ម និងការផ្លាស់ប្ដូរដែលអ្នកមិនបានរក្សាទុក ស្ថិតនៅទីនេះរយៈពេល 30 ថ្ងៃ។</string>
+    <string name="reason_deleted_on_phone">បានលុបនៅលើទូរសព្ទនេះ</string>
+    <string name="reason_removed_in_drive">បានលុប ឬផ្លាស់ទីនៅក្នុង Drive</string>
+    <string name="reason_folder_changed">បានប្ដូរថត Drive ឬគណនី</string>
+    <string name="reason_previous_version">ត្រូវបានជំនួសដោយកំណែពី Drive</string>
+    <string name="reason_overwritten">ត្រូវបានការផ្ទុកឡើងមួយសរសេរជាន់ពីលើនៅក្នុង Drive</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">មើលអត្ថបទ</string>
+    <string name="saved_damaged">អត្ថបទនេះបានខូចនៅលើទូរសព្ទ ហើយមិនអាចបង្ហាញបានទេ។</string>
+    <string name="saved_missing">ធាតុនេះលែងមាននៅក្នុងធុងសំរាមទៀតហើយ។</string>
+
+    <!-- Settings -->
+    <string name="settings">ការកំណត់</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">បើគ្មានវាទេ កំណត់ចំណាំមានតែនៅលើទូរសព្ទនេះប៉ុណ្ណោះ</string>
+    <string name="account">គណនី</string>
+    <string name="folder">ថត</string>
+    <string name="no_folder">មិនទាន់បានជ្រើសរើស</string>
+    <string name="sign_out_explanation">កម្មវិធីនឹងបង្ហាញជាមុនសិនថាតើកំណត់ចំណាំនឹងទៅជាយ៉ាងណា</string>
+    <string name="theme">ទម្រង់រចនា</string>
+    <string name="theme_system">តាមប្រព័ន្ធ</string>
+    <string name="theme_light">ភ្លឺ</string>
+    <string name="theme_dark">ងងឹត</string>
+    <string name="typeface_monospace">អក្សរទទឹងស្មើរបស់ប្រព័ន្ធ</string>
+    <string name="typeface_sans">អក្សរគ្មានជើង</string>
+    <string name="wrap_lines">បំបែកបន្ទាត់វែង</string>
+    <string name="font_size">ទំហំអក្សរ</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] ស្រោចទឹករុក្ខជាតិ</string>
+    <string name="lists">បញ្ជី</string>
+    <string name="density_comfortable">ធូរស្រាល</string>
+    <string name="density_compact">បង្រួម បង្ហាញកំណត់ចំណាំច្រើនជាងមុនលើអេក្រង់</string>
+    <string name="show_previews">បង្ហាញផ្នែកដើមនៃអត្ថបទ</string>
+    <string name="about">អំពីកម្មវិធី</string>
+    <string name="licenses">អាជ្ញាបណ្ណ</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">កម្មវិធីរក្សាទុកកំណត់ចំណាំរបស់អ្នកជាឯកសារ .md និង .txt ធម្មតា នៅក្នុងថត Google Drive ដែលអ្នកជ្រើសរើស។</string>
+    <string name="sign_in_privacy">Google នឹងសុំសិទ្ធិចូលប្រើ Google Drive។ កំណត់ចំណាំត្រូវបានបញ្ជូនរវាងទូរសព្ទនេះ និង Google Drive ប៉ុណ្ណោះ។</string>
+    <string name="sign_in_google">ចូលគណនីដោយប្រើ Google</string>
+    <string name="sign_in_refused">មិនបានផ្ដល់សិទ្ធិចូលប្រើទេ។ បើគ្មានសិទ្ធិនេះ សមកាលកម្មមិនអាចដំណើរការបានទេ។</string>
+    <string name="drive_unreachable">មិនអាចទាក់ទង Google Drive បានទេ។ សូមពិនិត្យការតភ្ជាប់អ៊ីនធឺណិត។</string>
+    <string name="my_drive">Drive របស់ខ្ញុំ</string>
+    <string name="folder_explanation">សូមបើកថតដែលមានកំណត់ចំណាំរបស់អ្នក។ ឯកសារ .md និង .txt ក្នុងថតនោះត្រូវបានធ្វើសមកាលកម្ម ប៉ុន្តែថតរងមិនត្រូវបានធ្វើសមកាលកម្មទេ។</string>
+    <string name="no_subfolders">គ្មានថតរងនៅទីនេះទេ</string>
+    <string name="use_this_folder">ប្រើថតនេះ</string>
+    <string name="connect_folder">ភ្ជាប់ថត</string>
+    <string name="change_folder">ប្ដូរថត</string>
+    <string name="new_folder">ថតថ្មី៖ %1$s</string>
+    <string name="old_folder">ថតបច្ចុប្បន្ន៖ %1$s</string>
+    <string name="checking_notes">កំពុងពិនិត្យថាតើកំណត់ចំណាំណាខ្លះមានសុវត្ថិភាពនៅក្នុង Drive…</string>
+    <string name="changing_folder">កំពុងពិនិត្យការផ្ទុកឡើងដែលមិនទាន់ចប់ និងកំពុងប្ដូរការតភ្ជាប់…</string>
+    <string name="no_notes_affected">គ្មានកំណត់ចំណាំនៅលើទូរសព្ទនេះទេ ដូច្នេះគ្មានអ្វីផ្លាស់ប្ដូរនៅទីនេះទេ។</string>
+    <string name="confirmed_explanation">កំណត់ចំណាំទាំងនេះនឹងផ្លាស់ទីពីទូរសព្ទនេះទៅធុងសំរាមរបស់កម្មវិធី ហើយស្ថិតនៅទីនោះរយៈពេល 30 ថ្ងៃ។ ឯកសារនៅក្នុង Drive មិនត្រូវបានប៉ះពាល់ទេ។</string>
+    <string name="others_explanation">អត្ថបទនៃកំណត់ចំណាំទាំងនេះមិនមាននៅក្នុង Drive ទេ ឬមិនអាចពិនិត្យបាន។ ច្បាប់ចម្លងតែមួយគត់ប្រហែលជាមាននៅលើទូរសព្ទនេះ។</string>
+    <string name="others_keep">រក្សាវាទុក ហើយផ្ទុកវាឡើងទៅថតថ្មី</string>
+    <string name="others_keep_sign_out">រក្សាវាទុកនៅលើទូរសព្ទនេះ</string>
+    <string name="others_trash">ផ្លាស់ទីវាទៅធុងសំរាមរបស់កម្មវិធីរយៈពេល 30 ថ្ងៃ</string>
+    <string name="change_unsaved">មិនអាចរក្សាទុកអត្ថបទនៃកំណត់ចំណាំដែលកំពុងបើកបានទេ។ សូមត្រឡប់ទៅកំណត់ចំណាំនោះវិញជាមុនសិន។</string>
+    <string name="change_unreachable">មិនអាចទាក់ទង Google Drive ដើម្បីពិនិត្យការផ្ទុកឡើងដែលមិនទាន់ចប់បានទេ។ គ្មានអ្វីត្រូវបានផ្លាស់ប្ដូរទេ។ សូមព្យាយាមម្ដងទៀតនៅពេលមានការតភ្ជាប់អ៊ីនធឺណិត។</string>
+    <string name="change_sign_in_title">សូមចូលគណនីចាស់ជាមុនសិន</string>
+    <string name="change_sign_in">ការផ្ទុកឡើងមួយត្រូវបានរំខាន។ កម្មវិធីត្រូវតែពិនិត្យក្នុង Drive ថាតើវាបានសរសេរជាន់ពីលើការកែពីឧបករណ៍ផ្សេងឬអត់។ មិនទាន់មានអ្វីត្រូវបានផ្លាស់ប្ដូរនៅឡើយទេ។</string>
+    <string name="skip_check_explanation">ប្រសិនបើអ្នកមិនអាចចូលគណនីនោះបានទៀតទេ អ្នកអាចបន្តដោយមិនចាំបាច់ពិនិត្យ។ កំណត់ចំណាំរបស់អ្នកនៅលើទូរសព្ទនេះមិនប៉ះពាល់ទេ ប៉ុន្តែប្រសិនបើការកែពីឧបករណ៍ផ្សេងត្រូវបានសរសេរជាន់ពីលើ កម្មវិធីនឹងមិនអាចសង្គ្រោះវាបានទេ។</string>
+    <string name="skip_check">បន្តដោយមិនពិនិត្យ</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="other">សមកាលកម្ម កំណត់ចំណាំចំនួន %1$d ត្រូវការការយកចិត្តទុកដាក់</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="other">កំណត់ចំណាំចំនួន %1$d បានបាត់ពីថត Drive។ តើវាត្រូវបានដកចេញដោយចេតនាមែនទេ?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="other">កំណត់ចំណាំចំនួន %1$d បានបាត់ពីថត Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="other">មិនអាចធ្វើសមកាលកម្មកំណត់ចំណាំចំនួន %1$d បានទេ។ សមកាលកម្មលើកក្រោយនឹងព្យាយាមម្ដងទៀត។</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="other">នៅសល់ %1$d ថ្ងៃទៀត</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="other">កំណត់ចំណាំចំនួន %1$d ពីទូរសព្ទនេះនឹងត្រូវបានផ្ទុកឡើងទៅថតនេះ។ កំណត់ចំណាំពីថតនឹងត្រូវបានទាញយក។ គ្មានអ្វីត្រូវបានលុបទេ។</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="other">កំណត់ចំណាំចំនួន %1$d មានសុវត្ថិភាពនៅក្នុង Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="other">កំណត់ចំណាំចំនួន %1$d ប្រហែលជាមានតែនៅលើទូរសព្ទនេះប៉ុណ្ណោះ</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">ខ្ទាស់នៅខាងលើគេ</string>
+    <string name="unpin">ដកខ្ទាស់</string>
+    <string name="pinned">បានខ្ទាស់</string>
+    <string name="share">ចែករំលែក</string>
+    <string name="share_empty">គ្មានអត្ថបទដើម្បីចែករំលែកទេ</string>
+    <string name="share_too_long">កំណត់ចំណាំនេះវែងពេក ដូច្នេះ Android មិនអាចបញ្ជូនវាទៅកម្មវិធីផ្សេងបានទេ</string>
+    <string name="received_empty">មិនបានរក្សាទុកអ្វីទេ៖ គ្មានអត្ថបទនៅក្នុងនោះទេ</string>
+    <string name="received_not_saved">មិនអាចរក្សាទុកអត្ថបទដែលបានចែករំលែកបានទេ។ ប្រហែលជាគ្មានទំហំទំនេរទេ។ សូមកុំបិទកម្មវិធី វានៅតែបន្តព្យាយាម។</string>
+    <string name="behaviour">កម្មវិធី</string>
+    <string name="app_lock">ការចាក់សោកម្មវិធី</string>
+    <string name="app_lock_explanation">សុំស្នាមម្រាមដៃ មុខ ឬកូដ PIN របស់ទូរសព្ទ នៅពេលអ្នកបើកកម្មវិធី។ វាលាក់កំណត់ចំណាំពីអ្នកដែលកំពុងកាន់ទូរសព្ទរបស់អ្នកដែលបានដោះសោរួច។ វាមិនអ៊ីនគ្រីបកំណត់ចំណាំទេ។</string>
+    <string name="open_last">បើកកំណត់ចំណាំចុងក្រោយ</string>
+    <string name="open_last_explanation">ចាប់ផ្ដើមដោយកំណត់ចំណាំដែលបានបើកនៅពេលអ្នកចាកចេញពីកម្មវិធី</string>
+    <string name="language">ភាសា</string>
+    <string name="language_explanation">បើកការកំណត់ទូរសព្ទសម្រាប់កម្មវិធីនេះ</string>
+    <string name="version">កំណែ %1$s</string>
+    <string name="source_code">កូដប្រភព</string>
+    <string name="locked">កំណត់ចំណាំរបស់អ្នកត្រូវបានចាក់សោ</string>
+    <string name="unlock">ដោះសោ</string>
+    <string name="unlock_title">ដោះសោកំណត់ចំណាំរបស់អ្នក</string>
+    <string name="lock_on_title">បើកការចាក់សោកម្មវិធី</string>
+    <string name="lock_off_title">បិទការចាក់សោកម្មវិធី</string>
+    <string name="message_no_screen_lock">សូមកំណត់កូដ PIN លំនាំ ឬពាក្យសម្ងាត់ក្នុងការកំណត់ទូរសព្ទជាមុនសិន។ ការចាក់សោកម្មវិធីប្រើវា។</string>
+    <string name="message_lock_off">ឥឡូវនេះការចាក់សោកម្មវិធីត្រូវបានបិទ ពីព្រោះទូរសព្ទលែងមានការចាក់សោអេក្រង់ទៀតហើយ</string>
+    <string name="symbol_row">ជួរសញ្ញានៅខាងលើក្ដារចុច</string>
+    <string name="symbol_task">ប្រអប់ធីក</string>
+    <string name="symbol_list">ធាតុបញ្ជី</string>
+    <string name="symbol_heading">ចំណងជើង</string>
+    <string name="symbol_outdent">បន្ថយការចូលបន្ទាត់</string>
+    <string name="symbol_indent">បន្ថែមការចូលបន្ទាត់</string>
+    <string name="symbol_bold">ដិត</string>
+    <string name="symbol_italic">ទ្រេត</string>
+    <string name="symbol_code">កូដ</string>
+    <string name="symbol_quote">សម្រង់</string>
+    <string name="symbol_link">តំណ</string>
+    <string name="symbol_strike">គូសឆូត</string>
+    <string name="full_screen">ពេញអេក្រង់</string>
+    <string name="leave_full_screen">ចេញពីមុខងារពេញអេក្រង់</string>
+    <string name="copy_as_utf8">បង្កើតច្បាប់ចម្លងដែលអាចកែបាន</string>
+    <string name="widget_description">ចាប់ផ្ដើមកំណត់ចំណាំថ្មី</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">ប្រៀបធៀប</string>
+    <string name="compare_with_other">ប្រៀបធៀបជាមួយកំណែផ្សេងទៀត</string>
+    <string name="compare_from_drive">ពី Drive</string>
+    <string name="compare_from_phone">ពីទូរសព្ទនេះ</string>
+    <string name="compare_from_device">ពី “%1$s”</string>
+    <string name="compare_original">កំណត់ចំណាំដើម</string>
+    <string name="compare_copy">ច្បាប់ចម្លងដោយសារទំនាស់</string>
+    <string name="compare_previous">កំណែមុន</string>
+    <string name="compare_current">អត្ថបទបច្ចុប្បន្ន</string>
+    <string name="compare_choose">“%1$s” មានកំណែផ្សេងទៀតជាច្រើន។ តើអ្នកចង់ប្រៀបធៀបវាជាមួយកំណែមួយណា?</string>
+    <string name="compare_nothing">លែងមានកំណែផ្សេងទៀតនៃកំណត់ចំណាំនេះហើយ។ វាប្រហែលជាត្រូវបានប្ដូរឈ្មោះ ផ្លាស់ទី ឬលុប។</string>
+    <string name="compare_gone">“%1$s” លែងមានទៀតហើយ។ សូមរកមើលក្នុងធុងសំរាម។</string>
+    <string name="compare_damaged">អត្ថបទរបស់ “%1$s” បានខូចនៅលើទូរសព្ទនេះ ដូច្នេះមិនអាចប្រៀបធៀបវាបានទេ។</string>
+    <string name="compare_open">បើក “%1$s”</string>
+    <string name="compare_same">អត្ថបទទាំងពីរដូចគ្នា។</string>
+    <string name="compare_same_line_breaks">អត្ថបទទាំងពីរដូចគ្នា។ ឯកសារខុសគ្នាតែត្រង់របៀបរក្សាទុកការចុះបន្ទាត់៖ ដូចក្នុង Windows ឬដូចក្នុងប្រព័ន្ធផ្សេងទៀត។</string>
+    <string name="compare_same_mark">អត្ថបទទាំងពីរដូចគ្នា។ ឯកសារខុសគ្នាតែត្រង់របៀបរក្សាទុកការចុះបន្ទាត់ ឬត្រង់សញ្ញាមើលមិនឃើញនៅខាងដើម។</string>
+    <string name="compare_same_unreadable">អ្វីដែលអាចបង្ហាញបានគឺដូចគ្នា ប៉ុន្តែឯកសារមិនដូចគ្នាទេ។ យ៉ាងហោចណាស់មានឯកសារមួយមិនមែនជា UTF-8 ទេ។</string>
+    <string name="compare_rough">អត្ថបទទាំងនេះខុសគ្នាខ្លាំង ដូច្នេះបន្ទាត់មួយចំនួនដែលមានក្នុងអត្ថបទទាំងពីរ អាចត្រូវបានបង្ហាញថាបានផ្លាស់ប្ដូរ។</string>
+    <string name="compare_not_utf8">មិនមែនជា UTF-8 ទេ តួអក្សរមួយចំនួនអាចមិនត្រឹមត្រូវ</string>
+    <string name="compare_unsaved">មិនទាន់បានរក្សាទុកនៅឡើយទេ។ កំណែទាំងពីរត្រូវតែនៅដដែលរហូតដល់វាត្រូវបានរក្សាទុក។</string>
+    <string name="compare_with_current">ប្រៀបធៀបជាមួយអត្ថបទបច្ចុប្បន្ន</string>
+    <string name="compare_removed_lines">បន្ទាត់ដែលបានដកចេញគឺមកពីកំណែនេះ៖</string>
+    <string name="compare_added_lines">បន្ទាត់ដែលបានបន្ថែមគឺមកពីកំណែនេះ៖</string>
+    <string name="compare_removed_line">បានដកចេញ៖ %1$s</string>
+    <string name="compare_added_line">បានបន្ថែម៖ %1$s</string>
+    <string name="compare_empty_line">បន្ទាត់ទទេ</string>
+    <string name="compare_unfold">បង្ហាញបន្ទាត់ទាំងនេះ</string>
+    <string name="compare_keep">រក្សាទុកកំណែនេះ</string>
+    <string name="compare_keep_title">រក្សាទុកតែកំណែមួយមែនទេ?</string>
+    <string name="compare_keep_text">“%1$s” នឹងផ្លាស់ទីទៅធុងសំរាម ដែលអ្នកអាចស្ដារវាវិញបានក្នុងរយៈពេល 30 ថ្ងៃ។\n\n“%2$s” នៅដដែល។</string>
+    <string name="compare_move_to_trash">ផ្លាស់ទីទៅធុងសំរាម</string>
+    <string name="compare_changed">កំណត់ចំណាំមួយទើបតែបានផ្លាស់ប្ដូរ ដូច្នេះគ្មានអ្វីត្រូវបានផ្លាស់ទីទេ។ សូមមើលការប្រៀបធៀបម្ដងទៀត។</string>
+    <plurals name="compare_only_here">
+        <item quantity="other">បន្ទាត់ចំនួន %1$d មានតែក្នុងកំណែនេះប៉ុណ្ណោះ</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="other">បន្ទាត់ចំនួន %1$d មិនបានផ្លាស់ប្ដូរ</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">អាន</string>
+    <string name="edit_note">កែ</string>
+    <string name="typeface_serif">អក្សរមានជើង</string>
+    <string name="font">ពុម្ពអក្សរ</string>
+    <string name="list_font">ពុម្ពអក្សរនៃបញ្ជីកំណត់ចំណាំ</string>
+    <string name="show_sizes">បង្ហាញទំហំឯកសារ</string>
+    <string name="open_links">តំណ៖ គូសបន្ទាត់ពីក្រោម ហើយបើកនៅពេលចុច</string>
+    <string name="licenses_explanation">ពុម្ពអក្សរ និងបណ្ណាល័យកូដសម្រាប់អត្ថបទដែលបានធ្វើទ្រង់ទ្រាយ</string>
+    <string name="save">រក្សាទុក</string>
+    <string name="do_not_save">កុំរក្សាទុក</string>
+    <string name="save_question">រក្សាទុកការផ្លាស់ប្ដូរមែនទេ?</string>
+    <string name="save_question_text">ប្រសិនបើអ្នកមិនរក្សាទុក កំណត់ចំណាំនឹងត្រឡប់ទៅអត្ថបទពីមុនវិញ។ អ្វីដែលអ្នកបានវាយនឹងស្ថិតនៅក្នុង “កំណែមុនៗ” រយៈពេល 30 ថ្ងៃ។</string>
+    <string name="save_question_new">ប្រសិនបើអ្នកមិនរក្សាទុក កំណត់ចំណាំថ្មីនឹងផ្លាស់ទីទៅធុងសំរាម ហើយស្ថិតនៅទីនោះរយៈពេល 30 ថ្ងៃ។</string>
+    <string name="message_discarded">មិនបានរក្សាទុកការផ្លាស់ប្ដូរទេ</string>
+    <string name="reason_discarded">មិនបានរក្សាទុកនៅពេលបិទកំណត់ចំណាំ</string>
+    <string name="confirm_changes">សួរមុនពេលបិទកំណត់ចំណាំដែលបានផ្លាស់ប្ដូរ</string>
+    <string name="confirm_changes_explanation">មិនសួរទេ បន្ទាប់ពីចុច “រក្សាទុក”។ អត្ថបទក៏ត្រូវបានរក្សាទុកដោយខ្លួនឯងខណៈពេលដែលអ្នកវាយ ដូច្នេះគ្មានអ្វីបាត់បង់ទេ ប្រសិនបើកម្មវិធីឈប់ដំណើរការ។</string>
+    <string name="separators">បន្ទាត់រវាងកំណត់ចំណាំ</string>
+    <string name="sign_in_other_account">នេះមិនមែនជាគណនីដែលថតកំណត់ចំណាំរបស់អ្នកស្ថិតនៅទេ។ សូមជ្រើសរើសគណនីនោះ ឬចេញពីគណនីក្នុងការកំណត់ជាមុនសិន។</string>
+    <string name="sign_in_not_available">Google មិនអនុញ្ញាតឱ្យចូលគណនីនៅលើទូរសព្ទនេះ ឬសម្រាប់កំណែកម្មវិធីនេះទេ។ វាត្រូវការសេវាកម្ម Google Play។ កំណត់ចំណាំរបស់អ្នកស្ថិតនៅលើទូរសព្ទ។</string>
+    <string name="message_setting_failed">មិនអាចរក្សាទុកការកំណត់បានទេ។ តើទំហំផ្ទុករបស់ទូរសព្ទពេញហើយឬ?</string>
+</resources>
