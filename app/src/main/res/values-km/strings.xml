@@ -306,8 +306,8 @@
     <string name="compare_added_line">បានបន្ថែម៖ %1$s</string>
     <string name="compare_empty_line">បន្ទាត់ទទេ</string>
     <string name="compare_unfold">បង្ហាញបន្ទាត់ទាំងនេះ</string>
-    <string name="compare_keep">រក្សាទុកកំណែនេះ</string>
-    <string name="compare_keep_title">រក្សាទុកតែកំណែមួយមែនទេ?</string>
+    <string name="compare_keep">ទុកកំណែនេះ</string>
+    <string name="compare_keep_title">ទុកតែកំណែមួយមែនទេ?</string>
     <string name="compare_keep_text">“%1$s” នឹងផ្លាស់ទីទៅធុងសំរាម ដែលអ្នកអាចស្ដារវាវិញបានក្នុងរយៈពេល 30 ថ្ងៃ។\n\n“%2$s” នៅដដែល។</string>
     <string name="compare_move_to_trash">ផ្លាស់ទីទៅធុងសំរាម</string>
     <string name="compare_changed">កំណត់ចំណាំមួយទើបតែបានផ្លាស់ប្ដូរ ដូច្នេះគ្មានអ្វីត្រូវបានផ្លាស់ទីទេ។ សូមមើលការប្រៀបធៀបម្ដងទៀត។</string>
