@@ -38,8 +38,7 @@ internal fun sharedText(intent: Intent): SharedText? {
 /** A subject can be a whole paragraph. The length leaves room for what conflicts add to a name. */
 private fun nameFrom(subject: String): String? {
     val line = subject.replace(Regex("\\s+"), " ").trim()
-    val end = if (line.length > MAX_NAME && line[MAX_NAME - 1].isHighSurrogate()) MAX_NAME - 1 else MAX_NAME
-    return line.take(end).trim().ifEmpty { null }
+    return line.take(letterStart(line, MAX_NAME)).trim().ifEmpty { null }
 }
 
 private const val MAX_NAME = 100

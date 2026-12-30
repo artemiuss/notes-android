@@ -139,7 +139,7 @@ private fun LastRun(
         detail,
         Modifier.padding(top = 4.dp),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        style = MaterialTheme.typography.bodySmall,
+        style = MaterialTheme.typography.bodySmall.ofUser(),
     )
     val lastSuccess = status.lastSuccessAt
     if (problem && lastSuccess != null) Text(
@@ -191,14 +191,14 @@ private fun RemovalCard(notes: List<Note>, modifier: Modifier, answer: (remove: 
     Text(
         notes.joinToString("\n") { "• ${it.name}" },
         Modifier.padding(vertical = 8.dp),
-        style = MaterialTheme.typography.bodyMedium,
+        style = MaterialTheme.typography.bodyMedium.ofUser(),
     )
 }
 
 @Composable
 private fun MissingCard(note: Note, modifier: Modifier, onDelete: () -> Unit, onUpload: () -> Unit) = Card(modifier) {
     StateLabel(NoteState.NOT_IN_DRIVE, Modifier.padding(bottom = 8.dp))
-    Text(note.name, style = MaterialTheme.typography.titleMedium)
+    Text(note.name, style = MaterialTheme.typography.titleMedium.ofUser())
     Explanation(stringResource(R.string.not_in_drive_explanation))
     Actions {
         TextButton(onDelete) { ButtonText(R.string.delete_from_phone) }
@@ -212,7 +212,7 @@ private fun LinkCard(note: Note, modifier: Modifier, onOpen: () -> Unit) =
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 StateLabel(note.state(hasFolder = true), Modifier.padding(bottom = 8.dp))
-                Text(note.name, style = MaterialTheme.typography.titleMedium)
+                Text(note.name, style = MaterialTheme.typography.titleMedium.ofUser())
             }
             PlainIcon(R.drawable.ic_open, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -239,10 +239,10 @@ private fun EventRow(event: Event) = Row(
     Column(Modifier.weight(1f)) {
         val body = MaterialTheme.typography.bodyMedium
         Text(stringResource(text), style = body.copy(fontWeight = FontWeight.Medium))
-        event.noteName?.let { Text(it, color = colors.onSurfaceVariant, style = body) }
+        event.noteName?.let { Text(it, color = colors.onSurfaceVariant, style = body.ofUser()) }
         event.detail?.let {
             val detail = if (event.kind == Event.Kind.NAME_REPLACED) stringResource(R.string.event_previous_name, it) else it
-            Text(detail, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            Text(detail, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall.ofUser())
         }
     }
     Text(formatWhen(event.at), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)

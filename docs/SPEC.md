@@ -71,7 +71,8 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - tools for the boxes of a note: move done entries to the end of their list, uncheck all, delete done entries, see section 7;
 - a widget that shows one chosen note, with boxes that can be ticked on the home screen, see section 7. There can be several, with the same or different notes;
 - a new folder in Google Drive from the choice of the folder, also in My Drive itself, see section 4;
-- a check for a new version on GitHub, by a button or, if switched on, once a day, and an update from within the app, see section 8.
+- a check for a new version on GitHub, by a button or, if switched on, once a day, and an update from within the app, see section 8;
+- about 60 languages, translated by an AI and not yet read by native speakers, and texts from right to left, see section 7.
 
 **Not included:** subfolders, attachments and images, Google Docs, automatic conflict merging, other cloud services.
 
@@ -377,6 +378,18 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 - "Move done entries to the end" changes only the order of whole entries. Nested lists are sorted in the same way, and each stays in its entry. Blank lines keep their places, and numbers are not changed.
 - "Delete done entries" never deletes an open box. A done entry with an open one inside, at any depth, stays with its text, and only the done entries inside of it that have no open ones are deleted. Here, an open box in a quote counts too, and so does one that only the highlighting or only the formatted view takes for code. All else inside of a done entry is deleted with it: text, code and entries without a box. Of the blank lines around it, those on one side go too. If nothing can be deleted because of open entries, the message says so.
 - An entry with a block of code that does not end inside of it is neither moved nor deleted.
+
+**Languages and scripts.** The language of the app decides the layout of the screens. The direction of a text depends on its own letters, so an Arabic note looks right in the English app and the other way round.
+
+- The first letter of a line decides on which side it begins, as everywhere on Android. The x of a ticked box does not count, or the line would change its side with every tap. Before Android 10 it does count in the editor, because the app cannot change it there, and so it does in the view of a previous version. Lines without letters go with the first letter of the note.
+- Without wrapping, all lines stand on one side, the one of the first letter of the note. Android would put lines in the other direction at the far end of a very wide page, where nobody finds them. Of a long line in the other direction, the end is seen first.
+- In the formatted view, a quote, a table or an entry of a list with all that is inside it has one side. Code is always written from left to right there. In the editor, code follows the rule for lines, so in an Arabic or Hebrew note a line with nothing but a bracket stands on the right, and the bracket is mirrored. The text itself does not change.
+- Line numbers are always on the left, in the editor and in the comparison: a note can have lines in both directions.
+- Names and beginnings of notes are read in their own direction, but all entries of a list on the screen begin on the same side.
+- The arrows for undo and redo and for the indentation are turned round in Arabic and Hebrew. Android itself does not turn those for undo in its own menus, but its newer icons for apps do, and the arrow for "Back" beside them is turned round as well.
+- Numbers and dates have the digits that Android uses for the language. Line numbers have those of the computer.
+- The search also finds other ways to write the same letters if what was entered is not there: accents as separate signs, as files from a Mac have them, and letters of full width as in Japanese texts. The text is not changed for this, and what is replaced is exactly what is shown.
+- A long text is never cut inside a letter: not between a letter and its accents or vowel signs, and not inside an emoji.
 
 **Other rules.**
 

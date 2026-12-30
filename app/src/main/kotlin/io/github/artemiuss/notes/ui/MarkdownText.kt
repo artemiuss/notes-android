@@ -20,7 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.DisableSelection
@@ -44,6 +44,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
@@ -62,6 +63,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -103,7 +105,7 @@ internal fun MarkdownText(
         val shown = page ?: return@BoxWithConstraints
         val look = MarkdownLook(
             body = settings.copy(typeface = NoteTypeface.SANS).noteTextStyle().copy(lineHeightStyle = EVEN_LINES),
-            code = code.noteTextStyle().copy(lineHeightStyle = EVEN_LINES),
+            code = code.noteTextStyle().copy(lineHeightStyle = EVEN_LINES, textDirection = TextDirection.Ltr),
             codePaint = rememberNotePaint(code),
             colors = MaterialTheme.colorScheme,
             // Half of the screen stays for the text.
@@ -120,8 +122,11 @@ internal fun MarkdownText(
         }
         SelectionContainer {
             LazyColumn(Modifier.fillMaxSize(), state, PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
-                items(shown.rows, contentType = { it.content::class }) { row ->
-                    Nested(row, look) { Content(row.content, shown, look, scrolls, open) }
+                itemsIndexed(shown.rows, contentType = { _, it -> it.content::class }) { index, row ->
+                    val direction = shown.fromRight[index]?.toLayoutDirection() ?: LocalLayoutDirection.current
+                    InDirection(direction) {
+                        Nested(row, look) { Content(row.content, shown, look, scrolls, open) }
+                    }
                 }
             }
         }
@@ -164,6 +169,9 @@ private class Page(val rows: List<MarkdownRow>, meter: RowMeter) {
     /** For the tables. */
     val columns = HashMap<MarkdownRow.Table, List<Dp>>()
 
+    /** Whether a row begins on the right. Null if there is no letter in the whole note. */
+    val fromRight = directions(rows)
+
     /** For the code. All parts of a block get the same width, otherwise they would scroll apart. */
     val widths = HashMap<MarkdownRow.CodeBlock, Dp>()
 
@@ -174,6 +182,28 @@ private class Page(val rows: List<MarkdownRow>, meter: RowMeter) {
             else -> {}
         }
     }
+}
+
+/**
+ * The first letter of a paragraph, a table, a quote or an entry of a list with all that is inside it decides, because its
+ * marks are all on one side. Without a letter, the row goes with the note. Code does not count.
+ */
+private fun directions(rows: List<MarkdownRow>): List<Boolean?> {
+    val found = HashMap<Any, Boolean>()
+    fun block(row: MarkdownRow): Any = row.containers.firstOrNull() ?: (row.content as? MarkdownRow.TableRow)?.table ?: row
+    for (row in rows) {
+        val block = block(row)
+        if (block in found) continue
+        val texts = when (val content = row.content) {
+            is MarkdownRow.Paragraph -> listOf(content.text)
+            is MarkdownRow.Title -> listOf(content.text)
+            is MarkdownRow.TableRow -> content.cells
+            is MarkdownRow.Code, MarkdownRow.Rule -> emptyList()
+        }
+        texts.firstNotNullOfOrNull { isRightToLeft(it.text) }?.let { found[block] = it }
+    }
+    val note = rows.firstNotNullOfOrNull { found[block(it)] }
+    return rows.map { found[block(it)] ?: note }
 }
 
 /** Measures without Compose, because this can be done on any thread. */
@@ -347,8 +377,12 @@ private fun Rich(
     open: (String) -> Unit,
     modifier: Modifier,
     style: TextStyle,
-    align: TextAlign = TextAlign.Start,
-) = Text(remember(text, look) { text.styled(look, open) }, modifier, textAlign = align, style = style)
+    align: TextAlign? = null,
+) {
+    // On the side of the bullets, also if an entry is in another language.
+    val aligned = style.ofUser().run { if (align == null) this else copy(textAlign = align) }
+    Text(remember(text, look) { text.styled(look, open) }, modifier, style = aligned)
+}
 
 private fun RichText.styled(look: MarkdownLook, open: (String) -> Unit): AnnotatedString = buildAnnotatedString {
     append(text)
@@ -373,7 +407,7 @@ private fun RichText.styled(look: MarkdownLook, open: (String) -> Unit): Annotat
 }
 
 @Composable
-private fun Code(code: MarkdownRow.Code, look: MarkdownLook, width: Dp, scroll: ScrollState) {
+private fun Code(code: MarkdownRow.Code, look: MarkdownLook, width: Dp, scroll: ScrollState) = InDirection(LayoutDirection.Ltr) {
     val top = if (code.index == 0) 8.dp else 0.dp
     val bottom = if (code.index == code.block.pieces.lastIndex) 8.dp else 0.dp
     Box(
@@ -412,8 +446,9 @@ private fun TableRow(row: MarkdownRow.TableRow, look: MarkdownLook, columns: Lis
                     if (header) look.body.copy(fontWeight = FontWeight.Bold) else look.body,
                     when (row.table.alignments[index]) {
                         TableCell.Alignment.CENTER -> TextAlign.Center
-                        TableCell.Alignment.RIGHT -> TextAlign.End
-                        TableCell.Alignment.LEFT, null -> TextAlign.Start
+                        TableCell.Alignment.RIGHT -> TextAlign.Right
+                        TableCell.Alignment.LEFT -> TextAlign.Left
+                        null -> null
                     },
                 )
             }

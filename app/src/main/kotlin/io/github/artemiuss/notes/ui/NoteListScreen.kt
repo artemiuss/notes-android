@@ -365,7 +365,8 @@ private fun SortBar(settings: Settings, change: ((Settings) -> Settings) -> Unit
 /** Does not grow with the font: the round button would cut it off. The button's description has the number too. */
 @Composable
 private fun Count(number: Int) = Badge {
-    with(LocalDensity.current) { Text("$number", fontSize = 11.dp.toSp(), lineHeight = 16.dp.toSp()) }
+    val text = formatNumber(number, LocalConfiguration.current.locales[0])
+    with(LocalDensity.current) { Text(text, fontSize = 11.dp.toSp(), lineHeight = 16.dp.toSp()) }
 }
 
 @Composable
@@ -418,7 +419,7 @@ private fun NoteRow(
         fontFamily = font,
         overflow = TextOverflow.Ellipsis,
         maxLines = 1,
-        style = MaterialTheme.typography.bodyMedium,
+        style = MaterialTheme.typography.bodyMedium.ofUser(),
     )
     Box(modifier) {
         Column(
@@ -447,7 +448,7 @@ private fun NoteRow(
                         },
                         Modifier.alignByBaseline(),
                         fontFamily = font,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleMedium.ofUser(),
                     )
                 }
                 // With a text below, a compact entry has the size and the date on the right side of its two lines.

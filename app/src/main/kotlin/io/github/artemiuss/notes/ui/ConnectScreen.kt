@@ -354,7 +354,7 @@ private fun FolderRow(
     Alignment.CenterVertically,
 ) {
     PlainIcon(icon, tint = MaterialTheme.colorScheme.primary)
-    Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+    Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.ofUser())
     end()
 }
 

@@ -76,11 +76,21 @@ private fun withoutTick(line: String): String {
     return line.replaceRange(mark.range, " ")
 }
 
-/** Where [query] starts in [text] after [from]. Upper and lower case are the same, and the matches do not overlap. */
-fun findAll(text: CharSequence, query: String, from: Int = 0): List<Int> {
+/**
+ * Where [query] starts in [text] after [from]. Upper and lower case are the same, and the matches do not overlap. With
+ * [letters], a match does not end inside a letter, for example before an accent.
+ */
+fun findAll(text: CharSequence, query: String, from: Int = 0, letters: Boolean = false): List<Int> {
     // Half of an emoji is not a match: without it, the other half could not be saved.
     if (query.isEmpty() || query.first().isLowSurrogate() || query.last().isHighSurrogate()) return emptyList()
     return generateSequence(text.indexOf(query, from, ignoreCase = true)) {
         text.indexOf(query, it + query.length, ignoreCase = true)
-    }.takeWhile { it >= 0 }.toList()
+    }.takeWhile { it >= 0 }.filter { !letters || !isInsideLetter(text, it + query.length) }.toList()
 }
+
+private fun isInsideLetter(text: CharSequence, position: Int): Boolean {
+    val next = text.getOrNull(position) ?: return false
+    return next in '\u1160'..'\u11FF' || next.category in ACCENTS   // the first ones are parts of Korean letters
+}
+
+private val ACCENTS = setOf(CharCategory.NON_SPACING_MARK, CharCategory.COMBINING_SPACING_MARK, CharCategory.ENCLOSING_MARK)

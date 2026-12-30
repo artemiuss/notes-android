@@ -57,8 +57,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.artemiuss.notes.R
@@ -126,7 +128,7 @@ internal fun ChooseVersionScreen(
                 Arrangement.Center,
             ) {
                 val label = if (partner.isConflictCopyOf(note)) copyLabel(partner) else originalLabel(partner, note)
-                Text(partner.name, style = MaterialTheme.typography.titleMedium)
+                Text(partner.name, style = MaterialTheme.typography.titleMedium.ofUser())
                 Secondary(stringResource(R.string.reason_and_time, label, formatWhen(partner.editedAt)))
             }
             HorizontalDivider()
@@ -351,7 +353,11 @@ private fun FoldedRow(lines: Int, onClick: () -> Unit) = Box(
 /** How the text of the note looks, as in the editor. */
 private class TextLook(style: TextStyle, val paint: Paint, val density: Density) {
     /** Here each line is a text of its own, which normally loses the space above and below it. */
-    val style = style.copy(lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))
+    val style = style.copy(
+        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+        textDirection = TextDirection.Ltr,
+    )
+    val fromRight = this.style.copy(textDirection = TextDirection.Rtl)
     val number = this.style.copy(fontSize = style.fontSize * NUMBER_SIZE)
 }
 
@@ -384,26 +390,30 @@ private fun DiffRow(diff: TextDiff, row: TextDiff.Row, numbers: Dp?, look: TextL
         val description = stringResource(side.spoken, text.ifBlank { stringResource(R.string.compare_empty_line) })
         Modifier.clearAndSetSemantics { contentDescription = description }
     }
-    Row(Modifier.fillMaxWidth().background(side?.line ?: Color.Transparent).then(spoken).padding(start = 8.dp, end = 16.dp)) {
-        DisableSelection {
-            if (numbers != null) Text(
-                if (row.part == 0) (row.line + 1).toString() else "",
-                Modifier.width(numbers).alignByBaseline().clearAndSetSemantics {},
-                color = side?.text ?: MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.End,
-                softWrap = false,
-                style = look.number,
-            )
-            val width = with(look.density) { look.paint.measureText("0").toDp() }
-            Text(
-                side?.sign.orEmpty(),
-                Modifier.padding(start = 6.dp, end = 10.dp).widthIn(min = width).alignByBaseline(),
-                color = side?.text ?: Color.Unspecified,
-                fontWeight = FontWeight.Bold,
-                style = look.style,
-            )
+    // As in the editor, the numbers are always on the left. A note can have lines in both directions.
+    InDirection(LayoutDirection.Ltr) {
+        Row(Modifier.fillMaxWidth().background(side?.line ?: Color.Transparent).then(spoken).padding(start = 8.dp, end = 16.dp)) {
+            DisableSelection {
+                if (numbers != null) Text(
+                    if (row.part == 0) (row.line + 1).toString() else "",
+                    Modifier.width(numbers).alignByBaseline().clearAndSetSemantics {},
+                    color = side?.text ?: MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.End,
+                    softWrap = false,
+                    style = look.number,
+                )
+                val width = with(look.density) { look.paint.measureText("0").toDp() }
+                Text(
+                    side?.sign.orEmpty(),
+                    Modifier.padding(start = 6.dp, end = 10.dp).widthIn(min = width).alignByBaseline(),
+                    color = side?.text ?: Color.Unspecified,
+                    fontWeight = FontWeight.Bold,
+                    style = look.style,
+                )
+            }
+            val style = if (remember(text) { isRightToLeft(text) } == true) look.fromRight else look.style
+            Text(shown, Modifier.weight(1f).alignByBaseline(), inlineContent = tabs, style = style)
         }
-        Text(shown, Modifier.weight(1f).alignByBaseline(), inlineContent = tabs, style = look.style)
     }
 }
 

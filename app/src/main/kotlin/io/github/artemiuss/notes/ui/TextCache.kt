@@ -47,15 +47,21 @@ class TextCache(private val notes: Notes, private val io: CoroutineDispatcher = 
         notes.mapNotNull { note ->
             ensureActive()
             val text = texts[note.text] ?: read(note.text)?.also { texts[note.text] = it }
-            val at = text?.indexOf(query, ignoreCase = true) ?: -1
-            val excerpt = if (at >= 0) excerpt(text!!, at, at + query.length) else null
-            val inName = note.name.indexOf(query, ignoreCase = true)
+            val excerpt = text?.let { find(it, query) }?.let { excerpt(text, it.first, it.last + 1) }
+            val inName = find(note.name, query)
             when {
-                inName >= 0 -> Found(note, excerpt, inName..<inName + query.length)
+                inName != null -> Found(note, excerpt, inName)
                 excerpt != null -> Found(note, excerpt)
                 else -> null
             }
         }.sortedBy { it.name == null }
+    }
+
+    private fun find(text: String, query: String): IntRange? {
+        val at = text.indexOf(query, ignoreCase = true)
+        if (at >= 0) return at..<at + query.length
+        val other = otherSpelling(query, text) ?: return null
+        return findAll(text, other, letters = true).first().let { it..<it + other.length }
     }
 
     private fun read(hash: TextHash): String? = try {
@@ -66,22 +72,28 @@ class TextCache(private val notes: Notes, private val io: CoroutineDispatcher = 
 
     companion object {
         private const val PREVIEW = 200
+
+        /** In narrow letters. */
         private const val BEFORE_MATCH = 24
         private val SPACE = Regex("\\s+")
 
         fun beginning(text: String): String {
             val start = text.indexOfFirst { !it.isWhitespace() }
             if (start < 0) return ""
-            return text.substring(start, minOf(start + 2 * PREVIEW, text.length)).replace(SPACE, " ").take(PREVIEW).trimEnd()
+            val beginning = text.substring(start, maxOf(start, letterStart(text, start + 2 * PREVIEW))).replace(SPACE, " ")
+            return beginning.take(letterStart(beginning, PREVIEW)).trimEnd()
         }
 
         fun excerpt(text: String, start: Int, end: Int): Excerpt {
-            var from = maxOf(0, start - BEFORE_MATCH)
+            var from = start
+            var room = BEFORE_MATCH
+            while (from > 0 && room > 0) room -= if (isWide(text[--from])) 2 else 1
+            from = letterStart(text, from)
             // Begin with a whole word if there is one.
             if (from > 0) from = text.indexOfAny(charArrayOf(' ', '\n'), from).takeIf { it in from..<start }?.plus(1) ?: from
             val before = (if (from > 0) "…" else "") + text.substring(from, start).replace(SPACE, " ").trimStart()
             val match = text.substring(start, end).replace(SPACE, " ")
-            val after = text.substring(end, minOf(end + PREVIEW, text.length)).replace(SPACE, " ").trimEnd()
+            val after = text.substring(end, maxOf(end, letterStart(text, end + PREVIEW))).replace(SPACE, " ").trimEnd()
             return Excerpt(before + match + after, before.length, before.length + match.length)
         }
     }

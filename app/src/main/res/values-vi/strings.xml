@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Ghi chú</string>
+    <string name="back">Quay lại</string>
+    <string name="cancel">Hủy</string>
+    <string name="clear">Xóa từ khóa</string>
+    <string name="connect">Kết nối Google Drive</string>
+    <string name="connect_short">Kết nối</string>
+    <string name="choose_folder">Chọn thư mục</string>
+    <string name="decide">Quyết định</string>
+    <string name="delete">Xóa</string>
+    <string name="got_it">Đã hiểu</string>
+    <string name="more_options">Tùy chọn khác</string>
+    <string name="name">Tên</string>
+    <string name="open">Mở</string>
+    <string name="previous_versions">Các phiên bản trước</string>
+    <string name="rename">Đổi tên</string>
+    <string name="restore">Khôi phục</string>
+    <string name="sort_selected">Đã chọn</string>
+    <string name="sign_in">Đăng nhập</string>
+    <string name="sign_out">Đăng xuất</string>
+    <string name="sync">Đồng bộ</string>
+    <string name="syncing">Đang đồng bộ…</string>
+    <string name="trash">Thùng rác</string>
+    <string name="try_again">Thử lại</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="yesterday">Hôm qua</string>
+    <string name="last_sync">Đồng bộ lần cuối: %1$s</string>
+    <string name="note_text">Nội dung ghi chú</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Đã chuyển vào thùng rác</string>
+    <string name="message_connect_first">Hãy kết nối Google Drive để đồng bộ ghi chú</string>
+    <string name="message_failed">Không thực hiện được. Không có gì thay đổi.</string>
+    <string name="message_folder">Đã kết nối với thư mục “%1$s”</string>
+    <string name="message_restored">Đã khôi phục thành “%1$s”</string>
+    <string name="message_signed_out">Đã đăng xuất</string>
+    <string name="message_settings_lost">Dữ liệu cài đặt bị hỏng nên đã trở về mặc định. Các ghi chú không còn được ghim, nhưng nội dung không bị ảnh hưởng.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Xung đột: bản trên Drive</string>
+    <string name="state_conflict_phone">Xung đột: bản trên điện thoại</string>
+    <string name="state_damaged">Bị hỏng trên điện thoại này</string>
+    <string name="state_not_in_drive">Không có trên Drive</string>
+    <string name="state_only_on_phone">Chỉ có trên điện thoại này</string>
+    <string name="state_recovered">Nội dung tìm lại được</string>
+    <string name="state_removal_approved">Sẽ bị gỡ trong lần đồng bộ tới</string>
+    <string name="state_removal_asked">Đã bị gỡ khỏi Drive?</string>
+    <string name="state_synced">Đã đồng bộ</string>
+    <string name="state_waiting">Đang chờ tải lên</string>
+
+    <!-- Note list -->
+    <string name="notes">Ghi chú</string>
+    <string name="new_note">Ghi chú mới</string>
+    <string name="new_note_name">Ghi chú mới.md</string>
+    <string name="no_notes">Chưa có ghi chú nào. Nhấn vào + để viết ghi chú đầu tiên.</string>
+    <string name="date">Ngày</string>
+    <string name="sorted">Sắp xếp: %1$s</string>
+    <string name="sort_newest">Mới nhất trước</string>
+    <string name="sort_oldest">Cũ nhất trước</string>
+    <string name="sort_a_z">Tên, từ A đến Z</string>
+    <string name="sort_z_a">Tên, từ Z đến A</string>
+    <string name="search">Tìm kiếm</string>
+    <string name="search_hint">Tìm theo tên và nội dung</string>
+    <string name="close_search">Đóng tìm kiếm</string>
+    <string name="nothing_found">Không tìm thấy kết quả nào cho “%1$s”</string>
+    <string name="banner_unsaved">Không lưu được nội dung của “%1$s”. Đừng đóng ứng dụng; ứng dụng vẫn đang tiếp tục thử lưu.</string>
+    <string name="banner_sign_in">Quá trình đồng bộ đã dừng: Google yêu cầu bạn đăng nhập lại. Các ghi chú vẫn an toàn trên điện thoại này.</string>
+    <string name="banner_not_connected">Ghi chú của bạn chỉ có trên điện thoại này. Hãy kết nối Google Drive để đồng bộ.</string>
+    <string name="banner_no_folder">Hãy chọn thư mục trên Google Drive có ghi chú của bạn.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Chưa lưu</string>
+    <string name="editor_saving">Đang lưu…</string>
+    <string name="editor_waiting">Đã lưu trên điện thoại, đang chờ tải lên</string>
+    <string name="save_failed">Không lưu được nội dung trên điện thoại. Có thể đã hết dung lượng trống. Nội dung vẫn còn ở đây và ứng dụng vẫn đang tiếp tục thử lưu. Đừng đóng ứng dụng.</string>
+    <string name="notice_conflict_copy">Ghi chú này đã thay đổi trên Drive trong lúc bạn nhập. Nội dung của bạn hiện nằm trong bản sao riêng này. Ghi chú gốc chứa phiên bản trên Drive.</string>
+    <string name="notice_new_note">Ghi chú gốc đã bị gỡ trong lúc bạn nhập. Nội dung của bạn đã được lưu thành ghi chú mới “%1$s”.</string>
+    <string name="notice_removed">Ghi chú này đã bị gỡ và đang ở trong thùng rác. Nếu bạn sửa nội dung, nó sẽ trở thành một ghi chú mới.</string>
+    <string name="mark_conflict_phone">Ghi chú này đã được sửa cả trên điện thoại này và trên Drive. Bản sao này chứa phiên bản trên điện thoại này; ghi chú gốc chứa phiên bản trên Drive. Cả hai đều được giữ lại.</string>
+    <string name="mark_conflict_drive">Ghi chú này đã được sửa cả trên điện thoại này và trên Drive. Đây là phiên bản trên Drive; phiên bản trên điện thoại này nằm trong một bản sao riêng. Cả hai đều được giữ lại.</string>
+    <string name="mark_recovered">Nội dung này được viết trên một thiết bị khác và đã bị một lượt tải lên ghi đè. Ứng dụng đã lưu nó thành một ghi chú riêng.</string>
+    <string name="mark_recovered_several">Một lượt tải lên có thể đã ghi đè nội dung từ thiết bị khác. Các nội dung đó nằm trong các phiên bản trước của ghi chú này trong 30 ngày.</string>
+    <string name="mark_removal_asked">Nhiều ghi chú đã cùng lúc biến mất khỏi thư mục trên Drive và đây là một trong số đó.</string>
+    <string name="read_only_not_utf8">Tệp này không phải UTF-8 nên chỉ có thể đọc ở đây. Một số ký tự có thể hiển thị sai. Bạn có thể chỉnh sửa một bản sao ở dạng UTF-8, còn tệp này vẫn giữ nguyên.</string>
+    <string name="read_only_too_large">Tệp này lớn hơn 2 MB nên chỉ có thể đọc ở đây.</string>
+    <string name="damaged_explanation">Nội dung của ghi chú này bị hỏng trên điện thoại này. Nếu ghi chú có trên Drive, lần đồng bộ tới sẽ tải xuống lần nữa. Hãy xem cả các phiên bản trước.</string>
+    <string name="note_missing">Ghi chú này không còn nữa. Hãy tìm trong thùng rác.</string>
+    <string name="redo">Làm lại</string>
+    <string name="find_in_note">Tìm trong ghi chú</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">Kết quả trước</string>
+    <string name="find_next">Kết quả tiếp theo</string>
+    <string name="line_numbers">Số dòng</string>
+    <string name="current_line">Làm nổi bật dòng hiện tại</string>
+    <string name="highlight">Làm nổi bật Markdown</string>
+    <string name="auto_indent">Thụt lề dòng mới giống dòng trước</string>
+    <string name="auto_capitals">Viết hoa chữ cái đầu câu</string>
+    <string name="suggestions">Gợi ý và sửa từ</string>
+    <string name="line_spacing">Giãn cách dòng</string>
+    <string name="line_spacing_tight">Hẹp</string>
+    <string name="line_spacing_normal">Bình thường</string>
+    <string name="line_spacing_wide">Rộng</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Đồng bộ ngay</string>
+    <string name="never_synced">Chưa đồng bộ lần nào</string>
+    <string name="last_success">Đồng bộ thành công lần cuối: %1$s</string>
+    <string name="needs_attention">Cần chú ý</string>
+    <string name="activity">Hoạt động</string>
+    <string name="no_activity">Chưa có hoạt động nào.</string>
+    <string name="result_finished">Đã hoàn tất, không có vấn đề gì</string>
+    <string name="result_no_folder">Chưa kết nối thư mục nào trên Google Drive. Ghi chú chỉ có trên điện thoại này.</string>
+    <string name="result_already_running">Một lần đồng bộ khác vẫn đang chạy.</string>
+    <string name="result_cancelled">Quá trình đồng bộ bị gián đoạn. Lần đồng bộ tới sẽ tiếp tục.</string>
+    <string name="result_folder_unavailable">Thư mục không truy cập được trên Drive hoặc đang ở trong thùng rác của Drive. Không có ghi chú nào bị thay đổi vì việc này.</string>
+    <string name="result_sign_in_needed">Google yêu cầu bạn đăng nhập lại. Cho đến lúc đó, các thay đổi vẫn nằm trên điện thoại.</string>
+    <string name="result_drive_error">Không kết nối được với Google Drive hoặc yêu cầu bị từ chối. Các thay đổi vẫn nằm trên điện thoại và sẽ được gửi sau.</string>
+    <string name="database_unreadable">Không đọc được ghi chú trên điện thoại này. Ứng dụng chưa thay đổi hay xóa gì. Hãy đóng ứng dụng rồi mở lại. Nếu bạn đã cài đặt một phiên bản cũ hơn, hãy cài đặt lại phiên bản mới hơn.</string>
+    <string name="result_storage_error">Điện thoại không lưu được ghi chú. Hãy kiểm tra dung lượng trống.</string>
+    <string name="not_in_drive_explanation">Tệp đã bị xóa vĩnh viễn hoặc ứng dụng không còn quyền truy cập vào tệp. Ghi chú vẫn còn trên điện thoại này.</string>
+    <string name="delete_from_phone">Xóa khỏi điện thoại</string>
+    <string name="upload_again">Tải lên Drive lần nữa</string>
+    <string name="removals_explanation">Các ghi chú đó vẫn còn trên điện thoại này. Bạn có cố ý gỡ chúng không?</string>
+    <string name="remove_from_phone">Có, chuyển vào thùng rác</string>
+    <string name="keep_and_upload">Không, tải lên lần nữa</string>
+    <string name="event_uploaded">Đã tải lên</string>
+    <string name="event_downloaded">Đã tải xuống</string>
+    <string name="event_created">Đã tạo trên Drive</string>
+    <string name="event_trashed">Đã chuyển vào thùng rác trên Drive</string>
+    <string name="event_removed">Đã chuyển vào thùng rác trên điện thoại này</string>
+    <string name="event_deletion_cancelled">Đã hủy việc xóa vì ghi chú đã thay đổi trên Drive</string>
+    <string name="event_conflict">Xung đột, đã giữ cả hai phiên bản</string>
+    <string name="event_recovered">Đã tìm lại được nội dung bị ghi đè</string>
+    <string name="event_renamed">Đã đổi tên trên Drive</string>
+    <string name="event_name_replaced">Tên được đổi ở cả hai nơi, đã giữ tên trên Drive</string>
+    <string name="event_previous_name">Tên trên điện thoại: %1$s</string>
+    <string name="event_not_in_drive">Không tìm thấy trên Drive</string>
+    <string name="event_history_unavailable">Không kiểm tra được liệu có nội dung chỉnh sửa nào bị ghi đè hay không</string>
+    <string name="event_failed">Chưa đồng bộ</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Ghi chú được giữ trong thùng rác này trong 30 ngày.</string>
+    <string name="trash_empty">Thùng rác trống. Ghi chú đã xóa được giữ ở đây trong 30 ngày.</string>
+    <string name="versions_hint">Nội dung bị thay thế khi đồng bộ và những thay đổi mà bạn đã chọn không lưu sẽ nằm ở đây trong 30 ngày. Nút “Khôi phục” sẽ tạo một ghi chú mới.</string>
+    <string name="versions_empty">Không có phiên bản trước nào. Nội dung bị thay thế khi đồng bộ và những thay đổi mà bạn chọn không lưu sẽ nằm ở đây trong 30 ngày.</string>
+    <string name="reason_deleted_on_phone">Đã xóa trên điện thoại này</string>
+    <string name="reason_removed_in_drive">Đã bị xóa hoặc di chuyển trên Drive</string>
+    <string name="reason_folder_changed">Đã đổi thư mục hoặc tài khoản Drive</string>
+    <string name="reason_previous_version">Đã được thay bằng phiên bản trên Drive</string>
+    <string name="reason_overwritten">Bị một lượt tải lên ghi đè trên Drive</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Xem nội dung</string>
+    <string name="saved_damaged">Nội dung này bị hỏng trên điện thoại nên không hiển thị được.</string>
+    <string name="saved_missing">Mục này không còn trong thùng rác nữa.</string>
+
+    <!-- Settings -->
+    <string name="settings">Cài đặt</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Nếu không kết nối, ghi chú chỉ nằm trên điện thoại này</string>
+    <string name="account">Tài khoản</string>
+    <string name="folder">Thư mục</string>
+    <string name="no_folder">Chưa chọn</string>
+    <string name="sign_out_explanation">Trước tiên, ứng dụng sẽ cho biết điều gì xảy ra với các ghi chú</string>
+    <string name="theme">Giao diện</string>
+    <string name="theme_system">Theo hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="typeface_monospace">Phông đơn cách của hệ thống</string>
+    <string name="typeface_sans">Phông không chân</string>
+    <string name="wrap_lines">Tự động xuống dòng</string>
+    <string name="font_size">Cỡ chữ</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Tưới cây</string>
+    <string name="lists">Danh sách</string>
+    <string name="density_comfortable">Thoáng</string>
+    <string name="density_compact">Gọn, nhiều ghi chú hơn trên màn hình</string>
+    <string name="show_previews">Hiện phần đầu của nội dung</string>
+    <string name="about">Giới thiệu</string>
+    <string name="licenses">Giấy phép</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Ứng dụng lưu ghi chú của bạn dưới dạng tệp .md và .txt thông thường trong thư mục Google Drive do bạn chọn.</string>
+    <string name="sign_in_privacy">Google sẽ yêu cầu quyền truy cập vào Google Drive. Ghi chú chỉ được truyền giữa điện thoại này và Google Drive.</string>
+    <string name="sign_in_google">Đăng nhập bằng Google</string>
+    <string name="sign_in_refused">Chưa được cấp quyền truy cập. Nếu không có quyền này thì không thể đồng bộ.</string>
+    <string name="drive_unreachable">Không kết nối được với Google Drive. Hãy kiểm tra kết nối mạng.</string>
+    <string name="my_drive">Drive của tôi</string>
+    <string name="folder_explanation">Hãy mở thư mục có ghi chú của bạn. Các tệp .md và .txt trong đó sẽ được đồng bộ, còn thư mục con thì không.</string>
+    <string name="no_subfolders">Không có thư mục con ở đây</string>
+    <string name="use_this_folder">Dùng thư mục này</string>
+    <string name="connect_folder">Kết nối thư mục</string>
+    <string name="change_folder">Đổi thư mục</string>
+    <string name="new_folder">Thư mục mới: %1$s</string>
+    <string name="old_folder">Thư mục hiện tại: %1$s</string>
+    <string name="checking_notes">Đang kiểm tra xem ghi chú nào đã an toàn trên Drive…</string>
+    <string name="changing_folder">Đang kiểm tra các lượt tải lên chưa xong và đổi kết nối…</string>
+    <string name="no_notes_affected">Không có ghi chú nào trên điện thoại này nên ở đây không có gì thay đổi.</string>
+    <string name="confirmed_explanation">Các ghi chú này sẽ được chuyển từ điện thoại này vào thùng rác của ứng dụng và nằm ở đó trong 30 ngày. Các tệp trên Drive không bị ảnh hưởng.</string>
+    <string name="others_explanation">Nội dung của chúng không có trên Drive hoặc không kiểm tra được. Bản duy nhất có thể đang nằm trên điện thoại này.</string>
+    <string name="others_keep">Giữ lại và tải lên thư mục mới</string>
+    <string name="others_keep_sign_out">Giữ lại trên điện thoại này</string>
+    <string name="others_trash">Chuyển vào thùng rác của ứng dụng, giữ ở đó 30 ngày</string>
+    <string name="change_unsaved">Không lưu được nội dung của một ghi chú đang mở. Hãy quay lại ghi chú đó trước.</string>
+    <string name="change_unreachable">Không kết nối được với Google Drive để kiểm tra một lượt tải lên chưa xong. Không có gì thay đổi. Hãy thử lại khi có kết nối mạng.</string>
+    <string name="change_sign_in_title">Trước tiên, hãy đăng nhập vào tài khoản cũ</string>
+    <string name="change_sign_in">Một lượt tải lên đã bị gián đoạn. Ứng dụng phải kiểm tra trên Drive xem lượt tải lên đó có ghi đè nội dung chỉnh sửa từ thiết bị khác hay không. Hiện chưa có gì thay đổi.</string>
+    <string name="skip_check_explanation">Nếu không thể đăng nhập vào tài khoản đó nữa, bạn có thể tiếp tục mà không kiểm tra. Ghi chú trên điện thoại này không bị ảnh hưởng, nhưng nếu nội dung chỉnh sửa từ thiết bị khác đã bị ghi đè, ứng dụng sẽ không thể tìm lại được.</string>
+    <string name="skip_check">Tiếp tục mà không kiểm tra</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="other">Đồng bộ, %1$d ghi chú cần chú ý</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="other">%1$d ghi chú đã biến mất khỏi thư mục trên Drive. Bạn có cố ý gỡ chúng không?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="other">%1$d ghi chú đã biến mất khỏi thư mục trên Drive</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="other">Không đồng bộ được %1$d ghi chú. Lần đồng bộ tới sẽ thử lại.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="other">Còn %1$d ngày</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="other">%1$d ghi chú trên điện thoại này sẽ được tải lên thư mục này. Ghi chú trong thư mục sẽ được tải xuống. Không có gì bị xóa.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="other">%1$d ghi chú đã an toàn trên Drive</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="other">%1$d ghi chú có thể chỉ có trên điện thoại này</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Ghim lên đầu</string>
+    <string name="unpin">Bỏ ghim</string>
+    <string name="pinned">Đã ghim</string>
+    <string name="share">Chia sẻ</string>
+    <string name="share_empty">Không có nội dung để chia sẻ</string>
+    <string name="share_too_long">Ghi chú này quá dài nên Android không chuyển được sang ứng dụng khác</string>
+    <string name="received_empty">Chưa lưu gì: không có văn bản nào trong đó</string>
+    <string name="received_not_saved">Không lưu được nội dung được chia sẻ. Có thể đã hết dung lượng trống. Đừng đóng ứng dụng; ứng dụng vẫn đang tiếp tục thử lưu.</string>
+    <string name="behaviour">Ứng dụng</string>
+    <string name="app_lock">Khóa ứng dụng</string>
+    <string name="app_lock_explanation">Yêu cầu vân tay, khuôn mặt hoặc mã PIN của điện thoại khi bạn mở ứng dụng. Tính năng này giúp người đang cầm điện thoại đã mở khóa của bạn không xem được ghi chú. Ghi chú không được mã hóa.</string>
+    <string name="open_last">Mở ghi chú gần nhất</string>
+    <string name="open_last_explanation">Bắt đầu bằng ghi chú đang mở khi bạn rời khỏi ứng dụng</string>
+    <string name="language">Ngôn ngữ</string>
+    <string name="language_explanation">Mở phần cài đặt của điện thoại cho ứng dụng này</string>
+    <string name="version">Phiên bản %1$s</string>
+    <string name="source_code">Mã nguồn</string>
+    <string name="locked">Ghi chú của bạn đang bị khóa</string>
+    <string name="unlock">Mở khóa</string>
+    <string name="unlock_title">Mở khóa ghi chú của bạn</string>
+    <string name="lock_on_title">Bật khóa ứng dụng</string>
+    <string name="lock_off_title">Tắt khóa ứng dụng</string>
+    <string name="message_no_screen_lock">Trước tiên, hãy đặt mã PIN, hình mở khóa hoặc mật khẩu trong phần cài đặt của điện thoại. Khóa ứng dụng sẽ dùng phương thức đó.</string>
+    <string name="message_lock_off">Khóa ứng dụng hiện đã tắt vì điện thoại không còn khóa màn hình</string>
+    <string name="symbol_row">Hàng ký hiệu phía trên bàn phím</string>
+    <string name="symbol_task">Hộp đánh dấu</string>
+    <string name="symbol_list">Mục danh sách</string>
+    <string name="symbol_heading">Tiêu đề</string>
+    <string name="symbol_outdent">Giảm thụt lề</string>
+    <string name="symbol_indent">Tăng thụt lề</string>
+    <string name="symbol_bold">Đậm</string>
+    <string name="symbol_italic">Nghiêng</string>
+    <string name="symbol_code">Mã</string>
+    <string name="symbol_quote">Trích dẫn</string>
+    <string name="symbol_link">Đường liên kết</string>
+    <string name="symbol_strike">Gạch ngang</string>
+    <string name="full_screen">Toàn màn hình</string>
+    <string name="leave_full_screen">Thoát chế độ toàn màn hình</string>
+    <string name="copy_as_utf8">Tạo bản sao để chỉnh sửa</string>
+    <string name="widget_description">Tạo một ghi chú mới</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">So sánh</string>
+    <string name="compare_with_other">So sánh với phiên bản khác</string>
+    <string name="compare_from_drive">Trên Drive</string>
+    <string name="compare_from_phone">Trên điện thoại này</string>
+    <string name="compare_from_device">Từ “%1$s”</string>
+    <string name="compare_original">Ghi chú gốc</string>
+    <string name="compare_copy">Bản sao do xung đột</string>
+    <string name="compare_previous">Phiên bản trước</string>
+    <string name="compare_current">Nội dung hiện tại</string>
+    <string name="compare_choose">“%1$s” có nhiều phiên bản khác. Bạn muốn so sánh với phiên bản nào?</string>
+    <string name="compare_nothing">Ghi chú này không còn phiên bản nào khác. Có thể phiên bản đó đã được đổi tên, di chuyển hoặc xóa.</string>
+    <string name="compare_gone">“%1$s” không còn nữa. Hãy tìm trong thùng rác.</string>
+    <string name="compare_damaged">Nội dung của “%1$s” bị hỏng trên điện thoại này nên không so sánh được.</string>
+    <string name="compare_open">Mở “%1$s”</string>
+    <string name="compare_same">Nội dung giống nhau.</string>
+    <string name="compare_same_line_breaks">Nội dung giống nhau. Hai tệp chỉ khác ở cách lưu dấu ngắt dòng: theo kiểu Windows hoặc theo kiểu các hệ thống khác.</string>
+    <string name="compare_same_mark">Nội dung giống nhau. Hai tệp chỉ khác ở cách lưu dấu ngắt dòng hoặc ở một ký hiệu ẩn ở đầu tệp.</string>
+    <string name="compare_same_unreadable">Phần hiển thị được thì giống nhau, nhưng hai tệp thì không. Ít nhất một trong hai tệp không phải UTF-8.</string>
+    <string name="compare_rough">Hai nội dung này rất khác nhau nên một số dòng có ở cả hai có thể bị hiển thị là đã thay đổi.</string>
+    <string name="compare_not_utf8">Không phải UTF-8, một số ký tự có thể sai</string>
+    <string name="compare_unsaved">Chưa lưu. Cho đến khi lưu xong, phải giữ lại cả hai phiên bản.</string>
+    <string name="compare_with_current">So sánh với nội dung hiện tại</string>
+    <string name="compare_removed_lines">Các dòng bị xóa là của phiên bản này:</string>
+    <string name="compare_added_lines">Các dòng được thêm là của phiên bản này:</string>
+    <string name="compare_removed_line">Bị xóa: %1$s</string>
+    <string name="compare_added_line">Được thêm: %1$s</string>
+    <string name="compare_empty_line">dòng trống</string>
+    <string name="compare_unfold">Hiện các dòng này</string>
+    <string name="compare_keep">Giữ phiên bản này</string>
+    <string name="compare_keep_title">Chỉ giữ lại một phiên bản?</string>
+    <string name="compare_keep_text">“%1$s” sẽ được chuyển vào thùng rác. Bạn có thể khôi phục từ đó trong 30 ngày.\n\n“%2$s” vẫn giữ nguyên.</string>
+    <string name="compare_move_to_trash">Chuyển vào thùng rác</string>
+    <string name="compare_changed">Một trong hai ghi chú vừa thay đổi nên chưa có gì được chuyển đi. Hãy xem lại phần so sánh.</string>
+    <plurals name="compare_only_here">
+        <item quantity="other">%1$d dòng chỉ có trong phiên bản này</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="other">%1$d dòng không thay đổi</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Đọc</string>
+    <string name="edit_note">Chỉnh sửa</string>
+    <string name="typeface_serif">Phông có chân</string>
+    <string name="font">Phông chữ</string>
+    <string name="list_font">Phông chữ của danh sách ghi chú</string>
+    <string name="show_sizes">Hiện kích thước tệp</string>
+    <string name="open_links">Đường liên kết: gạch chân và nhấn để mở</string>
+    <string name="licenses_explanation">Các phông chữ và thư viện dùng cho văn bản có định dạng</string>
+    <string name="save">Lưu</string>
+    <string name="do_not_save">Không lưu</string>
+    <string name="save_question">Lưu các thay đổi?</string>
+    <string name="save_question_text">Nếu bạn không lưu, ghi chú sẽ trở lại nội dung trước đó. Những gì bạn đã nhập sẽ nằm trong “Các phiên bản trước” trong 30 ngày.</string>
+    <string name="save_question_new">Nếu bạn không lưu, ghi chú mới sẽ được chuyển vào thùng rác và nằm ở đó trong 30 ngày.</string>
+    <string name="message_discarded">Các thay đổi chưa được lưu</string>
+    <string name="reason_discarded">Không được lưu khi đóng ghi chú</string>
+    <string name="confirm_changes">Hỏi trước khi đóng ghi chú đã thay đổi</string>
+    <string name="confirm_changes_explanation">Ứng dụng không hỏi nữa sau khi bạn nhấn vào “Lưu”. Nội dung cũng được tự động lưu trong lúc bạn nhập nên sẽ không mất gì nếu ứng dụng bị dừng.</string>
+    <string name="separators">Đường kẻ giữa các ghi chú</string>
+    <string name="sign_in_other_account">Đây không phải là tài khoản sở hữu thư mục ghi chú của bạn. Hãy chọn tài khoản đó hoặc đăng xuất trong phần cài đặt trước.</string>
+    <string name="sign_in_not_available">Google không cho phép đăng nhập trên điện thoại này hoặc với phiên bản ứng dụng này. Cần có Dịch vụ của Google Play. Ghi chú của bạn vẫn nằm trên điện thoại.</string>
+    <string name="message_setting_failed">Không lưu được chế độ cài đặt này. Có thể bộ nhớ của điện thoại đã đầy.</string>
+
+    <string name="replace_in_note">Thay thế trong ghi chú</string>
+    <string name="replace_with">Thay thế bằng</string>
+    <string name="replace">Thay thế</string>
+    <string name="replace_all_short">Tất cả</string>
+    <string name="replace_all">Thay thế tất cả</string>
+    <string name="boxes">Hộp đánh dấu</string>
+    <string name="boxes_selected">Hộp đánh dấu trong các dòng đã chọn</string>
+    <string name="boxes_everywhere">Mọi hộp đánh dấu trong ghi chú</string>
+    <string name="boxes_move_done">Chuyển mục đã xong xuống cuối</string>
+    <string name="boxes_uncheck">Bỏ đánh dấu tất cả</string>
+    <string name="boxes_delete_done">Xóa mục đã xong</string>
+    <string name="message_replaced">Đã thay thế: %1$s</string>
+    <string name="message_boxes_moved">Đã chuyển xuống cuối: %1$s</string>
+    <string name="message_boxes_unchecked">Đã bỏ đánh dấu: %1$s</string>
+    <string name="message_boxes_deleted">Số mục đã xóa: %1$s</string>
+    <string name="message_nothing_to_change">Không có gì để thay đổi</string>
+    <string name="message_too_large">Ghi chú sẽ lớn hơn 2 MB. Không có gì thay đổi.</string>
+</resources>

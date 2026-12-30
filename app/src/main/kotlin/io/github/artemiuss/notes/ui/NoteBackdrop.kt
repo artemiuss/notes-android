@@ -2,6 +2,7 @@ package io.github.artemiuss.notes.ui
 
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Path
 import android.text.Layout
 import android.widget.EditText
 import androidx.core.graphics.withClip
@@ -59,9 +60,14 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
             if (field === value) return
             field = value
             counted = null
+            bothDirections = hasRightToLeft(value)
             links.clear()
         }
     private var counted: TextLines? = null
+
+    /** False for most notes, which can be drawn faster. */
+    var bothDirections = false
+        private set
 
     /** By line. Only those that were visible since the last change of the text. */
     private val links = HashMap<Int, List<NoteLink>>()
@@ -163,8 +169,9 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
                 val (start, end) = lines.start(line) + code.start to lines.start(line) + code.end
                 for (row in layout.getLineForOffset(start)..layout.getLineForOffset(end - 1)) {
                     if (row !in first..last || !shown(row, start, end)) continue
-                    val (a, b) = part(layout, row, start, end)
-                    canvas.drawRoundRect(shift + a, rows.textTop(row), shift + b, rows.textBottom(row), round, round, fill)
+                    for ((a, b) in parts(layout, row, start, end)) {
+                        canvas.drawRoundRect(shift + a, rows.textTop(row), shift + b, rows.textBottom(row), round, round, fill)
+                    }
                 }
             }
         }
@@ -183,9 +190,10 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
                 val (start, end) = lines.start(line) + link.start to lines.start(line) + link.end
                 for (row in layout.getLineForOffset(start)..layout.getLineForOffset(end - 1)) {
                     if (row !in first..last || !shown(row, start, end)) continue
-                    val (a, b) = part(layout, row, start, end)
                     val y = rows.offset + layout.getLineBaseline(row) + 3 * thickness
-                    canvas.drawRect(left - field.scrollX + a, y, left - field.scrollX + b, y + thickness, fill)
+                    for ((a, b) in parts(layout, row, start, end)) {
+                        canvas.drawRect(left - field.scrollX + a, y, left - field.scrollX + b, y + thickness, fill)
+                    }
                 }
             }
         }
@@ -210,8 +218,33 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
     private fun rowEnd(layout: Layout, row: Int): Float =
         if (layout.getParagraphDirection(row) == Layout.DIR_RIGHT_TO_LEFT) layout.getLineLeft(row) else layout.getLineRight(row)
 
-    /** From where to where the characters from [start] until [end] reach in a row, in pixels of the layout. */
-    fun part(layout: Layout, row: Int, start: Int, end: Int): Pair<Float, Float> {
+    private val selection = Path()
+
+    /**
+     * Where the characters from [start] until [end] are in a row, in pixels of the layout. If the row has text in both
+     * directions, they can be in several places, with other characters between them.
+     */
+    fun parts(layout: Layout, row: Int, start: Int, end: Int): List<Pair<Float, Float>> {
+        if (!bothDirections && layout.getParagraphDirection(row) == Layout.DIR_LEFT_TO_RIGHT) return listOf(part(layout, row, start, end))
+        layout.getSelectionPath(maxOf(start, layout.getLineStart(row)), minOf(end, layout.getLineEnd(row)), selection)
+        // One rectangle for each piece, as 5 corners with 3 numbers each: the way until there, x and y.
+        val corners = selection.approximate(0.5f)
+        if (corners.size % 15 != 0) return listOf(part(layout, row, start, end))
+        val (left, right) = layout.getLineLeft(row) to layout.getLineRight(row)
+        val pieces = (corners.indices step 15).map { minOf(corners[it + 1], corners[it + 4]) to maxOf(corners[it + 1], corners[it + 4]) }
+            // At the end of a wrapped row, a selection goes on to the edge and to the beginning of the next row.
+            .filter { (a, b) -> b - a > 0 && a < right - 0.5f && b > left + 0.5f }.sortedBy { it.first }
+        val joined = ArrayList<Pair<Float, Float>>()
+        for (piece in pieces) {
+            val last = joined.lastOrNull()
+            if (last != null && piece.first <= last.second + 0.5f) joined[joined.lastIndex] = last.first to maxOf(last.second, piece.second)
+            else joined += piece
+        }
+        return joined
+    }
+
+    /** The same if the row has only one direction. */
+    private fun part(layout: Layout, row: Int, start: Int, end: Int): Pair<Float, Float> {
         val a = layout.getPrimaryHorizontal(maxOf(start, layout.getLineStart(row)))
         // The position at the end of a row belongs to the next one.
         val b = if (end < layout.getLineEnd(row)) layout.getPrimaryHorizontal(end) else rowEnd(layout, row)
@@ -240,8 +273,10 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
                 var to = layout.getLineVisibleEnd(row)
                 val end = to
                 if (to - from > LONG_ROW) {   // without wrapping
-                    from = layout.getOffsetForHorizontal(row, field.scrollX.toFloat())
-                    to = layout.getOffsetForHorizontal(row, (field.scrollX + right - left).toFloat())
+                    val a = layout.getOffsetForHorizontal(row, field.scrollX.toFloat())
+                    val b = layout.getOffsetForHorizontal(row, (field.scrollX + right - left).toFloat())
+                    from = minOf(a, b)
+                    to = maxOf(a, b)
                 }
                 for (match in find.firstEndingAfter(from) until find.matches.size) {
                     val start = find.matches[match]
@@ -249,16 +284,13 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
                     val matchStart = maxOf(start, layout.getLineStart(row))
                     val matchEnd = minOf(start + find.length, end)
                     if (matchStart >= matchEnd) continue
-                    val a = shift + layout.getPrimaryHorizontal(matchStart)
-                    // The position at the end of a row belongs to the next one.
-                    val b = shift + if (matchEnd < layout.getLineEnd(row)) layout.getPrimaryHorizontal(matchEnd) else rowEnd(layout, row)
                     val current = match == find.current
                     fill.color = if (current) look.currentMatchColor else look.matchColor
-                    val (x0, x1) = minOf(a, b) to maxOf(a, b)
-                    canvas.drawRoundRect(x0, rows.textTop(row), x1, rows.textBottom(row), round, round, fill)
-                    if (!current) continue
                     edge.color = look.currentMatchEdge
-                    canvas.drawRoundRect(x0, rows.textTop(row), x1, rows.textBottom(row), round, round, edge)
+                    for ((a, b) in parts(layout, row, matchStart, matchEnd)) {
+                        canvas.drawRoundRect(shift + a, rows.textTop(row), shift + b, rows.textBottom(row), round, round, fill)
+                        if (current) canvas.drawRoundRect(shift + a, rows.textTop(row), shift + b, rows.textBottom(row), round, round, edge)
+                    }
                 }
             }
         }

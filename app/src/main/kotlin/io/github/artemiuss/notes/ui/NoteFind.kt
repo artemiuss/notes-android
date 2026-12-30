@@ -93,6 +93,9 @@ internal class NoteFind(
     private var text = ""
     private var searched = ""
 
+    /** How the text writes what was entered. */
+    private var spelling = ""
+
     /** Where the search goes on after the change that is being made, or -1. */
     private var next = -1
 
@@ -143,9 +146,16 @@ internal class NoteFind(
 
     /** No match goes over the position [from], so that replacing one after the other is the same as replacing all. */
     private fun search(from: Int = 0) {
-        searched = query.text.toString()
-        length = searched.length
-        matches = if (from == 0) findAll(text, searched) else findAll(text.substring(0, from), searched) + findAll(text, searched, from)
+        val entered = query.text.toString()
+        // Not another one between two matches, or replacing one after the other would find more than replacing all.
+        if (entered != searched || matches.isEmpty()) {
+            spelling = if (text.contains(entered, ignoreCase = true)) entered else otherSpelling(entered, text) ?: entered
+        }
+        searched = entered
+        length = spelling.length
+        val other = spelling != entered
+        matches = if (from == 0) findAll(text, spelling, letters = other)
+            else findAll(text.substring(0, from), spelling, letters = other) + findAll(text, spelling, from, other)
         val next = matches.binarySearch(anchor).let { if (it >= 0) it else -it - 1 }
         current = if (next < matches.size) next else matches.indices.firstOrNull() ?: -1
     }

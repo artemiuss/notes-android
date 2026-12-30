@@ -28,6 +28,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -46,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -53,12 +55,25 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.artemiuss.notes.R
+
+/**
+ * For names and texts of the user among the texts of the app: the letters decide in which direction they are read, but they
+ * begin on the same side as everything else on the screen.
+ */
+@Composable
+internal fun TextStyle.ofUser(): TextStyle = copy(
+    textDirection = TextDirection.Content,
+    textAlign = if (LocalLayoutDirection.current == LayoutDirection.Ltr) TextAlign.Left else TextAlign.Right,
+)
 
 /** Beside words that say the same, an icon has no description. */
 @Composable
@@ -80,7 +95,10 @@ internal fun BackScreen(
 ) = Scaffold(
     topBar = {
         TopAppBar(
-            title = { Text(title, Modifier.semantics { heading() }, overflow = TextOverflow.Ellipsis, maxLines = 1) },
+            title = {
+                // This can be the name of a note.
+                Text(title, Modifier.semantics { heading() }, overflow = TextOverflow.Ellipsis, maxLines = 1, style = LocalTextStyle.current.ofUser())
+            },
             navigationIcon = { IconAction(R.drawable.ic_back, stringResource(R.string.back), onBack) },
             actions = actions,
         )
@@ -224,7 +242,8 @@ internal fun RenameDialog(name: String, onRename: (String) -> Unit, onDismiss: (
                 entered,
                 Modifier.fillMaxWidth().focusRequester(focus),
                 label = { Text(stringResource(R.string.name)) },
-                suffix = { Text(extension) },
+                // By itself, Android would put the dot of ".md" behind it in Arabic and Hebrew.
+                suffix = { Text(extension, style = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr)) },
                 lineLimits = TextFieldLineLimits.SingleLine,
                 keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
                 onKeyboardAction = { done() },

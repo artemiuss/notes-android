@@ -142,14 +142,14 @@ private fun Choice(model: AppModel, item: TextCache.Found, settings: Settings, o
         Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
         Arrangement.Center,
     ) {
-        Text(item.note.name, fontFamily = font, style = MaterialTheme.typography.titleMedium)
+        Text(item.note.name, fontFamily = font, style = MaterialTheme.typography.titleMedium.ofUser())
         if (!beginning.isNullOrEmpty()) Text(
             beginning,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontFamily = font,
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodyMedium.ofUser(),
         )
     }
 }

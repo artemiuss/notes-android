@@ -54,7 +54,8 @@ cae6ead29fefca19df323e2e8f92cbfc3dd50bac8dc6cfca36f7ce7f514bdf9b
 - **A note on the home screen:** a widget with a note of your choice, for example a shopping list whose boxes you can tick there. While the app lock is on, it shows only "Locked".
 - **Quick note** from a widget or the menu of the app icon, and a full screen mode.
 - **App lock** with the fingerprint, face or PIN of the phone.
-- Light and dark theme, English and Russian.
+- Light and dark theme, and about 60 languages, also from right to left. All but English and Russian were translated by an AI, and no native speaker has read them yet: [corrections](https://github.com/artemiuss/notes-android/issues) are welcome.
+- English, Arabic, Chinese (simplified), Hebrew, Hindi, Indonesian, Japanese, Korean, Russian and Vietnamese. Notes can be in any language, also from right to left.
 
 ## Limits
 

@@ -85,7 +85,7 @@ internal class NoteTools(val find: NoteFind, private val show: (Message) -> Unit
         if (change == null) return show(Message(R.string.message_nothing_to_change))
         if (!field.fits(change.edit)) return show(Message(R.string.message_too_large))
         val takeBack = field.rewrite(change)
-        show(Message(text, change.count.toString(), R.string.undo, { this.field === field && takeBack.possible }, takeBack::invoke))
+        show(Message(text, formatNumber(change.count, field.resources.configuration.locales[0]), R.string.undo, { this.field === field && takeBack.possible }, takeBack::invoke))
     }
 
     companion object {

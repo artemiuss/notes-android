@@ -1,5 +1,6 @@
 package io.github.artemiuss.notes.ui
 import android.app.Application
+import android.icu.text.PluralRules
 import android.provider.Settings.System
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -32,32 +33,86 @@ class ResourcesTest {
     @get:Rule
     val folder = TemporaryFolder()
 
-    /** Name to all its texts: one for a string, several for a plural. */
-    private fun read(directory: String): Map<String, List<String>> =
+    private class Entry(val quantities: Set<String>, val texts: List<String>)
+
+    private fun read(directory: String): Map<String, Entry> =
         read(File("src/main/res/$directory/strings.xml")) + read(File("src/selfUpdate/res/$directory/strings.xml"))
 
-    private fun read(file: File): Map<String, List<String>> {
+    private fun read(file: File): Map<String, Entry> {
         val root = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).documentElement
         val children = root.childNodes
         return (0 until children.length).mapNotNull { children.item(it) as? Element }.associate { element ->
-            val items = element.getElementsByTagName("item")
+            val items = element.getElementsByTagName("item").let { items -> (0 until items.length).map { items.item(it) as Element } }
             element.getAttribute("name") to
-                if (element.tagName == "string") listOf(element.textContent)
-                else (0 until items.length).map { items.item(it).textContent }
+                if (element.tagName == "string") Entry(emptySet(), listOf(element.textContent))
+                else Entry(items.map { it.getAttribute("quantity") }.toSet(), items.map { it.textContent })
         }
     }
 
+    /** `zh-rCN` and `b+sr+Latn` as Java writes them. */
+    private fun languageOf(directory: String): Locale = Locale.forLanguageTag(
+        directory.removePrefix("values-").let { if (it.startsWith("b+")) it.drop(2).replace('+', '-') else it.replace("-r", "-") },
+    )
+
+    /** All languages. Other folders, as the one for the dark theme, have no texts. */
+    private val directories =
+        File("src/main/res").list().orEmpty().filter { it.startsWith("values-") && File("src/main/res/$it/strings.xml").exists() }.sorted()
+
     @Test
-    fun `both languages have the same texts with the same arguments`() {
-        val (english, russian) = read("values") to read("values-ru")
-        assertEquals(english.keys, russian.keys)
-        val argument = Regex("""%\d\$[ds]""")
-        for ((name, texts) in english) {
-            val arguments = (texts + russian.getValue(name)).map { text -> argument.findAll(text).map { it.value }.toSet() }
-            assertEquals(1, arguments.toSet().size, name)
-            assertTrue((texts + russian.getValue(name)).none { it.isBlank() }, name)
+    fun `all languages have the same texts with the same arguments`() {
+        val english = read("values")
+        val argument = Regex("""%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%]""")
+        fun arguments(text: String) = argument.findAll(text).map { it.value }.sorted().toList()
+        val problems = mutableListOf<String>()
+        assertTrue(directories.size >= 9, "$directories")
+        for (directory in directories) {
+            val texts = read(directory)
+            for (name in english.keys - texts.keys) problems += "$directory: $name is missing"
+            for (name in texts.keys - english.keys) problems += "$directory: $name is not in English"
+            // The forms that Android asks for in this language. English "1 note" and "2 notes" are "one" and "other".
+            val rules = PluralRules.forLocale(languageOf(directory))
+            val forms = rules.keywords
+            // Some forms are only for fractions, or for millions as "many" in French.
+            val needed = (0..1000).map { rules.select(it.toDouble()) }.toSet() + "other"
+            for ((name, entry) in texts) {
+                val original = english[name] ?: continue
+                if (entry.quantities.isEmpty() != original.quantities.isEmpty()) problems += "$directory: $name has another type"
+                val missing = if (entry.quantities.isEmpty()) emptySet() else needed - entry.quantities
+                if (missing.isNotEmpty()) problems += "$directory: $name has no form for $missing"
+                val unused = entry.quantities - forms
+                if (unused.isNotEmpty()) problems += "$directory: $name has forms that are never used: $unused"
+                if (entry.texts.any { it.isBlank() }) problems += "$directory: $name is empty"
+                for (text in entry.texts) {
+                    // A form for exactly one or two can say it in words, but the other arguments have to be there.
+                    val expected = original.texts.map(::arguments).toSet()
+                    if (arguments(text) !in expected) problems += "$directory: $name has other arguments: $text"
+                }
+            }
         }
-        assertTrue(russian.filterKeys { read("values").getValue(it).size > 1 }.values.all { it.size == 4 })
+        assertEquals(emptyList(), problems)
+    }
+
+    @Test
+    fun `the settings of Android offer all languages`() {
+        val offered = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File("src/main/res/xml/locales.xml"))
+            .getElementsByTagName("locale").let { all -> (0 until all.length).map { (all.item(it) as Element).getAttribute("android:name") } }
+        // Java and Android have old names for Hebrew and Indonesian in the folders.
+        assertEquals(directories.map { languageOf(it).toLanguageTag() }.toSet() + "en", offered.toSet())
+        assertEquals(offered.distinct(), offered)
+    }
+
+    @Test
+    fun `dates and numbers have the digits of the language`() {
+        val context = RuntimeEnvironment.getApplication()
+        System.putString(context.contentResolver, System.TIME_12_24, "24")
+        for (tag in listOf("en", "ru", "ar", "ar-EG", "fa", "he", "hi", "ja", "bn")) {
+            val locale = Locale.forLanguageTag(tag)
+            val number = formatNumber(14, locale)
+            assertEquals("%d".format(locale, 14), number)
+            assertTrue(number in formatDateAndTime(context, locale, Samples.at("2026-12-03T14:03:00Z"), ZoneOffset.UTC), "$tag $number")
+        }
+        assertEquals("١٤", formatNumber(14, Locale.forLanguageTag("ar-EG")))
+        assertEquals("14", formatNumber(14, Locale.forLanguageTag("he")))
     }
 
     @Test
