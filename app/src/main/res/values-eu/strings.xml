@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Oharrak</string>
+    <string name="back">Atzera</string>
+    <string name="cancel">Utzi</string>
+    <string name="clear">Garbitu</string>
+    <string name="connect">Konektatu Google Drive</string>
+    <string name="connect_short">Konektatu</string>
+    <string name="choose_folder">Aukeratu karpeta bat</string>
+    <string name="decide">Erabaki</string>
+    <string name="delete">Ezabatu</string>
+    <string name="got_it">Ados</string>
+    <string name="more_options">Aukera gehiago</string>
+    <string name="name">Izena</string>
+    <string name="open">Ireki</string>
+    <string name="previous_versions">Aurreko bertsioak</string>
+    <string name="rename">Aldatu izena</string>
+    <string name="restore">Leheneratu</string>
+    <string name="sort_selected">Hautatuta</string>
+    <string name="sign_in">Hasi saioa</string>
+    <string name="sign_out">Amaitu saioa</string>
+    <string name="sync">Sinkronizazioa</string>
+    <string name="syncing">Sinkronizatzen…</string>
+    <string name="trash">Zaborrontzia</string>
+    <string name="try_again">Saiatu berriro</string>
+    <string name="undo">Desegin</string>
+    <string name="yesterday">Atzo</string>
+    <string name="last_sync">Sinkronizazioa: %1$s</string>
+    <string name="note_text">Oharraren testua</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">Zaborrontzira eraman da</string>
+    <string name="message_connect_first">Oharrak sinkronizatzeko, konektatu Google Drive</string>
+    <string name="message_failed">Ezin izan da egin. Ez da ezer aldatu.</string>
+    <string name="message_folder">Konektatutako karpeta: “%1$s”</string>
+    <string name="message_restored">Leheneratuta. Izena: “%1$s”</string>
+    <string name="message_signed_out">Amaitu da saioa</string>
+    <string name="message_settings_lost">Ezarpenak hondatuta zeuden, eta balio lehenetsiak berrezarri dira. Oharrak ez daude jada ainguratuta, baina haien edukia ez da aldatu.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Gatazka: Drive-ko bertsioa</string>
+    <string name="state_conflict_phone">Gatazka: telefonoko bertsioa</string>
+    <string name="state_damaged">Hondatuta telefono honetan</string>
+    <string name="state_not_in_drive">Ez dago Drive-n</string>
+    <string name="state_only_on_phone">Telefono honetan bakarrik</string>
+    <string name="state_recovered">Berreskuratutako testua</string>
+    <string name="state_removal_approved">Hurrengo sinkronizazioan kenduko da</string>
+    <string name="state_removal_asked">Drive-n kendu da?</string>
+    <string name="state_synced">Sinkronizatuta</string>
+    <string name="state_waiting">Kargatzeko zain</string>
+
+    <!-- Note list -->
+    <string name="notes">Oharrak</string>
+    <string name="new_note">Ohar berria</string>
+    <string name="new_note_name">Ohar berria.md</string>
+    <string name="no_notes">Oraindik ez dago oharrik. Sakatu + lehenengoa idazteko.</string>
+    <string name="date">Data</string>
+    <string name="sorted">Ordena: %1$s</string>
+    <string name="sort_newest">Berrienak lehenengo</string>
+    <string name="sort_oldest">Zaharrenak lehenengo</string>
+    <string name="sort_a_z">Izena, A-tik Z-ra</string>
+    <string name="sort_z_a">Izena, Z-tik A-ra</string>
+    <string name="search">Bilatu</string>
+    <string name="search_hint">Bilatu izenetan eta testuetan</string>
+    <string name="close_search">Itxi bilaketa</string>
+    <string name="nothing_found">Ez da ezer aurkitu bilaketa honekin: “%1$s”</string>
+    <string name="banner_unsaved">Ezin izan da gorde “%1$s” oharraren testua. Ez itxi aplikazioa; gordetzen saiatzen ari da oraindik.</string>
+    <string name="banner_sign_in">Gelditu egin da sinkronizazioa: Google-k saioa berriro hasteko eskatzen du. Zure oharrak seguru daude telefono honetan.</string>
+    <string name="banner_not_connected">Zure oharrak telefono honetan bakarrik daude. Sinkronizatzeko, konektatu Google Drive.</string>
+    <string name="banner_no_folder">Aukeratu zure oharrak dituen Google Drive-ko karpeta.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Gorde gabe</string>
+    <string name="editor_saving">Gordetzen…</string>
+    <string name="editor_waiting">Telefonoan gordeta, kargatzeko zain</string>
+    <string name="save_failed">Ezin izan da gorde testua telefonoan. Baliteke toki librerik ez egotea. Testua hemen dago oraindik, eta aplikazioa gordetzen saiatzen ari da. Ez itxi aplikazioa.</string>
+    <string name="notice_conflict_copy">Ohar hau aldatu egin da Drive-n idazten ari zinen bitartean. Zure testua kopia bereizi honetan dago orain. Jatorrizko oharrak Drive-ko bertsioa du.</string>
+    <string name="notice_new_note">Jatorrizko oharra kendu egin da idazten ari zinen bitartean. Zure testua ohar berri batean gorde da: “%1$s”.</string>
+    <string name="notice_removed">Ohar hau kendu egin da, eta zaborrontzian dago. Testua aldatzen baduzu, ohar berri bihurtuko da.</string>
+    <string name="mark_conflict_phone">Oharra aldatu egin da telefono honetan eta Drive-n. Kopia honek telefono honetako bertsioa du, eta jatorrizko oharrak Drive-ko bertsioa du. Biak gordetzen dira.</string>
+    <string name="mark_conflict_drive">Oharra aldatu egin da telefono honetan eta Drive-n. Hau Drive-ko bertsioa da, eta telefono honetako bertsioa kopia bereizi batean dago. Biak gordetzen dira.</string>
+    <string name="mark_recovered">Testu hau beste gailu batean idatzi zen, eta karga batek gainidatzi egin zuen. Aplikazioak ohar bereizi batean gorde du.</string>
+    <string name="mark_recovered_several">Baliteke karga batek beste gailu bateko testuak gainidatzi izana. Ohar honen aurreko bertsioen artean daude 30 egunez.</string>
+    <string name="mark_removal_asked">Ohar asko batera desagertu dira Drive-ko karpetatik, eta hau horietako bat da.</string>
+    <string name="read_only_not_utf8">Fitxategi hau ez dago UTF-8 kodeketan; beraz, hemen irakurri baino ezin da egin. Baliteke karaktere batzuk okerrak izatea. UTF-8 kodeketako kopia bat edita daiteke, eta fitxategia dagoen bezala geratuko da.</string>
+    <string name="read_only_too_large">Fitxategi honek 2 MB baino gehiago ditu; beraz, hemen irakurri baino ezin da egin.</string>
+    <string name="damaged_explanation">Ohar honen testua hondatuta dago telefono honetan. Oharra Drive-n badago, hurrengo sinkronizazioak berriro deskargatuko du. Begiratu aurreko bertsioak ere.</string>
+    <string name="note_missing">Ohar hau ez dago jada. Begiratu zaborrontzian.</string>
+    <string name="redo">Berregin</string>
+    <string name="find_in_note">Aurkitu oharrean</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">Aurreko emaitza</string>
+    <string name="find_next">Hurrengo emaitza</string>
+    <string name="line_numbers">Lerro-zenbakiak</string>
+    <string name="current_line">Nabarmendu uneko lerroa</string>
+    <string name="highlight">Nabarmendu Markdown</string>
+    <string name="auto_indent">Hasi lerro berriak aurrekoaren koskarekin</string>
+    <string name="auto_capitals">Hasi esaldiak letra larriz</string>
+    <string name="suggestions">Iradoki eta zuzendu hitzak</string>
+    <string name="line_spacing">Lerroartea</string>
+    <string name="line_spacing_tight">Estua</string>
+    <string name="line_spacing_normal">Normala</string>
+    <string name="line_spacing_wide">Zabala</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sinkronizatu orain</string>
+    <string name="never_synced">Oraindik ez da sinkronizatu</string>
+    <string name="last_success">Azken sinkronizazio zuzena: %1$s</string>
+    <string name="needs_attention">Zure arreta behar dute</string>
+    <string name="activity">Jarduerak</string>
+    <string name="no_activity">Oraindik ez da ezer gertatu.</string>
+    <string name="result_finished">Arazorik gabe amaitu da</string>
+    <string name="result_no_folder">Ez dago Google Drive-ko karpetarik konektatuta. Oharrak telefono honetan bakarrik daude.</string>
+    <string name="result_already_running">Beste sinkronizazio bat abian zen oraindik.</string>
+    <string name="result_cancelled">Sinkronizazioa eten egin da. Hurrengoak jarraituko du.</string>
+    <string name="result_folder_unavailable">Karpeta ez dago erabilgarri Drive-n, edo hango zaborrontzian dago. Ez da oharrik aldatu horregatik.</string>
+    <string name="result_sign_in_needed">Google-k saioa berriro hasteko eskatzen du. Ordura arte, aldaketak telefonoan geratuko dira.</string>
+    <string name="result_drive_error">Ezin izan da konektatu Google Drive-rekin, edo eskaera baztertu du. Aldaketak telefonoan geratuko dira, eta geroago kargatuko dira.</string>
+    <string name="database_unreadable">Ezin dira irakurri telefono honetako oharrak. Aplikazioak ez du ezer aldatu edo ezabatu. Itxi aplikazioa eta ireki berriro. Bertsio zaharrago bat instalatu baduzu, instalatu berriena berriro.</string>
+    <string name="result_storage_error">Ezin izan dira gorde oharrak telefonoan. Egiaztatu zenbat toki libre dagoen.</string>
+    <string name="not_in_drive_explanation">Fitxategia betiko ezabatu da, edo aplikazioak hura atzitzeko baimena galdu du. Oharra telefono honetan dago oraindik.</string>
+    <string name="delete_from_phone">Ezabatu telefonotik</string>
+    <string name="upload_again">Kargatu berriro Drive-n</string>
+    <string name="removals_explanation">Telefono honetan daude oraindik. Nahita kendu dira?</string>
+    <string name="remove_from_phone">Bai, eraman zaborrontzira</string>
+    <string name="keep_and_upload">Ez, kargatu berriro</string>
+    <string name="event_uploaded">Kargatu da</string>
+    <string name="event_downloaded">Deskargatu da</string>
+    <string name="event_created">Drive-n sortu da</string>
+    <string name="event_trashed">Drive-ko zaborrontzira eraman da</string>
+    <string name="event_removed">Telefono honetako zaborrontzira eraman da</string>
+    <string name="event_deletion_cancelled">Ezabatzea bertan behera utzi da; oharra aldatu egin da Drive-n</string>
+    <string name="event_conflict">Gatazka; bi bertsioak gorde dira</string>
+    <string name="event_recovered">Gainidatzitako testua berreskuratu da</string>
+    <string name="event_renamed">Izena aldatu da Drive-n</string>
+    <string name="event_name_replaced">Izena bi lekuetan aldatu da; Drive-koa utzi da</string>
+    <string name="event_previous_name">Izena telefonoan: %1$s</string>
+    <string name="event_not_in_drive">Ez da aurkitu Drive-n</string>
+    <string name="event_history_unavailable">Ezin izan da egiaztatu aldaketaren bat gainidatzi den</string>
+    <string name="event_failed">Ez da sinkronizatu</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Oharrak 30 egunez egoten dira zaborrontzi honetan.</string>
+    <string name="trash_empty">Zaborrontzia hutsik dago. Ezabatutako oharrak 30 egunez egoten dira hemen.</string>
+    <string name="versions_hint">Sinkronizazioak ordeztu dituen testuak eta gorde ez dituzun aldaketak 30 egunez egoten dira hemen. Leheneratzean, ohar berri bat sortzen da.</string>
+    <string name="versions_empty">Ez dago aurreko bertsiorik. Sinkronizazioak ordezten dituen testuak eta gordetzen ez dituzun aldaketak 30 egunez egoten dira hemen.</string>
+    <string name="reason_deleted_on_phone">Telefono honetan ezabatu da</string>
+    <string name="reason_removed_in_drive">Drive-n ezabatu edo lekuz aldatu da</string>
+    <string name="reason_folder_changed">Drive-ko karpeta edo kontua aldatu da</string>
+    <string name="reason_previous_version">Drive-ko bertsioak ordeztu du</string>
+    <string name="reason_overwritten">Karga batek Drive-n gainidatzi du</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Ikusi testua</string>
+    <string name="saved_damaged">Testu hau hondatuta dago telefonoan, eta ezin da erakutsi.</string>
+    <string name="saved_missing">Elementu hau ez dago jada zaborrontzian.</string>
+
+    <!-- Settings -->
+    <string name="settings">Ezarpenak</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">Hura gabe, oharrak telefono honetan bakarrik geratzen dira</string>
+    <string name="account">Kontua</string>
+    <string name="folder">Karpeta</string>
+    <string name="no_folder">Oraindik ez da aukeratu</string>
+    <string name="sign_out_explanation">Lehenik, aplikazioak oharrekin zer gertatuko den erakutsiko du</string>
+    <string name="theme">Gaia</string>
+    <string name="theme_system">Sistemak bezala</string>
+    <string name="theme_light">Argia</string>
+    <string name="theme_dark">Iluna</string>
+    <string name="typeface_monospace">Sistemako zabalera finkokoa</string>
+    <string name="typeface_sans">Serifarik gabea</string>
+    <string name="wrap_lines">Zatitu lerro luzeak</string>
+    <string name="font_size">Letra-tamaina</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Landareak ureztatu</string>
+    <string name="lists">Zerrendak</string>
+    <string name="density_comfortable">Zabala</string>
+    <string name="density_compact">Trinkoa, ohar gehiago pantailan</string>
+    <string name="show_previews">Erakutsi testuaren hasiera</string>
+    <string name="about">Aplikazioari buruz</string>
+    <string name="licenses">Lizentziak</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Aplikazioak .md eta .txt fitxategi arrunt gisa gordetzen ditu zure oharrak, zuk aukeratutako Google Drive-ko karpetan.</string>
+    <string name="sign_in_privacy">Google-k Google Drive atzitzeko baimena eskatuko dizu. Oharrak telefono honen eta Google Drive-ren artean bakarrik transferitzen dira.</string>
+    <string name="sign_in_google">Hasi saioa Google-rekin</string>
+    <string name="sign_in_refused">Ez da eman baimenik. Hura gabe, ezin da sinkronizatu.</string>
+    <string name="drive_unreachable">Ezin izan da konektatu Google Drive-rekin. Egiaztatu konexioa.</string>
+    <string name="my_drive">Nire unitatea</string>
+    <string name="folder_explanation">Ireki zure oharrak dituen karpeta. Bertako .md eta .txt fitxategiak sinkronizatzen dira; azpikarpetak, ez.</string>
+    <string name="no_subfolders">Hemen ez dago azpikarpetarik</string>
+    <string name="use_this_folder">Erabili karpeta hau</string>
+    <string name="connect_folder">Konektatu karpeta</string>
+    <string name="change_folder">Aldatu karpeta</string>
+    <string name="new_folder">Karpeta berria: %1$s</string>
+    <string name="old_folder">Uneko karpeta: %1$s</string>
+    <string name="checking_notes">Zein ohar dauden Drive-n seguru egiaztatzen…</string>
+    <string name="changing_folder">Amaitu gabeko kargak egiaztatzen eta konexioa aldatzen…</string>
+    <string name="no_notes_affected">Ez dago oharrik telefono honetan; beraz, hemen ez da ezer aldatuko.</string>
+    <string name="confirmed_explanation">Telefono honetatik aplikazioaren zaborrontzira eramango dira, eta 30 egunez egongo dira han. Drive-ko fitxategiak ez dira aldatuko.</string>
+    <string name="others_explanation">Haien testua ez dago Drive-n, edo ezin izan da hori egiaztatu. Baliteke kopia bakarra telefono honetan egotea.</string>
+    <string name="others_keep">Mantendu, eta kargatu karpeta berrian</string>
+    <string name="others_keep_sign_out">Mantendu telefono honetan</string>
+    <string name="others_trash">Eraman aplikazioaren zaborrontzira 30 egunez</string>
+    <string name="change_unsaved">Ezin izan da gorde irekita dagoen ohar baten testua. Lehenik, itzuli ohar horretara.</string>
+    <string name="change_unreachable">Ezin izan da konektatu Google Drive-rekin amaitu gabeko karga bat egiaztatzeko. Ez da ezer aldatu. Saiatu berriro konexioa duzunean.</string>
+    <string name="change_sign_in_title">Lehenik, hasi saioa kontu zaharrean</string>
+    <string name="change_sign_in">Karga bat eten egin da. Aplikazioak Drive-n egiaztatu behar du karga horrek beste gailu bateko aldaketaren bat gainidatzi duen. Oraindik ez da ezer aldatu.</string>
+    <string name="skip_check_explanation">Kontu horretan saioa hasi ezin baduzu jada, egiaztatu gabe jarrai dezakezu. Telefono honetako oharrak ez dira aldatuko, baina beste gailu bateko aldaketaren bat gainidatzi bada, aplikazioak ezingo du berreskuratu.</string>
+    <string name="skip_check">Jarraitu egiaztatu gabe</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sinkronizazioa, %1$d oharrek zure arreta behar du</item>
+        <item quantity="other">Sinkronizazioa, %1$d oharrek zure arreta behar dute</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d ohar desagertu da Drive-ko karpetatik. Nahita kendu da?</item>
+        <item quantity="other">%1$d ohar desagertu dira Drive-ko karpetatik. Nahita kendu dira?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d ohar desagertu da Drive-ko karpetatik</item>
+        <item quantity="other">%1$d ohar desagertu dira Drive-ko karpetatik</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">Ezin izan da sinkronizatu %1$d ohar. Hurrengo sinkronizazioa berriro saiatuko da.</item>
+        <item quantity="other">Ezin izan dira sinkronizatu %1$d ohar. Hurrengo sinkronizazioa berriro saiatuko da.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d egun geratzen da</item>
+        <item quantity="other">%1$d egun geratzen dira</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">Telefono honetako %1$d ohar kargatuko da karpeta honetan. Karpetako oharrak deskargatuko dira. Ez da ezer ezabatuko.</item>
+        <item quantity="other">Telefono honetako %1$d ohar kargatuko dira karpeta honetan. Karpetako oharrak deskargatuko dira. Ez da ezer ezabatuko.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d ohar seguru dago Drive-n</item>
+        <item quantity="other">%1$d ohar seguru daude Drive-n</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">Baliteke %1$d ohar telefono honetan bakarrik egotea</item>
+        <item quantity="other">Baliteke %1$d ohar telefono honetan bakarrik egotea</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Ainguratu goian</string>
+    <string name="unpin">Kendu aingura</string>
+    <string name="pinned">Ainguratuta</string>
+    <string name="share">Partekatu</string>
+    <string name="share_empty">Ez dago partekatzeko testurik</string>
+    <string name="share_too_long">Ohar hau luzeegia da Android-ek beste aplikazio batera bidaltzeko</string>
+    <string name="received_empty">Ez da ezer gorde: ez zegoen testurik</string>
+    <string name="received_not_saved">Ezin izan da gorde partekatutako testua. Baliteke toki librerik ez egotea. Ez itxi aplikazioa; gordetzen saiatzen ari da oraindik.</string>
+    <string name="behaviour">Aplikazioa</string>
+    <string name="app_lock">Aplikazioaren blokeoa</string>
+    <string name="app_lock_explanation">Aplikazioa irekitzean, telefonoko hatz-marka, aurpegia edo PINa eskatzen du. Horrela, zure telefono desblokeatua eskuan duenak ez ditu oharrak ikusiko. Ez ditu oharrak enkriptatzen.</string>
+    <string name="open_last">Ireki azken oharra</string>
+    <string name="open_last_explanation">Hasi aplikaziotik irtetean irekita zegoen oharrarekin</string>
+    <string name="language">Hizkuntza</string>
+    <string name="language_explanation">Aplikazio honen telefonoko ezarpenak irekitzen ditu</string>
+    <string name="version">%1$s bertsioa</string>
+    <string name="source_code">Iturburu-kodea</string>
+    <string name="locked">Zure oharrak blokeatuta daude</string>
+    <string name="unlock">Desblokeatu</string>
+    <string name="unlock_title">Desblokeatu zure oharrak</string>
+    <string name="lock_on_title">Aktibatu aplikazioaren blokeoa</string>
+    <string name="lock_off_title">Desaktibatu aplikazioaren blokeoa</string>
+    <string name="message_no_screen_lock">Lehenik, ezarri PIN bat, eredu bat edo pasahitz bat telefonoaren ezarpenetan. Aplikazioaren blokeoak hura erabiltzen du.</string>
+    <string name="message_lock_off">Aplikazioaren blokeoa desaktibatu egin da, telefonoak ez duelako jada pantailaren blokeorik</string>
+    <string name="symbol_row">Ikurren errenkada teklatuaren gainean</string>
+    <string name="symbol_task">Kontrol-laukia</string>
+    <string name="symbol_list">Zerrendako elementua</string>
+    <string name="symbol_heading">Izenburua</string>
+    <string name="symbol_outdent">Txikitu koska</string>
+    <string name="symbol_indent">Handitu koska</string>
+    <string name="symbol_bold">Lodia</string>
+    <string name="symbol_italic">Etzana</string>
+    <string name="symbol_code">Kodea</string>
+    <string name="symbol_quote">Aipua</string>
+    <string name="symbol_link">Esteka</string>
+    <string name="symbol_strike">Marratua</string>
+    <string name="full_screen">Pantaila osoa</string>
+    <string name="leave_full_screen">Irten pantaila osotik</string>
+    <string name="copy_as_utf8">Sortu kopia editagarri bat</string>
+    <string name="widget_description">Ohar berri bat hasten du</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Konparatu</string>
+    <string name="compare_with_other">Konparatu beste bertsioarekin</string>
+    <string name="compare_from_drive">Drive-koa</string>
+    <string name="compare_from_phone">Telefono honetakoa</string>
+    <string name="compare_from_device">Jatorria: “%1$s”</string>
+    <string name="compare_original">Jatorrizko oharra</string>
+    <string name="compare_copy">Gatazkaren kopia</string>
+    <string name="compare_previous">Aurreko bertsioa</string>
+    <string name="compare_current">Uneko testua</string>
+    <string name="compare_choose">“%1$s” oharrak beste bertsio batzuk ditu. Zeinekin konparatu nahi duzu?</string>
+    <string name="compare_nothing">Ez dago jada ohar honen beste bertsiorik. Baliteke izena edo lekua aldatu izana, edo ezabatu izana.</string>
+    <string name="compare_gone">“%1$s” oharra ez dago jada. Begiratu zaborrontzian.</string>
+    <string name="compare_damaged">“%1$s” oharraren testua hondatuta dago telefono honetan; beraz, ezin da konparatu.</string>
+    <string name="compare_open">Ireki “%1$s”</string>
+    <string name="compare_same">Testuak berdinak dira.</string>
+    <string name="compare_same_line_breaks">Testuak berdinak dira. Lerro-jauziak gordetzeko modua da fitxategien arteko alde bakarra: Windows-en bezala edo beste sistemetan bezala.</string>
+    <string name="compare_same_mark">Testuak berdinak dira. Fitxategien arteko alde bakarra lerro-jauziak gordetzeko modua edo hasierako marka ikusezin bat da.</string>
+    <string name="compare_same_unreadable">Erakuts daitekeena berdina da, baina fitxategiak ez dira berdinak. Gutxienez haietako bat ez dago UTF-8 kodeketan.</string>
+    <string name="compare_rough">Testu hauek oso desberdinak dira; beraz, baliteke bietan dauden lerro batzuk aldatuta bezala agertzea.</string>
+    <string name="compare_not_utf8">Ez dago UTF-8 kodeketan; baliteke karaktere batzuk okerrak izatea</string>
+    <string name="compare_unsaved">Oraindik gorde gabe. Gorde arte, bi bertsioek geratu behar dute.</string>
+    <string name="compare_with_current">Konparatu uneko testuarekin</string>
+    <string name="compare_removed_lines">Kendutako lerroak bertsio honetakoak dira:</string>
+    <string name="compare_added_lines">Gehitutako lerroak bertsio honetakoak dira:</string>
+    <string name="compare_removed_line">Kenduta: %1$s</string>
+    <string name="compare_added_line">Gehituta: %1$s</string>
+    <string name="compare_empty_line">lerro hutsa</string>
+    <string name="compare_unfold">Erakutsi lerro hauek</string>
+    <string name="compare_keep">Mantendu bertsio hau</string>
+    <string name="compare_keep_title">Bertsio bakarra mantendu nahi duzu?</string>
+    <string name="compare_keep_text">“%1$s” zaborrontzira eramango da, eta 30 egunez leheneratu ahal izango duzu handik.\n\n“%2$s” dagoen bezala geratuko da.</string>
+    <string name="compare_move_to_trash">Eraman zaborrontzira</string>
+    <string name="compare_changed">Oharretako bat aldatu berri da; beraz, ez da ezer eraman zaborrontzira. Begiratu berriro konparazioa.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d lerro bertsio honetan bakarrik dago</item>
+        <item quantity="other">%1$d lerro bertsio honetan bakarrik daude</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">Aldatu gabeko %1$d lerro</item>
+        <item quantity="other">Aldatu gabeko %1$d lerro</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Irakurri</string>
+    <string name="edit_note">Editatu</string>
+    <string name="typeface_serif">Serifaduna</string>
+    <string name="font">Letra-tipoa</string>
+    <string name="list_font">Ohar-zerrendaren letra-tipoa</string>
+    <string name="show_sizes">Erakutsi fitxategiaren tamaina</string>
+    <string name="open_links">Estekak: azpimarratu eta sakatuta ireki</string>
+    <string name="licenses_explanation">Letra-tipoak eta formatudun testurako liburutegiak</string>
+    <string name="save">Gorde</string>
+    <string name="do_not_save">Ez gorde</string>
+    <string name="save_question">Aldaketak gorde nahi dituzu?</string>
+    <string name="save_question_text">Gordetzen ez baduzu, oharrak lehengo testua izango du berriro. Idatzi duzuna 30 egunez egongo da hemen: “Aurreko bertsioak”.</string>
+    <string name="save_question_new">Gordetzen ez baduzu, ohar berria zaborrontzira eramango da, eta 30 egunez egongo da han.</string>
+    <string name="message_discarded">Ez dira gorde aldaketak</string>
+    <string name="reason_discarded">Gorde gabe oharra ixtean</string>
+    <string name="confirm_changes">Galdetu aldatutako ohar bat itxi aurretik</string>
+    <string name="confirm_changes_explanation">Ez da galdetuko “Gorde” sakatu ondoren. Testua automatikoki ere gordetzen da idazten duzun bitartean; beraz, ez da ezer galduko aplikazioa gelditzen bada.</string>
+    <string name="separators">Lerroak oharren artean</string>
+    <string name="sign_in_other_account">Zure oharren karpeta beste kontu batena da. Aukeratu kontu hori, edo amaitu saioa ezarpenetan lehenik.</string>
+    <string name="sign_in_not_available">Google-k ez du onartzen saioa hastea telefono honetan edo aplikazioaren bertsio honekin. Google Play Services behar da. Zure oharrak telefonoan geratuko dira.</string>
+    <string name="message_setting_failed">Ezin izan da gorde ezarpena. Beteta dago telefonoaren biltegia?</string>
+</resources>
