@@ -1,0 +1,2093 @@
+diff -ruN a/main/Model.kt b/main/Model.kt
+--- a/main/Model.kt	2026-12-30 12:22:07.658404416 -0500
++++ b/main/Model.kt	2026-12-30 12:22:07.660278657 -0500
+@@ -19,17 +19,22 @@
+     val pending: Pending? = null,
+     val deleted: Boolean = false,
+     val mark: Mark? = null,
++    /** The chosen subfolder. Null is the notes folder itself. For a linked note, only Drive changes it. */
++    val folder: String? = null,
+ )
+ 
++/** A subfolder that the user has chosen to sync. */
++public data class Subfolder(val id: String, val name: String)
++
+ /** The Drive file of a note and the version on which the phone and Drive last agreed. */
+ public data class Link(val fileId: String, val base: Base)
+ 
+-public data class Base(val name: String, val text: TextHash, val revisionId: String?)
++public data class Base(val name: String, val text: TextHash, val revisionId: String?, val folder: String? = null)
+ 
+ /** A request that was, or is about to be, sent to Drive and whose result has not been recorded. */
+ public sealed interface Pending {
+     /** The file is created with an ID chosen in advance, so a retry cannot create a second one. */
+-    public data class Create(val fileId: String, val name: String, val sent: List<TextHash>) : Pending
++    public data class Create(val fileId: String, val name: String, val sent: List<TextHash>, val folder: String? = null) : Pending
+ 
+     /**
+      * [knownRevisions] existed before the upload. Any other revision that we did not send is a foreign edit.
+@@ -81,6 +86,7 @@
+     val age: Long = 0,
+     /** When [age] was last counted. */
+     val agedAt: Long = savedAt,
++    val folder: String? = null,
+ ) {
+     public enum class Kind { DELETED_ON_PHONE, REMOVED_IN_DRIVE, FOLDER_CHANGED, PREVIOUS_VERSION, OVERWRITTEN, DISCARDED }
+ }
+diff -ruN a/main/Notes.kt b/main/Notes.kt
+--- a/main/Notes.kt	2026-12-30 12:22:07.658425533 -0500
++++ b/main/Notes.kt	2026-12-30 12:22:07.660292705 -0500
+@@ -43,8 +43,8 @@
+         throw DamagedTextException(if (bytes == null) "A stored text is missing" else "A stored text is damaged")
+     }
+ 
+-    public fun create(name: String, bytes: ByteArray): Note = commit(bytes) { text ->
+-        newNote(uniqueName(cleanName(name), visibleNames()), text)
++    public fun create(name: String, bytes: ByteArray, folder: String? = null): Note = commit(bytes) { text ->
++        newNote(uniqueName(cleanName(name), visibleNames(folder)), text, folder = folder)
+     }
+ 
+     /**
+@@ -55,13 +55,16 @@
+     public fun save(noteId: String, basedOn: TextHash, bytes: ByteArray, name: String): Note = commit(bytes) { text ->
+         val note = note(noteId)
+         when {
+-            note == null || note.deleted -> newNote(uniqueName(cleanName(name), visibleNames()), text)
++            note == null || note.deleted -> {
++                val folder = chosen(note?.folder ?: saved().lastOrNull { it.noteId == noteId }?.folder)
++                newNote(uniqueName(cleanName(name), visibleNames(folder)), text, folder = folder)
++            }
+             note.text == text || text == basedOn -> note
+             note.text == basedOn -> note.copy(text = text, editedAt = environment.now()).also { put(it) }
+             else -> {
+                 put(note.copy(mark = Mark.CONFLICT_DRIVE))
+                 log(event(Event.Kind.CONFLICT, note.name))
+-                newNote(conflictName(note.name), text, Mark.CONFLICT_PHONE)
++                newNote(conflictName(note), text, Mark.CONFLICT_PHONE, folder = note.folder)
+             }
+         }
+     }
+@@ -82,16 +85,23 @@
+         val saved = saved().firstOrNull { it.id == savedId } ?: return@transaction null
+         val note = note(saved.noteId)?.takeIf { !it.deleted && it.text == expected }
+         removeSaved(savedId)
+-        if (note == null) newNote(uniqueName(saved.name, visibleNames()), saved.text)
++        if (note == null) chosen(saved.folder).let { newNote(uniqueName(saved.name, visibleNames(it)), saved.text, folder = it) }
+         else note.copy(text = saved.text, editedAt = environment.now()).also { put(it) }
+     }
+ 
+     public fun rename(noteId: String, name: String): Note? = database.transaction {
+         val note = note(noteId)?.takeIf { !it.deleted } ?: return@transaction null
+-        val others = notes().filter { !it.deleted && it.id != noteId }.map { it.name }
++        val others = notes().filter { !it.deleted && it.id != noteId && it.folder == note.folder }.map { it.name }
+         note.copy(name = uniqueName(cleanName(name, splitName(note.name).second), others)).also { put(it) }
+     }
+ 
++    /** To another synced folder, or to the notes folder for null. */
++    public fun move(noteId: String, folder: String?): Note? = database.transaction {
++        val note = note(noteId)?.takeIf { !it.deleted && chosen(folder) == folder } ?: return@transaction null
++        if (note.folder == folder) note
++        else note.copy(folder = folder, name = uniqueName(note.name, visibleNames(folder))).also { put(it) }
++    }
++
+     /** Moves the note to the app trash. Sync carries the deletion over to Drive. */
+     public fun delete(noteId: String): Unit = database.transaction {
+         val note = note(noteId)?.takeIf { !it.deleted } ?: return@transaction
+@@ -109,8 +119,9 @@
+         // may already be in the Drive trash, so the text becomes a new note.
+         val notSent = saved.kind == Saved.Kind.DELETED_ON_PHONE && note != null && note.deleted &&
+             note.pending != Pending.Trash && note.text == saved.text
+-        val name = uniqueName(saved.name, visibleNames())
+-        if (notSent) note.copy(deleted = false, name = name).also { put(it) } else newNote(name, saved.text)
++        val folder = if (notSent) note.folder else chosen(saved.folder)
++        val name = uniqueName(saved.name, visibleNames(folder))
++        if (notSent) note.copy(deleted = false, name = name).also { put(it) } else newNote(name, saved.text, folder = folder)
+     }
+ 
+     /** The user has looked at a note marked because of a conflict or a recovered text. */
+@@ -174,22 +185,28 @@
+         database.transaction(block)
+     }
+ 
+-    internal fun Tx.visibleNames(): List<String> = notes().filter { !it.deleted }.map { it.name }
++    internal fun Tx.visibleNames(folder: String?): List<String> =
++        notes().filter { !it.deleted && it.folder == folder }.map { it.name }
++
++    /** The folder if it is still synced, or else the notes folder. */
++    internal fun Tx.chosen(folder: String?): String? = folder?.takeIf { id -> subfolders().any { it.id == id } }
+ 
+     internal fun Tx.newNote(
+         name: String,
+         text: TextHash,
+         mark: Mark? = null,
+         editedAt: Long = environment.now(),
+-    ): Note = Note(environment.newId(), name, text, editedAt, mark = mark).also { put(it) }
++        folder: String? = null,
++    ): Note = Note(environment.newId(), name, text, editedAt, mark = mark, folder = folder).also { put(it) }
+ 
+-    internal fun Tx.conflictName(name: String): String =
+-        uniqueName(nameWith(name, "conflict", environment.deviceName, environment.timeForName()), visibleNames())
++    internal fun Tx.conflictName(note: Note): String = uniqueName(
++        nameWith(note.name, "conflict", environment.deviceName, environment.timeForName()), visibleNames(note.folder),
++    )
+ 
+     /** Keeps the current text of the note for 30 days. Returns the ID of the entry. */
+     internal fun Tx.keep(note: Note, kind: Saved.Kind): String {
+         val id = environment.newId()
+-        put(Saved(id, kind, note.id, note.name, note.text, environment.now()))
++        put(Saved(id, kind, note.id, note.name, note.text, environment.now(), folder = note.folder))
+         return id
+     }
+ 
+diff -ruN a/main/Ports.kt b/main/Ports.kt
+--- a/main/Ports.kt	2026-12-30 12:22:07.658434360 -0500
++++ b/main/Ports.kt	2026-12-30 12:22:07.660301158 -0500
+@@ -29,6 +29,12 @@
+     /** The Drive folder being synced, or null if none is selected. */
+     public var folderId: String?
+ 
++    public fun subfolders(): List<Subfolder>
++
++    public fun put(subfolder: Subfolder)
++
++    public fun removeSubfolder(id: String)
++
+     public fun notes(): List<Note>
+ 
+     public fun note(id: String): Note?
+@@ -88,6 +94,9 @@
+ 
+     public fun rename(fileId: String, name: String): RemoteFile
+ 
++    /** Both are folder IDs. */
++    public fun move(fileId: String, from: String, to: String): RemoteFile
++
+     public fun setTrashed(fileId: String, trashed: Boolean): RemoteFile
+ 
+     /** The current text. */
+diff -ruN a/main/SyncEngine.kt b/main/SyncEngine.kt
+--- a/main/SyncEngine.kt	2026-12-30 12:22:07.658441898 -0500
++++ b/main/SyncEngine.kt	2026-12-30 12:22:07.660308754 -0500
+@@ -39,7 +39,7 @@
+             var removed = 0
+             val failures = mutableSetOf<Pair<String, String?>>()
+             do {
+-                pass = SyncPass(notes, drive, folderId, isCancelled, removed, reported + failures)
++                pass = SyncPass(notes, drive, folderId, chosen(), isCancelled, removed, reported + failures)
+                 pass.run()
+                 removed = pass.removed
+                 failures += pass.failures
+@@ -60,10 +60,15 @@
+         }
+     }
+ 
+-    /** Checks every note in Drive before the folder or account is changed. Changes nothing. */
+-    public fun planFolderChange(): FolderChange = lock.withLock {
++    private fun chosen() = notes.read { subfolders() }.map { it.id }.toSet()
++
++    /**
++     * Checks every note in Drive before the folder or account is changed, or only those of a [subfolder] that will no
++     * longer be synced. Changes nothing.
++     */
++    public fun planFolderChange(subfolder: String? = null): FolderChange = lock.withLock {
+         var unreachable = false
+-        val (confirmed, others) = notes.list().partition { note ->
++        val (confirmed, others) = notes.list().filter { subfolder == null || it.folder == subfolder }.partition { note ->
+             try {
+                 !unreachable && isInDrive(note)
+             } catch (e: DriveException) {
+@@ -94,12 +99,24 @@
+         folderId: String?,
+         keepOthers: Boolean,
+         skipCheck: Boolean = false,
+-    ): Unit = lock.withLock {
++    ): Unit = close(plan, null, keepOthers, skipCheck) {
++        this.folderId = folderId
++        subfolders().forEach { removeSubfolder(it.id) }
++    }
++
++    /** From now on, [id] is synced too. */
++    public fun chooseSubfolder(id: String, name: String): Unit = lock.withLock { notes.read { put(Subfolder(id, name)) } }
++
++    /** The same as [changeFolder] for the notes in one subfolder. The others move to the notes folder. */
++    public fun dropSubfolder(plan: FolderChange, id: String, keepOthers: Boolean): Unit =
++        close(plan, id, keepOthers, skipCheck = false) { removeSubfolder(id) }
++
++    private fun close(plan: FolderChange, only: String?, keepOthers: Boolean, skipCheck: Boolean, end: Tx.() -> Unit): Unit = lock.withLock {
+         val oldFolderId = notes.read { this.folderId }
+-        if (oldFolderId != null && !skipCheck) SyncPass(notes, drive, oldFolderId).finishUploads()
++        if (oldFolderId != null && !skipCheck) SyncPass(notes, drive, oldFolderId, chosen()).finishUploads { only == null || it.folder == only }
+         val planned = (plan.confirmed + plan.others).associateBy { it.id }
+         // A sync after the plan may have brought more notes of the old folder. They must not go to the new one.
+-        val synced = if (skipCheck) emptyList() else notes.list().filter { note ->
++        val synced = if (skipCheck) emptyList() else notes.list().filter { only == null || it.folder == only }.filter { note ->
+             try {
+                 !note.isAsIn(planned[note.id]) && isInDrive(note)
+             } catch (e: DriveException) {
+@@ -118,7 +135,7 @@
+         }
+         val leaving = (confirmed + (if (keepOthers) emptyList() else plan.others) + synced).associateBy { it.id }
+         notes.read {
+-            for (note in notes()) {
++            for (note in notes().filter { only == null || it.folder == only }) {
+                 if (skipCheck && note.pending is Pending.Update) {
+                     log(notes.event(Event.Kind.HISTORY_UNAVAILABLE, note.name))
+                 }
+@@ -128,10 +145,10 @@
+                         with(notes) { keep(note, Saved.Kind.FOLDER_CHANGED) }
+                         removeNote(note.id)
+                     }
+-                    else -> put(note.copy(link = null, pending = null, mark = note.mark.withoutDriveState()))
++                    else -> put(note.copy(link = null, pending = null, mark = note.mark.withoutDriveState(), folder = null))
+                 }
+             }
+-            this.folderId = folderId
++            end()
+         }
+     }
+ 
+diff -ruN a/main/SyncPass.kt b/main/SyncPass.kt
+--- a/main/SyncPass.kt	2026-12-30 12:22:07.658449802 -0500
++++ b/main/SyncPass.kt	2026-12-30 12:22:07.660318393 -0500
+@@ -4,9 +4,11 @@
+ private sealed interface Remote {
+     data class Present(val file: RemoteFile) : Remote
+ 
+-    data class Trashed(val file: RemoteFile) : Remote
++    /** [withFolder] means that its subfolder was trashed, not the file itself. */
++    data class Trashed(val file: RemoteFile, val withFolder: Boolean = false) : Remote
+ 
+-    data class Moved(val file: RemoteFile) : Remote
++    /** [nearby] means that it is in a subfolder of the notes folder that is not synced. */
++    data class Moved(val file: RemoteFile, val nearby: Boolean = false) : Remote
+ 
+     /** 404: permanently deleted, or access was lost. */
+     data object Unavailable : Remote
+@@ -22,6 +24,8 @@
+     private val notes: Notes,
+     private val drive: Drive,
+     private val folderId: String,
++    /** The IDs of the subfolders that are synced too. */
++    private val chosen: Set<String>,
+     private val isCancelled: () -> Boolean = { false },
+     removedBefore: Int = 0,
+     private val reported: Set<Pair<String, String?>> = emptySet(),
+@@ -44,8 +48,17 @@
+ 
+     private val remote = HashMap<String, Remote>()
+ 
+-    /** Names of all files in the folder by file ID. */
+-    private val fileNames = HashMap<String, String>()
++    /** Folder and name of all files in the synced folders by file ID. */
++    private val fileNames = HashMap<String, Pair<String?, String>>()
++
++    private enum class Subfolder { ALIVE, TRASHED, GONE, UNKNOWN }
++
++    /** The chosen subfolders as they were last seen in this pass. */
++    private val subfolders = HashMap<String, Subfolder>()
++
++    /** Everything that lies directly in the notes folder. */
++    private var inFolder = emptySet<String>()
++    private val nearby = HashMap<String, Boolean>()
+ 
+     /** Files in the folder that no note is linked to. */
+     private val newFiles = LinkedHashMap<String, RemoteFile>()
+@@ -66,11 +79,11 @@
+     }
+ 
+     /** Checks the unfinished uploads without syncing, before the link to their files is given up. */
+-    fun finishUploads() {
++    fun finishUploads(which: (Note) -> Boolean) {
+         val givenUp = HashSet<String>()
+         while (true) {
+             // Read again each time: the user may have deleted or restored a note while it was being checked.
+-            val note = notes.read { notes() }.firstOrNull { it.pending is Pending.Update && it.id !in givenUp } ?: return
++            val note = notes.read { notes() }.firstOrNull { it.pending is Pending.Update && it.id !in givenUp && which(it) } ?: return
+             if (settleUpdate(note, note.pending as Pending.Update) == null) {
+                 givenUp += note.id
+                 notes.read { log(Event.Kind.HISTORY_UNAVAILABLE, note.name) }
+@@ -82,7 +95,22 @@
+ 
+     private fun readFolder() {
+         checkFolder()
+-        val listed = drive.list(folderId).associateBy { it.id }
++        val top = drive.list(folderId)
++        inFolder = top.map { it.id }.toSet()
++        val lists = mutableListOf(top)
++        for (id in chosen) {
++            // A trashed or missing folder is not listed: the list would be empty, or an error that ends every run.
++            try {
++                if (lookAt(id) != Subfolder.ALIVE) continue
++                lists += drive.list(id)
++            } catch (e: DriveException) {
++                if (!e.onlyThisFile) throw e
++                subfolders[id] = Subfolder.UNKNOWN
++                failed++
++            }
++        }
++        // A file that is moved between two of the requests is in both lists or in none. Then it is asked for by ID.
++        val listed = lists.flatten().groupBy { it.id }.filterValues { it.size == 1 }.mapValues { it.value.single() }
+         val trackedNotes = notes.read { notes() }.filter { it.trackedFileId() != null }
+         val tracked = trackedNotes.mapNotNull { it.trackedFileId() }.toSet()
+         val found = HashMap<String, RemoteFile?>()
+@@ -97,9 +125,18 @@
+                 notes.read { log(Event.Kind.FAILED, note.name, e.message) }
+             }
+         }
++        // Asked for after the files: a file that is trashed with its folder needs a reason that is just as new.
++        for (file in found.values) if (file?.trashed == true && !file.explicitlyTrashed) subfolderOf(file)?.let {
++            try {
++                lookAt(it)
++            } catch (e: DriveException) {
++                if (!e.onlyThisFile) throw e
++                subfolders[it] = Subfolder.UNKNOWN
++            }
++        }
+         checkFolder()
+-        found.forEach { (id, file) -> remote[id] = stateOf(file) }
+-        listed.values.forEach { fileNames[it.id] = it.name }
++        found.forEach { (id, file) -> note(id, stateOf(file)) }
++        listed.values.forEach { fileNames[it.id] = subfolderOf(it) to it.name }
+         listed.values.filter { it.id !in tracked && it.text != null && isNoteName(it.name) }
+             .forEach { newFiles[it.id] = it }
+     }
+@@ -110,12 +147,59 @@
+ 
+     private fun Note.trackedFileId(): String? = link?.fileId ?: (pending as? Pending.Create)?.fileId
+ 
+-    private fun stateOf(file: RemoteFile?): Remote = when {
++    /** Null if the answers of Drive contradict each other or are missing. Then nothing is done with the note. */
++    private fun stateOf(file: RemoteFile?): Remote? = when {
+         file == null -> Remote.Unavailable
+         file.explicitlyTrashed -> Remote.Trashed(file)
+-        folderId !in file.parents -> Remote.Moved(file)
+-        file.trashed -> throw FolderUnavailableException()   // trashed together with the folder
+-        else -> Remote.Present(file)
++        !isSynced(file) -> Remote.Moved(file, nearby = file.parents.any(::isNearby))
++        folderId in file.parents ->
++            if (file.trashed) throw FolderUnavailableException() else Remote.Present(file)   // trashed together with the folder
++        else -> when (subfolderOf(file)?.let { subfolders[it] ?: lookAt(it) }) {
++            Subfolder.ALIVE -> if (file.trashed) null else Remote.Present(file)
++            Subfolder.TRASHED -> Remote.Trashed(file, withFolder = true)
++            Subfolder.GONE -> Remote.Unavailable
++            Subfolder.UNKNOWN, null -> null
++        }
++    }
++
++    /** Is it a subfolder of the notes folder? The list can be older than the folder, so Drive is asked. */
++    private fun isNearby(folder: String): Boolean = folder in inFolder || nearby.getOrPut(folder) {
++        try {
++            drive.get(folder)?.let { folderId in it.parents && !it.trashed } == true
++        } catch (e: DriveException) {
++            if (!e.onlyThisFile) throw e
++            true   // the user is asked
++        }
++    }
++
++    private fun isSynced(file: RemoteFile) = folderId in file.parents || subfolderOf(file) != null
++
++    /** The chosen subfolder with the file, or null for the notes folder. */
++    private fun subfolderOf(file: RemoteFile): String? =
++        if (folderId in file.parents) null else file.parents.filter { it in chosen }.minOrNull()
++
++    /** Asks Drive for the subfolder itself, because its files do not say reliably that it is in the trash. */
++    private fun lookAt(subfolder: String): Subfolder {
++        val folder = drive.get(subfolder)
++        // Trashed with something above it. If that is the notes folder, the run stops.
++        if (folder != null && folder.trashed && !folder.explicitlyTrashed) checkFolder()
++        val state = when {
++            folder == null -> Subfolder.GONE
++            folder.trashed -> Subfolder.TRASHED
++            else -> Subfolder.ALIVE
++        }
++        return state.also { subfolders[subfolder] = it }
++    }
++
++    /** After a write. What was known before does not count any more if the subfolder is gone. */
++    private fun isAlive(subfolder: String): Boolean =
++        (drive.get(subfolder)?.trashed == false).also { if (!it) subfolders.remove(subfolder) }
++
++    private fun note(fileId: String, state: Remote?) {
++        if (state == null) {
++            remote.remove(fileId)
++            again = true
++        } else remote[fileId] = state
+     }
+ 
+     /** The file as it is right now, if it still has the text the decision was based on. */
+@@ -126,14 +210,14 @@
+         return file
+     }
+ 
+-    private fun refresh(fileId: String): Remote = stateOf(drive.get(fileId)).also { remote[fileId] = it }
++    private fun refresh(fileId: String): Remote? = stateOf(drive.get(fileId)).also { note(fileId, it) }
+ 
+     // --- unfinished requests -------------------------------------------------------------------------------------
+ 
+     private fun settle(note: Note) {
+         when (val pending = note.pending) {
+             is Pending.Create -> settleCreate(note, pending)
+-            is Pending.Update -> settleUpdate(note, pending)?.let { remote[it.id] = stateOf(it) }
++            is Pending.Update -> settleUpdate(note, pending)?.let { note(it.id, stateOf(it)) }
+             Pending.Trash -> settleTrash(note)
+             null -> Unit
+         }
+@@ -148,13 +232,21 @@
+                 return
+             }
+             is Remote.Present -> state.file
+-            is Remote.Trashed -> state.file
+-            is Remote.Moved -> state.file
++            is Remote.Trashed -> {
++                // Drive accepts files in a trashed folder. This one may never have been anywhere else.
++                if (state.withFolder) return unsent(note)
++                state.file
++            }
++            is Remote.Moved -> {
++                // Still where we put it, but that folder is not synced any more: nobody has moved it.
++                if (pending.folder != null && pending.folder in state.file.parents) return unsent(note)
++                state.file
++            }
+         }
+         val ours = file.text.takeIf { it in pending.sent }
+         // With another text in the file, the first one we sent is the base: a later one was never in Drive, and as the
+         // base it would make an unsent edit look like an unchanged note.
+-        val base = Base(pending.name, ours ?: pending.sent.first(), file.revisionId.takeIf { ours != null })
++        val base = Base(pending.name, ours ?: pending.sent.first(), file.revisionId.takeIf { ours != null }, subfolderOf(file))
+         change(note) { put(it.copy(link = Link(pending.fileId, base), pending = null)) }
+     }
+ 
+@@ -203,9 +295,10 @@
+ 
+         // If the file left the folder, the edit that landed on it must still count as unsent. Otherwise the note
+         // would look unchanged and would follow the file out of the phone.
+-        val inFolder = folderId in head.parents && !head.explicitlyTrashed
++        val inFolder = isSynced(head) && !head.explicitlyTrashed &&
++            subfolderOf(head).let { it == null || isAlive(it) }
+         val base = if (arrived == null || !inFolder) link.base
+-        else Base(link.base.name, arrived, head.revisionId.takeIf { head.text == arrived })
++        else Base(link.base.name, arrived, head.revisionId.takeIf { head.text == arrived }, link.base.folder)
+         if (head.text != base.text) again = true
+ 
+         notes.commit(overwritten) {
+@@ -223,7 +316,7 @@
+                 for (text in recovered) with(notes) { keep(current.copy(text = text), Saved.Kind.OVERWRITTEN) }
+             } else for (text in recovered) {
+                 val name = nameWith(current.name, "recovered", notes.environment.timeForName())
+-                with(notes) { newNote(uniqueName(name, visibleNames()), text, Mark.RECOVERED) }
++                with(notes) { newNote(uniqueName(name, visibleNames(current.folder)), text, Mark.RECOVERED, folder = current.folder) }
+             }
+         }
+         return head
+@@ -233,7 +326,7 @@
+         val link = note.link ?: return
+         when (val state = remote[link.fileId] ?: return) {
+             is Remote.Trashed ->
+-                if (state.file.text == link.base.text && folderId in state.file.parents) forget(note) else undoTrash(note)
++                if (state.file.text == link.base.text && isSynced(state.file)) forget(note) else undoTrash(note)
+             is Remote.Present -> change(note) { put(it.copy(pending = null)) }
+             is Remote.Moved, Remote.Unavailable -> forget(note)
+         }
+@@ -242,20 +335,28 @@
+     /** The file was edited or moved just before we trashed it. An edit beats a deletion, and a moved file is not ours. */
+     private fun undoTrash(note: Note) {
+         val fileId = note.link!!.fileId
+-        remote[fileId] = stateOf(drive.setTrashed(fileId, false))
++        note(fileId, stateOf(drive.setTrashed(fileId, false)))
+         change(note) { put(it.copy(pending = null)) }
+     }
+ 
++    /** The text counts as not uploaded. The note is created again in the notes folder. */
++    private fun unsent(note: Note) {
++        change(note) { put(it.copy(link = null, pending = null, mark = it.mark.withoutDriveState())) }
++        again = true
++    }
++
+     // --- decisions -----------------------------------------------------------------------------------------------
+ 
+     /** Some editors save by deleting the file and creating a new one with the same name. */
+     private fun linkReplacedFiles() {
+         val linked = notes.read { notes() }.filter { it.link != null && it.pending == null }
+-        for ((name, sameName) in linked.groupBy { it.link!!.base.name }) {
++        for ((key, sameName) in linked.groupBy { it.link!!.base.folder to it.link.base.name }) {
++            val (folder, name) = key
+             // A deleted note must not take over the new file: it would trash it.
+             val note = sameName.singleOrNull()?.takeIf { !it.deleted } ?: continue
+-            if (remote[note.link!!.fileId] !is Remote.Trashed) continue
+-            val file = newFiles.values.filter { it.name == name }.singleOrNull() ?: continue
++            val old = remote[note.link!!.fileId] as? Remote.Trashed ?: continue
++            if (old.withFolder || subfolderOf(old.file) != folder) continue
++            val file = newFiles.values.filter { it.name == name && subfolderOf(it) == folder }.singleOrNull() ?: continue
+             change(note) {
+                 val base = note.link.base
+                 val revisionId = file.revisionId.takeIf { file.text == base.text }
+@@ -274,11 +375,15 @@
+                 (state is Remote.Trashed || state is Remote.Moved)
+         }
+         val (approved, others) = removals.partition { it.mark == Mark.REMOVAL_APPROVED }
+-        val ask = removed + others.size >= ASK_FROM || others.any { it.mark == Mark.REMOVAL_ASKED }
++        val ask = removed + others.size >= ASK_FROM || others.any { it.mark == Mark.REMOVAL_ASKED || needsAnswer(remote[it.link!!.fileId]) }
+         if (ask) others.filter { it.mark != Mark.REMOVAL_ASKED }.forEach { put(it.copy(mark = Mark.REMOVAL_ASKED)) }
+         (if (ask) approved else removals).map { it.id }.toSet()
+     }
+ 
++    /** Nothing leaves the phone without an answer because of what happened to a subfolder. */
++    private fun needsAnswer(state: Remote?) =
++        state is Remote.Trashed && state.withFolder || state is Remote.Moved && state.nearby
++
+     private fun syncLinked(note: Note, removable: Set<String>) {
+         val base = note.link!!.base
+         when (val state = remote[note.link.fileId] ?: return) {
+@@ -298,6 +403,9 @@
+                 note.id in removable -> removeFromPhone(note)
+             }
+             is Remote.Present -> {
++                if (!note.deleted && (note.folder != base.folder || subfolderOf(state.file) != base.folder)) {
++                    return syncLinked(syncFolder(note, state.file) ?: return, removable)
++                }
+                 if (note.deleted) {
+                     if (state.file.text == base.text) trash(note) else replaceText(note, state.file)
+                     return
+@@ -317,6 +425,25 @@
+         }
+     }
+ 
++    /** Like the name: a change on one side is carried over, and Drive wins if both sides changed it. */
++    private fun syncFolder(note: Note, file: RemoteFile): Note? {
++        val link = note.link!!
++        val place = subfolderOf(file)
++        fun agree(folder: String?) = change(note) { put(it.copy(folder = folder, link = link.copy(base = link.base.copy(folder = folder)))) }
++        val target = note.folder
++        val possible = target == null || target in chosen && (subfolders[target] ?: lookAt(target)) == Subfolder.ALIVE
++        if (place != link.base.folder || !possible) return agree(place)
++        val now = refresh(link.fileId)
++        if (now !is Remote.Present || subfolderOf(now.file) != place) {
++            again = true
++            return null
++        }
++        val moved = drive.move(link.fileId, place ?: folderId, target ?: folderId)
++        note(link.fileId, stateOf(moved))
++        fileNames[link.fileId] = subfolderOf(moved) to moved.name
++        return agree(subfolderOf(moved))
++    }
++
+     /** Returns the note with its name in order, or null if something changed in the meantime. */
+     private fun syncName(note: Note, file: RemoteFile): Note? {
+         val link = note.link!!
+@@ -336,8 +463,8 @@
+             // The name was free on the phone, but may have been taken in Drive since.
+             val sending = change(note) { put(it.copy(name = freeName(it, link.fileId))) } ?: return null
+             val renamed = drive.rename(link.fileId, sending.name)
+-            remote[link.fileId] = stateOf(renamed)
+-            fileNames[link.fileId] = renamed.name
++            note(link.fileId, stateOf(renamed))
++            fileNames[link.fileId] = subfolderOf(renamed) to renamed.name
+             return change(sending) {
+                 put(it.copy(mark = mark, link = link.copy(base = link.base.copy(name = renamed.name))))
+                 log(Event.Kind.RENAMED, renamed.name)
+@@ -352,7 +479,7 @@
+             file.text == null -> throw DriveException("The file has no text", onlyThisFile = true)
+             note.text == file.text -> {
+                 if (base.text != file.text) change(note) {
+-                    put(it.copy(link = note.link.copy(base = Base(base.name, file.text, file.revisionId))))
++                    put(it.copy(link = note.link.copy(base = Base(base.name, file.text, file.revisionId, base.folder))))
+                 }
+                 if (note.text in notes.damaged) download(file)?.let { bytes -> notes.commit(bytes) {} }
+             }
+@@ -373,7 +500,7 @@
+         val bytes = notes.bytes(note.text)
+         val sending = change(note) { put(it.copy(pending = pending)) } ?: return
+         drive.update(link.fileId, file.name, bytes)
+-        settleUpdate(sending, pending)?.let { remote[it.id] = stateOf(it) }
++        settleUpdate(sending, pending)?.let { note(it.id, stateOf(it)) }
+     }
+ 
+     /** Takes the Drive text. The replaced text is kept, because the new one may have started from an older version. */
+@@ -395,7 +522,7 @@
+         val bytes = download(file) ?: return
+         notes.commit(bytes) { text ->
+             val current = expect(note, sameText = true) ?: return@commit
+-            with(notes) { newNote(conflictName(current.name), current.text, Mark.CONFLICT_PHONE, current.editedAt) }
++            with(notes) { newNote(conflictName(current), current.text, Mark.CONFLICT_PHONE, current.editedAt, current.folder) }
+             put(current.withDriveText(text, file).copy(mark = Mark.CONFLICT_DRIVE))
+             log(Event.Kind.CONFLICT, current.name)
+         }
+@@ -404,7 +531,7 @@
+     private fun Note.withDriveText(text: TextHash, file: RemoteFile) = copy(
+         text = text,
+         editedAt = file.modifiedAt ?: notes.environment.now(),
+-        link = link!!.copy(base = Base(link.base.name, text, file.revisionId)),
++        link = link!!.copy(base = Base(link.base.name, text, file.revisionId, link.base.folder)),
+     )
+ 
+     private fun trash(note: Note) {
+@@ -412,7 +539,7 @@
+         unchanged(link.fileId, link.base.text) ?: return
+         val sending = change(note) { put(it.copy(pending = Pending.Trash)) } ?: return
+         val file = drive.setTrashed(link.fileId, true)
+-        if (file.text != link.base.text || folderId !in file.parents) {
++        if (file.text != link.base.text || !isSynced(file)) {
+             undoTrash(sending)
+             again = true
+         } else {
+@@ -451,10 +578,10 @@
+ 
+     private fun linkSameFiles() {
+         for (note in notes.read { notes() }.filter { it.link == null && it.pending == null && !it.deleted }) {
+-            val file = newFiles.values.firstOrNull { it.name == note.name && it.text == note.text } ?: continue
++            val file = newFiles.values.firstOrNull { it.name == note.name && it.text == note.text && subfolderOf(it) == note.folder } ?: continue
+             change(note) {
+                 if (it.text != file.text) return@change
+-                put(it.copy(link = Link(file.id, Base(file.name, file.text, file.revisionId))))
++                put(it.copy(link = Link(file.id, Base(file.name, file.text, file.revisionId, subfolderOf(file)))))
+                 newFiles.remove(file.id)
+             }
+         }
+@@ -465,8 +592,8 @@
+         notes.commit(bytes) { text ->
+             if (notes().any { it.trackedFileId() == file.id }) return@commit
+             val editedAt = file.modifiedAt ?: notes.environment.now()
+-            val note = with(notes) { newNote(file.name, text, editedAt = editedAt) }
+-            put(note.copy(link = Link(file.id, Base(file.name, text, file.revisionId))))
++            val note = with(notes) { newNote(file.name, text, editedAt = editedAt, folder = subfolderOf(file)) }
++            put(note.copy(link = Link(file.id, Base(file.name, text, file.revisionId, subfolderOf(file)))))
+             log(Event.Kind.DOWNLOADED, file.name)
+         }
+     }
+@@ -475,12 +602,15 @@
+         val earlier = note.pending as? Pending.Create
+         val fileId = earlier?.fileId ?: drive.newFileId()
+         val bytes = notes.bytes(note.text)
+-        val sending = change(note) { current ->
++        // The folder may be gone, or not synced any more.
++        val folder = note.folder?.takeIf { it in chosen && (subfolders[it] ?: lookAt(it)) == Subfolder.ALIVE }
++        val sending = change(note) { old ->
++            val current = old.copy(folder = folder)
+             val name = freeName(current, fileId)
+             val sent = earlier?.sent.orEmpty() - note.text + note.text
+-            put(current.copy(name = name, pending = Pending.Create(fileId, name, sent)))
++            put(current.copy(name = name, pending = Pending.Create(fileId, name, sent, folder)))
+         } ?: return
+-        val file = drive.create(folderId, fileId, sending.name, bytes)
++        val file = drive.create(folder ?: folderId, fileId, sending.name, bytes)
+         if (file == null) {
+             // The ID is taken: an earlier request did arrive. If the file is gone again, a new ID is needed.
+             again = true
+@@ -488,17 +618,20 @@
+             else settle(sending)
+             return
+         }
+-        fileNames[fileId] = file.name
++        // Drive accepts files in a trashed folder and does not say so.
++        if (folder != null && !isAlive(folder)) return unsent(sending)
++        fileNames[fileId] = folder to file.name
+         change(sending) {
+-            put(it.copy(link = Link(fileId, Base(file.name, file.text ?: note.text, file.revisionId)), pending = null))
++            put(it.copy(link = Link(fileId, Base(file.name, file.text ?: note.text, file.revisionId, folder)), pending = null))
+             log(Event.Kind.CREATED_IN_DRIVE, it.name)
+         }
+     }
+ 
+     /** The name of the note, with a number if another note or file has it. */
+     private fun Tx.freeName(note: Note, fileId: String): String {
+-        val others = notes().filter { it.id != note.id && !it.deleted }.map { it.name }
+-        return uniqueName(note.name, others + fileNames.filterKeys { it != fileId }.values)
++        val others = notes().filter { it.id != note.id && !it.deleted && it.folder == note.folder }.map { it.name }
++        val files = fileNames.filter { (id, file) -> id != fileId && file.first == note.folder }.map { it.value.second }
++        return uniqueName(note.name, others + files)
+     }
+ 
+     // --- helpers -------------------------------------------------------------------------------------------------
+diff -ruN a/test/FakeDrive.kt b/test/FakeDrive.kt
+--- a/test/FakeDrive.kt	2026-12-30 12:22:07.659240812 -0500
++++ b/test/FakeDrive.kt	2026-12-30 12:22:07.661091312 -0500
+@@ -3,7 +3,7 @@
+ import kotlin.random.Random
+ 
+ enum class Op(val writes: Boolean = false) {
+-    GET, LIST, NEW_ID, CREATE(true), UPDATE(true), RENAME(true), TRASH(true), DOWNLOAD, REVISIONS, DOWNLOAD_REVISION,
++    GET, LIST, NEW_ID, CREATE(true), UPDATE(true), RENAME(true), MOVE(true), TRASH(true), DOWNLOAD, REVISIONS, DOWNLOAD_REVISION,
+ }
+ 
+ /** [fileId] is the folder for [Op.LIST] and null for [Op.NEW_ID]. */
+@@ -63,16 +63,25 @@
+             explicitlyTrashed = trashed
+         }
+ 
+-        /** Was the file itself trashed, or outside [folderId], at any moment since [since]? */
+-        fun wasRemovedFrom(folderId: String?, since: Int): Boolean =
+-            explicitlyTrashed || parent != folderId ||
+-                earlier.any { it.until >= since && (it.explicitlyTrashed || it.parent != folderId) }
++        /** Was it itself out of the trash at any moment since [since]? */
++        fun wasAlive(since: Int): Boolean = !explicitlyTrashed || earlier.any { it.until > since && !it.explicitlyTrashed }
++
++        fun stayedSince(since: Int): Boolean = earlier.none { it.until > since }
++
++        /** Did [where] hold for its folder, or [trashed] for the file itself, at any moment since [since]? */
++        fun was(since: Int, trashed: Boolean, where: (String) -> Boolean): Boolean =
++            trashed && explicitlyTrashed || where(parent) ||
++                earlier.any { it.until >= since && (trashed && it.explicitlyTrashed || where(it.parent)) }
+     }
+ 
+     private val items = LinkedHashMap<String, Item>()
+     private val deleted = HashMap<String, Item>()
+     private var lastId = 0
+ 
++    /** Listings are sometimes older than the last changes. */
++    var lag = false
++    private val listings = HashMap<String, List<RemoteFile>>()
++
+     /** Counts everything that happens, so that events can be ordered without a clock. */
+     var tick = 0
+         private set
+@@ -170,7 +179,10 @@
+     }
+ 
+     private fun Item.toRemote() = RemoteFile(
+-        id, name, head?.text, head?.id, setOf(parent), trashed = isTrashed(this), explicitlyTrashed = explicitlyTrashed,
++        id, name, head?.text, head?.id, setOf(parent),
++        // Drive needs a while to tell the files of a trashed folder.
++        trashed = explicitlyTrashed || isTrashed(this) && (!lag || isFolder || random.nextInt(3) == 0),
++        explicitlyTrashed = explicitlyTrashed,
+     )
+ 
+     // --- the app ---------------------------------------------------------------------------------------------------
+@@ -196,7 +208,10 @@
+         /** A trashed folder gives an empty list and not an error. This is why sync checks the folder twice. */
+         override fun list(folderId: String): List<RemoteFile> = request(Op.LIST, folderId) {
+             findFolder(folderId)
+-            items.values.filter { it.parent == folderId && !isTrashed(it) }.map { it.toRemote() }.shuffled(random)
++            val now = items.values.filter { it.parent == folderId && !isTrashed(it) }.map { it.toRemote() }
++            val shown = if (lag && random.nextInt(3) == 0) listings[folderId] ?: now else now
++            listings[folderId] = now
++            shown.shuffled(random)
+         }
+ 
+         override fun newFileId(): String = request(Op.NEW_ID, null) { newId("F") }
+@@ -214,7 +229,7 @@
+             val item = find(fileId)
+             val replaced = item.head ?: throw DriveException("$fileId has no text", onlyThisFile = true)
+             onOverwrite(this, item, replaced, textHash(bytes))
+-            addRevision(item, bytes, name)
++            addRevision(item, bytes, this.name)
+             item.toRemote()
+         }
+ 
+@@ -222,6 +237,12 @@
+             find(fileId).also { this@FakeDrive.rename(fileId, name) }.toRemote()
+         }
+ 
++        /** Whatever [from] says: the last one who moves a file wins. */
++        override fun move(fileId: String, from: String, to: String): RemoteFile = request(Op.MOVE, fileId) {
++            findFolder(to)
++            find(fileId).also { this@FakeDrive.move(fileId, to) }.toRemote()
++        }
++
+         override fun setTrashed(fileId: String, trashed: Boolean): RemoteFile = request(Op.TRASH, fileId) {
+             find(fileId).also { it.place(nextTick(), trashed = trashed) }.toRemote()
+         }
+diff -ruN a/test/FakePhone.kt b/test/FakePhone.kt
+--- a/test/FakePhone.kt	2026-12-30 12:22:07.659258176 -0500
++++ b/test/FakePhone.kt	2026-12-30 12:22:07.661101506 -0500
+@@ -11,6 +11,10 @@
+     fun planFolderChange(): FolderChange
+ 
+     fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean)
++
++    fun planSubfolder(id: String): FolderChange = FolderChange(emptyList(), emptyList())
++    fun chooseSubfolder(id: String, name: String) {}
++    fun dropSubfolder(plan: FolderChange, id: String, keepOthers: Boolean) {}
+ }
+ 
+ fun realEngine(notes: Notes, drive: Drive): Syncer = object : Syncer {
+@@ -22,6 +26,19 @@
+ 
+     override fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean) =
+         engine.changeFolder(plan, folderId, keepOthers)
++
++    override fun planSubfolder(id: String) = engine.planFolderChange(id)
++    override fun chooseSubfolder(id: String, name: String) = engine.chooseSubfolder(id, name)
++    override fun dropSubfolder(plan: FolderChange, id: String, keepOthers: Boolean) = engine.dropSubfolder(plan, id, keepOthers)
++}
++
++/** The engine of 0.3.3, which ignores the chosen subfolders. */
++fun oldEngine(notes: Notes, drive: Drive): Syncer = object : Syncer {
++    private val engine = OldEngine(notes, drive)
++    override fun run(isCancelled: () -> Boolean) = engine.run(isCancelled)
++    override fun planFolderChange() = engine.planFolderChange()
++    override fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean) =
++        engine.changeFolder(plan, folderId, keepOthers)
+ }
+ 
+ /** The app was stopped. An [Error], so that code which handles exceptions does not handle this one by accident. */
+@@ -40,6 +57,7 @@
+     val notes: Map<String, Note> = emptyMap(),
+     val saved: Map<String, Saved> = emptyMap(),
+     val log: List<Event> = emptyList(),
++    val subfolders: Map<String, Subfolder> = emptyMap(),
+ ) {
+     val visible: List<Note> get() = notes.values.filter { !it.deleted }
+ }
+@@ -219,6 +237,7 @@
+             override fun update(fileId: String, name: String, bytes: ByteArray) =
+                 drive().update(fileId, name, bytes)
+             override fun rename(fileId: String, name: String) = drive().rename(fileId, name)
++            override fun move(fileId: String, from: String, to: String) = drive().move(fileId, from, to)
+             override fun setTrashed(fileId: String, trashed: Boolean) = drive().setTrashed(fileId, trashed)
+             override fun download(fileId: String) = drive().download(fileId)
+             override fun revisions(fileId: String) = drive().revisions(fileId)
+@@ -239,7 +258,10 @@
+             get() = state.folderId
+             set(value) = change(state.copy(folderId = value))
+ 
+-        override fun notes(): List<Note> = state.notes.values.toList()
++        override fun subfolders() = state.subfolders.values.toList()
++        override fun put(subfolder: Subfolder) = change(state.copy(subfolders = state.subfolders + (subfolder.id to subfolder)))
++        override fun removeSubfolder(id: String) = change(state.copy(subfolders = state.subfolders - id))
++        override fun notes(): List<Note> = state.notes.values.toList().also { rowsRead += it.size }
+         override fun note(id: String): Note? = state.notes[id]
+         override fun put(note: Note) = change(state.copy(notes = state.notes + (note.id to note)))
+         override fun removeNote(id: String) = change(state.copy(notes = state.notes - id))
+@@ -253,3 +275,5 @@
+         val NAME_TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm").withZone(ZoneOffset.UTC)
+     }
+ }
++
++var rowsRead = 0L
+diff -ruN a/test/FakesTest.kt b/test/FakesTest.kt
+--- a/test/FakesTest.kt	2026-12-30 12:22:07.659280533 -0500
++++ b/test/FakesTest.kt	2026-12-30 12:22:07.661110482 -0500
+@@ -68,8 +68,8 @@
+         assertEquals(emptyList(), client.list(folder))
+         assertEquals(setOf(other), client.get(id)!!.parents)
+         drive.move(id, folder)
+-        assertTrue(drive.item(id)!!.wasRemovedFrom(folder, since = before))
+-        assertFalse(drive.item(id)!!.wasRemovedFrom(folder, since = drive.tick + 1))
++        assertTrue(drive.item(id)!!.was(since = before, true) { it != folder })
++        assertFalse(drive.item(id)!!.was(since = drive.tick + 1, true) { it != folder })
+     }
+ 
+     @Test
+diff -ruN a/test/OldEngine.kt b/test/OldEngine.kt
+--- a/test/OldEngine.kt	1969-12-31 19:00:00.000000000 -0500
++++ b/test/OldEngine.kt	2026-12-30 12:22:07.661148024 -0500
+@@ -0,0 +1,698 @@
++package io.github.artemiuss.notes.sync
++
++import java.io.IOException
++import java.util.concurrent.locks.ReentrantLock
++import kotlin.concurrent.withLock
++
++/** Where the Drive file of a note is. */
++private sealed interface OldRemote {
++    data class Present(val file: RemoteFile) : OldRemote
++
++    data class Trashed(val file: RemoteFile) : OldRemote
++
++    data class Moved(val file: RemoteFile) : OldRemote
++
++    /** 404: permanently deleted, or access was lost. */
++    data object Unavailable : OldRemote
++}
++
++/**
++ * One pass over the folder.
++ *
++ * Every change to a note is made in a transaction that first checks that the note is still the one the decision was
++ * made for. If it is not, or if the file changed in the meantime, nothing is done and [again] asks for another pass.
++ */
++internal class OldPass(
++    private val notes: Notes,
++    private val drive: Drive,
++    private val folderId: String,
++    private val isCancelled: () -> Boolean = { false },
++    removedBefore: Int = 0,
++    private val reported: Set<Pair<String, String?>> = emptySet(),
++) {
++    /** Names and problems of what failed. What is in [reported] is not logged again. */
++    val failures = mutableSetOf<Pair<String, String?>>()
++
++    var again = false
++        private set
++    var failed = 0
++        private set
++
++    /** Notes removed from the phone without a question, in this pass and the earlier passes of the run. */
++    var removed = removedBefore
++        private set
++
++    /** Problems that may concern more than one file, such as a lost connection. */
++    private var problems = 0
++    private var lastProblem: DriveException? = null
++
++    private val remote = HashMap<String, OldRemote>()
++
++    /** Names of all files in the folder by file ID. */
++    private val fileNames = HashMap<String, String>()
++
++    /** Files in the folder that no note is linked to. */
++    private val newFiles = LinkedHashMap<String, RemoteFile>()
++
++    fun run() {
++        readFolder()
++        each({ it.pending != null }) { settle(it) }
++        linkReplacedFiles()
++        val removable = askAboutRemovals()
++        // An unfinished request cannot be settled while the file is unavailable, but the user must be asked.
++        each({ it.link != null && (it.pending == null || remote[it.link.fileId] == OldRemote.Unavailable) }) {
++            syncLinked(it, removable)
++        }
++        linkSameFiles()
++        for (file in newFiles.values) guarded(file.name) { downloadNew(file) }
++        each({ it.link == null && !it.deleted && (it.pending == null || it.trackedFileId() in remote) }) { create(it) }
++        lastProblem?.let { throw it }
++    }
++
++    /** Checks the unfinished uploads without syncing, before the link to their files is given up. */
++    fun finishUploads() {
++        val givenUp = HashSet<String>()
++        while (true) {
++            // Read again each time: the user may have deleted or restored a note while it was being checked.
++            val note = notes.read { notes() }.firstOrNull { it.pending is Pending.Update && it.id !in givenUp } ?: return
++            if (settleUpdate(note, note.pending as Pending.Update) == null) {
++                givenUp += note.id
++                notes.read { log(Event.Kind.HISTORY_UNAVAILABLE, note.name) }
++            }
++        }
++    }
++
++    // --- reading Drive -------------------------------------------------------------------------------------------
++
++    private fun readFolder() {
++        checkFolder()
++        val listed = drive.list(folderId).associateBy { it.id }
++        val trackedNotes = notes.read { notes() }.filter { it.trackedFileId() != null }
++        val tracked = trackedNotes.mapNotNull { it.trackedFileId() }.toSet()
++        val found = HashMap<String, RemoteFile?>()
++        for (note in trackedNotes) {
++            val id = note.trackedFileId()!!
++            try {
++                found[id] = listed[id] ?: drive.get(id)
++            } catch (e: DriveException) {
++                // Nothing is known about this file, so nothing is done with its note in this pass.
++                if (!e.onlyThisFile) throw e
++                failed++
++                notes.read { log(Event.Kind.FAILED, note.name, e.message) }
++            }
++        }
++        checkFolder()
++        found.forEach { (id, file) -> remote[id] = stateOf(file) }
++        listed.values.forEach { fileNames[it.id] = it.name }
++        listed.values.filter { it.id !in tracked && it.text != null && isNoteName(it.name) }
++            .forEach { newFiles[it.id] = it }
++    }
++
++    private fun checkFolder() {
++        if (drive.get(folderId)?.trashed != false) throw FolderUnavailableException()
++    }
++
++    private fun Note.trackedFileId(): String? = link?.fileId ?: (pending as? Pending.Create)?.fileId
++
++    private fun stateOf(file: RemoteFile?): OldRemote = when {
++        file == null -> OldRemote.Unavailable
++        file.explicitlyTrashed -> OldRemote.Trashed(file)
++        folderId !in file.parents -> OldRemote.Moved(file)
++        file.trashed -> throw FolderUnavailableException()   // trashed together with the folder
++        else -> OldRemote.Present(file)
++    }
++
++    /** The file as it is right now, if it still has the text the decision was based on. */
++    private fun unchanged(fileId: String, text: TextHash): RemoteFile? {
++        val state = refresh(fileId)
++        val file = (state as? OldRemote.Present)?.file?.takeIf { it.text == text }
++        if (file == null) again = true
++        return file
++    }
++
++    private fun refresh(fileId: String): OldRemote = stateOf(drive.get(fileId)).also { remote[fileId] = it }
++
++    // --- unfinished requests -------------------------------------------------------------------------------------
++
++    private fun settle(note: Note) {
++        when (val pending = note.pending) {
++            is Pending.Create -> settleCreate(note, pending)
++            is Pending.Update -> settleUpdate(note, pending)?.let { remote[it.id] = stateOf(it) }
++            Pending.Trash -> settleTrash(note)
++            null -> Unit
++        }
++    }
++
++    /** If the file exists, the note is linked to it, with the text we sent as the base. */
++    private fun settleCreate(note: Note, pending: Pending.Create) {
++        val file = when (val state = remote[pending.fileId] ?: return) {
++            OldRemote.Unavailable -> {
++                // Not created yet. [create] tries again with the same ID.
++                if (note.deleted) change(note) { removeNote(it.id) }
++                return
++            }
++            is OldRemote.Present -> state.file
++            is OldRemote.Trashed -> state.file
++            is OldRemote.Moved -> state.file
++        }
++        val ours = file.text.takeIf { it in pending.sent }
++        // With another text in the file, the first one we sent is the base: a later one was never in Drive, and as the
++        // base it would make an unsent edit look like an unchanged note.
++        val base = Base(pending.name, ours ?: pending.sent.first(), file.revisionId.takeIf { ours != null })
++        change(note) { put(it.copy(link = Link(pending.fileId, base), pending = null)) }
++    }
++
++    /**
++     * Finds out whether an upload arrived and whether it overwrote a foreign edit. This runs after every upload, so
++     * a lost response is not a special case. Returns the file as it is now, or null if it is unavailable.
++     */
++    private fun settleUpdate(note: Note, pending: Pending.Update): RemoteFile? {
++        val link = note.link ?: return null
++        if (drive.get(link.fileId) == null) return null
++        var refused = false
++        val listed = try {
++            drive.revisions(link.fileId)
++        } catch (e: DriveException) {
++            if (!e.onlyThisFile) throw e
++            refused = true
++            emptyList()
++        }
++        // Asked for after the revisions: an edit that is still the current text was not overwritten.
++        val head = drive.get(link.fileId) ?: return null
++        val added = listed.filter { it.id !in pending.knownRevisions }
++        val arrived = head.text?.takeIf { it in pending.sent && head.revisionId !in pending.knownRevisions }
++            ?: pending.sent.lastOrNull { sent -> added.any { it.text == sent } }
++        // Certain only if the history is complete.
++        val neverArrived = arrived == null && !refused && added.none { it.text == null } &&
++            listed.map { it.id }.containsAll(pending.knownRevisions)
++
++        val overwritten = HashMap<TextHash, ByteArray>()
++        for (revision in if (neverArrived) emptyList() else added) {
++            if (revision.id == head.revisionId || revision.text in pending.sent) continue
++            if (revision.text != null && revision.text == head.text) continue
++            try {
++                val bytes = drive.downloadRevision(link.fileId, revision.id)
++                val text = textHash(bytes)
++                if (revision.text != null && revision.text != text) refused = true
++                else if (text != head.text && text !in pending.sent) overwritten[text] = bytes
++            } catch (e: DriveException) {
++                if (!e.onlyThisFile) throw e
++                refused = true
++            }
++        }
++        if (refused && pending.refusals < MAX_REFUSALS) {
++            change(note) { put(it.copy(pending = pending.copy(refusals = pending.refusals + 1))) }
++            throw DriveException("Drive refused to return an overwritten version", onlyThisFile = true)
++        }
++
++        // If the file left the folder, the edit that landed on it must still count as unsent. Otherwise the note
++        // would look unchanged and would follow the file out of the phone.
++        val inFolder = folderId in head.parents && !head.explicitlyTrashed
++        val base = if (arrived == null || !inFolder) link.base
++        else Base(link.base.name, arrived, head.revisionId.takeIf { head.text == arrived })
++        if (head.text != base.text) again = true
++
++        notes.commit(overwritten) {
++            val current = expect(note) ?: return@commit
++            val known = (notes().map { it.text } + saved().map { it.text } + link.base.text).toSet()
++            val recovered = overwritten.keys - known
++            // One text is the edit our upload overwrote. Several can only appear after a lost response, and then most
++            // of them are later saves that Drive keeps in no reliable order. A note for each would flood the folder.
++            val mark = if (recovered.size > 1) Mark.RECOVERED else current.mark
++            put(current.copy(link = link.copy(base = base), pending = null, mark = mark))
++            if (arrived != null) log(Event.Kind.UPLOADED, current.name)
++            if (refused) log(Event.Kind.HISTORY_UNAVAILABLE, current.name)
++            if (recovered.isNotEmpty()) log(Event.Kind.RECOVERED, current.name)
++            if (recovered.size > 1) {
++                for (text in recovered) with(notes) { keep(current.copy(text = text), Saved.Kind.OVERWRITTEN) }
++            } else for (text in recovered) {
++                val name = nameWith(current.name, "recovered", notes.environment.timeForName())
++                with(notes) { newNote(uniqueName(name, visibleNames(null)), text, Mark.RECOVERED) }
++            }
++        }
++        return head
++    }
++
++    private fun settleTrash(note: Note) {
++        val link = note.link ?: return
++        when (val state = remote[link.fileId] ?: return) {
++            is OldRemote.Trashed ->
++                if (state.file.text == link.base.text && folderId in state.file.parents) forget(note) else undoTrash(note)
++            is OldRemote.Present -> change(note) { put(it.copy(pending = null)) }
++            is OldRemote.Moved, OldRemote.Unavailable -> forget(note)
++        }
++    }
++
++    /** The file was edited or moved just before we trashed it. An edit beats a deletion, and a moved file is not ours. */
++    private fun undoTrash(note: Note) {
++        val fileId = note.link!!.fileId
++        remote[fileId] = stateOf(drive.setTrashed(fileId, false))
++        change(note) { put(it.copy(pending = null)) }
++    }
++
++    // --- decisions -----------------------------------------------------------------------------------------------
++
++    /** Some editors save by deleting the file and creating a new one with the same name. */
++    private fun linkReplacedFiles() {
++        val linked = notes.read { notes() }.filter { it.link != null && it.pending == null }
++        for ((name, sameName) in linked.groupBy { it.link!!.base.name }) {
++            // A deleted note must not take over the new file: it would trash it.
++            val note = sameName.singleOrNull()?.takeIf { !it.deleted } ?: continue
++            if (remote[note.link!!.fileId] !is OldRemote.Trashed) continue
++            val file = newFiles.values.filter { it.name == name }.singleOrNull() ?: continue
++            change(note) {
++                val base = note.link.base
++                val revisionId = file.revisionId.takeIf { file.text == base.text }
++                put(it.copy(link = Link(file.id, base.copy(revisionId = revisionId))))
++                newFiles.remove(file.id)
++                remote[file.id] = OldRemote.Present(file)
++            }
++        }
++    }
++
++    /** Returns the notes that may be removed from the phone because their files left the folder. */
++    private fun askAboutRemovals(): Set<String> = notes.read {
++        val removals = notes().filter { note ->
++            val state = note.link?.let { remote[it.fileId] }
++            !note.deleted && note.pending == null && note.text == note.link?.base?.text &&
++                (state is OldRemote.Trashed || state is OldRemote.Moved)
++        }
++        val (approved, others) = removals.partition { it.mark == Mark.REMOVAL_APPROVED }
++        val ask = removed + others.size >= ASK_FROM || others.any { it.mark == Mark.REMOVAL_ASKED }
++        if (ask) others.filter { it.mark != Mark.REMOVAL_ASKED }.forEach { put(it.copy(mark = Mark.REMOVAL_ASKED)) }
++        (if (ask) approved else removals).map { it.id }.toSet()
++    }
++
++    private fun syncLinked(note: Note, removable: Set<String>) {
++        val base = note.link!!.base
++        when (val state = remote[note.link.fileId] ?: return) {
++            OldRemote.Unavailable -> when {
++                note.deleted -> forget(note)
++                note.mark != Mark.NOT_IN_DRIVE -> change(note) {
++                    put(it.copy(mark = Mark.NOT_IN_DRIVE))
++                    log(Event.Kind.NOT_IN_DRIVE, it.name)
++                }
++            }
++            is OldRemote.Trashed, is OldRemote.Moved -> when {
++                note.deleted -> forget(note)
++                // Changed text stays. Without a link, the note is created in the folder again.
++                note.text != base.text -> change(note) {
++                    put(it.copy(link = null, mark = it.mark.withoutDriveState()))
++                }
++                note.id in removable -> removeFromPhone(note)
++            }
++            is OldRemote.Present -> {
++                if (note.deleted) {
++                    if (state.file.text == base.text) trash(note) else replaceText(note, state.file)
++                    return
++                }
++                var refusal: DriveException? = null
++                val named = try {
++                    syncName(note, state.file)
++                } catch (e: DriveException) {
++                    // The text can still be synced under the old name.
++                    if (!e.onlyThisFile) throw e
++                    refusal = e
++                    notes.read { note(note.id) }
++                } ?: return
++                syncText(named, (remote[note.link.fileId] as? OldRemote.Present)?.file ?: return)
++                refusal?.let { throw it }
++            }
++        }
++    }
++
++    /** Returns the note with its name in order, or null if something changed in the meantime. */
++    private fun syncName(note: Note, file: RemoteFile): Note? {
++        val link = note.link!!
++        val mark = note.mark.withoutDriveState()
++        if (file.name != link.base.name) {
++            return change(note) {
++                if (it.name != link.base.name && it.name != file.name) log(Event.Kind.NAME_REPLACED, file.name, it.name)
++                put(it.copy(name = file.name, mark = mark, link = link.copy(base = link.base.copy(name = file.name))))
++            }
++        }
++        if (note.name != link.base.name) {
++            val now = refresh(link.fileId)
++            if (now !is OldRemote.Present || now.file.name != link.base.name) {
++                again = true
++                return null
++            }
++            // The name was free on the phone, but may have been taken in Drive since.
++            val sending = change(note) { put(it.copy(name = freeName(it, link.fileId))) } ?: return null
++            val renamed = drive.rename(link.fileId, sending.name)
++            remote[link.fileId] = stateOf(renamed)
++            fileNames[link.fileId] = renamed.name
++            return change(sending) {
++                put(it.copy(mark = mark, link = link.copy(base = link.base.copy(name = renamed.name))))
++                log(Event.Kind.RENAMED, renamed.name)
++            }
++        }
++        return if (mark != note.mark) change(note) { put(it.copy(mark = mark)) } else note
++    }
++
++    private fun syncText(note: Note, file: RemoteFile) {
++        val base = note.link!!.base
++        when {
++            file.text == null -> throw DriveException("The file has no text", onlyThisFile = true)
++            note.text == file.text -> {
++                if (base.text != file.text) change(note) {
++                    put(it.copy(link = note.link.copy(base = Base(base.name, file.text, file.revisionId))))
++                }
++                if (note.text in notes.damaged) download(file)?.let { bytes -> notes.commit(bytes) {} }
++            }
++            note.text == base.text -> replaceText(note, file)
++            file.text == base.text -> upload(note)
++            else -> conflict(note, file)
++        }
++    }
++
++    // --- actions on a linked note --------------------------------------------------------------------------------
++
++    private fun upload(note: Note) {
++        val link = note.link!!
++        val known = drive.revisions(link.fileId).map { it.id }
++        // Asked for after the revisions: whatever appears after this moment is not in the list and will be noticed.
++        val file = unchanged(link.fileId, link.base.text) ?: return
++        val pending = Pending.Update(listOf(note.text), (known + listOfNotNull(file.revisionId)).toSet())
++        val bytes = notes.bytes(note.text)
++        val sending = change(note) { put(it.copy(pending = pending)) } ?: return
++        drive.update(link.fileId, file.name, bytes)
++        settleUpdate(sending, pending)?.let { remote[it.id] = stateOf(it) }
++    }
++
++    /** Takes the Drive text. The replaced text is kept, because the new one may have started from an older version. */
++    private fun replaceText(note: Note, file: RemoteFile) {
++        val bytes = download(file) ?: return
++        notes.commit(bytes) { text ->
++            val current = expect(note, sameText = true) ?: return@commit
++            val kind = if (current.deleted) Saved.Kind.DELETED_ON_PHONE else Saved.Kind.PREVIOUS_VERSION
++            // The text of a deleted note is normally in the app trash already.
++            val kept = current.deleted && saved().any { it.noteId == current.id && it.text == current.text }
++            if (!kept) with(notes) { keep(current, kind) }
++            put(current.withDriveText(text, file).copy(deleted = false))
++            log(if (current.deleted) Event.Kind.DELETION_CANCELLED else Event.Kind.DOWNLOADED, current.name)
++            if (current.deleted) again = true   // the name may differ as well
++        }
++    }
++
++    private fun conflict(note: Note, file: RemoteFile) {
++        val bytes = download(file) ?: return
++        notes.commit(bytes) { text ->
++            val current = expect(note, sameText = true) ?: return@commit
++            with(notes) { newNote(conflictName(current), current.text, Mark.CONFLICT_PHONE, current.editedAt) }
++            put(current.withDriveText(text, file).copy(mark = Mark.CONFLICT_DRIVE))
++            log(Event.Kind.CONFLICT, current.name)
++        }
++    }
++
++    private fun Note.withDriveText(text: TextHash, file: RemoteFile) = copy(
++        text = text,
++        editedAt = file.modifiedAt ?: notes.environment.now(),
++        link = link!!.copy(base = Base(link.base.name, text, file.revisionId)),
++    )
++
++    private fun trash(note: Note) {
++        val link = note.link!!
++        unchanged(link.fileId, link.base.text) ?: return
++        val sending = change(note) { put(it.copy(pending = Pending.Trash)) } ?: return
++        val file = drive.setTrashed(link.fileId, true)
++        if (file.text != link.base.text || folderId !in file.parents) {
++            undoTrash(sending)
++            again = true
++        } else {
++            fileNames.remove(link.fileId)
++            change(sending) {
++                removeNote(it.id)
++                log(Event.Kind.TRASHED_IN_DRIVE, it.name)
++            }
++        }
++    }
++
++    private fun removeFromPhone(note: Note) {
++        val state = refresh(note.link!!.fileId)
++        if (state !is OldRemote.Trashed && state !is OldRemote.Moved) {
++            again = true
++            return
++        }
++        notes.read {
++            val current = expect(note, sameText = true) ?: return@read
++            with(notes) { keep(current, Saved.Kind.REMOVED_IN_DRIVE) }
++            removeNote(current.id)
++            if (current.mark != Mark.REMOVAL_APPROVED) removed++
++            log(Event.Kind.REMOVED_FROM_PHONE, current.name)
++        }
++    }
++
++    /** Drops a deleted note whose file is gone as well. Its text is in the app trash. */
++    private fun forget(note: Note) {
++        change(note) {
++            if (it.pending is Pending.Update) log(Event.Kind.HISTORY_UNAVAILABLE, it.name)
++            removeNote(it.id)
++        }
++    }
++
++    // --- notes and files without a counterpart -------------------------------------------------------------------
++
++    private fun linkSameFiles() {
++        for (note in notes.read { notes() }.filter { it.link == null && it.pending == null && !it.deleted }) {
++            val file = newFiles.values.firstOrNull { it.name == note.name && it.text == note.text } ?: continue
++            change(note) {
++                if (it.text != file.text) return@change
++                put(it.copy(link = Link(file.id, Base(file.name, file.text, file.revisionId))))
++                newFiles.remove(file.id)
++            }
++        }
++    }
++
++    private fun downloadNew(file: RemoteFile) {
++        val bytes = download(file) ?: return
++        notes.commit(bytes) { text ->
++            if (notes().any { it.trackedFileId() == file.id }) return@commit
++            val editedAt = file.modifiedAt ?: notes.environment.now()
++            val note = with(notes) { newNote(file.name, text, editedAt = editedAt) }
++            put(note.copy(link = Link(file.id, Base(file.name, text, file.revisionId))))
++            log(Event.Kind.DOWNLOADED, file.name)
++        }
++    }
++
++    private fun create(note: Note) {
++        val earlier = note.pending as? Pending.Create
++        val fileId = earlier?.fileId ?: drive.newFileId()
++        val bytes = notes.bytes(note.text)
++        val sending = change(note) { current ->
++            val name = freeName(current, fileId)
++            val sent = earlier?.sent.orEmpty() - note.text + note.text
++            put(current.copy(name = name, pending = Pending.Create(fileId, name, sent)))
++        } ?: return
++        val file = drive.create(folderId, fileId, sending.name, bytes)
++        if (file == null) {
++            // The ID is taken: an earlier request did arrive. If the file is gone again, a new ID is needed.
++            again = true
++            if (refresh(fileId) == OldRemote.Unavailable) change(sending) { put(it.copy(pending = null)) }
++            else settle(sending)
++            return
++        }
++        fileNames[fileId] = file.name
++        change(sending) {
++            put(it.copy(link = Link(fileId, Base(file.name, file.text ?: note.text, file.revisionId)), pending = null))
++            log(Event.Kind.CREATED_IN_DRIVE, it.name)
++        }
++    }
++
++    /** The name of the note, with a number if another note or file has it. */
++    private fun Tx.freeName(note: Note, fileId: String): String {
++        val others = notes().filter { it.id != note.id && !it.deleted }.map { it.name }
++        return uniqueName(note.name, others + fileNames.filterKeys { it != fileId }.values)
++    }
++
++    // --- helpers -------------------------------------------------------------------------------------------------
++
++    /** The current text of the file, or null if it is no longer the one we expect. */
++    private fun download(file: RemoteFile): ByteArray? =
++        drive.download(file.id).takeIf { textHash(it) == file.text }.also { if (it == null) again = true }
++
++    /**
++     * The note as it is now, if sync may still act on it. The user can edit or rename it at any time, which does not
++     * matter unless [sameText] is needed. Deleting or restoring it always does.
++     */
++    private fun Tx.expect(note: Note, sameText: Boolean = false): Note? {
++        val current = note(note.id)?.takeIf {
++            it.link == note.link && it.pending == note.pending && it.deleted == note.deleted &&
++                (!sameText || it.text == note.text)
++        }
++        if (current == null) again = true
++        return current
++    }
++
++    /** Runs [block] on the current note and returns the result, or null if the note changed in the meantime. */
++    private fun change(note: Note, block: Tx.(Note) -> Unit): Note? = notes.read {
++        val current = expect(note) ?: return@read null
++        block(current)
++        note(note.id)
++    }
++
++    private fun Tx.log(kind: Event.Kind, name: String, detail: String? = null) =
++        log(notes.event(kind, name, detail))
++
++    private fun each(which: (Note) -> Boolean, action: (Note) -> Unit) {
++        for (id in notes.read { notes() }.filter(which).map { it.id }) {
++            val note = notes.read { note(id) }?.takeIf(which) ?: continue
++            guarded(note.name) { action(note) }
++        }
++    }
++
++    /**
++     * A problem with one note must not keep the others from being synced. A request that times out may also mean that
++     * there is no connection, so after a few of those the run stops.
++     */
++    private fun guarded(name: String, action: () -> Unit) {
++        if (isCancelled()) throw CancelledException()
++        val problem = try {
++            action()
++            return
++        } catch (e: DriveException) {
++            if (e.signInNeeded) throw e
++            if (!e.onlyThisFile) {
++                lastProblem = e
++                if (++problems >= MAX_PROBLEMS) throw e
++            }
++            e.message
++        } catch (e: DamagedTextException) {
++            e.message
++        }
++        failed++
++        if (failures.add(name to problem) && name to problem !in reported) notes.read { log(Event.Kind.FAILED, name, problem) }
++    }
++
++    private companion object {
++        /** From this many notes on, the app asks before removing them from the phone. */
++        const val ASK_FROM = 5
++
++        /** After this many refusals an overwritten version is given up, so that the note can sync again. */
++        const val MAX_REFUSALS = 5
++
++        const val MAX_PROBLEMS = 3
++    }
++}
++
++class OldEngine(private val notes: Notes, private val drive: Drive) {
++    private val lock = ReentrantLock()
++
++    /** What failed in the last run. A file that can never be read would otherwise fill the activity log. */
++    private var reported = emptySet<Pair<String, String?>>()
++
++    public fun run(isCancelled: () -> Boolean = { false }): SyncResult {
++        if (lock.isHeldByCurrentThread || !lock.tryLock()) return stopped(SyncResult.Reason.ALREADY_RUNNING)
++        try {
++            val folderId = notes.read { folderId } ?: return stopped(SyncResult.Reason.NO_FOLDER)
++            var pass: OldPass
++            var passes = 0
++            var removed = 0
++            val failures = mutableSetOf<Pair<String, String?>>()
++            do {
++                pass = OldPass(notes, drive, folderId, isCancelled, removed, reported + failures)
++                pass.run()
++                removed = pass.removed
++                failures += pass.failures
++            } while (pass.again && ++passes < MAX_PASSES)
++            reported = failures
++            return SyncResult.Finished(pass.failed)
++        } catch (_: CancelledException) {
++            return stopped(SyncResult.Reason.CANCELLED)
++        } catch (_: FolderUnavailableException) {
++            return stopped(SyncResult.Reason.FOLDER_UNAVAILABLE)
++        } catch (e: DriveException) {
++            val reason = if (e.signInNeeded) SyncResult.Reason.SIGN_IN_NEEDED else SyncResult.Reason.DRIVE_ERROR
++            return stopped(reason, e.message)
++        } catch (e: IOException) {
++            return stopped(SyncResult.Reason.STORAGE_ERROR, e.message)
++        } finally {
++            lock.unlock()
++        }
++    }
++
++    /** Checks every note in Drive before the folder or account is changed. Changes nothing. */
++    public fun planFolderChange(): FolderChange = lock.withLock {
++        var unreachable = false
++        val (confirmed, others) = notes.list().partition { note ->
++            try {
++                !unreachable && isInDrive(note)
++            } catch (e: DriveException) {
++                // The other requests would fail too, each of them after several attempts.
++                if (!e.onlyThisFile) unreachable = true
++                false
++            }
++        }
++        FolderChange(confirmed, others)
++    }
++
++    private fun isInDrive(note: Note): Boolean {
++        val fileId = note.link?.fileId ?: return false
++        return note.pending == null && drive.get(fileId)?.let { !it.trashed && it.text == note.text } == true
++    }
++
++    /**
++     * Closes the old link and selects [folderId]. Confirmed notes leave the phone through the app trash. The others
++     * stay and are created in the new folder, or go to the app trash if [keepOthers] is false. A note changed after
++     * [plan] was made always stays.
++     *
++     * Throws [DriveException] and leaves the folder as it was if an unfinished upload cannot be checked yet: it may
++     * have overwritten a foreign edit, and after the change nothing would look for it. [skipCheck] is for a user who
++     * has been told this and cannot sign in to the old account any more.
++     */
++    public fun changeFolder(
++        plan: FolderChange,
++        folderId: String?,
++        keepOthers: Boolean,
++        skipCheck: Boolean = false,
++    ): Unit = lock.withLock {
++        val oldFolderId = notes.read { this.folderId }
++        if (oldFolderId != null && !skipCheck) OldPass(notes, drive, oldFolderId).finishUploads()
++        val planned = (plan.confirmed + plan.others).associateBy { it.id }
++        // A sync after the plan may have brought more notes of the old folder. They must not go to the new one.
++        val synced = if (skipCheck) emptyList() else notes.list().filter { note ->
++            try {
++                !note.isAsIn(planned[note.id]) && isInDrive(note)
++            } catch (e: DriveException) {
++                if (!e.onlyThisFile) throw e
++                false
++            }
++        }
++        // The user may have read the question for a long time. A text must not leave the phone if Drive has lost it since.
++        val confirmed = if (skipCheck) plan.confirmed else plan.confirmed.filter { note ->
++            try {
++                isInDrive(note)
++            } catch (e: DriveException) {
++                if (!e.onlyThisFile) throw e
++                false
++            }
++        }
++        val leaving = (confirmed + (if (keepOthers) emptyList() else plan.others) + synced).associateBy { it.id }
++        notes.read {
++            for (note in notes()) {
++                if (skipCheck && note.pending is Pending.Update) {
++                    log(notes.event(Event.Kind.HISTORY_UNAVAILABLE, note.name))
++                }
++                when {
++                    note.deleted -> removeNote(note.id)   // its text is already in the app trash
++                    note.isAsIn(leaving[note.id]) -> {
++                        with(notes) { keep(note, Saved.Kind.FOLDER_CHANGED) }
++                        removeNote(note.id)
++                    }
++                    else -> put(note.copy(link = null, pending = null, mark = note.mark.withoutDriveState()))
++                }
++            }
++            this.folderId = folderId
++        }
++    }
++
++    private fun Note.isAsIn(other: Note?) = other != null && text == other.text && link?.fileId == other.link?.fileId
++
++    private fun stopped(reason: SyncResult.Reason, message: String? = null) = SyncResult.Stopped(reason, message)
++
++    private companion object {
++        /** A pass that meets a change made in the meantime leaves it to the next pass. */
++        const val MAX_PASSES = 3
++    }
++}
++
+diff -ruN a/test/Scenario.kt b/test/Scenario.kt
+--- a/test/Scenario.kt	2026-12-30 12:22:07.659361180 -0500
++++ b/test/Scenario.kt	2026-12-30 12:22:07.661182109 -0500
+@@ -20,7 +20,7 @@
+ /** The app does its work on a phone, and things go wrong meanwhile. */
+ data class Run(val task: Task, val seed: Int, val phone: Int, val troubles: List<Trouble> = emptyList()) : Step
+ 
+-enum class Task { SYNC, CHANGE_FOLDER }
++enum class Task { SYNC, CHANGE_FOLDER, CHANGE_SUBFOLDERS }
+ 
+ enum class Kind(val weight: Int, val onPhone: Boolean = false, val duringRun: Boolean = true) {
+     CREATE(8, onPhone = true),
+@@ -29,6 +29,7 @@
+     TYPE_IN_EDITOR(10, onPhone = true),
+     CLOSE_EDITOR(1, onPhone = true),
+     RENAME(5, onPhone = true),
++    MOVE(6, onPhone = true),
+     DELETE(6, onPhone = true),
+     RESTORE(4, onPhone = true),
+     ANSWER_QUESTION(5, onPhone = true),
+@@ -42,6 +43,12 @@
+     WEB_TRASH(5),
+     WEB_TRASH_MANY(3),
+     WEB_UNTRASH(4),
++    WEB_MOVE_BETWEEN(8),
++    WEB_ADD_SUBFOLDER(1),
++    WEB_TRASH_SUBFOLDER(3),
++    WEB_UNTRASH_SUBFOLDER(3),
++    WEB_MOVE_SUBFOLDER(1),
++    WEB_DELETE_SUBFOLDER(1),
+     WEB_MOVE_OUT(3),
+     WEB_MOVE_BACK(3),
+     WEB_DELETE_PERMANENTLY(2),
+@@ -110,16 +117,19 @@
+  */
+ private fun attackedChange(random: Random): List<Step> {
+     val phone = random.nextInt(2)
+-    val change = listOf(Kind.EDIT, Kind.EDIT, Kind.EDIT, Kind.TYPE_IN_EDITOR, Kind.DELETE, Kind.RENAME).random(random)
++    val change = listOf(Kind.EDIT, Kind.EDIT, Kind.EDIT, Kind.TYPE_IN_EDITOR, Kind.DELETE, Kind.RENAME, Kind.CREATE, Kind.MOVE).random(random)
+     val write = when (change) {
+         Kind.DELETE -> Op.TRASH
+         Kind.RENAME -> Op.RENAME
++        Kind.CREATE -> Op.CREATE
++        Kind.MOVE -> Op.MOVE
+         else -> Op.UPDATE
+     }
+     val troubles = buildList {
+         val attack = listOf(
+             Kind.WEB_EDIT, Kind.WEB_EDIT, Kind.COMPUTER_SAVE, Kind.COMPUTER_REPLACE, Kind.WEB_TRASH, Kind.WEB_RENAME,
+             Kind.WEB_MOVE_OUT, Kind.WEB_DELETE_PERMANENTLY, Kind.EDIT, Kind.DELETE, Kind.RENAME,
++            Kind.WEB_MOVE_BETWEEN, Kind.WEB_MOVE_BETWEEN, Kind.WEB_TRASH_SUBFOLDER, Kind.WEB_TRASH_SUBFOLDER, Kind.WEB_DELETE_SUBFOLDER,
+         ).random(random)
+         add(Meanwhile(Moment(write, 1), Act(attack, random.nextInt(), phone)))
+         if (random.nextInt(3) == 0) add(Failure(Moment(write, 1), Fault.entries.random(random), lasting = random.nextBoolean()))
+@@ -144,7 +154,11 @@
+ 
+ private fun randomRun(random: Random): Run {
+     val phone = random.nextInt(2)
+-    val task = if (random.nextInt(12) == 0) Task.CHANGE_FOLDER else Task.SYNC
++    val task = when (random.nextInt(24)) {
++        0 -> Task.CHANGE_FOLDER
++        in 1..3 -> Task.CHANGE_SUBFOLDERS
++        else -> Task.SYNC
++    }
+     val troubles = buildList {
+         if (random.nextInt(100) < 50) {
+             repeat(random.nextInt(1, 5)) { add(Meanwhile(randomMoment(random), randomMeanwhile(random, phone))) }
+diff -ruN a/test/ScopeProbe.kt b/test/ScopeProbe.kt
+--- a/test/ScopeProbe.kt	1969-12-31 19:00:00.000000000 -0500
++++ b/test/ScopeProbe.kt	2026-12-30 12:22:07.661217846 -0500
+@@ -0,0 +1,60 @@
++package io.github.artemiuss.notes.sync
++
++import kotlin.test.Test
++
++/** Throwaway: prints what the prototype does. */
++class ScopeProbe {
++    private class World(n: Int, sub: Int = 1, chosen: Boolean = true) {
++        val drive = FakeDrive()
++        val root = drive.addFolder("notes")
++        val subs = (1..sub).map { drive.addFolder("S$it", root) }
++        val inSub = subs.flatMap { s -> (1..n).map { drive.addFile(s, "n$it.md", "$s $it") } }
++        val phone = FakePhone("new", drive).also { p -> p.setUp { it.copy(folderId = root) } }
++        init { if (chosen) subs.forEach { phone.syncer.chooseSubfolder(it, "S") } }
++        fun sync(what: String) {
++            val requests = phone.client.requests; val writes = phone.client.writes; val changes = phone.changes
++            val ids = phone.stored.visible.map { it.id }.toSet()
++            val result = phone.syncer.run()
++            val marks = phone.stored.visible.groupingBy { it.mark }.eachCount()
++            println("  $what: $result, requests ${phone.client.requests - requests}, writes ${phone.client.writes - writes}, commits ${phone.changes - changes}, " +
++                "visible ${phone.stored.visible.size} $marks, new notes ${phone.stored.visible.count { it.id !in ids }}, saved ${phone.stored.saved.size}, folders ${phone.stored.visible.groupingBy { it.folder }.eachCount()}")
++        }
++    }
++
++    @Test
++    fun probe() {
++        println("PROBE trashed and restored")
++        World(20).run {
++            sync("first"); sync("idle"); drive.trash(subs[0]); sync("trashed"); sync("again"); drive.untrash(subs[0]); sync("restored"); sync("idle")
++            drive.trash(subs[0]); sync("trashed"); phone.notes.answerRemovals(phone.stored.notes.keys, false); sync("keep"); sync("idle")
++        }
++        println("PROBE trashed, edited meanwhile, remove")
++        World(3).run {
++            sync("first"); val note = phone.stored.visible.first()
++            phone.notes.save(note.id, note.text, "newest".encodeToByteArray(), note.name)
++            drive.trash(subs[0]); sync("trashed"); phone.notes.answerRemovals(phone.stored.notes.keys, true); sync("remove"); sync("idle")
++        }
++        println("PROBE three notes moved into a subfolder that is not synced")
++        World(0, 1, chosen = false).run {
++            val files = (1..3).map { drive.addFile(root, "r$it.md", "$it") }
++            sync("first"); files.forEach { drive.move(it, subs[0]) }; sync("moved")
++            phone.syncer.chooseSubfolder(subs[0], "S"); sync("chosen"); sync("idle")
++        }
++        println("PROBE refused list and refused folder")
++        World(20).run { sync("first"); phone.client.fault = { if (it.op == Op.LIST && it.fileId == subs[0]) Fault.REFUSED else null }; sync("list refused"); phone.client.fault = { if (it.fileId == subs[0]) Fault.REFUSED else null }; sync("folder refused"); phone.client.fault = { null }; sync("idle") }
++        println("PROBE keep, then restored; and deleted, then trashed and restored")
++        World(3).run { sync("first"); drive.trash(subs[0]); sync("trashed"); phone.notes.answerRemovals(phone.stored.notes.keys, false); sync("keep"); drive.untrash(subs[0]); sync("restored") }
++        World(3).run { sync("first"); phone.notes.delete(phone.stored.visible.first().id); drive.trash(subs[0]); sync("trashed"); drive.untrash(subs[0]); sync("restored") }
++        println("PROBE permanently deleted"); World(7).run { sync("first"); drive.deletePermanently(subs[0]); sync("deleted"); sync("idle") }
++        println("PROBE moved between synced folders"); World(4, 2).run { sync("first"); inSub.take(4).forEach { drive.move(it, subs[1]) }; sync("moved"); sync("idle") }
++        println("PROBE subfolder moved elsewhere"); World(4).run { sync("first"); drive.move(subs[0], FakeDrive.ROOT); sync("moved"); sync("idle") }
++        for (k in listOf(0, 1, 5, 20)) { println("PROBE idle with $k subfolders"); World(2, k).run { sync("first"); sync("idle") } }
++        for (n in listOf(500, 1000, 2000)) World(n).run {
++            rowsRead = 0
++            phone.syncer.run()
++            val first = rowsRead; rowsRead = 0
++            phone.syncer.run()
++            println("PROBE $n new files: rows read $first, idle run $rowsRead")
++        }
++    }
++}
+diff -ruN a/test/Simulation.kt b/test/Simulation.kt
+--- a/test/Simulation.kt	2026-12-30 12:22:07.659480582 -0500
++++ b/test/Simulation.kt	2026-12-30 12:22:07.661225835 -0500
+@@ -22,6 +22,12 @@
+     /** The engine threw an exception instead of returning a result. */
+     ENGINE_THREW,
+ 
++    /** A text of this phone reached Drive only inside a trashed subfolder, and then left the phone as if it was known there. */
++    EDIT_HIDDEN,
++
++    /** A file came to the phone from a folder that is not synced. */
++    UNASKED_DOWNLOAD,
++
+     /** After everything has calmed down, runs still do not succeed. */
+     RUN_FAILS,
+ 
+@@ -42,6 +48,7 @@
+ class Simulation(
+     private val scenario: Scenario,
+     engine: (Notes, Drive) -> Syncer,
++    engines: List<(Notes, Drive) -> Syncer> = listOf(engine, engine),
+     /** Receives a readable line for everything that happens. */
+     private val log: ((String) -> Unit)? = null,
+ ) {
+@@ -49,8 +56,9 @@
+     private val clock = Clock()
+     private val folders = mutableListOf(drive.addFolder("notes"), drive.addFolder("other"))
+     private val elsewhere = drive.addFolder("elsewhere")
++    private val subfolders = mutableListOf(drive.addFolder("Work", folders[0]), drive.addFolder("Home", folders[0]), drive.addFolder("Work", folders[1]))
+     private val phones = scenario.setup.clockErrors.mapIndexed { index, error ->
+-        Phone(index, FakePhone("phone${index + 1}", drive, clock, error, engine))
++        Phone(index, FakePhone("phone${index + 1}", drive, clock, error, engines[index]))
+     }
+ 
+     /** Texts as `t7`, so that the log can be read. */
+@@ -76,6 +84,7 @@
+ 
+         /** The open editor continues in the note and from the version that the last save returned. */
+         var editor: Note? = null
++        val old get() = fake.syncer.javaClass.name.contains("oldEngine")
+         var running = false
+ 
+         /** The engine is working right now, and not a user who acts in the middle of a run. */
+@@ -89,6 +98,8 @@
+         val origins = HashMap<TextHash, MutableSet<TextHash>>()
+ 
+         val folderId get() = fake.stored.folderId
++        val scope get() = fake.stored.subfolders.keys + setOfNotNull(folderId)
++        var scopeAtStart = emptySet<String>()
+         val tracked: Set<String>
+             get() = fake.stored.notes.values.flatMapTo(HashSet()) { note ->
+                 listOfNotNull(note.link?.fileId, (note.pending as? Pending.Create)?.fileId)
+@@ -101,6 +112,8 @@
+         drive.onWrite = { client, request, folderId, item -> checkWrite(phone(client), request, folderId, item) }
+         phones.forEach { phone ->
+             phone.fake.setUp { it.copy(folderId = folders[0]) }
++            val choice = Random(scenario.seed + phone.index)
++            subfolders.take(2).filter { choice.nextInt(3) > 0 }.forEach { phone.fake.syncer.chooseSubfolder(it, "") }
+             phone.fake.onCommit = { before, after -> checkCommit(phone, before, after) }
+         }
+     }
+@@ -108,11 +121,12 @@
+     private fun phone(client: FakeDrive.Client) = phones.single { it.fake.client === client }
+ 
+     fun run() {
++        drive.lag = System.getProperty("lag") == "yes"
+         val random = Random(scenario.seed)
+         repeat(scenario.setup.files) {
+             val name = NAMES.random(random)
+             val text = newText(random)
+-            val id = drive.addFile(folders[0], name, text)
++            val id = drive.addFile((folders.take(1) + subfolders.take(2)).random(random), name, text)
+             log { "Drive has $id '$name' with ${label(textHash(text.encodeToByteArray()))}" }
+         }
+         scenario.steps.forEachIndexed { number, step ->
+@@ -233,6 +247,13 @@
+             }
+         }
+         (after.saved - before.saved.keys).values.forEach { checkRemoval(phone, before.notes[it.noteId], it) }
++        for (note in (after.notes - before.notes.keys).values) {
++            if (drive.lag) continue
++            val item = drive.itemEver(note.link?.fileId ?: continue)!!
++            if (!item.was(phone.runStarted, trashed = false) { it in phone.scope }) {
++                fail(Invariant.UNASKED_DOWNLOAD, "'${note.name}' from ${item.parent} is on ${phone.name}")
++            }
++        }
+     }
+ 
+     /**
+@@ -242,10 +263,19 @@
+     private fun checkRemoval(phone: Phone, note: Note?, saved: Saved) {
+         val fileId = note?.link?.fileId
+         val item = fileId?.let { drive.itemEver(it) }
++        if (saved.kind == Saved.Kind.REMOVED_IN_DRIVE && !phone.old && !drive.lag) {
++            val head = item?.head
++            val folder = item?.let { drive.itemEver(it.parent) }
++            if (head?.author == phone.name && head.text == saved.text && !item.explicitlyTrashed && item.stayedSince(head.savedAt) &&
++                folder?.wasAlive(head.savedAt) == false
++            ) {
++                fail(Invariant.EDIT_HIDDEN, "'${saved.name}' left ${phone.name}, but nobody ever saw ${label(saved.text)} in Drive")
++            }
++        }
+         when (saved.kind) {
+             Saved.Kind.REMOVED_IN_DRIVE ->
+                 if (note?.mark != Mark.REMOVAL_APPROVED &&
+-                    item?.wasRemovedFrom(phone.folderId, phone.runStarted) != true
++                    item?.was(phone.runStarted, trashed = true) { it !in phone.scope && (phone.old || drive.item(it)?.let { f -> !f.was(phone.runStarted, trashed = true) { p -> p != phone.folderId } } != true) } != true
+                 ) {
+                     fail(Invariant.REMOVED_WITHOUT_EVIDENCE, "'${saved.name}' left ${phone.name}, but $fileId was not removed")
+                 }
+@@ -259,11 +289,11 @@
+ 
+     private fun checkWrite(phone: Phone, request: Request, folderId: String?, item: FakeDrive.Item?) {
+         if (request.op == Op.CREATE) {
+-            if (folderId != phone.folderId) fail(Invariant.FOREIGN_FILE_CHANGED, "$request in $folderId, not in the selected folder")
++            if (folderId !in phone.scope) fail(Invariant.FOREIGN_FILE_CHANGED, "$request in $folderId, not in the selected folder")
+             return
+         }
+         if (item == null || item.id in phone.trackedAtStart || item.id in phone.tracked) return
+-        if (item.parent != phone.folderId || item.head == null || !isNoteName(item.name)) {
++        if (item.parent !in phone.scope || item.head == null || !isNoteName(item.name)) {
+             fail(Invariant.FOREIGN_FILE_CHANGED, "$request: '${item.name}' in ${item.parent} is not a note of ${phone.name}")
+         }
+     }
+@@ -304,6 +334,7 @@
+                     }
+                 }
+                 Task.CHANGE_FOLDER -> changeFolder(phone, Random(step.seed), troubles)
++                Task.CHANGE_SUBFOLDERS -> changeSubfolders(phone, Random(step.seed), troubles)
+             }
+         } catch (e: Crash) {
+             if (e.phone !== phone.fake) throw e
+@@ -350,6 +381,32 @@
+         log { "${phone.name}: the folder is now $target, other notes ${if (phone.keepsOthers) "stay" else "are removed"}" }
+     }
+ 
++    private fun changeSubfolders(phone: Phone, random: Random, troubles: Troubles) {
++        if (phone.folderId == null) return
++        val chosen = phone.fake.stored.subfolders.keys
++        val others = subfolders.filter { it !in chosen && drive.item(it)?.parent == phone.folderId && !drive.isTrashed(drive.item(it)!!) }
++        if (others.isNotEmpty() && random.nextInt(3) > 0) {
++            val id = others.random(random)
++            log { "${phone.name}: syncs the subfolder $id too" }
++            return phone.fake.syncer.chooseSubfolder(id, "")
++        }
++        val id = chosen.randomOrNull(random) ?: return
++        phone.keepsOthers = random.nextBoolean()
++        val plan = phone.fake.syncer.planSubfolder(id)
++        troubles.moment(null)
++        val removals = { phone.fake.notes.saved().filter { it.kind == Saved.Kind.FOLDER_CHANGED }.map { it.id }.toSet() }
++        val before = removals()
++        try {
++            phone.fake.syncer.dropSubfolder(plan, id, phone.keepsOthers)
++        } catch (e: DriveException) {
++            if (id !in phone.fake.stored.subfolders || (removals() - before).isNotEmpty()) {
++                fail(Invariant.ENGINE_THREW, "dropping a subfolder was refused but had an effect", e)
++            }
++            return log { "${phone.name}: the subfolder $id stays: ${e.message}" }
++        }
++        log { "${phone.name}: does not sync the subfolder $id any more, other notes ${if (phone.keepsOthers) "stay" else "are removed"}" }
++    }
++
+     private fun restart(phone: Phone) {
+         phone.fake.restart()
+         phone.editor = null
+@@ -412,7 +469,7 @@
+             }
+             var fault = down ?: failure?.fault
+             // Only a request for one note can be refused for one note.
+-            val aboutOneNote = request.fileId != null && drive.item(request.fileId)?.isFolder != true
++            val aboutOneNote = request.fileId != null && request.fileId != phone.folderId
+             if (fault == Fault.REFUSED && !aboutOneNote) fault = Fault.LOST_REQUEST
+             if (failure?.lasting == true) down = fault
+             if (fault != null) failed = true
+@@ -454,8 +511,9 @@
+             when (act.kind) {
+                 Kind.CREATE -> {
+                     val text = newText(random)
+-                    val note = save(text, null) { notes.create(NAMES.random(random), it) }
+-                    say("created '${note.name}' (${note.id}) with ${label(note.text)}")
++                    val folder = (fake.stored.subfolders.keys + null).random(random)
++                    val note = save(text, null) { notes.create(NAMES.random(random), it, folder) }
++                    say("created '${note.name}' (${note.id}) in $folder with ${label(note.text)}")
+                 }
+                 Kind.EDIT -> pick(visible)?.let { type(it) }
+                 Kind.OPEN_EDITOR -> pick(visible)?.let {
+@@ -468,6 +526,11 @@
+                     val renamed = notes.rename(it.id, NAMES.random(random))
+                     say("renamed '${it.name}' (${it.id}) to '${renamed?.name}'")
+                 }
++                Kind.MOVE -> pick(visible)?.let {
++                    val target = (fake.stored.subfolders.keys + null).random(random)
++                    say("moves '${it.name}' (${it.id}) from ${it.folder} to $target")
++                    if (!phone.old) notes.move(it.id, target)
++                }
+                 Kind.DELETE -> pick(visible)?.let {
+                     say("deletes '${it.name}' (${it.id})")
+                     notes.delete(it.id)
+@@ -515,9 +578,11 @@
+ 
+         fun say(what: String) = log { what }
+         val present = folders.filter { drive.item(it) != null }
+-        val inFolders = present.flatMap { drive.notesIn(it) }
++        val subs = subfolders.filter { drive.item(it) != null }
++        val inFolders = (present + subs).flatMap { drive.notesIn(it) }
++        fun pickSubfolder(from: List<String>) = drive.item(focus.orEmpty())?.parent?.takeIf { it in from && random.nextInt(10) < 8 } ?: from.randomOrNull(random)
+         when (kind) {
+-            Kind.WEB_CREATE -> present.filter { !drive.isTrashed(drive.item(it)!!) }.randomOrNull(random)?.let { folder ->
++            Kind.WEB_CREATE -> (present + subs).filter { !drive.isTrashed(drive.item(it)!!) }.randomOrNull(random)?.let { folder ->
+                 val name = (NAMES + ODD_NAMES).random(random)
+                 val text = newText(random)
+                 val id = drive.addFile(folder, name, text)
+@@ -541,6 +606,32 @@
+                 say("web: took ${it.id} '${it.name}' out of the trash")
+                 drive.untrash(it.id)
+             }
++            Kind.WEB_MOVE_BETWEEN -> pick(inFolders)?.let {
++                val target = (present + subs - it.parent).randomOrNull(random) ?: return@let
++                say("web: moved ${it.id} '${it.name}' from ${it.parent} to $target")
++                drive.move(it.id, target)
++            }
++            Kind.WEB_ADD_SUBFOLDER -> present.randomOrNull(random)?.let {
++                subfolders += drive.addFolder("Work", it)
++                say("web: created the subfolder ${subfolders.last()} in $it")
++            }
++            Kind.WEB_TRASH_SUBFOLDER -> pickSubfolder(subs)?.let {
++                say("web: trashed the subfolder $it")
++                drive.trash(it)
++            }
++            Kind.WEB_UNTRASH_SUBFOLDER -> subs.filter { drive.item(it)!!.explicitlyTrashed }.randomOrNull(random)?.let {
++                say("web: took the subfolder $it out of the trash")
++                drive.untrash(it)
++            }
++            Kind.WEB_MOVE_SUBFOLDER -> pickSubfolder(subs)?.let {
++                val target = (present + elsewhere).random(random)
++                say("web: moved the subfolder $it to $target")
++                drive.move(it, target)
++            }
++            Kind.WEB_DELETE_SUBFOLDER -> pickSubfolder(subs)?.let {
++                say("web: permanently deleted the subfolder $it")
++                drive.deletePermanently(it)
++            }
+             Kind.WEB_MOVE_OUT -> pick(inFolders)?.let {
+                 say("web: moved ${it.id} '${it.name}' out of the folder")
+                 drive.move(it.id, elsewhere)
+@@ -660,6 +751,7 @@
+      */
+     private fun settle() {
+         indent = "end: "
++        drive.lag = false
+         val random = Random(scenario.seed)
+         finishReplacing(random)
+         folders.forEach { id -> drive.item(id)?.takeIf { drive.isTrashed(it) }?.let { drive.untrash(id) } }
+@@ -726,11 +818,11 @@
+ 
+     /** The same files with the same names and texts, and a run that says so. */
+     private fun checkSame(phone: Phone) {
+-        val inDrive = drive.notesIn(phone.folderId!!).associate { it.id to "'${it.name}' ${label(it.head!!.text)}" }
++        val inDrive = phone.scope.flatMap { drive.notesIn(it) }.associate { it.id to "'${it.name}' ${label(it.head!!.text)} in ${it.parent}" }
+         val unlinked = mutableListOf<String>()
+         val onPhone = mutableMapOf<String, String>()
+         for (note in phone.fake.stored.visible) {
+-            val description = "'${note.name}' ${label(note.text)}"
++            val description = "'${note.name}' ${label(note.text)} in ${note.folder ?: phone.folderId}"
+             val fileId = note.link?.fileId
+             if (fileId == null || onPhone.put(fileId, description) != null) unlinked += description
+         }
+@@ -764,6 +856,7 @@
+             listOfNotNull(
+                 "deleted".takeIf { note.deleted },
+                 note.mark?.name,
++                note.folder?.let { "in $it" },
+                 note.link?.let { "${it.fileId} '${it.base.name}' ${label(it.base.text)}" },
+                 note.pending?.let { it::class.simpleName },
+             ).joinToString(prefix = " [", postfix = "]")
+diff -ruN a/test/SimulationTest.kt b/test/SimulationTest.kt
+--- a/test/SimulationTest.kt	2026-12-30 12:22:07.659510013 -0500
++++ b/test/SimulationTest.kt	2026-12-30 12:22:07.661240932 -0500
+@@ -29,6 +29,24 @@
+     }
+ 
+     @Test
++    fun `old alone`() {
++        val engines = listOf(::oldEngine, ::oldEngine)
++        val found = violations(seeds, ::realEngine, engines)
++        println("OLDALONE: ${found.entries.groupBy({ it.value.invariant }, { it.key }).mapValues { "${it.value.size} ${it.value.take(5)}" }}")
++        found.keys.take(2).forEach { println(report(it, ::realEngine, engines)) }
++    }
++
++    /** One phone still has 0.3.3. */
++    @Test
++    fun `mixed versions`() {
++        val engines = listOf(::oldEngine, ::realEngine)
++        val found = violations(seeds, ::realEngine, engines)
++        println("MIXED: ${found.entries.groupBy({ it.value.invariant }, { it.key }).mapValues { "${it.value.size} ${it.value.take(5)}" }}")
++        found.keys.take(2).forEach { println(report(it, ::realEngine, engines)) }
++        assertTrue(found.isEmpty())
++    }
++
++    @Test
+     fun `a naive engine loses texts and does not converge`() {
+         val found = naiveViolations(null)
+         assertTrue(Invariant.TEXT_LOST in found, "found only $found")
+@@ -55,7 +73,7 @@
+     /** If this fails, the simulation accuses the engine of what users did to each other. */
+     @Test
+     fun `an engine that does nothing is guilty only of not syncing`() {
+-        val found = violations((1..NAIVE_RUNS).toList()) { notes, _ -> IdleEngine(notes) }
++        val found = violations((1..NAIVE_RUNS).toList(), { notes, _ -> IdleEngine(notes) })
+         assertEquals(setOf(Invariant.NOT_THE_SAME), found.values.map { it.invariant }.toSet())
+     }
+ 
+@@ -75,21 +93,21 @@
+     }
+ 
+     private fun naiveViolations(flaw: LastWriterWins.Flaw?): Set<Invariant> =
+-        violations((1..NAIVE_RUNS).toList()) { notes, drive -> LastWriterWins(notes, drive, flaw) }
++        violations((1..NAIVE_RUNS).toList(), { notes, drive -> LastWriterWins(notes, drive, flaw) })
+             .values.map { it.invariant }.toSet()
+ 
+-    private fun violation(scenario: Scenario, engine: (Notes, Drive) -> Syncer): Violation? = try {
+-        Simulation(scenario, engine).run()
++    private fun violation(scenario: Scenario, engine: (Notes, Drive) -> Syncer, engines: List<(Notes, Drive) -> Syncer> = listOf(engine, engine)): Violation? = try {
++        Simulation(scenario, engine, engines).run()
+         null
+     } catch (e: Violation) {
+         e
+     }
+ 
+     /** The violations by seed. Each seed is independent, so they run in parallel. */
+-    private fun violations(seeds: List<Int>, engine: (Notes, Drive) -> Syncer): Map<Int, Violation> {
+-        val threads = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors())
++    private fun violations(seeds: List<Int>, engine: (Notes, Drive) -> Syncer, engines: List<(Notes, Drive) -> Syncer> = listOf(engine, engine)): Map<Int, Violation> {
++        val threads = Executors.newFixedThreadPool(3)
+         try {
+-            val results = seeds.map { seed -> seed to threads.submit(Callable { violation(scenario(seed), engine) }) }
++            val results = seeds.map { seed -> seed to threads.submit(Callable { violation(scenario(seed), engine, engines) }) }
+             return results.mapNotNull { (seed, result) ->
+                 val violation = try {
+                     result.get()
+@@ -103,21 +121,21 @@
+         }
+     }
+ 
+-    private fun logOf(scenario: Scenario, engine: (Notes, Drive) -> Syncer): String = buildString {
++    private fun logOf(scenario: Scenario, engine: (Notes, Drive) -> Syncer, engines: List<(Notes, Drive) -> Syncer> = listOf(engine, engine)): String = buildString {
+         try {
+-            Simulation(scenario, engine) { appendLine(it) }.run()
++            Simulation(scenario, engine, engines) { appendLine(it) }.run()
+         } catch (e: Violation) {
+             appendLine("=> ${e.message}")
+             e.cause?.stackTrace?.take(8)?.forEach { appendLine("       at $it") }
+         }
+     }
+ 
+-    private fun report(seed: Int, engine: (Notes, Drive) -> Syncer): String {
++    private fun report(seed: Int, engine: (Notes, Drive) -> Syncer, engines: List<(Notes, Drive) -> Syncer> = listOf(engine, engine)): String {
+         val whole = scenario(seed)
+-        val invariant = violation(whole, engine)?.invariant ?: return "Seed $seed failed only once: the run is not repeatable"
+-        val short = shrink(whole) { violation(it, engine)?.invariant == invariant }
++        val invariant = violation(whole, engine, engines)?.invariant ?: return "Seed $seed failed only once: the run is not repeatable"
++        val short = shrink(whole) { violation(it, engine, engines)?.invariant == invariant }
+         return "=== Seed $seed, $invariant, reduced from ${whole.steps.size} to ${short.steps.size} steps\n" +
+-            "${short.setup}\n${logOf(short, engine)}"
++            "${short.setup}\n${logOf(short, engine, engines)}"
+     }
+ 
+     private companion object {
+diff -ruN a/test/TableFakes.kt b/test/TableFakes.kt
+--- a/test/TableFakes.kt	2026-12-30 12:22:07.659517793 -0500
++++ b/test/TableFakes.kt	2026-12-30 12:22:07.661248894 -0500
+@@ -49,6 +49,9 @@
+                 folder = value
+             }
+ 
++        override fun subfolders() = emptyList<Subfolder>()
++        override fun put(subfolder: Subfolder) = error("")
++        override fun removeSubfolder(id: String) = error("")
+         override fun notes() = notes.values.toList()
+         override fun note(id: String) = notes[id]
+         override fun put(note: Note) {
+@@ -274,6 +277,8 @@
+         remote(known(fileId))
+     }
+ 
++    override fun move(fileId: String, from: String, to: String): RemoteFile = error("")
++
+     override fun setTrashed(fileId: String, trashed: Boolean): RemoteFile =
+         request(if (trashed) TableCall.TRASH else TableCall.UNTRASH, fileId) {
+             known(fileId).trashed = trashed
