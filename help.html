@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help – Notes</title>
+<meta name="description" content="How to install the Android app Notes, connect Google Drive, and solve common problems.">
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; font: 1.05rem/1.6 system-ui, sans-serif; overflow-wrap: break-word; }
+  h1 { margin-bottom: .25rem; line-height: 1.2; }
+  h2 { margin-top: 2.25rem; line-height: 1.3; }
+  h3 { margin: 1.75rem 0 0; line-height: 1.3; }
+  h3 + p, h3 + ul, h3 + ol, h3 + div { margin-top: .5rem; }
+  li { margin: .4rem 0; }
+  img { display: block; box-sizing: border-box; width: 300px; max-width: 100%; height: auto; margin: .75rem 0 1.25rem; border: 1px solid #8888; border-radius: 10px; }
+  .important { padding: .1rem 1rem; border-left: 4px solid #c77700; background: #c7770018; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #8886; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Help for Notes</h1>
+  <p>How to install <a href="index.html">Notes</a>, connect Google Drive, and solve common problems.</p>
+</header>
+
+<main>
+  <nav aria-label="Contents">
+    <ol>
+      <li><a href="#install">Install and update</a></li>
+      <li><a href="#drive">Connect Google Drive</a> and <a href="#warning">what Google's warning means</a></li>
+      <li><a href="#first-steps">First steps</a></li>
+      <li><a href="#conflict">A note was changed in two places</a></li>
+      <li><a href="#problems">Common problems</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="install">1. Install and update</h2>
+  <p>You need Android 8 or newer. The app is not on Google Play, so you install it from a file.</p>
+  <ol>
+    <li>On your phone, open the <a href="https://github.com/artemiuss/notes-android/releases/latest">latest release on GitHub</a> and download the file that ends in <code>.apk</code>.</li>
+    <li>Open the downloaded file. Android asks whether your browser or file manager may install unknown apps. Allow it. When the app is installed, you can take this permission back.</li>
+    <li>Open Notes and start writing. You do not need an account.</li>
+  </ol>
+  <p>To make sure that the file is genuine, see <a href="https://github.com/artemiuss/notes-android#install">"Is the APK genuine?" in the README</a>. This check needs a computer.</p>
+
+  <h3 id="update">Updates</h3>
+  <!-- Version 0.4: describe the check for new versions here. -->
+  <p>Notes does not update itself. There are two ways:</p>
+  <ul>
+    <li>Download the newer file from the same page and install it over the old app.</li>
+    <li>Or use <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>, a free app that looks for new versions. Add this address to it: <code>https://github.com/artemiuss/notes-android</code></li>
+  </ul>
+  <p>Your notes and settings stay. <strong>Do not uninstall the old version first.</strong> That deletes the notes on the phone.</p>
+
+  <h2 id="drive">2. Connect Google Drive</h2>
+  <p>This is optional. Without Google Drive, Notes works as a notepad on this phone only. With it, the notes are also files in a folder of your Drive, and you can edit them on a computer.</p>
+
+  <h3 id="warning">Read this before you decide</h3>
+  <p>When you connect, Google shows the warning <strong>"Google hasn't verified this app"</strong> and says that you shouldn't use the app until it is verified.</p>
+  <ul>
+    <li><strong>The warning is correct.</strong> Google checks apps that ask for access to Drive, if the developer requests it. We have not requested it, so Google has not checked Notes. The warning does not mean that Google found something bad, and it does not mean that the app is harmless.</li>
+    <li><strong>The app gets access to your whole Drive.</strong> Google's list says: "See, edit, create, and delete all of your Google Drive files". There is a narrower permission, but with it the app cannot see files that you add from a computer.</li>
+    <li><strong>What the app does with the access:</strong> it shows your folders so that you can choose one, and then works only with the <code>.md</code> and <code>.txt</code> files in that folder. If one of these files is moved elsewhere, the app checks where it went. It moves files to the Drive trash, but never deletes them permanently. It also reads the e-mail address of the account, to show it to you and to sign in again. Nothing is sent to us. See the <a href="privacy.html">privacy policy</a>.</li>
+    <li><strong>This is a question of trust.</strong> Google does not limit the app to one folder; the app limits itself. The <a href="https://github.com/artemiuss/notes-android">source code</a> is public, so anyone who can read code can check it.</li>
+  </ul>
+  <p>If you are not comfortable with this, do not connect Drive. You could also use a separate Google account that has only your notes.</p>
+
+  <h3 id="connect">Step by step</h3>
+  <!-- Version 0.4: a folder can be created in the app. Change steps 1 and 6. -->
+  <ol>
+    <li>In Google Drive, create a folder for your notes, or choose one that you have. It must be in My Drive. The app cannot create it.</li>
+    <li>In Notes, tap <strong>Connect Google Drive</strong>, then <strong>Sign in with Google</strong>.</li>
+    <li>Choose your Google account.
+      <img src="help-account.png" width="600" height="535" loading="lazy" alt="Google's window &quot;Choose an account&quot;. It says that Notes is requesting access to your Google Account and lists the accounts on the phone."></li>
+    <li>Google shows the warning. To stop here, tap <strong>Back to safety</strong>. To go on, tap <strong>Go to Notes (unsafe)</strong>, the last link in the red box.
+      <img src="help-warning.png" width="600" height="966" loading="lazy" alt="Google's warning &quot;Google hasn't verified this app&quot;. A red box says to continue only if you understand the risks and trust the developer. In it is the link &quot;Go to Notes (unsafe)&quot;. Below is the blue button &quot;Back to safety&quot;."></li>
+    <li>Google shows what the app will be able to do. To agree, scroll down to the end and tap <strong>Continue</strong>.
+      <img src="help-access.png" width="600" height="1292" loading="lazy" alt="Google's page &quot;Notes wants access to your Google Account&quot;. It says that Notes will be able to see, edit, create, and delete all of your Google Drive files. A round button with an arrow scrolls down."></li>
+    <li>Notes shows the folders in My Drive. Open your folder and tap <strong>Use this folder</strong>.</li>
+    <li>Read what will happen to your notes and tap <strong>Connect the folder</strong>. Notes from the phone are uploaded to the folder, and the <code>.md</code> and <code>.txt</code> files in it are downloaded. Nothing is deleted.</li>
+  </ol>
+  <p>The app is young. Keep a backup of important notes, or try it first with a copy of your folder.</p>
+
+  <h3 id="refuse">If you do not want to give access</h3>
+  <p>Tap <strong>Back to safety</strong>, or go back with the Back button or gesture of your phone. The app then says that access was not granted. You can go on writing notes, and they stay on this phone only.</p>
+
+  <h3 id="take-back">How to take the access back</h3>
+  <ol>
+    <li>In Notes, open <strong>More options</strong> (the three dots), <strong>Settings</strong>, <strong>Sign out</strong>. The app first shows what happens to the notes on the phone. The files in Drive stay. This ends the sync, but Google still remembers the permission.</li>
+    <li>Open the <a href="https://myaccount.google.com/connections">connections of your Google Account</a>, choose Notes and remove its access. This applies to all your phones with Notes.</li>
+  </ol>
+
+  <h3 id="limit">Only 100 people can connect</h3>
+  <p>Google allows at most <a href="https://support.google.com/cloud/answer/15549945">100 people</a> to connect Drive to an app that it has not verified. This number is for the whole life of the app and cannot be reset. When it is reached, new users can use Notes only without Drive.</p>
+
+  <h2 id="first-steps">3. First steps</h2>
+  <ul>
+    <li><strong>The folder.</strong> Notes syncs one folder, without the folders inside it. To see or change it, open <strong>Settings</strong>, <strong>Folder</strong>.</li>
+    <li><strong>A new note.</strong> Tap <strong>+</strong>. To give the note a name, tap the name at the top.</li>
+    <li><strong>Save.</strong> The app saves your text by itself every few seconds. The <strong>Save</strong> button, a floppy disk at the top, means "I want to keep this".</li>
+    <li><strong>The question "Save the changes?"</strong> appears when you close a changed note without tapping <strong>Save</strong>. <strong>Don’t save</strong> brings the earlier text back. A new note goes to the trash instead. Changes can reach Drive before you answer, for example if you leave the app; <strong>Don’t save</strong> then puts the earlier text back there too. To switch the question off, open <strong>Settings</strong>, <strong>Ask before closing a changed note</strong>.</li>
+    <li><strong>Previous versions.</strong> Touch and hold a note in the list, then tap <strong>Previous versions</strong>. For 30 days, you find there the texts that sync replaced and the changes that you did not save. <strong>Restore</strong> makes a new note from the old text.</li>
+    <li><strong>Trash.</strong> Open <strong>More options</strong> above the list, then <strong>Trash</strong>. Deleted notes stay there for 30 days, and <strong>Restore</strong> brings them back. If you delete a synced note, its file goes to the trash in Google Drive too.</li>
+  </ul>
+
+  <h2 id="conflict">4. A note was changed in two places</h2>
+  <p>If you change a note on the phone and on a computer before they have synced, the app keeps both texts. It does not mix them.</p>
+  <ul>
+    <li>The note with the usual name has the text from Drive.</li>
+    <li>A second note has the text from the phone. Its name looks like this: <code>Shopping (conflict, Pixel 8, 2026-12-29 14-03).md</code></li>
+  </ul>
+  <p>What to do:</p>
+  <ol>
+    <li>Open one of the two notes and tap <strong>Compare</strong>. The app shows which lines are different.</li>
+    <li>If you need something from both, open the version that you want to keep and add the missing lines to it.</li>
+    <li>Tap <strong>Keep this version</strong> at the text that you want, then <strong>Move to the trash</strong>. The other note goes to the trash, where you can restore it for 30 days.</li>
+    <li>If you kept the second note, you can give it the usual name again.</li>
+  </ol>
+  <p>To keep both notes, tap <strong>Got it</strong>. Compare them before you rename one, because the app finds the other version by its name.</p>
+
+  <h2 id="problems">5. Common problems</h2>
+
+  <h3 id="not-there">A note from the computer does not appear</h3>
+  <ul>
+    <li>Pull the list down to sync. In the background, the app syncs at most every 15 minutes.</li>
+    <li>Look at <a href="https://drive.google.com/">drive.google.com</a>. If the file is not there, the computer has not uploaded it yet.</li>
+    <li>The file must be directly in the folder that you chose, not in a folder inside it. Shared folders and shortcuts do not work.</li>
+    <li>Its name must end in <code>.md</code> or <code>.txt</code>. Google Docs documents are not shown.</li>
+    <li>Tap the <strong>Sync</strong> icon, two arrows in a circle. This screen shows what went wrong and which notes need a decision from you.</li>
+  </ul>
+
+  <h3 id="waiting">A note is "waiting to upload"</h3>
+  <p>In the list, this is a cloud with an arrow. The text is safe on the phone, but not in Drive yet. This is normal without a connection and while you are writing. If it stays:</p>
+  <ol>
+    <li>Close the note and answer the question, if there is one.</li>
+    <li>Check the internet connection.</li>
+    <li>Tap the <strong>Sync</strong> icon, then <strong>Sync now</strong>, and read the message. If Google asks you to sign in again, tap <strong>Sign in</strong>.</li>
+  </ol>
+
+  <h3 id="account">"This is not the account that the folder of your notes belongs to"</h3>
+  <p>You chose another Google account than before. Try again with the first one.</p>
+  <p>If you want to change the account, open <strong>Settings</strong>, <strong>Sign out</strong>, and then connect again. Notes that are safe in Drive move to the trash of the app. For notes that may be only on this phone, the app asks you. The files in Drive are not touched.</p>
+
+  <h3 id="play-services">"Google does not allow the sign-in on this phone"</h3>
+  <p>Sync needs Google Play services, which some phones do not have. On such a phone, you can use Notes only without Drive. If your phone has them, install the latest version of Notes from GitHub and try again. If that does not help, <a href="#contact">write to us</a>.</p>
+
+  <h3 id="overwritten">A newer text was overwritten from the computer</h3>
+  <p>An editor on the computer can still show an old text after you changed the note on the phone. If you save there, the old text replaces the newer one in Drive. The app cannot prevent this.</p>
+  <ul>
+    <li><strong>To get the text back,</strong> open <strong>Previous versions</strong> of the note on the phone. If the phone had the newer text, it is there for 30 days.</li>
+    <li><strong>To avoid it,</strong> close the file on the computer when you stop writing, and open it again later.</li>
+  </ul>
+
+  <h3 id="read-only">A note can only be read, or is missing because of its size</h3>
+  <ul>
+    <li><strong>Larger than 2 MB:</strong> you can read the file, but not edit it on the phone.</li>
+    <li><strong>Larger than 5 MB:</strong> the file is not synced. The <strong>Sync</strong> screen lists it as "Not synced".</li>
+    <li><strong>An old encoding (not UTF-8):</strong> some letters may look wrong. Tap <strong>Make an editable copy</strong> to get a new note that you can edit. The old file stays as it is.</li>
+  </ul>
+
+  <h3 id="new-phone">Before you uninstall the app or change your phone</h3>
+  <div class="important">
+    <p><strong>Uninstalling deletes everything that the app keeps on the phone:</strong> the notes, the trash and the previous versions. Android does not back them up or move them to a new phone. Only the files in your Drive folder stay.</p>
+  </div>
+  <ol>
+    <li>Restore what you still need from the trash and the previous versions.</li>
+    <li>If you use Drive, sync and check that each note has a cloud with a check mark. Then look into the folder in Google Drive.</li>
+    <li>If you do not use Drive, touch and hold each note, tap <strong>Share</strong> and send it somewhere safe.</li>
+    <li>On the new phone, install Notes and connect the same account and the same folder. Settings and pinned notes are not carried over.</li>
+  </ol>
+
+  <h2 id="contact">6. Contact</h2>
+  <p>Questions and problems: <a href="mailto:notes-apk-support@googlegroups.com">notes-apk-support@googlegroups.com</a></p>
+  <p>Please write which version you have (<strong>Settings</strong>, at the end) and what the <strong>Sync</strong> screen says. Do not send private notes.</p>
+</main>
+
+<footer>
+  <a href="index.html">About Notes</a> · <a href="privacy.html">Privacy policy</a>
+</footer>
+</body>
+</html>
