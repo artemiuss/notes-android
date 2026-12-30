@@ -44,7 +44,7 @@
     <string name="state_damaged">ଏହି ଫୋନରେ ଖରାପ ହୋଇଯାଇଛି</string>
     <string name="state_not_in_drive">Driveରେ ନାହିଁ</string>
     <string name="state_only_on_phone">କେବଳ ଏହି ଫୋନରେ</string>
-    <string name="state_recovered">ଫେରି ପାଇଥିବା ଟେକ୍ସଟ</string>
+    <string name="state_recovered">ଉଦ୍ଧାର ହୋଇଥିବା ଟେକ୍ସଟ</string>
     <string name="state_removal_approved">ପରବର୍ତ୍ତୀ ସିଙ୍କରେ କାଢ଼ି ଦିଆଯିବ</string>
     <string name="state_removal_asked">Driveରୁ କାଢ଼ି ଦିଆଯାଇଛି?</string>
     <string name="state_synced">ସିଙ୍କ ହୋଇଛି</string>
@@ -96,7 +96,7 @@
     <string name="current_line">ବର୍ତ୍ତମାନର ଲାଇନକୁ ହାଇଲାଇଟ କରନ୍ତୁ</string>
     <string name="highlight">Markdownକୁ ହାଇଲାଇଟ କରନ୍ତୁ</string>
     <string name="auto_indent">ନୂଆ ଲାଇନରେ ପୂର୍ବ ଲାଇନ ପରି ଇଣ୍ଡେଣ୍ଟ ରଖନ୍ତୁ</string>
-    <string name="auto_capitals">ବାକ୍ୟକୁ ବଡ଼ ଅକ୍ଷରରୁ ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="auto_capitals">ବାକ୍ୟକୁ ବଡ଼ ଅକ୍ଷରରେ ଆରମ୍ଭ କରନ୍ତୁ</string>
     <string name="suggestions">ଶବ୍ଦ ପରାମର୍ଶ ଦିଅନ୍ତୁ ଏବଂ ସଂଶୋଧନ କରନ୍ତୁ</string>
     <string name="line_spacing">ଲାଇନ ମଧ୍ୟରେ ବ୍ୟବଧାନ</string>
     <string name="line_spacing_tight">କମ</string>
@@ -132,7 +132,7 @@
     <string name="event_removed">ଏହି ଫୋନର ଟ୍ରାସକୁ ନିଆଗଲା</string>
     <string name="event_deletion_cancelled">ଡିଲିଟ କରିବା ବାତିଲ ହେଲା, ନୋଟ Driveରେ ବଦଳିଥିଲା</string>
     <string name="event_conflict">ଦ୍ୱନ୍ଦ୍ୱ, ଉଭୟ ଭର୍ସନ ରଖାଗଲା</string>
-    <string name="event_recovered">ଓଭରରାଇଟ ହୋଇଥିବା ଟେକ୍ସଟ ଫେରି ମିଳିଲା</string>
+    <string name="event_recovered">ଓଭରରାଇଟ ହୋଇଥିବା ଟେକ୍ସଟ ଉଦ୍ଧାର କରାଗଲା</string>
     <string name="event_renamed">Driveରେ ନାମ ବଦଳାଗଲା</string>
     <string name="event_name_replaced">ଉଭୟ ପଟେ ନାମ ବଦଳିଥିଲା, Driveର ନାମ ରଖାଗଲା</string>
     <string name="event_previous_name">ଫୋନରେ ଥିବା ନାମ: %1$s</string>
