@@ -200,6 +200,13 @@ class NotesTest {
     }
 
     @Test
+    fun `clean-up removes no texts if the database is empty`() {
+        world.store("the last copy")
+        notes.cleanUp()
+        assertEquals(setOf(tableHash("the last copy")), world.texts.hashes())
+    }
+
+    @Test
     fun `clean-up is not fooled by a wrong clock`() {
         world.newNote("A.md", "one")
         world.environment.time -= day(5000)

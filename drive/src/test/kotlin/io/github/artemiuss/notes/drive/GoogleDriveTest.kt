@@ -11,7 +11,7 @@ import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import mockwebserver3.RecordedRequest
 
-private const val FIELDS = "id,name,md5Checksum,headRevisionId,trashed,explicitlyTrashed,parents"
+private const val FIELDS = "id,name,md5Checksum,headRevisionId,trashed,explicitlyTrashed,parents,modifiedTime"
 
 /** What is sent for each method, and how a good answer is read. */
 class GoogleDriveTest : ServerTest() {
@@ -36,6 +36,26 @@ class GoogleDriveTest : ServerTest() {
         answer(fileJson(name = "Имя 🙂.md"))
         assertEquals(RemoteFile("file-1", "Имя 🙂.md", MD5, "rev-1", setOf("folder-1")), drive.get("file-1"))
         request().assertIs("GET", "/drive/v3/files/file-1", "fields" to FIELDS)
+    }
+
+    @Test
+    fun `the date is read in any time zone`() {
+        val times = mapOf(
+            "1970-01-01T00:00:01.234Z" to 1234L,
+            "1970-01-01T02:00:01+02:00" to 1000L,
+        )
+        for ((time, millis) in times) {
+            answer(fileJson().dropLast(1) + ""","modifiedTime":"$time"}""")
+            assertEquals(millis, drive.get("file-1")!!.modifiedAt)
+        }
+    }
+
+    @Test
+    fun `a missing or malformed date is not an error`() {
+        for (time in listOf(null, "null", "\"\"", "\"yesterday\"", "\"2026-02-30T00:00:00Z\"", "5", "{}")) {
+            answer(fileJson().dropLast(1) + time?.let { ""","modifiedTime":$it""" }.orEmpty() + "}")
+            assertEquals(RemoteFile("file-1", "Note.md", MD5, "rev-1", setOf("folder-1")), drive.get("file-1"), time)
+        }
     }
 
     @Test
@@ -84,6 +104,38 @@ class GoogleDriveTest : ServerTest() {
         answer("""{"incompleteSearch":false,"files":[]}""")
         assertEquals(emptyList(), drive.list("""a' or \"""))
         assertEquals("""'a\' or \\' in parents and trashed = false""", request().url.queryParameter("q"))
+    }
+
+    @Test
+    fun `folders collects all pages of subfolders`() {
+        answer("""{"incompleteSearch":false,"nextPageToken":"p2","files":[${fileJson("b", md5 = null)}]}""")
+        answer("""{"incompleteSearch":false,"files":[${fileJson("a", name = "Имя", md5 = null)}]}""")
+        assertEquals(listOf("b" to "Note.md", "a" to "Имя"), drive.folders("folder-1").map { it.id to it.name })
+        val query = arrayOf(
+            "q" to "'folder-1' in parents and trashed = false and mimeType = 'application/vnd.google-apps.folder'",
+            "fields" to "nextPageToken,incompleteSearch,files($FIELDS)",
+            "pageSize" to "1000",
+        )
+        request().assertIs("GET", "/drive/v3/files", *query)
+        request().assertIs("GET", "/drive/v3/files", *query, "pageToken" to "p2")
+        assertNoMoreRequests()
+    }
+
+    @Test
+    fun `folders starts at the root and escapes the ID`() {
+        repeat(2) { answer("""{"incompleteSearch":false,"files":[]}""") }
+        drive.folders()
+        drive.folders("a'b")
+        val folders = "in parents and trashed = false and mimeType = 'application/vnd.google-apps.folder'"
+        assertEquals("'root' $folders", request().url.queryParameter("q"))
+        assertEquals("'a\\'b' $folders", request().url.queryParameter("q"))
+    }
+
+    @Test
+    fun `accountEmail asks only for the address`() {
+        answer("""{"user":{"emailAddress":"someone@example.com"}}""")
+        assertEquals("someone@example.com", drive.accountEmail())
+        request().assertIs("GET", "/drive/v3/about", "fields" to "user(emailAddress)")
     }
 
     @Test

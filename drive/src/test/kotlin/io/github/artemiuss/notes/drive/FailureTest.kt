@@ -365,6 +365,25 @@ class FailureTest : ServerTest() {
     }
 
     @Test
+    fun `an incomplete list of subfolders is an error`() {
+        answer("""{"incompleteSearch":true,"files":[]}""")
+        failure { drive.folders() }
+        answer("""{"incompleteSearch":false,"nextPageToken":"p2","files":[]}""")
+        refuse(404, "notFound")
+        assertFalse(failure { drive.folders() }.onlyThisFile)
+    }
+
+    @Test
+    fun `an answer without the address of the account is an error`() {
+        for (json in listOf("{}", """{"user":null}""", """{"user":{}}""", """{"user":{"emailAddress":1}}""", "")) {
+            answer(json)
+            assertFalse(failure { drive.accountEmail() }.onlyThisFile, json)
+        }
+        refuse(403, "insufficientPermissions")
+        assertTrue(failure { drive.accountEmail() }.signInNeeded)
+    }
+
+    @Test
     fun `a listed file without its folder is an error`() {
         answer("""{"incompleteSearch":false,"files":[${fileJson().replace(""""parents":["folder-1"],""", "")}]}""")
         failure { drive.list("folder-1") }

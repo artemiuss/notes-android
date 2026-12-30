@@ -118,7 +118,8 @@ public class Notes(
 
     /**
      * Removes saved texts kept for 30 days and texts that nothing refers to. Should run once a day. Each call counts
-     * one day at most, so a clock that jumps ahead does not empty the trash.
+     * one day at most, so a clock that jumps ahead does not empty the trash. With an empty database no text is removed:
+     * the database may have been lost, and then the texts are all that is left.
      */
     public fun cleanUp(): Unit = lock.withLock {
         val used = database.transaction {
@@ -131,6 +132,7 @@ public class Notes(
             }
             notes().map { it.text } + saved().map { it.text }
         }.toSet()
+        if (used.isEmpty()) return
         texts.hashes().filter { it !in used }.forEach { texts.remove(it) }
     }
 

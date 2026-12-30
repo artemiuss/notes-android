@@ -5,6 +5,8 @@ import io.github.artemiuss.notes.sync.DriveException
 import io.github.artemiuss.notes.sync.RemoteFile
 import io.github.artemiuss.notes.sync.RemoteRevision
 import io.github.artemiuss.notes.sync.TextHash
+import java.time.DateTimeException
+import java.time.OffsetDateTime
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.add
@@ -51,10 +53,13 @@ public class GoogleDrive(
     ) { file(json(it)) }
 
     override fun list(folderId: String): List<RemoteFile> =
-        search("'${folderId.replace("\\", "\\\\").replace("'", "\\'")}' in parents and trashed = false").onEach {
+        search(isIn(folderId)).onEach {
             // Without its parents, the file would look as if it had been moved out of the folder.
             if (it.parents.isEmpty()) throw unexpected("no parents")
         }
+
+    private fun isIn(folderId: String) =
+        "'${folderId.replace("\\", "\\\\").replace("'", "\\'")}' in parents and trashed = false"
 
     /** All files that match. See https://developers.google.com/workspace/drive/api/guides/search-files */
     internal fun search(query: String): List<RemoteFile> {
@@ -134,6 +139,20 @@ public class GoogleDrive(
     override fun downloadRevision(fileId: String, revisionId: String): ByteArray =
         media(url(FILES, fileId, "revisions", revisionId) { addQueryParameter("alt", "media") })
 
+    // --- not needed for sync -------------------------------------------------------------------------------------
+
+    /** The subfolders that are not trashed, in no particular order. `root` is the ID of My Drive itself. */
+    public fun folders(parentId: String = "root"): List<RemoteFile> =
+        search("${isIn(parentId)} and mimeType = 'application/vnd.google-apps.folder'")
+
+    /** The e-mail address of the account that the access token belongs to. */
+    public fun accountEmail(): String {
+        val url = url("drive/v3/about") { addQueryParameter("fields", "user(emailAddress)") }
+        return requests.send(Request(url), Repeat.TEMPORARY, Subject.FOLDER) {
+            (json(it)["user"] ?: throw unexpected("no user")).asObject().string("emailAddress")
+        }
+    }
+
     // --- requests ------------------------------------------------------------------------------------------------
 
     private fun url(path: String, vararg segments: String, query: HttpUrl.Builder.() -> Unit): HttpUrl {
@@ -198,7 +217,17 @@ public class GoogleDrive(
         parents = if (json.isAbsent("parents")) emptySet() else json.array("parents").map { it.asString() }.toSet(),
         trashed = json.boolean("trashed"),
         explicitlyTrashed = json.boolean("explicitlyTrashed"),
+        modifiedAt = json.text("modifiedTime")?.let(::millis),
     )
+
+    /** The date is only shown to the user, so an unreadable one must not stop sync. */
+    private fun millis(time: String): Long? = try {
+        OffsetDateTime.parse(time).toInstant().toEpochMilli()
+    } catch (_: DateTimeException) {
+        null
+    } catch (_: ArithmeticException) {
+        null
+    }
 
     /** The answer to an upload. Such a file always has an MD5. */
     private fun textFile(json: JsonObject) = file(json).also { if (it.text == null) throw unexpected("no md5Checksum") }
@@ -209,7 +238,7 @@ public class GoogleDrive(
     private companion object {
         const val FILES = "drive/v3/files"
         const val UPLOAD = "upload/"
-        const val FILE_FIELDS = "id,name,md5Checksum,headRevisionId,trashed,explicitlyTrashed,parents"
+        const val FILE_FIELDS = "id,name,md5Checksum,headRevisionId,trashed,explicitlyTrashed,parents,modifiedTime"
         const val PARTIAL_CONTENT = 206
 
         /**
