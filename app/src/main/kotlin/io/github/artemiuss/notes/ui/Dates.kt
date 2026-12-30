@@ -12,6 +12,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.util.Locale
 
@@ -36,6 +37,9 @@ fun formatWhen(context: Context, locale: Locale, at: Long, now: Long, zone: Zone
 fun formatWhen(at: Long): String =
     formatWhen(LocalContext.current, LocalConfiguration.current.locales[0], at, LocalNow.current())
 
+/** With the digits of the language, as in the texts of the app. */
+fun formatNumber(number: Int, locale: Locale): String = "%d".format(locale, number)
+
 /** Always the whole date and the time. */
 fun formatDateAndTime(context: Context, locale: Locale, at: Long, zone: ZoneId = ZoneId.systemDefault()): String {
     val skeleton = if (DateFormat.is24HourFormat(context)) "dMMMyHm" else "dMMMyhm"
@@ -46,7 +50,7 @@ fun formatDateAndTime(context: Context, locale: Locale, at: Long, zone: ZoneId =
 
 /** Android has patterns for a few languages that Java cannot read. A date in another form is better than a crash. */
 private fun format(moment: ZonedDateTime, pattern: String, locale: Locale): String = try {
-    DateTimeFormatter.ofPattern(pattern, locale).format(moment)
+    DateTimeFormatter.ofPattern(pattern, locale).withDecimalStyle(DecimalStyle.of(locale)).format(moment)
 } catch (_: IllegalArgumentException) {
     DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(Locale.ROOT).format(moment)
 }

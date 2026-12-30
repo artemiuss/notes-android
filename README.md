@@ -53,7 +53,8 @@ cae6ead29fefca19df323e2e8f92cbfc3dd50bac8dc6cfca36f7ce7f514bdf9b
 - **Sharing:** text from other apps becomes a new note, and a note can be sent to other apps.
 - **Quick note** from a widget or the menu of the app icon, and a full screen mode.
 - **App lock** with the fingerprint, face or PIN of the phone.
-- Light and dark theme, English and Russian.
+- Light and dark theme.
+- English, Arabic, Chinese (simplified), Hebrew, Hindi, Indonesian, Japanese, Korean, Russian and Vietnamese. Notes can be in any language, also from right to left.
 
 ## Limits
 

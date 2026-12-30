@@ -201,7 +201,7 @@ internal fun EditorScreen(
                             Modifier.semantics { heading() },
                             overflow = TextOverflow.MiddleEllipsis,
                             maxLines = 1,
-                            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, fontWeight = FontWeight.Medium),
+                            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, fontWeight = FontWeight.Medium).ofUser(),
                         )
                         Status(state, connection.folder != null)
                     }

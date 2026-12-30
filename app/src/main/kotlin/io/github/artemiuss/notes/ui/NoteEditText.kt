@@ -11,6 +11,8 @@ import android.text.InputType
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.Spanned
+import android.text.Layout
+import android.text.TextDirectionHeuristic
 import android.text.TextWatcher
 import android.util.TypedValue
 import android.view.ContextThemeWrapper
@@ -53,7 +55,9 @@ import androidx.core.view.doOnNextLayout
 import androidx.core.view.doOnPreDraw
 import io.github.artemiuss.notes.R
 import kotlin.math.abs
+import java.nio.CharBuffer
 import kotlin.math.ceil
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /**
@@ -136,9 +140,21 @@ internal class NoteEditText(
     private val focusAtStart = isNew || session.focused
     private var keyboardAtStart = isNew || session.focused && session.keyboard
 
+    /** False while the constructor of the superclass runs, which already reports a direction. */
+    private val ready = true
+
+    /** Whether the note begins on the right. Null without letters: then the language of the app decides. */
+    private var fromRight: Boolean? = null
+
+    /** Whether the note has letters that are written from right to left. */
+    private var mixed = false
+
+    /** The sideways position at which the lines begin. Not 0 if they begin on the right side of the wide layout. */
+    private var beginning = 0
+
     val field = Field(this.context)
     private val highlighter = NoteHighlight(field)
-    private val backdrop = NoteBackdrop(field, find, highlighter)
+    internal val backdrop = NoteBackdrop(field, find, highlighter)
 
     val text: String get() = session.text
 
@@ -232,6 +248,7 @@ internal class NoteEditText(
     private fun textChanged() {
         field.pressed = -1   // the place may belong to another box now
         backdrop.text = session.text
+        turn()
         find.textChanged(session.text)
         invalidate()
     }
@@ -239,12 +256,61 @@ internal class NoteEditText(
     /** The undo history belongs to the session, which clears it when a sync has changed the text. */
     override fun show(text: String, selectionStart: Int, selectionEnd: Int) {
         showing = true
+        // Before the text is laid out, and not once more after it.
+        backdrop.text = text
+        turn()
         field.setText(SpannableString(text).also(::addTabStops))
         field.setSelection(selectionStart.coerceIn(0, text.length), selectionEnd.coerceIn(0, text.length))
         showing = false
         highlighter.replaced(text)
         textChanged()
         if (isLaidOut) keepTop()
+    }
+
+    /**
+     * The first letter of the note decides for all lines without letters. Android decides for every other line by its own
+     * first letter. That is enough if lines are wrapped. Otherwise the layout is as wide as a street, lines in another
+     * direction would be at its far end, and the note would look as if they were empty. So all lines begin on one side then.
+     */
+    private fun turn() {
+        val right = isRightToLeft(backdrop.text)
+        if (right != fromRight || mixed != backdrop.bothDirections) {
+            fromRight = right
+            mixed = backdrop.bothDirections
+            field.textDirection = when (right) {
+                null -> TEXT_DIRECTION_FIRST_STRONG
+                true -> TEXT_DIRECTION_FIRST_STRONG_RTL
+                false -> TEXT_DIRECTION_FIRST_STRONG_LTR
+            }
+            field.onRtlPropertiesChanged(field.layoutDirection)   // reads the rules again
+        }
+        val side = if (look?.wrap != false) Gravity.START else if (beginsRight()) Gravity.RIGHT else Gravity.LEFT
+        if (field.gravity == Gravity.TOP or side) return
+        field.gravity = Gravity.TOP or side
+        field.scrollTo(0, 0)
+        beginning = 0
+        field.requestLayout()
+    }
+
+    private fun beginsRight() = fromRight ?: (field.layoutDirection == LAYOUT_DIRECTION_RTL)
+
+    private fun beginning(): Int {
+        if (look?.wrap != false || !beginsRight()) return 0
+        return maxOf(0, (field.layout ?: return beginning).width - visibleWidth())
+    }
+
+    private fun visibleWidth() = field.width - field.totalPaddingLeft - field.totalPaddingRight
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        val before = beginning
+        beginning = beginning()
+        if (beginning != before) field.scrollTo(field.scrollX + beginning - before, 0)
+    }
+
+    override fun onRtlPropertiesChanged(layoutDirection: Int) {
+        super.onRtlPropertiesChanged(layoutDirection)
+        if (ready) turn()
     }
 
     private fun apply(look: Look) {
@@ -263,7 +329,7 @@ internal class NoteEditText(
         // Not a HorizontalScrollView: with it, the whole text would be laid out again after every keystroke. This way
         // the field has one very wide layout, of which only the changed line is updated.
         field.setHorizontallyScrolling(!look.wrap)
-        if (look.wrap) field.scrollTo(0, 0)
+        turn()
         if (isLaidOut) keepTop()
     }
 
@@ -440,14 +506,20 @@ internal class NoteEditText(
         val (top, bottom) = layout.getLineTop(row) + field.totalPaddingTop to layout.getLineBottom(row) + field.totalPaddingTop
         if (top < scrollY || bottom > scrollY + height) scrollTo(0, top - height / 3)
         if (look?.wrap != false) return
-        val visible = field.width - field.totalPaddingLeft - field.totalPaddingRight
-        val x = layout.getPrimaryHorizontal(start.coerceAtMost(last))
-        val x1 = layout.getPrimaryHorizontal(end.coerceAtMost(last))
+        val visible = visibleWidth()
+        val a = layout.getPrimaryHorizontal(start.coerceAtMost(last))
+        val b = layout.getPrimaryHorizontal(end.coerceAtMost(last))
+        val (x, x1) = minOf(a, b) to maxOf(a, b)
         if (x < field.scrollX || x1 > field.scrollX + visible) {
-            val longest = ceil(layout.getLineRight(row)).toInt() - visible
-            field.scrollTo((x.roundToInt() - visible / 3).coerceIn(0, maxOf(0, longest)), 0)
+            val place = if (beginning > 0) x1.roundToInt() - visible + visible / 3 else x.roundToInt() - visible / 3
+            field.scrollTo(place.coerceIn(sideways(layout, row..row)), 0)
         }
     }
+
+    /** From where to where these rows can be scrolled. */
+    private fun sideways(layout: Layout, rows: IntRange): IntRange =
+        if (beginning > 0) minOf(floor(rows.minOf { layout.getLineLeft(it) }).toInt(), beginning)..beginning
+        else 0..maxOf(ceil(rows.maxOf { layout.getLineRight(it) }).toInt() - visibleWidth(), 0)
 
     override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
         super.onSizeChanged(width, height, oldWidth, oldHeight)
@@ -491,13 +563,11 @@ internal class NoteEditText(
     private var sideways = false
 
     /** Only the visible lines count, but the text never jumps back because shorter ones have come into view. */
-    private fun sidewaysLimit(): Int {
-        val layout = field.layout ?: return 0
+    private fun sideways(): IntRange {
+        val layout = field.layout ?: return 0..0
         val first = layout.getLineForVertical(scrollY - field.totalPaddingTop)
         val last = layout.getLineForVertical(scrollY + height - field.totalPaddingTop)
-        val longest = (first..last).maxOf { layout.getLineRight(it) }
-        val visible = field.width - field.totalPaddingLeft - field.totalPaddingRight
-        return maxOf(ceil(longest).toInt() - visible, startX, 0)
+        return sideways(layout, first..last).let { minOf(it.first, startX)..maxOf(it.last, startX) }
     }
 
     override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
@@ -535,13 +605,14 @@ internal class NoteEditText(
         tracker?.addMovement(event)
         when (event.actionMasked) {
             MotionEvent.ACTION_MOVE ->
-                field.scrollTo((startX + downX - event.x).roundToInt().coerceIn(0, sidewaysLimit()), 0)
+                field.scrollTo((startX + downX - event.x).roundToInt().coerceIn(sideways()), 0)
             MotionEvent.ACTION_UP -> {
                 val configuration = ViewConfiguration.get(context)
                 tracker?.computeCurrentVelocity(1000, configuration.scaledMaximumFlingVelocity.toFloat())
                 val velocity = tracker?.xVelocity ?: 0f
                 if (abs(velocity) > configuration.scaledMinimumFlingVelocity) {
-                    scroller.fling(field.scrollX, 0, -velocity.roundToInt(), 0, 0, sidewaysLimit(), 0, 0)
+                    val limits = sideways()
+                    scroller.fling(field.scrollX, 0, -velocity.roundToInt(), 0, limits.first, limits.last, 0, 0)
                     postInvalidateOnAnimation()
                 }
                 sideways = false
@@ -629,6 +700,14 @@ internal class NoteEditText(
                     if ("\r\n" in added && !showing && !replaying && !helping) added.replace("\r\n", "\n") else null
                 },
             )
+        }
+
+        /** For lines with a ticked box, see [isRightToLeft]. Before Android 10, they begin on the left. */
+        @RequiresApi(Build.VERSION_CODES.Q)
+        override fun getTextDirectionHeuristic(): TextDirectionHeuristic {
+            val usual = super.getTextDirectionHeuristic()
+            // The usual ones are faster.
+            return if (!ready || !mixed) usual else if (usual.isRtl("", 0, 0)) FirstLetter.OR_RIGHT else FirstLetter.OR_LEFT
         }
 
         private val Int.dp get() = (this * resources.displayMetrics.density).roundToInt()
@@ -757,10 +836,11 @@ internal class NoteEditText(
             val line = backdrop.lines.run { at(layout.getLineStart(row)).let { start(it) until end(it) } }
             val box = line.firstOrNull { text[it] == '[' } ?: return -1
             if (layout.getLineForOffset(box) != row || toggleTask(text, box) == null) return -1
-            val left = layout.getPrimaryHorizontal(box)
-            val right = left + paint.measureText(text, box, box + 3) + paint.measureText(" ")
-            val textX = x - totalPaddingLeft + scrollX
-            return if (textX >= minOf(left, right - 48.dp) && textX < right) box else -1
+            val edge = layout.getPrimaryHorizontal(box)
+            val width = paint.measureText(text, box, box + 3) + paint.measureText(" ")
+            // How far the finger is from the edge towards the text, which is on the left if the line begins on the right.
+            val distance = (x - totalPaddingLeft + scrollX - edge) * if (layout.isRtlCharAt(box)) -1 else 1
+            return if (distance >= minOf(0f, width - 48.dp) && distance < width) box else -1
         }
 
         /** The address of the link at this point. While the user types, a tap has to move the cursor, also in a link. */
@@ -775,8 +855,7 @@ internal class NoteEditText(
             return backdrop.links(line).firstOrNull {
                 val (start, end) = backdrop.lines.start(line) + it.start to backdrop.lines.start(line) + it.end
                 if (start >= layout.getLineEnd(row) || end <= layout.getLineStart(row)) return@firstOrNull false
-                val (left, right) = backdrop.part(layout, row, start, end)
-                textX >= left && textX < right
+                backdrop.parts(layout, row, start, end).any { (left, right) -> textX >= left && textX < right }
             }?.address
         }
 
@@ -807,13 +886,23 @@ internal class NoteEditText(
             if (visible.first < drawn.first || visible.last > drawn.last) invalidate()
         }
 
-        override fun bringPointIntoView(offset: Int): Boolean = !still && super.bringPointIntoView(offset)
+        /** Android also calls this after every new layout, for example when the search bar gets higher. The match has to stay then. */
+        override fun bringPointIntoView(offset: Int): Boolean =
+            !still && !(find.open && !isFocused) && super.bringPointIntoView(offset)
     }
 
     private companion object {
         /** Enough for 400 columns. After that, Android uses its own stops. */
         const val TAB_STOPS = 50
     }
+}
+
+/** The first letter of a line decides, and without a letter [right]. */
+private enum class FirstLetter(private val right: Boolean) : TextDirectionHeuristic {
+    OR_LEFT(false), OR_RIGHT(true);
+
+    override fun isRtl(text: CharSequence, start: Int, count: Int) = isRightToLeft(text, start, start + count) ?: right
+    override fun isRtl(text: CharArray, start: Int, count: Int) = isRtl(CharBuffer.wrap(text), start, count)
 }
 
 private fun inputType(capitals: Boolean, suggestions: Boolean): Int =

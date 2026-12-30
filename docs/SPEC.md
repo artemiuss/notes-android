@@ -68,7 +68,8 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 
 **Added in 0.4:**
 - replacing in a note: one match or all of them, see section 7;
-- tools for the boxes of a note: move done entries to the end of their list, uncheck all, delete done entries, see section 7.
+- tools for the boxes of a note: move done entries to the end of their list, uncheck all, delete done entries, see section 7;
+- Arabic, Chinese (simplified), Hebrew, Hindi, Indonesian, Japanese, Korean and Vietnamese, and texts from right to left, see section 7.
 
 **Not included:** subfolders, attachments and images, Google Docs, automatic conflict merging, other cloud services.
 
@@ -355,6 +356,18 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 - "Move done entries to the end" changes only the order of whole entries. Nested lists are sorted in the same way, and each stays in its entry. Blank lines keep their places, and numbers are not changed.
 - "Delete done entries" also deletes what is inside of a done entry, even if it is not done. Of the blank lines around it, those on one side go too.
 - An entry with a block of code that does not end inside of it is neither moved nor deleted.
+
+**Languages and scripts.** The language of the app decides the layout of the screens. The direction of a text depends on its own letters, so an Arabic note looks right in the English app and the other way round.
+
+- The first letter of a line decides on which side it begins, as everywhere on Android. The x of a ticked box does not count, or the line would change its side with every tap. Before Android 10 it does count in the editor, because the app cannot change it there, and so it does in the view of a previous version. Lines without letters go with the first letter of the note.
+- Without wrapping, all lines begin on one side, the one of the first letter of the note. Android would put lines in the other direction at the far end of a very wide page, where nobody finds them.
+- In the formatted view, a whole list, quote or table has one side. Code is always written from left to right.
+- Line numbers are always on the left, in the editor and in the comparison: a note can have lines in both directions.
+- Names and beginnings of notes are read in their own direction, but all entries of a list on the screen begin on the same side.
+- The arrows for undo and redo and for the indentation are turned round in Arabic and Hebrew. Android itself does not turn those for undo in its own menus, but its newer icons for apps do, and the arrow for "Back" beside them is turned round as well.
+- Numbers and dates have the digits that Android uses for the language. Line numbers have those of the computer.
+- The search also finds other ways to write the same letters if what was entered is not there: accents as separate signs, as files from a Mac have them, and letters of full width as in Japanese texts. The text is not changed for this, and what is replaced is exactly what is shown.
+- A long text is never cut inside a letter: not between a letter and its accents or vowel signs, and not inside an emoji.
 
 **Other rules.**
 

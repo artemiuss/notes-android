@@ -140,7 +140,7 @@ private fun SavedList(
 
 @Composable
 private fun Description(entry: Saved, title: String, details: List<String>, modifier: Modifier = Modifier) = Column(modifier) {
-    Text(title, style = MaterialTheme.typography.titleMedium)
+    Text(title, style = MaterialTheme.typography.titleMedium.ofUser())
     val left = daysLeft(entry)
     val shown =
         if (LocalCompact.current) details.dropLast(1) + stringResource(R.string.reason_and_time, details.last(), left)
@@ -148,7 +148,7 @@ private fun Description(entry: Saved, title: String, details: List<String>, modi
     for (line in shown) Text(
         line,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        style = MaterialTheme.typography.bodyMedium,
+        style = MaterialTheme.typography.bodyMedium.ofUser(),
     )
 }
 

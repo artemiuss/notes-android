@@ -76,12 +76,12 @@ internal class TextDiff private constructor(
         }
     }
 
-    /** Where [part] of a line begins, in the whole text. Never inside a character. */
+    /** Where [part] of a line begins, in the whole text. Never inside a letter. */
     private fun Slices.cut(line: Int, part: Int): Int {
         val (start, end) = start(line) to end(line)
         val at = start + part.toLong() * PART
         if (at >= end) return end
-        return at.toInt().let { if (it > start && text[it].isLowSurrogate()) it - 1 else it }
+        return maxOf(start, letterStart(text, at.toInt()))
     }
 
     private fun parts(slices: Slices, line: Int): Int =

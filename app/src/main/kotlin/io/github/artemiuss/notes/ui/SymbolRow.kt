@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.sp
 import io.github.artemiuss.notes.R
 
@@ -63,7 +64,8 @@ internal fun SymbolRow(tools: NoteTools) = Surface(color = MaterialTheme.colorSc
                     fontSize = if (button.sign.length > 3) 12.sp else 17.sp,
                     maxLines = 1,
                     softWrap = false,
-                    style = button.style,
+                    // In Arabic and Hebrew, Android would turn the brackets around.
+                    style = button.style.copy(textDirection = TextDirection.Ltr),
                 )
             }
         }

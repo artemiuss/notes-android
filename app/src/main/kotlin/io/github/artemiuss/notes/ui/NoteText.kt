@@ -19,10 +19,12 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
@@ -30,7 +32,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -104,7 +108,24 @@ internal fun Settings.noteTextStyle() = TextStyle(
     lineHeight = (fontSize * lineSpacing.factor).sp,
     fontFamily = typeface.family,
     fontFeatureSettings = NO_LIGATURES,
+    // The first letter decides, not the language of the app.
+    textDirection = TextDirection.Content,
 )
+
+/**
+ * Like a page of the note: it begins on the right if the first letter of the note is written from right to left, whatever
+ * the language of the app is.
+ */
+@Composable
+internal fun InDirectionOf(text: String, content: @Composable () -> Unit) {
+    InDirection(remember(text) { isRightToLeft(text) }?.toLayoutDirection() ?: LocalLayoutDirection.current, content)
+}
+
+@Composable
+internal fun InDirection(direction: LayoutDirection, content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalLayoutDirection provides direction, content = content)
+
+internal fun Boolean.toLayoutDirection() = if (this) LayoutDirection.Rtl else LayoutDirection.Ltr
 
 @Composable
 internal fun rememberNotePaint(settings: Settings): Paint {
@@ -121,7 +142,7 @@ internal fun rememberNotePaint(settings: Settings): Paint {
 
 /** A text of any size that cannot be changed. Only the visible pieces are laid out. */
 @Composable
-internal fun ReadOnlyText(text: String, settings: Settings, modifier: Modifier = Modifier) {
+internal fun ReadOnlyText(text: String, settings: Settings, modifier: Modifier = Modifier) = InDirectionOf(text) {
     val pieces = remember(text) { pieces(text) }
     val style = settings.noteTextStyle()
     val paint = rememberNotePaint(settings)
@@ -133,8 +154,10 @@ internal fun ReadOnlyText(text: String, settings: Settings, modifier: Modifier =
                 items(pieces) { Piece(it, style, paint, density, wrap = true, Modifier.fillMaxWidth()) }
             }
         }
-        return
+        return@InDirectionOf
     }
+    // All lines begin on the same side, because the other one can be far away.
+    val aligned = style.ofUser()
     // All pieces get the width of the longest line. With their own widths, the sideways position would jump while
     // scrolling down.
     val longest = remember(pieces, paint) { with(density) { longestLine(pieces, paint).toDp() } }
@@ -142,7 +165,7 @@ internal fun ReadOnlyText(text: String, settings: Settings, modifier: Modifier =
         val width = longest.coerceAtLeast(maxWidth - 32.dp)
         SelectionContainer {
             LazyColumn(Modifier.fillMaxSize().horizontalScroll(rememberScrollState()), contentPadding = padding) {
-                items(pieces) { Piece(it, style, paint, density, wrap = false, Modifier.width(width)) }
+                items(pieces) { Piece(it, aligned, paint, density, wrap = false, Modifier.width(width)) }
             }
         }
     }
@@ -208,7 +231,7 @@ internal fun pieces(text: String, size: Int = 2_000): List<String> = buildList {
         val limit = minOf(start + size, text.length)
         val newline = if (limit == text.length) -1 else text.lastIndexOf('\n', limit).takeIf { it >= start } ?: -1
         var end = if (newline >= 0) newline else limit
-        if (newline < 0 && end < text.length && text[end].isLowSurrogate()) end--
+        if (newline < 0) end = letterStart(text, end).takeIf { it > start } ?: end
         add(text.substring(start, end))
         start = if (newline >= 0) newline + 1 else end
     }

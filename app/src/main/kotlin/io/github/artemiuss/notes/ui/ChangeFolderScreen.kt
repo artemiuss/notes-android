@@ -183,7 +183,7 @@ private fun Plan(change: ChangeFolderViewModel, plan: FolderChange, keepOthers: 
     if (others > 0) Card {
         Text(pluralStringResource(R.plurals.others_title, others, others), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.others_explanation), style = style)
-        Text(names(plan.others), Modifier.padding(vertical = 8.dp), style = style)
+        Text(names(plan.others), Modifier.padding(vertical = 8.dp), style = style.ofUser())
         Column(Modifier.selectableGroup()) {
             val keep = if (change.folder == null) R.string.others_keep_sign_out else R.string.others_keep
             RadioRow(stringResource(keep), keepOthers, inset = 0.dp) { change.keepOthers(true) }

@@ -243,7 +243,7 @@ private fun Folders(
                         Alignment.CenterVertically,
                     ) {
                         PlainIcon(R.drawable.ic_folder, tint = MaterialTheme.colorScheme.primary)
-                        Text(folder.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                        Text(folder.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge.ofUser())
                         PlainIcon(R.drawable.ic_open, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }

@@ -365,9 +365,7 @@ internal fun RichText.pieces(): List<RichText> {
         start = when {
             newline >= start -> newline + 1
             space >= start -> space + 1
-            // The limit is at least two characters away unless the next character begins a link.
-            text[limit].isLowSurrogate() && text[limit - 1].isHighSurrogate() && limit - 1 > start -> limit - 1
-            else -> limit
+            else -> letterStart(text, limit).takeIf { it > start } ?: limit
         }
         ends += if (newline >= starts.last()) newline else start
     } while (true)

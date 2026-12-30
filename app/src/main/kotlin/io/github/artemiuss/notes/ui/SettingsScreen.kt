@@ -44,6 +44,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -186,11 +187,11 @@ internal fun LicensesScreen(settings: Settings, snackbar: SnackbarHostState, onB
                     item {
                         Text(
                             title,
-                            Modifier.padding(top = if (index == 0) 0.dp else 32.dp, bottom = 12.dp).semantics { heading() },
-                            style = MaterialTheme.typography.titleMedium,
+                            Modifier.fillMaxWidth().padding(top = if (index == 0) 0.dp else 32.dp, bottom = 12.dp).semantics { heading() },
+                            style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content),
                         )
                     }
-                    items(pieces(texts[index])) { Text(it, style = style) }
+                    items(pieces(texts[index])) { Text(it, Modifier.fillMaxWidth(), style = style) }
                 }
             }
         }
