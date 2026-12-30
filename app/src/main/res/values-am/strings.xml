@@ -336,7 +336,7 @@
     <string name="list_font">የማስታወሻ ዝርዝሩ ቅርጸ-ቁምፊ</string>
     <string name="show_sizes">የፋይሉን መጠን አሳይ</string>
     <string name="open_links">አገናኞች፦ ከስር አስምር እና መታ ሲደረግ ክፈት</string>
-    <string name="licenses_explanation">ቅርጸ-ቁምፊዎቹ እና ለተቀረጸ ጽሑፍ የሚያገለግሉት ቤተ-መጽሐፍት</string>
+    <string name="licenses_explanation">ቅርጸ-ቁምፊዎቹ እና ቅርጸት ላለው ጽሑፍ የሚያገለግሉት ቤተ-መጽሐፍት</string>
     <string name="save">አስቀምጥ</string>
     <string name="do_not_save">አታስቀምጥ</string>
     <string name="save_question">ለውጦቹ ይቀመጡ?</string>
