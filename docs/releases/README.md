@@ -4,7 +4,7 @@ One file per version. Its text becomes the description of the release on GitHub.
 
 ## Checklist
 
-Written for 0.3.2 and used again for 0.4.0, both released on 2026-12-30. Step 8, the update with Obtainium, has not been done yet.
+Written for 0.3.2 and used again for 0.4.0, both released on 2026-12-30. Step 8 was done with 0.4.0 and Obtainium 1.7.6 on Android 16.
 
 Do the steps in this order. CI only [tests](../testing.md); the APK, the tag and the release are made by hand.
 
@@ -27,7 +27,7 @@ Do the steps in this order. CI only [tests](../testing.md); the APK, the tag and
    `aapt2` and `apksigner` are in the `build-tools` of the Android SDK. Install this file over the build from step 1. Notes, settings and the sign-in must still be there. The checksum depends on the commit, so do not take it from an earlier build.
 6. **Release:** push the tag and create the release for it on GitHub: title `Notes 0.3.2`, text from [`0.3.2.md`](0.3.2.md) with the checksum added under "Check the file", file `notes-0.3.2.apk`. Mark it as the latest release, not as a pre-release, or `releases/latest` does not find it. From 0.4 on, the app itself looks there too: the tag must be `v` and the `versionName`, such as `v0.4.0`, and a tag with a suffix, such as `v0.4.0-rc.1`, is not announced to users. The button "Update" also needs a file with exactly the name `notes-<versionName>.apk`, a higher `versionCode` and the same signing key. Attach the APK before the release is published, or the first users find a release without a file.
 7. **Download:** open <https://github.com/artemiuss/notes-android/releases/latest> without being signed in to GitHub, download the APK, and compare its checksum with step 5. The workflow "Published release" checks the same file, so it has to be green too. Try the link on the [home page](https://artemiuss.github.io/notes-android/) as well.
-8. **Obtainium:** on a phone or emulator without the app, install an older public build and write a note: check out commit `344f039` (0.3.1) in a second worktree and build it as in step 5. Add the repository to Obtainium and update to 0.3.2. The note must still be there.
+8. **Obtainium:** on an emulator without an account, install the release before this one and write a note. Add the repository to Obtainium and update. The note must still be there. Then let the app update itself, as described below: Obtainium must show the new version as installed.
 9. **Profile README** (repository `artemiuss/artemiuss`): replace "In development, no public release yet." with a link to the latest release.
 
 ### Try the update within the app
