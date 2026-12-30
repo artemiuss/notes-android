@@ -81,7 +81,7 @@ class FakeDriveTest {
         assertNull(client.get(folder))
         assertNull(client.get(id))
         assertEquals(listOf(hash("one")), lost)
-        assertFailsWith<DriveException> { client.update(id, bytes("two")) }
+        assertFailsWith<DriveException> { client.update(id, "a.md", bytes("two")) }
         assertFailsWith<DriveException> { client.list(folder) }
     }
 
@@ -101,7 +101,7 @@ class FakeDriveTest {
         drive.onOverwrite = { _, _, revision, _ -> replaced += revision.text }
         assertEquals(hash("one"), client.get(id)!!.text)
         client.beforeRequest = { if (it.op == Op.UPDATE) drive.save(id, "two") }
-        client.update(id, bytes("three"))
+        client.update(id, "a.md", bytes("three"))
         assertEquals("three", drive.text(id))
         assertEquals(listOf(hash("two")), replaced)
         val foreign = client.revisions(id).single { it.text == hash("two") }
@@ -144,10 +144,10 @@ class FakeDriveTest {
     fun `a request fails before or after its effect`() {
         val id = drive.addFile(folder, "a.md", "one")
         client.fault = { Fault.LOST_REQUEST }
-        assertFailsWith<DriveException> { client.update(id, bytes("two")) }
+        assertFailsWith<DriveException> { client.update(id, "a.md", bytes("two")) }
         assertEquals("one", drive.text(id))
         client.fault = { Fault.LOST_RESPONSE }
-        assertFailsWith<DriveException> { client.update(id, bytes("three")) }
+        assertFailsWith<DriveException> { client.update(id, "a.md", bytes("three")) }
         assertEquals("three", drive.text(id))
         client.fault = { Fault.REFUSED }
         assertTrue(assertFailsWith<DriveException> { client.rename(id, "b.md") }.onlyThisFile)
@@ -240,11 +240,11 @@ class FakePhoneTest {
         val folder = drive.addFolder("notes")
         val id = drive.addFile(folder, "a.md", "one")
         phone.stopAt(1, before = true)
-        assertFailsWith<Crash> { appDrive!!.update(id, bytes("two")) }
+        assertFailsWith<Crash> { appDrive!!.update(id, "a.md", bytes("two")) }
         assertEquals("one", drive.text(id))
         phone.restart()
         phone.stopAt(1, before = false)
-        assertFailsWith<Crash> { appDrive!!.update(id, bytes("two")) }
+        assertFailsWith<Crash> { appDrive!!.update(id, "a.md", bytes("two")) }
         assertEquals("two", drive.text(id))
     }
 

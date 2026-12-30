@@ -216,7 +216,8 @@ class FakePhone(
             override fun newFileId() = drive().newFileId()
             override fun create(folderId: String, fileId: String, name: String, bytes: ByteArray) =
                 drive().create(folderId, fileId, name, bytes)
-            override fun update(fileId: String, bytes: ByteArray) = drive().update(fileId, bytes)
+            override fun update(fileId: String, name: String, bytes: ByteArray) =
+                drive().update(fileId, name, bytes)
             override fun rename(fileId: String, name: String) = drive().rename(fileId, name)
             override fun setTrashed(fileId: String, trashed: Boolean) = drive().setTrashed(fileId, trashed)
             override fun download(fileId: String) = drive().download(fileId)

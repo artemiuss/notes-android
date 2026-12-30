@@ -183,6 +183,17 @@ class ReviewFindingsTest {
     }
 
     @Test
+    fun `a file that Drive refuses to show does not block the others`() {
+        world.synced("A.md", "one")
+        world.synced("B.md", "one")
+        world.edit("note-2", "mine")
+        drive.move("file-1")
+        drive.before(TableCall.GET, "file-1", always = true) { throw tableRefused() }
+        assertEquals<SyncResult>(SyncResult.Finished(1), world.engine.run())
+        assertEquals(listOf("note-1 A.md = one -> file-1", "note-2 B.md = mine -> file-2"), world.noteLines())
+    }
+
+    @Test
     fun `a refused rename does not block the text`() {
         world.synced("A.md", "one")
         world.edit("note-1", "mine")

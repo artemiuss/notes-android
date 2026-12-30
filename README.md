@@ -49,8 +49,8 @@ The sources are in [`design/mockups`](design/mockups).
 - [x] Specification
 - [x] [Experiments with the real Google Drive](docs/SPEC.md#4-google-drive-access)
 - [x] Sync engine, tested against a simulated Drive with failures
-- [ ] **Drive client** ← in progress
-- [ ] Android app
+- [x] Drive client, checked against the real Google Drive
+- [ ] **Android app** ← next
 - [ ] Two weeks of use on a copy of real notes
 - [ ] Independent review
 - [ ] Google Play, decided separately
@@ -60,8 +60,22 @@ The sources are in [`design/mockups`](design/mockups).
 | Path | Contents |
 |---|---|
 | [`docs/SPEC.md`](docs/SPEC.md) | what the app does and how sync works |
+| [`sync-core/`](sync-core) | notes and sync logic in plain Kotlin, with the simulation |
+| [`drive/`](drive) | Google Drive client |
 | [`experiments/`](experiments/README.md) | scripts that check how Google Drive really behaves |
 | [`design/mockups/`](design/mockups) | HTML sources of the mockups |
+
+## Build and test
+
+JDK 21 or newer is needed.
+
+```sh
+./gradlew check                                      # all tests, with 20,000 random sync runs
+./gradlew :sync-core:test -Psimulation.runs=600000   # a longer simulation
+./gradlew :sync-core:test -Psimulation.seed=1889     # one run again, with a log if it fails
+```
+
+`./gradlew :drive:realDriveCheck` works with the real Google Drive. It needs the sign-in described in [`experiments/`](experiments/README.md) and changes only a new subfolder of `notes-sync-test`.
 
 ## Credits
 

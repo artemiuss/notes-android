@@ -158,6 +158,16 @@ Stack: Kotlin, Jetpack Compose, Room, WorkManager, DataStore, OkHttp. minSdk 26,
   - an unfinished request: a creation (file ID and the MD5s sent), an update (the MD5 sent and the revision IDs that existed before it) or a move to the Drive trash. An update is cleared only after the history check in 6.6.
 - The database and the notes are excluded from Android backup, so that an old state does not reappear on a new phone.
 
+### Drive client
+
+Observed on the real Drive on 2026-12-29 with `./gradlew :drive:realDriveCheck`:
+
+- Drive accepts an upload to a file in the trash, and the file stays there. This is why 6.3 treats such an edit as not uploaded.
+- Drive accepts a new file in a folder that is in the trash. Right after that, the file itself is not reported as trashed, and neither is a file moved there. The state of the folder is therefore always requested directly.
+- Drive takes the type of a file from its last upload, so an update of a `.txt` file has to send `text/plain` again.
+
+A read is repeated after temporary errors. A change whose outcome is unknown is never repeated by the client; the next steps of sync find out what happened. Texts are limited to 5 MB.
+
 ## 6. Sync
 
 ### 6.1. Rules

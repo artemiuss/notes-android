@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "notes-android"
 include(":sync-core")
+include(":drive")

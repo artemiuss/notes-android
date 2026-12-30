@@ -210,7 +210,7 @@ class FakeDrive(
             }
 
         /** Drive does not notice that the text changed since the client last looked, and accepts trashed files. */
-        override fun update(fileId: String, bytes: ByteArray): RemoteFile = request(Op.UPDATE, fileId) {
+        override fun update(fileId: String, name: String, bytes: ByteArray): RemoteFile = request(Op.UPDATE, fileId) {
             val item = find(fileId)
             val replaced = item.head ?: throw DriveException("$fileId has no text", onlyThisFile = true)
             onOverwrite(this, item, replaced, textHash(bytes))

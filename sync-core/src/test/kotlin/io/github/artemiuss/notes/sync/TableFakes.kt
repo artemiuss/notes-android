@@ -261,7 +261,7 @@ internal class TableDrive : Drive {
             }
         }
 
-    override fun update(fileId: String, bytes: ByteArray): RemoteFile = request(TableCall.UPDATE, fileId) {
+    override fun update(fileId: String, name: String, bytes: ByteArray): RemoteFile = request(TableCall.UPDATE, fileId) {
         known(fileId)
         edit(fileId, String(bytes))
         writes.add("update ${tableId(fileId)}")

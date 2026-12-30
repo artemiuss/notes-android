@@ -57,7 +57,7 @@ internal class SyncPass(
         }
         linkSameFiles()
         for (file in newFiles.values) guarded(file.name) { downloadNew(file) }
-        each({ it.link == null && !it.deleted }) { create(it) }
+        each({ it.link == null && !it.deleted && (it.pending == null || it.trackedFileId() in remote) }) { create(it) }
         lastProblem?.let { throw it }
     }
 
@@ -79,8 +79,20 @@ internal class SyncPass(
     private fun readFolder() {
         checkFolder()
         val listed = drive.list(folderId).associateBy { it.id }
-        val tracked = notes.read { notes() }.mapNotNull { it.trackedFileId() }.toSet()
-        val found = tracked.associateWith { listed[it] ?: drive.get(it) }
+        val trackedNotes = notes.read { notes() }.filter { it.trackedFileId() != null }
+        val tracked = trackedNotes.mapNotNull { it.trackedFileId() }.toSet()
+        val found = HashMap<String, RemoteFile?>()
+        for (note in trackedNotes) {
+            val id = note.trackedFileId()!!
+            try {
+                found[id] = listed[id] ?: drive.get(id)
+            } catch (e: DriveException) {
+                // Nothing is known about this file, so nothing is done with its note in this pass.
+                if (!e.onlyThisFile) throw e
+                failed++
+                notes.read { log(Event.Kind.FAILED, note.name, e.message) }
+            }
+        }
         checkFolder()
         found.forEach { (id, file) -> remote[id] = stateOf(file) }
         listed.values.forEach { fileNames[it.id] = it.name }
@@ -125,7 +137,7 @@ internal class SyncPass(
 
     /** If the file exists, the note is linked to it, with the text we sent as the base. */
     private fun settleCreate(note: Note, pending: Pending.Create) {
-        val file = when (val state = remote.getValue(pending.fileId)) {
+        val file = when (val state = remote[pending.fileId] ?: return) {
             Remote.Unavailable -> {
                 // Not created yet. [create] tries again with the same ID.
                 if (note.deleted) change(note) { removeNote(it.id) }
@@ -213,7 +225,7 @@ internal class SyncPass(
 
     private fun settleTrash(note: Note) {
         val link = note.link ?: return
-        when (val state = remote.getValue(link.fileId)) {
+        when (val state = remote[link.fileId] ?: return) {
             is Remote.Trashed ->
                 if (state.file.text == link.base.text && folderId in state.file.parents) forget(note) else undoTrash(note)
             is Remote.Present -> change(note) { put(it.copy(pending = null)) }
@@ -354,7 +366,7 @@ internal class SyncPass(
         val pending = Pending.Update(listOf(note.text), (known + listOfNotNull(file.revisionId)).toSet())
         val bytes = notes.bytes(note.text)
         val sending = change(note) { put(it.copy(pending = pending)) } ?: return
-        drive.update(link.fileId, bytes)
+        drive.update(link.fileId, file.name, bytes)
         settleUpdate(sending, pending)?.let { remote[it.id] = stateOf(it) }
     }
 

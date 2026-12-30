@@ -66,8 +66,8 @@ public data class RemoteRevision(val id: String, val text: TextHash?)
  * The requests sync needs from Drive. There is deliberately no permanent deletion.
  *
  * Every method throws [DriveException] when the result is unknown or the request was refused. After an exception, a
- * change may or may not have been made. Changes must not be repeated inside an implementation: a repeated upload could
- * overwrite an edit made in between.
+ * change may or may not have been made. An implementation must not repeat a change whose outcome is unknown: a repeated
+ * upload could overwrite an edit made in between.
  */
 public interface Drive {
     /** The file or folder, trashed or not, or null if Drive answers 404. */
@@ -81,7 +81,8 @@ public interface Drive {
     /** Returns null if a file with this ID already exists (409). */
     public fun create(folderId: String, fileId: String, name: String, bytes: ByteArray): RemoteFile?
 
-    public fun update(fileId: String, bytes: ByteArray): RemoteFile
+    /** [name] is the current name. Without it, Drive could take a `.txt` file for something else. */
+    public fun update(fileId: String, name: String, bytes: ByteArray): RemoteFile
 
     public fun rename(fileId: String, name: String): RemoteFile
 

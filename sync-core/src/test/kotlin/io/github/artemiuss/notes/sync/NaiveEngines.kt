@@ -51,7 +51,7 @@ class LastWriterWins(
                 link == null -> create(folderId, note)
                 file == null -> notes.read { removeNote(note.id) }
                 note.text != link.base.text || flaw == Flaw.UPLOADS_UNCHANGED_NOTES -> {
-                    agree(note, drive.update(file.id, notes.bytes(note.text)))
+                    agree(note, drive.update(file.id, file.name, notes.bytes(note.text)))
                 }
                 file.text != link.base.text -> {
                     val bytes = drive.download(file.id)
