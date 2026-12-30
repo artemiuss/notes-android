@@ -65,7 +65,7 @@
     <string name="search_hint">Pretraži nazive i tekstove</string>
     <string name="close_search">Zatvori pretraživanje</string>
     <string name="nothing_found">Nema rezultata za „%1$s“</string>
-    <string name="banner_unsaved">Tekst bilješke „%1$s“ nije sačuvan. Nemojte zatvarati aplikaciju, ona i dalje pokušava.</string>
+    <string name="banner_unsaved">Nije moguće sačuvati tekst bilješke „%1$s“. Nemojte zatvarati aplikaciju, ona i dalje pokušava.</string>
     <string name="banner_sign_in">Sinhronizacija je zaustavljena: Google traži da se ponovo prijavite. Vaše bilješke su sigurne na ovom telefonu.</string>
     <string name="banner_not_connected">Vaše bilješke su samo na ovom telefonu. Povežite Google Disk da ih sinhronizirate.</string>
     <string name="banner_no_folder">Odaberite folder na Google Disku u kojem su vaše bilješke.</string>
@@ -202,7 +202,7 @@
     <string name="others_keep">Zadrži ih i otpremi u novi folder</string>
     <string name="others_keep_sign_out">Zadrži ih na ovom telefonu</string>
     <string name="others_trash">Premjesti ih u otpad aplikacije na 30 dana</string>
-    <string name="change_unsaved">Tekst otvorene bilješke nije sačuvan. Prvo se vratite na nju.</string>
+    <string name="change_unsaved">Nije moguće sačuvati tekst otvorene bilješke. Prvo se vratite na nju.</string>
     <string name="change_unreachable">Google Disk nije dostupan, pa nije bilo moguće provjeriti nedovršeno otpremanje. Ništa nije promijenjeno. Pokušajte ponovo kada budete imali vezu.</string>
     <string name="change_sign_in_title">Prvo se prijavite na stari račun</string>
     <string name="change_sign_in">Jedno otpremanje je prekinuto. Aplikacija mora na Disku provjeriti je li pritom prebrisana izmjena s drugog uređaja. Još ništa nije promijenjeno.</string>
@@ -259,7 +259,7 @@
     <string name="share_empty">Nema teksta za dijeljenje</string>
     <string name="share_too_long">Ova bilješka je preduga da bi je Android proslijedio drugoj aplikaciji</string>
     <string name="received_empty">Ništa nije sačuvano: nije bilo teksta</string>
-    <string name="received_not_saved">Podijeljeni tekst nije sačuvan. Možda nema slobodnog prostora. Nemojte zatvarati aplikaciju, ona i dalje pokušava.</string>
+    <string name="received_not_saved">Nije moguće sačuvati podijeljeni tekst. Možda nema slobodnog prostora. Nemojte zatvarati aplikaciju, ona i dalje pokušava.</string>
     <string name="behaviour">Aplikacija</string>
     <string name="app_lock">Zaključavanje aplikacije</string>
     <string name="app_lock_explanation">Kada otvorite aplikaciju, traži otisak prsta, lice ili PIN telefona. Tako su bilješke skrivene od nekoga ko drži vaš otključani telefon. Bilješke se time ne šifriraju.</string>
@@ -359,5 +359,5 @@
     <string name="separators">Linije između bilješki</string>
     <string name="sign_in_other_account">Folder s vašim bilješkama ne pripada ovom računu. Odaberite račun kojem pripada ili se prvo odjavite u postavkama.</string>
     <string name="sign_in_not_available">Google ne dozvoljava prijavu na ovom telefonu ili za ovu verziju aplikacije. Potrebne su Google Play usluge. Vaše bilješke ostaju na telefonu.</string>
-    <string name="message_setting_failed">Postavka nije sačuvana. Je li pohrana telefona puna?</string>
+    <string name="message_setting_failed">Nije moguće sačuvati postavku. Je li pohrana telefona puna?</string>
 </resources>
