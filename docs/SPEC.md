@@ -1,6 +1,6 @@
 # Android notes with Google Drive sync: specification
 
-Status: approved 2026-12-29, section 6 revised after a design review the same day. Section 6 will be refined with the results of experiments E1 and E2. There is no app code yet.
+Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. There is no app code yet.
 `notes-android` is the working name of the repository, not the name of the app.
 
 ## 1. Goal
@@ -47,9 +47,9 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 | | Full (`drive`) | Selected folder (`drive.file` + Google Picker) |
 |---|---|---|
 | Google's classification | restricted | non-sensitive |
-| Personal use | works; Personal mode needs no verification | depends on E1 |
+| Personal use | works; Personal mode needs no verification | not usable, see E1 |
 | Google Play | verification, own domain, privacy policy, demo video, probably a yearly security assessment | much simpler |
-| Sees files created on the computer | yes | **unknown, tested in E1** |
+| Sees files created on the computer | yes | **no**, shown by E1 |
 
 The sync code does not know which kind of access is used. Only sign-in and folder selection differ.
 
@@ -75,6 +75,10 @@ A false "yes" would be expensive, so:
 | "Inconclusive" to any, with no "no" | fix the cause and repeat the experiment |
 | "No" to any | use `drive` for personal use; before publishing, decide separately whether to go through verification |
 
+**Result on 2026-12-29: `drive.file` is not enough.** The app could open the selected folder itself and create a file in it. It could neither list, read, edit, rename nor trash any other file in the folder, whether the file was there before the selection or was added later, and whether it came from the web UI or from Google Drive for Windows.
+
+**Decision:** the personal version uses `drive`. Before publishing on Google Play, it is decided separately whether to go through verification.
+
 ### Experiment E2: how does the real Drive behave?
 
 Section 6 depends on these facts, so they are checked before `sync-core` is written:
@@ -87,11 +91,26 @@ Section 6 depends on these facts, so they are checked before `sync-core` is writ
 
 E2 needs `drive` access, so it uses a different project from E1. The script only works inside the test folder.
 
+**Results on 2026-12-29:**
+
+| Question | Answer |
+|---|---|
+| `md5Checksum` and `headRevisionId` | present for every `.md` and `.txt` file, from the web UI and from Google Drive for Windows |
+| CRLF | downloaded bytes are identical to the file on the computer |
+| File ID after a save on the computer | kept when the file is rewritten in place, replaced by renaming, or deleted and created again at once. If the deletion syncs before the new file appears, the new file gets a new ID (seen in E1) |
+| Lookup by ID | trashed: `trashed` and `explicitlyTrashed`; parent folder trashed: only `trashed`; moved: the new parent; permanently deleted: 404 |
+| Revisions | a foreign revision could be downloaded without "keep forever". Setting the mark worked, removing it was refused |
+| Order of revisions | **not reliable:** in one case the current text was listed before an older one |
+| Second creation with the same ID | 409, no duplicate, the first text stays |
+| Stale save on the computer | the file in Drive is overwritten without a warning or a conflict copy, whether or not the computer had already received the newer text. That text stays only in the revision history |
+
+The scripts did not check saves from the owner's own editor.
+
 ### Google Cloud projects
 
 - **E1:** a separate External project in Testing mode. Authorization expires after 7 days there, which does not matter for a test.
-- **E2:** the project of the personal version. This also shows whether Personal mode allows the `drive` scope.
-- **Personal version:** Personal mode, sign-in only with the owner's account. The documentation does not say whether it allows an Android client and the `drive` scope, so both must be checked. The fallback is an unverified External project with a warning at sign-in. Also check whether one package name and signing key can be registered in two projects; if not, the personal build gets its own `applicationId` suffix.
+- **E2:** the project of the personal version. Personal mode allows the `drive` scope with a Desktop client.
+- **Personal version:** Personal mode, sign-in only with the owner's account. Whether it also allows an Android client must still be checked. The fallback is an unverified External project with a warning at sign-in. Also check whether one package name and signing key can be registered in two projects; if not, the personal build gets its own `applicationId` suffix.
 - **Google Play:** a separate External project. A Personal project cannot be converted later.
 
 ## 5. Structure
@@ -135,7 +154,7 @@ Stack: Kotlin, Jetpack Compose, Room, WorkManager, DataStore, OkHttp. minSdk 26,
   - `noteId`, name, `driveFileId`, MD5 of the current text;
   - the **base**: name, MD5 and `headRevisionId` of the version on which the phone and Drive last agreed;
   - a mark that the user deleted the note;
-  - an unfinished upload: the file ID, the MD5 of the text being sent and, for an update, the `headRevisionId` it was based on. It is cleared only after the history check in 6.6.
+  - an unfinished upload: the file ID, the MD5 of the text being sent and, for an update, the `headRevisionId` it was based on and the revision IDs that existed before it. It is cleared only after the history check in 6.6.
 - The text MD5 in the database is only a cache. The file and the database are not written in one operation, so the MD5 is recomputed from the file before each run.
 - The database and the notes are excluded from Android backup, so that an old state does not reappear on a new phone.
 
@@ -229,7 +248,7 @@ The name is compared with the base separately from the text. A change on one sid
 
 **Startup.** A text file without a database row, left by a crash, becomes a recovered note.
 
-**Known window.** The Drive API has no "update only if unchanged". Between the check and the upload there is a fraction of a second in which someone else's edit can be overwritten. After every upload, including one whose response was lost, the app checks the revision history: if another version appeared between the base and ours, the app saves it as a separate note, once per MD5. Drive usually keeps old revisions for 30 days, and such a revision can only be downloaded after it is marked "keep forever". E2 shows whether this works. If it does not, the window remains a known limitation, and what to do about it is decided separately before stage 1.
+**Known window.** The Drive API has no "update only if unchanged". Between the check and the upload there is a fraction of a second in which someone else's edit can be overwritten. The app therefore lists the revision IDs before the upload and again after it, including when the response was lost. A new revision that is not ours is a foreign edit, and the app saves its text as a separate note, once per MD5. The order of the list is not used, because E2 showed that it is not reliable. The "keep forever" mark is not used either: it was not needed for the download and could not be removed. If the text cannot be downloaded, the app shows this on the sync screen.
 
 ### 6.7. When sync runs
 

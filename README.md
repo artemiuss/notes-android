@@ -47,8 +47,8 @@ The sources are in [`design/mockups`](design/mockups).
 ## Progress
 
 - [x] Specification
-- [ ] **Experiments with the real Google Drive** ← now
-- [ ] Sync engine, tested against a simulated Drive with failures
+- [x] [Experiments with the real Google Drive](docs/SPEC.md#4-google-drive-access)
+- [ ] **Sync engine, tested against a simulated Drive with failures** ← next
 - [ ] Drive client
 - [ ] Android app
 - [ ] Two weeks of use on a copy of real notes
