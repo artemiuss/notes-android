@@ -153,8 +153,24 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
                 model, editor, settings, snackbar,
                 onBack = back,
                 onVersions = { open(VersionsRoute(it)) },
+                onCompare = ::open,
                 onSync = { open(SyncRoute) },
                 onOpen = openNote,
+            )
+        }
+        composable<ChooseVersionRoute> { entry ->
+            ChooseVersionScreen(model, entry.toRoute<ChooseVersionRoute>().noteId, snackbar, onBack = back, onCompare = ::open)
+        }
+        composable<CompareRoute> { entry ->
+            val compare = viewModel { CompareViewModel(model, entry.toRoute<CompareRoute>()) }
+            CompareScreen(
+                compare, settings, snackbar,
+                onBack = back,
+                onOpen = openNote,
+                onKept = {
+                    // An editor below may show the note that is in the trash now.
+                    if (navigation.currentBackStackEntry == entry) navigation.navigate(EditorRoute(it)) { popUpTo<NoteListRoute>() }
+                },
             )
         }
         composable<VersionsRoute> { entry ->
@@ -169,6 +185,7 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
             SavedTextScreen(
                 model, entry.toRoute<SavedTextRoute>().savedId, settings, snackbar,
                 onBack = back,
+                onCompare = ::open,
                 onOpen = openNote,
             )
         }

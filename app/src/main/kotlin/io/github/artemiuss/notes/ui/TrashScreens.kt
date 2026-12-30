@@ -167,9 +167,11 @@ internal fun SavedTextScreen(
     settings: Settings,
     snackbar: SnackbarHostState,
     onBack: () -> Unit,
+    onCompare: (CompareRoute) -> Unit,
     onOpen: (String) -> Unit,
 ) {
     val saved by model.saved.collectAsStateWithLifecycle()
+    val notes by model.notes.collectAsStateWithLifecycle()
     val entry = saved?.find { it.id == savedId }
     BackScreen(
         entry?.name.orEmpty(), onBack, snackbar,
@@ -202,6 +204,12 @@ internal fun SavedTextScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium,
             )
+            // Not beside "Restore", where it would leave no room for the name.
+            if (notes.orEmpty().any { it.id == entry.noteId }) {
+                TextButton({ onCompare(CompareRoute(entry.id, entry.noteId, saved = true)) }, Modifier.padding(horizontal = 4.dp)) {
+                    Text(stringResource(R.string.compare_with_current))
+                }
+            }
             text?.fold(
                 onSuccess = { ReadOnlyText(it, settings) },
                 onFailure = { CenteredHint(stringResource(R.string.saved_damaged)) },

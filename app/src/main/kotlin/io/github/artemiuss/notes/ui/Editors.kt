@@ -75,6 +75,9 @@ class Editors(
     private fun find(noteId: String?, key: String?) =
         entries.find { key != null && it.session.key == key || noteId != null && it.session.noteId == noteId }
 
+    /** The session of the note if its text is not saved yet. */
+    fun unsaved(noteId: String): EditorSession? = find(noteId, null)?.session?.takeIf { it.unsaved }
+
     fun close(session: EditorSession) {
         val entry = entries.find { it.session === session } ?: return
         entry.screens--

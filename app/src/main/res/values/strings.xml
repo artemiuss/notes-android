@@ -286,4 +286,47 @@
     <string name="leave_full_screen">Leave full screen</string>
     <string name="copy_as_utf8">Make an editable copy</string>
     <string name="widget_description">Starts a new note</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Compare</string>
+    <string name="compare_with_other">Compare with the other version</string>
+    <string name="compare_from_drive">From Drive</string>
+    <string name="compare_from_phone">From this phone</string>
+    <string name="compare_from_device">From “%1$s”</string>
+    <string name="compare_original">Original note</string>
+    <string name="compare_copy">Conflict copy</string>
+    <string name="compare_previous">Previous version</string>
+    <string name="compare_current">Current text</string>
+    <string name="compare_choose">“%1$s” has several other versions. Which one do you want to compare it with?</string>
+    <string name="compare_nothing">There is no other version of this note any more. It may have been renamed, moved or deleted.</string>
+    <string name="compare_gone">“%1$s” does not exist any more. Look in the trash.</string>
+    <string name="compare_damaged">The text of “%1$s” is damaged on this phone, so it cannot be compared.</string>
+    <string name="compare_open">Open “%1$s”</string>
+    <string name="compare_same">The texts are the same.</string>
+    <string name="compare_same_line_breaks">The texts are the same. The files differ only in how line breaks are stored, as on Windows or as on other systems.</string>
+    <string name="compare_same_mark">The texts are the same. The files differ only in how line breaks are stored or in an invisible mark at the beginning.</string>
+    <string name="compare_same_unreadable">What can be shown is the same, but the files are not. At least one of them is not UTF-8.</string>
+    <string name="compare_rough">These texts are very different, so some lines that are in both may be shown as changed.</string>
+    <string name="compare_not_utf8">Not UTF-8, some characters may be wrong</string>
+    <string name="compare_unsaved">Not saved yet. Until it is, both versions have to stay.</string>
+    <string name="compare_with_current">Compare with the current text</string>
+    <string name="compare_removed_lines">The removed lines are from this version:</string>
+    <string name="compare_added_lines">The added lines are from this version:</string>
+    <string name="compare_removed_line">Removed: %1$s</string>
+    <string name="compare_added_line">Added: %1$s</string>
+    <string name="compare_empty_line">empty line</string>
+    <string name="compare_unfold">Show these lines</string>
+    <string name="compare_keep">Keep this version</string>
+    <string name="compare_keep_title">Keep only one version?</string>
+    <string name="compare_keep_text">“%1$s” moves to the trash, where you can restore it for 30 days.\n\n“%2$s” stays as it is.</string>
+    <string name="compare_move_to_trash">Move to the trash</string>
+    <string name="compare_changed">One of the notes has just changed, so nothing was moved. Look at the comparison again.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d line is only in this version</item>
+        <item quantity="other">%1$d lines are only in this version</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d unchanged line</item>
+        <item quantity="other">%1$d unchanged lines</item>
+    </plurals>
 </resources>

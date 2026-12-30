@@ -134,6 +134,7 @@ internal fun EditorScreen(
     snackbar: SnackbarHostState,
     onBack: () -> Unit,
     onVersions: (String) -> Unit,
+    onCompare: (route: Any) -> Unit,
     onSync: () -> Unit,
     onOpen: (String) -> Unit,
 ) {
@@ -154,6 +155,7 @@ internal fun EditorScreen(
 
     val editable = state.content == EditorContent.Editable
     val noteId = state.note?.id
+    val compare = compareAction(model, noteId, onCompare)
     val finding = editable && tools.find.open
     BackHandler(fullScreen) { fullScreen = false }
     BackHandler(finding, tools::stopFinding)
@@ -213,6 +215,11 @@ internal fun EditorScreen(
                                 enabled = noteId != null,
                             )
                             DropdownMenuItem(
+                                { Text(stringResource(R.string.compare_with_other)) },
+                                { close { compare?.invoke() } },
+                                enabled = compare != null,
+                            )
+                            DropdownMenuItem(
                                 { Text(stringResource(R.string.wrap_lines)) },
                                 { close { model.changeSettings { it.copy(wrapLines = !it.wrapLines) } } },
                                 Modifier.semantics {
@@ -250,7 +257,7 @@ internal fun EditorScreen(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
             if (finding) FindBar(tools)
-            Banners(model, session, state, onVersions, onSync, onOpen)
+            Banners(model, session, state, onVersions, compare, onSync, onOpen)
             Box(Modifier.weight(1f), Alignment.TopStart) {
                 when (val content = state.content) {
                     EditorContent.Loading -> {}
@@ -307,10 +314,13 @@ private fun Banners(
     session: EditorSession,
     state: EditorState,
     onVersions: (String) -> Unit,
+    onCompare: (() -> Unit)?,
     onSync: () -> Unit,
     onOpen: (String) -> Unit,
 ) {
     val note = state.note
+    @Composable
+    fun compare() = onCompare?.let { BannerButton(R.string.compare, onClick = it) }
     if (state.saveFailed) {
         Banner(R.drawable.ic_warning, stringResource(R.string.save_failed), problem = true) {
             BannerButton(R.string.try_again, problem = true) { session.saveSoon() }
@@ -323,6 +333,7 @@ private fun Banners(
             }
         EditorNotice.CONTINUES_IN_CONFLICT_COPY ->
             Banner(R.drawable.ic_conflict, stringResource(R.string.notice_conflict_copy)) {
+                compare()
                 BannerButton(R.string.got_it) {
                     session.dismissNotice()
                     note?.let { model.markSeen(it.id) }
@@ -348,8 +359,8 @@ private fun Banners(
     @Composable
     fun gotIt() = BannerButton(R.string.got_it) { model.markSeen(note.id) }
     when (note.mark) {
-        Mark.CONFLICT_PHONE -> Banner(R.drawable.ic_conflict, stringResource(R.string.mark_conflict_phone)) { gotIt() }
-        Mark.CONFLICT_DRIVE -> Banner(R.drawable.ic_conflict, stringResource(R.string.mark_conflict_drive)) { gotIt() }
+        Mark.CONFLICT_PHONE -> Banner(R.drawable.ic_conflict, stringResource(R.string.mark_conflict_phone)) { compare(); gotIt() }
+        Mark.CONFLICT_DRIVE -> Banner(R.drawable.ic_conflict, stringResource(R.string.mark_conflict_drive)) { compare(); gotIt() }
         Mark.RECOVERED -> {
             val saved by model.saved.collectAsStateWithLifecycle()
             // With several overwritten texts, the original note has the mark and the texts are among its versions.

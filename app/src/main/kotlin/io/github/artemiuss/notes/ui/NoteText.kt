@@ -79,7 +79,7 @@ internal fun Settings.noteTextStyle() = TextStyle(
 )
 
 @Composable
-private fun rememberNotePaint(settings: Settings): Paint {
+internal fun rememberNotePaint(settings: Settings): Paint {
     val context = LocalContext.current
     val density = LocalDensity.current
     return remember(settings.typeface, settings.fontSize, density, context) {
