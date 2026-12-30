@@ -9,6 +9,8 @@ plugins {
     id("io.github.takahirom.roborazzi")
 }
 
+val personal = providers.gradleProperty("notes.personal").isPresent
+
 android {
     namespace = "io.github.artemiuss.notes"
     compileSdk {
@@ -18,13 +20,11 @@ android {
     defaultConfig {
         // Google accepts an app ID with a signing key in one Cloud project only. "-Pnotes.personal" builds the version
         // for the project in Personal mode, which only its owner can sign in to. Both can be installed side by side.
-        val id = if (providers.gradleProperty("notes.personal").isPresent) "io.github.artemiuss.notes" else "io.github.artemiuss.mdnotes"
-        applicationId = id
-        resValue("string", "application_id", id)
+        applicationId = if (personal) "io.github.artemiuss.notes" else "io.github.artemiuss.mdnotes"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.3.2"
+        versionCode = 7
+        versionName = "0.3.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -50,7 +50,8 @@ android {
         }
     }
 
-    buildFeatures.resValues = true
+    // The menu of the app icon has to name the app ID. Android does not look up a string resource there.
+    sourceSets.getByName("main").res.directories += if (personal) "src/personal/res" else "src/public/res"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

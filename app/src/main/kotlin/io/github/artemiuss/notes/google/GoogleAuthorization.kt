@@ -53,7 +53,8 @@ class GoogleException(status: Int) : IOException("Google Play services: status $
     val temporary = status in setOf(
         CommonStatusCodes.NETWORK_ERROR, CommonStatusCodes.TIMEOUT, CommonStatusCodes.INTERRUPTED, CommonStatusCodes.CANCELED,
         CommonStatusCodes.CONNECTION_SUSPENDED_DURING_CALL, CommonStatusCodes.RECONNECTION_TIMED_OUT,
-        CommonStatusCodes.RECONNECTION_TIMED_OUT_DURING_UPDATE,
+        CommonStatusCodes.RECONNECTION_TIMED_OUT_DURING_UPDATE, CommonStatusCodes.INTERNAL_ERROR, CommonStatusCodes.ERROR,
+        CommonStatusCodes.REMOTE_EXCEPTION,
     )
 }
 

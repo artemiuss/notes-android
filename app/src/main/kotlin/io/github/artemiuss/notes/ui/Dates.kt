@@ -10,7 +10,9 @@ import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.sync.Saved
 import java.time.Instant
 import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
 
 /** The current time. Screenshots need a fixed one. */
@@ -27,7 +29,7 @@ fun formatWhen(context: Context, locale: Locale, at: Long, now: Long, zone: Zone
         day.year == today.year -> "dMMM"
         else -> "dMMMy"
     }
-    return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale).format(moment)
+    return format(moment, DateFormat.getBestDateTimePattern(locale, skeleton), locale)
 }
 
 @Composable
@@ -39,7 +41,14 @@ fun formatDateAndTime(context: Context, locale: Locale, at: Long, zone: ZoneId =
     val skeleton = if (DateFormat.is24HourFormat(context)) "dMMMyHm" else "dMMMyhm"
     // Russian and Ukrainian put a letter for "year" after it, which only costs space here.
     val pattern = DateFormat.getBestDateTimePattern(locale, skeleton).replace(YEAR, "")
-    return DateTimeFormatter.ofPattern(pattern, locale).format(Instant.ofEpochMilli(at).atZone(zone))
+    return format(Instant.ofEpochMilli(at).atZone(zone), pattern, locale)
+}
+
+/** Android has patterns for a few languages that Java cannot read. A date in another form is better than a crash. */
+private fun format(moment: ZonedDateTime, pattern: String, locale: Locale): String = try {
+    DateTimeFormatter.ofPattern(pattern, locale).format(moment)
+} catch (_: IllegalArgumentException) {
+    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(Locale.ROOT).format(moment)
 }
 
 private val YEAR = Regex("""[\s\u00A0\u202F]*'[гр]'?\.?'?""")

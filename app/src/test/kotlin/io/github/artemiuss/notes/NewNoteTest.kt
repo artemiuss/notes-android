@@ -124,7 +124,7 @@ class NewNoteTest : RealAppTest() {
         val targets = mutableListOf<ComponentName>()
         app.resources.getXml(data.getInt("android.app.shortcuts")).use { xml ->
             while (xml.next() != XmlPullParser.END_DOCUMENT) if (xml.eventType == XmlPullParser.START_TAG && xml.name == "intent") {
-                targets += ComponentName(app.getString(xml.getAttributeResourceValue(android, "targetPackage", 0)), xml.getAttributeValue(android, "targetClass"))
+                targets += ComponentName(xml.getAttributeValue(android, "targetPackage"), xml.getAttributeValue(android, "targetClass"))
             }
         }
         assertEquals(listOf(ComponentName(app, NewNoteActivity::class.java)), targets)

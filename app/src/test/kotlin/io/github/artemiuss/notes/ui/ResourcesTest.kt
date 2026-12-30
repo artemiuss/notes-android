@@ -60,6 +60,25 @@ class ResourcesTest {
 
     @Test
     @Config(sdk = [26, 36])
+    fun `dates can be shown in every language`() {
+        val context = RuntimeEnvironment.getApplication()
+        val failed = mutableListOf<String>()
+        for (clock in listOf("12", "24")) {
+            System.putString(context.contentResolver, System.TIME_12_24, clock)
+            for (locale in Locale.getAvailableLocales()) for (time in listOf("2026-12-29T14:03:00Z", "2026-12-28T10:00:00Z", "2026-01-03T10:00:00Z", "2025-12-27T00:00:00Z")) {
+                try {
+                    assertTrue(formatDateAndTime(context, locale, Samples.at(time), ZoneOffset.UTC).isNotBlank())
+                    assertTrue(formatWhen(context, locale, Samples.at(time), Samples.NOW, ZoneOffset.UTC).isNotBlank())
+                } catch (e: RuntimeException) {
+                    failed += "$locale $clock: ${e.message}"
+                }
+            }
+        }
+        assertEquals(emptyList(), failed)
+    }
+
+    @Test
+    @Config(sdk = [26, 36])
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
     fun `all fonts can be loaded, and monospaced ones are`() {
         val context = RuntimeEnvironment.getApplication()
