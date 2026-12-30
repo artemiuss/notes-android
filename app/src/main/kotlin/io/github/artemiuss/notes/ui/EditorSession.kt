@@ -183,6 +183,13 @@ class EditorSession(
         }
     }
 
+    /** Whether the note can still be opened for editing after [edit], unless it is too large already and does not grow. */
+    internal fun fits(edit: Edit): Boolean {
+        fun size(text: String) = version.format.encode(text).size
+        val growth = size(edit.text) - size(text.substring(edit.start, edit.end))
+        return growth <= 0 || size(text) + growth <= TextFormat.MAX_BYTES
+    }
+
     /**
      * Not a child of the timers, so that the next keystroke cannot cancel a save. What is typed during the save waits
      * for its own timer.

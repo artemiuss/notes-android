@@ -370,4 +370,21 @@
     <string name="sign_in_other_account">Папка с заметками принадлежит другому аккаунту. Выберите тот аккаунт или сначала выйдите из него в настройках.</string>
     <string name="sign_in_not_available">Google не разрешает вход на этом телефоне или в этой версии приложения. Нужны сервисы Google Play. Заметки остаются на телефоне.</string>
     <string name="message_setting_failed">Настройку не удалось сохранить. Возможно, на телефоне нет места.</string>
+    <string name="replace_in_note">Заменить в заметке</string>
+    <string name="replace_with">Заменить на</string>
+    <string name="replace">Заменить</string>
+    <string name="replace_all_short">Все</string>
+    <string name="replace_all">Заменить все</string>
+    <string name="boxes">Флажки</string>
+    <string name="boxes_selected">Флажки в выделенных строках</string>
+    <string name="boxes_everywhere">Все флажки заметки</string>
+    <string name="boxes_move_done">Выполненные — в конец списка</string>
+    <string name="boxes_uncheck">Снять все</string>
+    <string name="boxes_delete_done">Удалить выполненные</string>
+    <string name="message_replaced">Заменено: %1$s</string>
+    <string name="message_boxes_moved">Перенесено в конец: %1$s</string>
+    <string name="message_boxes_unchecked">Снято флажков: %1$s</string>
+    <string name="message_boxes_deleted">Удалено пунктов: %1$s</string>
+    <string name="message_nothing_to_change">Менять нечего</string>
+    <string name="message_too_large">Заметка стала бы больше 2 МБ. Ничего не изменено.</string>
 </resources>

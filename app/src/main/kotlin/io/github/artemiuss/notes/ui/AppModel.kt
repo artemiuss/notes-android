@@ -25,8 +25,14 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Shown at the bottom of the screen, whichever screen that is. */
-class Message(@param:StringRes val text: Int, val argument: String? = null, @param:StringRes val action: Int? = null, val onAction: () -> Unit = {})
+/** Shown at the bottom of the screen, whichever screen that is, but not longer than [holds]. That is watched like a state. */
+class Message(
+    @param:StringRes val text: Int,
+    val argument: String? = null,
+    @param:StringRes val action: Int? = null,
+    val holds: () -> Boolean = { true },
+    val onAction: () -> Unit = {},
+)
 
 /** What the screens share. The flows keep their last value, so that going back shows the list at once. */
 class AppModel(
