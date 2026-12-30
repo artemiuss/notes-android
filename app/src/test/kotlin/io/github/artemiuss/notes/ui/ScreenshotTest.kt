@@ -1,10 +1,13 @@
 package io.github.artemiuss.notes.ui
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
@@ -107,9 +110,9 @@ class ScreenshotTest(private val language: String, private val dark: Boolean, pr
         waitFor(text(R.string.account))
         shoot("settings")
         tap(R.string.font)
-        waitFor("PT Serif")
+        waitFor("JetBrains Mono")
         shoot("fonts")
-        node("PT Serif").performScrollTo()
+        compose.onAllNodes(hasScrollToIndexAction()).onLast().performScrollToNode(hasText("PT Serif"))
         shoot("fonts-end")
         tap(R.string.cancel)
         node(text(R.string.font_sample)).performScrollTo()

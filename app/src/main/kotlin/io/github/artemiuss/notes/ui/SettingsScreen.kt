@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -236,10 +237,14 @@ private fun FontRow(@StringRes label: Int, selected: NoteTypeface, onSelect: (No
         onDismissRequest = { open = false },
         title = { Text(stringResource(label)) },
         text = {
-            Column(Modifier.selectableGroup().verticalScroll(rememberScrollState())) {
-                for (typeface in NoteTypeface.entries) RadioRow(typeface.name(), typeface == selected, 0.dp, typeface.family) {
-                    open = false
-                    onSelect(typeface)
+            // Lazy, because loading all fonts at once takes half a second. The selected one is not the first row, so that
+            // it is clear that there are others above it.
+            LazyColumn(Modifier.selectableGroup(), rememberLazyListState(maxOf(0, selected.ordinal - 1))) {
+                items(NoteTypeface.entries) { typeface ->
+                    RadioRow(typeface.name(), typeface == selected, 0.dp, typeface.family) {
+                        open = false
+                        onSelect(typeface)
+                    }
                 }
             }
         },
