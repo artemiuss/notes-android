@@ -1,9 +1,9 @@
 # Google Cloud project for the public app
 
-For the owner. The public app needs a Google Cloud project of its own, or nobody can connect Google Drive. The names of pages and buttons come from Google's help pages, read on 2026-12-30. They have not been tried in the console, and Google changes them often. If a link below does not lead to the right page, use the menu path.
+For the owner. The public app needs a Google Cloud project of its own, or nobody can connect Google Drive. The names of pages and buttons come from Google's help pages, read on 2026-12-30. The steps were carried out on 2026-12-30 up to the last one; where the console differed, the text says so. If a link below does not lead to the right page, use the menu path.
 
 > [!WARNING]
-> **If a page demands a verified domain, a home page or a verification before you can go on: stop, leave everything as it is, and write down what the page says.** Do not press **Verify Branding** or **Prepare for verification**, and do not enter an address only to get past the page. The app works without Drive in the meantime.
+> **If a page demands a verified domain or a verification before you can go on: stop, leave everything as it is, and write down what the page says.** Do not press **Verify Branding** or **Prepare for verification**. The app works without Drive in the meantime.
 
 ## What other people will see
 
@@ -38,7 +38,12 @@ Open the [Google Drive API](https://console.cloud.google.com/apis/library/drive.
 3. **Audience:** **External**. **Next**. Not Personal: that cannot be changed later.
 4. **Contact Information:** an address that you read. **Next**.
 5. Agree to the user data policy, **Continue**, **Create**.
-6. Leave the rest of the Branding page empty: **App logo**, **App Domain** (home page, privacy policy, terms of service) and **Authorized domains**. A logo needs a verification, and a home page needs a verified domain.
+6. On the Branding page, enter the addresses, because **Publish app** does not work without them:
+   - **Application home page:** `https://artemiuss.github.io/notes-android/`
+   - **Application privacy policy link:** `https://artemiuss.github.io/notes-android/privacy.html`
+   - **Authorized domains:** `artemiuss.github.io`. Whether Google accepts it is not confirmed yet.
+
+   The pages are in the branch `gh-pages`, which must not be deleted. Leave **App logo** and the terms of service empty. A logo needs a verification.
 
 ### 4. Permission for Drive
 
@@ -78,7 +83,7 @@ If the console says that these values are already in use, they are registered in
 2. Under **Publishing status**, click **Publish app** and confirm. What the confirmation says is not described in Google's help.
 3. The status must now be **In production**. If it stays **Testing**, only listed test users can sign in, and only for 7 days at a time.
 
-Google writes that the links under **App Domain** are "required for all external production apps", and right after it that an app cannot be submitted for verification without them. Whether **Publish app** works without them is not confirmed. This is the most likely place for the warning at the top of this page.
+Without the addresses from step 3, the button is grey, and the console says: "Valid app name, support email, homepage url, and privacy policy url are required for switching the app to external production mode."
 
 A note that the app needs verification is expected and can stay. It means the warning for users and the limit of 100 people.
 

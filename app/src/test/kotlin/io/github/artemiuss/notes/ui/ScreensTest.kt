@@ -405,8 +405,9 @@ class ScreensTest : AppTest() {
             it.requestFocus()
             it.setSelection(1_000, 1_010)
         }
+        waitUntil { field { scroll(it).scrollY } > 0 }   // to the cursor
+        pause(500)
         val place = field { scroll(it).scrollY }
-        assertTrue(place > 0)
         repeat(2) {
             scenario.recreate()
             show()
