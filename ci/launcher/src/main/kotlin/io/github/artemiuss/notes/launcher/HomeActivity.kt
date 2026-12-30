@@ -17,7 +17,11 @@ import android.widget.TextView
  * of an app icon, and it shows a widget.
  *
  *     am start -n io.github.artemiuss.notes.launcher/.HomeActivity --es app <app ID> --es shortcut <ID of the entry>
- *     am start -n io.github.artemiuss.notes.launcher/.HomeActivity --es app <app ID> --ez widget true
+ *     am start -n io.github.artemiuss.notes.launcher/.HomeActivity --es app <app ID> --es widget <end of its class name>
+ *     am start -n io.github.artemiuss.notes.launcher/.HomeActivity
+ *
+ * The last one only comes back to the widget. The home button would not do that: Android then opens a second, empty
+ * launcher, because the first one was not started as a home screen.
  *
  * The text at the top says what happened. The test reads it from the screen.
  */
@@ -65,8 +69,9 @@ class HomeActivity : Activity() {
     private fun follow(intent: Intent) {
         val app = intent.getStringExtra("app") ?: return
         val shortcut = intent.getStringExtra("shortcut")
+        val widget = intent.getStringExtra("widget")
         status.text = try {
-            if (shortcut != null) startShortcut(app, shortcut) else showWidget(app)
+            if (shortcut != null) startShortcut(app, shortcut) else showWidget(app, widget!!)
         } catch (e: Exception) {   // the test shows it, whatever it is
             "Failed: $e"
         }
@@ -79,14 +84,22 @@ class HomeActivity : Activity() {
         return "Started $id"
     }
 
-    private fun showWidget(app: String): String {
+    private fun showWidget(app: String, name: String): String {
         val manager = AppWidgetManager.getInstance(this)
-        val provider = manager.installedProviders.single { it.provider.packageName == app }
+        val provider = manager.installedProviders.single { it.provider.packageName == app && it.provider.className.endsWith(name) }
         val id = host.allocateAppWidgetId()
         check(manager.bindAppWidgetIdIfAllowed(id, provider.provider)) { "No permission for widgets" }
         while (content.childCount > 1) content.removeViewAt(1)
-        val height = (72 * resources.displayMetrics.density).toInt()
+        val height = ((if (provider.configure == null) 72 else 300) * resources.displayMetrics.density).toInt()
         content.addView(host.createView(applicationContext, id, provider), LinearLayout.LayoutParams(MATCH_PARENT, height))
-        return "Widget shown"
+        if (provider.configure == null) return "Widget shown"
+        // Only the widget service can start the screen, because it is not exported.
+        host.startAppWidgetConfigureActivityForResult(this, id, 0, 1, null)
+        return "Widget asks"
+    }
+
+    @Deprecated("The widget host knows only this way")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        status.text = if (resultCode == RESULT_OK) "Widget shown" else "Failed: nothing was chosen"
     }
 }

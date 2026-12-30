@@ -33,7 +33,7 @@ class FakePhone:
         self.theme = "theme_system"
         self.screen = "launcher"
         self.status = "Test launcher"
-        self.has_widget = False
+        self.widget = None   # the end of its class name
         self.running = False
         self.editor = None
         self.dump = ""
@@ -112,8 +112,10 @@ class FakePhone:
         options = dict(zip(words[::2], words[1::2]))
         extras = {words[i + 1]: words[i + 2] for i, word in enumerate(words) if word in ("--es", "--ez")}
         if options["-n"] == f"{LAUNCHER}/.HomeActivity":
-            assert extras["app"] == APP
             self.screen = "launcher"
+            if not extras:
+                return "Starting: Intent"
+            assert extras["app"] == APP
             if "shortcut" in extras:
                 if "shortcut" in self.broken or self.home != f"{LAUNCHER}/.HomeActivity":
                     self.status = "Failed: android.content.ActivityNotFoundException: Shortcut could not be started"
@@ -121,7 +123,11 @@ class FakePhone:
                     self.status = "Started new_note"
                     self.open_editor(None)
             elif self.may_bind:
-                self.status, self.has_widget, self.taps = "Widget shown", True, 0
+                self.widget, self.taps = extras["widget"], 0
+                if self.widget == ".NoteWidget":
+                    self.screen = "chooser"
+                else:
+                    self.status = "Widget shown"
         elif options["-n"] == f"{APP}/{CODE}.MainActivity":
             self.show_list()
         elif options["-n"] == f"{APP}/{CODE}.ShareActivity":
@@ -164,8 +170,6 @@ class FakePhone:
     def key(self, key):
         if key == "KEYCODE_ENTER":
             self.type("\n")
-        elif key == "KEYCODE_HOME":
-            self.screen = "launcher"
         else:
             assert key in ("KEYCODE_MOVE_END", "KEYCODE_WAKEUP"), key
 
@@ -197,13 +201,28 @@ class FakePhone:
 
     def draw_launcher(self, strings, width):
         self.add(self.status)
-        if self.has_widget:
-            def tap(action):
-                self.taps += 1   # the first tap comes before the app has filled the widget
-                if self.taps > 1:
-                    action()
+        def tap(action):
+            self.taps += 1   # the first tap comes before the app has filled the widget
+            if self.taps > 1:
+                action()
+        if self.widget == ".NoteWidget":
+            done = "[x]" in self.notes[self.shown]
+            self.add(description=strings["widget_box_done" if done else "widget_box_open"], id="widget_box", action=lambda: tap(self.tick))
+            self.add(self.notes[self.shown][6:], id="widget_text", action=lambda: tap(lambda: self.open_editor(self.shown)))
+        elif self.widget:
             self.add(strings["app_name"], id="widget_notes", action=lambda: tap(self.show_list))
             self.add(description=strings["new_note"], id="widget_new", action=lambda: tap(lambda: self.open_editor(None)))
+
+    def tick(self):
+        if "ticks are lost" not in self.broken:
+            self.notes[self.shown] = self.notes[self.shown].replace("[ ]", "[x]")
+
+    def draw_chooser(self, strings, width):
+        def choose(index):
+            self.shown, self.status, self.screen = index, "Widget shown", "launcher"
+        self.add(strings["widget_choose_title"])
+        for index, note in enumerate(self.notes):
+            self.add(note, action=lambda index=index: choose(index))
 
     def draw_list(self, strings, width):
         self.add(strings["notes"])

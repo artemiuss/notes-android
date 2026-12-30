@@ -46,7 +46,7 @@ class SmokeTest(PhoneTest):
             with self.subTest(api=api):
                 output, passed = self.smoke(api=api)
                 self.assertTrue(passed, output)
-                self.assertEqual(11, output.count("ok "), output)
+                self.assertEqual(12, output.count("ok "), output)
 
     def test_the_shortcut_of_0_3_2_is_found(self):
         output, passed = self.smoke(broken={"shortcut"})
@@ -62,6 +62,10 @@ class SmokeTest(PhoneTest):
     def test_an_answer_that_is_ignored_is_found(self):
         output, _ = self.smoke(broken={"always saves"})
         self.assertEqual(["do not save"], self.failed(output))
+
+    def test_a_box_of_the_widget_that_does_nothing_is_found(self):
+        output, _ = self.smoke(broken={"ticks are lost"})
+        self.assertEqual(["widget with a note"], self.failed(output))
 
     def test_a_layout_that_is_not_mirrored_is_found(self):
         output, _ = self.smoke(broken={"not mirrored"})

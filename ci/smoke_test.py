@@ -30,6 +30,7 @@ class Smoke:
             ("settings", self.settings),
             ("shortcut", self.shortcut),
             ("widget", self.widget),
+            ("widget with a note", self.note_widget),
             ("shared text", self.shared_text),
             ("rotation", self.rotation),
             ("Russian", lambda: self.language("ru-RU", "ru", right_to_left=False)),
@@ -107,25 +108,39 @@ class Smoke:
 
     def widget(self):
         self.again()   # Android does not update the widget of an app that was stopped
-        self.phone.ask_launcher("--ez widget true")
+        self.phone.ask_launcher("--es widget .NewNoteWidget")
         self.phone.find("Widget shown")
         self.tap_widget("widget_new", "new_note", lambda nodes: first_of_id(nodes, "note_text"))
         self.phone.field("")
         self.phone.tap(self.phone.strings["back"])   # nothing was typed, so there is no question
         self.phone.at_list()
-        self.phone.key("HOME")
+        self.phone.back_to_launcher()
         self.tap_widget("widget_notes", "app_name", lambda nodes: first_of(nodes, self.phone.strings["search"]))
+
+    def note_widget(self):
+        self.again()
+        self.phone.begin_note("* [ ] Cheese")
+        self.phone.leave_note()
+        self.phone.ask_launcher("--es widget .NoteWidget")
+        self.phone.find(self.phone.strings["widget_choose_title"])
+        self.phone.tap(self.phone.find_part("Cheese"))
+        self.phone.find("Widget shown")
+        self.tap_widget("widget_box", "widget_box_open", lambda nodes: first_of(nodes, self.phone.strings["widget_box_done"]))
+        self.tap_widget("widget_text", "Cheese", lambda nodes: first_of_id(nodes, "note_text"))
+        self.phone.field("* [x] Cheese")
+        self.phone.tap(self.phone.strings["back"])   # the tick was saved, so there is no question
+        self.phone.at_list()
 
     def tap_widget(self, half, label, opened):
         """The buttons work only once the app has filled the widget, which happens a moment after it appears."""
-        label = self.phone.strings[label]
+        label = self.phone.strings.texts.get(label, label)
         for _ in range(5):
             self.phone.tap(self.phone.wait(half, lambda nodes: first_of_id(nodes, half) or first_of(nodes, label)))
             try:
-                return self.phone.wait("the app", opened, patience=8)
+                return self.phone.wait("an answer to the tap", opened, patience=8)
             except Failure:
                 continue
-        raise Failure(f"A tap on {half} does not open the app")
+        raise Failure(f"A tap on {half} does nothing")
 
     def shared_text(self):
         text = "Shared: 2 < 3 & more"
@@ -164,7 +179,7 @@ class Smoke:
         self.phone.find(self.phone.strings["theme_dark"])
 
 
-def run(phone, apk, version, launcher_apk):
+def run(phone, apk, version, launcher_apk, only=None):
     phone.prepare()
     phone.adb("uninstall", phone.app, check=False)
     phone.install(apk)
@@ -173,7 +188,8 @@ def run(phone, apk, version, launcher_apk):
     smoke = Smoke(phone)
     report = Report(phone)
     for name, part in smoke.parts():
-        report.run(name, part)
+        if not only or name in only:
+            report.run(name, part)
     report.end()
 
 
@@ -181,10 +197,12 @@ def main():
     parser = arguments("Uses a release build on an emulator like a person.")
     parser.add_argument("apk", type=Path)
     parser.add_argument("--launcher", type=Path, default=LAUNCHER_APK)
+    names = [name for name, _ in Smoke(None).parts()]
+    parser.add_argument("--only", action="append", choices=names, help="this part, to look for an error; can be repeated")
     options = parser.parse_args()
     apk = Apk(options.apk)
     phone = Notes(Adb(options.serial), apk.app_id, options.out, Strings(RESOURCES))
-    run(phone, options.apk, apk.version_name, options.launcher)
+    run(phone, options.apk, apk.version_name, options.launcher, options.only)
 
 
 if __name__ == "__main__":

@@ -227,6 +227,10 @@ class Phone:
     def ask_launcher(self, extra):
         self.start(f"-n {LAUNCHER}/.HomeActivity --es app {self.app} {extra}")
 
+    def back_to_launcher(self):
+        """To the widget. The home button would open a second launcher without it."""
+        self.start(f"-n {LAUNCHER}/.HomeActivity")
+
     def rotate(self, landscape):
         self.shell(f"settings put system user_rotation {int(landscape)}")
         self.wait("the other orientation", lambda nodes: nodes and (nodes[0].right > nodes[0].bottom) == landscape)
