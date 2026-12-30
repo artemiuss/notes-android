@@ -40,7 +40,7 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - font size and typeface of the note text: system monospace (default), JetBrains Mono or sans serif;
 - long lines are wrapped or scroll sideways;
 - optional line numbers and highlight of the current line in the editor;
-- line spacing, automatic indentation of new lines, and switches for automatic capitals and for the keyboard's word suggestions;
+- line spacing, automatic indentation of new lines, and switches for automatic capitals and for the keyboard's word suggestions and corrections. Some keyboards show suggestions even when they are switched off, but do not correct words then;
 - optionally, the app opens the note that was open last;
 - pulling the list down starts a sync;
 - search in names and texts, with matches in names first, and search inside a note;

@@ -95,7 +95,7 @@
     <string name="current_line">Выделять текущую строку</string>
     <string name="auto_indent">Новая строка с тем же отступом</string>
     <string name="auto_capitals">Предложения с заглавной буквы</string>
-    <string name="suggestions">Подсказки слов на клавиатуре</string>
+    <string name="suggestions">Подсказывать и исправлять слова</string>
     <string name="line_spacing">Межстрочный интервал</string>
     <string name="line_spacing_tight">Плотный</string>
     <string name="line_spacing_normal">Обычный</string>

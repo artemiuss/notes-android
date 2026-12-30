@@ -95,7 +95,7 @@
     <string name="current_line">Highlight the current line</string>
     <string name="auto_indent">Indent new lines like the one before</string>
     <string name="auto_capitals">Start sentences with a capital letter</string>
-    <string name="suggestions">Word suggestions of the keyboard</string>
+    <string name="suggestions">Suggest and correct words</string>
     <string name="line_spacing">Line spacing</string>
     <string name="line_spacing_tight">Tight</string>
     <string name="line_spacing_normal">Normal</string>
