@@ -4,6 +4,9 @@ import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.measureTime
 
 /** In the examples, `|` is the cursor, or two of them are around the selection. */
 class SymbolsTest {
@@ -100,6 +103,15 @@ class SymbolsTest {
             // Nothing but marks and spaces may ever come or go.
             fun words(s: String) = s.filter { it == 'a' || it == '1' || it.isSurrogate() || it == '\n' }
             assertEquals(words(text), words(new), message)
+        }
+    }
+
+    @Test
+    fun `all lines of the largest text are indented at once`() {
+        val text = "- a\n".repeat(TextFormat.MAX_BYTES / 4)
+        for (symbol in listOf(Symbol.INDENT, Symbol.OUTDENT)) {
+            val time = measureTime { symbol.edit(text, 0, text.length) }
+            assertTrue(time < 1.5.seconds, "$symbol took $time")
         }
     }
 }

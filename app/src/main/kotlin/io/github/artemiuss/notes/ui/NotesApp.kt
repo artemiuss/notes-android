@@ -11,6 +11,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -129,7 +130,9 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
     val back = { ifResumed { navigation.popBackStack() } }
     val openNote = { noteId: String -> open(EditorRoute(noteId)) }
 
-    OpenNotes(model, navigation)
+    // By the ID of their entry: while one screen moves away, two are there.
+    val editors = remember { HashMap<String, EditorSession>() }
+    OpenNotes(model, navigation) { editors[navigation.currentBackStackEntry?.id] }
     NavHost(navigation, startDestination = NoteListRoute) {
         composable<NoteListRoute> {
             NoteListScreen(
@@ -148,6 +151,10 @@ internal fun Screens(model: AppModel, settings: Settings, navigation: NavHostCon
             val route = entry.toRoute<EditorRoute>()
             val newName = resources.getString(R.string.new_note_name)
             val editor = viewModel { EditorViewModel(model.editors, createSavedStateHandle(), route, newName) }
+            DisposableEffect(entry, editor) {
+                editors[entry.id] = editor.session
+                onDispose { editors -= entry.id }
+            }
             RememberOpenNote(model, editor.session) { navigation.currentBackStackEntry == entry }
             EditorScreen(
                 model, editor, settings, snackbar,

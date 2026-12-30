@@ -12,13 +12,19 @@ fun Symbol.edit(text: CharSequence, start: Int, end: Int): SymbolEdit? = when (t
     Symbol.LIST -> toggle(text, start, end, { BULLET.find(it)?.takeIf { _ -> TASK_ITEM.find(it) == null } }, "- ")
     Symbol.TASK -> toggle(text, start, end, { TASK_ITEM.find(it) }, "- [ ] ")
     Symbol.QUOTE -> toggle(text, start, end, { QUOTE_MARK.find(it) }, "> ")
-    Symbol.INDENT -> onLines(text, start, end) { line, only ->
-        if (line.isEmpty() && !only) null else Prefix(0, 0, indentation(text, line))
+    Symbol.INDENT -> {
+        val tabs = hasTabs(text)
+        onLines(text, start, end) { line, only ->
+            if (line.isEmpty() && !only) null else Prefix(0, 0, indentation(tabs, line))
+        }
     }
-    Symbol.OUTDENT -> onLines(text, start, end) { line, _ ->
-        val unit = indentation(text, line)
-        val remove = if (line.startsWith('\t')) 1 else line.take(unit.length.coerceAtLeast(2)).takeWhile { it == ' ' }.length
-        if (remove == 0) null else Prefix(0, remove, "")
+    Symbol.OUTDENT -> {
+        val tabs = hasTabs(text)
+        onLines(text, start, end) { line, _ ->
+            val unit = indentation(tabs, line)
+            val remove = if (line.startsWith('\t')) 1 else line.take(unit.length.coerceAtLeast(2)).takeWhile { it == ' ' }.length
+            if (remove == 0) null else Prefix(0, remove, "")
+        }
     }
     Symbol.BOLD -> wrap(text, start, end, "**")
     Symbol.ITALIC -> wrap(text, start, end, "*")
@@ -49,9 +55,12 @@ private fun nextHeading(line: String, only: Boolean): Prefix? {
     return if (level < 3) Prefix(level, level, "#") else Prefix(0, mark.value.length, "")
 }
 
+/** Looks through the whole text, so it must not be asked for every line. */
+private fun hasTabs(text: CharSequence) = text.startsWith("\t") || text.contains("\n\t")
+
 /** As the rest of the text does it. Two spaces are enough below a bullet, but not below a number. */
-private fun indentation(text: CharSequence, line: String): String = when {
-    text.startsWith("\t") || text.contains("\n\t") -> "\t"
+private fun indentation(tabs: Boolean, line: String): String = when {
+    tabs -> "\t"
     NUMBERED.containsMatchIn(line) -> "    "
     else -> "  "
 }

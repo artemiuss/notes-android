@@ -291,7 +291,7 @@ class MarkdownTest {
     @Test
     fun `a text that cannot be converted is shown as it is`() {
         val text = "# a\n\n" + "b\n".repeat(100)
-        for (failure in listOf(IllegalStateException(), StackOverflowError())) {
+        for (failure in listOf(IllegalStateException(), StackOverflowError(), OutOfMemoryError())) {
             val rows = markdownRows(text) { throw failure }
             assertEquals(text, rows.joinToString("\n") { (it.content as Paragraph).text.text })
         }

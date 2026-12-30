@@ -92,6 +92,8 @@ class TextFormatTest {
         assertRead("Список:\r\n- молоко, ёжик № 5\r\n- «хлеб» и I am", "windows-1251")
         assertRead("Я и ты\n", "windows-1251")
         assertRead("Café “Müller”, 5 €\r\nnaïve", "windows-1252")
+        assertRead("5 €, £ 7 – “ok”", "windows-1252")
+        assertRead("№ 5 – «ok»", "windows-1251")
         assertRead("Привет, 😀\r\n", "UTF-16LE", mark = "\uFEFF")
         assertRead("Привет\n", "UTF-16BE", mark = "\uFEFF")
     }

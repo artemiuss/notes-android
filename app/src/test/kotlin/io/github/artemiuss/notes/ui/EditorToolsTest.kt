@@ -118,6 +118,18 @@ class EditorToolsTest : AppTest() {
         assertEquals("Milk and", shown)
     }
 
+    @Test
+    @Config(sdk = [36])
+    fun `the buttons keep the line breaks of a file with CR CR LF`() {
+        open("a\r\r\nb")
+        showKeyboard()
+        field { it.requestFocus(); it.setSelection(0, it.length()) }
+        tapIcon(R.string.symbol_list)
+        assertEquals("- a\r\n- b", shown)
+        pause(1_100)
+        waitUntil { saved == "- a\r\r\n- b" }
+    }
+
     // --- reading -------------------------------------------------------------------------------------------------
 
     @Test

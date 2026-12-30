@@ -5,7 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.pm.ShortcutManager
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
 import io.github.artemiuss.notes.ui.Editors
@@ -16,6 +16,7 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.xmlpull.v1.XmlPullParser
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
@@ -54,13 +55,47 @@ class NewNoteTest : RealAppTest() {
         val activity = start()
         waitForText(activity, "")
         begin()   // the empty note is still open
-        assertEquals(0, Editors.of(app).received.value.size)
+        waitUntil { Editors.of(app).received.value.isEmpty() }
+        pause(1_000)
         tapIcon(R.string.back)
         waitUntil { field(activity) == null }
+        waitUntil { isShown(text(R.string.app_name)) }
         begin(state = Bundle())
         begin(flags = Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY)
         assertEquals(0, Editors.of(app).received.value.size)
         begin()
+        waitForText(activity, "")
+    }
+
+    @Test
+    fun `an empty note below another one is not enough`() {
+        begin()
+        val activity = start()
+        waitForText(activity, "")
+        leave(activity)
+        share(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Shared"))
+        comeBack(activity)
+        waitForText(activity, "Shared")
+        leave(activity)
+        begin()
+        comeBack(activity)
+        waitForText(activity, "")
+        assertEquals(listOf("Shared"), texts())
+    }
+
+    @Test
+    fun `an empty note that is just being closed is not enough`() {
+        begin()
+        val activity = start()
+        waitForText(activity, "")
+        compose.mainClock.autoAdvance = false
+        activity.get().onBackPressedDispatcher.onBackPressed()
+        compose.mainClock.advanceTimeBy(300)
+        leave(activity)
+        begin()
+        activity.restart().start().resume().topActivityResumed(true)
+        compose.mainClock.autoAdvance = true
+        pause(3_000)
         waitForText(activity, "")
     }
 
@@ -84,12 +119,16 @@ class NewNoteTest : RealAppTest() {
 
     @Test
     fun `the icon has a menu item for a new note`() {
-        val manager = app.getSystemService(ShortcutManager::class.java)
-        val parsed = app.packageManager.getActivityInfo(
-            ComponentName(app, MainActivity::class.java), android.content.pm.PackageManager.GET_META_DATA,
-        ).metaData
-        assertEquals(R.xml.shortcuts, parsed.getInt("android.app.shortcuts"))
-        assertNotNull(manager)
+        val data = app.packageManager.getActivityInfo(ComponentName(app, MainActivity::class.java), PackageManager.GET_META_DATA).metaData
+        val android = "http://schemas.android.com/apk/res/android"
+        val targets = mutableListOf<ComponentName>()
+        app.resources.getXml(data.getInt("android.app.shortcuts")).use { xml ->
+            while (xml.next() != XmlPullParser.END_DOCUMENT) if (xml.eventType == XmlPullParser.START_TAG && xml.name == "intent") {
+                targets += ComponentName(xml.getAttributeValue(android, "targetPackage"), xml.getAttributeValue(android, "targetClass"))
+            }
+        }
+        assertEquals(listOf(ComponentName(app, NewNoteActivity::class.java)), targets)
+        app.packageManager.getActivityInfo(targets.single(), 0)   // fails if it is not in the manifest
     }
 
     @Test

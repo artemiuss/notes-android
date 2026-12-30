@@ -515,7 +515,7 @@ internal class NoteEditText(
             filters = arrayOf(
                 InputFilter { source, start, end, _, _, _ ->
                     val added = source.subSequence(start, end).toString()
-                    if ("\r\n" in added && !showing && !replaying) added.replace("\r\n", "\n") else null
+                    if ("\r\n" in added && !showing && !replaying && !helping) added.replace("\r\n", "\n") else null
                 },
             )
         }

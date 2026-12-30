@@ -83,7 +83,10 @@ private object OldEncoding {
         return text.count { it > '\u007F' && it != '\uFFFD' } > text.count { it == '\uFFFD' }
     }
 
-    /** In Russian, the letters above 127 stand side by side. In Western languages, most stand alone. */
+    /**
+     * In Russian, the letters above 127 stand side by side. In Western languages, most stand alone. Without such
+     * letters, `€` and `£` decide, which would be letters of Serbian, and otherwise it may be a `№`.
+     */
     private fun isCyrillic(bytes: ByteArray): Boolean {
         fun isLetter(index: Int) = index in bytes.indices && bytes[index].toInt().and(0xFF).let { it >= 0xC0 || it == 0xA8 || it == 0xB8 }
         var letters = 0
@@ -92,6 +95,7 @@ private object OldEncoding {
             letters++
             if (isLetter(index - 1) || isLetter(index + 1)) together++
         }
+        if (letters == 0) return bytes.none { it == 0x80.toByte() || it == 0xA3.toByte() }
         return together * 2 >= letters
     }
 }

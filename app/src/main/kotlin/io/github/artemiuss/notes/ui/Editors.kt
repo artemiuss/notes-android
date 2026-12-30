@@ -49,12 +49,9 @@ class Editors(
         scope.launch { if (!session.save()) onFailure() }
     }
 
-    /**
-     * Lets the next screen show a new, empty note. If there is one already, it is enough: nothing leads from it to
-     * another screen, so it is what the user sees when the app comes to the front.
-     */
+    /** Lets the next screen show a new, empty note. One is enough, however often the user taps. */
     fun begin(name: String) {
-        if (entries.any { it.screens > 0 && it.session.noteId == null && it.session.text.isEmpty() }) return
+        if (received.value.any { it.isBlank }) return
         val session = open(null, newName = name)
         mutableReceived.update { it + session }
     }
@@ -77,6 +74,14 @@ class Editors(
 
     /** The session of the note if its text is not saved yet. */
     fun unsaved(noteId: String): EditorSession? = find(noteId, null)?.session?.takeIf { it.unsaved }
+
+    /** For an empty note from [begin] that is not needed, because the user already sees one. */
+    fun discard(session: EditorSession) = close(open(null, session.key))
+
+    /** The user has kept one of the two versions, so the note does not have to say any more that there are two. */
+    fun conflictSettled(noteId: String) {
+        find(noteId, null)?.session?.takeIf { it.state.value.notice == EditorNotice.CONTINUES_IN_CONFLICT_COPY }?.dismissNotice()
+    }
 
     fun close(session: EditorSession) {
         val entry = entries.find { it.session === session } ?: return

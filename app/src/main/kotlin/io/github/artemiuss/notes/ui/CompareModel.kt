@@ -200,7 +200,10 @@ internal class CompareViewModel(private val model: AppModel, private val route: 
             val deleted = model.editors.delete(removedNote)
             model.deleted(deleted)
             // The banner of a conflict says that both versions are kept, which is not true any more.
-            if (deleted != null) model.markSeen(keptNote.id)
+            if (deleted != null) {
+                model.markSeen(keptNote.id)
+                model.editors.conflictSettled(keptNote.id)
+            }
             if (deleted != null && current()?.containsKey(removedNote.id) == false) onKept(keptNote.id)
         }
     }

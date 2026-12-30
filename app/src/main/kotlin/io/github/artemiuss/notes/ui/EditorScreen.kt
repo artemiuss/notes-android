@@ -87,7 +87,7 @@ internal class EditorViewModel(
     val session: EditorSession =
         editors.open(saved[NOTE] ?: route.noteId, saved[SESSION] ?: route.session, newName)
 
-    val isNew: Boolean get() = session.noteId == null && session.text.isEmpty()
+    val isNew: Boolean get() = session.isBlank
 
     init {
         val place = saved.get<IntArray>(PLACE)
@@ -371,7 +371,9 @@ private fun Banners(
             TextFormat.Reason.NOT_UTF8 -> R.string.read_only_not_utf8
             TextFormat.Reason.TOO_LARGE -> R.string.read_only_too_large
         }
-        val canCopy = note != null && content.reason == TextFormat.Reason.NOT_UTF8
+        // A copy that is too large could not be edited either.
+        val canCopy = note != null && content.reason == TextFormat.Reason.NOT_UTF8 &&
+            remember(content) { content.text.encodeToByteArray().size <= TextFormat.MAX_BYTES }
         Banner(R.drawable.ic_info, stringResource(text), actions = if (!canCopy) null else {
             { BannerButton(R.string.copy_as_utf8) { model.copyAsUtf8(note) { onOpen(it.id) } } }
         })

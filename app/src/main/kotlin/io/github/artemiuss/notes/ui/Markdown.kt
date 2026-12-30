@@ -102,6 +102,9 @@ internal fun markdownRows(text: String, convert: (String) -> List<MarkdownRow> =
     plainRows(text)
 } catch (_: StackOverflowError) {
     plainRows(text)
+} catch (_: OutOfMemoryError) {
+    // Two megabytes of nothing but one-letter lines need a hundred times as much memory.
+    plainRows(text)
 }
 
 private fun plainRows(text: String) = RowBuilder().apply { paragraph(RichText(text)) }.rows

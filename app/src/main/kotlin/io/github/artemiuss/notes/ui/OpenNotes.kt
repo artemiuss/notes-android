@@ -15,9 +15,12 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/** Opens notes that the user did not tap: texts from other apps and the note that was open last. */
+/**
+ * Opens notes that the user did not tap: texts from other apps, new notes from the home screen and the note that was
+ * open last. [current] is the note on the screen.
+ */
 @Composable
-internal fun OpenNotes(model: AppModel, navigation: NavHostController) {
+internal fun OpenNotes(model: AppModel, navigation: NavHostController, current: () -> EditorSession?) {
     // Stays false when Android restores the app, which brings back the open screens by itself.
     var fresh by rememberSaveable { mutableStateOf(true) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -33,6 +36,10 @@ internal fun OpenNotes(model: AppModel, navigation: NavHostController) {
         received.collect { waiting ->
             val session = waiting.firstOrNull() ?: return@collect
             lifecycle.currentStateFlow.first { it == Lifecycle.State.RESUMED }
+            if (session.isBlank && current()?.isBlank == true) {
+                model.editors.discard(session)
+                return@collect
+            }
             session.save()   // if it fails, the editor says so and keeps trying
             navigation.navigate(EditorRoute(session.noteId, session.key))
             received.first { session !in it }

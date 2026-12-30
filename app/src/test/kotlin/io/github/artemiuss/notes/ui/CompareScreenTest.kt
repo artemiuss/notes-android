@@ -106,6 +106,12 @@ class CompareScreenTest : AppTest() {
         waitFor(text(R.string.notice_conflict_copy))
         tap(R.string.compare)
         waitForChanges(removed("Milk and bread"), added("Milk and tea"))
+        // The editor that comes back must not go on saying that there are two versions.
+        compose.onAllNodes(hasText(text(R.string.compare_keep)))[1].performClick()
+        tap(R.string.compare_move_to_trash)
+        waitUntil { texts().values.toList() == listOf("Milk and tea") && !isShown(text(R.string.compare_keep)) }
+        assertEquals("Milk and tea", field { it.text.toString() })
+        waitUntil { !isShown(text(R.string.notice_conflict_copy)) }
     }
 
     @Test

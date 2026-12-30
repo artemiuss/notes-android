@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.performScrollToIndex
@@ -26,7 +27,8 @@ class MarkdownScreenshotTest(private val dark: Boolean, private val large: Boole
             it.setContent {
                 NotesTheme(dark) {
                     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-                        MarkdownText(note, settings, {}, Modifier.safeDrawingPadding())
+                        // Otherwise the rows of the last note stay until those of this one are ready.
+                        key(name) { MarkdownText(note, settings, {}, Modifier.safeDrawingPadding()) }
                     }
                 }
             }

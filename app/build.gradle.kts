@@ -59,7 +59,8 @@ android {
 
     testOptions.unitTests {
         isIncludeAndroidResources = true
-        // Each process needs about 1 GB.
+        // The comparison of the largest texts does not fit into the 512 MB that Gradle gives a process.
+        all { it.maxHeapSize = "1g" }
         all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() / 4).coerceIn(1, 2) }
     }
 }

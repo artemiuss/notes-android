@@ -114,6 +114,9 @@ class EditorSession(
     /** Comparing texts and not remembering "something was typed" means that a change taken back is not a change. */
     val unsaved: Boolean get() = text != version.text
 
+    /** A new note in which nothing has been typed yet. */
+    val isBlank: Boolean get() = noteId == null && text.isEmpty()
+
     init {
         watching = scope.launch {
             // Only a sign to look: by the time an emission arrives, the note may have been saved again. A new sync run
