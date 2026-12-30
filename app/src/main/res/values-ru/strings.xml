@@ -385,6 +385,7 @@
     <string name="message_boxes_moved">Перенесено в конец: %1$s</string>
     <string name="message_boxes_unchecked">Снято флажков: %1$s</string>
     <string name="message_boxes_deleted">Удалено пунктов: %1$s</string>
+    <string name="message_boxes_kept">Ничего не удалено: внутри выполненных есть невыполненные.</string>
     <string name="message_nothing_to_change">Менять нечего</string>
     <string name="message_too_large">Заметка стала бы больше 2 МБ. Ничего не изменено.</string>
 </resources>

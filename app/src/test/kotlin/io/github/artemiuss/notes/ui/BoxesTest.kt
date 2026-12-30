@@ -3,6 +3,7 @@ package io.github.artemiuss.notes.ui
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.seconds
@@ -61,7 +62,6 @@ class BoxesTest {
             "- [ ] b\n- [x] a\n  more\n\n  a paragraph\n  - [ ] inside\n  - [x] done inside\nend",
             move("- [x] a\n  more\n\n  a paragraph\n  - [x] done inside\n  - [ ] inside\n- [ ] b\nend"),
         )
-        assertEquals("- [ ] b\n- [x] a\n one space", move("- [x] a\n one space\n- [ ] b"))
         assertEquals("- [ ] a\n\t- [ ] c\n\t- [x] b\n- [ ] d", move("- [ ] a\n\t- [x] b\n\t- [ ] c\n- [ ] d"))
         assertEquals("  * [ ] b\n  * [x] a\n    > quote", move("  * [x] a\n    > quote\n  * [ ] b"))
         assertEquals("1. [ ] b\n1. [x] a\n    - [ ] c", move("1. [x] a\n    - [ ] c\n1. [ ] b"))
@@ -74,7 +74,7 @@ class BoxesTest {
 
     @Test
     fun `other text and other lists between them are the end of a list`() {
-        for (between in listOf("text", "> quote", "> - [ ] quoted", "1. one\n2. two", "* other", "# Title", "---", "```\ncode\n```", "1) [ ] a", " - [ ] shifted")) {
+        for (between in listOf("text", "> quote", "> - [ ] quoted", " one space", "1. one\n2. two", "* other", "# Title", "---", "```\ncode\n```", "1) [ ] a", " - [ ] shifted")) {
             stays("- [x] a\n$between\n- [ ] b")
         }
         assertEquals("- [ ] b\n- [x] a\n1. one\n- [ ] d\n- [x] c", move("- [x] a\n- [ ] b\n1. one\n- [x] c\n- [ ] d"))
@@ -164,12 +164,41 @@ class BoxesTest {
         assertEquals("- [ ] b", delete("- [ ] b\n- [x] a"))
         assertEquals("", delete("- [x] a\n"))
         assertEquals("", delete("- [x] a"))
-        assertEquals(3, BoxTool.DELETE_DONE.rewrite("- [x] a\n  - [ ] b\n  - [x] c\n- [ ] d")?.count, "what is inside counts")
+        assertEquals(3, BoxTool.DELETE_DONE.rewrite("- [x] a\n  - [X] b\n  - [x] c\n  - d\n- [ ] e")?.count, "what is inside counts")
+    }
+
+    @Test
+    fun `delete never takes an open entry, and keeps what it is in`() {
+        assertEquals("- [x] a\n  more\n  - [ ] b\n- [ ] d", delete("- [x] a\n  more\n  - [ ] b\n  - [x] c\n- [ ] d\n- [x] e"))
+        assertEquals(2, BoxTool.DELETE_DONE.rewrite("- [x] a\n  - [ ] b\n  - [x] c\n- [ ] d\n- [x] e")?.count)
+        // At any depth, also below an entry without a box.
+        val deep = "- [x] a\n  - [x] b\n    - c\n      - [ ] d"
+        assertEquals(deep, delete("$deep\n      - [x] e\n  - [x] f\n    - [x] g"))
+        // Boxes that the tools do not change are still open ones.
+        for (kept in listOf(
+            "- [x] a\n  - [ ] b", "- [x] a\n  > - [ ] quoted", "- [x] a\n  - - [ ] b", "- [x] a\n\n  - [ ]", "1. [x] a\n   2) [ ] b\r",
+            "- [x] a\n  > ```\n  - [ ] only the highlighting takes it for code\n  > ```",
+        )) {
+            assertNull(BoxTool.DELETE_DONE.rewrite(kept), kept)
+            assertTrue(keepsDone(kept, 0, 0), kept)
+        }
+        assertEquals("", delete("- [x] a [ ]\n  [ ] text\n  - b"), "these are not boxes")
+    }
+
+    @Test
+    fun `the reason why nothing was deleted`() {
+        assertFalse(keepsDone("- [ ] a\n  - [ ] b", 0, 0))
+        assertFalse(keepsDone("- [x] a\n- [ ] b", 0, 0))
+        val text = "- [ ] a\n  - [x] b\n    - [ ] c\n- [ ] d"
+        assertTrue(keepsDone(text, 0, 0))
+        assertTrue(keepsDone(text, 10, 12))
+        assertFalse(keepsDone(text, text.length - 1, text.length), "only the selected lines")
     }
 
     @Test
     fun `delete keeps what only seems to belong to an entry`() {
         assertEquals("Call Anna", delete("- [x] a\nCall Anna"))
+        assertEquals(" one space", delete("- [x] a\n one space"))
         assertEquals(" - [ ] b", delete("- [x] a\n - [ ] b"))
         assertEquals("  text", delete("  - [x] a\n\n  text"))
         assertEquals("> - [x] quoted", delete("- [x] a\n> - [x] quoted"))
@@ -203,14 +232,14 @@ class BoxesTest {
     // --- random texts ----------------------------------------------------------------------------------------------
 
     private val words = listOf(
-        "- [x] ", "- [ ] ", "- [x] ", "- [ ] ", "* [x] ", "1. [ ] ", "2. [X] ", "- ", "1) ", "> ", "> - [x] ", "text ", "# ", "---", "- - -",
+        "- [x] ", "- [ ] ", "- [x] ", "- [ ] ", "* [x] ", "1. [ ] ", "2. [X] ", "- ", "1) ", "> ", "> - [x] ", "> - [ ] ", "- - [ ] ", "text ", "# ", "---", "- - -",
         "```", "~~~", "````", "```js", "- ```", "> ```", "", "", "-", "- [x]", "- [ ]\r", "\r", "|", "* [x] ```",
     )
 
     private fun randomText(random: Random): String {
         val tidy = random.nextInt(3) > 0
         val indents = if (tidy) listOf("", "", "", "  ", "  ", "    ") else listOf("", "", " ", "  ", "   ", "    ", "\t", "  \t", "      ")
-        val words = if (random.nextBoolean()) words.take(12) else words
+        val words = if (random.nextBoolean()) words.take(14) else words
         // Every line is another one, so that a doubled one is noticed.
         val lines = List(random.nextInt(1, 14)) { i ->
             val word = words.random(random)
@@ -220,7 +249,7 @@ class BoxesTest {
                 else -> indents.random(random) + word
             }
         }
-        val once = lines.mapIndexed { i, line -> if ('[' in line && line in lines.subList(0, i)) "$line n$i" else line }
+        val once = lines.mapIndexed { i, line -> if ('[' in line && line in lines.subList(0, i)) "${line.removeSuffix("\r")} n$i" else line }
         return once.joinToString("\n") + if (random.nextBoolean()) "\n" else ""
     }
 
@@ -229,6 +258,15 @@ class BoxesTest {
         Parser.builder().includeSourceSpans(IncludeSourceSpans.BLOCKS).build().parse(text.replace('\r', ' ')).accept(object : AbstractVisitor() {
             override fun visit(block: FencedCodeBlock) = block.sourceSpans.drop(1).forEach { add(it.lineIndex) }
         })
+    }
+
+    /** Every open box that is not code for the reading view or not for the highlighting. */
+    private fun openIn(text: String): List<String> {
+        val (parsed, fences) = codeIn(text) to Fences().apply { read(text) }
+        val lines = TextLines(text)
+        return text.split('\n').filterIndexed { i, line ->
+            Regex("""[ \t>]*((\d{1,9}[.)]|[-*+])[ \t]+[ \t>]*)+\[ ](\s.*)?""").matches(line) && (i !in parsed || fences.before(lines.start(i)) == null)
+        }
     }
 
     private fun undone(text: String, change: Rewrite): String {
@@ -270,6 +308,7 @@ class BoxesTest {
     fun `random deletions take only done entries, a second one nothing, and undo is exact`() {
         val random = Random(2)
         var deleted = 0
+        var withOpen = 0
         repeat(60_000) { round ->
             val text = randomText(random)
             val start = random.nextInt(text.length + 1)
@@ -279,11 +318,17 @@ class BoxesTest {
             val result = apply(text, change.edit)
             fun fail() = "round $round:\n$text\n=>\n$result"
             assertEquals(text, undone(text, change), fail())
+            // Not compared with the open boxes of the result: there, what was code before may be none any more.
+            val left = result.split('\n').toMutableList()
+            for (box in openIn(text)) assertTrue(left.remove(box), "'$box' is gone, ${fail()}")
+            withOpen += if (keepsDone(text, start, end)) 1 else 0
             if (start == end) assertNull(BoxTool.DELETE_DONE.rewrite(result), fail())
             // What is left is in the same order.
             val before = text.split('\n')
             val after = result.split('\n').toMutableList()
             val code = codeIn(text)
+            val fences = Fences().apply { read(text) }
+            var gone = 0
             var entry = -1   // the indentation of the done entry that is being deleted
             for ((i, line) in before.withIndex()) {
                 if (after.firstOrNull() == line && (entry < 0 || line.isBlank() || indent(line) <= entry + 1)) {
@@ -293,15 +338,17 @@ class BoxesTest {
                 }
                 if (line.isBlank()) continue
                 val isDone = Regex("""[ \t]*([-*]|\d[.)]) \[[xX]].*""").matches(line.trimEnd('\r')) && i !in code
+                if (isDone && fences.before(TextLines(text).start(i)) == null) gone++
                 // With one space more than the entry before, it is one of its own.
                 if (entry >= 0 && indent(line) > (if (isDone) entry + 1 else entry)) continue
                 assertTrue(isDone, "line $i, ${fail()}")
                 entry = indent(line)
             }
             assertTrue(after.all { it.isBlank() }, fail())
+            assertEquals(gone, change.count, fail())
         }
-        println("$deleted texts were changed")
-        assertTrue(deleted > 5_000)
+        println("$deleted texts were changed, $withOpen of them with a done entry that has to stay")
+        assertTrue(deleted > 5_000 && withOpen > 500, "$deleted, $withOpen")
     }
 
     private fun indent(line: String): Int {

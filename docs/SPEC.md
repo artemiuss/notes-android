@@ -350,10 +350,10 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 **Boxes.** If the note has boxes outside of code, the menu has tools for them. They work on the entries that begin in the selected lines, or on the whole note if nothing is selected. Each is one step in the undo history, and its message offers to undo it.
 
 - A box is what a tap can tick. Boxes in quotes and in fenced code are left alone. If the highlighting and the formatted view disagree about what is code, both are believed.
-- An entry includes the lines below it that are indented by at least two columns more than its marker. Directly below it, without a blank line, one column is enough for text. Text without indentation is not a part of it, although Markdown would join it with the entry: in a plain text it does not look like that, and "Delete" must not take it.
+- An entry includes the lines below it that are indented by at least two columns more than its marker. Text with less indentation is not a part of it, although Markdown would join it with the entry: in a plain text it does not look like that, and "Delete" must not take it.
 - A list is a row of entries with the same indentation and the same kind of marker. Any other text ends it. So does a blank line, unless there is one between all entries.
 - "Move done entries to the end" changes only the order of whole entries. Nested lists are sorted in the same way, and each stays in its entry. Blank lines keep their places, and numbers are not changed.
-- "Delete done entries" also deletes what is inside of a done entry, even if it is not done. Of the blank lines around it, those on one side go too.
+- "Delete done entries" never deletes an open box. A done entry with an open one inside, at any depth, stays with its text, and only the done entries inside of it that have no open ones are deleted. Here, an open box in a quote counts too, and so does one that only the highlighting or only the formatted view takes for code. All else inside of a done entry is deleted with it: text, code and entries without a box. Of the blank lines around it, those on one side go too. If nothing can be deleted because of open entries, the message says so.
 - An entry with a block of code that does not end inside of it is neither moved nor deleted.
 
 **Other rules.**

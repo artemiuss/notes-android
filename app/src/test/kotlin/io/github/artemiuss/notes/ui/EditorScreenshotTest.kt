@@ -100,6 +100,13 @@ class EditorScreenshotTest(private val language: String, private val dark: Boole
         tap(R.string.boxes_move_done)
         pause(500)
         shoot("tools-boxes-moved")
+        field { it.setText("- [x] Milk\n  - [ ] for the cat\n- [ ] Bread\n") }
+        tapIcon(R.string.more_options)
+        tap(R.string.boxes)
+        tap(R.string.boxes_delete_done)
+        pause(500)
+        shoot("tools-boxes-kept")
+        tapIcon(R.string.undo)
         fun replacing() {
             tapIcon(R.string.more_options)
             tap(R.string.replace_in_note)

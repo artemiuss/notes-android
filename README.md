@@ -44,7 +44,7 @@ cae6ead29fefca19df323e2e8f92cbfc3dd50bac8dc6cfca36f7ce7f514bdf9b
 
 - **Editor:** monospace font by default, line numbers, highlight of the current line, undo and redo, search and replace in the note, `- [ ]` boxes that are ticked with a tap, lists continued by Enter. Long lines wrap or scroll sideways. A tap on a link opens it while the keyboard is closed; this can be switched off.
 - **Markdown:** a row of buttons above the keyboard for boxes, lists, headings, indentation and more, light highlighting while you type, and a formatted view for reading.
-- **Boxes:** move done entries to the end of their list, uncheck all, or delete done entries, in the whole note or in the selected lines. Each can be undone.
+- **Boxes:** move done entries to the end of their list, uncheck all, or delete done entries (never an open one), in the whole note or in the selected lines. Each can be undone.
 - **Conflicts:** compare the two versions line by line and keep one of them. The other goes to the trash.
 - **List:** size, date and time of each note, search in names and texts, pinned notes, sorting by date or name, comfortable or compact. Pull it down to sync.
 - **Fonts:** 23 to choose from, 19 of them monospace, such as JetBrains Mono, Fira Code, Iosevka and Hack, separately for the text and for the list.

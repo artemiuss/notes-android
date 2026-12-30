@@ -74,6 +74,9 @@ internal class NoteTools(val find: NoteFind, private val show: (Message) -> Unit
         } catch (_: OutOfMemoryError) {
             return show(Message(R.string.message_failed))   // see markdownRows
         }
+        if (change == null && tool == BoxTool.DELETE_DONE && keepsDone(field.text, start, end)) {
+            return show(Message(R.string.message_boxes_kept))
+        }
         change(field, text, change)
     }
 

@@ -365,6 +365,7 @@
     <string name="message_boxes_moved">Moved to the end: %1$s</string>
     <string name="message_boxes_unchecked">Unchecked: %1$s</string>
     <string name="message_boxes_deleted">Entries deleted: %1$s</string>
+    <string name="message_boxes_kept">Nothing was deleted. The done entries have open ones inside.</string>
     <string name="message_nothing_to_change">There is nothing to change</string>
     <string name="message_too_large">The note would become larger than 2 MB. Nothing was changed.</string>
 </resources>

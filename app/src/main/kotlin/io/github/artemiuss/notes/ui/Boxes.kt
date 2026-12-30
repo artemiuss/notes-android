@@ -18,10 +18,7 @@ internal enum class BoxTool {
      */
     fun rewrite(text: String, start: Int = 0, end: Int = 0): Rewrite? {
         val outline = Outline(text)
-        val selected = if (start == end) 0 until outline.lines.count else {
-            // A selection that ends at the beginning of a line does not touch that line.
-            outline.lines.at(start)..outline.lines.at(if (text[end - 1] == '\n') end - 1 else end)
-        }
+        val selected = outline.selected(start, end)
         return when (this) {
             MOVE_DONE -> outline.moveDone(selected)
             UNCHECK -> outline.uncheck(selected)
@@ -29,6 +26,9 @@ internal enum class BoxTool {
         }
     }
 }
+
+/** Whether [BoxTool.DELETE_DONE] keeps a done entry in these lines because one inside of it is not done. */
+internal fun keepsDone(text: String, start: Int, end: Int): Boolean = Outline(text).run { keepsDone(selected(start, end)) }
 
 /** Null if the text has no boxes, and otherwise whether one of them is ticked. Boxes in blocks of code do not count. */
 internal fun tickedBoxes(text: String): Boolean? {
@@ -69,6 +69,9 @@ private class Outline(private val text: String) {
     /** The lines inside of blocks of code. One that begins a block is not among them. */
     private val code = BooleanArray(lines.count)
 
+    /** The number of open boxes above each line. */
+    private val open = IntArray(lines.count + 1)
+
     /** Where the space or the `x` of the box is, or 0. */
     private val marks = IntArray(lines.count)
     private val root = Entry(first = 0, indent = -DEEPER, list = null)
@@ -77,18 +80,49 @@ private class Outline(private val text: String) {
         read(unclosed = findCode())
     }
 
+    fun selected(start: Int, end: Int): IntRange =
+        if (start == end) 0 until lines.count
+        // A selection that ends at the beginning of a line does not touch that line.
+        else lines.at(start)..lines.at(if (text[end - 1] == '\n') end - 1 else end)
+
     /** Returns whether the last block has no end. */
     private fun findCode(): Boolean {
-        if ("```" !in text && "~~~" !in text) return false
+        if ("```" !in text && "~~~" !in text) {
+            countOpen(code)
+            return false
+        }
         val fences = Fences().apply { read(text) }
         for (line in code.indices) code[line] = fences.before(lines.start(line)) != null
         // Fences are found line by line there, which is good enough for colours. An example of Markdown in a block of
         // code can look like its end, and that must not make a box of what is still code.
+        val parsed = BooleanArray(code.size)
         parser.parse(text).accept(object : AbstractVisitor() {
             override fun visit(block: FencedCodeBlock) =
-                block.sourceSpans.drop(1).forEach { code[lines.at(it.inputIndex)] = true }
+                block.sourceSpans.drop(1).forEach { parsed[lines.at(it.inputIndex)] = true }
         })
+        // What is code for only one of them may be an open box for the user.
+        countOpen(BooleanArray(code.size) { code[it] && parsed[it] })
+        for (line in code.indices) code[line] = code[line] || parsed[line]
         return fences.before(text.length + 1) != null
+    }
+
+    private fun countOpen(code: BooleanArray) {
+        for (line in code.indices) open[line + 1] = open[line] + if (!code[line] && looksOpen(line)) 1 else 0
+    }
+
+    /** Also in a quote or behind several markers, where the tools change nothing. */
+    private fun looksOpen(line: Int): Boolean {
+        val end = lines.end(line)
+        var at = lines.start(line)
+        var inEntry = false
+        while (true) {
+            while (at < end && (text[at] == ' ' || text[at] == '\t' || text[at] == '>')) at++
+            val marker = markerEnd(text, at, end)
+            if (marker < 0) break
+            at = marker
+            inEntry = true
+        }
+        return inEntry && text.startsWith("[ ]", at) && at + 3 <= end && (at + 3 == end || text[at + 3].isWhitespace())
     }
 
     private fun read(unclosed: Boolean) {
@@ -108,8 +142,7 @@ private class Outline(private val text: String) {
             if (isBlank(at, end)) continue
             val marker = if (code[line]) -1 else markerEnd(text, at, end)
             val isEntry = marker >= 0 && !RULE.matches(text.substring(at, end))
-            val goesOn = !isEntry && !code[line] && last == line - 1
-            while (open.last().run { indent < this.indent + DEEPER && !(goesOn && indent > this.indent) }) close(cut = code[line])
+            while (indent < open.last().indent + DEEPER) close(cut = code[line])
             val parent = open.last()
             last = line
             if (!isEntry) {
@@ -182,11 +215,21 @@ private class Outline(private val text: String) {
         return (listOf(0) + gaps + entries.size).zipWithNext { from, to -> entries.subList(from, to) }
     }
 
+    /** Such an entry stays, so that the open one keeps its place and its meaning. */
+    private fun hasOpen(entry: Entry) = open[entry.end] > open[entry.first]
+
+    fun keepsDone(selected: IntRange): Boolean {
+        fun look(entry: Entry): Boolean =
+            entry.lists.any { list -> list.entries.any { it.first in selected && isDone(it.first) && hasOpen(it) || look(it) } }
+        return look(root)
+    }
+
     fun deleteDone(selected: IntRange): Rewrite? {
         val keep = BooleanArray(code.size) { true }
         fun look(entry: Entry) {
             for (list in entry.lists) for (inner in list.entries) {
-                if (inner.first in selected && isDone(inner.first)) keep.fill(false, inner.first, inner.end) else look(inner)
+                if (inner.first in selected && isDone(inner.first) && !hasOpen(inner)) keep.fill(false, inner.first, inner.end)
+                else look(inner)
             }
         }
         look(root)
@@ -229,7 +272,10 @@ private class Outline(private val text: String) {
     }
 
     private companion object {
-        /** From this indentation on, a line is inside of the entry above, whatever its marker is. */
+        /**
+         * From this indentation on, a line is inside of the entry above. That does not depend on the marker or on the
+         * lines between them, so it is still the same when entries have been moved or deleted.
+         */
         const val DEEPER = 2
 
         /** Finds only blocks. */

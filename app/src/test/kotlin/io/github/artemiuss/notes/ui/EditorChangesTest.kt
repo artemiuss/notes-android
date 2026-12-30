@@ -343,6 +343,21 @@ class EditorChangesTest : AppTest() {
     }
 
     @Test
+    fun `an open entry in a done one is never deleted, and the message says why`() {
+        open("- [x] a\r\n  - [ ] b\r\n  - [x] c\r\n- [x] d")
+        menu(R.string.boxes)
+        tap(R.string.boxes_delete_done)
+        waitFor(text(R.string.message_boxes_deleted, "2"))
+        saves("- [x] a\r\n  - [ ] b")
+        menu(R.string.boxes)
+        tap(R.string.boxes_delete_done)
+        waitFor(text(R.string.message_boxes_kept))
+        assertEquals("- [x] a\n  - [ ] b", shown)
+        tapIcon(R.string.undo)
+        assertEquals("- [x] a\n  - [ ] b\n  - [x] c\n- [x] d", shown)
+    }
+
+    @Test
     fun `what a tool did is still there after a restart, and a sync goes on from it`() {
         open("\uFEFF- [x] a\r\n- [ ] b\r\n- [x] c")
         menu(R.string.boxes)
