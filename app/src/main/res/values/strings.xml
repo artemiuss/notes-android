@@ -142,7 +142,7 @@
     <!-- Trash and versions -->
     <string name="trash_hint">Notes stay in this trash for 30 days.</string>
     <string name="trash_empty">The trash is empty. Deleted notes stay here for 30 days.</string>
-    <string name="versions_hint">Texts that sync has replaced and changes that you did not save stay here for 30 days.</string>
+    <string name="versions_hint">Texts that sync has replaced and changes that you did not save stay here for 30 days. Restore makes a new note.</string>
     <string name="versions_empty">No previous versions. Texts that sync replaces and changes that you do not save stay here for 30 days.</string>
     <string name="reason_deleted_on_phone">Deleted on this phone</string>
     <string name="reason_removed_in_drive">Deleted or moved in Drive</string>
