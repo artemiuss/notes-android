@@ -256,8 +256,8 @@
     <string name="locked">သင့်မှတ်စုများကို လော့ခ်ချထားသည်</string>
     <string name="unlock">လော့ခ်ဖွင့်ရန်</string>
     <string name="unlock_title">သင့်မှတ်စုများကို လော့ခ်ဖွင့်ပါ</string>
-    <string name="lock_on_title">အက်ပ်လော့ခ် ဖွင့်ရန်</string>
-    <string name="lock_off_title">အက်ပ်လော့ခ် ပိတ်ရန်</string>
+    <string name="lock_on_title">အက်ပ်လော့ခ် စသုံးရန်</string>
+    <string name="lock_off_title">အက်ပ်လော့ခ် မသုံးတော့ရန်</string>
     <string name="message_no_screen_lock">ဦးစွာ ဖုန်းဆက်တင်များတွင် PIN၊ လော့ခ်ပုံစံ သို့မဟုတ် စကားဝှက် သတ်မှတ်ပါ။ အက်ပ်လော့ခ်က ၎င်းကို သုံးသည်။</string>
     <string name="message_lock_off">ဖုန်းတွင် ဖန်သားပြင်လော့ခ် မရှိတော့သောကြောင့် အက်ပ်လော့ခ်ကို ယခု ပိတ်ထားသည်</string>
     <string name="symbol_row">ကီးဘုတ်အပေါ်ရှိ သင်္ကေတတန်း</string>
