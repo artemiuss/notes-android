@@ -1,6 +1,6 @@
 # Android notes with Google Drive sync: specification
 
-Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. Stages 1 and 2 were finished on the same day, and so was the first complete version of the app (stage 3).
+Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. Stages 1 and 2 were finished on the same day, and so was the first complete version of the app (stage 3). The functions planned for version 2 followed on 2026-12-30 as version 0.2.0.
 `notes-android` is the working name of the repository, not the name of the app.
 
 ## 1. Goal
@@ -50,7 +50,15 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - optional app lock with the phone's own fingerprint, PIN or password. There is no separate password, because forgetting it would cost the edits that are not in Drive yet;
 - Russian and English.
 
-**Not included:** subfolders, rendered Markdown, attachments and images, Google Docs, automatic conflict merging, a widget, other cloud services. Planned for version 2: rendered Markdown for reading, a row of Markdown characters above the keyboard, a comparison of the two versions of a conflict, and a widget.
+**Added in 0.2.0:**
+- a formatted view of `.md` notes for reading. It never changes the text and loads nothing from the network: images are shown as their description and address. Only `http`, `https` and `mailto` links can be opened;
+- a row of buttons with Markdown characters above the keyboard, which can be switched off. Each press is one step in the undo history;
+- a comparison of the two versions after a conflict, and of a previous version with the current text;
+- a new note from a widget or from the menu of the app icon. The widget shows no notes, because it is visible while the app is locked;
+- a full screen mode;
+- files in old encodings are readable, and a copy in UTF-8 can be edited.
+
+**Not included:** subfolders, attachments and images, Google Docs, automatic conflict merging, other cloud services.
 
 ## 4. Google Drive access
 
@@ -300,10 +308,12 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 - The line-ending style is kept. New notes use LF. If a file has both styles, the first edit uses the prevailing one.
 - A BOM and a missing final newline are kept.
 - A file that is not UTF-8 or is larger than 2 MB opens read-only.
+- The encoding of a file that is not UTF-8 is a guess: UTF-16 by its mark, otherwise Windows-1251 or Windows-1252, depending on whether the letters above 127 stand side by side. Because a guess can be wrong, the app never writes such a file. On request it makes a copy in UTF-8 as a new note.
 - In a new empty note, the keyboard appears immediately.
 
 - Undo goes back to the last sync that changed the open note, not further. Otherwise it could bring back a text that Drive has already replaced.
 - Texts from other apps are saved as a new note at once, before the editor opens and even while the app is locked.
+- The two versions of a conflict find each other by their names, because nothing else links them, also on another phone. After renaming one of them there is nothing to compare. "Keep this version" only moves the other note to the trash.
 - The app lock hides the notes, it does not encrypt them. The app asks again after more than a minute away.
 
 ## 8. Privacy
@@ -343,7 +353,7 @@ Stage 6 needs the app's own name and icon, a license, a privacy policy and a dev
 
 1. **Conflict:** the Drive version stays under the original name, the phone version becomes a conflict copy.
 2. **Deleting an unchanged note in Drive** also removes it from the phone, into the app trash for 30 days.
-3. **Rendered Markdown** moves to version 2.
+3. **Rendered Markdown** was moved to version 2 and came with 0.2.0.
 4. **Subfolders** are not supported in the first version.
 5. **Previous versions:** whenever a download replaces a text, the replaced text is kept on the phone for 30 days.
 6. **Changing the folder** removes from the phone only the notes whose text is confirmed in Drive.

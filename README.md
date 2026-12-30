@@ -2,7 +2,7 @@
 
 **Plain Markdown notes on Android, synced with a folder in your Google Drive.**
 
-![Screenshots: the note list with a conflict where both versions are kept, the editor in the dark theme, search in a note, and the sync screen](docs/images/screenshots.png)
+![Screenshots: the note list with a conflict where both versions are kept, the editor in the dark theme, the formatted view of a note, and the comparison of two versions](docs/images/screenshots.png)
 
 > [!NOTE]
 > **There is no release yet.** The app is being tested on a copy of real notes. You can build it yourself, but Google sign-in needs your own Google Cloud project. `notes-android` is a working name.
@@ -17,9 +17,12 @@
 ## Features
 
 - **Editor:** monospace font by default, line numbers, highlight of the current line, undo and redo, search in the note, `- [ ]` boxes that are ticked with a tap, lists continued by Enter. Long lines wrap or scroll sideways.
+- **Markdown:** a row of buttons above the keyboard for boxes, lists, headings, indentation and more, and a formatted view for reading.
+- **Conflicts:** compare the two versions line by line and keep one of them. The other goes to the trash.
 - **List:** search in names and texts, pinned notes, sorting by date or name, comfortable or compact. Pull it down to sync.
 - **Safety net:** autosave, a trash and the previous versions of a note, both for 30 days.
 - **Sharing:** text from other apps becomes a new note, and a note can be sent to other apps.
+- **Quick note** from a widget or the menu of the app icon, and a full screen mode.
 - **App lock** with the fingerprint, face or PIN of the phone.
 - Light and dark theme, English and Russian, Android 8 or newer.
 
@@ -64,6 +67,7 @@ This is a simplified view. The full decision table and the known limits are in t
 | [`sync-core/`](sync-core) | notes and sync logic in plain Kotlin, with the simulation |
 | [`drive/`](drive) | Google Drive client |
 | [`app/`](app) | the Android app: storage, Google sign-in, background sync and screens |
+| [`docs/google-play/`](docs/google-play) | what publishing would take, with drafts |
 | [`experiments/`](experiments/README.md) | scripts that check how Google Drive really behaves |
 | [`design/mockups/`](design/mockups) | the first design, as HTML pages |
 
