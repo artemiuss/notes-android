@@ -43,7 +43,7 @@ internal class TextLines(text: String) {
 internal class NoteBackdrop(private val field: EditText, private val find: NoteFind, private val highlight: NoteHighlight) {
     data class Look(
         val numbers: Boolean, val currentLine: Boolean, val numberColor: Int, val currentLineColor: Int,
-        val matchColor: Int, val currentMatchColor: Int, val currentMatchEdge: Int, val links: Boolean, val linkColor: Int,
+        val matchColor: Int, val currentMatchColor: Int, val currentMatchEdge: Int, val links: Boolean, val showLinks: Boolean, val linkColor: Int,
         val codeColor: Int, val blockColor: Int,
     )
 
@@ -100,7 +100,7 @@ internal class NoteBackdrop(private val field: EditText, private val find: NoteF
         if (look.currentLine) drawCurrentLine(canvas, rows, first, last, look)
         if (highlight.look != null) drawCode(canvas, rows, first, last, look)
         if (find.matches.isNotEmpty()) drawMatches(canvas, rows, first, last, look)
-        if (look.links) drawLinks(canvas, rows, first, last, look)
+        if (look.showLinks) drawLinks(canvas, rows, first, last, look)
         if (look.numbers) drawNumbers(canvas, rows, first, last)
     }
 

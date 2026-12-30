@@ -64,8 +64,9 @@ class AppModel(
         channel.trySend(message)
     }
 
+    /** In the scope of the app: the user may close it right after the tap. On the main thread, so that the order stays. */
     fun changeSettings(change: (Settings) -> Settings) {
-        viewModelScope.launch { store.update(change) }
+        services.appScope.launch(Dispatchers.Main.immediate) { if (!store.update(change)) show(Message(R.string.message_setting_failed)) }
     }
 
     /** Runs in the scope of the app, because an answer must not get lost when the screen closes. */

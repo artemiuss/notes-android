@@ -11,6 +11,7 @@ import java.time.ZoneOffset
 import java.util.Locale
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
@@ -94,7 +95,7 @@ class ResourcesTest {
         val store = SettingsStore(PreferenceDataStoreFactory.create(scope = backgroundScope) { file })
         assertEquals(Settings(), store.settings.first())
         val changed = Settings(Theme.DARK, 18, NoteTypeface.JETBRAINS_MONO, wrapLines = false, lineNumbers = false, currentLine = false, highlight = false, LineSpacing.WIDE,
-            autoIndent = false, autoCapitals = true, suggestions = true, symbolRow = false, links = false, previews = false, sizes = false, separators = true, NoteTypeface.PT_SERIF, ListDensity.COMPACT, SortBy.NAME,
+            autoIndent = false, autoCapitals = true, suggestions = true, symbolRow = false, links = false, showLinks = false, previews = false, sizes = false, separators = true, NoteTypeface.PT_SERIF, ListDensity.COMPACT, SortBy.NAME,
             ascending = true, confirmChanges = false)
         store.update { changed }
         assertEquals(changed, store.settings.first())
@@ -109,6 +110,7 @@ class ResourcesTest {
             override suspend fun updateData(transform: suspend (Preferences) -> Preferences) = throw IOException("read error")
         }
         assertEquals(Settings(appLock = true, lost = true), SettingsStore(broken).settings.first())
+        assertFalse(SettingsStore(broken).update { it.copy(wrapLines = false) }, "the user has to know")
 
         val context = RuntimeEnvironment.getApplication()
         context.preferencesDataStoreFile("settings").apply { parentFile!!.mkdirs() }.writeText("damaged")

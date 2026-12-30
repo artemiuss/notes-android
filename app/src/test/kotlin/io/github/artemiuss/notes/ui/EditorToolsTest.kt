@@ -174,6 +174,22 @@ class EditorToolsTest : AppTest() {
         assertEquals(null, opened())
     }
 
+    @Test
+    @Config(sdk = [36])
+    fun `links can look like the rest of the text and still open`() {
+        open("see https://example.com")
+        fun picture() = field { field ->
+            val view = field.scroller()
+            Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
+        }
+        val with = picture()
+        assertTrue(with.sameAs(picture()))
+        runBlocking { settings.update { it.copy(showLinks = false) } }
+        waitUntil { !with.sameAs(picture()) }
+        touch(at = 8)
+        assertEquals("https://example.com", opened())
+    }
+
     // --- saving ------------------------------------------------------------------------------------------------------
 
     private fun saveButton() = button(R.string.save)

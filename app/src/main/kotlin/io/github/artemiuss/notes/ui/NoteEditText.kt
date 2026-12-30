@@ -94,7 +94,7 @@ internal fun NoteTextField(
                     NoteBackdrop.Look(
                         settings.lineNumbers, settings.currentLine, colors.outline.toArgb(), colors.surfaceContainer.toArgb(),
                         colors.tertiaryContainer.toArgb(), colors.primary.copy(alpha = 0.35f).toArgb(), colors.primary.toArgb(),
-                        settings.links, colors.primary.toArgb(),
+                        settings.links, settings.showLinks, colors.primary.toArgb(),
                         colors.surfaceContainerHighest.toArgb(), colors.surfaceContainer.toArgb(),
                     ),
                 )

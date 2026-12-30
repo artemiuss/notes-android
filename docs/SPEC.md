@@ -59,7 +59,7 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - a full screen mode;
 - files in old encodings are readable, and a copy in UTF-8 can be edited.
 
-**Added in 0.3.0:**
+**Added in 0.3:**
 - a save button and Ctrl+S, and a question before a changed note is closed. It is on by default and can be switched off, see section 7;
 - a tap on a link in the editor opens it, unless the keyboard is open or text is selected. Links are underlined. The option can be switched off, also for the formatted view. The same kinds of links can be opened as there;
 - light highlighting of Markdown in `.md` notes while typing: headings, emphasis, code, lists, quotes. It is only drawn and never gets into the text or the clipboard;
