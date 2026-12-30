@@ -82,7 +82,7 @@
     <string name="mark_conflict_drive">এই টোকাটো এই ফ’নতো আৰু Driveতো সলনি কৰা হৈছে। এইটো Driveৰ সংস্কৰণ; এই ফ’নৰ সংস্কৰণটো এটা সুকীয়া প্ৰতিলিপিত আছে। দুয়োটা ৰখা হৈছে।</string>
     <string name="mark_recovered">এই পাঠখিনি আন এটা ডিভাইচত লিখা হৈছিল আৰু এটা আপল’ডে ইয়াক অভাৰৰাইট কৰিছিল। এপ্‌টোৱে ইয়াক এটা সুকীয়া টোকা হিচাপে ছেভ কৰিছে।</string>
     <string name="mark_recovered_several">এটা আপল’ডে হয়তো আন এটা ডিভাইচৰ পাঠ অভাৰৰাইট কৰিছে। সেইবোৰ ৩০ দিনলৈ এই টোকাটোৰ পূৰ্বৱৰ্তী সংস্কৰণসমূহত থাকিব।</string>
-    <string name="mark_removal_asked">Driveৰ ফ’ল্ডাৰটোৰ পৰা একেলগে বহুতো টোকা নোহোৱা হৈছে আৰু এইটো সেইবোৰৰে এটা।</string>
+    <string name="mark_removal_asked">Driveৰ ফ’ল্ডাৰটোৰ পৰা একেলগে বহুতো টোকা হেৰাই গৈছে আৰু এইটো সেইবোৰৰে এটা।</string>
     <string name="read_only_not_utf8">এই ফাইলটো UTF-8ত নাই, সেয়ে ইয়াক ইয়াত কেৱল পঢ়িব পাৰি। কিছুমান আখৰ ভুল হ’ব পাৰে। UTF-8ত থকা প্ৰতিলিপি এটা সম্পাদনা কৰিব পাৰি আৰু এই ফাইলটো যেনেকৈ আছে তেনেকৈয়ে থাকে।</string>
     <string name="read_only_too_large">এই ফাইলটো ২ MBতকৈ ডাঙৰ, সেয়ে ইয়াক ইয়াত কেৱল পঢ়িব পাৰি।</string>
     <string name="damaged_explanation">এই টোকাটোৰ পাঠ এই ফ’নত নষ্ট হৈছে। টোকাটো Driveত থাকিলে পৰৱৰ্তী ছিংকে ইয়াক পুনৰ ডাউনল’ড কৰিব। পূৰ্বৱৰ্তী সংস্কৰণসমূহো চাওক।</string>
@@ -215,12 +215,12 @@
         <item quantity="other">ছিংক, %1$dটা টোকাত মনোযোগৰ প্ৰয়োজন</item>
     </plurals>
     <plurals name="banner_removals">
-        <item quantity="one">Driveৰ ফ’ল্ডাৰটোৰ পৰা %1$dটা টোকা নোহোৱা হৈছে। সেইটো জানি-বুজি আঁতৰোৱা হৈছিল নেকি?</item>
-        <item quantity="other">Driveৰ ফ’ল্ডাৰটোৰ পৰা %1$dটা টোকা নোহোৱা হৈছে। সেইবোৰ জানি-বুজি আঁতৰোৱা হৈছিল নেকি?</item>
+        <item quantity="one">Driveৰ ফ’ল্ডাৰটোৰ পৰা %1$dটা টোকা হেৰাই গৈছে। সেইটো জানি-বুজি আঁতৰোৱা হৈছিল নেকি?</item>
+        <item quantity="other">Driveৰ ফ’ল্ডাৰটোৰ পৰা %1$dটা টোকা হেৰাই গৈছে। সেইবোৰ জানি-বুজি আঁতৰোৱা হৈছিল নেকি?</item>
     </plurals>
     <plurals name="removals_title">
-        <item quantity="one">Driveৰ ফ’ল্ডাৰটোৰ পৰা %1$dটা টোকা নোহোৱা হৈছে</item>
-        <item quantity="other">Driveৰ ফ’ল্ডাৰটোৰ পৰা %1$dটা টোকা নোহোৱা হৈছে</item>
+        <item quantity="one">Driveৰ ফ’ল্ডাৰটোৰ পৰা %1$dটা টোকা হেৰাই গৈছে</item>
+        <item quantity="other">Driveৰ ফ’ল্ডাৰটোৰ পৰা %1$dটা টোকা হেৰাই গৈছে</item>
     </plurals>
     <plurals name="result_some_failed">
         <item quantity="one">%1$dটা টোকা ছিংক কৰিব পৰা নগ’ল। পৰৱৰ্তী ছিংকে পুনৰ চেষ্টা কৰিব।</item>
