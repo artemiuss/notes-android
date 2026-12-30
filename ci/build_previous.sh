@@ -6,7 +6,7 @@
 #
 # writes old.apk and the texts of that version. The new release build has to be there already: it creates the debug key.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit
 out=$(realpath -m "${1:?the folder for the result}")
 
 # Not a tag of this commit itself: right after a release, that would compare the version with itself.

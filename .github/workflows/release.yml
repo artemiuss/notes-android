@@ -1,0 +1,38 @@
+name: Published release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag of the release, for example v0.4.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Download and check the APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          gh release download "$TAG" --dir downloaded
+          gh release view "$TAG" --json body --jq .body > notes.md
+      - name: Certificate, app ID, version and checksum
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: ci/check_release.py "$TAG" downloaded --notes notes.md
+      - name: Contents
+        run: ci/check_apk.py public downloaded/*.apk

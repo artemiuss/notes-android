@@ -25,7 +25,10 @@ class Adb:
         self.start = ["adb", *(["-s", serial] if serial else [])]
 
     def __call__(self, *arguments, check=True, timeout=120, binary=False):
-        done = subprocess.run([*self.start, *arguments], capture_output=True, timeout=timeout)
+        try:
+            done = subprocess.run([*self.start, *arguments], capture_output=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            raise Failure(f"adb {' '.join(arguments)} did not end") from None
         output = done.stdout if binary else done.stdout.decode(errors="replace")
         if check and done.returncode:
             raise Failure(f"adb {' '.join(arguments)}: {output!r} {done.stderr.decode(errors='replace')}")
@@ -257,7 +260,7 @@ class Phone:
         def save(file, *command):
             try:
                 (self.folder / f"{name}.{file}").write_bytes(self.adb(*command, check=False, binary=True))
-            except (OSError, subprocess.SubprocessError) as problem:
+            except (OSError, Failure) as problem:
                 print(f"No {file}: {problem}")
         save("png", "exec-out", "screencap -p")
         save("xml", "exec-out", "cat /sdcard/screen.xml")

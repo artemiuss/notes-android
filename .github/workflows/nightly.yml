@@ -1,0 +1,50 @@
+name: Nightly simulation
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+    inputs:
+      start:
+        description: The first seed. Empty for seeds that no night has had yet.
+        type: string
+      runs:
+        description: How many
+        type: string
+        default: '3000000'
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    name: Sync simulation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Choose the seeds
+        id: seeds
+        env:
+          START: ${{ inputs.start }}
+          RUNS: ${{ inputs.runs || '3000000' }}
+        # Seeds are Int. After about 660 nights they begin again.
+        run: |
+          if [ -z "$START" ]; then START=$((GITHUB_RUN_NUMBER * RUNS % 2000000000 + 1)); fi
+          echo "arguments=-Psimulation.start=$START -Psimulation.runs=$RUNS" >> "$GITHUB_OUTPUT"
+          echo "$RUNS runs from seed $START. To repeat them: \`./gradlew :sync-core:test --tests '*SimulationTest' -Psimulation.start=$START -Psimulation.runs=$RUNS\`. If one fails, its message has the command for this one alone." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Run the simulation
+        env:
+          ARGUMENTS: ${{ steps.seeds.outputs.arguments }}
+        run: |
+          read -ra arguments <<< "$ARGUMENTS"
+          ./gradlew :sync-core:test --tests '*SimulationTest' "${arguments[@]}" --console=plain
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: simulation
+          path: sync-core/build/reports/tests
+          retention-days: 30
