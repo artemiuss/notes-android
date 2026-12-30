@@ -2,7 +2,7 @@
 
 **Plain Markdown notes on Android, synced with a folder in your Google Drive.**
 
-![Design mockup: note list, editor, sync screen and a conflict where both versions are kept](docs/images/overview.png)
+![Screenshots: the note list with a conflict where both versions are kept, the editor in the dark theme, search in a note, and the sync screen](docs/images/screenshots.png)
 
 > [!NOTE]
 > **There is no release yet.** The app is being tested on a copy of real notes. You can build it yourself, but Google sign-in needs your own Google Cloud project. `notes-android` is a working name.
@@ -13,6 +13,15 @@
 - **Sync must never lose text.** If a note changed in two places, both versions are kept. Deleted notes go to a trash, not into the void.
 - **It works offline.** Notes live on the phone and sync when there is a network.
 - **No server, ads or analytics.** Data moves only between the phone and Google Drive.
+
+## Features
+
+- **Editor:** monospace font by default, line numbers, highlight of the current line, undo and redo, search in the note, `- [ ]` boxes that are ticked with a tap, lists continued by Enter. Long lines wrap or scroll sideways.
+- **List:** search in names and texts, pinned notes, sorting by date or name, comfortable or compact. Pull it down to sync.
+- **Safety net:** autosave, a trash and the previous versions of a note, both for 30 days.
+- **Sharing:** text from other apps becomes a new note, and a note can be sent to other apps.
+- **App lock** with the fingerprint, face or PIN of the phone.
+- Light and dark theme, English and Russian, Android 8 or newer.
 
 ## How sync stays safe
 
@@ -36,22 +45,14 @@ flowchart TB
 
 This is a simplified view. The full decision table and the known limits are in the [specification](docs/SPEC.md#6-sync).
 
-## Mockups
-
-| Conflict | Sync | Editor | Trash |
-|---|---|---|---|
-| ![Design mockup: the Drive version and the phone version of a conflicting note in the note list](docs/images/mockup-conflict.png) | ![Design mockup: sync screen with the last run, a note that is not in Drive, a conflict and the activity log](docs/images/mockup-sync.png) | ![Design mockup: editor in the dark theme showing a recipe as plain Markdown text](docs/images/mockup-editor.png) | ![Design mockup: app trash with the reason, days left and a Restore button for each note](docs/images/mockup-trash.png) |
-
-The sources are in [`design/mockups`](design/mockups).
-
 ## Progress
 
 - [x] Specification
 - [x] [Experiments with the real Google Drive](docs/SPEC.md#4-google-drive-access)
 - [x] Sync engine, tested against a simulated Drive with failures
 - [x] Drive client, checked against the real Google Drive
-- [ ] **Android app** ← next
-- [ ] Two weeks of use on a copy of real notes
+- [x] Android app, tried on an emulator with the real Google Drive
+- [ ] **Two weeks of use on a copy of real notes** ← next
 - [ ] Independent review
 - [ ] Google Play, decided separately
 
@@ -64,7 +65,7 @@ The sources are in [`design/mockups`](design/mockups).
 | [`drive/`](drive) | Google Drive client |
 | [`app/`](app) | the Android app: storage, Google sign-in, background sync and screens |
 | [`experiments/`](experiments/README.md) | scripts that check how Google Drive really behaves |
-| [`design/mockups/`](design/mockups) | HTML sources of the mockups |
+| [`design/mockups/`](design/mockups) | the first design, as HTML pages |
 
 ## Build and test
 

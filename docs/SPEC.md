@@ -1,6 +1,6 @@
 # Android notes with Google Drive sync: specification
 
-Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. Stages 1 and 2 were finished on the same day.
+Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. Stages 1 and 2 were finished on the same day, and so was the first complete version of the app (stage 3).
 `notes-android` is the working name of the repository, not the name of the app.
 
 ## 1. Goal
@@ -30,7 +30,6 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 **Included:**
 - Google sign-in and folder selection;
 - note list with name, beginning of the text, date and sync state, sorted by name or date;
-- search in names and text;
 - create, edit, rename, delete, autosave;
 - app trash with restore;
 - previous versions of a note replaced by sync, kept for 30 days;
@@ -303,6 +302,10 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 - A file that is not UTF-8 or is larger than 2 MB opens read-only.
 - In a new empty note, the keyboard appears immediately.
 
+- Undo goes back to the last sync that changed the open note, not further. Otherwise it could bring back a text that Drive has already replaced.
+- Texts from other apps are saved as a new note at once, before the editor opens and even while the app is locked.
+- The app lock hides the notes, it does not encrypt them. The app asks again after more than a minute away.
+
 ## 8. Privacy
 
 Data moves only between the phone and Google Drive. There is no server of our own, no analytics and no advertising. Texts, note names and tokens are never written to the system log.
@@ -340,7 +343,7 @@ Stage 6 needs the app's own name and icon, a license, a privacy policy and a dev
 
 1. **Conflict:** the Drive version stays under the original name, the phone version becomes a conflict copy.
 2. **Deleting an unchanged note in Drive** also removes it from the phone, into the app trash for 30 days.
-3. **Rendered Markdown** moves to version 1.1.
+3. **Rendered Markdown** moves to version 2.
 4. **Subfolders** are not supported in the first version.
 5. **Previous versions:** whenever a download replaces a text, the replaced text is kept on the phone for 30 days.
 6. **Changing the folder** removes from the phone only the notes whose text is confirmed in Drive.
