@@ -117,7 +117,7 @@
     <string name="result_folder_unavailable">Karpeta ez dago erabilgarri Drive-n, edo hango zaborrontzian dago. Ez da oharrik aldatu horregatik.</string>
     <string name="result_sign_in_needed">Google-k saioa berriro hasteko eskatzen du. Ordura arte, aldaketak telefonoan geratuko dira.</string>
     <string name="result_drive_error">Ezin izan da konektatu Google Drive-rekin, edo eskaera baztertu du. Aldaketak telefonoan geratuko dira, eta geroago kargatuko dira.</string>
-    <string name="database_unreadable">Ezin dira irakurri telefono honetako oharrak. Aplikazioak ez du ezer aldatu edo ezabatu. Itxi aplikazioa eta ireki berriro. Bertsio zaharrago bat instalatu baduzu, instalatu berriena berriro.</string>
+    <string name="database_unreadable">Ezin dira irakurri telefono honetako oharrak. Aplikazioak ez du ezer aldatu, ezta ezabatu ere. Itxi aplikazioa eta ireki berriro. Bertsio zaharrago bat instalatu baduzu, instalatu berriena berriro.</string>
     <string name="result_storage_error">Ezin izan dira gorde oharrak telefonoan. Egiaztatu zenbat toki libre dagoen.</string>
     <string name="not_in_drive_explanation">Fitxategia betiko ezabatu da, edo aplikazioak hura atzitzeko baimena galdu du. Oharra telefono honetan dago oraindik.</string>
     <string name="delete_from_phone">Ezabatu telefonotik</string>
