@@ -30,6 +30,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
@@ -50,8 +51,18 @@ private val NoteTypeface.file: Int?
     get() = when (this) {
         NoteTypeface.MONOSPACE, NoteTypeface.SANS, NoteTypeface.SERIF -> null
         NoteTypeface.JETBRAINS_MONO -> R.font.jetbrains_mono
-        NoteTypeface.CASCADIA_MONO -> R.font.cascadia_mono
-        NoteTypeface.FIRA_MONO -> R.font.fira_mono
+        NoteTypeface.ANONYMOUS_PRO -> R.font.anonymous_pro
+        NoteTypeface.CASCADIA_MONO -> R.font.cascadia_mono_regular
+        NoteTypeface.COUSINE -> R.font.cousine
+        NoteTypeface.FANTASQUE_SANS_MONO -> R.font.fantasque_sans_mono
+        NoteTypeface.FIRA_CODE -> R.font.fira_code_regular
+        NoteTypeface.GEIST_MONO -> R.font.geist_mono
+        NoteTypeface.GO_MONO -> R.font.go_mono
+        NoteTypeface.HACK -> R.font.hack
+        NoteTypeface.IOSEVKA -> R.font.iosevka
+        NoteTypeface.MAPLE_MONO -> R.font.maple_mono
+        NoteTypeface.MARTIAN_MONO -> R.font.martian_mono
+        NoteTypeface.VICTOR_MONO -> R.font.victor_mono_regular
         NoteTypeface.IBM_PLEX_MONO -> R.font.ibm_plex_mono
         NoteTypeface.PT_MONO -> R.font.pt_mono
         NoteTypeface.ROBOTO_MONO -> R.font.roboto_mono
@@ -61,11 +72,18 @@ private val NoteTypeface.file: Int?
         NoteTypeface.PT_SERIF -> R.font.pt_serif
     }
 
+private fun variable(file: Int, weight: Int) =
+    FontFamily(Font(file, variationSettings = FontVariation.Settings(FontVariation.weight(weight))))
+
 private val families = NoteTypeface.entries.associateWith { typeface ->
     when (typeface) {
         NoteTypeface.MONOSPACE -> FontFamily.Monospace
         NoteTypeface.SANS -> FontFamily.Default
         NoteTypeface.SERIF -> FontFamily.Serif
+        // Compose does not read the weight from the XML files.
+        NoteTypeface.CASCADIA_MONO -> variable(R.font.cascadia_mono, 350)
+        NoteTypeface.FIRA_CODE -> variable(R.font.fira_code, 400)
+        NoteTypeface.VICTOR_MONO -> variable(R.font.victor_mono, 400)
         else -> FontFamily(Font(checkNotNull(typeface.file)))
     }
 }

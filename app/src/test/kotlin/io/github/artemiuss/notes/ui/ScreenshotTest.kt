@@ -109,6 +109,8 @@ class ScreenshotTest(private val language: String, private val dark: Boolean, pr
         tap(R.string.font)
         waitFor("PT Serif")
         shoot("fonts")
+        node("PT Serif").performScrollTo()
+        shoot("fonts-end")
         tap(R.string.cancel)
         node(text(R.string.font_sample)).performScrollTo()
         shoot("settings-text")

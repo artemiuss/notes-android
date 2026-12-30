@@ -22,6 +22,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import org.w3c.dom.Element
 
 @RunWith(RobolectricTestRunner::class)
@@ -57,6 +58,18 @@ class ResourcesTest {
     }
 
     @Test
+    @Config(sdk = [26, 36])
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `all fonts can be loaded, and monospaced ones are`() {
+        val context = RuntimeEnvironment.getApplication()
+        for (typeface in NoteTypeface.entries) {
+            val paint = android.graphics.Paint().apply { this.typeface = typeface.load(context); textSize = 100f }
+            val widths = "iW0.—їЩ".map { paint.measureText(it.toString()) }.toSet()
+            if (typeface.monospaced) assertEquals(1, widths.size, "$typeface $widths") else assertTrue(widths.size > 1, "$typeface")
+        }
+    }
+
+    @Test
     fun `dates depend on the day and the language`() {
         val context = RuntimeEnvironment.getApplication()
         System.putString(context.contentResolver, System.TIME_12_24, "24")
@@ -68,6 +81,11 @@ class ResourcesTest {
         assertEquals("27 дек.", format("ru", "2026-12-27T00:00:00Z"))
         assertTrue("2025" in format("ru", "2025-12-27T00:00:00Z"))
         assertEquals("30 Dec", format("en-GB", "2026-12-30T00:00:00Z"), "a wrong clock")
+        fun full(locale: String) =
+            formatDateAndTime(context, Locale.forLanguageTag(locale), Samples.at("2026-12-03T14:03:00Z"), ZoneOffset.UTC).replace('\u202F', ' ')
+        assertEquals("3 дек. 2026, 14:03", full("ru"))
+        assertEquals("3 груд. 2026, 14:03", full("uk").replace(" о ", ", "))
+        assertEquals("3 Dec 2026, 14:03", full("en-GB"))
     }
 
     @Test

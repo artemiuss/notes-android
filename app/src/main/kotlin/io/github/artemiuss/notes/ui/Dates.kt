@@ -37,9 +37,12 @@ fun formatWhen(at: Long): String =
 /** Always the whole date and the time. */
 fun formatDateAndTime(context: Context, locale: Locale, at: Long, zone: ZoneId = ZoneId.systemDefault()): String {
     val skeleton = if (DateFormat.is24HourFormat(context)) "dMMMyHm" else "dMMMyhm"
-    return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
-        .format(Instant.ofEpochMilli(at).atZone(zone))
+    // Russian and Ukrainian put a letter for "year" after it, which only costs space here.
+    val pattern = DateFormat.getBestDateTimePattern(locale, skeleton).replace(YEAR, "")
+    return DateTimeFormatter.ofPattern(pattern, locale).format(Instant.ofEpochMilli(at).atZone(zone))
 }
+
+private val YEAR = Regex("""[\s\u00A0\u202F]*'[гр]'?\.?'?""")
 
 private const val DAY = 24L * 60 * 60 * 1000
 
