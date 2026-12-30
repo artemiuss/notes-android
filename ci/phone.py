@@ -85,11 +85,13 @@ class Phone:
         self.adb = adb
         self.app = app
         self.strings = strings   # of the language that the app has at the moment
+        self.seen = None   # what is on the screen, until the next command
         self.folder = Path(folder)
         self.folder.mkdir(parents=True, exist_ok=True)
         self.api = int(self.shell("getprop ro.build.version.sdk"))
 
     def shell(self, command, **options):
+        self.seen = None
         return self.adb("shell", command, **options).strip()
 
     # --- the screen ---
@@ -101,7 +103,8 @@ class Phone:
             xml = self.adb("exec-out", "cat /sdcard/screen.xml 2>/dev/null", check=False)
             if xml.startswith("<?xml"):
                 try:
-                    return parse_screen(xml)
+                    self.seen = parse_screen(xml)
+                    return self.seen
                 except ElementTree.ParseError:
                     pass   # not completely written
             self.adb.sleep(1)
@@ -110,13 +113,14 @@ class Phone:
     def wait(self, what, condition, patience=None):
         """Returns what [condition] makes of the screen, as soon as that is not empty."""
         end = self.adb.now() + (patience or self.PATIENCE)
+        nodes = self.seen or self.screen()   # reading the screen takes about two seconds
         while True:
-            nodes = self.screen()
             if result := condition(nodes):
                 return result
             if self.adb.now() > end:
                 raise Failure(f"Waited in vain for {what}. On the screen: {'; '.join(map(str, filter(is_telling, nodes)))}")
             self.adb.sleep(0.5)
+            nodes = self.screen()
 
     def find(self, text, patience=None):
         """The element with exactly this text or description."""
