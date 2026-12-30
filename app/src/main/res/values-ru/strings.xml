@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Доступ не предоставлен. Без него синхронизация невозможна.</string>
     <string name="drive_unreachable">Google Диск недоступен. Проверьте подключение.</string>
     <string name="my_drive">Мой диск</string>
-    <string name="folder_explanation">Откройте папку с заметками. Синхронизируются файлы .md и .txt в ней, без вложенных папок.</string>
+    <string name="folder_explanation">Откройте папку с заметками или создайте новую. Синхронизируются файлы .md и .txt в ней, без вложенных папок.</string>
     <string name="no_subfolders">Вложенных папок нет</string>
     <string name="use_this_folder">Использовать эту папку</string>
     <string name="connect_folder">Подключить папку</string>
@@ -370,4 +370,27 @@
     <string name="sign_in_other_account">Папка с заметками принадлежит другому аккаунту. Выберите тот аккаунт или сначала выйдите из него в настройках.</string>
     <string name="sign_in_not_available">Google не разрешает вход на этом телефоне или в этой версии приложения. Нужны сервисы Google Play. Заметки остаются на телефоне.</string>
     <string name="message_setting_failed">Настройку не удалось сохранить. Возможно, на телефоне нет места.</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">Новая папка</string>
+    <string name="create_folder_name">Заметки</string>
+    <string name="create">Создать</string>
+    <string name="create_folder_exists">Папка «%1$s» здесь уже есть.</string>
+    <string name="create_folder_failed">Google Диск недоступен или отклонил запрос. Можно повторить: второй папки из-за этого не появится.</string>
+    <string name="create_folder_not_allowed">Google не разрешает создать папку здесь. Выберите другое место.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">Новые версии</string>
+    <string name="updates_own_build">Эту сборку обновляет её владелец. Выпуски на GitHub — это другое приложение.</string>
+    <string name="updates_check">Проверить, есть ли новая версия</string>
+    <string name="updates_check_explanation">Запрос уходит на GitHub. Ничего не скачивается и не устанавливается.</string>
+    <string name="updates_checking">Проверяем…</string>
+    <string name="updates_none">Более новой версии нет</string>
+    <string name="updates_found">Доступна версия %1$s</string>
+    <string name="updates_open">Открыть страницу выпуска</string>
+    <string name="updates_unreachable">GitHub недоступен. Проверьте подключение.</string>
+    <string name="updates_limited">GitHub пока не принимает запросы из этой сети. Повторите через час.</string>
+    <string name="updates_unreadable">GitHub ответил не так, как ожидалось. Новые версии можно посмотреть по ссылке «Исходный код».</string>
+    <string name="updates_daily">Проверять раз в день</string>
+    <string name="updates_daily_explanation">При открытии приложения. GitHub видит IP-адрес запроса, но ничего не узнаёт о заметках и аккаунте Google.</string>
 </resources>

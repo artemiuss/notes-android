@@ -8,10 +8,6 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import kotlin.io.path.Path
 import kotlin.io.path.div
-import kotlinx.serialization.json.add
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -51,6 +47,7 @@ internal class RealDriveCheck(
         println("Working in $ROOT_NAME/$folderName")
         val problem = runCatching {
             checkMethods(folder)
+            checkFolders(folder)
             checkSync(folder)
             observeTrash(folder)
         }.exceptionOrNull()
@@ -79,19 +76,8 @@ internal class RealDriveCheck(
         return found.single().id
     }
 
-    /** Sync never creates folders, so [GoogleDrive] has no method for it. */
-    private fun createFolder(parent: String, name: String): String {
-        val metadata = buildJsonObject {
-            put("name", name)
-            put("mimeType", FOLDER_TYPE)
-            putJsonArray("parents") { add(parent) }
-        }
-        val body = metadata.toString().toRequestBody("application/json; charset=UTF-8".toMediaType())
-        val request = Request.Builder().url("$baseUrl/drive/v3/files?fields=id").post(OneShotBody(body)).build()
-        return requests.send(request, Repeat.RATE_LIMITED, Subject.NEW_FILE) {
-            parseJson(it.bytes(100_000)!!)!!.string("id")
-        }
-    }
+    private fun createFolder(parent: String, name: String): String =
+        drive.createFolder(parent, drive.newFileId(), name)!!.id
 
     // --- every method --------------------------------------------------------------------------------------------
 
@@ -145,6 +131,34 @@ internal class RealDriveCheck(
 
         for (file in listOf(id, empty)) drive.setTrashed(file, true)
         eventually("the folder is empty again") { drive.list(folder).isEmpty() }
+    }
+
+    /** What "New folder" in the app relies on. My Drive itself is only read here. */
+    private fun checkFolders(folder: String) {
+        val myDrive = drive.get(MY_DRIVE)
+        expect("My Drive has an ID of its own", myDrive != null && myDrive.id != MY_DRIVE && !myDrive.trashed)
+        val top = drive.folders().first()
+        expect("the folders in My Drive are listed and have this ID as their parent", myDrive!!.id in top.parents)
+
+        val name = "Папка 'один' – \"два\" 🙂"
+        val id = drive.newFileId()
+        val created = drive.createFolder(folder, id, name)!!
+        expect("createFolder returns the ID, name and parent") {
+            created.id == id && created.name == name && created.parents == setOf(folder) && created.text == null &&
+                !created.trashed
+        }
+        expect("it is a folder", mimeType(id) == FOLDER_TYPE)
+        expect("a second folder with the same ID is refused", drive.createFolder(folder, id, name) == null)
+        expect("the name of the refused request does not matter", drive.createFolder(folder, id, "Other") == null)
+        expect("the first folder stays as it was", drive.get(id)?.let { it.name == name && !it.trashed } == true)
+        eventually("the folder is listed once") { drive.folders(folder).map { it.id to it.name } == listOf(id to name) }
+
+        drive.setTrashed(id, true)
+        eventually("a trashed folder is not listed") { drive.folders(folder).isEmpty() }
+        observe("create a folder with the ID of one in the trash") {
+            val again = drive.createFolder(folder, id, name)
+            if (again == null) "refused, the ID is in use" else "accepted, ${again.state()}"
+        }
     }
 
     private fun mimeType(fileId: String): String {

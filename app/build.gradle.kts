@@ -86,6 +86,7 @@ ksp {
 dependencies {
     implementation(project(":sync-core"))
     implementation(project(":drive"))
+    implementation(project(":updates"))
 
     implementation(platform("androidx.compose:compose-bom:2026.12.00"))
     implementation("androidx.compose.material3:material3")
@@ -125,5 +126,6 @@ dependencies {
     testImplementation("io.github.takahirom.roborazzi:roborazzi:1.84.0")
     testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.84.0")
     testImplementation("androidx.work:work-testing:2.12.0")
+    testImplementation("com.squareup.okhttp3:mockwebserver3:5.5.1")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
 }

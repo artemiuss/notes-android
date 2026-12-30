@@ -16,9 +16,11 @@ import io.github.artemiuss.notes.background.WorkManagerScheduler
 import io.github.artemiuss.notes.drive.GoogleDrive
 import io.github.artemiuss.notes.google.FolderNames
 import io.github.artemiuss.notes.google.GoogleDriveConnection
+import io.github.artemiuss.notes.google.GoogleDriveFolders
 import io.github.artemiuss.notes.google.GoogleTokens
 import io.github.artemiuss.notes.google.PlayServicesAuthorization
 import io.github.artemiuss.notes.google.SavedAccount
+import io.github.artemiuss.notes.google.SavedFolderAttempt
 import io.github.artemiuss.notes.google.SingleToken
 import io.github.artemiuss.notes.storage.FileTextStore
 import io.github.artemiuss.notes.storage.PhoneEnvironment
@@ -28,9 +30,12 @@ import io.github.artemiuss.notes.sync.Notes
 import io.github.artemiuss.notes.sync.SyncEngine
 import io.github.artemiuss.notes.ui.AppLock
 import io.github.artemiuss.notes.ui.SettingsStore
+import io.github.artemiuss.notes.updates.GitHubReleases
+import io.github.artemiuss.notes.updates.Updates
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 
@@ -39,6 +44,14 @@ private val Context.connectionStore: DataStore<Preferences> by preferencesDataSt
     name = "connection",
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
+
+private val Context.updatesStore: DataStore<Preferences> by preferencesDataStore(
+    name = "updates",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
+
+/** The app that is published on GitHub. A build with another ID, such as the personal one, is another app for Android. */
+const val RELEASED_APP = "io.github.artemiuss.mdnotes"
 
 /** Builds the only instance of each part. Android also starts the process without a screen, for background sync. */
 class App : Application(), Configuration.Provider, AppServices {
@@ -70,7 +83,8 @@ class App : Application(), Configuration.Provider, AppServices {
             authorization = authorization,
             account = account,
             emailOf = { token -> GoogleDrive(http, SingleToken(token)).accountEmail() },
-            subfolders = { drive.folders(it ?: "root") },
+            folders = GoogleDriveFolders(drive),
+            attempt = SavedFolderAttempt(connectionStore),
             engine = engine,
             database = database,
             folderNames = object : FolderNames {
@@ -84,6 +98,18 @@ class App : Application(), Configuration.Provider, AppServices {
 
     val settings by lazy { SettingsStore(this) }
     val lock by lazy { AppLock(settings, appScope) }
+
+    /** Has nothing to do with [http], [drive] and the account: a token for Drive must never get to GitHub. */
+    override val updates by lazy {
+        Updates(
+            installed = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(),
+            isReleased = packageName == RELEASED_APP,
+            ask = { GitHubReleases().check(it) },
+            isDaily = { settings.settings.first().dailyCheck },
+            store = updatesStore,
+            scope = appScope,
+        )
+    }
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setWorkerFactory(SyncWorkerFactory { sync }).build()

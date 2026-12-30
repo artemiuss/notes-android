@@ -34,7 +34,9 @@ class FailureTest : ServerTest() {
         "setTrashed" to { drive.setTrashed("file-1", true) },
     )
 
-    private val changes = changesOfAFile + ("create" to create)
+    private val createFolder: () -> Any? = { drive.createFolder("folder-1", "new-1", SECRET_NAME) }
+
+    private val changes = changesOfAFile + ("create" to create) + ("createFolder" to createFolder)
 
     private fun failure(action: () -> Any?): DriveException = fails { val unused = action() }
 
@@ -62,14 +64,16 @@ class FailureTest : ServerTest() {
 
     @Test
     fun `create returns null only for 409 fileIdInUse`() {
-        refuse(409, "fileIdInUse")
-        assertNull(create())
-        refuse(409, "conflict")
-        failure(create)
-        answer("", 409)
-        failure(create)
-        refuse(400, "fileIdInUse")
-        failure(create)
+        for (create in listOf(create, createFolder)) {
+            refuse(409, "fileIdInUse")
+            assertNull(create())
+            refuse(409, "conflict")
+            failure(create)
+            answer("", 409)
+            failure(create)
+            refuse(400, "fileIdInUse")
+            failure(create)
+        }
     }
 
     @Test
@@ -82,8 +86,10 @@ class FailureTest : ServerTest() {
 
     @Test
     fun `a missing folder does not concern only one file`() {
-        refuse(404, "notFound")
-        assertFalse(failure(create).onlyThisFile)
+        for (create in listOf(create, createFolder)) {
+            refuse(404, "notFound")
+            assertFalse(failure(create).onlyThisFile)
+        }
         refuse(404, "notFound")
         assertFalse(failure { drive.list("folder-1") }.onlyThisFile)
     }
@@ -311,13 +317,15 @@ class FailureTest : ServerTest() {
 
     @Test
     fun `a creation is repeated after a rate limit`() {
-        refuse(429, "rateLimitExceeded", "Retry-After" to "7")
-        refuse(403, "rateLimitExceeded")
-        answer(fileJson("new-1"))
-        assertNotNull(create())
-        assertEquals(3, server.requestCount)
-        assertEquals(2, pauses.size)
-        assertEquals(7000, pauses[0])
+        for (create in listOf(create, createFolder)) {
+            pauses.clear()
+            refuse(429, "rateLimitExceeded", "Retry-After" to "7")
+            refuse(403, "rateLimitExceeded")
+            answer(fileJson("new-1"))
+            assertEquals(3, requestsSentBy { assertNotNull(create()) })
+            assertEquals(2, pauses.size)
+            assertEquals(7000, pauses[0])
+        }
     }
 
     @Test
@@ -480,6 +488,7 @@ class FailureTest : ServerTest() {
         val secret = "secret-text"
         val actions = listOf<() -> Any?>(
             { drive.create("folder-1", "new-1", SECRET_NAME, secret.toByteArray()) },
+            { drive.createFolder("folder-1", "new-1", "$SECRET_NAME $secret") },
             { drive.rename("file-1", SECRET_NAME) },
             { drive.update("file-1", "A.md", secret.toByteArray()) },
         )

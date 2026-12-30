@@ -49,7 +49,10 @@ abstract class AppTest {
     val folder = TemporaryFolder()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val services = FakeServices(scope, Samples.NOW)
+
+    /** Whether the app is the one that is published on GitHub. */
+    protected open val released = true
+    val services by lazy { FakeServices(scope, Samples.NOW, released = released) }
     val settings by lazy {
         SettingsStore(PreferenceDataStoreFactory.create(scope = scope) { folder.root.resolve("settings.preferences_pb") })
     }

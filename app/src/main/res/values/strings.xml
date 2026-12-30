@@ -187,7 +187,7 @@
     <string name="sign_in_refused">Access was not granted. Without it, sync cannot work.</string>
     <string name="drive_unreachable">Google Drive could not be reached. Check the connection.</string>
     <string name="my_drive">My Drive</string>
-    <string name="folder_explanation">Open the folder with your notes. Its .md and .txt files are synced; subfolders are not.</string>
+    <string name="folder_explanation">Open the folder with your notes, or create a new one. Its .md and .txt files are synced; subfolders are not.</string>
     <string name="no_subfolders">No subfolders here</string>
     <string name="use_this_folder">Use this folder</string>
     <string name="connect_folder">Connect the folder</string>
@@ -350,4 +350,27 @@
     <string name="sign_in_other_account">This is not the account that the folder of your notes belongs to. Choose that account, or sign out in the settings first.</string>
     <string name="sign_in_not_available">Google does not allow the sign-in on this phone or for this version of the app. It needs Google Play services. Your notes stay on the phone.</string>
     <string name="message_setting_failed">The setting could not be stored. Is the storage of the phone full?</string>
+
+    <!-- A new folder in Drive -->
+    <string name="create_folder">New folder</string>
+    <string name="create_folder_name">Notes</string>
+    <string name="create">Create</string>
+    <string name="create_folder_exists">There is already a folder “%1$s” here.</string>
+    <string name="create_folder_failed">Google Drive could not be reached or refused the request. You can try again: this does not make a second folder.</string>
+    <string name="create_folder_not_allowed">Google does not let you create a folder here. Choose another place.</string>
+
+    <!-- New versions of the app -->
+    <string name="updates">New versions</string>
+    <string name="updates_own_build">This build gets its updates from its owner. The releases on GitHub are a different app.</string>
+    <string name="updates_check">Check for a new version</string>
+    <string name="updates_check_explanation">Asks GitHub. Nothing is downloaded or installed.</string>
+    <string name="updates_checking">Checking…</string>
+    <string name="updates_none">There is no newer version</string>
+    <string name="updates_found">Version %1$s is available</string>
+    <string name="updates_open">Open the release page</string>
+    <string name="updates_unreachable">GitHub could not be reached. Check the connection.</string>
+    <string name="updates_limited">GitHub accepts no more requests from this network at the moment. Try again in an hour.</string>
+    <string name="updates_unreadable">GitHub gave an unexpected answer. Tap “Source code” to look for new versions there.</string>
+    <string name="updates_daily">Check once a day</string>
+    <string name="updates_daily_explanation">When you open the app. GitHub sees the IP address of the request, but nothing about your notes or your Google account.</string>
 </resources>

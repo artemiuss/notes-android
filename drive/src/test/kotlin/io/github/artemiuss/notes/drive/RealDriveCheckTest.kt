@@ -68,8 +68,9 @@ class RealDriveCheckTest {
         assertTrue(folder.trashed)
         assertEquals("POST" to root.id, fake.changes.first())
         assertEquals("PATCH" to folder.id, fake.changes.last())
-        val subfolder = fake.files.values.single { it.parent == folder.id && it.type == FOLDER_TYPE }
-        val inside = fake.files.values.filter { it.parent in setOf(folder.id, subfolder.id) }.map { it.id } + folder.id
+        val subfolders = fake.files.values.filter { it.parent == folder.id && it.type == FOLDER_TYPE }.map { it.id }
+        assertEquals(2, subfolders.size)
+        val inside = fake.files.values.filter { it.parent in subfolders + folder.id }.map { it.id } + folder.id
         assertTrue(fake.changes.drop(1).all { it.second in inside })
         assertEquals(before, (config / "e2-token.json").readText())
     }
@@ -112,6 +113,8 @@ class RealDriveCheckTest {
         refused { drive.setTrashed(root.id, true) }
         refused { drive.create(notes.id, "new-id", "x.md", ByteArray(0)) }
         refused { drive.rename(folder.id, "x") }
+        refused { drive.createFolder(MY_DRIVE, "new-id", "x") }
+        refused { drive.createFolder(notes.id, "new-id", "x") }
         refused { move(own.id, notes.id) }
         refused { move(private.id, folder.id) }
         refused { drive.setTrashed(folder.id, false) }

@@ -64,7 +64,7 @@ private fun AppModel.start(context: Context, intent: Intent) {
 }
 
 @Composable
-private fun ExplainedSwitchRow(@StringRes label: Int, @StringRes text: Int, on: Boolean, onChange: (Boolean) -> Unit) = Row(
+internal fun ExplainedSwitchRow(@StringRes label: Int, @StringRes text: Int, on: Boolean, onChange: (Boolean) -> Unit) = Row(
     Modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = onChange)
         .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
     Arrangement.spacedBy(16.dp),

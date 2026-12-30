@@ -6,6 +6,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts.StartIntentSenderForResult
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,18 +19,32 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -37,12 +52,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import io.github.artemiuss.notes.AppServices
 import io.github.artemiuss.notes.DriveFolder
+import io.github.artemiuss.notes.NewFolder
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.google.GoogleException
 import io.github.artemiuss.notes.google.OtherAccountException
 import io.github.artemiuss.notes.sync.DriveException
+import io.github.artemiuss.notes.sync.cleanFolderName
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -58,6 +76,16 @@ internal class ConnectViewModel(
 ) : ViewModel() {
     enum class Problem { REFUSED, UNREACHABLE, OTHER_ACCOUNT, NOT_AVAILABLE }
 
+    /** The question for the name of a new folder. */
+    data class Creation(
+        val running: Boolean = false,
+        val problem: CreationProblem? = null,
+        /** There already, so it can be opened instead. */
+        val existing: DriveFolder? = null,
+    )
+
+    enum class CreationProblem { NOT_ALLOWED, FAILED }
+
     data class State(
         val signIn: Boolean,
         val busy: Boolean = false,
@@ -66,12 +94,19 @@ internal class ConnectViewModel(
         val path: List<DriveFolder> = emptyList(),
         /** Null while they are being loaded. */
         val folders: List<DriveFolder>? = null,
+        /** Null while the user has not asked for a new folder. */
+        val creation: Creation? = null,
         val done: Boolean = false,
     )
 
     private val connection = services.connection
     private val mutableState = MutableStateFlow(
-        State(signIn = onlySignIn || connection.state.value.account == null, path = restorePath()),
+        State(
+            signIn = onlySignIn || connection.state.value.account == null,
+            path = restorePath(),
+            // A request that was running when the app was stopped is not sent again by itself.
+            creation = if (saved.get<Boolean>(CREATING) == true) Creation() else null,
+        ),
     )
     val state: StateFlow<State> = mutableState.asStateFlow()
 
@@ -80,6 +115,7 @@ internal class ConnectViewModel(
     /** Google screens to show. The result goes to [finishSignIn]. */
     val screens = channel.receiveAsFlow()
     private var loading: Job? = null
+    private var creating: Job? = null
 
     init {
         if (!state.value.signIn) load()
@@ -146,6 +182,52 @@ internal class ConnectViewModel(
         }
     }
 
+    fun askForName() = showCreation(Creation())
+
+    fun create(name: String) {
+        val clean = cleanFolderName(name)
+        val creation = state.value.creation
+        if (creation == null || creation.running || clean.isEmpty()) return
+        showCreation(Creation(running = true))
+        creating = viewModelScope.launch {
+            val result = runCatching { connection.createFolder(state.value.path.lastOrNull()?.id, clean) }
+            ensureActive()   // the connection ends a request that has begun, even if the user does not wait for it
+            val problem = result.exceptionOrNull()
+            val answer = result.getOrNull()
+            when {
+                answer is NewFolder.Created -> open(answer.folder)
+                answer is NewFolder.Exists -> showCreation(Creation(existing = answer.folder))
+                problem !is DriveException -> throw checkNotNull(problem)
+                problem.signInNeeded -> {
+                    showCreation(Creation())   // it is there again after the sign-in
+                    mutableState.update { it.copy(signIn = true) }
+                }
+                else -> showCreation(
+                    Creation(problem = if (problem.onlyThisFile) CreationProblem.NOT_ALLOWED else CreationProblem.FAILED),
+                )
+            }
+        }
+    }
+
+    /** Opens a new folder, or the one that was there already. */
+    fun open(folder: DriveFolder) {
+        showCreation(null)
+        enter(folder)
+    }
+
+    fun stopCreating() {
+        creating?.cancel()
+        val creation = state.value.creation
+        showCreation(null)
+        // The folder may be there now.
+        if (creation?.running == true || creation?.problem != null) load()
+    }
+
+    private fun showCreation(creation: Creation?) {
+        saved[CREATING] = creation != null
+        mutableState.update { it.copy(creation = creation) }
+    }
+
     private fun restorePath(): List<DriveFolder> {
         val ids = saved.get<ArrayList<String>>(IDS).orEmpty()
         return ids.zip(saved.get<ArrayList<String>>(NAMES).orEmpty(), ::DriveFolder)
@@ -154,6 +236,7 @@ internal class ConnectViewModel(
     private companion object {
         const val IDS = "ids"
         const val NAMES = "names"
+        const val CREATING = "creating"
     }
 }
 
@@ -181,7 +264,10 @@ internal fun ConnectScreen(
             state.path.lastOrNull()?.name ?: stringResource(R.string.my_drive),
             { if (goUp) connect.up() else onBack() },
             snackbar,
-        ) { padding -> Folders(state, Modifier.padding(padding), connect::enter, connect::load, onFolder) }
+        ) { padding ->
+            Folders(state, Modifier.padding(padding), connect::enter, connect::load, connect::askForName, onFolder)
+        }
+        state.creation?.let { FolderDialog(it, connect::create, connect::open, connect::stopCreating) }
     }
 }
 
@@ -218,6 +304,7 @@ private fun Folders(
     modifier: Modifier,
     onEnter: (DriveFolder) -> Unit,
     onRetry: () -> Unit,
+    onNew: () -> Unit,
     onSelect: (DriveFolder) -> Unit,
 ) = Column(modifier.fillMaxSize()) {
     Text(
@@ -227,6 +314,7 @@ private fun Folders(
         style = MaterialTheme.typography.bodyMedium,
     )
     val folders = state.folders
+    FolderRow(R.drawable.ic_add, stringResource(R.string.create_folder), enabled = folders != null, onClick = onNew)
     Box(Modifier.weight(1f)) {
         when {
             state.problem != null -> CenteredHint(stringResource(R.string.drive_unreachable)) {
@@ -236,14 +324,7 @@ private fun Folders(
             folders.isEmpty() -> CenteredHint(stringResource(R.string.no_subfolders))
             else -> LazyColumn(Modifier.fillMaxSize()) {
                 items(folders, { it.id }) { folder ->
-                    Row(
-                        Modifier.fillMaxWidth().clickable { onEnter(folder) }
-                            .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
-                        Arrangement.spacedBy(16.dp),
-                        Alignment.CenterVertically,
-                    ) {
-                        PlainIcon(R.drawable.ic_folder, tint = MaterialTheme.colorScheme.primary)
-                        Text(folder.name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    FolderRow(R.drawable.ic_folder, folder.name, { onEnter(folder) }) {
                         PlainIcon(R.drawable.ic_open, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -257,4 +338,70 @@ private fun Folders(
         Modifier.fillMaxWidth().padding(16.dp),
         enabled = folders != null,
     ) { ButtonText(R.string.use_this_folder) }
+}
+
+@Composable
+private fun FolderRow(
+    @DrawableRes icon: Int,
+    text: String,
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    end: @Composable () -> Unit = {},
+) = Row(
+    Modifier.fillMaxWidth().clickable(enabled, onClick = onClick).alpha(if (enabled) 1f else 0.38f)
+        .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+    Arrangement.spacedBy(16.dp),
+    Alignment.CenterVertically,
+) {
+    PlainIcon(icon, tint = MaterialTheme.colorScheme.primary)
+    Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+    end()
+}
+
+@Composable
+private fun FolderDialog(
+    creation: ConnectViewModel.Creation,
+    onCreate: (String) -> Unit,
+    onOpen: (DriveFolder) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val suggested = stringResource(R.string.create_folder_name)
+    val entered = rememberTextFieldState(suggested, TextRange(0, suggested.length))
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    val name = cleanFolderName(entered.text.toString())
+    val existing = creation.existing
+    val canCreate = name.isNotEmpty() && !creation.running && !name.equals(existing?.name, ignoreCase = true)
+    val error = when (creation.problem) {
+        null -> null
+        ConnectViewModel.CreationProblem.NOT_ALLOWED -> R.string.create_folder_not_allowed
+        ConnectViewModel.CreationProblem.FAILED -> R.string.create_folder_failed
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.create_folder)) },
+        text = {
+            // Scrolls with a large font on a small screen.
+            Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
+                OutlinedTextField(
+                    entered,
+                    Modifier.fillMaxWidth().focusRequester(focus),
+                    readOnly = creation.running,
+                    label = { Text(stringResource(R.string.name)) },
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+                    onKeyboardAction = { if (canCreate) onCreate(name) },
+                )
+                if (creation.running) LinearProgressIndicator(Modifier.fillMaxWidth())
+                if (error != null) Text(stringResource(error), color = MaterialTheme.colorScheme.error)
+                if (existing != null) Text(stringResource(R.string.create_folder_exists, existing.name))
+            }
+        },
+        confirmButton = {
+            if (existing != null) Button({ onOpen(existing) }) { Text(stringResource(R.string.open)) }
+            if (existing == null) Button({ onCreate(name) }, enabled = canCreate) { ButtonText(R.string.create) }
+            else if (canCreate) TextButton({ onCreate(name) }) { ButtonText(R.string.create) }
+        },
+        dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }

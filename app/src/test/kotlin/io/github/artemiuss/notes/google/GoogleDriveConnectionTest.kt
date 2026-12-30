@@ -3,6 +3,7 @@ package io.github.artemiuss.notes.google
 import android.content.Intent
 import io.github.artemiuss.notes.ConnectionState
 import io.github.artemiuss.notes.DriveFolder
+import io.github.artemiuss.notes.NewFolder
 import io.github.artemiuss.notes.background.FakeScheduler
 import io.github.artemiuss.notes.background.SyncController
 import io.github.artemiuss.notes.background.SyncHistory
@@ -52,6 +53,7 @@ class GoogleDriveConnectionTest {
 
     private val google = FakeGoogle()
     private val drive = FakeDrive()
+    private val folders = FakeFolders()
     private val database = FakeDatabase()
     private val notes = Notes(database, FakeTexts(), FakeEnvironment())
     private val names = object : FolderNames {
@@ -82,7 +84,7 @@ class GoogleDriveConnectionTest {
         val engine = SyncEngine(notes, drive)
         var runs = 0
         var emailFailure: DriveException? = null
-        var subfolders: (String?) -> List<RemoteFile> = { emptyList() }
+        val attempt = SavedFolderAttempt(store)
         val sync = SyncController(
             run = {
                 runs++
@@ -96,8 +98,8 @@ class GoogleDriveConnectionTest {
             io = dispatcher,
         )
         val connection = GoogleDriveConnection(
-            google, account, { token -> emailFailure?.let { throw it } ?: emailOf(token) }, { subfolders(it) },
-            engine, database, names, sync, dispatcher,
+            google, account, { token -> emailFailure?.let { throw it } ?: emailOf(token) }, folders,
+            attempt, engine, database, names, sync, dispatcher,
         )
         val state get() = connection.state.value
 
@@ -238,10 +240,8 @@ class GoogleDriveConnectionTest {
 
     @Test
     fun `folders are sorted by name`() = test { app ->
-        app.subfolders = { parent ->
-            assertEquals("parent-1", parent)
-            listOf("b", "Яблоко", "a", "C").map { RemoteFile(it, it, null, null, emptySet()) }
-        }
+        for (name in listOf("b", "Яблоко", "a", "C")) folders.add(name, name, "parent-1")
+        folders.add("other", "other", "parent-2")
         val ids = app.connection.folders("parent-1").map { it.id }
         assertEquals(listOf("a", "b", "C", "Яблоко"), ids)
     }
@@ -290,6 +290,146 @@ class GoogleDriveConnectionTest {
         assertEquals("folder-1", database.folder)
         assertEquals("folder-1", app.state.folder?.id)
         assertTrue(app.scheduler.periodic)
+    }
+
+    // --- a new folder --------------------------------------------------------------------------------------------
+
+    private fun created(id: String, name: String) = NewFolder.Created(DriveFolder(id, name))
+
+    private fun exists(id: String, name: String) = NewFolder.Exists(DriveFolder(id, name))
+
+    private suspend fun prepare(app: Process, listsAreBehind: Boolean) {
+        folders.all.keys.removeAll { it.startsWith("new-") }
+        folders.listsAreBehind = listsAreBehind
+        app.signInAs(ONE)
+    }
+
+    @Test
+    fun `a folder is created in My Drive and in another folder`() = test { app ->
+        app.signInAs(ONE)
+        assertEquals(created("new-1", "Notes"), app.connection.createFolder(null, "Notes"))
+        assertEquals(setOf("my-drive"), folders.all.getValue("new-1").parents)
+        assertEquals(created("new-2", "Notes"), app.connection.createFolder("new-1", "Notes"))
+        assertEquals(setOf("new-1"), folders.all.getValue("new-2").parents)
+        assertNull(app.state.folder, "it is only created, not selected")
+    }
+
+    @Test
+    fun `a folder with the same name is offered instead`() = test { app ->
+        app.signInAs(ONE)
+        folders.add("a", "notes", "my-drive")
+        folders.add("b", "Мои\u0306 папки", "my-drive")
+        folders.add("c", "Elsewhere", "a")
+        assertEquals(exists("a", "notes"), app.connection.createFolder(null, "Notes"))
+        assertEquals(exists("b", "Мои\u0306 папки"), app.connection.createFolder(null, "Мо\u0439 папки"))
+        assertEquals(0, folders.creations)
+        assertIs<NewFolder.Created>(app.connection.createFolder(null, "Elsewhere"))
+    }
+
+    @Test
+    fun `after a lost answer the same folder is found, also when the list does not have it yet`() {
+        for (behind in listOf(false, true)) test { app ->
+            prepare(app, behind)
+            folders.loseAnswer = true
+            assertFailsWith<DriveException> { app.connection.createFolder(null, "Notes") }
+            assertIs<NewFolder.Created>(app.connection.createFolder(null, "Notes"))
+            assertEquals(listOf("Notes"), folders.names(), "behind=$behind")
+            app.connection.signOut(app.connection.planFolderChange(), keepOthers = true)   // for the next round
+        }
+    }
+
+    @Test
+    fun `after a restart too`() = runTest {
+        folders.listsAreBehind = true
+        val app = Process(this)
+        app.signInAs(ONE)
+        folders.loseAnswer = true
+        assertFailsWith<DriveException> { app.connection.createFolder(null, "Notes") }
+        app.end()
+        val restarted = Process(this)
+        assertEquals(created("new-1", "Notes"), restarted.connection.createFolder(null, "Notes"))
+        assertEquals(listOf("Notes"), folders.names())
+        restarted.end()
+    }
+
+    @Test
+    fun `another name after a lost answer offers the folder that was made, and then makes a new one`() {
+        for (behind in listOf(false, true)) test { app ->
+            prepare(app, behind)
+            folders.loseAnswer = true
+            assertFailsWith<DriveException> { app.connection.createFolder(null, "A") }
+            assertEquals("A", assertIs<NewFolder.Exists>(app.connection.createFolder(null, "B")).folder.name)
+            assertEquals(listOf("A"), folders.names())
+            assertEquals("B", assertIs<NewFolder.Created>(app.connection.createFolder(null, "B")).folder.name)
+            assertEquals(listOf("A", "B"), folders.names())
+            app.connection.signOut(app.connection.planFolderChange(), keepOthers = true)   // for the next round
+        }
+    }
+
+    @Test
+    fun `a request that never arrived is made again`() = test { app ->
+        app.signInAs(ONE)
+        folders.refusal = DriveException("no answer")
+        assertFailsWith<DriveException> { app.connection.createFolder(null, "A") }
+        folders.refusal = null
+        assertIs<NewFolder.Created>(app.connection.createFolder(null, "B"))
+        assertEquals(listOf("B"), folders.names())
+    }
+
+    @Test
+    fun `several folders one after another are several folders, even if the list is behind`() = test { app ->
+        app.signInAs(ONE)
+        folders.listsAreBehind = true
+        assertEquals(created("new-1", "A"), app.connection.createFolder(null, "A"))
+        assertEquals(created("new-1", "A"), app.connection.createFolder(null, "A"), "the same one again")
+        assertEquals(created("new-2", "B"), app.connection.createFolder(null, "B"))
+        folders.listsAreBehind = false
+        assertEquals(exists("new-1", "A"), app.connection.createFolder(null, "A"))
+        assertEquals(listOf("A", "B"), folders.names())
+    }
+
+    @Test
+    fun `a folder that is in the trash or gone by now is made again`() = test { app ->
+        app.signInAs(ONE)
+        app.connection.createFolder(null, "A")
+        folders.all["new-1"] = folders.all.getValue("new-1").copy(trashed = true, explicitlyTrashed = true)
+        assertEquals(created("new-2", "A"), app.connection.createFolder(null, "A"))
+        assertTrue(folders.all.getValue("new-1").trashed, "it stays in the trash")
+    }
+
+    @Test
+    fun `two requests at the same time make one folder`() = test { app ->
+        app.signInAs(ONE)
+        val answers = ArrayList<NewFolder>()
+        repeat(2) { app.scope.launch { answers += app.connection.createFolder(null, "Notes") } }
+        runCurrent()
+        assertEquals(listOf("new-1", "new-1"), answers.map { it.folder.id })
+        assertEquals(listOf("Notes"), folders.names())
+    }
+
+    @Test
+    fun `without a connection, a right or an account nothing is created`() = test { app ->
+        assertTrue(assertFailsWith<DriveException> { app.connection.createFolder(null, "A") }.signInNeeded)
+        app.signInAs(ONE)
+        folders.offline = true
+        assertFailsWith<DriveException> { app.connection.createFolder(null, "A") }
+        folders.offline = false
+        folders.refusal = DriveException("403", onlyThisFile = true)
+        assertTrue(assertFailsWith<DriveException> { app.connection.createFolder(null, "A") }.onlyThisFile)
+        assertEquals(emptyList(), folders.names())
+    }
+
+    @Test
+    fun `an ID is not used for another account, and signing out forgets it`() = test { app ->
+        app.signInAs(ONE)
+        folders.refusal = DriveException("no answer")
+        assertFailsWith<DriveException> { app.connection.createFolder(null, "A") }
+        folders.refusal = null
+        google.agreed -= ONE
+        app.signInAs(TWO)
+        assertEquals(created("new-2", "A"), app.connection.createFolder(null, "A"))
+        app.connection.signOut(app.connection.planFolderChange(), keepOthers = true)
+        assertNull(app.attempt.read())
     }
 
     // --- sign-out ------------------------------------------------------------------------------------------------

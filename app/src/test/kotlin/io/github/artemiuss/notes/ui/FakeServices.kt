@@ -2,10 +2,14 @@ package io.github.artemiuss.notes.ui
 
 import android.content.Intent
 import android.content.IntentSender
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.emptyPreferences
 import io.github.artemiuss.notes.AppServices
 import io.github.artemiuss.notes.ConnectionState
 import io.github.artemiuss.notes.DriveConnection
 import io.github.artemiuss.notes.DriveFolder
+import io.github.artemiuss.notes.NewFolder
 import io.github.artemiuss.notes.NotesFeed
 import io.github.artemiuss.notes.SyncControl
 import io.github.artemiuss.notes.SyncStatus
@@ -14,21 +18,51 @@ import io.github.artemiuss.notes.sync.FolderChange
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Notes
 import io.github.artemiuss.notes.sync.Saved
+import io.github.artemiuss.notes.updates.Check
+import io.github.artemiuss.notes.updates.Updates
 import java.io.IOException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+
+class MemoryPreferences : DataStore<Preferences> {
+    override val data = MutableStateFlow(emptyPreferences())
+    private val writing = Mutex()
+
+    override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
+        writing.withLock { transform(data.value).also { data.value = it } }
+}
 
 /** The real [Notes] in memory. Drive and sync only record what the screens ask for. */
 class FakeServices(
     override val appScope: CoroutineScope,
     now: Long = 0,
     val storage: InMemoryStorage = InMemoryStorage(now),
+    released: Boolean = true,
 ) : AppServices {
     override val notes = Notes(storage, storage, storage)
     override val connection = FakeConnection()
     override val sync = FakeSync()
+
+    /** What GitHub answers, and how often it was asked. */
+    @Volatile
+    var latest: Check = Check.UpToDate
+
+    @Volatile
+    var checks = 0
+    override val updates = Updates(
+        installed = "0.3.3",
+        isReleased = released,
+        ask = { checks++; latest },
+        isDaily = { true },
+        store = MemoryPreferences(),
+        scope = appScope,
+        now = { now },
+    )
 
     @Volatile
     var unreadable = false
@@ -82,6 +116,22 @@ class FakeServices(
         override suspend fun folders(parentId: String?): List<DriveFolder> {
             failure?.let { throw it }
             return folders[parentId].orEmpty()
+        }
+
+        var createFailure: Exception? = null
+
+        /** Completed by a test that wants to see what happens before the answer. */
+        var gate: CompletableDeferred<Unit>? = null
+        val created = mutableListOf<Pair<String?, String>>()
+
+        override suspend fun createFolder(parentId: String?, name: String): NewFolder {
+            gate?.await()
+            createFailure?.let { throw it }
+            folders[parentId].orEmpty().find { it.name == name }?.let { return NewFolder.Exists(it) }
+            created += parentId to name
+            val folder = DriveFolder("new-${created.size}", name)
+            folders = folders + (parentId to folders[parentId].orEmpty() + folder)
+            return NewFolder.Created(folder)
         }
 
         override suspend fun planFolderChange(): FolderChange = plan

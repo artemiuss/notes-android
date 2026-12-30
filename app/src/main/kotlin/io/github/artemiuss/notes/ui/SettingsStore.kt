@@ -101,6 +101,8 @@ data class Settings(
     val lastNote: String? = null,
     /** The stored settings were damaged, and the user does not know yet that they are gone. */
     val lost: Boolean = false,
+    /** Whether GitHub is asked once a day for a new version. Off, because the app otherwise talks only to Google. */
+    val dailyCheck: Boolean = false,
 ) {
     companion object {
         val FONT_SIZES = 10..28
@@ -149,6 +151,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
                 preferences[PINNED] = new.pinned
                 preferences[APP_LOCK] = new.appLock
                 preferences[OPEN_LAST] = new.openLast
+                preferences[DAILY_CHECK] = new.dailyCheck
                 if (new.lost) preferences[LOST] = true else preferences.remove(LOST)
                 if (new.lastNote == null) preferences.remove(LAST_NOTE) else preferences[LAST_NOTE] = new.lastNote
             }
@@ -187,6 +190,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
             openLast = preferences[OPEN_LAST] ?: default.openLast,
             lastNote = preferences[LAST_NOTE],
             lost = preferences[LOST] ?: default.lost,
+            dailyCheck = preferences[DAILY_CHECK] ?: default.dailyCheck,
         )
     }
 
@@ -217,6 +221,7 @@ class SettingsStore(private val store: DataStore<Preferences>) {
         val OPEN_LAST = booleanPreferencesKey("open_last")
         val LAST_NOTE = stringPreferencesKey("last_note")
         val LOST = booleanPreferencesKey("lost")
+        val DAILY_CHECK = booleanPreferencesKey("daily_check")
 
         /**
          * The defaults, but locked: nobody knows any more whether the lock was on. It keeps no owner out, because the

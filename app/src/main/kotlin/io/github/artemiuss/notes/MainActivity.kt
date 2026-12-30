@@ -18,6 +18,8 @@ class MainActivity : ComponentActivity() {
     /** Coming back to the app also shows what has changed in Drive. */
     override fun onStart() {
         super.onStart()
-        (application as App).sync.syncNow()
+        val app = application as App
+        app.sync.syncNow()
+        app.updates.appOpened()
     }
 }
