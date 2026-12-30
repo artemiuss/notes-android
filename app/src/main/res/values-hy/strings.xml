@@ -308,8 +308,8 @@
     <string name="compare_not_utf8">UTF-8 չէ, որոշ նիշեր կարող են սխալ լինել</string>
     <string name="compare_unsaved">Դեռ պահված չէ։ Մինչև չպահվի, երկու տարբերակն էլ պետք է մնա։</string>
     <string name="compare_with_current">Համեմատել ընթացիկ տեքստի հետ</string>
-    <string name="compare_removed_lines">«Հեռացված» նշումով տողերն այս տարբերակում են՝</string>
-    <string name="compare_added_lines">«Ավելացված» նշումով տողերն այս տարբերակում են՝</string>
+    <string name="compare_removed_lines">«Հեռացված» նշանով տողերն այս տարբերակում են՝</string>
+    <string name="compare_added_lines">«Ավելացված» նշանով տողերն այս տարբերակում են՝</string>
     <string name="compare_removed_line">Հեռացված՝ %1$s</string>
     <string name="compare_added_line">Ավելացված՝ %1$s</string>
     <string name="compare_empty_line">դատարկ տող</string>

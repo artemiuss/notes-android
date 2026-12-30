@@ -36,7 +36,7 @@
     <string name="message_folder">Disambungkan kepada folder “%1$s”</string>
     <string name="message_restored">Dipulihkan sebagai “%1$s”</string>
     <string name="message_signed_out">Telah log keluar</string>
-    <string name="message_settings_lost">Tetapan telah rosak dan ditetapkan semula kepada tetapan lalai. Semua pin telah hilang, tetapi nota tidak terjejas.</string>
+    <string name="message_settings_lost">Tetapan telah rosak dan ditetapkan semula kepada tetapan lalai. Tiada nota yang disemat lagi, tetapi kandungan nota tidak terjejas.</string>
 
     <!-- States of a note -->
     <string name="state_conflict_drive">Konflik: versi Drive</string>
@@ -236,9 +236,9 @@
     </plurals>
 
     <!-- Pins, sharing, the app lock and other settings of the app -->
-    <string name="pin">Pinkan di atas</string>
-    <string name="unpin">Nyahpin</string>
-    <string name="pinned">Dipinkan</string>
+    <string name="pin">Semat di atas</string>
+    <string name="unpin">Nyahsemat</string>
+    <string name="pinned">Disemat</string>
     <string name="share">Kongsi</string>
     <string name="share_empty">Tiada teks untuk dikongsi</string>
     <string name="share_too_long">Nota ini terlalu panjang untuk dihantar oleh Android ke apl lain</string>
