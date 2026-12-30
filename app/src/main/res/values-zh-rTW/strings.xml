@@ -80,8 +80,8 @@
     <string name="notice_removed">這則筆記已移除，目前在垃圾桶中。如果你修改內容，系統會將它存成一則新筆記。</string>
     <string name="mark_conflict_phone">這則筆記在這支手機和雲端硬碟中都有變更。這個副本是這支手機上的版本，原始筆記則是雲端硬碟中的版本。兩個版本都已保留。</string>
     <string name="mark_conflict_drive">這則筆記在這支手機和雲端硬碟中都有變更。這是雲端硬碟中的版本，這支手機上的版本則在另一個副本中。兩個版本都已保留。</string>
-    <string name="mark_recovered">這段文字是在另一部裝置上撰寫的，後來在上傳時遭到覆寫。應用程式已將它另存為一則筆記。</string>
-    <string name="mark_recovered_several">某次上傳可能覆寫了來自另一部裝置的文字。你可以在 30 天內從這則筆記的先前版本中找到這些文字。</string>
+    <string name="mark_recovered">這段文字是在另一台裝置上撰寫的，後來在上傳時遭到覆寫。應用程式已將它另存為一則筆記。</string>
+    <string name="mark_recovered_several">某次上傳可能覆寫了來自另一台裝置的文字。你可以在 30 天內從這則筆記的先前版本中找到這些文字。</string>
     <string name="mark_removal_asked">雲端硬碟資料夾中一次少了許多筆記，這是其中一則。</string>
     <string name="read_only_not_utf8">這個檔案不是 UTF-8 編碼，因此在這裡只能閱讀，部分字元可能會顯示錯誤。你可以建立 UTF-8 副本來編輯，原始檔案會維持不變。</string>
     <string name="read_only_too_large">這個檔案超過 2 MB，因此在這裡只能閱讀。</string>
@@ -205,8 +205,8 @@
     <string name="change_unsaved">有一則開啟中的筆記無法儲存內容。請先返回該筆記。</string>
     <string name="change_unreachable">無法連上 Google 雲端硬碟，因此無法檢查未完成的上傳作業。未做任何變更。請在連上網路後再試一次。</string>
     <string name="change_sign_in_title">請先登入原本的帳戶</string>
-    <string name="change_sign_in">有一次上傳中斷了。應用程式必須在雲端硬碟中檢查，那次上傳是否覆寫了來自另一部裝置的編輯內容。目前尚未做任何變更。</string>
-    <string name="skip_check_explanation">如果你已無法登入該帳戶，可以略過檢查並繼續。這支手機上的筆記不受影響，但如果來自另一部裝置的編輯內容已遭覆寫，應用程式將無法救回。</string>
+    <string name="change_sign_in">有一次上傳中斷了。應用程式必須在雲端硬碟中檢查，那次上傳是否覆寫了來自另一台裝置的編輯內容。目前尚未做任何變更。</string>
+    <string name="skip_check_explanation">如果你已無法登入該帳戶，可以略過檢查並繼續。這支手機上的筆記不受影響，但如果來自另一台裝置的編輯內容已遭覆寫，應用程式將無法救回。</string>
     <string name="skip_check">略過檢查並繼續</string>
 
     <!-- With numbers -->

@@ -75,10 +75,10 @@
     <string name="editor_saving">Inahifadhi…</string>
     <string name="editor_waiting">Yamehifadhiwa kwenye simu, yanasubiri kupakiwa</string>
     <string name="save_failed">Maandishi hayakuweza kuhifadhiwa kwenye simu. Huenda hakuna nafasi iliyobaki. Maandishi bado yapo hapa, na programu inaendelea kujaribu. Usifunge programu.</string>
-    <string name="notice_conflict_copy">Dokezo hili lilibadilika kwenye Hifadhi ya Google ulipokuwa ukiandika. Maandishi yako sasa yapo katika nakala hii tofauti. Dokezo la awali lina toleo la Hifadhi ya Google.</string>
-    <string name="notice_new_note">Dokezo la awali liliondolewa ulipokuwa ukiandika. Maandishi yako yamehifadhiwa kuwa dokezo jipya “%1$s”.</string>
+    <string name="notice_conflict_copy">Dokezo hili lilibadilika kwenye Hifadhi ya Google ulipokuwa ukiandika. Maandishi yako sasa yapo katika nakala hii tofauti. Dokezo asili lina toleo la Hifadhi ya Google.</string>
+    <string name="notice_new_note">Dokezo asili liliondolewa ulipokuwa ukiandika. Maandishi yako yamehifadhiwa kuwa dokezo jipya “%1$s”.</string>
     <string name="notice_removed">Dokezo hili limeondolewa na lipo kwenye tupio. Ukibadilisha maandishi, yatakuwa dokezo jipya.</string>
-    <string name="mark_conflict_phone">Dokezo hili lilibadilishwa kwenye simu hii na pia kwenye Hifadhi ya Google. Nakala hii ina toleo la simu hii; dokezo la awali lina toleo la Hifadhi ya Google. Matoleo yote mawili yamebaki.</string>
+    <string name="mark_conflict_phone">Dokezo hili lilibadilishwa kwenye simu hii na pia kwenye Hifadhi ya Google. Nakala hii ina toleo la simu hii; dokezo asili lina toleo la Hifadhi ya Google. Matoleo yote mawili yamebaki.</string>
     <string name="mark_conflict_drive">Dokezo hili lilibadilishwa kwenye simu hii na pia kwenye Hifadhi ya Google. Hili ni toleo la Hifadhi ya Google; toleo la simu hii lipo katika nakala tofauti. Matoleo yote mawili yamebaki.</string>
     <string name="mark_recovered">Maandishi haya yaliandikwa kwenye kifaa kingine, kisha maandishi mengine yakachukua nafasi yake wakati wa kupakia. Programu imeyahifadhi kuwa dokezo tofauti.</string>
     <string name="mark_recovered_several">Huenda maandishi mengine yalichukua nafasi ya maandishi ya kifaa kingine wakati wa kupakia. Maandishi hayo yatakuwa katika matoleo ya awali ya dokezo hili kwa siku 30.</string>
@@ -291,7 +291,7 @@
     <string name="compare_from_drive">Kutoka Hifadhi ya Google</string>
     <string name="compare_from_phone">Kutoka simu hii</string>
     <string name="compare_from_device">Kutoka “%1$s”</string>
-    <string name="compare_original">Dokezo la awali</string>
+    <string name="compare_original">Dokezo asili</string>
     <string name="compare_copy">Nakala ya mgongano</string>
     <string name="compare_previous">Toleo la awali</string>
     <string name="compare_current">Maandishi ya sasa</string>

@@ -137,7 +137,7 @@
     <string name="event_name_replaced">نام در هر دو طرف تغییر کرده بود، نام Drive حفظ شد</string>
     <string name="event_previous_name">نام در تلفن: \u2068%1$s\u2069</string>
     <string name="event_not_in_drive">در Drive پیدا نشد</string>
-    <string name="event_history_unavailable">بررسی نشد که ویرایشی از بین رفته است یا نه</string>
+    <string name="event_history_unavailable">بررسی اینکه ویرایشی از بین رفته است یا نه ممکن نشد</string>
     <string name="event_failed">همگام‌سازی نشد</string>
 
     <!-- Trash and versions -->

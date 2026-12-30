@@ -47,7 +47,7 @@
     <string name="state_recovered">بازیافت کردہ متن</string>
     <string name="state_removal_approved">اگلی مطابقت پذیری پر ہٹا دیا جائے گا</string>
     <string name="state_removal_asked">\u200FDrive سے ہٹایا گیا؟</string>
-    <string name="state_synced">مطابقت پذیر ہے</string>
+    <string name="state_synced">مطابقت پذیری ہو گئی</string>
     <string name="state_waiting">اپ لوڈ کا انتظار ہے</string>
 
     <!-- Note list -->

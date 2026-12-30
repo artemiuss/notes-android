@@ -306,7 +306,7 @@
     <string name="compare_same_unreadable">Այն, ինչ հնարավոր է ցույց տալ, նույնն է, բայց ֆայլերը նույնը չեն։ Դրանցից առնվազն մեկը UTF-8 չէ։</string>
     <string name="compare_rough">Այս տեքստերը շատ տարբեր են, ուստի երկուսում էլ առկա որոշ տողեր կարող են ցուցադրվել որպես փոփոխված։</string>
     <string name="compare_not_utf8">UTF-8 չէ, որոշ նիշեր կարող են սխալ լինել</string>
-    <string name="compare_unsaved">Դեռ պահված չէ։ Մինչև չպահվի, երկու տարբերակն էլ պետք է մնան։</string>
+    <string name="compare_unsaved">Դեռ պահված չէ։ Մինչև չպահվի, երկու տարբերակն էլ պետք է մնա։</string>
     <string name="compare_with_current">Համեմատել ընթացիկ տեքստի հետ</string>
     <string name="compare_removed_lines">«Հեռացված» նշումով տողերն այս տարբերակում են՝</string>
     <string name="compare_added_lines">«Ավելացված» նշումով տողերն այս տարբերակում են՝</string>

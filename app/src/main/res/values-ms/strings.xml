@@ -80,8 +80,8 @@
     <string name="notice_removed">Nota ini telah dialih keluar dan berada dalam sampah. Jika anda mengubah teksnya, teks itu akan menjadi nota baharu.</string>
     <string name="mark_conflict_phone">Nota ini telah diubah pada telefon ini dan juga dalam Drive. Salinan ini mengandungi versi daripada telefon ini; nota asal mengandungi versi daripada Drive. Kedua-duanya dikekalkan.</string>
     <string name="mark_conflict_drive">Nota ini telah diubah pada telefon ini dan juga dalam Drive. Ini ialah versi daripada Drive; versi daripada telefon ini ada dalam salinan yang berasingan. Kedua-duanya dikekalkan.</string>
-    <string name="mark_recovered">Teks ini ditulis pada peranti lain dan telah ditimpa oleh muat naik. Apl telah menyimpannya sebagai nota yang berasingan.</string>
-    <string name="mark_recovered_several">Muat naik mungkin telah menimpa teks daripada peranti lain. Teks tersebut boleh didapati dalam versi terdahulu nota ini selama 30 hari.</string>
+    <string name="mark_recovered">Teks ini ditulis pada peranti lain dan telah ditulis ganti oleh muat naik. Apl telah menyimpannya sebagai nota yang berasingan.</string>
+    <string name="mark_recovered_several">Muat naik mungkin telah menulis ganti teks daripada peranti lain. Teks tersebut boleh didapati dalam versi terdahulu nota ini selama 30 hari.</string>
     <string name="mark_removal_asked">Banyak nota telah hilang serentak daripada folder Drive dan nota ini ialah salah satu daripadanya.</string>
     <string name="read_only_not_utf8">Fail ini bukan UTF-8, jadi fail ini hanya boleh dibaca di sini. Sesetengah aksara mungkin tidak betul. Salinan dalam UTF-8 boleh diedit dan fail ini kekal seperti sedia ada.</string>
     <string name="read_only_too_large">Fail ini lebih besar daripada 2 MB, jadi fail ini hanya boleh dibaca di sini.</string>
@@ -95,7 +95,7 @@
     <string name="line_numbers">Nombor baris</string>
     <string name="current_line">Serlahkan baris semasa</string>
     <string name="highlight">Serlahkan Markdown</string>
-    <string name="auto_indent">Engsotkan baris baharu seperti baris sebelumnya</string>
+    <string name="auto_indent">Inden baris baharu seperti baris sebelumnya</string>
     <string name="auto_capitals">Mulakan ayat dengan huruf besar</string>
     <string name="suggestions">Cadangkan dan betulkan perkataan</string>
     <string name="line_spacing">Jarak baris</string>
@@ -132,12 +132,12 @@
     <string name="event_removed">Dialihkan ke sampah pada telefon ini</string>
     <string name="event_deletion_cancelled">Pemadaman dibatalkan, nota telah diubah dalam Drive</string>
     <string name="event_conflict">Konflik, kedua-dua versi dikekalkan</string>
-    <string name="event_recovered">Teks yang ditimpa telah diselamatkan</string>
+    <string name="event_recovered">Teks yang ditulis ganti telah diselamatkan</string>
     <string name="event_renamed">Dinamakan semula dalam Drive</string>
     <string name="event_name_replaced">Dinamakan semula di kedua-dua tempat, nama daripada Drive dikekalkan</string>
     <string name="event_previous_name">Nama pada telefon: %1$s</string>
     <string name="event_not_in_drive">Tidak ditemukan dalam Drive</string>
-    <string name="event_history_unavailable">Tidak dapat menyemak sama ada suntingan telah ditimpa</string>
+    <string name="event_history_unavailable">Tidak dapat menyemak sama ada suntingan telah ditulis ganti</string>
     <string name="event_failed">Tidak disegerakkan</string>
 
     <!-- Trash and versions -->
@@ -149,7 +149,7 @@
     <string name="reason_removed_in_drive">Dipadam atau dialihkan dalam Drive</string>
     <string name="reason_folder_changed">Folder Drive atau akaun ditukar</string>
     <string name="reason_previous_version">Digantikan dengan versi daripada Drive</string>
-    <string name="reason_overwritten">Ditimpa dalam Drive oleh muat naik</string>
+    <string name="reason_overwritten">Ditulis ganti dalam Drive oleh muat naik</string>
     <string name="reason_and_time">%1$s · %2$s</string>
     <string name="view_text">Lihat teks</string>
     <string name="saved_damaged">Teks ini rosak pada telefon dan tidak dapat ditunjukkan.</string>
@@ -205,8 +205,8 @@
     <string name="change_unsaved">Teks nota yang terbuka tidak dapat disimpan. Kembali ke nota itu dahulu.</string>
     <string name="change_unreachable">Google Drive tidak dapat dihubungi untuk menyemak muat naik yang belum selesai. Tiada apa-apa yang diubah. Cuba lagi apabila ada sambungan internet.</string>
     <string name="change_sign_in_title">Log masuk ke akaun lama dahulu</string>
-    <string name="change_sign_in">Satu muat naik telah terganggu. Apl perlu menyemak dalam Drive sama ada muat naik itu telah menimpa suntingan daripada peranti lain. Belum ada apa-apa yang diubah.</string>
-    <string name="skip_check_explanation">Jika anda tidak dapat log masuk ke akaun itu lagi, anda boleh meneruskan tanpa semakan. Nota anda pada telefon ini tidak terjejas, tetapi jika suntingan daripada peranti lain telah ditimpa, apl tidak akan dapat menyelamatkannya.</string>
+    <string name="change_sign_in">Satu muat naik telah terganggu. Apl perlu menyemak dalam Drive sama ada muat naik itu telah menulis ganti suntingan daripada peranti lain. Belum ada apa-apa yang diubah.</string>
+    <string name="skip_check_explanation">Jika anda tidak dapat log masuk ke akaun itu lagi, anda boleh meneruskan tanpa semakan. Nota anda pada telefon ini tidak terjejas, tetapi jika suntingan daripada peranti lain telah ditulis ganti, apl tidak akan dapat menyelamatkannya.</string>
     <string name="skip_check">Teruskan tanpa semakan</string>
 
     <!-- With numbers -->
@@ -264,8 +264,8 @@
     <string name="symbol_task">Kotak semak</string>
     <string name="symbol_list">Item senarai</string>
     <string name="symbol_heading">Tajuk</string>
-    <string name="symbol_outdent">Kurangkan engsotan</string>
-    <string name="symbol_indent">Tambah engsotan</string>
+    <string name="symbol_outdent">Kurangkan inden</string>
+    <string name="symbol_indent">Tambah inden</string>
     <string name="symbol_bold">Huruf tebal</string>
     <string name="symbol_italic">Huruf condong</string>
     <string name="symbol_code">Kod</string>

@@ -7,7 +7,7 @@
     <string name="clear">გასუფთავება</string>
     <string name="connect">Google Drive-ის დაკავშირება</string>
     <string name="connect_short">დაკავშირება</string>
-    <string name="choose_folder">აირჩიეთ საქაღალდე</string>
+    <string name="choose_folder">საქაღალდის არჩევა</string>
     <string name="decide">გადაწყვეტა</string>
     <string name="delete">წაშლა</string>
     <string name="got_it">გასაგებია</string>
@@ -54,7 +54,7 @@
     <string name="notes">ჩანიშვნები</string>
     <string name="new_note">ახალი ჩანიშვნა</string>
     <string name="new_note_name">ახალი ჩანიშვნა.md</string>
-    <string name="no_notes">ჩანიშვნები ჯერ არ არის. პირველი ჩანიშვნის დასაწერად შეეხეთ +-ს.</string>
+    <string name="no_notes">ჩანიშვნები ჯერ არ არის. პირველი ჩანიშვნის დასაწერად შეეხეთ ნიშანს +.</string>
     <string name="date">თარიღი</string>
     <string name="sorted">დალაგება: %1$s</string>
     <string name="sort_newest">ჯერ უახლესი</string>
@@ -137,7 +137,7 @@
     <string name="event_name_replaced">სახელი ორივე მხარეს შეიცვალა, დარჩა Drive-ის სახელი</string>
     <string name="event_previous_name">სახელი ტელეფონზე: %1$s</string>
     <string name="event_not_in_drive">Drive-ში ვერ მოიძებნა</string>
-    <string name="event_history_unavailable">ვერ შემოწმდა, ხომ არ ჩანაცვლდა რომელიმე ცვლილება</string>
+    <string name="event_history_unavailable">ვერ შემოწმდა, ხომ არ დაიკარგა რომელიმე ცვლილება</string>
     <string name="event_failed">არ არის სინქრონიზებული</string>
 
     <!-- Trash and versions -->
@@ -205,8 +205,8 @@
     <string name="change_unsaved">გახსნილი ჩანიშვნის ტექსტის შენახვა ვერ მოხერხდა. ჯერ დაუბრუნდით მას.</string>
     <string name="change_unreachable">დაუსრულებელი ატვირთვის შესამოწმებლად Google Drive-თან დაკავშირება ვერ მოხერხდა. არაფერი შეცვლილა. სცადეთ ხელახლა, როცა კავშირი იქნება.</string>
     <string name="change_sign_in_title">ჯერ შედით ძველ ანგარიშში</string>
-    <string name="change_sign_in">ატვირთვა შეწყდა. აპმა უნდა შეამოწმოს Drive-ში, ხომ არ ჩაანაცვლა ამ ატვირთვამ სხვა მოწყობილობაზე შეტანილი ცვლილება. ჯერ არაფერი შეცვლილა.</string>
-    <string name="skip_check_explanation">თუ იმ ანგარიშში შესვლა აღარ შეგიძლიათ, შეგიძლიათ შემოწმების გარეშე გააგრძელოთ. თქვენს ჩანიშვნებს ამ ტელეფონზე არაფერი მოუვა, მაგრამ თუ სხვა მოწყობილობაზე შეტანილი ცვლილება ჩანაცვლდა, აპი მის აღდგენას ვერ შეძლებს.</string>
+    <string name="change_sign_in">ატვირთვა შეწყდა. აპმა უნდა შეამოწმოს Drive-ში, ხომ არ დაიკარგა ამის გამო სხვა მოწყობილობაზე შეტანილი ცვლილება. ჯერ არაფერი შეცვლილა.</string>
+    <string name="skip_check_explanation">თუ იმ ანგარიშში შესვლა აღარ შეგიძლიათ, შეგიძლიათ შემოწმების გარეშე გააგრძელოთ. თქვენს ჩანიშვნებს ამ ტელეფონზე არაფერი მოუვა, მაგრამ თუ სხვა მოწყობილობაზე შეტანილი ცვლილება დაიკარგა, აპი მის აღდგენას ვერ შეძლებს.</string>
     <string name="skip_check">შემოწმების გარეშე გაგრძელება</string>
 
     <!-- With numbers -->
