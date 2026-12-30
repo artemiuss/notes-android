@@ -1,6 +1,6 @@
 # Android notes with Google Drive sync: specification
 
-Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. Stages 1 and 2 were finished on the same day, and so was the first complete version of the app (stage 3). The functions planned for version 2 followed on 2026-12-30 as version 0.2.0.
+Status: approved 2026-12-29. Section 6 was revised after a design review and after experiments E1 and E2 on the same day. Stages 1 and 2 were finished on the same day, and so was the first complete version of the app (stage 3). The functions planned for version 2 followed on 2026-12-30 as version 0.2.0. Version 0.3.0 is the first one meant for the public, as an APK on GitHub.
 `notes-android` is the working name of the repository, not the name of the app.
 
 ## 1. Goal
@@ -58,6 +58,13 @@ On the computer, Google Drive for Windows syncs the folder, so files also change
 - a full screen mode;
 - files in old encodings are readable, and a copy in UTF-8 can be edited.
 
+**Added in 0.3.0:**
+- a save button and Ctrl+S, and a question before a changed note is closed. It is on by default and can be switched off, see section 7;
+- a tap on a link in the editor opens it, unless the keyboard is open or text is selected. Links are underlined. The option can be switched off, also for the formatted view. The same kinds of links can be opened as there;
+- ten more fonts: Cascadia Mono, Fira Mono, IBM Plex Mono, PT Mono, Roboto Mono, Source Code Pro, Ubuntu Mono, PT Sans, PT Serif and the serif font of the system;
+- a font for the note list, separate from the one for the text;
+- the size of the file, which can be switched off, and the full date and time of the last change in the list. A note that is synced, waits for the upload or is only on the phone has just an icon; other states are also written out.
+
 **Not included:** subfolders, attachments and images, Google Docs, automatic conflict merging, other cloud services.
 
 ## 4. Google Drive access
@@ -95,7 +102,7 @@ A false "yes" would be expensive, so:
 
 **Result on 2026-12-29: `drive.file` is not enough.** The app could open the selected folder itself and create a file in it. It could neither list, read, edit, rename nor trash any other file in the folder, whether the file was there before the selection or was added later, and whether it came from the web UI or from Google Drive for Windows.
 
-**Decision:** the personal version uses `drive`. Before publishing on Google Play, it is decided separately whether to go through verification.
+**Decision:** the app uses `drive`, in the personal and in the public build. Before publishing on Google Play, it is decided separately whether to go through verification.
 
 ### Experiment E2: how does the real Drive behave?
 
@@ -128,8 +135,18 @@ The scripts did not check saves from the owner's own editor.
 
 - **E1:** a separate External project in Testing mode. Authorization expires after 7 days there, which does not matter for a test.
 - **E2:** the project of the personal version. Personal mode allows the `drive` scope with a Desktop client.
-- **Personal version:** Personal mode, sign-in only with the owner's account. Whether it also allows an Android client must still be checked. The fallback is an unverified External project with a warning at sign-in. Also check whether one package name and signing key can be registered in two projects; if not, the personal build gets its own `applicationId` suffix.
-- **Google Play:** a separate External project. A Personal project cannot be converted later.
+- **Personal build:** the project of E2 in Personal mode. Only the owner's account can sign in.
+- **Public build:** an External project with the status "In production" that Google has not verified. Users see a warning at sign-in, and at most 100 people can connect Drive over the lifetime of the project. [Setup](google-cloud-setup.md).
+- **Google Play:** postponed. It needs the verification. A Personal project cannot be converted later.
+
+Google accepts an app ID with a signing key in one project only, and both builds are signed with the same key. They therefore have different app IDs:
+
+| Build | App ID | Project |
+|---|---|---|
+| public (default) | `io.github.artemiuss.mdnotes` | External |
+| personal (`-Pnotes.personal`) | `io.github.artemiuss.notes` | Personal mode |
+
+For Android these are two apps. They can be installed side by side, each with its own notes and settings, and neither updates to the other.
 
 ## 5. Structure
 
@@ -292,7 +309,7 @@ If Drive refuses to return such a text, the note waits and the app asks again in
 ### 6.7. When sync runs
 
 - when the app is opened and on pull-to-refresh;
-- a few seconds after the last edit;
+- a few seconds after the last edit. While the editor would still ask about the changes (section 7), an edit does not start a sync by itself; it does after the answer, or when the user leaves the app;
 - in the background when there is a network, at most once every 15 minutes (the Android minimum).
 
 Only one run is active at a time. After 429 and 5xx, the pauses between attempts grow. If a new sign-in is needed, the app shows this and keeps working offline. The documentation does not describe getting a token in the background without an open screen, so this is checked at stage 3.
@@ -311,6 +328,13 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 - The encoding of a file that is not UTF-8 is a guess: UTF-16 by its mark, otherwise Windows-1251 or Windows-1252, depending on whether the letters above 127 stand side by side. Because a guess can be wrong, the app never writes such a file. On request it makes a copy in UTF-8 as a new note.
 - In a new empty note, the keyboard appears immediately.
 
+**Saving and the question.** The text is saved on the phone by itself: a second after the last key, and at least every 5 seconds while the user types. This is the safety net and does not depend on the question.
+
+- By default, the app asks "Save the changes?" when a note is closed whose text differs from the one the user last agreed to. That is the text from when the note was opened, from the last tap on "Save", or from the last sync that changed the open note.
+- "Don't save" gives the note that text and its date back. The discarded text is kept under "Previous versions" for 30 days, and the message offers to undo the choice. A new note that was never saved with the button goes to the app trash instead. If the discarded text cannot be kept, nothing changes and the note stays open.
+- The question controls the text of the note, not what Drive may see. Changes are not sent at once while the answer is open, but a sync that runs for another reason uploads what has been saved by itself, and leaving the app sends it too. After "Don't save", the text from before is uploaded again.
+- If the app is stopped in the meantime, the text that was saved by itself stays, and there is no question the next time.
+
 - Undo goes back to the last sync that changed the open note, not further. Otherwise it could bring back a text that Drive has already replaced.
 - Texts from other apps are saved as a new note at once, before the editor opens and even while the app is locked.
 - The two versions of a conflict find each other by their names, because nothing else links them, also on another phone. After renaming one of them there is nothing to compare. "Keep this version" only moves the other note to the trash.
@@ -318,7 +342,7 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 
 ## 8. Privacy
 
-Data moves only between the phone and Google Drive. There is no server of our own, no analytics and no advertising. Texts, note names and tokens are never written to the system log.
+Data moves only between the phone and Google Drive. There is no server of our own, no analytics and no advertising. A tap on a link hands its address to the browser or the e-mail app. The [privacy policy](../PRIVACY.md) says this for users. Texts, note names and tokens are never written to the system log.
 
 ## 9. Testing
 
@@ -355,8 +379,9 @@ Stage 6 needs the app's own name and icon, a license, a privacy policy and a dev
 2. **Deleting an unchanged note in Drive** also removes it from the phone, into the app trash for 30 days.
 3. **Rendered Markdown** was moved to version 2 and came with 0.2.0.
 4. **Subfolders** are not supported in the first version.
-5. **Previous versions:** whenever a download replaces a text, the replaced text is kept on the phone for 30 days.
+5. **Previous versions:** whenever a download replaces a text, or the user chooses "Don't save", that text is kept on the phone for 30 days.
 6. **Changing the folder** removes from the phone only the notes whose text is confirmed in Drive.
+7. **Saving:** the app asks before it closes a changed note, and still saves by itself all the time. The question must never be a reason to lose text.
 
 ## Sources
 

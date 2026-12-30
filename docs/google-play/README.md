@@ -1,6 +1,6 @@
 # Publishing on Google Play: what it takes
 
-Status: postponed by the owner on 2026-12-30. Nothing has been submitted or bought. The license is decided (GPL-3.0). The next step would be the name; "Markfold" was suggested. The Google pages were read on 2026-12-30.
+Status: postponed by the owner on 2026-12-30. The app is published as an APK on GitHub instead. Nothing has been submitted to Google Play or bought. The license is decided (GPL-3.0). The next step would be the name; "Markfold" was suggested. The Google pages were read on 2026-12-30.
 
 ## The main question: access to Drive
 
@@ -12,9 +12,9 @@ The app needs the `drive` scope. The narrower `drive.file` does not show files t
 | Is a security assessment needed? | Needed "if you store or transmit restricted scope data on servers", and for apps that can access the data "from or through a third-party server" ([verification](https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification)) | the app has no server, so probably not. No page says so outright: **ask Google during the verification** |
 | How often? | At least every 12 months, if it is needed. No price on the pages that were read | a yearly cost would hardly make sense for a free app |
 | How long does it take? | "Can potentially take several weeks" | start before the closed test ends |
-| Without verification? | A warning at sign-in and at most 100 new users in the lifetime of the project ([audience](https://support.google.com/cloud/answer/15549945)) | enough for a closed test, not for a public release |
+| Without verification? | A warning at sign-in and at most 100 new users in the lifetime of the project ([audience](https://support.google.com/cloud/answer/15549945)) | enough for a closed test and for a small release on GitHub, not for Google Play |
 
-The Personal project of today's version cannot be converted. Publishing needs a new External project, with a new OAuth client for the key that Play signs with.
+The Personal project of the owner's build cannot be converted. The APK on GitHub gets an [External project](../google-cloud-setup.md). Google Play needs a verified one, with a new OAuth client for the key that Play signs with. Whether that can be the same project is not decided.
 
 ## What has to exist
 
@@ -24,9 +24,9 @@ The Personal project of today's version cannot be converted. Publishing needs a 
 | Own domain, verified in Search Console, with a home page and the privacy policy | owner | would be bought after the name is chosen. The verification asks for both on a domain of our own, and developers report that `github.io` is [not always accepted](https://discuss.google.dev/t/google-oauth-domain-not-found-for-verified-github-pages-domain/404025) |
 | Name of the app | owner | open. "Notes" alone cannot be found in the store |
 | License of the source code | owner | GPL-3.0, decided on 2026-12-30 |
-| External project in Google Cloud with an OAuth client | owner, with instructions | missing |
+| External project in Google Cloud with an OAuth client | owner, with [instructions](../google-cloud-setup.md) | missing |
 | Reasons for the scope and a demo video with the sign-in in English | can be prepared | after the name is chosen |
-| [Privacy policy](privacy-policy.md) | draft | contact and name are missing |
+| [Privacy policy](../../PRIVACY.md) | written for the release on GitHub | would need the new name and a copy on the own domain |
 | [Store texts](store-listing.md) in English and Russian | draft | name is missing |
 | Screenshots, icon 512 × 512, feature graphic 1024 × 500 | can be prepared | after the name is chosen |
 | App bundle (`.aab`) signed with an upload key | can be prepared | `./gradlew :app:bundleRelease` |
