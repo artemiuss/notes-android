@@ -57,4 +57,21 @@ class LostAnswersTest {
         }
         assertEquals(1, phone.stored.log.count { it.kind == Event.Kind.FAILED })
     }
+
+    /** Drive knows that the folder is in the trash, but its files still look as if they were there. */
+    @Test
+    fun `no note leaves the phone if the folder itself is in the trash`() {
+        val world = TableWorld()
+        world.synced("A.md", "one")
+        val late = object : Drive by world.drive {
+            override fun get(fileId: String) = world.drive.get(fileId)?.let { if (fileId == TABLE_FOLDER) it else it.copy(trashed = false) }
+        }
+        val engine = SyncEngine(world.notes, late)
+        val before = engine.planFolderChange()
+        assertEquals(1, before.confirmed.size)
+        world.drive.folders[TABLE_FOLDER] = true
+        assertEquals(0, engine.planFolderChange().confirmed.size)
+        engine.changeFolder(before, TABLE_ELSEWHERE, keepOthers = true)
+        assertEquals(listOf(tableHash("one")), world.notes.list().map { it.text })
+    }
 }
