@@ -42,7 +42,7 @@ class Notes(Phone):
 
     def expect_no_keyboard(self):
         """It would hide the button for a new note, and [screen] does not show it."""
-        self.wait("the keyboard to go", lambda _: "mInputShown=true" not in self.shell("dumpsys input_method"))
+        self.wait("the keyboard to go", lambda _: "mInputShown=false" in self.shell("dumpsys input_method", check=False))
 
     def leave_note_asked_or_not(self):
         self.tap(self.strings["back"])
