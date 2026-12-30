@@ -5,7 +5,7 @@
 ![Screenshots: the note list with a conflict where both versions are kept, the editor in the dark theme, the formatted view of a note, and the comparison of two versions](docs/images/screenshots.png)
 
 > [!NOTE]
-> **There is no release yet.** The app is being prepared for Google Play. You can build it yourself, but Google sign-in needs your own Google Cloud project. `notes-android` is a working name.
+> **There is no release yet.** The app is for personal use for now. You can build it yourself, but Google sign-in needs your own Google Cloud project. `notes-android` is a working name.
 
 ## The idea
 
@@ -56,7 +56,7 @@ This is a simplified view. The full decision table and the known limits are in t
 - [x] Drive client, checked against the real Google Drive
 - [x] Android app, tried on an emulator with the real Google Drive
 - [ ] Independent review
-- [ ] **Google Play:** a name of its own, the check of the Drive access by Google, a closed test ← next
+- [ ] **Google Play:** a name of its own, the check of the Drive access by Google, a closed test (postponed)
 
 ## Repository
 

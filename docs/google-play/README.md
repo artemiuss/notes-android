@@ -1,6 +1,6 @@
 # Publishing on Google Play: what it takes
 
-Status: the owner decided on 2026-12-30 to publish. Nothing has been submitted yet. The Google pages were read on 2026-12-30.
+Status: postponed by the owner on 2026-12-30. Nothing has been submitted or bought. The license is decided (GPL-3.0). The next step would be the name; "Markfold" was suggested. The Google pages were read on 2026-12-30.
 
 ## The main question: access to Drive
 
@@ -21,7 +21,7 @@ The Personal project of today's version cannot be converted. Publishing needs a 
 | What | Who | State |
 |---|---|---|
 | Developer account | owner | missing. For personal accounts created after 13 November 2023: a [closed test](https://support.google.com/googleplay/android-developer/answer/14151465) with at least 12 testers for 14 days in a row |
-| Own domain, verified in Search Console, with a home page and the privacy policy | owner | will be bought after the name is chosen. The verification asks for both on a domain of our own, and developers report that `github.io` is [not always accepted](https://discuss.google.dev/t/google-oauth-domain-not-found-for-verified-github-pages-domain/404025) |
+| Own domain, verified in Search Console, with a home page and the privacy policy | owner | would be bought after the name is chosen. The verification asks for both on a domain of our own, and developers report that `github.io` is [not always accepted](https://discuss.google.dev/t/google-oauth-domain-not-found-for-verified-github-pages-domain/404025) |
 | Name of the app | owner | open. "Notes" alone cannot be found in the store |
 | License of the source code | owner | GPL-3.0, decided on 2026-12-30 |
 | External project in Google Cloud with an OAuth client | owner, with instructions | missing |
