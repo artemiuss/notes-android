@@ -169,7 +169,7 @@
     <string name="theme_dark">Темна</string>
     <string name="typeface_monospace">Системски фонт со еднаква ширина</string>
     <string name="typeface_sans">Без серифи</string>
-    <string name="wrap_lines">Прекршувај ги долгите редови</string>
+    <string name="wrap_lines">Прелом на долгите редови</string>
     <string name="font_size">Големина на фонтот</string>
     <string name="font_size_value">%1$d sp</string>
     <string name="font_sample">- [ ] Полеј ги цвеќињата</string>
