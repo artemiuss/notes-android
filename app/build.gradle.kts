@@ -95,6 +95,13 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 
+    val commonmark = "0.33.0"
+    implementation("org.commonmark:commonmark:$commonmark")
+    implementation("org.commonmark:commonmark-ext-gfm-tables:$commonmark")
+    implementation("org.commonmark:commonmark-ext-gfm-strikethrough:$commonmark")
+    implementation("org.commonmark:commonmark-ext-task-list-items:$commonmark")
+    implementation("org.commonmark:commonmark-ext-autolink:$commonmark")
+
     // Not Room 3: the sync engine needs plain blocking transactions, and Room 3 has only suspending ones.
     implementation("androidx.room:room-runtime:2.8.5")
     ksp("androidx.room:room-compiler:2.8.5")

@@ -118,6 +118,44 @@ class EditorToolsTest : AppTest() {
         assertEquals("Milk and", shown)
     }
 
+    // --- reading -------------------------------------------------------------------------------------------------
+
+    @Test
+    fun `reading shows the formatted text, and editing goes on where it was`() {
+        open("# Shopping\n\n- [ ] **Milk**")
+        keyboard(10) { commitText(" list", 1) }
+        tapIcon(R.string.more_options)
+        tap(R.string.find_in_note)
+        tapIcon(R.string.read_note)
+        waitFor("Shopping list")
+        assertTrue(isShown("Milk"))
+        assertFalse(isShown("**Milk**"))
+        scenario.onActivity { assertEquals(null, it.findViewById(R.id.note_text)) }
+        assertTrue(compose.onAllNodes(hasContentDescription(text(R.string.undo))).fetchSemanticsNodes().isEmpty())
+        // A change from the computer is visible here, too, after the edit is saved.
+        pause(1_100)
+        waitUntil { saved == "# Shopping list\n\n- [ ] **Milk**" }
+        services.note("n", "Note.md", "# Shopping list\n\n- [ ] **Tea**", "2026-12-29T14:19:00Z")
+        waitFor("Tea")
+        scenario.recreate()
+        show()
+        waitFor("Tea")
+        assertFalse(isShown("**Tea**"))
+        tapIcon(R.string.edit_note)
+        assertEquals("# Shopping list\n\n- [ ] **Tea**", shown)
+        field { assertEquals(15, it.selectionStart) }
+        assertEquals("# Shopping list\n\n- [ ] **Tea**", saved)
+    }
+
+    @Test
+    fun `a text file has no formatted view`() {
+        services.note("n", "Note.txt", "# a", "2026-12-29T10:00:00Z")
+        start()
+        tap("Note.txt")
+        field { }
+        assertTrue(compose.onAllNodes(hasContentDescription(text(R.string.read_note))).fetchSemanticsNodes().isEmpty())
+    }
+
     // --- full screen ---------------------------------------------------------------------------------------------
 
     @Test

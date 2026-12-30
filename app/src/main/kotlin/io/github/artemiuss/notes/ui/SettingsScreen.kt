@@ -4,15 +4,19 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -30,6 +34,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
@@ -132,25 +137,39 @@ private fun SwitchRow(@StringRes label: Int, on: Boolean, onChange: (Boolean) ->
     Switch(on, onCheckedChange = null)
 }
 
-/** The file has lines of 80 characters, which fit no phone. Those after headings and rulers stay. */
+/** The license of the font has lines of 80 characters, which fit no phone. Those after headings and rulers stay. */
 private val LINE_BREAK = Regex("(?<![A-Z\\n-])\n(?![\\n-])")
 
-/** The license of the font asks to be distributed together with it. */
+private val LICENSES = listOf(
+    R.string.licenses_font to R.raw.jetbrains_mono_license,
+    R.string.licenses_commonmark to R.raw.commonmark_license,
+    R.string.licenses_autolink to R.raw.autolink_license,
+)
+
+/** The licenses ask to be distributed together with what they are for. */
 @Composable
 internal fun LicensesScreen(settings: Settings, snackbar: SnackbarHostState, onBack: () -> Unit) =
     BackScreen(stringResource(R.string.licenses), onBack, snackbar) { padding ->
         val resources = LocalResources.current
-        val text = remember(resources) {
-            resources.openRawResource(R.raw.jetbrains_mono_license).use { it.readBytes().decodeToString() }
-                .replace(LINE_BREAK, " ")
+        val texts = remember(resources) {
+            LICENSES.map { (_, file) ->
+                resources.openRawResource(file).use { it.readBytes().decodeToString() }.trim().replace(LINE_BREAK, " ")
+            }
         }
-        Column(Modifier.padding(padding)) {
-            Text(
-                stringResource(R.string.licenses_font),
-                Modifier.padding(horizontal = 16.dp),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            ReadOnlyText(text, settings.copy(typeface = NoteTypeface.SANS, fontSize = 14, wrapLines = true))
+        val style = settings.copy(typeface = NoteTypeface.SANS, fontSize = 14).noteTextStyle()
+        SelectionContainer(Modifier.padding(padding)) {
+            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp, 0.dp, 16.dp, 16.dp)) {
+                LICENSES.forEachIndexed { index, (title, _) ->
+                    item {
+                        Text(
+                            stringResource(title),
+                            Modifier.padding(top = if (index == 0) 0.dp else 32.dp, bottom = 12.dp).semantics { heading() },
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                    }
+                    items(pieces(texts[index])) { Text(it, style = style) }
+                }
+            }
         }
     }
 

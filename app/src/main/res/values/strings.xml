@@ -179,7 +179,7 @@
     <string name="show_previews">Show the beginning of the text</string>
     <string name="about">About</string>
     <string name="licenses">Licenses</string>
-    <string name="licenses_explanation">The font JetBrains Mono</string>
+    <string name="licenses_explanation">The font JetBrains Mono and the libraries for formatted text</string>
     <string name="licenses_font">JetBrains Mono, SIL Open Font License 1.1</string>
 
     <!-- Connecting and changing the folder -->
@@ -329,4 +329,10 @@
         <item quantity="one">%1$d unchanged line</item>
         <item quantity="other">%1$d unchanged lines</item>
     </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Read</string>
+    <string name="edit_note">Edit</string>
+    <string name="licenses_commonmark">commonmark-java, BSD 2-Clause License</string>
+    <string name="licenses_autolink">autolink-java, MIT License</string>
 </resources>

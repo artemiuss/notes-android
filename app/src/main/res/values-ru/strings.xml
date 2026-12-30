@@ -179,7 +179,7 @@
     <string name="show_previews">Показывать начало текста</string>
     <string name="about">О приложении</string>
     <string name="licenses">Лицензии</string>
-    <string name="licenses_explanation">Шрифт JetBrains Mono</string>
+    <string name="licenses_explanation">Шрифт JetBrains Mono и библиотеки для форматированного текста</string>
     <string name="licenses_font">JetBrains Mono, SIL Open Font License 1.1</string>
 
     <!-- Connecting and changing the folder -->
@@ -349,4 +349,10 @@
         <item quantity="many">%1$d строк без изменений</item>
         <item quantity="other">%1$d строки без изменений</item>
     </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Читать</string>
+    <string name="edit_note">Править</string>
+    <string name="licenses_commonmark">commonmark-java, BSD 2-Clause License</string>
+    <string name="licenses_autolink">autolink-java, MIT License</string>
 </resources>

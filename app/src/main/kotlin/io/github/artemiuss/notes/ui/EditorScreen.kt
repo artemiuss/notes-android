@@ -17,10 +17,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -28,6 +30,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -143,6 +146,8 @@ internal fun EditorScreen(
     val connection by model.services.connection.state.collectAsStateWithLifecycle()
     var renaming by rememberSaveable { mutableStateOf(false) }
     var fullScreen by rememberSaveable { mutableStateOf(false) }
+    var wantsToRead by rememberSaveable { mutableStateOf(false) }
+    val readingPlace = rememberLazyListState()
     val tools = NoteTools.remember()
 
     val view = LocalView.current
@@ -156,7 +161,10 @@ internal fun EditorScreen(
     val editable = state.content == EditorContent.Editable
     val noteId = state.note?.id
     val compare = compareAction(model, noteId, onCompare)
-    val finding = editable && tools.find.open
+    // In a .txt file, the characters of Markdown may mean something else.
+    val readable = editable && state.name.endsWith(".md", ignoreCase = true)
+    val reading = readable && wantsToRead
+    val finding = editable && !reading && tools.find.open
     BackHandler(fullScreen) { fullScreen = false }
     BackHandler(finding, tools::stopFinding)
     if (fullScreen) HideSystemBars()
@@ -189,14 +197,25 @@ internal fun EditorScreen(
                 actions = {
                     var open by remember { mutableStateOf(false) }
                     val close = { action: () -> Unit -> open = false; action() }
-                    if (editable) UndoButtons(session, tools)
+                    // A little closer together than usual, because the name needs the room.
+                    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 40.dp) {
+                        if (readable) {
+                            if (reading) IconAction(R.drawable.ic_edit, stringResource(R.string.edit_note)) { wantsToRead = false }
+                            else IconAction(R.drawable.ic_read, stringResource(R.string.read_note)) {
+                                if (finding) tools.stopFinding()
+                                tools.field?.hideKeyboard()
+                                wantsToRead = true
+                            }
+                        }
+                        if (editable && !reading) UndoButtons(session, tools)
+                    }
                     Box {
                         IconAction(R.drawable.ic_more, stringResource(R.string.more_options)) { open = true }
                         DropdownMenu(open, { open = false }) {
                             DropdownMenuItem(
                                 { Text(stringResource(R.string.find_in_note)) },
                                 { close(tools::startFinding) },
-                                enabled = editable,
+                                enabled = editable && !reading,
                             )
                             DropdownMenuItem(
                                 { Text(stringResource(R.string.rename)) },
@@ -261,14 +280,16 @@ internal fun EditorScreen(
             Box(Modifier.weight(1f), Alignment.TopStart) {
                 when (val content = state.content) {
                     EditorContent.Loading -> {}
-                    EditorContent.Editable -> NoteTextField(session, settings, focus = remember { editor.isNew }, tools)
+                    EditorContent.Editable ->
+                        if (reading) MarkdownText(session.text, settings, { model.show(Message(it)) }, state = readingPlace)
+                        else NoteTextField(session, settings, focus = remember { editor.isNew }, tools)
                     is EditorContent.ReadOnly -> ReadOnlyText(content.text, settings)
                     EditorContent.Damaged -> CenteredHint(stringResource(R.string.damaged_explanation))
                     EditorContent.Missing -> CenteredHint(stringResource(R.string.note_missing))
                 }
                 if (fullScreen) LeaveFullScreen { fullScreen = false }
             }
-            if (settings.symbolRow && editable && !finding && WindowInsets.isImeVisible) SymbolRow(tools)
+            if (settings.symbolRow && editable && !reading && !finding && WindowInsets.isImeVisible) SymbolRow(tools)
         }
     }
 

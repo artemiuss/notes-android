@@ -480,6 +480,11 @@ internal class NoteEditText(
         WindowCompat.getInsetsController(window, field).show(WindowInsetsCompat.Type.ime())
     }
 
+    fun hideKeyboard() {
+        session.keyboard = false
+        context.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(windowToken, 0)
+    }
+
     fun release() = session.detach(this)
 
     @SuppressLint("AppCompatCustomView")   // nothing of AppCompat is used
