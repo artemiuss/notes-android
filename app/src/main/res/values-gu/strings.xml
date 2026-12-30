@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">નોંધો</string>
+    <string name="back">પાછળ</string>
+    <string name="cancel">રદ કરો</string>
+    <string name="clear">સાફ કરો</string>
+    <string name="connect">Google Drive કનેક્ટ કરો</string>
+    <string name="connect_short">કનેક્ટ કરો</string>
+    <string name="choose_folder">ફોલ્ડર પસંદ કરો</string>
+    <string name="decide">નિર્ણય લો</string>
+    <string name="delete">ડિલીટ કરો</string>
+    <string name="got_it">સમજાઈ ગયું</string>
+    <string name="more_options">વધુ વિકલ્પો</string>
+    <string name="name">નામ</string>
+    <string name="open">ખોલો</string>
+    <string name="previous_versions">અગાઉના વર્ઝન</string>
+    <string name="rename">નામ બદલો</string>
+    <string name="restore">રિસ્ટોર કરો</string>
+    <string name="sort_selected">પસંદ કરેલું</string>
+    <string name="sign_in">સાઇન ઇન કરો</string>
+    <string name="sign_out">સાઇન આઉટ કરો</string>
+    <string name="sync">સિંક</string>
+    <string name="syncing">સિંક થઈ રહ્યું છે…</string>
+    <string name="trash">ટ્રેશ</string>
+    <string name="try_again">ફરી પ્રયાસ કરો</string>
+    <string name="undo">પૂર્વવત્ કરો</string>
+    <string name="yesterday">ગઈ કાલે</string>
+    <string name="last_sync">છેલ્લું સિંક: %1$s</string>
+    <string name="note_text">નોંધનું લખાણ</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">ટ્રેશમાં ખસેડી</string>
+    <string name="message_connect_first">નોંધો સિંક કરવા માટે Google Drive કનેક્ટ કરો</string>
+    <string name="message_failed">આ થઈ શક્યું નહીં. કશું બદલાયું નથી.</string>
+    <string name="message_folder">ફોલ્ડર “%1$s” કનેક્ટ થયું</string>
+    <string name="message_restored">“%1$s” નામથી રિસ્ટોર કરી</string>
+    <string name="message_signed_out">સાઇન આઉટ કર્યું</string>
+    <string name="message_settings_lost">સેટિંગ ખરાબ થઈ ગયા હતા, તેથી તેને ડિફૉલ્ટ પર રીસેટ કર્યા છે. પિન કરેલી નોંધો હવે પિન કરેલી નથી, પણ નોંધો પર કોઈ અસર થઈ નથી.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">વિરોધાભાસ: Driveનું વર્ઝન</string>
+    <string name="state_conflict_phone">વિરોધાભાસ: ફોનનું વર્ઝન</string>
+    <string name="state_damaged">આ ફોન પર ખરાબ થઈ ગઈ</string>
+    <string name="state_not_in_drive">Drive પર નથી</string>
+    <string name="state_only_on_phone">માત્ર આ ફોન પર</string>
+    <string name="state_recovered">પાછું મેળવેલું લખાણ</string>
+    <string name="state_removal_approved">આગલા સિંક વખતે દૂર થશે</string>
+    <string name="state_removal_asked">Drive પરથી દૂર કરી?</string>
+    <string name="state_synced">સિંક થયેલી</string>
+    <string name="state_waiting">અપલોડ થવાની બાકી</string>
+
+    <!-- Note list -->
+    <string name="notes">નોંધો</string>
+    <string name="new_note">નવી નોંધ</string>
+    <string name="new_note_name">નવી નોંધ.md</string>
+    <string name="no_notes">હજી કોઈ નોંધ નથી. પહેલી નોંધ લખવા માટે + પર ટૅપ કરો.</string>
+    <string name="date">તારીખ</string>
+    <string name="sorted">ક્રમ: %1$s</string>
+    <string name="sort_newest">નવી પહેલાં</string>
+    <string name="sort_oldest">જૂની પહેલાં</string>
+    <string name="sort_a_z">નામ, A થી Z</string>
+    <string name="sort_z_a">નામ, Z થી A</string>
+    <string name="search">શોધો</string>
+    <string name="search_hint">નામ અને લખાણમાં શોધો</string>
+    <string name="close_search">શોધ બંધ કરો</string>
+    <string name="nothing_found">“%1$s” માટે કશું મળ્યું નહીં</string>
+    <string name="banner_unsaved">“%1$s” નું લખાણ સાચવી શકાયું નથી. ઍપ બંધ કરશો નહીં; તે પ્રયાસ ચાલુ રાખે છે.</string>
+    <string name="banner_sign_in">સિંક બંધ થયું છે: Google તમને ફરી સાઇન ઇન કરવાનું કહે છે. તમારી નોંધો આ ફોન પર સલામત છે.</string>
+    <string name="banner_not_connected">તમારી નોંધો માત્ર આ ફોન પર છે. તેને સિંક કરવા માટે Google Drive કનેક્ટ કરો.</string>
+    <string name="banner_no_folder">તમારી નોંધો જેમાં છે તે Google Drive ફોલ્ડર પસંદ કરો.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">સાચવ્યું નથી</string>
+    <string name="editor_saving">સાચવી રહ્યાં છીએ…</string>
+    <string name="editor_waiting">ફોન પર સાચવ્યું, અપલોડ બાકી</string>
+    <string name="save_failed">લખાણ ફોન પર સાચવી શકાયું નથી. કદાચ ખાલી જગ્યા નથી. લખાણ હજી અહીં જ છે અને ઍપ પ્રયાસ ચાલુ રાખે છે. ઍપ બંધ કરશો નહીં.</string>
+    <string name="notice_conflict_copy">તમે ટાઇપ કરી રહ્યા હતા ત્યારે આ નોંધ Drive પર બદલાઈ ગઈ. તમારું લખાણ હવે આ અલગ કૉપિમાં છે. મૂળ નોંધમાં Driveનું વર્ઝન છે.</string>
+    <string name="notice_new_note">તમે ટાઇપ કરી રહ્યા હતા ત્યારે મૂળ નોંધ દૂર કરવામાં આવી. તમારું લખાણ નવી નોંધ “%1$s” તરીકે સાચવ્યું છે.</string>
+    <string name="notice_removed">આ નોંધ દૂર કરવામાં આવી છે અને ટ્રેશમાં છે. જો તમે લખાણ બદલશો, તો તે નવી નોંધ બનશે.</string>
+    <string name="mark_conflict_phone">આ નોંધ આ ફોન પર અને Drive પર, બન્ને જગ્યાએ બદલાઈ હતી. આ કૉપિમાં આ ફોનનું વર્ઝન છે; મૂળ નોંધમાં Driveનું વર્ઝન છે. બન્ને રાખવામાં આવ્યાં છે.</string>
+    <string name="mark_conflict_drive">આ નોંધ આ ફોન પર અને Drive પર, બન્ને જગ્યાએ બદલાઈ હતી. આ Driveનું વર્ઝન છે; આ ફોનનું વર્ઝન અલગ કૉપિમાં છે. બન્ને રાખવામાં આવ્યાં છે.</string>
+    <string name="mark_recovered">આ લખાણ બીજા ડિવાઇસ પર લખાયું હતું અને એક અપલોડથી ઓવરરાઇટ થઈ ગયું હતું. ઍપે તેને અલગ નોંધ તરીકે સાચવ્યું છે.</string>
+    <string name="mark_recovered_several">કદાચ કોઈ અપલોડથી બીજા ડિવાઇસનાં લખાણ ઓવરરાઇટ થયાં હશે. તે 30 દિવસ સુધી આ નોંધના અગાઉના વર્ઝનમાં રહેશે.</string>
+    <string name="mark_removal_asked">Drive ફોલ્ડરમાંથી એકસાથે ઘણી નોંધો ગાયબ થઈ ગઈ છે અને આ તેમાંની એક છે.</string>
+    <string name="read_only_not_utf8">આ ફાઇલ UTF-8માં નથી, તેથી તેને અહીં માત્ર વાંચી શકાય છે. કેટલાક અક્ષરો ખોટા દેખાઈ શકે છે. UTF-8 કૉપિમાં ફેરફાર કરી શકાય છે અને આ ફાઇલ જેમની તેમ રહે છે.</string>
+    <string name="read_only_too_large">આ ફાઇલ 2 MB કરતાં મોટી છે, તેથી તેને અહીં માત્ર વાંચી શકાય છે.</string>
+    <string name="damaged_explanation">આ નોંધનું લખાણ આ ફોન પર ખરાબ થઈ ગયું છે. જો નોંધ Drive પર હોય, તો આગલું સિંક તેને ફરી ડાઉનલોડ કરશે. અગાઉના વર્ઝન પણ જુઓ.</string>
+    <string name="note_missing">આ નોંધ હવે અસ્તિત્વમાં નથી. ટ્રેશમાં જુઓ.</string>
+    <string name="redo">ફરી કરો</string>
+    <string name="find_in_note">નોંધમાં શોધો</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">પાછલું પરિણામ</string>
+    <string name="find_next">આગલું પરિણામ</string>
+    <string name="line_numbers">લાઇન નંબર</string>
+    <string name="current_line">વર્તમાન લાઇન હાઇલાઇટ કરો</string>
+    <string name="highlight">Markdown હાઇલાઇટ કરો</string>
+    <string name="auto_indent">નવી લાઇનમાં પાછલી લાઇન જેવું ઇન્ડેન્ટ રાખો</string>
+    <string name="auto_capitals">વાક્યનો પહેલો અક્ષર કેપિટલ કરો</string>
+    <string name="suggestions">શબ્દો સૂચવો અને સુધારો</string>
+    <string name="line_spacing">લાઇન વચ્ચેનું અંતર</string>
+    <string name="line_spacing_tight">ઓછું</string>
+    <string name="line_spacing_normal">સામાન્ય</string>
+    <string name="line_spacing_wide">વધુ</string>
+
+    <!-- Sync -->
+    <string name="sync_now">હમણાં સિંક કરો</string>
+    <string name="never_synced">હજી સિંક કર્યું નથી</string>
+    <string name="last_success">છેલ્લું સફળ સિંક: %1$s</string>
+    <string name="needs_attention">ધ્યાન આપવું જરૂરી</string>
+    <string name="activity">પ્રવૃત્તિ</string>
+    <string name="no_activity">હજી કશું થયું નથી.</string>
+    <string name="result_finished">કોઈ સમસ્યા વિના પૂરું થયું</string>
+    <string name="result_no_folder">Google Driveનું કોઈ ફોલ્ડર કનેક્ટ કરેલું નથી. નોંધો માત્ર આ ફોન પર છે.</string>
+    <string name="result_already_running">બીજું સિંક હજી ચાલુ હતું.</string>
+    <string name="result_cancelled">સિંકમાં વિક્ષેપ આવ્યો. આગલું સિંક તેને આગળ વધારશે.</string>
+    <string name="result_folder_unavailable">ફોલ્ડર Drive પર ઉપલબ્ધ નથી અથવા ત્યાંના ટ્રેશમાં છે. આ કારણે કોઈ નોંધ બદલવામાં આવી નથી.</string>
+    <string name="result_sign_in_needed">Google તમને ફરી સાઇન ઇન કરવાનું કહે છે. ત્યાં સુધી ફેરફારો ફોન પર જ રહેશે.</string>
+    <string name="result_drive_error">Google Drive સુધી પહોંચી શકાયું નથી અથવા તેણે વિનંતી નકારી. ફેરફારો ફોન પર જ રહેશે અને પછીથી મોકલવામાં આવશે.</string>
+    <string name="database_unreadable">આ ફોન પરની નોંધો વાંચી શકાતી નથી. ઍપે કશું બદલ્યું કે ડિલીટ કર્યું નથી. ઍપ બંધ કરીને ફરી ખોલો. જો તમે જૂનું વર્ઝન ઇન્સ્ટૉલ કર્યું હોય, તો નવું વર્ઝન ફરી ઇન્સ્ટૉલ કરો.</string>
+    <string name="result_storage_error">ફોન નોંધો સાચવી શક્યો નથી. ખાલી જગ્યા છે કે નહીં તે ચેક કરો.</string>
+    <string name="not_in_drive_explanation">ફાઇલ કાયમ માટે ડિલીટ કરવામાં આવી છે અથવા ઍપ પાસે હવે તેનો ઍક્સેસ નથી. નોંધ હજી આ ફોન પર છે.</string>
+    <string name="delete_from_phone">ફોન પરથી ડિલીટ કરો</string>
+    <string name="upload_again">Drive પર ફરી અપલોડ કરો</string>
+    <string name="removals_explanation">તે હજી આ ફોન પર છે. શું તેને જાણી જોઈને દૂર કરવામાં આવી હતી?</string>
+    <string name="remove_from_phone">હા, ટ્રેશમાં ખસેડો</string>
+    <string name="keep_and_upload">ના, ફરી અપલોડ કરો</string>
+    <string name="event_uploaded">અપલોડ કરી</string>
+    <string name="event_downloaded">ડાઉનલોડ કરી</string>
+    <string name="event_created">Drive પર બનાવી</string>
+    <string name="event_trashed">Driveના ટ્રેશમાં ખસેડી</string>
+    <string name="event_removed">આ ફોનના ટ્રેશમાં ખસેડી</string>
+    <string name="event_deletion_cancelled">ડિલીટ કરવાનું રદ કર્યું, નોંધ Drive પર બદલાઈ હતી</string>
+    <string name="event_conflict">વિરોધાભાસ, બન્ને વર્ઝન રાખ્યાં</string>
+    <string name="event_recovered">ઓવરરાઇટ થયેલું લખાણ પાછું મેળવ્યું</string>
+    <string name="event_renamed">Drive પર નામ બદલ્યું</string>
+    <string name="event_name_replaced">નામ બન્ને બાજુ બદલાયું, Driveનું નામ રાખ્યું</string>
+    <string name="event_previous_name">ફોન પરનું નામ: %1$s</string>
+    <string name="event_not_in_drive">Drive પર મળી નથી</string>
+    <string name="event_history_unavailable">કોઈ ફેરફાર ઓવરરાઇટ થયો હતો કે નહીં તે ચેક કરી શકાયું નથી</string>
+    <string name="event_failed">સિંક થઈ નથી</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">નોંધો આ ટ્રેશમાં 30 દિવસ સુધી રહે છે.</string>
+    <string name="trash_empty">ટ્રેશ ખાલી છે. ડિલીટ કરેલી નોંધો અહીં 30 દિવસ સુધી રહે છે.</string>
+    <string name="versions_hint">સિંકે જેની જગ્યાએ બીજું લખાણ મૂક્યું તે લખાણ અને તમે ન સાચવેલા ફેરફારો અહીં 30 દિવસ સુધી રહે છે. “રિસ્ટોર કરો” પર ટૅપ કરવાથી નવી નોંધ બને છે.</string>
+    <string name="versions_empty">અગાઉના કોઈ વર્ઝન નથી. સિંક જેની જગ્યાએ બીજું લખાણ મૂકે તે લખાણ અને તમે ન સાચવેલા ફેરફારો અહીં 30 દિવસ સુધી રહે છે.</string>
+    <string name="reason_deleted_on_phone">આ ફોન પર ડિલીટ કરી</string>
+    <string name="reason_removed_in_drive">Drive પર ડિલીટ કરી અથવા ખસેડી</string>
+    <string name="reason_folder_changed">Drive ફોલ્ડર અથવા એકાઉન્ટ બદલાયું</string>
+    <string name="reason_previous_version">તેની જગ્યાએ Driveનું વર્ઝન આવ્યું</string>
+    <string name="reason_overwritten">Drive પર એક અપલોડથી ઓવરરાઇટ થયું</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">લખાણ જુઓ</string>
+    <string name="saved_damaged">આ લખાણ ફોન પર ખરાબ થઈ ગયું છે અને બતાવી શકાતું નથી.</string>
+    <string name="saved_missing">આ આઇટમ હવે ટ્રેશમાં નથી.</string>
+
+    <!-- Settings -->
+    <string name="settings">સેટિંગ</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">તેના વિના નોંધો માત્ર આ ફોન પર રહે છે</string>
+    <string name="account">એકાઉન્ટ</string>
+    <string name="folder">ફોલ્ડર</string>
+    <string name="no_folder">હજી પસંદ કર્યું નથી</string>
+    <string name="sign_out_explanation">નોંધોનું શું થશે તે ઍપ પહેલાં બતાવશે</string>
+    <string name="theme">થીમ</string>
+    <string name="theme_system">સિસ્ટમ મુજબ</string>
+    <string name="theme_light">લાઇટ</string>
+    <string name="theme_dark">ડાર્ક</string>
+    <string name="typeface_monospace">સિસ્ટમનો મોનોસ્પેસ</string>
+    <string name="typeface_sans">સૅન્સ સેરિફ</string>
+    <string name="wrap_lines">લાંબી લાઇન રૅપ કરો</string>
+    <string name="font_size">ફૉન્ટનું કદ</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] છોડને પાણી આપવું</string>
+    <string name="lists">સૂચિઓ</string>
+    <string name="density_comfortable">મોકળાશવાળી</string>
+    <string name="density_compact">કૉમ્પૅક્ટ, સ્ક્રીન પર વધુ નોંધો</string>
+    <string name="show_previews">લખાણની શરૂઆત બતાવો</string>
+    <string name="about">વિશે</string>
+    <string name="licenses">લાઇસન્સ</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">ઍપ તમારી નોંધોને તમે પસંદ કરેલા Google Drive ફોલ્ડરમાં સામાન્ય .md અને .txt ફાઇલો તરીકે રાખે છે.</string>
+    <string name="sign_in_privacy">Google તમારી પાસે Google Driveનો ઍક્સેસ માગશે. નોંધો માત્ર આ ફોન અને Google Drive વચ્ચે જ આવ-જા કરે છે.</string>
+    <string name="sign_in_google">Google વડે સાઇન ઇન કરો</string>
+    <string name="sign_in_refused">ઍક્સેસ આપવામાં આવ્યો નથી. તેના વિના સિંક થઈ શકતું નથી.</string>
+    <string name="drive_unreachable">Google Drive સુધી પહોંચી શકાયું નથી. ઇન્ટરનેટ કનેક્શન ચેક કરો.</string>
+    <string name="my_drive">મારી ડ્રાઇવ</string>
+    <string name="folder_explanation">તમારી નોંધોવાળું ફોલ્ડર ખોલો. તેની .md અને .txt ફાઇલો સિંક થાય છે; સબફોલ્ડર સિંક થતાં નથી.</string>
+    <string name="no_subfolders">અહીં કોઈ સબફોલ્ડર નથી</string>
+    <string name="use_this_folder">આ ફોલ્ડર વાપરો</string>
+    <string name="connect_folder">ફોલ્ડર કનેક્ટ કરો</string>
+    <string name="change_folder">ફોલ્ડર બદલો</string>
+    <string name="new_folder">નવું ફોલ્ડર: %1$s</string>
+    <string name="old_folder">વર્તમાન ફોલ્ડર: %1$s</string>
+    <string name="checking_notes">કઈ નોંધો Drive પર સલામત છે તે ચેક કરી રહ્યાં છીએ…</string>
+    <string name="changing_folder">અધૂરા અપલોડ ચેક કરી રહ્યાં છીએ અને કનેક્શન બદલી રહ્યાં છીએ…</string>
+    <string name="no_notes_affected">આ ફોન પર કોઈ નોંધ નથી, તેથી અહીં કશું બદલાશે નહીં.</string>
+    <string name="confirmed_explanation">તે આ ફોન પરથી ઍપના ટ્રેશમાં ખસેડાશે અને ત્યાં 30 દિવસ સુધી રહેશે. Drive પરની ફાઇલોમાં કોઈ ફેરફાર થશે નહીં.</string>
+    <string name="others_explanation">તેમનું લખાણ Drive પર નથી અથવા તે ચેક કરી શકાયું નથી. તેમની એકમાત્ર કૉપિ કદાચ આ ફોન પર જ છે.</string>
+    <string name="others_keep">તેને રાખો અને નવા ફોલ્ડરમાં અપલોડ કરો</string>
+    <string name="others_keep_sign_out">તેને આ ફોન પર રાખો</string>
+    <string name="others_trash">તેને 30 દિવસ માટે ઍપના ટ્રેશમાં ખસેડો</string>
+    <string name="change_unsaved">ખુલ્લી નોંધનું લખાણ સાચવી શકાયું નથી. પહેલાં તે નોંધ પર પાછા જાઓ.</string>
+    <string name="change_unreachable">અધૂરું અપલોડ ચેક કરવા માટે Google Drive સુધી પહોંચી શકાયું નથી. કશું બદલાયું નથી. ઇન્ટરનેટ કનેક્શન હોય ત્યારે ફરી પ્રયાસ કરો.</string>
+    <string name="change_sign_in_title">પહેલાં જૂના એકાઉન્ટમાં સાઇન ઇન કરો</string>
+    <string name="change_sign_in">એક અપલોડમાં વિક્ષેપ આવ્યો હતો. તેનાથી બીજા ડિવાઇસનો ફેરફાર ઓવરરાઇટ થયો છે કે નહીં તે ઍપે Drive પર ચેક કરવું પડશે. હજી કશું બદલાયું નથી.</string>
+    <string name="skip_check_explanation">જો તમે હવે તે એકાઉન્ટમાં સાઇન ઇન ન કરી શકતા હો, તો તમે ચેક કર્યા વિના આગળ વધી શકો છો. આ ફોન પરની તમારી નોંધો પર કોઈ અસર થશે નહીં, પણ જો બીજા ડિવાઇસનો ફેરફાર ઓવરરાઇટ થયો હશે, તો ઍપ તેને પાછો મેળવી શકશે નહીં.</string>
+    <string name="skip_check">ચેક કર્યા વિના આગળ વધો</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">સિંક, %1$d નોંધ પર ધ્યાન આપવું જરૂરી છે</item>
+        <item quantity="other">સિંક, %1$d નોંધો પર ધ્યાન આપવું જરૂરી છે</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive ફોલ્ડરમાંથી %1$d નોંધ ગાયબ થઈ ગઈ છે. શું તેને જાણી જોઈને દૂર કરવામાં આવી હતી?</item>
+        <item quantity="other">Drive ફોલ્ડરમાંથી %1$d નોંધો ગાયબ થઈ ગઈ છે. શું તેમને જાણી જોઈને દૂર કરવામાં આવી હતી?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive ફોલ્ડરમાંથી %1$d નોંધ ગાયબ થઈ ગઈ છે</item>
+        <item quantity="other">Drive ફોલ્ડરમાંથી %1$d નોંધો ગાયબ થઈ ગઈ છે</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d નોંધ સિંક થઈ શકી નથી. આગલું સિંક ફરી પ્રયાસ કરશે.</item>
+        <item quantity="other">%1$d નોંધો સિંક થઈ શકી નથી. આગલું સિંક ફરી પ્રયાસ કરશે.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d દિવસ બાકી</item>
+        <item quantity="other">%1$d દિવસ બાકી</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">આ ફોન પરની %1$d નોંધ આ ફોલ્ડરમાં અપલોડ થશે. ફોલ્ડરમાંની નોંધો ડાઉનલોડ થશે. કશું ડિલીટ થશે નહીં.</item>
+        <item quantity="other">આ ફોન પરની %1$d નોંધો આ ફોલ્ડરમાં અપલોડ થશે. ફોલ્ડરમાંની નોંધો ડાઉનલોડ થશે. કશું ડિલીટ થશે નહીં.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d નોંધ Drive પર સલામત છે</item>
+        <item quantity="other">%1$d નોંધો Drive પર સલામત છે</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d નોંધ કદાચ માત્ર આ ફોન પર છે</item>
+        <item quantity="other">%1$d નોંધો કદાચ માત્ર આ ફોન પર છે</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">સૌથી ઉપર પિન કરો</string>
+    <string name="unpin">અનપિન કરો</string>
+    <string name="pinned">પિન કરેલી</string>
+    <string name="share">શેર કરો</string>
+    <string name="share_empty">શેર કરવા માટે કોઈ લખાણ નથી</string>
+    <string name="share_too_long">આ નોંધ એટલી લાંબી છે કે Android તેને બીજી ઍપમાં મોકલી શકતું નથી</string>
+    <string name="received_empty">કશું સાચવ્યું નથી: તેમાં કોઈ લખાણ નહોતું</string>
+    <string name="received_not_saved">શેર કરેલું લખાણ સાચવી શકાયું નથી. કદાચ ખાલી જગ્યા નથી. ઍપ બંધ કરશો નહીં; તે પ્રયાસ ચાલુ રાખે છે.</string>
+    <string name="behaviour">ઍપ</string>
+    <string name="app_lock">ઍપ લૉક</string>
+    <string name="app_lock_explanation">તમે ઍપ ખોલો ત્યારે ફોનની ફિંગરપ્રિન્ટ, ચહેરો અથવા PIN માગે છે. જો તમારો અનલૉક કરેલો ફોન બીજા કોઈના હાથમાં હોય, તો આ તેમનાથી નોંધો છુપાવે છે. તે નોંધોને એન્ક્રિપ્ટ કરતું નથી.</string>
+    <string name="open_last">છેલ્લી નોંધ ખોલો</string>
+    <string name="open_last_explanation">તમે ઍપ છોડી ત્યારે ખુલ્લી હતી તે નોંધથી શરૂ કરો</string>
+    <string name="language">ભાષા</string>
+    <string name="language_explanation">આ ઍપ માટે ફોનના સેટિંગ ખોલે છે</string>
+    <string name="version">વર્ઝન %1$s</string>
+    <string name="source_code">સોર્સ કોડ</string>
+    <string name="locked">તમારી નોંધો લૉક કરેલી છે</string>
+    <string name="unlock">અનલૉક કરો</string>
+    <string name="unlock_title">તમારી નોંધો અનલૉક કરો</string>
+    <string name="lock_on_title">ઍપ લૉક ચાલુ કરો</string>
+    <string name="lock_off_title">ઍપ લૉક બંધ કરો</string>
+    <string name="message_no_screen_lock">પહેલાં ફોનના સેટિંગમાં PIN, પૅટર્ન અથવા પાસવર્ડ સેટ કરો. ઍપ લૉક તેનો ઉપયોગ કરે છે.</string>
+    <string name="message_lock_off">ઍપ લૉક હવે બંધ છે, કારણ કે ફોનમાં હવે સ્ક્રીન લૉક નથી</string>
+    <string name="symbol_row">કીબોર્ડની ઉપર ચિહ્નોની હરોળ</string>
+    <string name="symbol_task">ચેકબૉક્સ</string>
+    <string name="symbol_list">સૂચિની આઇટમ</string>
+    <string name="symbol_heading">હેડિંગ</string>
+    <string name="symbol_outdent">ઇન્ડેન્ટ ઘટાડો</string>
+    <string name="symbol_indent">ઇન્ડેન્ટ વધારો</string>
+    <string name="symbol_bold">બોલ્ડ</string>
+    <string name="symbol_italic">ઇટાલિક</string>
+    <string name="symbol_code">કોડ</string>
+    <string name="symbol_quote">અવતરણ</string>
+    <string name="symbol_link">લિંક</string>
+    <string name="symbol_strike">સ્ટ્રાઇકથ્રૂ</string>
+    <string name="full_screen">પૂર્ણ સ્ક્રીન</string>
+    <string name="leave_full_screen">પૂર્ણ સ્ક્રીનમાંથી બહાર નીકળો</string>
+    <string name="copy_as_utf8">ફેરફાર કરી શકાય તેવી કૉપિ બનાવો</string>
+    <string name="widget_description">નવી નોંધ શરૂ કરે છે</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">સરખાવો</string>
+    <string name="compare_with_other">બીજા વર્ઝન સાથે સરખાવો</string>
+    <string name="compare_from_drive">Drive પરથી</string>
+    <string name="compare_from_phone">આ ફોન પરથી</string>
+    <string name="compare_from_device">“%1$s” પરથી</string>
+    <string name="compare_original">મૂળ નોંધ</string>
+    <string name="compare_copy">વિરોધાભાસવાળી કૉપિ</string>
+    <string name="compare_previous">અગાઉનું વર્ઝન</string>
+    <string name="compare_current">વર્તમાન લખાણ</string>
+    <string name="compare_choose">“%1$s” ના બીજા ઘણા વર્ઝન છે. તમે તેને કયા વર્ઝન સાથે સરખાવવા માગો છો?</string>
+    <string name="compare_nothing">આ નોંધનું હવે બીજું કોઈ વર્ઝન નથી. કદાચ તેનું નામ બદલાયું હશે, તેને ખસેડી હશે અથવા ડિલીટ કરી હશે.</string>
+    <string name="compare_gone">“%1$s” હવે અસ્તિત્વમાં નથી. ટ્રેશમાં જુઓ.</string>
+    <string name="compare_damaged">“%1$s” નું લખાણ આ ફોન પર ખરાબ થઈ ગયું છે, તેથી તેને સરખાવી શકાતું નથી.</string>
+    <string name="compare_open">“%1$s” ખોલો</string>
+    <string name="compare_same">બન્ને લખાણ સરખાં છે.</string>
+    <string name="compare_same_line_breaks">બન્ને લખાણ સરખાં છે. ફાઇલોમાં માત્ર લાઇન બ્રેક સાચવવાની રીતનો તફાવત છે: Windows જેવી અથવા બીજી સિસ્ટમ જેવી.</string>
+    <string name="compare_same_mark">બન્ને લખાણ સરખાં છે. ફાઇલોમાં માત્ર લાઇન બ્રેક સાચવવાની રીતનો અથવા શરૂઆતના અદૃશ્ય ચિહ્નનો તફાવત છે.</string>
+    <string name="compare_same_unreadable">જે બતાવી શકાય છે તે સરખું છે, પણ ફાઇલો સરખી નથી. તેમાંની ઓછામાં ઓછી એક UTF-8માં નથી.</string>
+    <string name="compare_rough">આ લખાણો ઘણાં અલગ છે, તેથી બન્નેમાં હોય તેવી કેટલીક લાઇન બદલાયેલી બતાવવામાં આવી શકે છે.</string>
+    <string name="compare_not_utf8">UTF-8 નથી, કેટલાક અક્ષરો ખોટા હોઈ શકે છે</string>
+    <string name="compare_unsaved">હજી સાચવ્યું નથી. સચવાય ત્યાં સુધી બન્ને વર્ઝન રાખવાં જરૂરી છે.</string>
+    <string name="compare_with_current">વર્તમાન લખાણ સાથે સરખાવો</string>
+    <string name="compare_removed_lines">દૂર કરેલી લાઇન આ વર્ઝનની છે:</string>
+    <string name="compare_added_lines">ઉમેરેલી લાઇન આ વર્ઝનની છે:</string>
+    <string name="compare_removed_line">દૂર કરી: %1$s</string>
+    <string name="compare_added_line">ઉમેરી: %1$s</string>
+    <string name="compare_empty_line">ખાલી લાઇન</string>
+    <string name="compare_unfold">આ લાઇન બતાવો</string>
+    <string name="compare_keep">આ વર્ઝન રાખો</string>
+    <string name="compare_keep_title">માત્ર એક વર્ઝન રાખીએ?</string>
+    <string name="compare_keep_text">“%1$s” ટ્રેશમાં ખસેડાશે, જ્યાંથી તમે તેને 30 દિવસ સુધી રિસ્ટોર કરી શકો છો.\n\n“%2$s” જેમ છે તેમ જ રહેશે.</string>
+    <string name="compare_move_to_trash">ટ્રેશમાં ખસેડો</string>
+    <string name="compare_changed">નોંધોમાંની એક હમણાં જ બદલાઈ, તેથી કશું ખસેડવામાં આવ્યું નથી. સરખામણી ફરી જુઓ.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d લાઇન માત્ર આ વર્ઝનમાં છે</item>
+        <item quantity="other">%1$d લાઇન માત્ર આ વર્ઝનમાં છે</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d લાઇન બદલાઈ નથી</item>
+        <item quantity="other">%1$d લાઇન બદલાઈ નથી</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">વાંચો</string>
+    <string name="edit_note">ફેરફાર કરો</string>
+    <string name="typeface_serif">સેરિફ</string>
+    <string name="font">ફૉન્ટ</string>
+    <string name="list_font">નોંધોની સૂચિનો ફૉન્ટ</string>
+    <string name="show_sizes">ફાઇલનું કદ બતાવો</string>
+    <string name="open_links">લિંક: નીચે લીટી દોરો અને ટૅપ કરવાથી ખોલો</string>
+    <string name="licenses_explanation">ફૉન્ટ અને ફૉર્મેટ કરેલા લખાણ માટેની લાઇબ્રેરી</string>
+    <string name="save">સાચવો</string>
+    <string name="do_not_save">સાચવશો નહીં</string>
+    <string name="save_question">ફેરફારો સાચવીએ?</string>
+    <string name="save_question_text">જો તમે સાચવશો નહીં, તો નોંધમાં પહેલાંનું લખાણ પાછું આવશે. તમે ટાઇપ કરેલું લખાણ “અગાઉના વર્ઝન” હેઠળ 30 દિવસ સુધી રહેશે.</string>
+    <string name="save_question_new">જો તમે સાચવશો નહીં, તો નવી નોંધ ટ્રેશમાં ખસેડાશે અને ત્યાં 30 દિવસ સુધી રહેશે.</string>
+    <string name="message_discarded">ફેરફારો સાચવ્યા નથી</string>
+    <string name="reason_discarded">નોંધ બંધ કરતી વખતે સાચવ્યું નહોતું</string>
+    <string name="confirm_changes">બદલાયેલી નોંધ બંધ કરતાં પહેલાં પૂછો</string>
+    <string name="confirm_changes_explanation">“સાચવો” પર ટૅપ કર્યા પછી પૂછતું નથી. તમે ટાઇપ કરો ત્યારે પણ લખાણ આપમેળે સચવાય છે, તેથી ઍપ બંધ થઈ જાય તો પણ કશું ખોવાતું નથી.</string>
+    <string name="separators">નોંધો વચ્ચે લીટીઓ</string>
+    <string name="sign_in_other_account">તમારી નોંધોનું ફોલ્ડર આ એકાઉન્ટનું નથી. તે ફોલ્ડરવાળું એકાઉન્ટ પસંદ કરો અથવા પહેલાં સેટિંગમાં સાઇન આઉટ કરો.</string>
+    <string name="sign_in_not_available">Google આ ફોન પર અથવા ઍપના આ વર્ઝન માટે સાઇન ઇન કરવાની મંજૂરી આપતું નથી. તેના માટે Google Play સેવાઓ જરૂરી છે. તમારી નોંધો ફોન પર જ રહે છે.</string>
+    <string name="message_setting_failed">સેટિંગ સાચવી શકાયું નથી. શું ફોનનું સ્ટોરેજ ભરાઈ ગયું છે?</string>
+</resources>

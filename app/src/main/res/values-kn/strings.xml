@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="back">ಹಿಂದೆ</string>
+    <string name="cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="clear">ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="connect">Google Drive ಕನೆಕ್ಟ್ ಮಾಡಿ</string>
+    <string name="connect_short">ಕನೆಕ್ಟ್ ಮಾಡಿ</string>
+    <string name="choose_folder">ಫೋಲ್ಡರ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="decide">ನಿರ್ಧರಿಸಿ</string>
+    <string name="delete">ಅಳಿಸಿ</string>
+    <string name="got_it">ಅರ್ಥವಾಯಿತು</string>
+    <string name="more_options">ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು</string>
+    <string name="name">ಹೆಸರು</string>
+    <string name="open">ತೆರೆಯಿರಿ</string>
+    <string name="previous_versions">ಹಿಂದಿನ ಆವೃತ್ತಿಗಳು</string>
+    <string name="rename">ಮರುಹೆಸರಿಸಿ</string>
+    <string name="restore">ಮರುಸ್ಥಾಪಿಸಿ</string>
+    <string name="sort_selected">ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ</string>
+    <string name="sign_in">ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="sign_out">ಸೈನ್ ಔಟ್ ಮಾಡಿ</string>
+    <string name="sync">ಸಿಂಕ್</string>
+    <string name="syncing">ಸಿಂಕ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="trash">ಟ್ರ್ಯಾಶ್</string>
+    <string name="try_again">ಪುನಃ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="undo">ರದ್ದುಗೊಳಿಸಿ</string>
+    <string name="yesterday">ನಿನ್ನೆ</string>
+    <string name="last_sync">ಕೊನೆಯ ಸಿಂಕ್: %1$s</string>
+    <string name="note_text">ಟಿಪ್ಪಣಿಯ ಪಠ್ಯ</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">ಟ್ರ್ಯಾಶ್‌ಗೆ ಸರಿಸಲಾಗಿದೆ</string>
+    <string name="message_connect_first">ಟಿಪ್ಪಣಿಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲು Google Drive ಕನೆಕ್ಟ್ ಮಾಡಿ</string>
+    <string name="message_failed">ಅದು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ.</string>
+    <string name="message_folder">“%1$s” ಫೋಲ್ಡರ್ ಕನೆಕ್ಟ್ ಆಗಿದೆ</string>
+    <string name="message_restored">“%1$s” ಎಂಬ ಹೆಸರಿನಲ್ಲಿ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ</string>
+    <string name="message_signed_out">ಸೈನ್ ಔಟ್ ಮಾಡಲಾಗಿದೆ</string>
+    <string name="message_settings_lost">ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಹಾಳಾಗಿದ್ದವು, ಆದ್ದರಿಂದ ಅವುಗಳನ್ನು ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸಲಾಗಿದೆ. ಪಿನ್ ಮಾಡಿದ ಟಿಪ್ಪಣಿಗಳು ಈಗ ಪಿನ್ ಆಗಿಲ್ಲ, ಆದರೆ ಟಿಪ್ಪಣಿಗಳಿಗೆ ಯಾವುದೇ ತೊಂದರೆಯಾಗಿಲ್ಲ.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">ಸಂಘರ್ಷ: Drive ಆವೃತ್ತಿ</string>
+    <string name="state_conflict_phone">ಸಂಘರ್ಷ: ಫೋನ್ ಆವೃತ್ತಿ</string>
+    <string name="state_damaged">ಈ ಫೋನ್‌ನಲ್ಲಿ ಹಾಳಾಗಿದೆ</string>
+    <string name="state_not_in_drive">Drive ನಲ್ಲಿ ಇಲ್ಲ</string>
+    <string name="state_only_on_phone">ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ</string>
+    <string name="state_recovered">ಮರಳಿ ಪಡೆದ ಪಠ್ಯ</string>
+    <string name="state_removal_approved">ಮುಂದಿನ ಸಿಂಕ್‌ನಲ್ಲಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ</string>
+    <string name="state_removal_asked">Drive ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆಯೇ?</string>
+    <string name="state_synced">ಸಿಂಕ್ ಆಗಿದೆ</string>
+    <string name="state_waiting">ಅಪ್‌ಲೋಡ್ ಆಗಬೇಕಿದೆ</string>
+
+    <!-- Note list -->
+    <string name="notes">ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="new_note">ಹೊಸ ಟಿಪ್ಪಣಿ</string>
+    <string name="new_note_name">ಹೊಸ ಟಿಪ್ಪಣಿ.md</string>
+    <string name="no_notes">ಇನ್ನೂ ಯಾವುದೇ ಟಿಪ್ಪಣಿಗಳಿಲ್ಲ. ಮೊದಲನೆಯದನ್ನು ಬರೆಯಲು + ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="date">ದಿನಾಂಕ</string>
+    <string name="sorted">ಕ್ರಮ: %1$s</string>
+    <string name="sort_newest">ಹೊಸದು ಮೊದಲು</string>
+    <string name="sort_oldest">ಹಳೆಯದು ಮೊದಲು</string>
+    <string name="sort_a_z">ಹೆಸರು, A ಯಿಂದ Z</string>
+    <string name="sort_z_a">ಹೆಸರು, Z ನಿಂದ A</string>
+    <string name="search">ಹುಡುಕಿ</string>
+    <string name="search_hint">ಹೆಸರು ಮತ್ತು ಪಠ್ಯದಲ್ಲಿ ಹುಡುಕಿ</string>
+    <string name="close_search">ಹುಡುಕಾಟವನ್ನು ಮುಚ್ಚಿ</string>
+    <string name="nothing_found">“%1$s” ಗಾಗಿ ಏನೂ ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="banner_unsaved">“%1$s” ಟಿಪ್ಪಣಿಯ ಪಠ್ಯವನ್ನು ಸೇವ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಆ್ಯಪ್ ಅನ್ನು ಮುಚ್ಚಬೇಡಿ; ಅದು ಪ್ರಯತ್ನಿಸುತ್ತಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="banner_sign_in">ಸಿಂಕ್ ನಿಂತಿದೆ: ಪುನಃ ಸೈನ್ ಇನ್ ಮಾಡಲು Google ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತಿದೆ. ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿವೆ.</string>
+    <string name="banner_not_connected">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇವೆ. ಅವುಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲು Google Drive ಕನೆಕ್ಟ್ ಮಾಡಿ.</string>
+    <string name="banner_no_folder">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳಿರುವ Google Drive ಫೋಲ್ಡರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">ಸೇವ್ ಆಗಿಲ್ಲ</string>
+    <string name="editor_saving">ಸೇವ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="editor_waiting">ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ, ಅಪ್‌ಲೋಡ್ ಆಗಬೇಕಿದೆ</string>
+    <string name="save_failed">ಪಠ್ಯವನ್ನು ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಬಹುಶಃ ಖಾಲಿ ಸ್ಥಳವಿಲ್ಲ. ಪಠ್ಯವು ಇನ್ನೂ ಇಲ್ಲೇ ಇದೆ ಮತ್ತು ಆ್ಯಪ್ ಪ್ರಯತ್ನಿಸುತ್ತಲೇ ಇರುತ್ತದೆ. ಆ್ಯಪ್ ಅನ್ನು ಮುಚ್ಚಬೇಡಿ.</string>
+    <string name="notice_conflict_copy">ನೀವು ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾಗ ಈ ಟಿಪ್ಪಣಿಯು Drive ನಲ್ಲಿ ಬದಲಾಯಿತು. ನಿಮ್ಮ ಪಠ್ಯವು ಈಗ ಈ ಪ್ರತ್ಯೇಕ ಪ್ರತಿಯಲ್ಲಿದೆ. ಮೂಲ ಟಿಪ್ಪಣಿಯಲ್ಲಿ Drive ಆವೃತ್ತಿ ಇದೆ.</string>
+    <string name="notice_new_note">ನೀವು ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾಗ ಮೂಲ ಟಿಪ್ಪಣಿಯನ್ನು ತೆಗೆದುಹಾಕಲಾಯಿತು. ನಿಮ್ಮ ಪಠ್ಯವನ್ನು “%1$s” ಎಂಬ ಹೊಸ ಟಿಪ್ಪಣಿಯಾಗಿ ಸೇವ್ ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="notice_removed">ಈ ಟಿಪ್ಪಣಿಯನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ ಮತ್ತು ಇದು ಟ್ರ್ಯಾಶ್‌ನಲ್ಲಿದೆ. ನೀವು ಪಠ್ಯವನ್ನು ಬದಲಾಯಿಸಿದರೆ, ಇದು ಹೊಸ ಟಿಪ್ಪಣಿಯಾಗುತ್ತದೆ.</string>
+    <string name="mark_conflict_phone">ಈ ಟಿಪ್ಪಣಿಯು ಈ ಫೋನ್‌ನಲ್ಲಿಯೂ Drive ನಲ್ಲಿಯೂ ಬದಲಾಗಿದೆ. ಈ ಪ್ರತಿಯಲ್ಲಿ ಈ ಫೋನ್‌ನ ಆವೃತ್ತಿ ಇದೆ; ಮೂಲ ಟಿಪ್ಪಣಿಯಲ್ಲಿ Drive ಆವೃತ್ತಿ ಇದೆ. ಎರಡನ್ನೂ ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ.</string>
+    <string name="mark_conflict_drive">ಈ ಟಿಪ್ಪಣಿಯು ಈ ಫೋನ್‌ನಲ್ಲಿಯೂ Drive ನಲ್ಲಿಯೂ ಬದಲಾಗಿದೆ. ಇದು Drive ಆವೃತ್ತಿ; ಈ ಫೋನ್‌ನ ಆವೃತ್ತಿ ಪ್ರತ್ಯೇಕ ಪ್ರತಿಯಲ್ಲಿದೆ. ಎರಡನ್ನೂ ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ.</string>
+    <string name="mark_recovered">ಈ ಪಠ್ಯವನ್ನು ಇನ್ನೊಂದು ಸಾಧನದಲ್ಲಿ ಬರೆಯಲಾಗಿತ್ತು ಮತ್ತು ಒಂದು ಅಪ್‌ಲೋಡ್ ಇದನ್ನು ತಿದ್ದಿಬರೆದಿತ್ತು. ಆ್ಯಪ್ ಇದನ್ನು ಪ್ರತ್ಯೇಕ ಟಿಪ್ಪಣಿಯಾಗಿ ಸೇವ್ ಮಾಡಿದೆ.</string>
+    <string name="mark_recovered_several">ಒಂದು ಅಪ್‌ಲೋಡ್ ಇನ್ನೊಂದು ಸಾಧನದ ಪಠ್ಯಗಳನ್ನು ತಿದ್ದಿಬರೆದಿರಬಹುದು. ಅವು 30 ದಿನಗಳವರೆಗೆ ಈ ಟಿಪ್ಪಣಿಯ ಹಿಂದಿನ ಆವೃತ್ತಿಗಳಲ್ಲಿ ಇರುತ್ತವೆ.</string>
+    <string name="mark_removal_asked">Drive ಫೋಲ್ಡರ್‌ನಿಂದ ಒಂದೇ ಬಾರಿಗೆ ಅನೇಕ ಟಿಪ್ಪಣಿಗಳು ಕಾಣೆಯಾಗಿವೆ ಮತ್ತು ಇದು ಅವುಗಳಲ್ಲಿ ಒಂದು.</string>
+    <string name="read_only_not_utf8">ಈ ಫೈಲ್ UTF-8 ನಲ್ಲಿ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಇದನ್ನು ಇಲ್ಲಿ ಓದಲು ಮಾತ್ರ ಸಾಧ್ಯ. ಕೆಲವು ಅಕ್ಷರಗಳು ತಪ್ಪಾಗಿರಬಹುದು. UTF-8 ಪ್ರತಿಯನ್ನು ಎಡಿಟ್ ಮಾಡಬಹುದು ಮತ್ತು ಈ ಫೈಲ್ ಹಾಗೆಯೇ ಇರುತ್ತದೆ.</string>
+    <string name="read_only_too_large">ಈ ಫೈಲ್ 2 MB ಗಿಂತ ದೊಡ್ಡದಾಗಿದೆ, ಆದ್ದರಿಂದ ಇದನ್ನು ಇಲ್ಲಿ ಓದಲು ಮಾತ್ರ ಸಾಧ್ಯ.</string>
+    <string name="damaged_explanation">ಈ ಟಿಪ್ಪಣಿಯ ಪಠ್ಯವು ಈ ಫೋನ್‌ನಲ್ಲಿ ಹಾಳಾಗಿದೆ. ಟಿಪ್ಪಣಿಯು Drive ನಲ್ಲಿದ್ದರೆ, ಮುಂದಿನ ಸಿಂಕ್ ಅದನ್ನು ಪುನಃ ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ. ಹಿಂದಿನ ಆವೃತ್ತಿಗಳನ್ನೂ ನೋಡಿ.</string>
+    <string name="note_missing">ಈ ಟಿಪ್ಪಣಿ ಈಗ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ. ಟ್ರ್ಯಾಶ್‌ನಲ್ಲಿ ನೋಡಿ.</string>
+    <string name="redo">ಪುನಃ ಮಾಡಿ</string>
+    <string name="find_in_note">ಟಿಪ್ಪಣಿಯಲ್ಲಿ ಹುಡುಕಿ</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">ಹಿಂದಿನ ಫಲಿತಾಂಶ</string>
+    <string name="find_next">ಮುಂದಿನ ಫಲಿತಾಂಶ</string>
+    <string name="line_numbers">ಸಾಲಿನ ಸಂಖ್ಯೆಗಳು</string>
+    <string name="current_line">ಪ್ರಸ್ತುತ ಸಾಲನ್ನು ಹೈಲೈಟ್ ಮಾಡಿ</string>
+    <string name="highlight">Markdown ಅನ್ನು ಹೈಲೈಟ್ ಮಾಡಿ</string>
+    <string name="auto_indent">ಹೊಸ ಸಾಲಿಗೆ ಹಿಂದಿನ ಸಾಲಿನಂತೆಯೇ ಇಂಡೆಂಟ್ ನೀಡಿ</string>
+    <string name="auto_capitals">ವಾಕ್ಯಗಳನ್ನು ದೊಡ್ಡಕ್ಷರದಿಂದ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="suggestions">ಪದಗಳನ್ನು ಸೂಚಿಸಿ ಮತ್ತು ಸರಿಪಡಿಸಿ</string>
+    <string name="line_spacing">ಸಾಲುಗಳ ನಡುವಿನ ಅಂತರ</string>
+    <string name="line_spacing_tight">ಕಡಿಮೆ</string>
+    <string name="line_spacing_normal">ಸಾಮಾನ್ಯ</string>
+    <string name="line_spacing_wide">ಹೆಚ್ಚು</string>
+
+    <!-- Sync -->
+    <string name="sync_now">ಈಗ ಸಿಂಕ್ ಮಾಡಿ</string>
+    <string name="never_synced">ಇನ್ನೂ ಸಿಂಕ್ ಆಗಿಲ್ಲ</string>
+    <string name="last_success">ಕೊನೆಯ ಯಶಸ್ವಿ ಸಿಂಕ್: %1$s</string>
+    <string name="needs_attention">ಗಮನ ಅಗತ್ಯವಿದೆ</string>
+    <string name="activity">ಚಟುವಟಿಕೆ</string>
+    <string name="no_activity">ಇನ್ನೂ ಏನೂ ನಡೆದಿಲ್ಲ.</string>
+    <string name="result_finished">ಯಾವುದೇ ಸಮಸ್ಯೆಯಿಲ್ಲದೆ ಮುಗಿದಿದೆ</string>
+    <string name="result_no_folder">ಯಾವುದೇ Google Drive ಫೋಲ್ಡರ್ ಕನೆಕ್ಟ್ ಆಗಿಲ್ಲ. ಟಿಪ್ಪಣಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇವೆ.</string>
+    <string name="result_already_running">ಇನ್ನೊಂದು ಸಿಂಕ್ ಇನ್ನೂ ನಡೆಯುತ್ತಿತ್ತು.</string>
+    <string name="result_cancelled">ಸಿಂಕ್‌ಗೆ ಅಡಚಣೆಯಾಗಿದೆ. ಮುಂದಿನ ಸಿಂಕ್ ಅದನ್ನು ಮುಂದುವರಿಸುತ್ತದೆ.</string>
+    <string name="result_folder_unavailable">ಫೋಲ್ಡರ್ Drive ನಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ ಅಥವಾ ಅಲ್ಲಿನ ಟ್ರ್ಯಾಶ್‌ನಲ್ಲಿದೆ. ಈ ಕಾರಣದಿಂದ ಯಾವುದೇ ಟಿಪ್ಪಣಿಯನ್ನು ಬದಲಾಯಿಸಿಲ್ಲ.</string>
+    <string name="result_sign_in_needed">ಪುನಃ ಸೈನ್ ಇನ್ ಮಾಡಲು Google ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತಿದೆ. ಅಲ್ಲಿಯವರೆಗೆ ಬದಲಾವಣೆಗಳು ಫೋನ್‌ನಲ್ಲಿಯೇ ಇರುತ್ತವೆ.</string>
+    <string name="result_drive_error">Google Drive ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ ಅಥವಾ ಅದು ವಿನಂತಿಯನ್ನು ನಿರಾಕರಿಸಿದೆ. ಬದಲಾವಣೆಗಳು ಫೋನ್‌ನಲ್ಲಿಯೇ ಇರುತ್ತವೆ ಮತ್ತು ನಂತರ ಅವುಗಳನ್ನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="database_unreadable">ಈ ಫೋನ್‌ನಲ್ಲಿರುವ ಟಿಪ್ಪಣಿಗಳನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಆ್ಯಪ್ ಏನನ್ನೂ ಬದಲಾಯಿಸಿಲ್ಲ ಅಥವಾ ಅಳಿಸಿಲ್ಲ. ಆ್ಯಪ್ ಅನ್ನು ಮುಚ್ಚಿ, ಪುನಃ ತೆರೆಯಿರಿ. ನೀವು ಹಳೆಯ ಆವೃತ್ತಿಯನ್ನು ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ್ದರೆ, ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ಪುನಃ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.</string>
+    <string name="result_storage_error">ಫೋನ್‌ಗೆ ಟಿಪ್ಪಣಿಗಳನ್ನು ಸೇವ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಖಾಲಿ ಸ್ಥಳ ಇದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="not_in_drive_explanation">ಫೈಲ್ ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗಿದೆ ಅಥವಾ ಆ್ಯಪ್‌ಗೆ ಈಗ ಅದರ ಆ್ಯಕ್ಸೆಸ್ ಇಲ್ಲ. ಟಿಪ್ಪಣಿಯು ಇನ್ನೂ ಈ ಫೋನ್‌ನಲ್ಲಿದೆ.</string>
+    <string name="delete_from_phone">ಫೋನ್‌ನಿಂದ ಅಳಿಸಿ</string>
+    <string name="upload_again">Drive ಗೆ ಪುನಃ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="removals_explanation">ಅವು ಇನ್ನೂ ಈ ಫೋನ್‌ನಲ್ಲಿವೆ. ಅವುಗಳನ್ನು ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ ತೆಗೆದುಹಾಕಲಾಗಿದೆಯೇ?</string>
+    <string name="remove_from_phone">ಹೌದು, ಟ್ರ್ಯಾಶ್‌ಗೆ ಸರಿಸಿ</string>
+    <string name="keep_and_upload">ಇಲ್ಲ, ಪುನಃ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="event_uploaded">ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ</string>
+    <string name="event_downloaded">ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ</string>
+    <string name="event_created">Drive ನಲ್ಲಿ ರಚಿಸಲಾಗಿದೆ</string>
+    <string name="event_trashed">Drive ನ ಟ್ರ್ಯಾಶ್‌ಗೆ ಸರಿಸಲಾಗಿದೆ</string>
+    <string name="event_removed">ಈ ಫೋನ್‌ನ ಟ್ರ್ಯಾಶ್‌ಗೆ ಸರಿಸಲಾಗಿದೆ</string>
+    <string name="event_deletion_cancelled">ಅಳಿಸುವಿಕೆಯನ್ನು ರದ್ದುಮಾಡಲಾಗಿದೆ, ಟಿಪ್ಪಣಿಯು Drive ನಲ್ಲಿ ಬದಲಾಗಿತ್ತು</string>
+    <string name="event_conflict">ಸಂಘರ್ಷ, ಎರಡೂ ಆವೃತ್ತಿಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ</string>
+    <string name="event_recovered">ತಿದ್ದಿಬರೆಯಲಾದ ಪಠ್ಯವನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗಿದೆ</string>
+    <string name="event_renamed">Drive ನಲ್ಲಿ ಮರುಹೆಸರಿಸಲಾಗಿದೆ</string>
+    <string name="event_name_replaced">ಎರಡೂ ಕಡೆ ಮರುಹೆಸರಿಸಲಾಗಿತ್ತು, Drive ನಲ್ಲಿರುವ ಹೆಸರನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ</string>
+    <string name="event_previous_name">ಫೋನ್‌ನಲ್ಲಿದ್ದ ಹೆಸರು: %1$s</string>
+    <string name="event_not_in_drive">Drive ನಲ್ಲಿ ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="event_history_unavailable">ಯಾವುದಾದರೂ ಎಡಿಟ್ ಅನ್ನು ತಿದ್ದಿಬರೆಯಲಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ</string>
+    <string name="event_failed">ಸಿಂಕ್ ಆಗಿಲ್ಲ</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">ಟಿಪ್ಪಣಿಗಳು 30 ದಿನಗಳವರೆಗೆ ಈ ಟ್ರ್ಯಾಶ್‌ನಲ್ಲಿ ಇರುತ್ತವೆ.</string>
+    <string name="trash_empty">ಟ್ರ್ಯಾಶ್ ಖಾಲಿಯಾಗಿದೆ. ಅಳಿಸಲಾದ ಟಿಪ್ಪಣಿಗಳು 30 ದಿನಗಳವರೆಗೆ ಇಲ್ಲಿ ಇರುತ್ತವೆ.</string>
+    <string name="versions_hint">ಸಿಂಕ್ ಬದಲಾಯಿಸಿದ ಹಿಂದಿನ ಪಠ್ಯಗಳು ಮತ್ತು ನೀವು ಸೇವ್ ಮಾಡದ ಬದಲಾವಣೆಗಳು 30 ದಿನಗಳವರೆಗೆ ಇಲ್ಲಿ ಇರುತ್ತವೆ. “ಮರುಸ್ಥಾಪಿಸಿ” ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಹೊಸ ಟಿಪ್ಪಣಿ ರಚನೆಯಾಗುತ್ತದೆ.</string>
+    <string name="versions_empty">ಹಿಂದಿನ ಆವೃತ್ತಿಗಳಿಲ್ಲ. ಸಿಂಕ್ ಬದಲಾಯಿಸುವ ಹಿಂದಿನ ಪಠ್ಯಗಳು ಮತ್ತು ನೀವು ಸೇವ್ ಮಾಡದ ಬದಲಾವಣೆಗಳು 30 ದಿನಗಳವರೆಗೆ ಇಲ್ಲಿ ಇರುತ್ತವೆ.</string>
+    <string name="reason_deleted_on_phone">ಈ ಫೋನ್‌ನಲ್ಲಿ ಅಳಿಸಲಾಗಿದೆ</string>
+    <string name="reason_removed_in_drive">Drive ನಲ್ಲಿ ಅಳಿಸಲಾಗಿದೆ ಅಥವಾ ಸರಿಸಲಾಗಿದೆ</string>
+    <string name="reason_folder_changed">Drive ಫೋಲ್ಡರ್ ಅಥವಾ ಖಾತೆ ಬದಲಾಗಿದೆ</string>
+    <string name="reason_previous_version">ಇದರ ಬದಲಿಗೆ Drive ಆವೃತ್ತಿಯನ್ನು ಇರಿಸಲಾಗಿದೆ</string>
+    <string name="reason_overwritten">Drive ನಲ್ಲಿ ಒಂದು ಅಪ್‌ಲೋಡ್ ಇದನ್ನು ತಿದ್ದಿಬರೆದಿದೆ</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">ಪಠ್ಯವನ್ನು ನೋಡಿ</string>
+    <string name="saved_damaged">ಈ ಪಠ್ಯವು ಫೋನ್‌ನಲ್ಲಿ ಹಾಳಾಗಿದೆ ಮತ್ತು ಅದನ್ನು ತೋರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="saved_missing">ಈ ಐಟಂ ಈಗ ಟ್ರ್ಯಾಶ್‌ನಲ್ಲಿ ಇಲ್ಲ.</string>
+
+    <!-- Settings -->
+    <string name="settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">ಅದಿಲ್ಲದೆ ಟಿಪ್ಪಣಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ</string>
+    <string name="account">ಖಾತೆ</string>
+    <string name="folder">ಫೋಲ್ಡರ್</string>
+    <string name="no_folder">ಇನ್ನೂ ಆಯ್ಕೆಮಾಡಿಲ್ಲ</string>
+    <string name="sign_out_explanation">ಟಿಪ್ಪಣಿಗಳಿಗೆ ಏನಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ಆ್ಯಪ್ ಮೊದಲು ತೋರಿಸುತ್ತದೆ</string>
+    <string name="theme">ಥೀಮ್</string>
+    <string name="theme_system">ಸಿಸ್ಟಂನಂತೆ</string>
+    <string name="theme_light">ಲೈಟ್</string>
+    <string name="theme_dark">ಡಾರ್ಕ್</string>
+    <string name="typeface_monospace">ಸಿಸ್ಟಂ ಮೊನೊಸ್ಪೇಸ್</string>
+    <string name="typeface_sans">ಸಾನ್ಸ್ ಸೆರಿಫ್</string>
+    <string name="wrap_lines">ಉದ್ದದ ಸಾಲುಗಳನ್ನು ವ್ರ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="font_size">ಫಾಂಟ್ ಗಾತ್ರ</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕುವುದು</string>
+    <string name="lists">ಪಟ್ಟಿಗಳು</string>
+    <string name="density_comfortable">ಆರಾಮದಾಯಕ</string>
+    <string name="density_compact">ಕಾಂಪ್ಯಾಕ್ಟ್, ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಹೆಚ್ಚು ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="show_previews">ಪಠ್ಯದ ಆರಂಭವನ್ನು ತೋರಿಸಿ</string>
+    <string name="about">ಕುರಿತು</string>
+    <string name="licenses">ಪರವಾನಗಿಗಳು</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">ಆ್ಯಪ್ ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳನ್ನು ನೀವು ಆಯ್ಕೆಮಾಡಿದ Google Drive ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಸಾಮಾನ್ಯ .md ಮತ್ತು .txt ಫೈಲ್‌ಗಳಾಗಿ ಇರಿಸುತ್ತದೆ.</string>
+    <string name="sign_in_privacy">Google Drive ಗೆ ಆ್ಯಕ್ಸೆಸ್ ನೀಡುವಂತೆ Google ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ. ಟಿಪ್ಪಣಿಗಳು ಈ ಫೋನ್ ಮತ್ತು Google Drive ನಡುವೆ ಮಾತ್ರ ರವಾನೆಯಾಗುತ್ತವೆ.</string>
+    <string name="sign_in_google">Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="sign_in_refused">ಆ್ಯಕ್ಸೆಸ್ ನೀಡಲಾಗಿಲ್ಲ. ಅದಿಲ್ಲದೆ ಸಿಂಕ್ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.</string>
+    <string name="drive_unreachable">Google Drive ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಕನೆಕ್ಷನ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="my_drive">ನನ್ನ ಡ್ರೈವ್</string>
+    <string name="folder_explanation">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳಿರುವ ಫೋಲ್ಡರ್ ಅನ್ನು ತೆರೆಯಿರಿ. ಅದರಲ್ಲಿನ .md ಮತ್ತು .txt ಫೈಲ್‌ಗಳು ಸಿಂಕ್ ಆಗುತ್ತವೆ; ಸಬ್‌ಫೋಲ್ಡರ್‌ಗಳು ಸಿಂಕ್ ಆಗುವುದಿಲ್ಲ.</string>
+    <string name="no_subfolders">ಇಲ್ಲಿ ಯಾವುದೇ ಸಬ್‌ಫೋಲ್ಡರ್‌ಗಳಿಲ್ಲ</string>
+    <string name="use_this_folder">ಈ ಫೋಲ್ಡರ್ ಬಳಸಿ</string>
+    <string name="connect_folder">ಫೋಲ್ಡರ್ ಕನೆಕ್ಟ್ ಮಾಡಿ</string>
+    <string name="change_folder">ಫೋಲ್ಡರ್ ಬದಲಾಯಿಸಿ</string>
+    <string name="new_folder">ಹೊಸ ಫೋಲ್ಡರ್: %1$s</string>
+    <string name="old_folder">ಪ್ರಸ್ತುತ ಫೋಲ್ಡರ್: %1$s</string>
+    <string name="checking_notes">ಯಾವ ಟಿಪ್ಪಣಿಗಳು Drive ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿವೆ ಎಂದು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="changing_folder">ಅಪೂರ್ಣ ಅಪ್‌ಲೋಡ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ ಮತ್ತು ಕನೆಕ್ಷನ್ ಅನ್ನು ಬದಲಾಯಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="no_notes_affected">ಈ ಫೋನ್‌ನಲ್ಲಿ ಯಾವುದೇ ಟಿಪ್ಪಣಿಗಳಿಲ್ಲ, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="confirmed_explanation">ಅವು ಈ ಫೋನ್‌ನಿಂದ ಆ್ಯಪ್‌ನ ಟ್ರ್ಯಾಶ್‌ಗೆ ಹೋಗುತ್ತವೆ ಮತ್ತು 30 ದಿನಗಳವರೆಗೆ ಅಲ್ಲಿರುತ್ತವೆ. Drive ನಲ್ಲಿರುವ ಫೈಲ್‌ಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ.</string>
+    <string name="others_explanation">ಅವುಗಳ ಪಠ್ಯವು Drive ನಲ್ಲಿ ಇಲ್ಲ ಅಥವಾ ಅದನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಅವುಗಳ ಏಕೈಕ ಪ್ರತಿ ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರಬಹುದು.</string>
+    <string name="others_keep">ಅವುಗಳನ್ನು ಇರಿಸಿಕೊಳ್ಳಿ ಮತ್ತು ಹೊಸ ಫೋಲ್ಡರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="others_keep_sign_out">ಅವುಗಳನ್ನು ಈ ಫೋನ್‌ನಲ್ಲಿ ಇರಿಸಿಕೊಳ್ಳಿ</string>
+    <string name="others_trash">ಅವುಗಳನ್ನು 30 ದಿನಗಳವರೆಗೆ ಆ್ಯಪ್‌ನ ಟ್ರ್ಯಾಶ್‌ಗೆ ಸರಿಸಿ</string>
+    <string name="change_unsaved">ತೆರೆದಿರುವ ಟಿಪ್ಪಣಿಯ ಪಠ್ಯವನ್ನು ಸೇವ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಮೊದಲು ಆ ಟಿಪ್ಪಣಿಗೆ ಹಿಂತಿರುಗಿ.</string>
+    <string name="change_unreachable">ಅಪೂರ್ಣ ಅಪ್‌ಲೋಡ್ ಅನ್ನು ಪರಿಶೀಲಿಸಲು Google Drive ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಏನೂ ಬದಲಾಗಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಕನೆಕ್ಷನ್ ಇರುವಾಗ ಪುನಃ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="change_sign_in_title">ಮೊದಲು ಹಳೆಯ ಖಾತೆಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="change_sign_in">ಒಂದು ಅಪ್‌ಲೋಡ್‌ಗೆ ಅಡಚಣೆಯಾಗಿತ್ತು. ಅದು ಇನ್ನೊಂದು ಸಾಧನದ ಎಡಿಟ್ ಅನ್ನು ತಿದ್ದಿಬರೆದಿದೆಯೇ ಎಂದು ಆ್ಯಪ್ Drive ನಲ್ಲಿ ಪರಿಶೀಲಿಸಬೇಕು. ಇನ್ನೂ ಏನನ್ನೂ ಬದಲಾಯಿಸಿಲ್ಲ.</string>
+    <string name="skip_check_explanation">ನಿಮಗೆ ಈಗ ಆ ಖಾತೆಗೆ ಸೈನ್ ಇನ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ, ಪರಿಶೀಲನೆ ಇಲ್ಲದೆ ಮುಂದುವರಿಯಬಹುದು. ಈ ಫೋನ್‌ನಲ್ಲಿರುವ ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳಿಗೆ ಯಾವುದೇ ತೊಂದರೆಯಾಗುವುದಿಲ್ಲ, ಆದರೆ ಇನ್ನೊಂದು ಸಾಧನದ ಎಡಿಟ್ ಅನ್ನು ತಿದ್ದಿಬರೆಯಲಾಗಿದ್ದರೆ, ಆ್ಯಪ್‌ಗೆ ಅದನ್ನು ಮರಳಿ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ.</string>
+    <string name="skip_check">ಪರಿಶೀಲನೆ ಇಲ್ಲದೆ ಮುಂದುವರಿಯಿರಿ</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">ಸಿಂಕ್, %1$d ಟಿಪ್ಪಣಿಗೆ ಗಮನ ಅಗತ್ಯವಿದೆ</item>
+        <item quantity="other">ಸಿಂಕ್, %1$d ಟಿಪ್ಪಣಿಗಳಿಗೆ ಗಮನ ಅಗತ್ಯವಿದೆ</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive ಫೋಲ್ಡರ್‌ನಿಂದ %1$d ಟಿಪ್ಪಣಿ ಕಾಣೆಯಾಗಿದೆ. ಅದನ್ನು ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ ತೆಗೆದುಹಾಕಲಾಗಿದೆಯೇ?</item>
+        <item quantity="other">Drive ಫೋಲ್ಡರ್‌ನಿಂದ %1$d ಟಿಪ್ಪಣಿಗಳು ಕಾಣೆಯಾಗಿವೆ. ಅವುಗಳನ್ನು ಉದ್ದೇಶಪೂರ್ವಕವಾಗಿ ತೆಗೆದುಹಾಕಲಾಗಿದೆಯೇ?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive ಫೋಲ್ಡರ್‌ನಿಂದ %1$d ಟಿಪ್ಪಣಿ ಕಾಣೆಯಾಗಿದೆ</item>
+        <item quantity="other">Drive ಫೋಲ್ಡರ್‌ನಿಂದ %1$d ಟಿಪ್ಪಣಿಗಳು ಕಾಣೆಯಾಗಿವೆ</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d ಟಿಪ್ಪಣಿಯನ್ನು ಸಿಂಕ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಮುಂದಿನ ಸಿಂಕ್ ಪುನಃ ಪ್ರಯತ್ನಿಸುತ್ತದೆ.</item>
+        <item quantity="other">%1$d ಟಿಪ್ಪಣಿಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಮುಂದಿನ ಸಿಂಕ್ ಪುನಃ ಪ್ರಯತ್ನಿಸುತ್ತದೆ.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d ದಿನ ಉಳಿದಿದೆ</item>
+        <item quantity="other">%1$d ದಿನಗಳು ಉಳಿದಿವೆ</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">ಈ ಫೋನ್‌ನಲ್ಲಿರುವ %1$d ಟಿಪ್ಪಣಿಯನ್ನು ಈ ಫೋಲ್ಡರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತದೆ. ಫೋಲ್ಡರ್‌ನಲ್ಲಿರುವ ಟಿಪ್ಪಣಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತದೆ. ಏನನ್ನೂ ಅಳಿಸಲಾಗುವುದಿಲ್ಲ.</item>
+        <item quantity="other">ಈ ಫೋನ್‌ನಲ್ಲಿರುವ %1$d ಟಿಪ್ಪಣಿಗಳನ್ನು ಈ ಫೋಲ್ಡರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತದೆ. ಫೋಲ್ಡರ್‌ನಲ್ಲಿರುವ ಟಿಪ್ಪಣಿಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತದೆ. ಏನನ್ನೂ ಅಳಿಸಲಾಗುವುದಿಲ್ಲ.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d ಟಿಪ್ಪಣಿ Drive ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಟಿಪ್ಪಣಿಗಳು Drive ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿವೆ</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d ಟಿಪ್ಪಣಿ ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರಬಹುದು</item>
+        <item quantity="other">%1$d ಟಿಪ್ಪಣಿಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರಬಹುದು</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">ಮೇಲ್ಭಾಗಕ್ಕೆ ಪಿನ್ ಮಾಡಿ</string>
+    <string name="unpin">ಅನ್‌ಪಿನ್ ಮಾಡಿ</string>
+    <string name="pinned">ಪಿನ್ ಮಾಡಲಾಗಿದೆ</string>
+    <string name="share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="share_empty">ಹಂಚಿಕೊಳ್ಳಲು ಯಾವುದೇ ಪಠ್ಯವಿಲ್ಲ</string>
+    <string name="share_too_long">ಈ ಟಿಪ್ಪಣಿ ತುಂಬಾ ಉದ್ದವಾಗಿರುವುದರಿಂದ ಇದನ್ನು ಇನ್ನೊಂದು ಆ್ಯಪ್‌ಗೆ ಕಳುಹಿಸಲು Android ಗೆ ಸಾಧ್ಯವಿಲ್ಲ</string>
+    <string name="received_empty">ಏನನ್ನೂ ಸೇವ್ ಮಾಡಿಲ್ಲ: ಅದರಲ್ಲಿ ಯಾವುದೇ ಪಠ್ಯವಿರಲಿಲ್ಲ</string>
+    <string name="received_not_saved">ಹಂಚಿಕೊಂಡ ಪಠ್ಯವನ್ನು ಸೇವ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಬಹುಶಃ ಖಾಲಿ ಸ್ಥಳವಿಲ್ಲ. ಆ್ಯಪ್ ಅನ್ನು ಮುಚ್ಚಬೇಡಿ; ಅದು ಪ್ರಯತ್ನಿಸುತ್ತಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="behaviour">ಆ್ಯಪ್</string>
+    <string name="app_lock">ಆ್ಯಪ್ ಲಾಕ್</string>
+    <string name="app_lock_explanation">ನೀವು ಆ್ಯಪ್ ಅನ್ನು ತೆರೆದಾಗ ಫೋನ್‌ನ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್, ಮುಖ ಅಥವಾ PIN ಅನ್ನು ಕೇಳುತ್ತದೆ. ಅನ್‌ಲಾಕ್ ಆಗಿರುವ ನಿಮ್ಮ ಫೋನ್ ಬೇರೊಬ್ಬರ ಕೈಯಲ್ಲಿದ್ದರೆ, ಇದು ಅವರಿಂದ ಟಿಪ್ಪಣಿಗಳನ್ನು ಮರೆಮಾಡುತ್ತದೆ. ಇದು ಟಿಪ್ಪಣಿಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡುವುದಿಲ್ಲ.</string>
+    <string name="open_last">ಕೊನೆಯ ಟಿಪ್ಪಣಿಯನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="open_last_explanation">ನೀವು ಆ್ಯಪ್‌ನಿಂದ ಹೊರಬಂದಾಗ ತೆರೆದಿದ್ದ ಟಿಪ್ಪಣಿಯಿಂದ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="language">ಭಾಷೆ</string>
+    <string name="language_explanation">ಈ ಆ್ಯಪ್‌ಗಾಗಿ ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯುತ್ತದೆ</string>
+    <string name="version">ಆವೃತ್ತಿ %1$s</string>
+    <string name="source_code">ಸೋರ್ಸ್ ಕೋಡ್</string>
+    <string name="locked">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳು ಲಾಕ್ ಆಗಿವೆ</string>
+    <string name="unlock">ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="unlock_title">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="lock_on_title">ಆ್ಯಪ್ ಲಾಕ್ ಆನ್ ಮಾಡಿ</string>
+    <string name="lock_off_title">ಆ್ಯಪ್ ಲಾಕ್ ಆಫ್ ಮಾಡಿ</string>
+    <string name="message_no_screen_lock">ಮೊದಲು ಫೋನ್‌ನ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ PIN, ಪ್ಯಾಟರ್ನ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಸೆಟ್ ಮಾಡಿ. ಆ್ಯಪ್ ಲಾಕ್ ಅದನ್ನು ಬಳಸುತ್ತದೆ.</string>
+    <string name="message_lock_off">ಆ್ಯಪ್ ಲಾಕ್ ಈಗ ಆಫ್ ಆಗಿದೆ, ಏಕೆಂದರೆ ಫೋನ್‌ನಲ್ಲಿ ಈಗ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಇಲ್ಲ</string>
+    <string name="symbol_row">ಕೀಬೋರ್ಡ್ ಮೇಲೆ ಚಿಹ್ನೆಗಳ ಸಾಲು</string>
+    <string name="symbol_task">ಚೆಕ್‌ಬಾಕ್ಸ್</string>
+    <string name="symbol_list">ಪಟ್ಟಿಯ ಐಟಂ</string>
+    <string name="symbol_heading">ಶೀರ್ಷಿಕೆ</string>
+    <string name="symbol_outdent">ಇಂಡೆಂಟ್ ಕಡಿಮೆ ಮಾಡಿ</string>
+    <string name="symbol_indent">ಇಂಡೆಂಟ್ ಹೆಚ್ಚಿಸಿ</string>
+    <string name="symbol_bold">ಬೋಲ್ಡ್</string>
+    <string name="symbol_italic">ಇಟಾಲಿಕ್</string>
+    <string name="symbol_code">ಕೋಡ್</string>
+    <string name="symbol_quote">ಉಲ್ಲೇಖ</string>
+    <string name="symbol_link">ಲಿಂಕ್</string>
+    <string name="symbol_strike">ಸ್ಟ್ರೈಕ್‌ಥ್ರೂ</string>
+    <string name="full_screen">ಪೂರ್ಣ ಸ್ಕ್ರೀನ್</string>
+    <string name="leave_full_screen">ಪೂರ್ಣ ಸ್ಕ್ರೀನ್‌ನಿಂದ ನಿರ್ಗಮಿಸಿ</string>
+    <string name="copy_as_utf8">ಎಡಿಟ್ ಮಾಡಬಹುದಾದ ಪ್ರತಿಯನ್ನು ರಚಿಸಿ</string>
+    <string name="widget_description">ಹೊಸ ಟಿಪ್ಪಣಿಯನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">ಹೋಲಿಸಿ</string>
+    <string name="compare_with_other">ಇನ್ನೊಂದು ಆವೃತ್ತಿಯೊಂದಿಗೆ ಹೋಲಿಸಿ</string>
+    <string name="compare_from_drive">Drive ನಿಂದ</string>
+    <string name="compare_from_phone">ಈ ಫೋನ್‌ನಿಂದ</string>
+    <string name="compare_from_device">“%1$s” ಸಾಧನದಿಂದ</string>
+    <string name="compare_original">ಮೂಲ ಟಿಪ್ಪಣಿ</string>
+    <string name="compare_copy">ಸಂಘರ್ಷದ ಪ್ರತಿ</string>
+    <string name="compare_previous">ಹಿಂದಿನ ಆವೃತ್ತಿ</string>
+    <string name="compare_current">ಪ್ರಸ್ತುತ ಪಠ್ಯ</string>
+    <string name="compare_choose">“%1$s” ಟಿಪ್ಪಣಿಗೆ ಇತರ ಹಲವು ಆವೃತ್ತಿಗಳಿವೆ. ಅದನ್ನು ಯಾವ ಆವೃತ್ತಿಯೊಂದಿಗೆ ಹೋಲಿಸಲು ಬಯಸುತ್ತೀರಿ?</string>
+    <string name="compare_nothing">ಈ ಟಿಪ್ಪಣಿಯ ಇನ್ನೊಂದು ಆವೃತ್ತಿ ಈಗ ಇಲ್ಲ. ಅದನ್ನು ಮರುಹೆಸರಿಸಿರಬಹುದು, ಸರಿಸಿರಬಹುದು ಅಥವಾ ಅಳಿಸಿರಬಹುದು.</string>
+    <string name="compare_gone">“%1$s” ಈಗ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ. ಟ್ರ್ಯಾಶ್‌ನಲ್ಲಿ ನೋಡಿ.</string>
+    <string name="compare_damaged">“%1$s” ಟಿಪ್ಪಣಿಯ ಪಠ್ಯವು ಈ ಫೋನ್‌ನಲ್ಲಿ ಹಾಳಾಗಿದೆ, ಆದ್ದರಿಂದ ಅದನ್ನು ಹೋಲಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="compare_open">“%1$s” ತೆರೆಯಿರಿ</string>
+    <string name="compare_same">ಎರಡೂ ಪಠ್ಯಗಳು ಒಂದೇ ಆಗಿವೆ.</string>
+    <string name="compare_same_line_breaks">ಎರಡೂ ಪಠ್ಯಗಳು ಒಂದೇ ಆಗಿವೆ. ಸಾಲು ಮುರಿಯುವ ಚಿಹ್ನೆಯನ್ನು ಸಂಗ್ರಹಿಸುವ ರೀತಿಯಲ್ಲಿ ಮಾತ್ರ ಫೈಲ್‌ಗಳು ಭಿನ್ನವಾಗಿವೆ: Windows ನಲ್ಲಿರುವಂತೆ ಅಥವಾ ಇತರ ಸಿಸ್ಟಂಗಳಲ್ಲಿರುವಂತೆ.</string>
+    <string name="compare_same_mark">ಎರಡೂ ಪಠ್ಯಗಳು ಒಂದೇ ಆಗಿವೆ. ಸಾಲು ಮುರಿಯುವ ಚಿಹ್ನೆಯನ್ನು ಸಂಗ್ರಹಿಸುವ ರೀತಿಯಲ್ಲಿ ಅಥವಾ ಆರಂಭದಲ್ಲಿರುವ ಅದೃಶ್ಯ ಗುರುತಿನಲ್ಲಿ ಮಾತ್ರ ಫೈಲ್‌ಗಳು ಭಿನ್ನವಾಗಿವೆ.</string>
+    <string name="compare_same_unreadable">ತೋರಿಸಬಹುದಾದ ಭಾಗವು ಒಂದೇ ಆಗಿದೆ, ಆದರೆ ಫೈಲ್‌ಗಳು ಒಂದೇ ಆಗಿಲ್ಲ. ಅವುಗಳಲ್ಲಿ ಕನಿಷ್ಠ ಒಂದು UTF-8 ನಲ್ಲಿ ಇಲ್ಲ.</string>
+    <string name="compare_rough">ಈ ಪಠ್ಯಗಳು ತುಂಬಾ ಭಿನ್ನವಾಗಿವೆ, ಆದ್ದರಿಂದ ಎರಡರಲ್ಲೂ ಇರುವ ಕೆಲವು ಸಾಲುಗಳನ್ನು ಬದಲಾಗಿವೆ ಎಂದು ತೋರಿಸಬಹುದು.</string>
+    <string name="compare_not_utf8">UTF-8 ಅಲ್ಲ, ಕೆಲವು ಅಕ್ಷರಗಳು ತಪ್ಪಾಗಿರಬಹುದು</string>
+    <string name="compare_unsaved">ಇನ್ನೂ ಸೇವ್ ಆಗಿಲ್ಲ. ಸೇವ್ ಆಗುವವರೆಗೆ ಎರಡೂ ಆವೃತ್ತಿಗಳು ಇರಲೇಬೇಕು.</string>
+    <string name="compare_with_current">ಪ್ರಸ್ತುತ ಪಠ್ಯದೊಂದಿಗೆ ಹೋಲಿಸಿ</string>
+    <string name="compare_removed_lines">ತೆಗೆದುಹಾಕಲಾದ ಸಾಲುಗಳು ಈ ಆವೃತ್ತಿಯವು:</string>
+    <string name="compare_added_lines">ಸೇರಿಸಲಾದ ಸಾಲುಗಳು ಈ ಆವೃತ್ತಿಯವು:</string>
+    <string name="compare_removed_line">ತೆಗೆದುಹಾಕಲಾಗಿದೆ: %1$s</string>
+    <string name="compare_added_line">ಸೇರಿಸಲಾಗಿದೆ: %1$s</string>
+    <string name="compare_empty_line">ಖಾಲಿ ಸಾಲು</string>
+    <string name="compare_unfold">ಈ ಸಾಲುಗಳನ್ನು ತೋರಿಸಿ</string>
+    <string name="compare_keep">ಈ ಆವೃತ್ತಿಯನ್ನು ಇರಿಸಿಕೊಳ್ಳಿ</string>
+    <string name="compare_keep_title">ಒಂದೇ ಆವೃತ್ತಿಯನ್ನು ಇರಿಸಿಕೊಳ್ಳಬೇಕೆ?</string>
+    <string name="compare_keep_text">“%1$s” ಟ್ರ್ಯಾಶ್‌ಗೆ ಹೋಗುತ್ತದೆ, 30 ದಿನಗಳವರೆಗೆ ನೀವು ಅದನ್ನು ಅಲ್ಲಿಂದ ಮರುಸ್ಥಾಪಿಸಬಹುದು.\n\n“%2$s” ಹಾಗೆಯೇ ಇರುತ್ತದೆ.</string>
+    <string name="compare_move_to_trash">ಟ್ರ್ಯಾಶ್‌ಗೆ ಸರಿಸಿ</string>
+    <string name="compare_changed">ಟಿಪ್ಪಣಿಗಳಲ್ಲಿ ಒಂದು ಈಗಷ್ಟೇ ಬದಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಸರಿಸಿಲ್ಲ. ಹೋಲಿಕೆಯನ್ನು ಪುನಃ ನೋಡಿ.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d ಸಾಲು ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಮಾತ್ರ ಇದೆ</item>
+        <item quantity="other">%1$d ಸಾಲುಗಳು ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಮಾತ್ರ ಇವೆ</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d ಸಾಲು ಬದಲಾಗಿಲ್ಲ</item>
+        <item quantity="other">%1$d ಸಾಲುಗಳು ಬದಲಾಗಿಲ್ಲ</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">ಓದಿ</string>
+    <string name="edit_note">ಎಡಿಟ್ ಮಾಡಿ</string>
+    <string name="typeface_serif">ಸೆರಿಫ್</string>
+    <string name="font">ಫಾಂಟ್</string>
+    <string name="list_font">ಟಿಪ್ಪಣಿಗಳ ಪಟ್ಟಿಯ ಫಾಂಟ್</string>
+    <string name="show_sizes">ಫೈಲ್ ಗಾತ್ರವನ್ನು ತೋರಿಸಿ</string>
+    <string name="open_links">ಲಿಂಕ್‌ಗಳು: ಅಡಿಗೆರೆ ಹಾಕಿ ಮತ್ತು ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ ತೆರೆಯಿರಿ</string>
+    <string name="licenses_explanation">ಫಾಂಟ್‌ಗಳು ಮತ್ತು ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿದ ಪಠ್ಯಕ್ಕಾಗಿ ಲೈಬ್ರರಿಗಳು</string>
+    <string name="save">ಸೇವ್ ಮಾಡಿ</string>
+    <string name="do_not_save">ಸೇವ್ ಮಾಡಬೇಡಿ</string>
+    <string name="save_question">ಬದಲಾವಣೆಗಳನ್ನು ಸೇವ್ ಮಾಡಬೇಕೆ?</string>
+    <string name="save_question_text">ನೀವು ಸೇವ್ ಮಾಡದಿದ್ದರೆ, ಟಿಪ್ಪಣಿಯು ಅದರ ಮೊದಲಿನ ಪಠ್ಯಕ್ಕೆ ಮರಳುತ್ತದೆ. ನೀವು ಟೈಪ್ ಮಾಡಿದ್ದು 30 ದಿನಗಳವರೆಗೆ “ಹಿಂದಿನ ಆವೃತ್ತಿಗಳು” ಅಡಿಯಲ್ಲಿ ಇರುತ್ತದೆ.</string>
+    <string name="save_question_new">ನೀವು ಸೇವ್ ಮಾಡದಿದ್ದರೆ, ಹೊಸ ಟಿಪ್ಪಣಿಯು ಟ್ರ್ಯಾಶ್‌ಗೆ ಹೋಗುತ್ತದೆ ಮತ್ತು 30 ದಿನಗಳವರೆಗೆ ಅಲ್ಲಿರುತ್ತದೆ.</string>
+    <string name="message_discarded">ಬದಲಾವಣೆಗಳನ್ನು ಸೇವ್ ಮಾಡಿಲ್ಲ</string>
+    <string name="reason_discarded">ಟಿಪ್ಪಣಿಯನ್ನು ಮುಚ್ಚಿದಾಗ ಸೇವ್ ಮಾಡಿರಲಿಲ್ಲ</string>
+    <string name="confirm_changes">ಬದಲಾದ ಟಿಪ್ಪಣಿಯನ್ನು ಮುಚ್ಚುವ ಮೊದಲು ಕೇಳಿ</string>
+    <string name="confirm_changes_explanation">“ಸೇವ್ ಮಾಡಿ” ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿದ ನಂತರ ಕೇಳುವುದಿಲ್ಲ. ನೀವು ಟೈಪ್ ಮಾಡುವಾಗ ಪಠ್ಯವು ತಾನಾಗಿಯೇ ಸೇವ್ ಆಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಆ್ಯಪ್ ನಿಂತುಹೋದರೂ ಏನೂ ಕಳೆದುಹೋಗುವುದಿಲ್ಲ.</string>
+    <string name="separators">ಟಿಪ್ಪಣಿಗಳ ನಡುವೆ ಗೆರೆಗಳು</string>
+    <string name="sign_in_other_account">ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳ ಫೋಲ್ಡರ್ ಈ ಖಾತೆಗೆ ಸೇರಿಲ್ಲ. ಆ ಫೋಲ್ಡರ್ ಇರುವ ಖಾತೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಮೊದಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸೈನ್ ಔಟ್ ಮಾಡಿ.</string>
+    <string name="sign_in_not_available">ಈ ಫೋನ್‌ನಲ್ಲಿ ಅಥವಾ ಆ್ಯಪ್‌ನ ಈ ಆವೃತ್ತಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಲು Google ಅನುಮತಿಸುವುದಿಲ್ಲ. ಅದಕ್ಕೆ Google Play ಸೇವೆಗಳ ಅಗತ್ಯವಿದೆ. ನಿಮ್ಮ ಟಿಪ್ಪಣಿಗಳು ಫೋನ್‌ನಲ್ಲಿಯೇ ಇರುತ್ತವೆ.</string>
+    <string name="message_setting_failed">ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಸೇವ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ಫೋನ್‌ನ ಸಂಗ್ರಹಣೆ ತುಂಬಿದೆಯೇ?</string>
+</resources>

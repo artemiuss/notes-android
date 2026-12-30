@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">ନୋଟ</string>
+    <string name="back">ପଛକୁ ଫେରନ୍ତୁ</string>
+    <string name="cancel">ବାତିଲ କରନ୍ତୁ</string>
+    <string name="clear">ଖାଲି କରନ୍ତୁ</string>
+    <string name="connect">Google Drive କନେକ୍ଟ କରନ୍ତୁ</string>
+    <string name="connect_short">କନେକ୍ଟ କରନ୍ତୁ</string>
+    <string name="choose_folder">ଫୋଲ୍ଡର ବାଛନ୍ତୁ</string>
+    <string name="decide">ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ</string>
+    <string name="delete">ଡିଲିଟ କରନ୍ତୁ</string>
+    <string name="got_it">ବୁଝିଗଲି</string>
+    <string name="more_options">ଅଧିକ ବିକଳ୍ପ</string>
+    <string name="name">ନାମ</string>
+    <string name="open">ଖୋଲନ୍ତୁ</string>
+    <string name="previous_versions">ପୂର୍ବବର୍ତ୍ତୀ ଭର୍ସନ</string>
+    <string name="rename">ନାମ ବଦଳାନ୍ତୁ</string>
+    <string name="restore">ରିଷ୍ଟୋର କରନ୍ତୁ</string>
+    <string name="sort_selected">ଚୟନ କରାଯାଇଛି</string>
+    <string name="sign_in">ସାଇନ ଇନ କରନ୍ତୁ</string>
+    <string name="sign_out">ସାଇନ ଆଉଟ କରନ୍ତୁ</string>
+    <string name="sync">ସିଙ୍କ</string>
+    <string name="syncing">ସିଙ୍କ ହେଉଛି…</string>
+    <string name="trash">ଟ୍ରାସ</string>
+    <string name="try_again">ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
+    <string name="undo">ଅନଡୁ କରନ୍ତୁ</string>
+    <string name="yesterday">ଗତକାଲି</string>
+    <string name="last_sync">ଶେଷ ସିଙ୍କ: %1$s</string>
+    <string name="note_text">ନୋଟର ଟେକ୍ସଟ</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">ଟ୍ରାସକୁ ନିଆଗଲା</string>
+    <string name="message_connect_first">ନୋଟଗୁଡ଼ିକ ସିଙ୍କ କରିବାକୁ Google Drive କନେକ୍ଟ କରନ୍ତୁ</string>
+    <string name="message_failed">ତାହା ହୋଇପାରିଲା ନାହିଁ। କିଛି ବି ବଦଳିନାହିଁ।</string>
+    <string name="message_folder">“%1$s” ଫୋଲ୍ଡର କନେକ୍ଟ ହୋଇଛି</string>
+    <string name="message_restored">“%1$s” ନାମରେ ରିଷ୍ଟୋର କରାଗଲା</string>
+    <string name="message_signed_out">ସାଇନ ଆଉଟ କରାଗଲା</string>
+    <string name="message_settings_lost">ସେଟିଂସ ଖରାପ ହୋଇଯାଇଥିଲା, ତେଣୁ ତାହାକୁ ଡିଫଲ୍ଟକୁ ରିସେଟ କରାଯାଇଛି। ପିନ ହୋଇଥିବା ନୋଟଗୁଡ଼ିକ ଆଉ ପିନ ହୋଇନାହିଁ, କିନ୍ତୁ ନୋଟଗୁଡ଼ିକର କିଛି କ୍ଷତି ହୋଇନାହିଁ।</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">ଦ୍ୱନ୍ଦ୍ୱ: Drive ଭର୍ସନ</string>
+    <string name="state_conflict_phone">ଦ୍ୱନ୍ଦ୍ୱ: ଫୋନ ଭର୍ସନ</string>
+    <string name="state_damaged">ଏହି ଫୋନରେ ଖରାପ ହୋଇଯାଇଛି</string>
+    <string name="state_not_in_drive">Driveରେ ନାହିଁ</string>
+    <string name="state_only_on_phone">କେବଳ ଏହି ଫୋନରେ</string>
+    <string name="state_recovered">ଉଦ୍ଧାର ହୋଇଥିବା ଟେକ୍ସଟ</string>
+    <string name="state_removal_approved">ପରବର୍ତ୍ତୀ ସିଙ୍କରେ କାଢ଼ି ଦିଆଯିବ</string>
+    <string name="state_removal_asked">Driveରୁ କାଢ଼ି ଦିଆଯାଇଛି କି?</string>
+    <string name="state_synced">ସିଙ୍କ ହୋଇଛି</string>
+    <string name="state_waiting">ଅପଲୋଡ ହେବା ବାକି ଅଛି</string>
+
+    <!-- Note list -->
+    <string name="notes">ନୋଟ</string>
+    <string name="new_note">ନୂଆ ନୋଟ</string>
+    <string name="new_note_name">ନୂଆ ନୋଟ.md</string>
+    <string name="no_notes">ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ନୋଟ ନାହିଁ। ପ୍ରଥମ ନୋଟ ଲେଖିବାକୁ + ଉପରେ ଟାପ କରନ୍ତୁ।</string>
+    <string name="date">ତାରିଖ</string>
+    <string name="sorted">କ୍ରମ: %1$s</string>
+    <string name="sort_newest">ପ୍ରଥମେ ନୂଆ</string>
+    <string name="sort_oldest">ପ୍ରଥମେ ପୁରୁଣା</string>
+    <string name="sort_a_z">ନାମ, A ରୁ Z</string>
+    <string name="sort_z_a">ନାମ, Z ରୁ A</string>
+    <string name="search">ସର୍ଚ୍ଚ କରନ୍ତୁ</string>
+    <string name="search_hint">ନାମ ଏବଂ ଟେକ୍ସଟରେ ସର୍ଚ୍ଚ କରନ୍ତୁ</string>
+    <string name="close_search">ସର୍ଚ୍ଚ ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="nothing_found">“%1$s” ପାଇଁ କିଛି ମିଳିଲା ନାହିଁ</string>
+    <string name="banner_unsaved">“%1$s” ନୋଟର ଟେକ୍ସଟ ସେଭ ହୋଇପାରିଲା ନାହିଁ। ଆପ ବନ୍ଦ କରନ୍ତୁ ନାହିଁ; ଏହା ଚେଷ୍ଟା ଜାରି ରଖିଛି।</string>
+    <string name="banner_sign_in">ସିଙ୍କ ବନ୍ଦ ହୋଇଯାଇଛି: Google ଆପଣଙ୍କୁ ପୁଣି ସାଇନ ଇନ କରିବାକୁ କହୁଛି। ଆପଣଙ୍କ ନୋଟଗୁଡ଼ିକ ଏହି ଫୋନରେ ସୁରକ୍ଷିତ ଅଛି।</string>
+    <string name="banner_not_connected">ଆପଣଙ୍କ ନୋଟଗୁଡ଼ିକ କେବଳ ଏହି ଫୋନରେ ଅଛି। ସେଗୁଡ଼ିକୁ ସିଙ୍କ କରିବାକୁ Google Drive କନେକ୍ଟ କରନ୍ତୁ।</string>
+    <string name="banner_no_folder">ଆପଣଙ୍କ ନୋଟଗୁଡ଼ିକ ଥିବା Google Drive ଫୋଲ୍ଡର ବାଛନ୍ତୁ।</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">ସେଭ ହୋଇନାହିଁ</string>
+    <string name="editor_saving">ସେଭ ହେଉଛି…</string>
+    <string name="editor_waiting">ଫୋନରେ ସେଭ ହୋଇଛି, ଅପଲୋଡ ହେବା ବାକି ଅଛି</string>
+    <string name="save_failed">ଟେକ୍ସଟ ଫୋନରେ ସେଭ ହୋଇପାରିଲା ନାହିଁ। ବୋଧହୁଏ ଖାଲି ସ୍ଥାନ ନାହିଁ। ଟେକ୍ସଟ ଏବେ ବି ଏଠାରେ ଅଛି ଏବଂ ଆପ ଚେଷ୍ଟା ଜାରି ରଖିଛି। ଆପ ବନ୍ଦ କରନ୍ତୁ ନାହିଁ।</string>
+    <string name="notice_conflict_copy">ଆପଣ ଟାଇପ କରୁଥିବା ସମୟରେ ଏହି ନୋଟ Driveରେ ବଦଳିଗଲା। ଆପଣଙ୍କ ଟେକ୍ସଟ ଏବେ ଏହି ଅଲଗା କପିରେ ଅଛି। ମୂଳ ନୋଟରେ Drive ଭର୍ସନ ଅଛି।</string>
+    <string name="notice_new_note">ଆପଣ ଟାଇପ କରୁଥିବା ସମୟରେ ମୂଳ ନୋଟକୁ କାଢ଼ି ଦିଆଗଲା। ଆପଣଙ୍କ ଟେକ୍ସଟ “%1$s” ନାମକ ନୂଆ ନୋଟ ଭାବେ ସେଭ କରାଯାଇଛି।</string>
+    <string name="notice_removed">ଏହି ନୋଟକୁ କାଢ଼ି ଦିଆଯାଇଛି ଏବଂ ଏହା ଟ୍ରାସରେ ଅଛି। ଆପଣ ଟେକ୍ସଟ ବଦଳାଇଲେ ଏହା ଏକ ନୂଆ ନୋଟ ହୋଇଯିବ।</string>
+    <string name="mark_conflict_phone">ଏହି ନୋଟ ଏହି ଫୋନରେ ଏବଂ Driveରେ, ଉଭୟ ସ୍ଥାନରେ ବଦଳିଛି। ଏହି କପିରେ ଏହି ଫୋନର ଭର୍ସନ ଅଛି; ମୂଳ ନୋଟରେ Drive ଭର୍ସନ ଅଛି। ଉଭୟ ରଖାଯାଇଛି।</string>
+    <string name="mark_conflict_drive">ଏହି ନୋଟ ଏହି ଫୋନରେ ଏବଂ Driveରେ, ଉଭୟ ସ୍ଥାନରେ ବଦଳିଛି। ଏହା Drive ଭର୍ସନ; ଏହି ଫୋନର ଭର୍ସନ ଏକ ଅଲଗା କପିରେ ଅଛି। ଉଭୟ ରଖାଯାଇଛି।</string>
+    <string name="mark_recovered">ଏହି ଟେକ୍ସଟ ଅନ୍ୟ ଏକ ଡିଭାଇସରେ ଲେଖାଯାଇଥିଲା ଏବଂ ଏକ ଅପଲୋଡ ଏହାକୁ ଓଭରରାଇଟ କରିଥିଲା। ଆପ ଏହାକୁ ଏକ ଅଲଗା ନୋଟ ଭାବେ ସେଭ କରିଛି।</string>
+    <string name="mark_recovered_several">ବୋଧହୁଏ ଏକ ଅପଲୋଡ ଅନ୍ୟ ଏକ ଡିଭାଇସର ଟେକ୍ସଟଗୁଡ଼ିକୁ ଓଭରରାଇଟ କରିଛି। ସେଗୁଡ଼ିକ 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ଏହି ନୋଟର ପୂର୍ବବର୍ତ୍ତୀ ଭର୍ସନରେ ରହିବ।</string>
+    <string name="mark_removal_asked">Drive ଫୋଲ୍ଡରରୁ ଏକାଥରେ ଅନେକ ନୋଟ ଗାଏବ ହୋଇଯାଇଛି ଏବଂ ଏହା ସେଗୁଡ଼ିକ ମଧ୍ୟରୁ ଗୋଟିଏ।</string>
+    <string name="read_only_not_utf8">ଏହି ଫାଇଲ UTF-8ରେ ନାହିଁ, ତେଣୁ ଏହାକୁ ଏଠାରେ କେବଳ ପଢ଼ାଯାଇପାରିବ। କିଛି ଅକ୍ଷର ଭୁଲ ଥାଇପାରେ। UTF-8ରେ ଥିବା କପିକୁ ଏଡିଟ କରାଯାଇପାରିବ ଏବଂ ଏହି ଫାଇଲ ଯେମିତି ଅଛି ସେମିତି ରହିବ।</string>
+    <string name="read_only_too_large">ଏହି ଫାଇଲ 2 MBରୁ ବଡ଼, ତେଣୁ ଏହାକୁ ଏଠାରେ କେବଳ ପଢ଼ାଯାଇପାରିବ।</string>
+    <string name="damaged_explanation">ଏହି ନୋଟର ଟେକ୍ସଟ ଏହି ଫୋନରେ ଖରାପ ହୋଇଯାଇଛି। ଯଦି ନୋଟ Driveରେ ଅଛି, ତେବେ ପରବର୍ତ୍ତୀ ସିଙ୍କ ଏହାକୁ ପୁଣି ଡାଉନଲୋଡ କରିବ। ପୂର୍ବବର୍ତ୍ତୀ ଭର୍ସନ ମଧ୍ୟ ଦେଖନ୍ତୁ।</string>
+    <string name="note_missing">ଏହି ନୋଟ ଆଉ ନାହିଁ। ଟ୍ରାସରେ ଦେଖନ୍ତୁ।</string>
+    <string name="redo">ପୁଣି କରନ୍ତୁ</string>
+    <string name="find_in_note">ନୋଟରେ ଖୋଜନ୍ତୁ</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">ପୂର୍ବବର୍ତ୍ତୀ ଫଳାଫଳ</string>
+    <string name="find_next">ପରବର୍ତ୍ତୀ ଫଳାଫଳ</string>
+    <string name="line_numbers">ଲାଇନ ନମ୍ବର</string>
+    <string name="current_line">ବର୍ତ୍ତମାନର ଲାଇନକୁ ହାଇଲାଇଟ କରନ୍ତୁ</string>
+    <string name="highlight">Markdownକୁ ହାଇଲାଇଟ କରନ୍ତୁ</string>
+    <string name="auto_indent">ନୂଆ ଲାଇନରେ ପୂର୍ବ ଲାଇନ ପରି ଇଣ୍ଡେଣ୍ଟ ରଖନ୍ତୁ</string>
+    <string name="auto_capitals">ବାକ୍ୟକୁ ବଡ଼ ଅକ୍ଷରରେ ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="suggestions">ଶବ୍ଦ ପରାମର୍ଶ ଦିଅନ୍ତୁ ଏବଂ ସଂଶୋଧନ କରନ୍ତୁ</string>
+    <string name="line_spacing">ଲାଇନ ମଧ୍ୟରେ ବ୍ୟବଧାନ</string>
+    <string name="line_spacing_tight">କମ</string>
+    <string name="line_spacing_normal">ସାଧାରଣ</string>
+    <string name="line_spacing_wide">ଅଧିକ</string>
+
+    <!-- Sync -->
+    <string name="sync_now">ଏବେ ସିଙ୍କ କରନ୍ତୁ</string>
+    <string name="never_synced">ଏପର୍ଯ୍ୟନ୍ତ ସିଙ୍କ ହୋଇନାହିଁ</string>
+    <string name="last_success">ଶେଷ ସଫଳ ସିଙ୍କ: %1$s</string>
+    <string name="needs_attention">ଧ୍ୟାନ ଦେବା ଆବଶ୍ୟକ</string>
+    <string name="activity">କାର୍ଯ୍ୟକଳାପ</string>
+    <string name="no_activity">ଏପର୍ଯ୍ୟନ୍ତ କିଛି ହୋଇନାହିଁ।</string>
+    <string name="result_finished">କୌଣସି ସମସ୍ୟା ବିନା ଶେଷ ହେଲା</string>
+    <string name="result_no_folder">Google Driveର କୌଣସି ଫୋଲ୍ଡର କନେକ୍ଟ ହୋଇନାହିଁ। ନୋଟଗୁଡ଼ିକ କେବଳ ଏହି ଫୋନରେ ଅଛି।</string>
+    <string name="result_already_running">ଅନ୍ୟ ଏକ ସିଙ୍କ ସେତେବେଳେ ବି ଚାଲୁଥିଲା।</string>
+    <string name="result_cancelled">ସିଙ୍କ ମଝିରେ ବନ୍ଦ ହୋଇଗଲା। ପରବର୍ତ୍ତୀ ସିଙ୍କ ଏହାକୁ ଜାରି ରଖିବ।</string>
+    <string name="result_folder_unavailable">ଫୋଲ୍ଡର Driveରେ ଉପଲବ୍ଧ ନାହିଁ କିମ୍ବା ସେଠାକାର ଟ୍ରାସରେ ଅଛି। ଏହି କାରଣରୁ କୌଣସି ନୋଟ ବଦଳାଯାଇନାହିଁ।</string>
+    <string name="result_sign_in_needed">Google ଆପଣଙ୍କୁ ପୁଣି ସାଇନ ଇନ କରିବାକୁ କହୁଛି। ସେପର୍ଯ୍ୟନ୍ତ ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ଫୋନରେ ରହିବ।</string>
+    <string name="result_drive_error">Google Drive ସହ ଯୋଗାଯୋଗ ହୋଇପାରିଲା ନାହିଁ କିମ୍ବା ଏହା ଅନୁରୋଧକୁ ଅଗ୍ରାହ୍ୟ କଲା। ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ଫୋନରେ ରହିବ ଏବଂ ପରେ ପଠାଯିବ।</string>
+    <string name="database_unreadable">ଏହି ଫୋନରେ ଥିବା ନୋଟଗୁଡ଼ିକ ପଢ଼ାଯାଇପାରୁନାହିଁ। ଆପ କିଛି ବଦଳାଇନାହିଁ କିମ୍ବା ଡିଲିଟ କରିନାହିଁ। ଆପ ବନ୍ଦ କରି ପୁଣି ଖୋଲନ୍ତୁ। ଆପଣ ଯଦି ପୁରୁଣା ଭର୍ସନ ଇନଷ୍ଟଲ କରିଛନ୍ତି, ତେବେ ନୂଆ ଭର୍ସନ ପୁଣି ଇନଷ୍ଟଲ କରନ୍ତୁ।</string>
+    <string name="result_storage_error">ଫୋନ ନୋଟଗୁଡ଼ିକୁ ସେଭ କରିପାରିଲା ନାହିଁ। ଖାଲି ସ୍ଥାନ ଅଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="not_in_drive_explanation">ଫାଇଲକୁ ସବୁଦିନ ପାଇଁ ଡିଲିଟ କରାଯାଇଛି କିମ୍ବା ଆପ ପାଖରେ ଏହାର ଆକ୍ସେସ ଆଉ ନାହିଁ। ନୋଟ ଏବେ ବି ଏହି ଫୋନରେ ଅଛି।</string>
+    <string name="delete_from_phone">ଫୋନରୁ ଡିଲିଟ କରନ୍ତୁ</string>
+    <string name="upload_again">Driveକୁ ପୁଣି ଅପଲୋଡ କରନ୍ତୁ</string>
+    <string name="removals_explanation">ସେଗୁଡ଼ିକ ଏବେ ବି ଏହି ଫୋନରେ ଅଛି। ସେଗୁଡ଼ିକୁ ଜାଣିଶୁଣି କାଢ଼ି ଦିଆଯାଇଥିଲା କି?</string>
+    <string name="remove_from_phone">ହଁ, ଟ୍ରାସକୁ ନିଅନ୍ତୁ</string>
+    <string name="keep_and_upload">ନା, ପୁଣି ଅପଲୋଡ କରନ୍ତୁ</string>
+    <string name="event_uploaded">ଅପଲୋଡ କରାଗଲା</string>
+    <string name="event_downloaded">ଡାଉନଲୋଡ କରାଗଲା</string>
+    <string name="event_created">Driveରେ ତିଆରି କରାଗଲା</string>
+    <string name="event_trashed">Driveର ଟ୍ରାସକୁ ନିଆଗଲା</string>
+    <string name="event_removed">ଏହି ଫୋନର ଟ୍ରାସକୁ ନିଆଗଲା</string>
+    <string name="event_deletion_cancelled">ଡିଲିଟ କରିବା ବାତିଲ ହେଲା, ନୋଟ Driveରେ ବଦଳିଥିଲା</string>
+    <string name="event_conflict">ଦ୍ୱନ୍ଦ୍ୱ, ଉଭୟ ଭର୍ସନ ରଖାଗଲା</string>
+    <string name="event_recovered">ଓଭରରାଇଟ ହୋଇଥିବା ଟେକ୍ସଟ ଉଦ୍ଧାର କରାଗଲା</string>
+    <string name="event_renamed">Driveରେ ନାମ ବଦଳାଗଲା</string>
+    <string name="event_name_replaced">ଉଭୟ ପଟେ ନାମ ବଦଳିଥିଲା, Driveର ନାମ ରଖାଗଲା</string>
+    <string name="event_previous_name">ଫୋନରେ ଥିବା ନାମ: %1$s</string>
+    <string name="event_not_in_drive">Driveରେ ମିଳିଲା ନାହିଁ</string>
+    <string name="event_history_unavailable">କୌଣସି ଏଡିଟ ଓଭରରାଇଟ ହୋଇଛି କି ନାହିଁ ଯାଞ୍ଚ ହୋଇପାରିଲା ନାହିଁ</string>
+    <string name="event_failed">ସିଙ୍କ ହୋଇନାହିଁ</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">ନୋଟଗୁଡ଼ିକ 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ଏହି ଟ୍ରାସରେ ରହେ।</string>
+    <string name="trash_empty">ଟ୍ରାସ ଖାଲି ଅଛି। ଡିଲିଟ କରାଯାଇଥିବା ନୋଟଗୁଡ଼ିକ 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ଏଠାରେ ରହେ।</string>
+    <string name="versions_hint">ସିଙ୍କ ଯେଉଁ ଟେକ୍ସଟ ବଦଳରେ ଅନ୍ୟ ଟେକ୍ସଟ ରଖିଛି ସେଗୁଡ଼ିକ ଏବଂ ଆପଣ ସେଭ କରିନଥିବା ପରିବର୍ତ୍ତନଗୁଡ଼ିକ 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ଏଠାରେ ରହେ। “ରିଷ୍ଟୋର କରନ୍ତୁ” ଉପରେ ଟାପ କଲେ ଏକ ନୂଆ ନୋଟ ତିଆରି ହୁଏ।</string>
+    <string name="versions_empty">କୌଣସି ପୂର୍ବବର୍ତ୍ତୀ ଭର୍ସନ ନାହିଁ। ସିଙ୍କ ଯେଉଁ ଟେକ୍ସଟ ବଦଳରେ ଅନ୍ୟ ଟେକ୍ସଟ ରଖେ ସେଗୁଡ଼ିକ ଏବଂ ଆପଣ ସେଭ କରିନଥିବା ପରିବର୍ତ୍ତନଗୁଡ଼ିକ 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ଏଠାରେ ରହେ।</string>
+    <string name="reason_deleted_on_phone">ଏହି ଫୋନରେ ଡିଲିଟ କରାଗଲା</string>
+    <string name="reason_removed_in_drive">Driveରେ ଡିଲିଟ ହେଲା କିମ୍ବା ଅନ୍ୟତ୍ର ନିଆଗଲା</string>
+    <string name="reason_folder_changed">Drive ଫୋଲ୍ଡର କିମ୍ବା ଆକାଉଣ୍ଟ ବଦଳିଲା</string>
+    <string name="reason_previous_version">ଏହା ବଦଳରେ Drive ଭର୍ସନ ରଖାଗଲା</string>
+    <string name="reason_overwritten">Driveରେ ଏକ ଅପଲୋଡ ଏହାକୁ ଓଭରରାଇଟ କଲା</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">ଟେକ୍ସଟ ଦେଖନ୍ତୁ</string>
+    <string name="saved_damaged">ଏହି ଟେକ୍ସଟ ଫୋନରେ ଖରାପ ହୋଇଯାଇଛି ଏବଂ ଏହାକୁ ଦେଖାଯାଇପାରିବ ନାହିଁ।</string>
+    <string name="saved_missing">ଏହି ଆଇଟମ ଆଉ ଟ୍ରାସରେ ନାହିଁ।</string>
+
+    <!-- Settings -->
+    <string name="settings">ସେଟିଂସ</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">ଏହା ବିନା ନୋଟଗୁଡ଼ିକ କେବଳ ଏହି ଫୋନରେ ରହେ</string>
+    <string name="account">ଆକାଉଣ୍ଟ</string>
+    <string name="folder">ଫୋଲ୍ଡର</string>
+    <string name="no_folder">ଏପର୍ଯ୍ୟନ୍ତ ବଛାଯାଇନାହିଁ</string>
+    <string name="sign_out_explanation">ନୋଟଗୁଡ଼ିକର କ’ଣ ହେବ ତାହା ଆପ ପ୍ରଥମେ ଦେଖାଇବ</string>
+    <string name="theme">ଥିମ</string>
+    <string name="theme_system">ସିଷ୍ଟମ ପରି</string>
+    <string name="theme_light">ଲାଇଟ</string>
+    <string name="theme_dark">ଡାର୍କ</string>
+    <string name="typeface_monospace">ସିଷ୍ଟମର ମୋନୋସ୍ପେସ</string>
+    <string name="typeface_sans">ସାନ୍ସ ସେରିଫ</string>
+    <string name="wrap_lines">ଲମ୍ବା ଲାଇନକୁ ରାପ କରନ୍ତୁ</string>
+    <string name="font_size">ଫଣ୍ଟ ସାଇଜ</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] ଗଛରେ ପାଣି ଦେବା</string>
+    <string name="lists">ତାଲିକା</string>
+    <string name="density_comfortable">ଆରାମଦାୟକ</string>
+    <string name="density_compact">କମ୍ପାକ୍ଟ, ସ୍କ୍ରିନରେ ଅଧିକ ନୋଟ</string>
+    <string name="show_previews">ଟେକ୍ସଟର ଆରମ୍ଭ ଦେଖାନ୍ତୁ</string>
+    <string name="about">ଆପ ବିଷୟରେ</string>
+    <string name="licenses">ଲାଇସେନ୍ସ</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">ଆପ ଆପଣଙ୍କ ନୋଟଗୁଡ଼ିକୁ ଆପଣ ବାଛିଥିବା Google Drive ଫୋଲ୍ଡରରେ ସାଧାରଣ .md ଏବଂ .txt ଫାଇଲ ଭାବେ ରଖେ।</string>
+    <string name="sign_in_privacy">Google ଆପଣଙ୍କୁ Google Driveର ଆକ୍ସେସ ମାଗିବ। ନୋଟଗୁଡ଼ିକ କେବଳ ଏହି ଫୋନ ଏବଂ Google Drive ମଧ୍ୟରେ ଯାତାୟାତ କରେ।</string>
+    <string name="sign_in_google">Google ମାଧ୍ୟମରେ ସାଇନ ଇନ କରନ୍ତୁ</string>
+    <string name="sign_in_refused">ଆକ୍ସେସ ଦିଆଯାଇନାହିଁ। ଏହା ବିନା ସିଙ୍କ କାମ କରିପାରିବ ନାହିଁ।</string>
+    <string name="drive_unreachable">Google Drive ସହ ଯୋଗାଯୋଗ ହୋଇପାରିଲା ନାହିଁ। ଇଣ୍ଟରନେଟ କନେକ୍ସନ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="my_drive">ମୋ ଡ୍ରାଇଭ</string>
+    <string name="folder_explanation">ଆପଣଙ୍କ ନୋଟଗୁଡ଼ିକ ଥିବା ଫୋଲ୍ଡର ଖୋଲନ୍ତୁ। ଏହାର .md ଏବଂ .txt ଫାଇଲଗୁଡ଼ିକ ସିଙ୍କ ହୁଏ; ସବଫୋଲ୍ଡରଗୁଡ଼ିକ ସିଙ୍କ ହୁଏ ନାହିଁ।</string>
+    <string name="no_subfolders">ଏଠାରେ କୌଣସି ସବଫୋଲ୍ଡର ନାହିଁ</string>
+    <string name="use_this_folder">ଏହି ଫୋଲ୍ଡର ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="connect_folder">ଫୋଲ୍ଡର କନେକ୍ଟ କରନ୍ତୁ</string>
+    <string name="change_folder">ଫୋଲ୍ଡର ବଦଳାନ୍ତୁ</string>
+    <string name="new_folder">ନୂଆ ଫୋଲ୍ଡର: %1$s</string>
+    <string name="old_folder">ବର୍ତ୍ତମାନର ଫୋଲ୍ଡର: %1$s</string>
+    <string name="checking_notes">କେଉଁ ନୋଟଗୁଡ଼ିକ Driveରେ ସୁରକ୍ଷିତ ଅଛି ଯାଞ୍ଚ କରାଯାଉଛି…</string>
+    <string name="changing_folder">ଅସମ୍ପୂର୍ଣ୍ଣ ଅପଲୋଡଗୁଡ଼ିକ ଯାଞ୍ଚ କରାଯାଉଛି ଏବଂ କନେକ୍ସନ ବଦଳାଯାଉଛି…</string>
+    <string name="no_notes_affected">ଏହି ଫୋନରେ କୌଣସି ନୋଟ ନାହିଁ, ତେଣୁ ଏଠାରେ କିଛି ବଦଳିବ ନାହିଁ।</string>
+    <string name="confirmed_explanation">ସେଗୁଡ଼ିକ ଏହି ଫୋନରୁ ଆପର ଟ୍ରାସକୁ ଯିବ ଏବଂ ସେଠାରେ 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ରହିବ। Driveରେ ଥିବା ଫାଇଲଗୁଡ଼ିକ ବଦଳିବ ନାହିଁ।</string>
+    <string name="others_explanation">ସେଗୁଡ଼ିକର ଟେକ୍ସଟ Driveରେ ନାହିଁ କିମ୍ବା ତାହା ଯାଞ୍ଚ ହୋଇପାରିଲା ନାହିଁ। ସେଗୁଡ଼ିକର ଏକମାତ୍ର କପି ବୋଧହୁଏ ଏହି ଫୋନରେ ଅଛି।</string>
+    <string name="others_keep">ସେଗୁଡ଼ିକୁ ରଖନ୍ତୁ ଏବଂ ନୂଆ ଫୋଲ୍ଡରକୁ ଅପଲୋଡ କରନ୍ତୁ</string>
+    <string name="others_keep_sign_out">ସେଗୁଡ଼ିକୁ ଏହି ଫୋନରେ ରଖନ୍ତୁ</string>
+    <string name="others_trash">ସେଗୁଡ଼ିକୁ 30 ଦିନ ପାଇଁ ଆପର ଟ୍ରାସକୁ ନିଅନ୍ତୁ</string>
+    <string name="change_unsaved">ଖୋଲା ଥିବା ଏକ ନୋଟର ଟେକ୍ସଟ ସେଭ ହୋଇପାରିଲା ନାହିଁ। ପ୍ରଥମେ ସେହି ନୋଟକୁ ଫେରନ୍ତୁ।</string>
+    <string name="change_unreachable">ଏକ ଅସମ୍ପୂର୍ଣ୍ଣ ଅପଲୋଡ ଯାଞ୍ଚ କରିବା ପାଇଁ Google Drive ସହ ଯୋଗାଯୋଗ ହୋଇପାରିଲା ନାହିଁ। କିଛି ବି ବଦଳିନାହିଁ। ଇଣ୍ଟରନେଟ କନେକ୍ସନ ଥିବା ସମୟରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="change_sign_in_title">ପ୍ରଥମେ ପୁରୁଣା ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରନ୍ତୁ</string>
+    <string name="change_sign_in">ଏକ ଅପଲୋଡ ମଝିରେ ବନ୍ଦ ହୋଇଯାଇଥିଲା। ଏହା ଅନ୍ୟ ଏକ ଡିଭାଇସର ଏଡିଟକୁ ଓଭରରାଇଟ କରିଛି କି ନାହିଁ ତାହା ଆପକୁ Driveରେ ଯାଞ୍ଚ କରିବାକୁ ପଡ଼ିବ। ଏପର୍ଯ୍ୟନ୍ତ କିଛି ବି ବଦଳିନାହିଁ।</string>
+    <string name="skip_check_explanation">ଆପଣ ଯଦି ଆଉ ସେହି ଆକାଉଣ୍ଟରେ ସାଇନ ଇନ କରିପାରୁନାହାନ୍ତି, ତେବେ ଯାଞ୍ଚ ବିନା ଆଗକୁ ବଢ଼ିପାରିବେ। ଏହି ଫୋନରେ ଥିବା ଆପଣଙ୍କ ନୋଟଗୁଡ଼ିକର କିଛି କ୍ଷତି ହେବ ନାହିଁ, କିନ୍ତୁ ଯଦି ଅନ୍ୟ ଏକ ଡିଭାଇସର ଏଡିଟ ଓଭରରାଇଟ ହୋଇଥାଏ, ତେବେ ଆପ ତାହାକୁ ଫେରାଇ ଆଣିପାରିବ ନାହିଁ।</string>
+    <string name="skip_check">ଯାଞ୍ଚ ବିନା ଆଗକୁ ବଢ଼ନ୍ତୁ</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">ସିଙ୍କ, %1$dଟି ନୋଟ ଉପରେ ଧ୍ୟାନ ଦେବା ଆବଶ୍ୟକ</item>
+        <item quantity="other">ସିଙ୍କ, %1$dଟି ନୋଟ ଉପରେ ଧ୍ୟାନ ଦେବା ଆବଶ୍ୟକ</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">Drive ଫୋଲ୍ଡରରୁ %1$dଟି ନୋଟ ଗାଏବ ହୋଇଯାଇଛି। ଏହାକୁ ଜାଣିଶୁଣି କାଢ଼ି ଦିଆଯାଇଥିଲା କି?</item>
+        <item quantity="other">Drive ଫୋଲ୍ଡରରୁ %1$dଟି ନୋଟ ଗାଏବ ହୋଇଯାଇଛି। ସେଗୁଡ଼ିକୁ ଜାଣିଶୁଣି କାଢ଼ି ଦିଆଯାଇଥିଲା କି?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">Drive ଫୋଲ୍ଡରରୁ %1$dଟି ନୋଟ ଗାଏବ ହୋଇଯାଇଛି</item>
+        <item quantity="other">Drive ଫୋଲ୍ଡରରୁ %1$dଟି ନୋଟ ଗାଏବ ହୋଇଯାଇଛି</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$dଟି ନୋଟ ସିଙ୍କ ହୋଇପାରିଲା ନାହିଁ। ପରବର୍ତ୍ତୀ ସିଙ୍କ ପୁଣି ଚେଷ୍ଟା କରିବ।</item>
+        <item quantity="other">%1$dଟି ନୋଟ ସିଙ୍କ ହୋଇପାରିଲା ନାହିଁ। ପରବର୍ତ୍ତୀ ସିଙ୍କ ପୁଣି ଚେଷ୍ଟା କରିବ।</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%1$d ଦିନ ବାକି ଅଛି</item>
+        <item quantity="other">%1$d ଦିନ ବାକି ଅଛି</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">ଏହି ଫୋନର %1$dଟି ନୋଟ ଏହି ଫୋଲ୍ଡରକୁ ଅପଲୋଡ ହେବ। ଫୋଲ୍ଡରରେ ଥିବା ନୋଟଗୁଡ଼ିକ ଡାଉନଲୋଡ ହେବ। କିଛି ବି ଡିଲିଟ ହେବ ନାହିଁ।</item>
+        <item quantity="other">ଏହି ଫୋନର %1$dଟି ନୋଟ ଏହି ଫୋଲ୍ଡରକୁ ଅପଲୋଡ ହେବ। ଫୋଲ୍ଡରରେ ଥିବା ନୋଟଗୁଡ଼ିକ ଡାଉନଲୋଡ ହେବ। କିଛି ବି ଡିଲିଟ ହେବ ନାହିଁ।</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$dଟି ନୋଟ Driveରେ ସୁରକ୍ଷିତ ଅଛି</item>
+        <item quantity="other">%1$dଟି ନୋଟ Driveରେ ସୁରକ୍ଷିତ ଅଛି</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$dଟି ନୋଟ ବୋଧହୁଏ କେବଳ ଏହି ଫୋନରେ ଅଛି</item>
+        <item quantity="other">%1$dଟି ନୋଟ ବୋଧହୁଏ କେବଳ ଏହି ଫୋନରେ ଅଛି</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">ଉପରେ ପିନ କରନ୍ତୁ</string>
+    <string name="unpin">ଅନପିନ କରନ୍ତୁ</string>
+    <string name="pinned">ପିନ କରାଯାଇଛି</string>
+    <string name="share">ସେୟାର କରନ୍ତୁ</string>
+    <string name="share_empty">ସେୟାର କରିବା ପାଇଁ କୌଣସି ଟେକ୍ସଟ ନାହିଁ</string>
+    <string name="share_too_long">ଏହି ନୋଟ ବହୁତ ଲମ୍ବା ହୋଇଥିବାରୁ Android ଏହାକୁ ଅନ୍ୟ ଆପକୁ ପଠାଇପାରିବ ନାହିଁ</string>
+    <string name="received_empty">କିଛି ସେଭ କରାଗଲା ନାହିଁ: ଏଥିରେ କୌଣସି ଟେକ୍ସଟ ନଥିଲା</string>
+    <string name="received_not_saved">ସେୟାର କରାଯାଇଥିବା ଟେକ୍ସଟ ସେଭ ହୋଇପାରିଲା ନାହିଁ। ବୋଧହୁଏ ଖାଲି ସ୍ଥାନ ନାହିଁ। ଆପ ବନ୍ଦ କରନ୍ତୁ ନାହିଁ; ଏହା ଚେଷ୍ଟା ଜାରି ରଖିଛି।</string>
+    <string name="behaviour">ଆପ</string>
+    <string name="app_lock">ଆପ ଲକ</string>
+    <string name="app_lock_explanation">ଆପଣ ଆପ ଖୋଲିଲେ ଫୋନର ଟିପଚିହ୍ନ, ଫେସ କିମ୍ବା PIN ମାଗେ। ଆପଣଙ୍କ ଅନଲକ ଥିବା ଫୋନ ଅନ୍ୟ କାହା ହାତରେ ଥିଲେ, ଏହା ତାଙ୍କଠାରୁ ନୋଟଗୁଡ଼ିକୁ ଲୁଚାଏ। ଏହା ନୋଟଗୁଡ଼ିକୁ ଏନକ୍ରିପ୍ଟ କରେ ନାହିଁ।</string>
+    <string name="open_last">ଶେଷ ନୋଟ ଖୋଲନ୍ତୁ</string>
+    <string name="open_last_explanation">ଆପଣ ଆପ ଛାଡ଼ିବା ସମୟରେ ଖୋଲା ଥିବା ନୋଟରୁ ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="language">ଭାଷା</string>
+    <string name="language_explanation">ଏହି ଆପ ପାଇଁ ଫୋନର ସେଟିଂସ ଖୋଲେ</string>
+    <string name="version">ଭର୍ସନ %1$s</string>
+    <string name="source_code">ସୋର୍ସ କୋଡ</string>
+    <string name="locked">ଆପଣଙ୍କ ନୋଟଗୁଡ଼ିକ ଲକ ଅଛି</string>
+    <string name="unlock">ଅନଲକ କରନ୍ତୁ</string>
+    <string name="unlock_title">ଆପଣଙ୍କ ନୋଟଗୁଡ଼ିକୁ ଅନଲକ କରନ୍ତୁ</string>
+    <string name="lock_on_title">ଆପ ଲକ ଚାଲୁ କରନ୍ତୁ</string>
+    <string name="lock_off_title">ଆପ ଲକ ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="message_no_screen_lock">ପ୍ରଥମେ ଫୋନର ସେଟିଂସରେ PIN, ପାଟର୍ନ କିମ୍ବା ପାସୱାର୍ଡ ସେଟ କରନ୍ତୁ। ଆପ ଲକ ଏହାକୁ ବ୍ୟବହାର କରେ।</string>
+    <string name="message_lock_off">ଆପ ଲକ ଏବେ ବନ୍ଦ ଅଛି, କାରଣ ଫୋନରେ ଆଉ ସ୍କ୍ରିନ ଲକ ନାହିଁ</string>
+    <string name="symbol_row">କୀବୋର୍ଡ ଉପରେ ଚିହ୍ନର ଧାଡ଼ି</string>
+    <string name="symbol_task">ଚେକବକ୍ସ</string>
+    <string name="symbol_list">ତାଲିକାର ଆଇଟମ</string>
+    <string name="symbol_heading">ଶୀର୍ଷକ</string>
+    <string name="symbol_outdent">ଇଣ୍ଡେଣ୍ଟ କମାନ୍ତୁ</string>
+    <string name="symbol_indent">ଇଣ୍ଡେଣ୍ଟ ବଢ଼ାନ୍ତୁ</string>
+    <string name="symbol_bold">ବୋଲ୍ଡ</string>
+    <string name="symbol_italic">ଇଟାଲିକ</string>
+    <string name="symbol_code">କୋଡ</string>
+    <string name="symbol_quote">ଉଦ୍ଧୃତି</string>
+    <string name="symbol_link">ଲିଙ୍କ</string>
+    <string name="symbol_strike">ଷ୍ଟ୍ରାଇକଥ୍ରୁ</string>
+    <string name="full_screen">ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ</string>
+    <string name="leave_full_screen">ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନରୁ ବାହାରନ୍ତୁ</string>
+    <string name="copy_as_utf8">ଏଡିଟ କରିହେବା ଭଳି କପି ତିଆରି କରନ୍ତୁ</string>
+    <string name="widget_description">ଏକ ନୂଆ ନୋଟ ଆରମ୍ଭ କରେ</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">ତୁଳନା କରନ୍ତୁ</string>
+    <string name="compare_with_other">ଅନ୍ୟ ଭର୍ସନ ସହ ତୁଳନା କରନ୍ତୁ</string>
+    <string name="compare_from_drive">Driveରୁ</string>
+    <string name="compare_from_phone">ଏହି ଫୋନରୁ</string>
+    <string name="compare_from_device">“%1$s”ରୁ</string>
+    <string name="compare_original">ମୂଳ ନୋଟ</string>
+    <string name="compare_copy">ଦ୍ୱନ୍ଦ୍ୱ ଯୋଗୁଁ ହୋଇଥିବା କପି</string>
+    <string name="compare_previous">ପୂର୍ବବର୍ତ୍ତୀ ଭର୍ସନ</string>
+    <string name="compare_current">ବର୍ତ୍ତମାନର ଟେକ୍ସଟ</string>
+    <string name="compare_choose">“%1$s” ନୋଟର ଅନ୍ୟ ଅନେକ ଭର୍ସନ ଅଛି। ଆପଣ ଏହାକୁ କେଉଁ ଭର୍ସନ ସହ ତୁଳନା କରିବାକୁ ଚାହାନ୍ତି?</string>
+    <string name="compare_nothing">ଏହି ନୋଟର ଆଉ କୌଣସି ଅନ୍ୟ ଭର୍ସନ ନାହିଁ। ବୋଧହୁଏ ତାହାର ନାମ ବଦଳାଯାଇଛି, ତାହାକୁ ଅନ୍ୟତ୍ର ନିଆଯାଇଛି କିମ୍ବା ଡିଲିଟ କରାଯାଇଛି।</string>
+    <string name="compare_gone">“%1$s” ଆଉ ନାହିଁ। ଟ୍ରାସରେ ଦେଖନ୍ତୁ।</string>
+    <string name="compare_damaged">“%1$s” ନୋଟର ଟେକ୍ସଟ ଏହି ଫୋନରେ ଖରାପ ହୋଇଯାଇଛି, ତେଣୁ ଏହାକୁ ତୁଳନା କରାଯାଇପାରିବ ନାହିଁ।</string>
+    <string name="compare_open">“%1$s” ଖୋଲନ୍ତୁ</string>
+    <string name="compare_same">ଉଭୟ ଟେକ୍ସଟ ସମାନ।</string>
+    <string name="compare_same_line_breaks">ଉଭୟ ଟେକ୍ସଟ ସମାନ। ଫାଇଲଗୁଡ଼ିକରେ କେବଳ ଲାଇନ ବ୍ରେକ ଷ୍ଟୋର କରିବାର ଉପାୟ ଅଲଗା: Windows ପରି କିମ୍ବା ଅନ୍ୟ ସିଷ୍ଟମ ପରି।</string>
+    <string name="compare_same_mark">ଉଭୟ ଟେକ୍ସଟ ସମାନ। ଫାଇଲଗୁଡ଼ିକରେ କେବଳ ଲାଇନ ବ୍ରେକ ଷ୍ଟୋର କରିବାର ଉପାୟ କିମ୍ବା ଆରମ୍ଭରେ ଥିବା ଏକ ଅଦୃଶ୍ୟ ଚିହ୍ନ ଅଲଗା।</string>
+    <string name="compare_same_unreadable">ଯାହା ଦେଖାଯାଇପାରିବ ତାହା ସମାନ, କିନ୍ତୁ ଫାଇଲଗୁଡ଼ିକ ସମାନ ନୁହେଁ। ସେଗୁଡ଼ିକ ମଧ୍ୟରୁ ଅତିକମରେ ଗୋଟିଏ UTF-8ରେ ନାହିଁ।</string>
+    <string name="compare_rough">ଏହି ଟେକ୍ସଟଗୁଡ଼ିକ ବହୁତ ଅଲଗା, ତେଣୁ ଉଭୟରେ ଥିବା କିଛି ଲାଇନ ବଦଳିଥିବା ଭାବେ ଦେଖାଯାଇପାରେ।</string>
+    <string name="compare_not_utf8">UTF-8 ନୁହେଁ, କିଛି ଅକ୍ଷର ଭୁଲ ଥାଇପାରେ</string>
+    <string name="compare_unsaved">ଏପର୍ଯ୍ୟନ୍ତ ସେଭ ହୋଇନାହିଁ। ସେଭ ହେବା ପର୍ଯ୍ୟନ୍ତ ଉଭୟ ଭର୍ସନ ରହିବା ଆବଶ୍ୟକ।</string>
+    <string name="compare_with_current">ବର୍ତ୍ତମାନର ଟେକ୍ସଟ ସହ ତୁଳନା କରନ୍ତୁ</string>
+    <string name="compare_removed_lines">କାଢ଼ି ଦିଆଯାଇଥିବା ଲାଇନଗୁଡ଼ିକ ଏହି ଭର୍ସନର:</string>
+    <string name="compare_added_lines">ଯୋଗ କରାଯାଇଥିବା ଲାଇନଗୁଡ଼ିକ ଏହି ଭର୍ସନର:</string>
+    <string name="compare_removed_line">କାଢ଼ି ଦିଆଯାଇଛି: %1$s</string>
+    <string name="compare_added_line">ଯୋଗ କରାଯାଇଛି: %1$s</string>
+    <string name="compare_empty_line">ଖାଲି ଲାଇନ</string>
+    <string name="compare_unfold">ଏହି ଲାଇନଗୁଡ଼ିକ ଦେଖାନ୍ତୁ</string>
+    <string name="compare_keep">ଏହି ଭର୍ସନ ରଖନ୍ତୁ</string>
+    <string name="compare_keep_title">କେବଳ ଗୋଟିଏ ଭର୍ସନ ରଖିବେ?</string>
+    <string name="compare_keep_text">“%1$s” ଟ୍ରାସକୁ ଯିବ, ସେଠାରୁ ଆପଣ ଏହାକୁ 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ରିଷ୍ଟୋର କରିପାରିବେ।\n\n“%2$s” ଯେମିତି ଅଛି ସେମିତି ରହିବ।</string>
+    <string name="compare_move_to_trash">ଟ୍ରାସକୁ ନିଅନ୍ତୁ</string>
+    <string name="compare_changed">ଗୋଟିଏ ନୋଟ ଏବେ ଏବେ ବଦଳିଛି, ତେଣୁ କିଛି ବି ଟ୍ରାସକୁ ନିଆଯାଇନାହିଁ। ତୁଳନାକୁ ପୁଣି ଦେଖନ୍ତୁ।</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$dଟି ଲାଇନ କେବଳ ଏହି ଭର୍ସନରେ ଅଛି</item>
+        <item quantity="other">%1$dଟି ଲାଇନ କେବଳ ଏହି ଭର୍ସନରେ ଅଛି</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$dଟି ଲାଇନ ବଦଳିନାହିଁ</item>
+        <item quantity="other">%1$dଟି ଲାଇନ ବଦଳିନାହିଁ</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">ପଢ଼ନ୍ତୁ</string>
+    <string name="edit_note">ଏଡିଟ କରନ୍ତୁ</string>
+    <string name="typeface_serif">ସେରିଫ</string>
+    <string name="font">ଫଣ୍ଟ</string>
+    <string name="list_font">ନୋଟ ତାଲିକାର ଫଣ୍ଟ</string>
+    <string name="show_sizes">ଫାଇଲ ସାଇଜ ଦେଖାନ୍ତୁ</string>
+    <string name="open_links">ଲିଙ୍କ: ତଳେ ଗାର ଟାଣନ୍ତୁ ଏବଂ ଟାପ କଲେ ଖୋଲନ୍ତୁ</string>
+    <string name="licenses_explanation">ଫଣ୍ଟ ଏବଂ ଫର୍ମାଟ ହୋଇଥିବା ଟେକ୍ସଟ ପାଇଁ ଲାଇବ୍ରେରୀ</string>
+    <string name="save">ସେଭ କରନ୍ତୁ</string>
+    <string name="do_not_save">ସେଭ କରନ୍ତୁ ନାହିଁ</string>
+    <string name="save_question">ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ସେଭ କରିବେ?</string>
+    <string name="save_question_text">ଆପଣ ସେଭ ନକଲେ, ନୋଟରେ ପୂର୍ବର ଟେକ୍ସଟ ଫେରି ଆସିବ। ଆପଣ ଯାହା ଟାଇପ କରିଛନ୍ତି ତାହା “ପୂର୍ବବର୍ତ୍ତୀ ଭର୍ସନ” ଭିତରେ 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ରହିବ।</string>
+    <string name="save_question_new">ଆପଣ ସେଭ ନକଲେ, ନୂଆ ନୋଟ ଟ୍ରାସକୁ ଯିବ ଏବଂ ସେଠାରେ 30 ଦିନ ପର୍ଯ୍ୟନ୍ତ ରହିବ।</string>
+    <string name="message_discarded">ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ସେଭ କରାଗଲା ନାହିଁ</string>
+    <string name="reason_discarded">ନୋଟ ବନ୍ଦ କରିବା ସମୟରେ ସେଭ କରାଯାଇନଥିଲା</string>
+    <string name="confirm_changes">ବଦଳିଥିବା ନୋଟ ବନ୍ଦ କରିବା ପୂର୍ବରୁ ପଚାରନ୍ତୁ</string>
+    <string name="confirm_changes_explanation">“ସେଭ କରନ୍ତୁ” ଉପରେ ଟାପ କରିବା ପରେ ପଚାରେ ନାହିଁ। ଆପଣ ଟାଇପ କରିବା ସମୟରେ ଟେକ୍ସଟ ନିଜେ ମଧ୍ୟ ସେଭ ହୁଏ, ତେଣୁ ଆପ ବନ୍ଦ ହୋଇଗଲେ ମଧ୍ୟ କିଛି ହଜିଯାଏ ନାହିଁ।</string>
+    <string name="separators">ନୋଟଗୁଡ଼ିକ ମଧ୍ୟରେ ଗାର</string>
+    <string name="sign_in_other_account">ଆପଣଙ୍କ ନୋଟଗୁଡ଼ିକର ଫୋଲ୍ଡର ଏହି ଆକାଉଣ୍ଟର ନୁହେଁ। ସେହି ଫୋଲ୍ଡର ଥିବା ଆକାଉଣ୍ଟ ବାଛନ୍ତୁ କିମ୍ବା ପ୍ରଥମେ ସେଟିଂସରେ ସାଇନ ଆଉଟ କରନ୍ତୁ।</string>
+    <string name="sign_in_not_available">Google ଏହି ଫୋନରେ କିମ୍ବା ଆପର ଏହି ଭର୍ସନ ପାଇଁ ସାଇନ ଇନ କରିବାକୁ ଅନୁମତି ଦିଏ ନାହିଁ। ଏଥିପାଇଁ Google Play ସେବା ଆବଶ୍ୟକ। ଆପଣଙ୍କ ନୋଟଗୁଡ଼ିକ ଫୋନରେ ରହେ।</string>
+    <string name="message_setting_failed">ସେଟିଂ ସେଭ ହୋଇପାରିଲା ନାହିଁ। ଫୋନର ଷ୍ଟୋରେଜ ପୂର୍ଣ୍ଣ ହୋଇଯାଇଛି କି?</string>
+</resources>

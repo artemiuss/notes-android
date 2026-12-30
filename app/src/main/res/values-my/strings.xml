@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">မှတ်စုများ</string>
+    <string name="back">နောက်သို့</string>
+    <string name="cancel">မလုပ်တော့</string>
+    <string name="clear">ရှင်းရန်</string>
+    <string name="connect">Google Drive ချိတ်ဆက်ရန်</string>
+    <string name="connect_short">ချိတ်ဆက်ရန်</string>
+    <string name="choose_folder">ဖိုင်တွဲ ရွေးရန်</string>
+    <string name="decide">ဆုံးဖြတ်ရန်</string>
+    <string name="delete">ဖျက်ရန်</string>
+    <string name="got_it">ရပါပြီ</string>
+    <string name="more_options">နောက်ထပ် ရွေးစရာများ</string>
+    <string name="name">အမည်</string>
+    <string name="open">ဖွင့်ရန်</string>
+    <string name="previous_versions">ယခင်ဗားရှင်းများ</string>
+    <string name="rename">အမည်ပြောင်းရန်</string>
+    <string name="restore">ပြန်ယူရန်</string>
+    <string name="sort_selected">ရွေးထားသည်</string>
+    <string name="sign_in">လက်မှတ်ထိုးဝင်ရန်</string>
+    <string name="sign_out">အကောင့်မှ ထွက်ရန်</string>
+    <string name="sync">စင့်ခ်လုပ်ခြင်း</string>
+    <string name="syncing">စင့်ခ်လုပ်နေသည်…</string>
+    <string name="trash">အမှိုက်ပုံး</string>
+    <string name="try_again">ထပ်စမ်းကြည့်ရန်</string>
+    <string name="undo">နောက်ပြန်ရန်</string>
+    <string name="yesterday">မနေ့က</string>
+    <string name="last_sync">နောက်ဆုံး စင့်ခ်လုပ်ချိန်- %1$s</string>
+    <string name="note_text">မှတ်စု၏ စာသား</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">အမှိုက်ပုံးသို့ ရွှေ့လိုက်ပြီ</string>
+    <string name="message_connect_first">မှတ်စုများကို စင့်ခ်လုပ်ရန် Google Drive ချိတ်ဆက်ပါ</string>
+    <string name="message_failed">မအောင်မြင်ပါ။ ဘာမှ မပြောင်းလဲပါ။</string>
+    <string name="message_folder">“%1$s” ဖိုင်တွဲသို့ ချိတ်ဆက်ပြီးပြီ</string>
+    <string name="message_restored">“%1$s” အမည်ဖြင့် ပြန်ယူပြီးပြီ</string>
+    <string name="message_signed_out">အကောင့်မှ ထွက်ပြီးပြီ</string>
+    <string name="message_settings_lost">ဆက်တင်များ ပျက်စီးသွားသောကြောင့် မူရင်းအတိုင်း ပြန်သတ်မှတ်ထားသည်။ ပင်ထိုးထားခြင်းများ မရှိတော့ပါ၊ မှတ်စုများကိုမူ မထိခိုက်ပါ။</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">ကွဲလွဲမှု- Drive ဗားရှင်း</string>
+    <string name="state_conflict_phone">ကွဲလွဲမှု- ဖုန်းဗားရှင်း</string>
+    <string name="state_damaged">ဤဖုန်းတွင် ပျက်စီးနေသည်</string>
+    <string name="state_not_in_drive">Drive တွင် မရှိပါ</string>
+    <string name="state_only_on_phone">ဤဖုန်းတွင်သာ ရှိသည်</string>
+    <string name="state_recovered">ပြန်လည်ရရှိသော စာသား</string>
+    <string name="state_removal_approved">နောက်တစ်ကြိမ် စင့်ခ်လုပ်သည့်အခါ ဖယ်ရှားမည်</string>
+    <string name="state_removal_asked">Drive မှ ဖယ်ရှားခဲ့သလား။</string>
+    <string name="state_synced">စင့်ခ်လုပ်ပြီး</string>
+    <string name="state_waiting">အပ်လုဒ်လုပ်ရန် စောင့်နေသည်</string>
+
+    <!-- Note list -->
+    <string name="notes">မှတ်စုများ</string>
+    <string name="new_note">မှတ်စုအသစ်</string>
+    <string name="new_note_name">မှတ်စုအသစ်.md</string>
+    <string name="no_notes">မှတ်စု မရှိသေးပါ။ ပထမဆုံး မှတ်စုရေးရန် + ကို တို့ပါ။</string>
+    <string name="date">ရက်စွဲ</string>
+    <string name="sorted">စီထားပုံ- %1$s</string>
+    <string name="sort_newest">အသစ်ဆုံး အရင်</string>
+    <string name="sort_oldest">အဟောင်းဆုံး အရင်</string>
+    <string name="sort_a_z">အမည်၊ A မှ Z</string>
+    <string name="sort_z_a">အမည်၊ Z မှ A</string>
+    <string name="search">ရှာရန်</string>
+    <string name="search_hint">အမည်နှင့် စာသားများတွင် ရှာရန်</string>
+    <string name="close_search">ရှာဖွေမှုကို ပိတ်ရန်</string>
+    <string name="nothing_found">“%1$s” အတွက် ဘာမှ မတွေ့ပါ</string>
+    <string name="banner_unsaved">“%1$s” ၏ စာသားကို သိမ်း၍မရပါ။ အက်ပ်ကို မပိတ်ပါနှင့်။ ၎င်းက ဆက်ကြိုးစားနေသည်။</string>
+    <string name="banner_sign_in">စင့်ခ်လုပ်ခြင်း ရပ်သွားသည်- Google က သင့်ကို ထပ်မံ လက်မှတ်ထိုးဝင်ရန် တောင်းဆိုနေသည်။ သင့်မှတ်စုများသည် ဤဖုန်းတွင် လုံခြုံစွာ ရှိနေသည်။</string>
+    <string name="banner_not_connected">သင့်မှတ်စုများသည် ဤဖုန်းတွင်သာ ရှိသည်။ ၎င်းတို့ကို စင့်ခ်လုပ်ရန် Google Drive ချိတ်ဆက်ပါ။</string>
+    <string name="banner_no_folder">သင့်မှတ်စုများ ရှိသော Google Drive ဖိုင်တွဲကို ရွေးပါ။</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">မသိမ်းရသေးပါ</string>
+    <string name="editor_saving">သိမ်းနေသည်…</string>
+    <string name="editor_waiting">ဖုန်းတွင် သိမ်းပြီး၊ အပ်လုဒ်လုပ်ရန် စောင့်နေသည်</string>
+    <string name="save_failed">စာသားကို ဖုန်းတွင် သိမ်း၍မရပါ။ နေရာလွတ် မရှိခြင်း ဖြစ်နိုင်သည်။ စာသားသည် ဤနေရာတွင် ရှိနေသေးပြီး အက်ပ်က ဆက်ကြိုးစားနေသည်။ အက်ပ်ကို မပိတ်ပါနှင့်။</string>
+    <string name="notice_conflict_copy">သင် စာရိုက်နေစဉ် ဤမှတ်စုသည် Drive တွင် ပြောင်းလဲသွားသည်။ သင့်စာသားသည် ယခု ဤသီးခြားမိတ္တူထဲတွင် ရှိသည်။ မူရင်းမှတ်စုတွင် Drive ဗားရှင်း ရှိသည်။</string>
+    <string name="notice_new_note">သင် စာရိုက်နေစဉ် မူရင်းမှတ်စုသည် ဖယ်ရှားခံခဲ့ရသည်။ သင့်စာသားကို “%1$s” အမည်ရှိ မှတ်စုအသစ်အဖြစ် သိမ်းထားသည်။</string>
+    <string name="notice_removed">ဤမှတ်စုကို ဖယ်ရှားထားပြီး အမှိုက်ပုံးထဲတွင် ရှိသည်။ စာသားကို ပြောင်းလျှင် မှတ်စုအသစ် ဖြစ်သွားမည်။</string>
+    <string name="mark_conflict_phone">ဤမှတ်စုကို ဤဖုန်းတွင်ရော Drive တွင်ပါ ပြောင်းထားသည်။ ဤမိတ္တူတွင် ဤဖုန်း၏ ဗားရှင်း ရှိသည်။ မူရင်းမှတ်စုတွင် Drive ဗားရှင်း ရှိသည်။ နှစ်ခုလုံးကို သိမ်းထားသည်။</string>
+    <string name="mark_conflict_drive">ဤမှတ်စုကို ဤဖုန်းတွင်ရော Drive တွင်ပါ ပြောင်းထားသည်။ ဤသည်မှာ Drive ဗားရှင်း ဖြစ်သည်။ ဤဖုန်း၏ ဗားရှင်းသည် သီးခြားမိတ္တူထဲတွင် ရှိသည်။ နှစ်ခုလုံးကို သိမ်းထားသည်။</string>
+    <string name="mark_recovered">ဤစာသားကို အခြားစက်တွင် ရေးခဲ့ပြီး အပ်လုဒ်တစ်ခုက အစားထိုးလိုက်သည်။ အက်ပ်က ၎င်းကို သီးခြားမှတ်စုအဖြစ် သိမ်းထားသည်။</string>
+    <string name="mark_recovered_several">အပ်လုဒ်တစ်ခုက အခြားစက်မှ စာသားများကို အစားထိုးလိုက်ခြင်း ဖြစ်နိုင်သည်။ ထိုစာသားများသည် ဤမှတ်စု၏ ယခင်ဗားရှင်းများထဲတွင် ၃၀ ရက်ကြာ ရှိမည်။</string>
+    <string name="mark_removal_asked">Drive ဖိုင်တွဲမှ မှတ်စုများစွာ တစ်ပြိုင်နက် ပျောက်သွားပြီး ဤမှတ်စုသည် ၎င်းတို့ထဲမှ တစ်ခုဖြစ်သည်။</string>
+    <string name="read_only_not_utf8">ဤဖိုင်သည် UTF-8 မဟုတ်သောကြောင့် ဤနေရာတွင် ဖတ်၍သာ ရသည်။ အက္ခရာအချို့ မှားနေနိုင်သည်။ UTF-8 မိတ္တူကို တည်းဖြတ်နိုင်ပြီး ဤဖိုင်သည် မူလအတိုင်း ရှိနေမည်။</string>
+    <string name="read_only_too_large">ဤဖိုင်သည် ၂ MB ထက် ကြီးသောကြောင့် ဤနေရာတွင် ဖတ်၍သာ ရသည်။</string>
+    <string name="damaged_explanation">ဤမှတ်စု၏ စာသားသည် ဤဖုန်းတွင် ပျက်စီးနေသည်။ မှတ်စုသည် Drive တွင် ရှိလျှင် နောက်တစ်ကြိမ် စင့်ခ်လုပ်သည့်အခါ ၎င်းကို ထပ်မံ ဒေါင်းလုဒ်လုပ်မည်။ ယခင်ဗားရှင်းများကိုလည်း ကြည့်ပါ။</string>
+    <string name="note_missing">ဤမှတ်စု မရှိတော့ပါ။ အမှိုက်ပုံးထဲတွင် ကြည့်ပါ။</string>
+    <string name="redo">ပြန်လုပ်ရန်</string>
+    <string name="find_in_note">မှတ်စုထဲတွင် ရှာရန်</string>
+    <string name="find_position">%1$d/%2$d</string>
+    <string name="find_previous">ယခင် ရလဒ်</string>
+    <string name="find_next">နောက် ရလဒ်</string>
+    <string name="line_numbers">စာကြောင်းနံပါတ်များ</string>
+    <string name="current_line">လက်ရှိစာကြောင်းကို အသားပေးပြရန်</string>
+    <string name="highlight">Markdown ကို အသားပေးပြရန်</string>
+    <string name="auto_indent">စာကြောင်းအသစ်ကို ရှေ့စာကြောင်းအတိုင်း အတွင်းသွင်းရန်</string>
+    <string name="auto_capitals">ဝါကျများကို စာလုံးကြီးဖြင့် စရန်</string>
+    <string name="suggestions">စကားလုံးများ အကြံပြုပြီး ပြင်ပေးရန်</string>
+    <string name="line_spacing">စာကြောင်းအကွာအဝေး</string>
+    <string name="line_spacing_tight">ကျဉ်း</string>
+    <string name="line_spacing_normal">ပုံမှန်</string>
+    <string name="line_spacing_wide">ကျယ်</string>
+
+    <!-- Sync -->
+    <string name="sync_now">ယခု စင့်ခ်လုပ်ရန်</string>
+    <string name="never_synced">စင့်ခ်မလုပ်ရသေးပါ</string>
+    <string name="last_success">နောက်ဆုံး အောင်မြင်သော စင့်ခ်လုပ်ချိန်- %1$s</string>
+    <string name="needs_attention">ဂရုပြုရန် လိုသည်</string>
+    <string name="activity">လုပ်ဆောင်မှုမှတ်တမ်း</string>
+    <string name="no_activity">ဘာမှ မဖြစ်သေးပါ။</string>
+    <string name="result_finished">ပြဿနာမရှိဘဲ ပြီးဆုံးသည်</string>
+    <string name="result_no_folder">Google Drive ဖိုင်တွဲကို ချိတ်ဆက်မထားပါ။ မှတ်စုများသည် ဤဖုန်းတွင်သာ ရှိသည်။</string>
+    <string name="result_already_running">အခြား စင့်ခ်လုပ်ခြင်းတစ်ခု လုပ်ဆောင်နေဆဲ ဖြစ်သည်။</string>
+    <string name="result_cancelled">စင့်ခ်လုပ်ခြင်း ပြတ်တောက်သွားသည်။ နောက်တစ်ကြိမ်တွင် ဆက်လုပ်မည်။</string>
+    <string name="result_folder_unavailable">ဖိုင်တွဲကို Drive တွင် မရနိုင်ပါ သို့မဟုတ် Drive ၏ အမှိုက်ပုံးထဲတွင် ရှိသည်။ ထိုအကြောင်းကြောင့် မည်သည့်မှတ်စုကိုမျှ မပြောင်းလဲထားပါ။</string>
+    <string name="result_sign_in_needed">Google က သင့်ကို ထပ်မံ လက်မှတ်ထိုးဝင်ရန် တောင်းဆိုနေသည်။ ထိုအချိန်အထိ အပြောင်းအလဲများသည် ဖုန်းတွင် ရှိနေမည်။</string>
+    <string name="result_drive_error">Google Drive သို့ ဆက်သွယ်၍မရပါ သို့မဟုတ် ၎င်းက တောင်းဆိုမှုကို ငြင်းပယ်ခဲ့သည်။ အပြောင်းအလဲများသည် ဖုန်းတွင် ရှိနေပြီး နောက်မှ ပို့မည်။</string>
+    <string name="database_unreadable">ဤဖုန်းရှိ မှတ်စုများကို ဖတ်၍မရပါ။ အက်ပ်က ဘာမှ မပြောင်းလဲထားပါ၊ ဘာမှ မဖျက်ထားပါ။ အက်ပ်ကို ပိတ်ပြီး ပြန်ဖွင့်ပါ။ ဗားရှင်းအဟောင်းကို ထည့်သွင်းထားလျှင် ဗားရှင်းအသစ်ကို ထပ်မံထည့်သွင်းပါ။</string>
+    <string name="result_storage_error">ဖုန်းက မှတ်စုများကို သိမ်း၍မရပါ။ နေရာလွတ် ရှိမရှိ စစ်ဆေးပါ။</string>
+    <string name="not_in_drive_explanation">ဖိုင်ကို အပြီးအပိုင် ဖျက်လိုက်ပြီ သို့မဟုတ် အက်ပ်က ၎င်းကို သုံးခွင့် မရှိတော့ပါ။ မှတ်စုသည် ဤဖုန်းတွင် ရှိနေသေးသည်။</string>
+    <string name="delete_from_phone">ဖုန်းမှ ဖျက်ရန်</string>
+    <string name="upload_again">Drive သို့ ထပ်မံ အပ်လုဒ်လုပ်ရန်</string>
+    <string name="removals_explanation">၎င်းတို့သည် ဤဖုန်းတွင် ရှိနေသေးသည်။ ၎င်းတို့ကို တမင် ဖယ်ရှားခဲ့ခြင်း ဟုတ်ပါသလား။</string>
+    <string name="remove_from_phone">ဟုတ်သည်၊ အမှိုက်ပုံးသို့ ရွှေ့ရန်</string>
+    <string name="keep_and_upload">မဟုတ်ပါ၊ ထပ်မံ အပ်လုဒ်လုပ်ရန်</string>
+    <string name="event_uploaded">အပ်လုဒ်လုပ်ပြီး</string>
+    <string name="event_downloaded">ဒေါင်းလုဒ်လုပ်ပြီး</string>
+    <string name="event_created">Drive တွင် ဖန်တီးပြီး</string>
+    <string name="event_trashed">Drive ၏ အမှိုက်ပုံးသို့ ရွှေ့ပြီး</string>
+    <string name="event_removed">ဤဖုန်း၏ အမှိုက်ပုံးသို့ ရွှေ့ပြီး</string>
+    <string name="event_deletion_cancelled">မှတ်စုကို မဖျက်ခဲ့ပါ၊ ၎င်းသည် Drive တွင် ပြောင်းလဲထားသည်</string>
+    <string name="event_conflict">ကွဲလွဲမှု၊ ဗားရှင်းနှစ်ခုလုံးကို သိမ်းထားသည်</string>
+    <string name="event_recovered">အစားထိုးခံရသော စာသားကို ပြန်ရပြီ</string>
+    <string name="event_renamed">Drive တွင် အမည်ပြောင်းပြီး</string>
+    <string name="event_name_replaced">နှစ်ဖက်လုံးတွင် အမည်ပြောင်းထားသည်၊ Drive မှ အမည်ကို သုံးထားသည်</string>
+    <string name="event_previous_name">ဖုန်းရှိ အမည်- %1$s</string>
+    <string name="event_not_in_drive">Drive တွင် မတွေ့ပါ</string>
+    <string name="event_history_unavailable">တည်းဖြတ်မှုတစ်ခု အစားထိုးခံရခြင်း ရှိမရှိ စစ်ဆေး၍မရပါ</string>
+    <string name="event_failed">စင့်ခ်လုပ်၍ မရခဲ့ပါ</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">မှတ်စုများသည် ဤအမှိုက်ပုံးထဲတွင် ၃၀ ရက်ကြာ ရှိနေမည်။</string>
+    <string name="trash_empty">အမှိုက်ပုံးထဲတွင် ဘာမှမရှိပါ။ ဖျက်ထားသော မှတ်စုများသည် ဤနေရာတွင် ၃၀ ရက်ကြာ ရှိနေမည်။</string>
+    <string name="versions_hint">စင့်ခ်လုပ်ခြင်းက အစားထိုးလိုက်သော စာသားများနှင့် သင် မသိမ်းခဲ့သော အပြောင်းအလဲများသည် ဤနေရာတွင် ၃၀ ရက်ကြာ ရှိနေမည်။ “ပြန်ယူရန်” ကို တို့လျှင် မှတ်စုအသစ် ဖန်တီးမည်။</string>
+    <string name="versions_empty">ယခင်ဗားရှင်းများ မရှိပါ။ စင့်ခ်လုပ်ခြင်းက အစားထိုးလိုက်သော စာသားများနှင့် သင် မသိမ်းသော အပြောင်းအလဲများသည် ဤနေရာတွင် ၃၀ ရက်ကြာ ရှိနေမည်။</string>
+    <string name="reason_deleted_on_phone">ဤဖုန်းတွင် ဖျက်ထားသည်</string>
+    <string name="reason_removed_in_drive">Drive တွင် ဖျက်ထားသည် သို့မဟုတ် ရွှေ့ထားသည်</string>
+    <string name="reason_folder_changed">Drive ဖိုင်တွဲ သို့မဟုတ် အကောင့် ပြောင်းထားသည်</string>
+    <string name="reason_previous_version">Drive ဗားရှင်းဖြင့် အစားထိုးထားသည်</string>
+    <string name="reason_overwritten">Drive တွင် အပ်လုဒ်တစ်ခုက အစားထိုးလိုက်သည်</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">စာသား ကြည့်ရန်</string>
+    <string name="saved_damaged">ဤစာသားသည် ဖုန်းတွင် ပျက်စီးနေသောကြောင့် ပြ၍မရပါ။</string>
+    <string name="saved_missing">ဤအရာသည် အမှိုက်ပုံးထဲတွင် မရှိတော့ပါ။</string>
+
+    <!-- Settings -->
+    <string name="settings">ဆက်တင်များ</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="connect_explanation">၎င်းမရှိလျှင် မှတ်စုများသည် ဤဖုန်းတွင်သာ ရှိမည်</string>
+    <string name="account">အကောင့်</string>
+    <string name="folder">ဖိုင်တွဲ</string>
+    <string name="no_folder">မရွေးရသေးပါ</string>
+    <string name="sign_out_explanation">မှတ်စုများ မည်သို့ဖြစ်မည်ကို အက်ပ်က ဦးစွာ ပြပါမည်</string>
+    <string name="theme">အပြင်အဆင်</string>
+    <string name="theme_system">စနစ်အတိုင်း</string>
+    <string name="theme_light">အလင်း</string>
+    <string name="theme_dark">အမှောင်</string>
+    <string name="typeface_monospace">စနစ်၏ အကျယ်တူ စာလုံးပုံစံ</string>
+    <string name="typeface_sans">ဆန်းစ် ဆဲရစ်ဖ်</string>
+    <string name="wrap_lines">စာကြောင်းရှည်များကို ခေါက်ချရန်</string>
+    <string name="font_size">ဖောင့်အရွယ်အစား</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] အပင်များ ရေလောင်းရန်</string>
+    <string name="lists">စာရင်းများ</string>
+    <string name="density_comfortable">ချောင်ချိသော</string>
+    <string name="density_compact">ကျစ်လျစ်သော၊ ဖန်သားပြင်တွင် မှတ်စု ပိုမြင်ရသည်</string>
+    <string name="show_previews">စာသား၏ အစပိုင်းကို ပြရန်</string>
+    <string name="about">အက်ပ်အကြောင်း</string>
+    <string name="licenses">လိုင်စင်များ</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">အက်ပ်က သင့်မှတ်စုများကို သင်ရွေးသော Google Drive ဖိုင်တွဲထဲတွင် သာမန် .md နှင့် .txt ဖိုင်များအဖြစ် ထားသည်။</string>
+    <string name="sign_in_privacy">Google က Google Drive သုံးခွင့် တောင်းပါမည်။ မှတ်စုများကို ဤဖုန်းနှင့် Google Drive အကြားတွင်သာ ပို့သည်။</string>
+    <string name="sign_in_google">Google ဖြင့် လက်မှတ်ထိုးဝင်ရန်</string>
+    <string name="sign_in_refused">သုံးခွင့် မပေးထားပါ။ ၎င်းမရှိလျှင် စင့်ခ်လုပ်၍မရပါ။</string>
+    <string name="drive_unreachable">Google Drive သို့ ဆက်သွယ်၍မရပါ။ အင်တာနက် ချိတ်ဆက်မှုကို စစ်ဆေးပါ။</string>
+    <string name="my_drive">ကျွန်ုပ်၏ Drive</string>
+    <string name="folder_explanation">သင့်မှတ်စုများ ရှိသော ဖိုင်တွဲကို ဖွင့်ပါ။ ၎င်းထဲရှိ .md နှင့် .txt ဖိုင်များကို စင့်ခ်လုပ်သည်။ ဖိုင်တွဲခွဲများကိုမူ စင့်ခ်မလုပ်ပါ။</string>
+    <string name="no_subfolders">ဤနေရာတွင် ဖိုင်တွဲခွဲ မရှိပါ</string>
+    <string name="use_this_folder">ဤဖိုင်တွဲကို သုံးရန်</string>
+    <string name="connect_folder">ဖိုင်တွဲ ချိတ်ဆက်ရန်</string>
+    <string name="change_folder">ဖိုင်တွဲ ပြောင်းရန်</string>
+    <string name="new_folder">ဖိုင်တွဲအသစ်- %1$s</string>
+    <string name="old_folder">လက်ရှိဖိုင်တွဲ- %1$s</string>
+    <string name="checking_notes">မည်သည့်မှတ်စုများ Drive တွင် လုံခြုံစွာ ရှိသည်ကို စစ်ဆေးနေသည်…</string>
+    <string name="changing_folder">မပြီးသေးသော အပ်လုဒ်များကို စစ်ဆေးပြီး ချိတ်ဆက်မှုကို ပြောင်းနေသည်…</string>
+    <string name="no_notes_affected">ဤဖုန်းတွင် မှတ်စု မရှိသောကြောင့် ဤနေရာတွင် ဘာမှ ပြောင်းလဲမည်မဟုတ်ပါ။</string>
+    <string name="confirmed_explanation">၎င်းတို့ကို ဤဖုန်းမှ အက်ပ်၏ အမှိုက်ပုံးသို့ ရွှေ့မည်ဖြစ်ပြီး ထိုနေရာတွင် ၃၀ ရက်ကြာ ရှိနေမည်။ Drive ရှိ ဖိုင်များကို မပြောင်းလဲပါ။</string>
+    <string name="others_explanation">၎င်းတို့၏ စာသားသည် Drive တွင် မရှိပါ သို့မဟုတ် စစ်ဆေး၍ မရခဲ့ပါ။ တစ်ခုတည်းသော မိတ္တူသည် ဤဖုန်းတွင် ရှိနေခြင်း ဖြစ်နိုင်သည်။</string>
+    <string name="others_keep">ဆက်ထားပြီး ဖိုင်တွဲအသစ်သို့ အပ်လုဒ်လုပ်ရန်</string>
+    <string name="others_keep_sign_out">ဤဖုန်းတွင် ဆက်ထားရန်</string>
+    <string name="others_trash">အက်ပ်၏ အမှိုက်ပုံးသို့ ၃၀ ရက် ရွှေ့ထားရန်</string>
+    <string name="change_unsaved">ဖွင့်ထားသော မှတ်စုတစ်ခု၏ စာသားကို သိမ်း၍မရပါ။ ထိုမှတ်စုသို့ ဦးစွာ ပြန်သွားပါ။</string>
+    <string name="change_unreachable">မပြီးသေးသော အပ်လုဒ်ကို စစ်ဆေးရန် Google Drive သို့ ဆက်သွယ်၍မရပါ။ ဘာမှ မပြောင်းလဲပါ။ အင်တာနက် ချိတ်ဆက်မှု ရှိသည့်အခါ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="change_sign_in_title">အကောင့်ဟောင်းသို့ ဦးစွာ လက်မှတ်ထိုးဝင်ပါ</string>
+    <string name="change_sign_in">အပ်လုဒ်တစ်ခု ပြတ်တောက်သွားခဲ့သည်။ ၎င်းက အခြားစက်မှ တည်းဖြတ်မှုကို အစားထိုးလိုက်ခြင်း ရှိမရှိ အက်ပ်က Drive တွင် စစ်ဆေးရမည်။ ဘာမှ မပြောင်းလဲရသေးပါ။</string>
+    <string name="skip_check_explanation">ထိုအကောင့်သို့ လက်မှတ်ထိုးဝင်၍ မရတော့လျှင် စစ်ဆေးခြင်းမပြုဘဲ ဆက်လုပ်နိုင်သည်။ ဤဖုန်းရှိ သင့်မှတ်စုများကို မထိခိုက်ပါ၊ သို့သော် အခြားစက်မှ တည်းဖြတ်မှု အစားထိုးခံခဲ့ရလျှင် အက်ပ်က ၎င်းကို ပြန်ယူနိုင်မည်မဟုတ်ပါ။</string>
+    <string name="skip_check">စစ်ဆေးခြင်းမပြုဘဲ ဆက်လုပ်ရန်</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="other">စင့်ခ်လုပ်ခြင်း၊ မှတ်စု %1$d ခုကို ဂရုပြုရန် လိုသည်</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="other">Drive ဖိုင်တွဲမှ မှတ်စု %1$d ခု ပျောက်သွားသည်။ တမင် ဖယ်ရှားခဲ့ခြင်း ဟုတ်ပါသလား။</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="other">Drive ဖိုင်တွဲမှ မှတ်စု %1$d ခု ပျောက်သွားသည်</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="other">မှတ်စု %1$d ခုကို စင့်ခ်လုပ်၍မရပါ။ နောက်တစ်ကြိမ် စင့်ခ်လုပ်သည့်အခါ ထပ်ကြိုးစားမည်။</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="other">%1$d ရက် ကျန်သည်</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="other">ဤဖုန်းမှ မှတ်စု %1$d ခုကို ဤဖိုင်တွဲသို့ အပ်လုဒ်လုပ်မည်။ ဖိုင်တွဲရှိ မှတ်စုများကို ဒေါင်းလုဒ်လုပ်မည်။ ဘာကိုမှ ဖျက်မည်မဟုတ်ပါ။</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="other">မှတ်စု %1$d ခုသည် Drive တွင် လုံခြုံစွာ ရှိသည်</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="other">မှတ်စု %1$d ခုသည် ဤဖုန်းတွင်သာ ရှိခြင်း ဖြစ်နိုင်သည်</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">အပေါ်ဆုံးတွင် ပင်ထိုးရန်</string>
+    <string name="unpin">ပင်ဖြုတ်ရန်</string>
+    <string name="pinned">ပင်ထိုးထားသည်</string>
+    <string name="share">မျှဝေရန်</string>
+    <string name="share_empty">မျှဝေရန် စာသား မရှိပါ</string>
+    <string name="share_too_long">ဤမှတ်စုသည် ရှည်လွန်းသောကြောင့် Android က အခြားအက်ပ်သို့ ပို့၍မရပါ</string>
+    <string name="received_empty">ဘာမှ မသိမ်းထားပါ- ၎င်းထဲတွင် စာသား မပါပါ</string>
+    <string name="received_not_saved">မျှဝေထားသော စာသားကို သိမ်း၍မရပါ။ နေရာလွတ် မရှိခြင်း ဖြစ်နိုင်သည်။ အက်ပ်ကို မပိတ်ပါနှင့်။ ၎င်းက ဆက်ကြိုးစားနေသည်။</string>
+    <string name="behaviour">အက်ပ်</string>
+    <string name="app_lock">အက်ပ်လော့ခ်</string>
+    <string name="app_lock_explanation">အက်ပ်ကို ဖွင့်သည့်အခါ ဖုန်း၏ လက်ဗွေ၊ မျက်နှာ သို့မဟုတ် PIN ကို တောင်းသည်။ ၎င်းက လော့ခ်ဖွင့်ထားသော သင့်ဖုန်းကို ကိုင်ထားသူထံမှ မှတ်စုများကို ဖျောက်ထားသည်။ ၎င်းက မှတ်စုများကို အသွင်မဝှက်ပါ။</string>
+    <string name="open_last">နောက်ဆုံးမှတ်စုကို ဖွင့်ရန်</string>
+    <string name="open_last_explanation">အက်ပ်မှ ထွက်ချိန်တွင် ဖွင့်ထားခဲ့သော မှတ်စုဖြင့် စရန်</string>
+    <string name="language">ဘာသာစကား</string>
+    <string name="language_explanation">ဤအက်ပ်အတွက် ဖုန်းဆက်တင်များကို ဖွင့်သည်</string>
+    <string name="version">ဗားရှင်း %1$s</string>
+    <string name="source_code">ပင်ရင်းကုဒ်</string>
+    <string name="locked">သင့်မှတ်စုများကို လော့ခ်ချထားသည်</string>
+    <string name="unlock">လော့ခ်ဖွင့်ရန်</string>
+    <string name="unlock_title">သင့်မှတ်စုများကို လော့ခ်ဖွင့်ပါ</string>
+    <string name="lock_on_title">အက်ပ်လော့ခ် စသုံးရန်</string>
+    <string name="lock_off_title">အက်ပ်လော့ခ် မသုံးတော့ရန်</string>
+    <string name="message_no_screen_lock">ဦးစွာ ဖုန်းဆက်တင်များတွင် PIN၊ လော့ခ်ပုံစံ သို့မဟုတ် စကားဝှက် သတ်မှတ်ပါ။ အက်ပ်လော့ခ်က ၎င်းကို သုံးသည်။</string>
+    <string name="message_lock_off">ဖုန်းတွင် ဖန်သားပြင်လော့ခ် မရှိတော့သောကြောင့် အက်ပ်လော့ခ်ကို ယခု ပိတ်ထားသည်</string>
+    <string name="symbol_row">ကီးဘုတ်အပေါ်ရှိ သင်္ကေတတန်း</string>
+    <string name="symbol_task">အမှန်ခြစ်ကွက်</string>
+    <string name="symbol_list">စာရင်းပါ အရာ</string>
+    <string name="symbol_heading">ခေါင်းစဉ်</string>
+    <string name="symbol_outdent">အတွင်းသွင်းမှု လျှော့ရန်</string>
+    <string name="symbol_indent">အတွင်းသွင်းမှု တိုးရန်</string>
+    <string name="symbol_bold">စာလုံးထူ</string>
+    <string name="symbol_italic">စာလုံးစောင်း</string>
+    <string name="symbol_code">ကုဒ်</string>
+    <string name="symbol_quote">ကိုးကားချက်</string>
+    <string name="symbol_link">လင့်ခ်</string>
+    <string name="symbol_strike">ကန့်လန့်ဖြတ်မျဉ်း</string>
+    <string name="full_screen">ဖန်သားပြင်အပြည့်</string>
+    <string name="leave_full_screen">ဖန်သားပြင်အပြည့်မှ ထွက်ရန်</string>
+    <string name="copy_as_utf8">တည်းဖြတ်နိုင်သော မိတ္တူ ပြုလုပ်ရန်</string>
+    <string name="widget_description">မှတ်စုအသစ် စတင်သည်</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">နှိုင်းယှဉ်ရန်</string>
+    <string name="compare_with_other">အခြားဗားရှင်းနှင့် နှိုင်းယှဉ်ရန်</string>
+    <string name="compare_from_drive">Drive မှ</string>
+    <string name="compare_from_phone">ဤဖုန်းမှ</string>
+    <string name="compare_from_device">“%1$s” မှ</string>
+    <string name="compare_original">မူရင်းမှတ်စု</string>
+    <string name="compare_copy">ကွဲလွဲမှုကြောင့် ဖြစ်သော မိတ္တူ</string>
+    <string name="compare_previous">ယခင်ဗားရှင်း</string>
+    <string name="compare_current">လက်ရှိစာသား</string>
+    <string name="compare_choose">“%1$s” တွင် အခြားဗားရှင်း အများအပြား ရှိသည်။ မည်သည့်ဗားရှင်းနှင့် နှိုင်းယှဉ်လိုသလဲ။</string>
+    <string name="compare_nothing">ဤမှတ်စု၏ အခြားဗားရှင်း မရှိတော့ပါ။ ၎င်းကို အမည်ပြောင်းခြင်း၊ ရွှေ့ခြင်း သို့မဟုတ် ဖျက်ခြင်း ပြုလုပ်ခဲ့ခြင်း ဖြစ်နိုင်သည်။</string>
+    <string name="compare_gone">“%1$s” မရှိတော့ပါ။ အမှိုက်ပုံးထဲတွင် ကြည့်ပါ။</string>
+    <string name="compare_damaged">“%1$s” ၏ စာသားသည် ဤဖုန်းတွင် ပျက်စီးနေသောကြောင့် နှိုင်းယှဉ်၍မရပါ။</string>
+    <string name="compare_open">“%1$s” ကို ဖွင့်ရန်</string>
+    <string name="compare_same">စာသားနှစ်ခုလုံး တူညီသည်။</string>
+    <string name="compare_same_line_breaks">စာသားနှစ်ခုလုံး တူညီသည်။ ဖိုင်များသည် စာကြောင်းဆင်းခြင်းကို သိမ်းပုံသာ ကွာခြားသည်- Windows ကဲ့သို့ သို့မဟုတ် အခြားစနစ်များကဲ့သို့။</string>
+    <string name="compare_same_mark">စာသားနှစ်ခုလုံး တူညီသည်။ ဖိုင်များသည် စာကြောင်းဆင်းခြင်းကို သိမ်းပုံ သို့မဟုတ် အစတွင်ရှိသော မမြင်ရသည့် အမှတ်အသားသာ ကွာခြားသည်။</string>
+    <string name="compare_same_unreadable">ပြနိုင်သော အပိုင်းသည် တူညီသော်လည်း ဖိုင်များ မတူညီပါ။ ၎င်းတို့ထဲမှ အနည်းဆုံး တစ်ခုသည် UTF-8 မဟုတ်ပါ။</string>
+    <string name="compare_rough">ဤစာသားများသည် အလွန်ကွာခြားသောကြောင့် နှစ်ခုလုံးတွင် ပါသော စာကြောင်းအချို့ကို ပြောင်းလဲထားသည်ဟု ပြနိုင်သည်။</string>
+    <string name="compare_not_utf8">UTF-8 မဟုတ်ပါ၊ အက္ခရာအချို့ မှားနေနိုင်သည်</string>
+    <string name="compare_unsaved">မသိမ်းရသေးပါ။ မသိမ်းမချင်း ဗားရှင်းနှစ်ခုလုံး ရှိနေရမည်။</string>
+    <string name="compare_with_current">လက်ရှိစာသားနှင့် နှိုင်းယှဉ်ရန်</string>
+    <string name="compare_removed_lines">ဖယ်ရှားထားသော စာကြောင်းများသည် ဤဗားရှင်းမှ ဖြစ်သည်-</string>
+    <string name="compare_added_lines">ထည့်ထားသော စာကြောင်းများသည် ဤဗားရှင်းမှ ဖြစ်သည်-</string>
+    <string name="compare_removed_line">ဖယ်ရှားထားသည်- %1$s</string>
+    <string name="compare_added_line">ထည့်ထားသည်- %1$s</string>
+    <string name="compare_empty_line">စာကြောင်းအလွတ်</string>
+    <string name="compare_unfold">ဤစာကြောင်းများကို ပြရန်</string>
+    <string name="compare_keep">ဤဗားရှင်းကို ထားရန်</string>
+    <string name="compare_keep_title">ဗားရှင်းတစ်ခုတည်းကိုသာ ထားမလား။</string>
+    <string name="compare_keep_text">“%1$s” ကို အမှိုက်ပုံးသို့ ရွှေ့မည်၊ ထိုနေရာမှ ၃၀ ရက်အတွင်း ပြန်ယူနိုင်သည်။\n\n“%2$s” သည် ယခုအတိုင်း ရှိနေမည်။</string>
+    <string name="compare_move_to_trash">အမှိုက်ပုံးသို့ ရွှေ့ရန်</string>
+    <string name="compare_changed">မှတ်စုတစ်ခု ယခုလေးတင် ပြောင်းလဲသွားသောကြောင့် ဘာကိုမှ မရွှေ့ထားပါ။ နှိုင်းယှဉ်ချက်ကို ထပ်မံကြည့်ပါ။</string>
+    <plurals name="compare_only_here">
+        <item quantity="other">စာကြောင်း %1$d ကြောင်းသည် ဤဗားရှင်းတွင်သာ ရှိသည်</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="other">မပြောင်းလဲသော စာကြောင်း %1$d ကြောင်း</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">ဖတ်ရန်</string>
+    <string name="edit_note">တည်းဖြတ်ရန်</string>
+    <string name="typeface_serif">ဆဲရစ်ဖ်</string>
+    <string name="font">ဖောင့်</string>
+    <string name="list_font">မှတ်စုစာရင်း၏ ဖောင့်</string>
+    <string name="show_sizes">ဖိုင်အရွယ်အစားကို ပြရန်</string>
+    <string name="open_links">လင့်ခ်များ- မျဉ်းသားပြီး တို့လျှင် ဖွင့်ရန်</string>
+    <string name="licenses_explanation">ဖောင့်များနှင့် ပုံစံချထားသော စာသားအတွက် လိုက်ဘရီများ</string>
+    <string name="save">သိမ်းရန်</string>
+    <string name="do_not_save">မသိမ်းဘဲ ပိတ်ရန်</string>
+    <string name="save_question">အပြောင်းအလဲများကို သိမ်းမလား။</string>
+    <string name="save_question_text">မသိမ်းလျှင် မှတ်စုသည် ယခင်စာသားသို့ ပြန်ပြောင်းသွားမည်။ သင် ရိုက်ထားသည်များသည် “ယခင်ဗားရှင်းများ” အောက်တွင် ၃၀ ရက်ကြာ ရှိနေမည်။</string>
+    <string name="save_question_new">မသိမ်းလျှင် မှတ်စုအသစ်ကို အမှိုက်ပုံးသို့ ရွှေ့မည်ဖြစ်ပြီး ထိုနေရာတွင် ၃၀ ရက်ကြာ ရှိနေမည်။</string>
+    <string name="message_discarded">အပြောင်းအလဲများကို မသိမ်းခဲ့ပါ</string>
+    <string name="reason_discarded">မှတ်စုကို ပိတ်သည့်အခါ မသိမ်းခဲ့ပါ</string>
+    <string name="confirm_changes">ပြောင်းလဲထားသော မှတ်စုကို မပိတ်မီ မေးရန်</string>
+    <string name="confirm_changes_explanation">“သိမ်းရန်” ကို တို့ပြီးနောက် မမေးပါ။ သင် စာရိုက်နေစဉ် စာသားကို အလိုအလျောက်လည်း သိမ်းသောကြောင့် အက်ပ် ရပ်သွားလျှင်လည်း ဘာမှ မဆုံးရှုံးပါ။</string>
+    <string name="separators">မှတ်စုများကြား မျဉ်းများ</string>
+    <string name="sign_in_other_account">ဤသည်မှာ သင့်မှတ်စုဖိုင်တွဲ ရှိသော အကောင့် မဟုတ်ပါ။ ထိုအကောင့်ကို ရွေးပါ သို့မဟုတ် ဆက်တင်များတွင် အကောင့်မှ ဦးစွာ ထွက်ပါ။</string>
+    <string name="sign_in_not_available">Google က ဤဖုန်းတွင် သို့မဟုတ် အက်ပ်၏ ဤဗားရှင်းအတွက် လက်မှတ်ထိုးဝင်ခွင့် မပြုပါ။ ၎င်းအတွက် Google Play ဝန်ဆောင်မှုများ လိုအပ်သည်။ သင့်မှတ်စုများသည် ဖုန်းတွင် ရှိနေမည်။</string>
+    <string name="message_setting_failed">ဆက်တင်ကို သိမ်း၍မရပါ။ ဖုန်း၏ သိုလှောင်ခန်း ပြည့်နေပါသလား။</string>
+</resources>
