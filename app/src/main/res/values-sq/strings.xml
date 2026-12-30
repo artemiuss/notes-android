@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Everywhere -->
+    <string name="app_name">Shënime</string>
+    <string name="back">Pas</string>
+    <string name="cancel">Anulo</string>
+    <string name="clear">Pastro</string>
+    <string name="connect">Lidh Diskun e Google</string>
+    <string name="connect_short">Lidh</string>
+    <string name="choose_folder">Zgjidh një dosje</string>
+    <string name="decide">Vendos</string>
+    <string name="delete">Fshi</string>
+    <string name="got_it">E kuptova</string>
+    <string name="more_options">Opsione të tjera</string>
+    <string name="name">Emri</string>
+    <string name="open">Hap</string>
+    <string name="previous_versions">Versionet e mëparshme</string>
+    <string name="rename">Riemërto</string>
+    <string name="restore">Restauro</string>
+    <string name="sort_selected">Zgjedhur</string>
+    <string name="sign_in">Identifikohu</string>
+    <string name="sign_out">Dil nga llogaria</string>
+    <string name="sync">Sinkronizimi</string>
+    <string name="syncing">Po sinkronizohet…</string>
+    <string name="trash">Koshi</string>
+    <string name="try_again">Provo përsëri</string>
+    <string name="undo">Zhbëj</string>
+    <string name="yesterday">Dje</string>
+    <string name="last_sync">Sinkronizimi i fundit: %1$s</string>
+    <string name="note_text">Teksti i shënimit</string>
+
+    <!-- Messages -->
+    <string name="message_deleted">U zhvendos te koshi</string>
+    <string name="message_connect_first">Lidh Diskun e Google për të sinkronizuar shënimet</string>
+    <string name="message_failed">Kjo nuk funksionoi. Asgjë nuk u ndryshua.</string>
+    <string name="message_folder">U lidh me dosjen “%1$s”</string>
+    <string name="message_restored">U restaurua si “%1$s”</string>
+    <string name="message_signed_out">Dole nga llogaria</string>
+    <string name="message_settings_lost">Cilësimet ishin të dëmtuara dhe u kthyen në vlerat e parazgjedhura. Shënimet nuk janë më të gozhduara, por përmbajtja e tyre nuk u prek.</string>
+
+    <!-- States of a note -->
+    <string name="state_conflict_drive">Konflikt: versioni nga Disku</string>
+    <string name="state_conflict_phone">Konflikt: versioni nga telefoni</string>
+    <string name="state_damaged">I dëmtuar në këtë telefon</string>
+    <string name="state_not_in_drive">Nuk është në Disk</string>
+    <string name="state_only_on_phone">Vetëm në këtë telefon</string>
+    <string name="state_recovered">Tekst i rikuperuar</string>
+    <string name="state_removal_approved">Do të hiqet në sinkronizimin tjetër</string>
+    <string name="state_removal_asked">U hoq në Disk?</string>
+    <string name="state_synced">I sinkronizuar</string>
+    <string name="state_waiting">Në pritje për t’u ngarkuar</string>
+
+    <!-- Note list -->
+    <string name="notes">Shënimet</string>
+    <string name="new_note">Shënim i ri</string>
+    <string name="new_note_name">Shënim i ri.md</string>
+    <string name="no_notes">Ende nuk ka shënime. Trokit te + për të shkruar të parin.</string>
+    <string name="date">Data</string>
+    <string name="sorted">Renditja: %1$s</string>
+    <string name="sort_newest">Më të rejat në fillim</string>
+    <string name="sort_oldest">Më të vjetrat në fillim</string>
+    <string name="sort_a_z">Emri, nga A te Z</string>
+    <string name="sort_z_a">Emri, nga Z te A</string>
+    <string name="search">Kërko</string>
+    <string name="search_hint">Kërko në emra dhe tekste</string>
+    <string name="close_search">Mbyll kërkimin</string>
+    <string name="nothing_found">Nuk u gjet asgjë për “%1$s”</string>
+    <string name="banner_unsaved">Teksti i “%1$s” nuk mund të ruhej. Mos e mbyll aplikacionin; ai vazhdon të provojë.</string>
+    <string name="banner_sign_in">Sinkronizimi ka ndaluar: Google kërkon që të identifikohesh përsëri. Shënimet e tua janë të sigurta në këtë telefon.</string>
+    <string name="banner_not_connected">Shënimet e tua janë vetëm në këtë telefon. Lidh Diskun e Google për t’i sinkronizuar.</string>
+    <string name="banner_no_folder">Zgjidh dosjen në Diskun e Google ku janë shënimet e tua.</string>
+
+    <!-- Editor -->
+    <string name="editor_not_saved">Nuk është ruajtur</string>
+    <string name="editor_saving">Po ruhet…</string>
+    <string name="editor_waiting">U ruajt në telefon, në pritje për t’u ngarkuar</string>
+    <string name="save_failed">Teksti nuk mund të ruhej në telefon. Mund të mos ketë hapësirë të lirë. Teksti është ende këtu dhe aplikacioni vazhdon të provojë. Mos e mbyll aplikacionin.</string>
+    <string name="notice_conflict_copy">Ky shënim ndryshoi në Disk ndërsa po shkruaje. Teksti yt tani është në këtë kopje të veçantë. Shënimi origjinal ka versionin nga Disku.</string>
+    <string name="notice_new_note">Shënimi origjinal u hoq ndërsa po shkruaje. Teksti yt u ruajt si shënimi i ri “%1$s”.</string>
+    <string name="notice_removed">Ky shënim është hequr dhe ndodhet te koshi. Nëse e ndryshon tekstin, ai bëhet një shënim i ri.</string>
+    <string name="mark_conflict_phone">Shënimi u ndryshua në këtë telefon dhe në Disk. Kjo kopje ka versionin nga ky telefon; shënimi origjinal ka versionin nga Disku. Të dyja versionet ruhen.</string>
+    <string name="mark_conflict_drive">Shënimi u ndryshua në këtë telefon dhe në Disk. Ky është versioni nga Disku; versioni nga ky telefon është në një kopje të veçantë. Të dyja versionet ruhen.</string>
+    <string name="mark_recovered">Ky tekst është shkruar në një pajisje tjetër dhe u mbishkrua nga një ngarkim. Aplikacioni e ruajti si shënim të veçantë.</string>
+    <string name="mark_recovered_several">Një ngarkim mund të ketë mbishkruar tekste nga një pajisje tjetër. Ato janë te versionet e mëparshme të këtij shënimi për 30 ditë.</string>
+    <string name="mark_removal_asked">Shumë shënime janë zhdukur njëherësh nga dosja në Disk dhe ky është një prej tyre.</string>
+    <string name="read_only_not_utf8">Ky skedar nuk është në UTF-8, prandaj këtu mund vetëm të lexohet. Disa karaktere mund të jenë të gabuara. Një kopje në UTF-8 mund të redaktohet dhe skedari mbetet siç është.</string>
+    <string name="read_only_too_large">Ky skedar është më i madh se 2 MB, prandaj këtu mund vetëm të lexohet.</string>
+    <string name="damaged_explanation">Teksti i këtij shënimi është i dëmtuar në këtë telefon. Nëse shënimi është në Disk, sinkronizimi tjetër e shkarkon përsëri. Shiko edhe versionet e mëparshme.</string>
+    <string name="note_missing">Ky shënim nuk ekziston më. Shiko te koshi.</string>
+    <string name="redo">Ribëj</string>
+    <string name="find_in_note">Gjej në shënim</string>
+    <string name="find_position">%1$d nga %2$d</string>
+    <string name="find_previous">Rezultati i mëparshëm</string>
+    <string name="find_next">Rezultati tjetër</string>
+    <string name="line_numbers">Numrat e rreshtave</string>
+    <string name="current_line">Thekso rreshtin aktual</string>
+    <string name="highlight">Thekso Markdown</string>
+    <string name="auto_indent">Fillo rreshtat e rinj me të njëjtën kryeradhë</string>
+    <string name="auto_capitals">Fillo fjalitë me shkronjë të madhe</string>
+    <string name="suggestions">Sugjero dhe korrigjo fjalët</string>
+    <string name="line_spacing">Hapësira mes rreshtave</string>
+    <string name="line_spacing_tight">E ngushtë</string>
+    <string name="line_spacing_normal">Normale</string>
+    <string name="line_spacing_wide">E gjerë</string>
+
+    <!-- Sync -->
+    <string name="sync_now">Sinkronizo tani</string>
+    <string name="never_synced">Ende nuk është sinkronizuar</string>
+    <string name="last_success">Sinkronizimi i fundit i suksesshëm: %1$s</string>
+    <string name="needs_attention">Kërkon vëmendje</string>
+    <string name="activity">Aktiviteti</string>
+    <string name="no_activity">Ende nuk ka ndodhur asgjë.</string>
+    <string name="result_finished">Përfundoi pa probleme</string>
+    <string name="result_no_folder">Nuk është lidhur asnjë dosje në Diskun e Google. Shënimet janë vetëm në këtë telefon.</string>
+    <string name="result_already_running">Një sinkronizim tjetër ishte ende në vazhdim.</string>
+    <string name="result_cancelled">Sinkronizimi u ndërpre. Sinkronizimi tjetër do ta vazhdojë.</string>
+    <string name="result_folder_unavailable">Dosja nuk ofrohet në Disk ose është te koshi atje. Asnjë shënim nuk u ndryshua për këtë arsye.</string>
+    <string name="result_sign_in_needed">Google kërkon që të identifikohesh përsëri. Deri atëherë, ndryshimet mbeten në telefon.</string>
+    <string name="result_drive_error">Disku i Google nuk mund të arrihej ose e refuzoi kërkesën. Ndryshimet mbeten në telefon dhe dërgohen më vonë.</string>
+    <string name="database_unreadable">Shënimet në këtë telefon nuk mund të lexohen. Aplikacioni nuk ka ndryshuar dhe nuk ka fshirë asgjë. Mbylle aplikacionin dhe hape përsëri. Nëse ke instaluar një version më të vjetër, instalo përsëri versionin më të ri.</string>
+    <string name="result_storage_error">Shënimet nuk mund të ruheshin në telefon. Kontrollo hapësirën e lirë.</string>
+    <string name="not_in_drive_explanation">Skedari është fshirë përgjithmonë ose aplikacioni ka humbur qasjen në të. Shënimi është ende në këtë telefon.</string>
+    <string name="delete_from_phone">Fshi nga telefoni</string>
+    <string name="upload_again">Ngarko përsëri në Disk</string>
+    <string name="removals_explanation">Ato janë ende në këtë telefon. A u hoqën me qëllim?</string>
+    <string name="remove_from_phone">Po, zhvendos te koshi</string>
+    <string name="keep_and_upload">Jo, ngarko përsëri</string>
+    <string name="event_uploaded">U ngarkua</string>
+    <string name="event_downloaded">U shkarkua</string>
+    <string name="event_created">U krijua në Disk</string>
+    <string name="event_trashed">U zhvendos te koshi në Disk</string>
+    <string name="event_removed">U zhvendos te koshi në këtë telefon</string>
+    <string name="event_deletion_cancelled">Fshirja u anulua, shënimi u ndryshua në Disk</string>
+    <string name="event_conflict">Konflikt, u ruajtën të dyja versionet</string>
+    <string name="event_recovered">Teksti i mbishkruar u rikuperua</string>
+    <string name="event_renamed">U riemërtua në Disk</string>
+    <string name="event_name_replaced">U riemërtua në të dyja anët, u mbajt emri nga Disku</string>
+    <string name="event_previous_name">Emri në telefon: %1$s</string>
+    <string name="event_not_in_drive">Nuk u gjet në Disk</string>
+    <string name="event_history_unavailable">Nuk mund të kontrollohej nëse u mbishkrua ndonjë redaktim</string>
+    <string name="event_failed">Nuk u sinkronizua</string>
+
+    <!-- Trash and versions -->
+    <string name="trash_hint">Shënimet qëndrojnë te ky kosh për 30 ditë.</string>
+    <string name="trash_empty">Koshi është bosh. Shënimet e fshira qëndrojnë këtu për 30 ditë.</string>
+    <string name="versions_hint">Tekstet që ka zëvendësuar sinkronizimi dhe ndryshimet që nuk i ke ruajtur qëndrojnë këtu për 30 ditë. “Restauro” krijon një shënim të ri.</string>
+    <string name="versions_empty">Nuk ka versione të mëparshme. Tekstet që zëvendëson sinkronizimi dhe ndryshimet që nuk i ruan qëndrojnë këtu për 30 ditë.</string>
+    <string name="reason_deleted_on_phone">U fshi në këtë telefon</string>
+    <string name="reason_removed_in_drive">U fshi ose u zhvendos në Disk</string>
+    <string name="reason_folder_changed">Ndryshoi dosja në Disk ose llogaria</string>
+    <string name="reason_previous_version">U zëvendësua nga versioni nga Disku</string>
+    <string name="reason_overwritten">U mbishkrua në Disk nga një ngarkim</string>
+    <string name="reason_and_time">%1$s · %2$s</string>
+    <string name="view_text">Shiko tekstin</string>
+    <string name="saved_damaged">Ky tekst është i dëmtuar në telefon dhe nuk mund të shfaqet.</string>
+    <string name="saved_missing">Ky artikull nuk është më te koshi.</string>
+
+    <!-- Settings -->
+    <string name="settings">Cilësimet</string>
+    <string name="google_drive">Disku i Google</string>
+    <string name="connect_explanation">Pa të, shënimet mbeten vetëm në këtë telefon</string>
+    <string name="account">Llogaria</string>
+    <string name="folder">Dosja</string>
+    <string name="no_folder">Ende nuk është zgjedhur</string>
+    <string name="sign_out_explanation">Aplikacioni tregon më parë se çfarë ndodh me shënimet</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Si sistemi</string>
+    <string name="theme_light">E ndriçuar</string>
+    <string name="theme_dark">E errët</string>
+    <string name="typeface_monospace">Fonti i sistemit me gjerësi fikse</string>
+    <string name="typeface_sans">Pa serife</string>
+    <string name="wrap_lines">Përshtat rreshtat e gjatë</string>
+    <string name="font_size">Madhësia e fontit</string>
+    <string name="font_size_value">%1$d sp</string>
+    <string name="font_sample">- [ ] Ujit bimët</string>
+    <string name="lists">Listat</string>
+    <string name="density_comfortable">E gjerë</string>
+    <string name="density_compact">Kompakte, më shumë shënime në ekran</string>
+    <string name="show_previews">Shfaq fillimin e tekstit</string>
+    <string name="about">Rreth aplikacionit</string>
+    <string name="licenses">Licencat</string>
+
+    <!-- Connecting and changing the folder -->
+    <string name="sign_in_explanation">Aplikacioni i mban shënimet e tua si skedarë të zakonshëm .md dhe .txt në një dosje në Diskun e Google që e zgjedh ti.</string>
+    <string name="sign_in_privacy">Google do të kërkojë qasje në Diskun e Google. Shënimet transferohen vetëm mes këtij telefoni dhe Diskut të Google.</string>
+    <string name="sign_in_google">Identifikohu me Google</string>
+    <string name="sign_in_refused">Qasja nuk u dha. Pa të, sinkronizimi nuk mund të funksionojë.</string>
+    <string name="drive_unreachable">Disku i Google nuk mund të arrihej. Kontrollo lidhjen.</string>
+    <string name="my_drive">Disku im</string>
+    <string name="folder_explanation">Hap dosjen ku janë shënimet e tua. Skedarët .md dhe .txt në të sinkronizohen; nëndosjet jo.</string>
+    <string name="no_subfolders">Këtu nuk ka nëndosje</string>
+    <string name="use_this_folder">Përdor këtë dosje</string>
+    <string name="connect_folder">Lidh dosjen</string>
+    <string name="change_folder">Ndrysho dosjen</string>
+    <string name="new_folder">Dosja e re: %1$s</string>
+    <string name="old_folder">Dosja aktuale: %1$s</string>
+    <string name="checking_notes">Po kontrollohet cilat shënime janë të sigurta në Disk…</string>
+    <string name="changing_folder">Po kontrollohen ngarkimet e papërfunduara dhe po ndryshohet lidhja…</string>
+    <string name="no_notes_affected">Nuk ka shënime në këtë telefon, prandaj këtu nuk ndryshon asgjë.</string>
+    <string name="confirmed_explanation">Ato zhvendosen nga ky telefon te koshi i aplikacionit, ku qëndrojnë për 30 ditë. Skedarët në Disk nuk preken.</string>
+    <string name="others_explanation">Teksti i tyre nuk është në Disk ose kjo nuk mund të kontrollohej. Kopja e vetme mund të jetë në këtë telefon.</string>
+    <string name="others_keep">Mbaji dhe ngarkoji në dosjen e re</string>
+    <string name="others_keep_sign_out">Mbaji në këtë telefon</string>
+    <string name="others_trash">Zhvendosi te koshi i aplikacionit për 30 ditë</string>
+    <string name="change_unsaved">Teksti i një shënimi të hapur nuk mund të ruhej. Kthehu më parë te ai shënim.</string>
+    <string name="change_unreachable">Disku i Google nuk mund të arrihej për të kontrolluar një ngarkim të papërfunduar. Asgjë nuk u ndryshua. Provo përsëri kur të kesh lidhje.</string>
+    <string name="change_sign_in_title">Identifikohu më parë në llogarinë e vjetër</string>
+    <string name="change_sign_in">Një ngarkim u ndërpre. Aplikacioni duhet të kontrollojë në Disk nëse ai mbishkroi një redaktim nga një pajisje tjetër. Ende nuk është ndryshuar asgjë.</string>
+    <string name="skip_check_explanation">Nëse nuk mund të identifikohesh më në atë llogari, mund të vazhdosh pa kontrollin. Shënimet e tua në këtë telefon nuk preken, por nëse është mbishkruar një redaktim nga një pajisje tjetër, aplikacioni nuk do të mund ta rikuperojë.</string>
+    <string name="skip_check">Vazhdo pa kontrollin</string>
+
+    <!-- With numbers -->
+    <plurals name="sync_attention">
+        <item quantity="one">Sinkronizimi, %1$d shënim kërkon vëmendje</item>
+        <item quantity="other">Sinkronizimi, %1$d shënime kërkojnë vëmendje</item>
+    </plurals>
+    <plurals name="banner_removals">
+        <item quantity="one">%1$d shënim është zhdukur nga dosja në Disk. A u hoq me qëllim?</item>
+        <item quantity="other">%1$d shënime janë zhdukur nga dosja në Disk. A u hoqën me qëllim?</item>
+    </plurals>
+    <plurals name="removals_title">
+        <item quantity="one">%1$d shënim është zhdukur nga dosja në Disk</item>
+        <item quantity="other">%1$d shënime janë zhdukur nga dosja në Disk</item>
+    </plurals>
+    <plurals name="result_some_failed">
+        <item quantity="one">%1$d shënim nuk mund të sinkronizohej. Sinkronizimi tjetër do të provojë përsëri.</item>
+        <item quantity="other">%1$d shënime nuk mund të sinkronizoheshin. Sinkronizimi tjetër do të provojë përsëri.</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">Mbetet %1$d ditë</item>
+        <item quantity="other">Mbeten %1$d ditë</item>
+    </plurals>
+    <plurals name="first_folder">
+        <item quantity="one">%1$d shënim nga ky telefon do të ngarkohet në këtë dosje. Shënimet nga dosja do të shkarkohen. Asgjë nuk fshihet.</item>
+        <item quantity="other">%1$d shënime nga ky telefon do të ngarkohen në këtë dosje. Shënimet nga dosja do të shkarkohen. Asgjë nuk fshihet.</item>
+    </plurals>
+    <plurals name="confirmed_title">
+        <item quantity="one">%1$d shënim është i sigurt në Disk</item>
+        <item quantity="other">%1$d shënime janë të sigurta në Disk</item>
+    </plurals>
+    <plurals name="others_title">
+        <item quantity="one">%1$d shënim mund të jetë vetëm në këtë telefon</item>
+        <item quantity="other">%1$d shënime mund të jenë vetëm në këtë telefon</item>
+    </plurals>
+
+    <!-- Pins, sharing, the app lock and other settings of the app -->
+    <string name="pin">Gozhdo në krye</string>
+    <string name="unpin">Zhgozhdo</string>
+    <string name="pinned">I gozhduar</string>
+    <string name="share">Ndaj</string>
+    <string name="share_empty">Nuk ka tekst për të ndarë</string>
+    <string name="share_too_long">Ky shënim është shumë i gjatë që Android ta kalojë te një aplikacion tjetër</string>
+    <string name="received_empty">Asgjë nuk u ruajt: nuk kishte tekst</string>
+    <string name="received_not_saved">Teksti i ndarë nuk mund të ruhej. Mund të mos ketë hapësirë të lirë. Mos e mbyll aplikacionin; ai vazhdon të provojë.</string>
+    <string name="behaviour">Aplikacioni</string>
+    <string name="app_lock">Kyçja e aplikacionit</string>
+    <string name="app_lock_explanation">Kërkon gjurmën e gishtit, fytyrën ose kodin PIN të telefonit kur hap aplikacionin. Kjo i fsheh shënimet nga dikush që ka në dorë telefonin tënd të shkyçur. Nuk i enkripton ato.</string>
+    <string name="open_last">Hap shënimin e fundit</string>
+    <string name="open_last_explanation">Fillo me shënimin që ishte i hapur kur dole nga aplikacioni</string>
+    <string name="language">Gjuha</string>
+    <string name="language_explanation">Hap cilësimet e telefonit për këtë aplikacion</string>
+    <string name="version">Versioni %1$s</string>
+    <string name="source_code">Kodi burimor</string>
+    <string name="locked">Shënimet e tua janë të kyçura</string>
+    <string name="unlock">Shkyç</string>
+    <string name="unlock_title">Shkyç shënimet e tua</string>
+    <string name="lock_on_title">Aktivizo kyçjen e aplikacionit</string>
+    <string name="lock_off_title">Çaktivizo kyçjen e aplikacionit</string>
+    <string name="message_no_screen_lock">Cakto më parë një kod PIN, motiv ose fjalëkalim te cilësimet e telefonit. Kyçja e aplikacionit e përdor atë.</string>
+    <string name="message_lock_off">Kyçja e aplikacionit tani është çaktivizuar, sepse telefoni nuk ka më kyçje të ekranit</string>
+    <string name="symbol_row">Rreshti i simboleve mbi tastierë</string>
+    <string name="symbol_task">Kuti zgjedhjeje</string>
+    <string name="symbol_list">Artikull liste</string>
+    <string name="symbol_heading">Titull</string>
+    <string name="symbol_outdent">Zvogëlo kryeradhën</string>
+    <string name="symbol_indent">Rrit kryeradhën</string>
+    <string name="symbol_bold">Të trasha</string>
+    <string name="symbol_italic">Të pjerrëta</string>
+    <string name="symbol_code">Kod</string>
+    <string name="symbol_quote">Citim</string>
+    <string name="symbol_link">Lidhje</string>
+    <string name="symbol_strike">Me vijë në mes</string>
+    <string name="full_screen">Ekrani i plotë</string>
+    <string name="leave_full_screen">Dil nga ekrani i plotë</string>
+    <string name="copy_as_utf8">Krijo një kopje të redaktueshme</string>
+    <string name="widget_description">Fillon një shënim të ri</string>
+
+    <!-- Comparing two versions -->
+    <string name="compare">Krahaso</string>
+    <string name="compare_with_other">Krahaso me versionin tjetër</string>
+    <string name="compare_from_drive">Nga Disku</string>
+    <string name="compare_from_phone">Nga ky telefon</string>
+    <string name="compare_from_device">Nga “%1$s”</string>
+    <string name="compare_original">Shënimi origjinal</string>
+    <string name="compare_copy">Kopja e konfliktit</string>
+    <string name="compare_previous">Versioni i mëparshëm</string>
+    <string name="compare_current">Teksti aktual</string>
+    <string name="compare_choose">“%1$s” ka disa versione të tjera. Me cilin dëshiron ta krahasosh?</string>
+    <string name="compare_nothing">Nuk ka më version tjetër të këtij shënimi. Mund të jetë riemërtuar, zhvendosur ose fshirë.</string>
+    <string name="compare_gone">“%1$s” nuk ekziston më. Shiko te koshi.</string>
+    <string name="compare_damaged">Teksti i “%1$s” është i dëmtuar në këtë telefon, prandaj nuk mund të krahasohet.</string>
+    <string name="compare_open">Hap “%1$s”</string>
+    <string name="compare_same">Tekstet janë të njëjta.</string>
+    <string name="compare_same_line_breaks">Tekstet janë të njëjta. Skedarët ndryshojnë vetëm në mënyrën si ruhen ndarjet e rreshtave: si në Windows ose si në sisteme të tjera.</string>
+    <string name="compare_same_mark">Tekstet janë të njëjta. Skedarët ndryshojnë vetëm në mënyrën si ruhen ndarjet e rreshtave ose në një shenjë të padukshme në fillim.</string>
+    <string name="compare_same_unreadable">Ajo që mund të shfaqet është e njëjtë, por skedarët nuk janë. Të paktën njëri prej tyre nuk është në UTF-8.</string>
+    <string name="compare_rough">Këto tekste janë shumë të ndryshme, prandaj disa rreshta që janë në të dyja mund të shfaqen si të ndryshuar.</string>
+    <string name="compare_not_utf8">Jo në UTF-8, disa karaktere mund të jenë të gabuara</string>
+    <string name="compare_unsaved">Ende nuk është ruajtur. Derisa të ruhet, duhet të mbeten të dyja versionet.</string>
+    <string name="compare_with_current">Krahaso me tekstin aktual</string>
+    <string name="compare_removed_lines">Rreshtat e hequr janë nga ky version:</string>
+    <string name="compare_added_lines">Rreshtat e shtuar janë nga ky version:</string>
+    <string name="compare_removed_line">Hequr: %1$s</string>
+    <string name="compare_added_line">Shtuar: %1$s</string>
+    <string name="compare_empty_line">rresht bosh</string>
+    <string name="compare_unfold">Shfaq këta rreshta</string>
+    <string name="compare_keep">Mbaj këtë version</string>
+    <string name="compare_keep_title">Të mbahet vetëm një version?</string>
+    <string name="compare_keep_text">“%1$s” zhvendoset te koshi, ku mund ta restaurosh për 30 ditë.\n\n“%2$s” mbetet siç është.</string>
+    <string name="compare_move_to_trash">Zhvendos te koshi</string>
+    <string name="compare_changed">Një nga shënimet sapo ndryshoi, prandaj asgjë nuk u zhvendos. Shikoje përsëri krahasimin.</string>
+    <plurals name="compare_only_here">
+        <item quantity="one">%1$d rresht është vetëm në këtë version</item>
+        <item quantity="other">%1$d rreshta janë vetëm në këtë version</item>
+    </plurals>
+    <plurals name="compare_unchanged">
+        <item quantity="one">%1$d rresht i pandryshuar</item>
+        <item quantity="other">%1$d rreshta të pandryshuar</item>
+    </plurals>
+
+    <!-- The reading view -->
+    <string name="read_note">Lexo</string>
+    <string name="edit_note">Redakto</string>
+    <string name="typeface_serif">Me serife</string>
+    <string name="font">Fonti</string>
+    <string name="list_font">Fonti i listës së shënimeve</string>
+    <string name="show_sizes">Shfaq madhësinë e skedarit</string>
+    <string name="open_links">Lidhjet: nënvizo dhe hap me një trokitje</string>
+    <string name="licenses_explanation">Fontet dhe bibliotekat për tekstin e formatuar</string>
+    <string name="save">Ruaj</string>
+    <string name="do_not_save">Mos e ruaj</string>
+    <string name="save_question">Të ruhen ndryshimet?</string>
+    <string name="save_question_text">Nëse nuk i ruan, shënimi kthehet te teksti që kishte më parë. Ajo që ke shkruar qëndron te “Versionet e mëparshme” për 30 ditë.</string>
+    <string name="save_question_new">Nëse nuk e ruan, shënimi i ri zhvendoset te koshi, ku qëndron për 30 ditë.</string>
+    <string name="message_discarded">Ndryshimet nuk u ruajtën</string>
+    <string name="reason_discarded">Nuk u ruajt kur u mbyll shënimi</string>
+    <string name="confirm_changes">Pyet para se të mbyllet një shënim i ndryshuar</string>
+    <string name="confirm_changes_explanation">Jo pasi të trokasësh te “Ruaj”. Teksti ruhet edhe vetë ndërsa shkruan, prandaj asgjë nuk humbet nëse aplikacioni ndalon.</string>
+    <string name="separators">Vija mes shënimeve</string>
+    <string name="sign_in_other_account">Dosja e shënimeve të tua i përket një llogarie tjetër. Zgjidh atë llogari ose dil më parë nga llogaria te cilësimet.</string>
+    <string name="sign_in_not_available">Google nuk e lejon identifikimin në këtë telefon ose për këtë version të aplikacionit. Nevojiten Shërbimet e Google Play. Shënimet e tua mbeten në telefon.</string>
+    <string name="message_setting_failed">Cilësimi nuk mund të ruhej. Mos është plot hapësira ruajtëse e telefonit?</string>
+</resources>
