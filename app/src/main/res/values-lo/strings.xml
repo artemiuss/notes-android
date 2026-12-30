@@ -112,7 +112,7 @@
     <string name="no_activity">ຍັງບໍ່ມີຫຍັງເກີດຂຶ້ນ.</string>
     <string name="result_finished">ສຳເລັດໂດຍບໍ່ມີບັນຫາ</string>
     <string name="result_no_folder">ບໍ່ໄດ້ເຊື່ອມຕໍ່ໂຟນເດີ Google Drive. ໂນ້ດຢູ່ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ.</string>
-    <string name="result_already_running">ການຊິ້ງຂໍ້ມູນອື່ນຍັງດຳເນີນຢູ່.</string>
+    <string name="result_already_running">ການຊິ້ງຂໍ້ມູນອື່ນຍັງດຳເນີນຢູ່ໃນຕອນນັ້ນ.</string>
     <string name="result_cancelled">ການຊິ້ງຂໍ້ມູນຖືກຂັດຈັງຫວະ. ເທື່ອຕໍ່ໄປຈະສືບຕໍ່.</string>
     <string name="result_folder_unavailable">ໂຟນເດີບໍ່ສາມາດໃຊ້ໄດ້ໃນ Drive ຫຼື ຢູ່ໃນຖັງຂີ້ເຫຍື້ອຂອງ Drive. ບໍ່ມີໂນ້ດໃດຖືກປ່ຽນແປງຍ້ອນເຫດນີ້.</string>
     <string name="result_sign_in_needed">Google ຂໍໃຫ້ທ່ານເຂົ້າສູ່ລະບົບອີກຄັ້ງ. ຈົນກວ່າຈະເຖິງຕອນນັ້ນ, ການປ່ຽນແປງຈະຢູ່ໃນໂທລະສັບ.</string>
@@ -178,7 +178,7 @@
     <string name="density_compact">ກະທັດຮັດ, ເຫັນໂນ້ດຫຼາຍຂຶ້ນໃນໜ້າຈໍ</string>
     <string name="show_previews">ສະແດງຕອນຕົ້ນຂອງຂໍ້ຄວາມ</string>
     <string name="about">ກ່ຽວກັບແອັບ</string>
-    <string name="licenses">ລິຂະສິດ</string>
+    <string name="licenses">ໃບອະນຸຍາດ</string>
 
     <!-- Connecting and changing the folder -->
     <string name="sign_in_explanation">ແອັບເກັບໂນ້ດຂອງທ່ານເປັນໄຟລ໌ .md ແລະ .txt ທຳມະດາ ໃນໂຟນເດີ Google Drive ທີ່ທ່ານເລືອກ.</string>
@@ -335,7 +335,7 @@
     <string name="message_discarded">ບໍ່ໄດ້ບັນທຶກການປ່ຽນແປງ</string>
     <string name="reason_discarded">ບໍ່ໄດ້ບັນທຶກຕອນປິດໂນ້ດ</string>
     <string name="confirm_changes">ຖາມກ່ອນປິດໂນ້ດທີ່ມີການປ່ຽນແປງ</string>
-    <string name="confirm_changes_explanation">ບໍ່ຖາມຫຼັງຈາກແຕະ “ບັນທຶກ”. ຂໍ້ຄວາມຍັງຖືກບັນທຶກເອງໃນຂະນະທີ່ທ່ານພິມ, ສະນັ້ນຈະບໍ່ມີຫຍັງເສຍຫາຍໄປຖ້າແອັບຢຸດເຮັດວຽກ.</string>
+    <string name="confirm_changes_explanation">ບໍ່ຖາມຫຼັງຈາກແຕະ “ບັນທຶກ”. ຂໍ້ຄວາມຍັງຖືກບັນທຶກເອງໃນຂະນະທີ່ທ່ານພິມ, ສະນັ້ນຈະບໍ່ມີຫຍັງສູນຫາຍຖ້າແອັບຢຸດເຮັດວຽກ.</string>
     <string name="separators">ເສັ້ນຂັ້ນລະຫວ່າງໂນ້ດ</string>
     <string name="sign_in_other_account">ນີ້ບໍ່ແມ່ນບັນຊີທີ່ເປັນເຈົ້າຂອງໂຟນເດີໂນ້ດຂອງທ່ານ. ໃຫ້ເລືອກບັນຊີນັ້ນ ຫຼື ອອກຈາກລະບົບໃນການຕັ້ງຄ່າກ່ອນ.</string>
     <string name="sign_in_not_available">Google ບໍ່ອະນຸຍາດໃຫ້ເຂົ້າສູ່ລະບົບໃນໂທລະສັບນີ້ ຫຼື ສຳລັບແອັບເວີຊັນນີ້. ມັນຕ້ອງໃຊ້ບໍລິການ Google Play. ໂນ້ດຂອງທ່ານຈະຢູ່ໃນໂທລະສັບ.</string>
