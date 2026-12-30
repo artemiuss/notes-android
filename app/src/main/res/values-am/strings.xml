@@ -33,8 +33,8 @@
     <string name="message_deleted">ወደ መጣያ ተወስዷል</string>
     <string name="message_connect_first">ማስታወሻዎቹን ለማመሳሰል Google Driveን ያገናኙ</string>
     <string name="message_failed">ይህ አልተሳካም። ምንም ነገር አልተለወጠም።</string>
-    <string name="message_folder">ከአቃፊው “%1$s” ጋር ተገናኝቷል</string>
-    <string name="message_restored">“%1$s” በሚል ስም ወደነበረበት ተመልሷል</string>
+    <string name="message_folder">ከአቃፊው «%1$s» ጋር ተገናኝቷል</string>
+    <string name="message_restored">«%1$s» በሚል ስም ወደነበረበት ተመልሷል</string>
     <string name="message_signed_out">ዘግተው ወጥተዋል</string>
     <string name="message_settings_lost">ቅንብሮቹ ተበላሽተው ስለነበር ወደ ነባሪ ተመልሰዋል። የተሰኩ ማስታወሻዎች ከእንግዲህ አልተሰኩም፣ ነገር ግን ማስታወሻዎቹ ላይ ምንም ችግር አልደረሰም።</string>
 
@@ -64,8 +64,8 @@
     <string name="search">ፈልግ</string>
     <string name="search_hint">በስሞች እና በጽሑፎች ውስጥ ፈልግ</string>
     <string name="close_search">ፍለጋውን ዝጋ</string>
-    <string name="nothing_found">ለ“%1$s” ምንም አልተገኘም</string>
-    <string name="banner_unsaved">የ“%1$s” ጽሑፍ ሊቀመጥ አልቻለም። መተግበሪያውን አይዝጉት፤ መሞከሩን ቀጥሏል።</string>
+    <string name="nothing_found">ለ«%1$s» ምንም አልተገኘም</string>
+    <string name="banner_unsaved">የ«%1$s» ጽሑፍ ሊቀመጥ አልቻለም። መተግበሪያውን አይዝጉት፤ መሞከሩን ቀጥሏል።</string>
     <string name="banner_sign_in">ማመሳሰል ቆሟል፦ Google እንደገና እንዲገቡ እየጠየቀ ነው። ማስታወሻዎችዎ በዚህ ስልክ ላይ ደህና ናቸው።</string>
     <string name="banner_not_connected">ማስታወሻዎችዎ በዚህ ስልክ ላይ ብቻ ናቸው። እነሱን ለማመሳሰል Google Driveን ያገናኙ።</string>
     <string name="banner_no_folder">ማስታወሻዎችዎ ያሉበትን የGoogle Drive አቃፊ ይምረጡ።</string>
@@ -76,7 +76,7 @@
     <string name="editor_waiting">ስልክ ላይ ተቀምጧል፣ ለመሰቀል በመጠበቅ ላይ</string>
     <string name="save_failed">ጽሑፉ ስልኩ ላይ ሊቀመጥ አልቻለም። ነፃ ቦታ የሌለ ሊሆን ይችላል። ጽሑፉ አሁንም እዚህ አለ፣ መተግበሪያውም መሞከሩን ቀጥሏል። መተግበሪያውን አይዝጉት።</string>
     <string name="notice_conflict_copy">እርስዎ እየጻፉ ሳለ ይህ ማስታወሻ Drive ላይ ተለውጧል። የእርስዎ ጽሑፍ አሁን በዚህ የተለየ ቅጂ ውስጥ ነው። ዋናው ማስታወሻ የDrive ስሪቱን ይዟል።</string>
-    <string name="notice_new_note">እርስዎ እየጻፉ ሳለ ዋናው ማስታወሻ ተወግዷል። የእርስዎ ጽሑፍ እንደ አዲስ ማስታወሻ “%1$s” ተቀምጧል።</string>
+    <string name="notice_new_note">እርስዎ እየጻፉ ሳለ ዋናው ማስታወሻ ተወግዷል። የእርስዎ ጽሑፍ እንደ አዲስ ማስታወሻ «%1$s» ተቀምጧል።</string>
     <string name="notice_removed">ይህ ማስታወሻ ተወግዷል፣ አሁን መጣያ ውስጥ ነው። ጽሑፉን ከለወጡ አዲስ ማስታወሻ ይሆናል።</string>
     <string name="mark_conflict_phone">ማስታወሻው በዚህ ስልክ ላይም Drive ላይም ተለውጧል። ይህ ቅጂ የዚህን ስልክ ስሪት ይዟል፤ ዋናው ማስታወሻ የDrive ስሪቱን ይዟል። ሁለቱም ተጠብቀዋል።</string>
     <string name="mark_conflict_drive">ማስታወሻው በዚህ ስልክ ላይም Drive ላይም ተለውጧል። ይህ የDrive ስሪት ነው፤ የዚህ ስልክ ስሪት በተለየ ቅጂ ውስጥ ነው። ሁለቱም ተጠብቀዋል።</string>
@@ -143,7 +143,7 @@
     <!-- Trash and versions -->
     <string name="trash_hint">ማስታወሻዎች በዚህ መጣያ ውስጥ ለ30 ቀናት ይቆያሉ።</string>
     <string name="trash_empty">መጣያው ባዶ ነው። የተሰረዙ ማስታወሻዎች እዚህ ለ30 ቀናት ይቆያሉ።</string>
-    <string name="versions_hint">ማመሳሰል የተካቸው ጽሑፎች እና ያላስቀመጧቸው ለውጦች እዚህ ለ30 ቀናት ይቆያሉ። “ወደነበረበት መልስ” ላይ መታ ሲያደርጉ አዲስ ማስታወሻ ይፈጠራል።</string>
+    <string name="versions_hint">ማመሳሰል የተካቸው ጽሑፎች እና ያላስቀመጧቸው ለውጦች እዚህ ለ30 ቀናት ይቆያሉ። «ወደነበረበት መልስ» ላይ መታ ሲያደርጉ አዲስ ማስታወሻ ይፈጠራል።</string>
     <string name="versions_empty">ቀዳሚ ስሪቶች የሉም። ማመሳሰል የሚተካቸው ጽሑፎች እና የማያስቀምጧቸው ለውጦች እዚህ ለ30 ቀናት ይቆያሉ።</string>
     <string name="reason_deleted_on_phone">በዚህ ስልክ ላይ ተሰርዟል</string>
     <string name="reason_removed_in_drive">Drive ላይ ተሰርዟል ወይም ተዛውሯል</string>
@@ -290,16 +290,16 @@
     <string name="compare_with_other">ከሌላው ስሪት ጋር አወዳድር</string>
     <string name="compare_from_drive">ከDrive</string>
     <string name="compare_from_phone">ከዚህ ስልክ</string>
-    <string name="compare_from_device">ከ“%1$s”</string>
+    <string name="compare_from_device">ከ«%1$s»</string>
     <string name="compare_original">ዋናው ማስታወሻ</string>
     <string name="compare_copy">በግጭት የተፈጠረ ቅጂ</string>
     <string name="compare_previous">ቀዳሚ ስሪት</string>
     <string name="compare_current">የአሁኑ ጽሑፍ</string>
-    <string name="compare_choose">“%1$s” ሌሎች በርካታ ስሪቶች አሉት። ከየትኛው ጋር ማወዳደር ይፈልጋሉ?</string>
+    <string name="compare_choose">«%1$s» ሌሎች በርካታ ስሪቶች አሉት። ከየትኛው ጋር ማወዳደር ይፈልጋሉ?</string>
     <string name="compare_nothing">የዚህ ማስታወሻ ሌላ ስሪት ከእንግዲህ የለም። ዳግም ተሰይሞ፣ ተዛውሮ ወይም ተሰርዞ ሊሆን ይችላል።</string>
-    <string name="compare_gone">“%1$s” ከእንግዲህ የለም። መጣያ ውስጥ ይመልከቱ።</string>
-    <string name="compare_damaged">የ“%1$s” ጽሑፍ በዚህ ስልክ ላይ ስለተበላሸ ሊወዳደር አይችልም።</string>
-    <string name="compare_open">“%1$s”ን ክፈት</string>
+    <string name="compare_gone">«%1$s» ከእንግዲህ የለም። መጣያ ውስጥ ይመልከቱ።</string>
+    <string name="compare_damaged">የ«%1$s» ጽሑፍ በዚህ ስልክ ላይ ስለተበላሸ ሊወዳደር አይችልም።</string>
+    <string name="compare_open">«%1$s»ን ክፈት</string>
     <string name="compare_same">ጽሑፎቹ ተመሳሳይ ናቸው።</string>
     <string name="compare_same_line_breaks">ጽሑፎቹ ተመሳሳይ ናቸው። ፋይሎቹ የሚለያዩት የመስመር መግቻዎች በተከማቹበት መንገድ ብቻ ነው፦ እንደ Windows ወይም እንደ ሌሎች ሥርዓቶች።</string>
     <string name="compare_same_mark">ጽሑፎቹ ተመሳሳይ ናቸው። ፋይሎቹ የሚለያዩት የመስመር መግቻዎች በተከማቹበት መንገድ ወይም መጀመሪያው ላይ ባለ የማይታይ ምልክት ብቻ ነው።</string>
@@ -316,7 +316,7 @@
     <string name="compare_unfold">እነዚህን መስመሮች አሳይ</string>
     <string name="compare_keep">ይህን ስሪት አቆይ</string>
     <string name="compare_keep_title">አንድ ስሪት ብቻ ይቆይ?</string>
-    <string name="compare_keep_text">“%1$s” ወደ መጣያ ይወሰዳል፣ በ30 ቀናት ውስጥ ከመጣያው ወደነበረበት ሊመልሱት ይችላሉ።\n\n“%2$s” እንዳለ ይቆያል።</string>
+    <string name="compare_keep_text">«%1$s» ወደ መጣያ ይወሰዳል፣ በ30 ቀናት ውስጥ ከመጣያው ወደነበረበት ሊመልሱት ይችላሉ።\n\n«%2$s» እንዳለ ይቆያል።</string>
     <string name="compare_move_to_trash">ወደ መጣያ ውሰድ</string>
     <string name="compare_changed">ከማስታወሻዎቹ አንዱ አሁን ገና ተለውጧል፣ ስለዚህ ምንም ነገር ወደ መጣያ አልተወሰደም። ንጽጽሩን እንደገና ይመልከቱ።</string>
     <plurals name="compare_only_here">
@@ -340,12 +340,12 @@
     <string name="save">አስቀምጥ</string>
     <string name="do_not_save">አታስቀምጥ</string>
     <string name="save_question">ለውጦቹ ይቀመጡ?</string>
-    <string name="save_question_text">ካላስቀመጡ ማስታወሻው ወደ ቀድሞው ጽሑፍ ይመለሳል። የጻፉት ነገር “ቀዳሚ ስሪቶች” ውስጥ ለ30 ቀናት ይቆያል።</string>
+    <string name="save_question_text">ካላስቀመጡ ማስታወሻው ወደ ቀድሞው ጽሑፍ ይመለሳል። የጻፉት ነገር «ቀዳሚ ስሪቶች» ውስጥ ለ30 ቀናት ይቆያል።</string>
     <string name="save_question_new">ካላስቀመጡ አዲሱ ማስታወሻ ወደ መጣያ ይወሰዳል፣ እዚያም ለ30 ቀናት ይቆያል።</string>
     <string name="message_discarded">ለውጦቹ አልተቀመጡም</string>
     <string name="reason_discarded">ማስታወሻው ሲዘጋ አልተቀመጠም</string>
     <string name="confirm_changes">የተለወጠ ማስታወሻ ከመዝጋት በፊት ጠይቅ</string>
-    <string name="confirm_changes_explanation">“አስቀምጥ” ላይ መታ ካደረጉ በኋላ አይጠይቅም። በሚጽፉበት ጊዜ ጽሑፉ በራሱም ይቀመጣል፣ ስለዚህ መተግበሪያው ቢቆም ምንም ነገር አይጠፋም።</string>
+    <string name="confirm_changes_explanation">«አስቀምጥ» ላይ መታ ካደረጉ በኋላ አይጠይቅም። በሚጽፉበት ጊዜ ጽሑፉ በራሱም ይቀመጣል፣ ስለዚህ መተግበሪያው ቢቆም ምንም ነገር አይጠፋም።</string>
     <string name="separators">በማስታወሻዎች መካከል መስመሮች</string>
     <string name="sign_in_other_account">ይህ የማስታወሻዎችዎ አቃፊ ያለበት መለያ አይደለም። ያንን መለያ ይምረጡ ወይም መጀመሪያ በቅንብሮች ውስጥ ዘግተው ይውጡ።</string>
     <string name="sign_in_not_available">Google በዚህ ስልክ ላይ ወይም ለዚህ የመተግበሪያው ስሪት መግባትን አይፈቅድም። የGoogle Play አገልግሎቶች ያስፈልጉታል። ማስታወሻዎችዎ ስልኩ ላይ ይቆያሉ።</string>
