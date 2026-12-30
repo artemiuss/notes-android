@@ -63,6 +63,11 @@ class SmokeTest(PhoneTest):
         output, _ = self.smoke(broken={"always saves"})
         self.assertEqual(["do not save"], self.failed(output))
 
+    def test_a_process_that_does_not_end_is_found(self):
+        output, passed = self.smoke(broken={"still runs"})
+        self.assertFalse(passed)
+        self.assertIn("The process still runs", output)
+
     def test_a_box_of_the_widget_that_does_nothing_is_found(self):
         output, _ = self.smoke(broken={"ticks are lost"})
         self.assertEqual(["widget with a note"], self.failed(output))

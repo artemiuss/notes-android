@@ -180,9 +180,11 @@ class Phone:
 
     def stop_app(self):
         """Ends the process at once, without a warning to the app."""
+        old = set(self.shell(f"pidof {self.app}", check=False).split())
         self.shell(f"am force-stop {self.app}")
         end = self.adb.now() + 10
-        while self.shell(f"pidof {self.app}", check=False):
+        # Android may start a new process at once, to fill a widget on the home screen.
+        while old & set(self.shell(f"pidof {self.app}", check=False).split()):
             if self.adb.now() > end:
                 raise Failure("The process still runs")
             self.adb.sleep(0.5)

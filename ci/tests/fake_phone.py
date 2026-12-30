@@ -35,6 +35,7 @@ class FakePhone:
         self.status = "Test launcher"
         self.widget = None   # the end of its class name
         self.running = False
+        self.process = 123
         self.editor = None
         self.dump = ""
 
@@ -90,7 +91,7 @@ class FakePhone:
             case ["settings", "put", *_] | ["rm", *_]: pass
             case ["uiautomator", "dump", _]: self.dump = self.draw()
             case ["pm", "path", app]: return f"package:/data/{app}" if app in self.installed else ""
-            case ["pidof", _]: return "123" if self.running else ""
+            case ["pidof", _]: return str(self.process) if self.running else ""
             case ["dumpsys", "input_method"]: return "  mShowRequested=false mInputShown=false"
             case ["id", "-u"]: return "0"
             case ["dumpsys", "package", *_]: return f"    versionName={self.installed[APP]}"
@@ -99,7 +100,11 @@ class FakePhone:
                 return "Success"
             case ["appwidget", "grantbind", "--package", app, "--user", "0"]: self.may_bind = app == LAUNCHER
             case ["am", "force-stop", _]:
-                self.running, self.editor = False, None
+                # Android starts it again at once, to fill the widget on the home screen.
+                self.running, self.editor = self.running and self.widget is not None, None
+                self.process += 1
+                if "still runs" in self.broken:
+                    self.running, self.process = True, 123
                 if self.screen != "launcher":
                     self.screen = "launcher"
             case ["am", "start", *rest]: return self.start(rest)
