@@ -16,11 +16,15 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.artemiuss.notes"
+        // Google accepts an app ID with a signing key in one Cloud project only. "-Pnotes.personal" builds the version
+        // for the project in Personal mode, which only its owner can sign in to. Both can be installed side by side.
+        val id = if (providers.gradleProperty("notes.personal").isPresent) "io.github.artemiuss.notes" else "io.github.artemiuss.mdnotes"
+        applicationId = id
+        resValue("string", "application_id", id)
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -45,6 +49,8 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
+
+    buildFeatures.resValues = true
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
