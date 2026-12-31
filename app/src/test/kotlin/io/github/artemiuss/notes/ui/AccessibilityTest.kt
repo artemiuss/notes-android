@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -41,7 +42,7 @@ import org.robolectric.RuntimeEnvironment
 /**
  * What people need who use a screen reader, see badly or have shaky hands, on every main screen:
  *
- * - everything that can be tapped has a name;
+ * - everything that can be tapped has a name, and every switch says in words whether it is on;
  * - it can be hit on an area of 48 dp by 48 dp, without its neighbour getting the tap;
  * - texts differ enough from what is behind them: 4.5 to 1, and 3 to 1 for large texts (WCAG 2.2, level AA). Disabled
  *   buttons are not included, as in WCAG.
@@ -169,6 +170,9 @@ class AccessibilityTest(private val language: String, private val dark: Boolean,
     private fun checkTargets(screen: String, all: List<SemanticsNode>) {
         val nodes = all.filter { SemanticsProperties.Disabled !in it.config }
         for (node in nodes) if (node.label().isEmpty()) problems += "$screen: no name for something at ${node.boundsInRoot}"
+        // TalkBack 16.0 is silent when a switch without it is turned.
+        for (node in nodes) if (node.config.getOrNull(SemanticsProperties.Role) == Role.Switch &&
+            node.config.getOrNull(SemanticsProperties.StateDescription).isNullOrEmpty()) problems += "$screen: no state in words for ${node.label()}"
         // Half of a row at the edge of a list is small, but the list can be scrolled.
         val whole = nodes.filter { node -> node.boundsInRoot.run { width >= node.size.width - 1 && height >= node.size.height - 1 } }
         for (node in whole) {

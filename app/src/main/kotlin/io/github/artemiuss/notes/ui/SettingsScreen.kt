@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -133,7 +132,7 @@ internal fun SettingsScreen(
 
 @Composable
 private fun SwitchRow(@StringRes label: Int, on: Boolean, onChange: (Boolean) -> Unit) = Row(
-    Modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = onChange)
+    Modifier.fillMaxWidth().switch(on, onChange)
         .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
     Arrangement.spacedBy(16.dp),
     Alignment.CenterVertically,

@@ -5,6 +5,7 @@ import android.widget.EditText
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -249,6 +250,22 @@ class ScreensTest : AppTest() {
         waitUntil { "Book list.md" !in texts() }
         tap(R.string.undo)
         waitUntil { "Book list.md" in texts() }
+    }
+
+    @Test
+    fun `a turned switch says its new state in words`() {
+        start()
+        menu(R.string.settings)
+        for (row in listOf(R.string.line_numbers, R.string.open_last)) {
+            val switch = node(text(row)).performScrollTo()
+            fun words() = switch.fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
+            val before = words()
+            val after = mapOf("On" to "Off", "Off" to "On")[before] ?: error("The state is $before")
+            for (expected in listOf(after, before)) {
+                switch.performClick()
+                waitUntil { words() == expected }
+            }
+        }
     }
 
     @Test

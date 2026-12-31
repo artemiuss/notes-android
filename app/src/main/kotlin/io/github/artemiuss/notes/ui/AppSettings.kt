@@ -1,5 +1,6 @@
 package io.github.artemiuss.notes.ui
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -22,6 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import io.github.artemiuss.notes.R
@@ -63,9 +66,20 @@ private fun AppModel.start(context: Context, intent: Intent) {
     startOther(context, intent)?.let { show(Message(it)) }
 }
 
+/**
+ * Makes the whole row a switch. Compose tells about a turned switch by an event that TalkBack 16.0 does not read out, but it
+ * does read out a changed description of the state. The words are those that Compose itself uses, in all languages.
+ */
+@SuppressLint("PrivateResource")
+@Composable
+internal fun Modifier.switch(on: Boolean, onChange: (Boolean) -> Unit): Modifier {
+    val state = stringResource(if (on) androidx.compose.ui.R.string.state_on else androidx.compose.ui.R.string.state_off)
+    return toggleable(on, role = Role.Switch, onValueChange = onChange).semantics { stateDescription = state }
+}
+
 @Composable
 internal fun ExplainedSwitchRow(@StringRes label: Int, @StringRes text: Int, on: Boolean, onChange: (Boolean) -> Unit) = Row(
-    Modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = onChange)
+    Modifier.fillMaxWidth().switch(on, onChange)
         .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp),
     Arrangement.spacedBy(16.dp),
     Alignment.CenterVertically,
