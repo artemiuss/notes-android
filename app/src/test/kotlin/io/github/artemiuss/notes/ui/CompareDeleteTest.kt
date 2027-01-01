@@ -18,7 +18,12 @@ import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class CompareDeleteTest : AppTest() {
-    /** A new text of either note arrives just before the app uses the database for the [moment]th time after the tap. */
+    /**
+     * The check and the deletion are one transaction now, so only [moment] 1 is between the tap and the deletion. The later ones
+     * are for the day when somebody takes the two apart again.
+     *
+     * A new text of either note arrives just before the app uses the database for the [moment]th time after the tap.
+     */
     private fun changeDuringTheAnswer(moment: Int, changesKept: Boolean) {
         val a = services.notes.create("A$moment", "keep".toByteArray())
         val b = services.notes.create("B$moment", "remove".toByteArray())

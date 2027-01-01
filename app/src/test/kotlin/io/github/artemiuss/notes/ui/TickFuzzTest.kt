@@ -110,8 +110,6 @@ class TickFuzzTest {
                         answers.merge(answer, 1, Int::plus)
                         log.appendLine(" = $answer")
                         if (answer == Ticked.DONE) wanted[entry] = want
-                        // Not checked here: a key during a failed tick. See the last test of WidgetTickHuntProbeTest.
-                        if (answer == Ticked.FAILED && typing) wanted.remove(entry)
                         settle()
                         check("tick")
                     }

@@ -188,8 +188,9 @@ class Simulation(
         drive.withoutAccess -= fileId
         // A phone whose user has given the note or the folder up in the meantime does not look any more, and has logged that.
         overwritten.removeAll { entry ->
-            entry.fileId == fileId &&
-                entry.by.fake.stored.notes.values.none { it.link?.fileId == fileId && it.pending is Pending.Update }
+            val stored = entry.by.fake.stored
+            entry.fileId == fileId && stored.log.any { it.kind == Event.Kind.HISTORY_UNAVAILABLE } &&
+                stored.notes.values.none { it.link?.fileId == fileId && it.pending is Pending.Update }
         }
     }
 

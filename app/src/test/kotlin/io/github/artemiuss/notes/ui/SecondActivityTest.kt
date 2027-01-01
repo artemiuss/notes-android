@@ -10,7 +10,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.android.controller.ActivityController
 
-/** MainActivity is exported and has the standard launch mode, so Android can put a second one on top of the first. */
+/** MainActivity is exported, so there can be a second one in another task, in spite of its launch mode. */
 @RunWith(RobolectricTestRunner::class)
 class SecondActivityTest : RealAppTest() {
     /** The note is open in [start]ed activity 1, is edited and saved in activity 2 on top of it, which is then closed. */

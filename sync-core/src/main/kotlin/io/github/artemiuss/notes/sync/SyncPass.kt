@@ -259,7 +259,8 @@ internal class SyncPass(
             val recovered = overwritten.keys - known.toSet()
             // One text is the edit our upload overwrote. Several can only appear after a lost response, and then most
             // of them are later saves that Drive keeps in no reliable order. A note for each would flood the folder.
-            val mark = if (recovered.size > 1) Mark.RECOVERED else current.mark
+            val onlyFromPhone = current.deleted && current.mark == Mark.NOT_IN_DRIVE   // the file must not be touched
+            val mark = if (recovered.size > 1 && !onlyFromPhone) Mark.RECOVERED else current.mark
             put(current.copy(link = link.copy(base = base), pending = null, mark = mark))
             if (arrived != null) log(Event.Kind.UPLOADED, current.name)
             if (refused) log(Event.Kind.HISTORY_UNAVAILABLE, current.name)
@@ -461,7 +462,7 @@ internal class SyncPass(
             if (!kept) with(notes) { keep(current, kind) }
             put(current.withDriveText(text, file).copy(deleted = false))
             log(if (current.deleted) Event.Kind.DELETION_CANCELLED else Event.Kind.DOWNLOADED, current.name)
-            if (current.deleted) again = true   // the name may differ as well
+            if (current.deleted) later(current.name)   // the name may differ as well
         }
     }
 

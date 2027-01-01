@@ -250,7 +250,10 @@ class EditorSession(
         services.sync.noteChanged()
     }
 
-    /** What [discard] did: [deleted] is the entry of a new note in the app trash, otherwise the entry with the discarded text. */
+    /**
+     * What [discard] did. For a new note, [deleted] says what became of it. It is [Deletion.Changed] if nothing was done, because
+     * the note is not the one on the screen any more. Otherwise, [savedId] is the entry with the discarded [text].
+     */
     class Discarded(val savedId: String?, val text: TextHash?, val deleted: Deletion?)
 
     /**
@@ -263,7 +266,7 @@ class EditorSession(
         val old = accepted
         if (old == null || !changed || state.value.content != EditorContent.Editable) return@locked null
         val id = noteId
-        if (id == null || acceptedNew) return@locked deleteSaved().takeIf { it != Deletion.Changed }?.let { Discarded(null, null, it) }
+        if (id == null || acceptedNew) return@locked deleteSaved()?.let { Discarded(null, null, it) }
         val from = version
         val (saved, hash) = try {
             withContext(io) {

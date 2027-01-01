@@ -2,6 +2,8 @@ package io.github.artemiuss.notes.sync
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 
 /** Lost answers and problems that stay. Found by the review of 0.3.2. */
 class LostAnswersTest {
@@ -71,7 +73,8 @@ class LostAnswersTest {
         assertEquals(1, before.confirmed.size)
         world.drive.folders[TABLE_FOLDER] = true
         assertEquals(0, engine.planFolderChange().confirmed.size)
-        engine.changeFolder(before, TABLE_ELSEWHERE, keepOthers = true)
+        val next = assertNotNull(engine.changeFolder(before, TABLE_ELSEWHERE, keepOthers = true), "the user is asked again")
+        assertNull(engine.changeFolder(next, TABLE_ELSEWHERE, keepOthers = true))
         assertEquals(listOf(tableHash("one")), world.notes.list().map { it.text })
     }
 
@@ -92,7 +95,8 @@ class LostAnswersTest {
         val engine = SyncEngine(world.notes, late)
         val plan = engine.planFolderChange()
         armed = true
-        engine.changeFolder(plan, TABLE_ELSEWHERE, keepOthers = true)
+        val next = assertNotNull(engine.changeFolder(plan, TABLE_ELSEWHERE, keepOthers = true), "the user is asked again")
+        assertNull(engine.changeFolder(next, TABLE_ELSEWHERE, keepOthers = true))
         assertEquals(setOf(tableHash("one"), tableHash("two")), world.notes.list().map { it.text }.toSet())
     }
 }

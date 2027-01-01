@@ -6,6 +6,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 
 /** Mistakes that a review or the simulation found in earlier versions of the engine. */
 class ReviewFindingsTest {
@@ -35,8 +37,12 @@ class ReviewFindingsTest {
     @Test
     fun `folder change - an overwritten foreign edit is saved first`() {
         uploadOverForeignEdit()
-        changeFolder()
-        assertEquals(setOf("A.md", "A $TABLE_RECOVERED.md"), notes.list().map { it.name }.toSet())
+        val next = assertNotNull(changeFolder(), "the user has not seen the other text yet")
+        assertNull(world.engine.changeFolder(next, TABLE_ELSEWHERE, keepOthers = true))
+        // By now it is known that our own text has arrived in the old folder.
+        assertEquals(listOf("A.md"), next.confirmed.map { it.name })
+        assertEquals(listOf("A $TABLE_RECOVERED.md"), notes.list().map { it.name })
+        assertEquals(setOf("A.md = mine"), world.savedTexts())
         assertEquals(tableHash("theirs"), world.noteNamed("A $TABLE_RECOVERED.md").text)
     }
 
@@ -298,7 +304,8 @@ class ReviewFindingsTest {
         world.synced("A.md", "one")
         val plan = world.engine.planFolderChange()
         drive.deleteForever("file-1")
-        world.engine.changeFolder(plan, TABLE_ELSEWHERE, keepOthers = true)
+        val next = assertNotNull(world.engine.changeFolder(plan, TABLE_ELSEWHERE, keepOthers = true), "the user is asked again")
+        assertNull(world.engine.changeFolder(next, TABLE_ELSEWHERE, keepOthers = true))
         assertEquals(listOf(tableHash("one")), notes.list().map { it.text })
     }
 }

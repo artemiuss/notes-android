@@ -81,6 +81,9 @@ class EditorFuzzTest {
         /** Something else than the user's own typing has changed what "Don't save" gives back. */
         private var unsure = false
 
+        /** How many actions have not ended yet. */
+        private var running = 0
+
         /** How often sync had been told about changes when it last ran. */
         private var told = -1
 
@@ -99,12 +102,18 @@ class EditorFuzzTest {
             if (state.changed || session.unsaved || !editable) return
             val note = stored() ?: return
             val bytes = notes.bytes(note.text)
-            if (TextFormat.read(bytes) == session.text) agreed = Agreed(note.id, session.text, bytes)
+            if (TextFormat.read(bytes) != session.text) return
+            agreed = Agreed(note.id, session.text, bytes)
+            if (running == 0) unsure = false
         }
 
         /** Not awaited, so the next steps happen during it. */
         private fun meanwhile(action: suspend () -> Unit) {
-            test.launch { action() }
+            running++
+            test.launch {
+                action()
+                running--
+            }
         }
 
         suspend fun run() {

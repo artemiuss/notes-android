@@ -352,7 +352,7 @@ internal fun EditorScreen(
             model.viewModelScope.launch {
                 val discarded = session.discard()
                 model.discarded(discarded)
-                if (discarded != null) onBack()
+                if (discarded != null && discarded.deleted != Deletion.Changed) onBack()
             }
         },
         onDismiss = { asking = false },

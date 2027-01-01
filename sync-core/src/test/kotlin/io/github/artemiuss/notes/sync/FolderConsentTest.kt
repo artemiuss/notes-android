@@ -26,4 +26,16 @@ class FolderConsentTest {
         assertEquals("new personal", w.drive.files.getValue("file-1").text)
         assertEquals(setOf("Local.md = local", "Private.md = personal"), w.savedTexts().toSet())
     }
+
+    /** There was no choice, because nothing had to leave the phone. */
+    @Test
+    fun firstFolderTakesNoNoteFromThePhoneWhateverTheCallerPasses() {
+        val world = TableWorld()
+        world.database.transaction { folderId = null }
+        world.newNote("Local.md", "local")
+        val plan = world.engine.planFolderChange()
+        assertNull(plan.oldFolderId)
+        assertNull(world.engine.changeFolder(plan, TABLE_FOLDER, keepOthers = false))
+        assertEquals(listOf("Local.md"), world.notes.list().map { it.name }, world.state())
+    }
 }

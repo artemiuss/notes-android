@@ -1,5 +1,6 @@
 package io.github.artemiuss.notes.ui
 
+import io.github.artemiuss.notes.sync.Deletion
 import io.github.artemiuss.notes.sync.SyncEngine
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -30,7 +31,7 @@ class NewNoteDiscardTest {
         engine.run()
         assertEquals("from desktop", s.notes.open(session.noteId!!)!!.bytes.decodeToString())
         // Answer the dialog before the editor processes the change from the database.
-        session.discard()
+        assertEquals(Deletion.Changed, session.discard()?.deleted, "the user is told that the note was changed")
         engine.run()
         assertEquals(1, drive.ids.size, "Visible: " + s.notes.list() + ", trash: " + s.notes.saved())
     }

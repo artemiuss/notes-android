@@ -292,7 +292,7 @@ Additional rules:
 - "Ask" means a mark on the note with the choice "delete from the phone" or "upload to Drive again". All other notes sync as usual.
 - If one run would remove 5 or more notes from the phone because of Drive, the app asks first. "No" keeps the notes and creates them in Drive again. The answer covers only the notes that were shown.
 - A deletion is carried out only if the note still has the text that the user has seen. Otherwise nothing is deleted, and the app says that the note was changed. This is also true for "Don't save" in a new note and for "Keep this version" in a comparison, where neither of the two notes may have changed.
-- "Delete from the phone" never touches the file. If the access to the file returns later, the phone downloads it as a new note. If the access has returned before the answer, the question is settled and nothing is deleted.
+- "Delete from the phone" never touches the file. If the access to the file returns later, the phone downloads it as a new note. Once a sync has seen that the access is back, the question is settled, and an old answer deletes nothing.
 - If a cancelled deletion is about to download a new text, and the deleted note had an edit that was never uploaded, that edit is first saved as a separate entry in the app trash.
 - Restoring a note from the app trash creates a new note without a link to the old file. If the deletion was never sent to Drive, restoring only takes it back.
 
@@ -321,7 +321,7 @@ The name is stored before it is sent. If the response is lost, the next run reco
 
 **Download.** To a temporary file → check the MD5 → make sure the note on the phone has not changed → save the current text as a previous version → replace. Previous versions are kept on the phone for 30 days, counted in days on which the app ran, so that a wrong clock cannot remove them early. The app trash works the same way. This matters when an editor on the computer still has an old text open and saves over an edit made on the phone: to the app, that looks like an ordinary change in Drive.
 
-**Changed in the meantime.** If a note or its file is no longer as it was when the decision was made, nothing is done with it, and the app makes another pass, at most three in one run. What the last pass leaves undone, or a download that never matches its MD5, counts as a failure: the result and the activity log say so.
+**Changed in the meantime.** If a note or its file is no longer as it was when the decision was made, nothing is done with it, and the app makes another pass, at most three in one run. A note that the last pass leaves undone for this reason, or whose download never matches its MD5, counts as a failure: the result and the activity log say so.
 
 **Trash a file in Drive.** Check the version → trash → compare the MD5 and the folder in the response. If the file was changed or moved in between, take it out of the trash and decide again.
 

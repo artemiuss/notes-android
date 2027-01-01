@@ -127,7 +127,8 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
         if (oldFolderId != null && !skipCheck) SyncPass(notes, drive, oldFolderId).finishRequests()
         val confirmed = plan.confirmed.associateBy { it.id }
         val others = plan.others.associateBy { it.id }
-        fun Note.isKept() = keepOthers && id in others
+        // Without an old folder, no note leaves the phone, so there was nothing to choose.
+        fun Note.isKept() = (keepOthers || oldFolderId == null) && id in others
 
         val leaving = HashMap<String, Note>()
         val open = ArrayList<Note>()
