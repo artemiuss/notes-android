@@ -12,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -106,8 +107,11 @@ abstract class AppTest {
         return compose.onNodeWithText(text)
     }
 
+    /** Waits until it can be tapped: some things are disabled until the note has been read, and a tap would do nothing. */
     fun tap(text: String) {
-        node(text).performClick()
+        node(text)
+        compose.waitUntil(WAIT) { compose.onAllNodes(hasText(text) and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(text).performClick()
         compose.waitForIdle()
     }
 

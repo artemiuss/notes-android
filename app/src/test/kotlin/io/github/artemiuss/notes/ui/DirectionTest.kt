@@ -8,6 +8,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.style.ResolvedTextDirection
@@ -339,7 +340,8 @@ class DirectionTest(private val app: String) : AppTest() {
         tapIcon(R.string.close_search)
         // One after the other gives the same, and does not go on with another spelling.
         enter("tiếng", "X")
-        repeat(3) { tap(R.string.replace) }
+        repeat(2) { tap(R.string.replace) }
+        node(text(R.string.replace)).performClick()   // nothing is left, so it is disabled
         assertEquals(replaced, shown)
         tapIcon(R.string.close_search)
         enter("abc", "Y")
