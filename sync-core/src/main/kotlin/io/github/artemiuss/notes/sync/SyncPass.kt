@@ -16,7 +16,8 @@ private sealed interface Remote {
  * One pass over the folder.
  *
  * Every change to a note is made in a transaction that first checks that the note is still the one the decision was
- * made for. If it is not, or if the file changed in the meantime, nothing is done and [again] asks for another pass.
+ * made for. If it is not, or if the file changed in the meantime, nothing is done and [again] asks for another pass. What
+ * the last pass has [unfinished] is reported as a failure.
  */
 internal class SyncPass(
     private val notes: Notes,
@@ -31,6 +32,9 @@ internal class SyncPass(
 
     var again = false
         private set
+
+    /** Names of what this pass has left to the next one, with the reason. */
+    val unfinished = LinkedHashMap<String, String>()
     var failed = 0
         private set
 
@@ -53,6 +57,7 @@ internal class SyncPass(
     fun run() {
         readFolder()
         each({ it.pending != null }) { settle(it) }
+        unfinished.clear()   // this pass goes on with these notes as they are now
         linkReplacedFiles()
         val removable = askAboutRemovals()
         // An unfinished request cannot be settled while the file is unavailable, but the user must be asked.
@@ -65,18 +70,47 @@ internal class SyncPass(
         lastProblem?.let { throw it }
     }
 
-    /** Checks the unfinished uploads without syncing, before the link to their files is given up. */
-    fun finishUploads() {
-        val givenUp = HashSet<String>()
+    /** After the last pass: what is unfinished has failed. */
+    fun giveUp() {
+        val names = failures.map { it.first }.toSet()
+        unfinished.filterKeys { it !in names }.forEach { (name, reason) -> failed(name, reason) }
+    }
+
+    /** Checks the unfinished uploads and deletions without syncing, before the link to their files is given up. */
+    fun finishRequests() {
+        val done = HashSet<String>()
         while (true) {
             // Read again each time: the user may have deleted or restored a note while it was being checked.
-            val note = notes.read { notes() }.firstOrNull { it.pending is Pending.Update && it.id !in givenUp } ?: return
-            if (settleUpdate(note, note.pending as Pending.Update) == null) {
-                givenUp += note.id
-                notes.read { log(Event.Kind.HISTORY_UNAVAILABLE, note.name) }
+            val note = notes.read { notes() }
+                .firstOrNull { (it.pending is Pending.Update || it.pending == Pending.Trash) && it.id !in done } ?: return
+            if (note.pending is Pending.Update) {
+                if (settleUpdate(note, note.pending) == null) {
+                    done += note.id
+                    notes.read { log(Event.Kind.HISTORY_UNAVAILABLE, note.name) }
+                }
+            } else {
+                done += note.id
+                finishTrash(note)
             }
         }
     }
+
+    /** Like [settleTrash], which needs to know where all files are. */
+    private fun finishTrash(note: Note) {
+        val link = note.link ?: return
+        try {
+            val file = drive.get(link.fileId)
+            if (file?.explicitlyTrashed == true && !file.isAsDeleted(link)) drive.setTrashed(file.id, false)
+        } catch (e: DriveException) {
+            // Refused for good, maybe because the file is somebody else's now. That must not hold up the change.
+            if (!e.onlyThisFile) throw e
+            notes.read { log(Event.Kind.FAILED, note.name, e.message) }
+        }
+        change(note) { put(it.copy(pending = null)) }
+    }
+
+    /** Whether the file in the trash is the one that the user has deleted, and not one with a later edit or moved away. */
+    private fun RemoteFile.isAsDeleted(link: Link) = text == link.base.text && folderId in parents
 
     // --- reading Drive -------------------------------------------------------------------------------------------
 
@@ -118,11 +152,17 @@ internal class SyncPass(
     }
 
     /** The file as it is right now, if it still has the text the decision was based on. */
-    private fun unchanged(fileId: String, text: TextHash): RemoteFile? {
-        val state = refresh(fileId)
-        val file = (state as? Remote.Present)?.file?.takeIf { it.text == text }
-        if (file == null) again = true
+    private fun unchanged(note: Note): RemoteFile? {
+        val link = note.link!!
+        val state = refresh(link.fileId)
+        val file = (state as? Remote.Present)?.file?.takeIf { it.text == link.base.text }
+        if (file == null) later(note.name)
         return file
+    }
+
+    private fun later(name: String, reason: String = "Changed while it was being synced") {
+        again = true
+        unfinished[name] = reason
     }
 
     private fun refresh(fileId: String): Remote = stateOf(drive.get(fileId)).also { remote[fileId] = it }
@@ -134,6 +174,7 @@ internal class SyncPass(
             is Pending.Create -> settleCreate(note, pending)
             is Pending.Update -> settleUpdate(note, pending)?.let { remote[it.id] = stateOf(it) }
             Pending.Trash -> settleTrash(note)
+            is Pending.Rename -> settleRename(note, pending)
             null -> Unit
         }
     }
@@ -208,12 +249,14 @@ internal class SyncPass(
         val inFolder = folderId in head.parents && !head.explicitlyTrashed
         val base = if (arrived == null || !inFolder) link.base
         else Base(link.base.name, arrived, head.revisionId.takeIf { head.text == arrived })
-        if (head.text != base.text) again = true
+        if (head.text != base.text) later(note.name)
 
         notes.commit(overwritten) {
             val current = expect(note) ?: return@commit
-            val known = (notes().map { it.text } + saved().map { it.text } + link.base.text).toSet()
-            val recovered = overwritten.keys - known
+            // What the user can get back for this note. The same text in another note is no help: it may change or go at any time.
+            val known = saved().filter { it.noteId == current.id }.map { it.text } + current.text + link.base.text +
+                notes().filter { it.mark == Mark.RECOVERED && !it.deleted }.map { it.text }
+            val recovered = overwritten.keys - known.toSet()
             // One text is the edit our upload overwrote. Several can only appear after a lost response, and then most
             // of them are later saves that Drive keeps in no reliable order. A note for each would flood the folder.
             val mark = if (recovered.size > 1) Mark.RECOVERED else current.mark
@@ -235,10 +278,26 @@ internal class SyncPass(
         val link = note.link ?: return
         when (val state = remote[link.fileId] ?: return) {
             is Remote.Trashed ->
-                if (state.file.text == link.base.text && folderId in state.file.parents) forget(note) else undoTrash(note)
+                if (state.file.isAsDeleted(link)) forget(note) else undoTrash(note)
             is Remote.Present -> change(note) { put(it.copy(pending = null)) }
             is Remote.Moved, Remote.Unavailable -> forget(note)
         }
+    }
+
+    private fun settleRename(note: Note, pending: Pending.Rename) {
+        val link = note.link ?: return
+        fun name(state: Remote) = when (state) {
+            Remote.Unavailable -> null
+            is Remote.Present -> state.file.name
+            is Remote.Trashed -> state.file.name
+            is Remote.Moved -> state.file.name
+        }
+        // The list may be a little behind, so the file itself is asked before our name is believed not to have arrived.
+        var name = name(remote[link.fileId] ?: return)
+        if (name != null && name != pending.name) name = name(refresh(link.fileId))
+        if (name == null) return
+        val base = if (name == pending.name) link.base.copy(name = name) else link.base
+        change(note) { put(it.copy(link = link.copy(base = base), pending = null)) }
     }
 
     /** The file was edited or moved just before we trashed it. An edit beats a deletion, and a moved file is not ours. */
@@ -300,6 +359,11 @@ internal class SyncPass(
                 note.id in removable -> removeFromPhone(note)
             }
             is Remote.Present -> {
+                if (note.deleted && note.mark == Mark.NOT_IN_DRIVE) {
+                    forget(note)
+                    if (state.file.text != null && isNoteName(state.file.name)) newFiles[state.file.id] = state.file
+                    return
+                }
                 if (note.deleted) {
                     if (state.file.text == base.text) trash(note) else replaceText(note, state.file)
                     return
@@ -311,7 +375,7 @@ internal class SyncPass(
                     // The text can still be synced under the old name.
                     if (!e.onlyThisFile) throw e
                     refusal = e
-                    notes.read { note(note.id) }
+                    notes.read { expect(note) }
                 } ?: return
                 syncText(named, (remote[note.link.fileId] as? Remote.Present)?.file ?: return)
                 refusal?.let { throw it }
@@ -332,16 +396,24 @@ internal class SyncPass(
         if (note.name != link.base.name) {
             val now = refresh(link.fileId)
             if (now !is Remote.Present || now.file.name != link.base.name) {
-                again = true
+                later(note.name)
                 return null
             }
             // The name was free on the phone, but may have been taken in Drive since.
-            val sending = change(note) { put(it.copy(name = freeName(it, link.fileId))) } ?: return null
-            val renamed = drive.rename(link.fileId, sending.name)
+            val sending = change(note) {
+                val name = freeName(it, link.fileId)
+                put(it.copy(name = name, pending = Pending.Rename(name)))
+            } ?: return null
+            val renamed = try {
+                drive.rename(link.fileId, sending.name)
+            } catch (e: DriveException) {
+                if (e.onlyThisFile) change(sending) { put(it.copy(pending = null)) }   // refused, so the file has its old name
+                throw e
+            }
             remote[link.fileId] = stateOf(renamed)
             fileNames[link.fileId] = renamed.name
             return change(sending) {
-                put(it.copy(mark = mark, link = link.copy(base = link.base.copy(name = renamed.name))))
+                put(it.copy(mark = mark, pending = null, link = link.copy(base = link.base.copy(name = renamed.name))))
                 log(Event.Kind.RENAMED, renamed.name)
             }
         }
@@ -370,7 +442,7 @@ internal class SyncPass(
         val link = note.link!!
         val known = drive.revisions(link.fileId).map { it.id }
         // Asked for after the revisions: whatever appears after this moment is not in the list and will be noticed.
-        val file = unchanged(link.fileId, link.base.text) ?: return
+        val file = unchanged(note) ?: return
         val pending = Pending.Update(listOf(note.text), (known + listOfNotNull(file.revisionId)).toSet())
         val bytes = notes.bytes(note.text)
         val sending = change(note) { put(it.copy(pending = pending)) } ?: return
@@ -411,12 +483,12 @@ internal class SyncPass(
 
     private fun trash(note: Note) {
         val link = note.link!!
-        unchanged(link.fileId, link.base.text) ?: return
+        unchanged(note) ?: return
         val sending = change(note) { put(it.copy(pending = Pending.Trash)) } ?: return
         val file = drive.setTrashed(link.fileId, true)
         if (file.text != link.base.text || folderId !in file.parents) {
             undoTrash(sending)
-            again = true
+            later(note.name)
         } else {
             fileNames.remove(link.fileId)
             change(sending) {
@@ -429,7 +501,7 @@ internal class SyncPass(
     private fun removeFromPhone(note: Note) {
         val state = refresh(note.link!!.fileId)
         if (state !is Remote.Trashed && state !is Remote.Moved) {
-            again = true
+            later(note.name)
             return
         }
         notes.read {
@@ -485,7 +557,7 @@ internal class SyncPass(
         val file = drive.create(folderId, fileId, sending.name, bytes)
         if (file == null) {
             // The ID is taken: an earlier request did arrive. If the file is gone again, a new ID is needed.
-            again = true
+            later(note.name)
             if (refresh(fileId) == Remote.Unavailable) change(sending) { put(it.copy(pending = null)) }
             else settle(sending)
             return
@@ -507,7 +579,8 @@ internal class SyncPass(
 
     /** The current text of the file, or null if it is no longer the one we expect. */
     private fun download(file: RemoteFile): ByteArray? =
-        drive.download(file.id).takeIf { textHash(it) == file.text }.also { if (it == null) again = true }
+        drive.download(file.id).takeIf { textHash(it) == file.text }
+            .also { if (it == null) later(file.name, "The downloaded text is not the one in Drive") }
 
     /**
      * The note as it is now, if sync may still act on it. The user can edit or rename it at any time, which does not
@@ -518,7 +591,7 @@ internal class SyncPass(
             it.link == note.link && it.pending == note.pending && it.deleted == note.deleted &&
                 (!sameText || it.text == note.text)
         }
-        if (current == null) again = true
+        if (current == null) later(note.name)
         return current
     }
 

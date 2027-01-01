@@ -70,7 +70,7 @@ internal fun SyncScreen(
             }
             val space = Modifier.padding(bottom = 8.dp)
             if (removals.isNotEmpty()) item("removals") { RemovalCard(removals, space) { model.answerRemovals(removals, it) } }
-            items(missing, { it.id }) { MissingCard(it, space, { model.delete(it) }, { model.uploadAgain(it) }) }
+            items(missing, { it.id }) { MissingCard(it, space, { model.deleteFromPhone(it) }, { model.uploadAgain(it) }) }
             items(toLookAt, { it.id }) { LinkCard(it, space) { onOpen(it.id) } }
 
             item { SectionTitle(R.string.activity) }

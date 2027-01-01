@@ -93,6 +93,7 @@ class RoomNotesDatabaseTest {
             Pending.Update(emptyList(), emptySet()),
             Pending.Update(listOf("b", "a", "b"), setOf("r2", "r1", "with , and \" and \\"), refusals = 4),
             Pending.Trash,
+            Pending.Rename(oddName),
         )
         val notes = buildList {
             for (link in links) for (pending in pendings) for (mark in listOf(null) + Mark.entries) {
@@ -367,7 +368,7 @@ class RoomNotesDatabaseTest {
             pending = Pending.Update(listOf("secret"), setOf("r")),
         )
         val changes = listOf(
-            "mark = 'SEEN'", "mark = ''", "mark = 'recovered'", "pending = 'MOVE'", "pending = NULL", "pending = 'TRASH'",
+            "mark = 'SEEN'", "mark = ''", "mark = 'recovered'", "pending = 'MOVE'", "pending = NULL", "pending = 'TRASH'", "pending = 'RENAME'",
             "pending = 'CREATE'", "pendingSent = NULL", "pendingSent = '[secret'", "pendingSent = '{}'", "pendingSent = ''",
             "pendingSent = '[null]'", "pendingKnownRevisions = NULL", "pendingRefusals = NULL", "pendingName = 'x'",
             "fileId = NULL", "baseName = NULL", "baseText = NULL",

@@ -10,6 +10,7 @@ import com.github.takahirom.roborazzi.captureScreenRoboImage
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.sync.Mark
 import io.github.artemiuss.notes.sync.Saved
+import io.github.artemiuss.notes.sync.delete
 import io.github.artemiuss.notes.ui.Samples.connected
 import io.github.artemiuss.notes.ui.Samples.fill
 import io.github.artemiuss.notes.ui.Samples.note

@@ -46,7 +46,7 @@ internal class ChangeFolderViewModel(
     private val editors: Editors,
     val folder: DriveFolder?,
 ) : ViewModel() {
-    enum class Problem { UNSAVED_TEXT, UNREACHABLE, SIGN_IN_NEEDED, FAILED }
+    enum class Problem { UNSAVED_TEXT, UNREACHABLE, SIGN_IN_NEEDED, NOTES_CHANGED, FAILED }
 
     data class State(
         /** Null until the notes have been checked. */
@@ -55,11 +55,14 @@ internal class ChangeFolderViewModel(
         val busy: Boolean = true,
         val problem: Problem? = null,
         val done: Boolean = false,
-    )
+        /** Null when a folder is selected for the first time. After a restart of the app it is known only with the [plan]. */
+        val oldFolder: DriveFolder? = null,
+    ) {
+        /** Nothing leaves the phone then. The plan knows it for certain. */
+        val isFirst: Boolean get() = if (plan == null) oldFolder == null else plan.oldFolderId == null
+    }
 
-    /** Null when a folder is selected for the first time. Then no note leaves the phone. */
-    val oldFolder: DriveFolder? = services.connection.state.value.folder
-    private val mutableState = MutableStateFlow(State())
+    private val mutableState = MutableStateFlow(State(oldFolder = services.connection.state.value.folder))
     val state: StateFlow<State> = mutableState.asStateFlow()
 
     /** The user has gone to sign in to the old account. After that, more notes may turn out to be in Drive. */
@@ -73,7 +76,7 @@ internal class ChangeFolderViewModel(
         // The answer must be about the texts the user sees.
         if (!editors.saveAll()) return@attempt mutableState.update { it.copy(problem = Problem.UNSAVED_TEXT) }
         val plan = services.connection.planFolderChange()
-        mutableState.update { it.copy(plan = plan) }
+        mutableState.update { it.copy(plan = plan, oldFolder = services.connection.state.value.folder) }
     }
 
     fun keepOthers(keep: Boolean) = mutableState.update { it.copy(keepOthers = keep) }
@@ -83,13 +86,15 @@ internal class ChangeFolderViewModel(
         val (plan, keep) = state.value
         checkNotNull(plan)
         // In the scope of the app, so that leaving the screen does not stop it halfway.
-        services.appScope.async {
+        val next = services.appScope.async {
             runCatching {
                 if (folder == null) services.connection.signOut(plan, keep, skipCheck)
                 else services.connection.changeFolder(plan, folder, keep, skipCheck)
             }
         }.await().getOrThrow()
-        mutableState.update { it.copy(done = true) }
+        mutableState.update {
+            if (next == null) it.copy(done = true) else it.copy(plan = next, problem = Problem.NOTES_CHANGED)
+        }
     }
 
     private fun attempt(block: suspend () -> Unit) {
@@ -134,7 +139,7 @@ internal fun ChangeFolderScreen(
     }
     val title = when {
         folder == null -> R.string.sign_out
-        change.oldFolder == null -> R.string.connect_folder
+        state.isFirst -> R.string.connect_folder
         else -> R.string.change_folder
     }
     BackScreen(stringResource(title), onBack, snackbar) { padding ->
@@ -143,7 +148,7 @@ internal fun ChangeFolderScreen(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             Arrangement.spacedBy(12.dp),
         ) {
-            val old = change.oldFolder
+            val old = state.oldFolder
             val body = MaterialTheme.typography.bodyLarge
             if (folder != null) Text(stringResource(R.string.new_folder, folder.name), style = body)
             if (old != null) Text(stringResource(R.string.old_folder, old.name), style = body)
@@ -153,7 +158,7 @@ internal fun ChangeFolderScreen(
                 Text(stringResource(if (plan == null) R.string.checking_notes else R.string.changing_folder), style = body)
                 LinearProgressIndicator(Modifier.fillMaxWidth())
             }
-            if (plan != null) Plan(change, plan, state.keepOthers)
+            if (plan != null) Plan(change, state, plan)
             Problem(state, change, onSignIn)
             if (plan != null && state.problem != ChangeFolderViewModel.Problem.SIGN_IN_NEEDED) {
                 Button({ change.confirm() }, Modifier.align(Alignment.End), enabled = !state.busy) { ButtonText(title) }
@@ -163,7 +168,8 @@ internal fun ChangeFolderScreen(
 }
 
 @Composable
-private fun Plan(change: ChangeFolderViewModel, plan: FolderChange, keepOthers: Boolean) {
+private fun Plan(change: ChangeFolderViewModel, state: ChangeFolderViewModel.State, plan: FolderChange) {
+    val keepOthers = state.keepOthers
     val style = MaterialTheme.typography.bodyMedium
     val confirmed = plan.confirmed.size
     val others = plan.others.size
@@ -171,7 +177,7 @@ private fun Plan(change: ChangeFolderViewModel, plan: FolderChange, keepOthers: 
         Text(stringResource(R.string.no_notes_affected), style = style)
         return
     }
-    if (change.oldFolder == null && change.folder != null) {
+    if (state.isFirst && change.folder != null) {
         // The first folder: nothing leaves the phone, so there is nothing to ask.
         Text(pluralStringResource(R.plurals.first_folder, others + confirmed, others + confirmed), style = style)
         return
@@ -206,6 +212,7 @@ private fun Problem(
     when (problem) {
         null -> {}
         ChangeFolderViewModel.Problem.UNSAVED_TEXT -> Text(stringResource(R.string.change_unsaved), color = error, style = style)
+        ChangeFolderViewModel.Problem.NOTES_CHANGED -> Text(stringResource(R.string.widget_changed), color = error, style = style)
         ChangeFolderViewModel.Problem.FAILED -> Text(stringResource(R.string.message_failed), color = error, style = style)
         ChangeFolderViewModel.Problem.UNREACHABLE ->
             Text(stringResource(R.string.change_unreachable), color = error, style = style)

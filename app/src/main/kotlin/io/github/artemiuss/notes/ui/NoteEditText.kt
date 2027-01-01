@@ -224,7 +224,7 @@ internal class NoteEditText(
 
             override fun afterTextChanged(text: Editable) {
                 if (showing) return
-                session.typed(text.toString())
+                session.typed(text.toString(), this@NoteEditText)
                 val (start, before, count) = change
                 highlighter.changed(session.text, start, before, count)
                 textChanged()

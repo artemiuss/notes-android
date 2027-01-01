@@ -6,9 +6,19 @@ class IdleEngine(private val notes: Notes) : Syncer {
 
     override fun planFolderChange() = FolderChange(emptyList(), notes.list())
 
-    override fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean): Unit = notes.read {
+    override fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean): FolderChange? = notes.read {
+        val others = plan.others.map { it.id }.toSet()
+        if (notes().any { it.id !in others }) return@read FolderChange(emptyList(), notes())
         this.folderId = folderId
-        notes().forEach { put(it.copy(link = null, pending = null)) }
+        for (note in notes()) {
+            if (keepOthers) {
+                put(note.copy(link = null, pending = null))
+            } else {
+                with(notes) { keep(note, Saved.Kind.FOLDER_CHANGED) }
+                removeNote(note.id)
+            }
+        }
+        null
     }
 }
 
@@ -82,8 +92,9 @@ class LastWriterWins(
 
     override fun planFolderChange() = FolderChange(emptyList(), notes.list())
 
-    override fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean): Unit = notes.read {
+    override fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean): FolderChange? = notes.read {
         this.folderId = folderId
         notes().forEach { put(it.copy(link = null, pending = null)) }
+        null
     }
 }

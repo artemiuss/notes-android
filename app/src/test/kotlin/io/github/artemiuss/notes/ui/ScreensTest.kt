@@ -779,6 +779,33 @@ class ScreensTest : AppTest() {
         waitFor(text(R.string.message_signed_out))
     }
 
+    @Test
+    fun `a change of the folder asks again if the notes have changed in the meantime`() {
+        services.fill()
+        services.connected()
+        val notes = services.notes.list()
+        services.connection.plan = FolderChange(notes, emptyList())
+        services.connection.nextPlan = FolderChange(notes.drop(1), notes.take(1), services.connection.state.value.folder!!.id)
+        start()
+        menu(R.string.settings)
+        tap(R.string.sign_out)
+        waitFor(resources.getQuantityString(R.plurals.confirmed_title, 7, 7))
+        assertFalse(isShown(text(R.string.others_trash)))
+
+        val signOut = hasClickAction() and hasText(text(R.string.sign_out))
+        tap(signOut)
+        waitFor(text(R.string.widget_changed))
+        assertEquals(emptyList(), services.connection.changes, "the answer was about other notes")
+        node(text(R.string.others_trash)).performScrollTo().performClick()
+        compose.onNode(signOut).performScrollTo()
+        tap(signOut)
+        waitUntil { services.connection.changes.isNotEmpty() }
+        val change = services.connection.changes.single()
+        assertEquals(notes.take(1), change.plan.others)
+        assertFalse(change.keepOthers)
+        waitFor(text(R.string.message_signed_out))
+    }
+
     private fun tap(matcher: SemanticsMatcher) {
         compose.onNode(matcher).performClick()
         compose.waitForIdle()

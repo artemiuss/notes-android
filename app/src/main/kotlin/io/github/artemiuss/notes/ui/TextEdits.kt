@@ -62,6 +62,11 @@ fun tickSeen(seen: String, at: Int, now: String): Edit? {
     while (above < shorter && same(old[above], new[above])) above++
     var below = 0
     while (below < shorter - above && same(old[old.size - 1 - below], new[new.size - 1 - below])) below++
+    // At the beginning or the end of the text, only the line itself speaks for it. That is not enough if its words repeat.
+    if (above < old.size || old.size != new.size) {
+        fun List<String>.repeats() = count { same(it, old[line]) } > 1
+        if ((line == 0 || line == old.lastIndex) && (old.repeats() || new.repeats())) return null
+    }
     val place = when {
         line < above -> line
         line >= old.size - below -> line + new.size - old.size

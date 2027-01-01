@@ -16,6 +16,7 @@ import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.sync.Mark
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Saved
+import io.github.artemiuss.notes.sync.delete
 import io.github.artemiuss.notes.sync.textHash
 import io.github.artemiuss.notes.ui.Samples.connected
 import io.github.artemiuss.notes.ui.Samples.fill

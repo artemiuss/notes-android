@@ -19,6 +19,9 @@ enum class Invariant {
     /** The app changed a file that is not its business. */
     FOREIGN_FILE_CHANGED,
 
+    /** The app did something with a note that the user was not asked about, or not what they have answered. */
+    WITHOUT_CONSENT,
+
     /** The engine threw an exception instead of returning a result. */
     ENGINE_THREW,
 
@@ -84,6 +87,12 @@ class Simulation(
         var runStarted = 0
         var keepsOthers = false
         var trackedAtStart = emptySet<String>()
+
+        /** Notes that the user deleted only from the phone, because their files were not in Drive. */
+        val onlyFromPhone = HashSet<String>()
+
+        /** The entries in the app trash before the folder was changed. */
+        var savedBefore = emptySet<String>()
 
         /** Which texts the user of this phone started from when saving a text. */
         val origins = HashMap<TextHash, MutableSet<TextHash>>()
@@ -171,6 +180,19 @@ class Simulation(
     }
 
     /** The only excuse: Drive lost the overwritten text before the app could save it on a phone. */
+    private val accessSince = HashMap<String, Int>()
+
+    /** Gives the phones access to the file again. */
+    private fun giveAccessBack(fileId: String) {
+        accessSince[fileId] = drive.nextTick()
+        drive.withoutAccess -= fileId
+        // A phone whose user has given the note or the folder up in the meantime does not look any more, and has logged that.
+        overwritten.removeAll { entry ->
+            entry.fileId == fileId &&
+                entry.by.fake.stored.notes.values.none { it.link?.fileId == fileId && it.pending is Pending.Update }
+        }
+    }
+
     private fun revisionLost(item: FakeDrive.Item, revision: FakeDrive.Revision) {
         noticeSaved()
         if (overwritten.removeAll { it.revision === revision }) {
@@ -206,7 +228,10 @@ class Simulation(
     private fun checkOverwritten(phone: Phone, whenChecked: String) {
         noticeSaved()
         overwritten.removeAll { it.by === phone && exists(it.revision.text) }
-        val entry = overwritten.firstOrNull { it.by === phone } ?: return
+        // Without access to the file, the app can only remember that it has to look. It does so in the first run that begins later.
+        val entry = overwritten.firstOrNull {
+            it.by === phone && it.fileId !in drive.withoutAccess && (accessSince[it.fileId] ?: 0) <= phone.runStarted
+        } ?: return
         val what = "${label(entry.revision.text)} by ${entry.revision.author}, overwritten in ${entry.fileId}"
         fail(Invariant.TEXT_LOST, "$what by ${phone.name}, was not saved $whenChecked")
     }
@@ -261,6 +286,9 @@ class Simulation(
         if (request.op == Op.CREATE) {
             if (folderId != phone.folderId) fail(Invariant.FOREIGN_FILE_CHANGED, "$request in $folderId, not in the selected folder")
             return
+        }
+        if (request.op == Op.TRASH && phone.fake.stored.notes.values.any { it.link?.fileId == item?.id && it.id in phone.onlyFromPhone }) {
+            fail(Invariant.WITHOUT_CONSENT, "$request: '${item?.name}' was only to be deleted from ${phone.name}")
         }
         if (item == null || item.id in phone.trackedAtStart || item.id in phone.tracked) return
         if (item.parent != phone.folderId || item.head == null || !isNoteName(item.name)) {
@@ -326,7 +354,8 @@ class Simulation(
         val folderId = (folders.filter { drive.item(it) != null } - phone.folderId).ifEmpty { return }.random(random)
         val target = if (random.nextInt(6) == 0) null else folderId
         phone.keepsOthers = random.nextBoolean()
-        val plan = try {
+        phone.savedBefore = phone.fake.stored.saved.keys.toSet()
+        var plan = try {
             phone.fake.syncer.planFolderChange()
         } catch (e: DriveException) {
             log { "${phone.name}: the folder was not changed: ${e.message}" }
@@ -338,7 +367,17 @@ class Simulation(
         val removals = { phone.fake.notes.saved().filter { it.kind == Saved.Kind.FOLDER_CHANGED }.map { it.id }.toSet() }
         val removalsBefore = removals()
         try {
-            phone.fake.syncer.changeFolder(plan, target, phone.keepsOthers)
+            // What was not in the plan is a new question. After a few of them, the user gives up.
+            for (round in 1..4) {
+                val known = phone.fake.stored.visible.map { it.id }.toSet()
+                val next = phone.fake.syncer.changeFolder(plan, target, phone.keepsOthers)
+                if (next == null) break
+                if (phone.folderId != folderBefore) fail(Invariant.WITHOUT_CONSENT, "the folder was changed, and the user is asked again")
+                log { "${phone.name}: ${known.size} notes, asked again" }
+                if (round == 4) return
+                plan = next
+            }
+            if (folderBefore != null && target != null) checkConsent(phone, plan)
         } catch (e: DriveException) {
             // Allowed while an unfinished upload cannot be checked, but then nothing may have been given up.
             if (phone.folderId != folderBefore || (removals() - removalsBefore).isNotEmpty()) {
@@ -348,6 +387,18 @@ class Simulation(
             return
         }
         log { "${phone.name}: the folder is now $target, other notes ${if (phone.keepsOthers) "stay" else "are removed"}" }
+    }
+
+    /** Right after a change of the folder, before the next run creates the remaining notes in the new one. */
+    private fun checkConsent(phone: Phone, plan: FolderChange) {
+        val asked = plan.others.map { it.id }.toSet()
+        val staying = phone.fake.stored.visible
+        staying.firstOrNull { !phone.keepsOthers || it.id !in asked }?.let {
+            fail(Invariant.WITHOUT_CONSENT, "'${it.name}' (${it.id}) of ${phone.name} would be uploaded to the new folder")
+        }
+        if (phone.keepsOthers) phone.fake.stored.saved.values.firstOrNull {
+            it.kind == Saved.Kind.FOLDER_CHANGED && it.noteId in asked && it.id !in phone.savedBefore
+        }?.let { fail(Invariant.WITHOUT_CONSENT, "'${it.name}' (${it.noteId}) should have stayed on ${phone.name}") }
     }
 
     private fun restart(phone: Phone) {
@@ -471,6 +522,7 @@ class Simulation(
                 Kind.DELETE -> pick(visible)?.let {
                     say("deletes '${it.name}' (${it.id})")
                     notes.delete(it.id)
+                    if (it.mark != Mark.NOT_IN_DRIVE) phone.onlyFromPhone -= it.id   // it was restored and is now meant for Drive too
                 }
                 Kind.RESTORE -> fake.stored.saved.values.randomOrNull(random)?.let {
                     val note = notes.restore(it.id)
@@ -500,7 +552,11 @@ class Simulation(
         for (note in if (all) unavailable else listOfNotNull(unavailable.randomOrNull(random))) {
             val upload = random.nextBoolean()
             log { "${phone.name}: '${note.name}' (${note.id}) is not in Drive: ${if (upload) "upload again" else "delete"}" }
-            if (upload) notes.uploadAgain(note.id) else notes.delete(note.id)
+            if (upload) {
+                notes.uploadAgain(note.id)
+                // The old file is given up, and the app has logged that its versions were not checked.
+                overwritten.removeAll { it.by === phone && it.fileId == note.link?.fileId }
+            } else if (notes.deleteFromPhone(note.id, note.text) is Deletion.Done) phone.onlyFromPhone += note.id
         }
         if (visible.any { it.mark == Mark.REMOVAL_ASKED }) {
             val remove = random.nextBoolean()
@@ -554,6 +610,14 @@ class Simulation(
             Kind.WEB_DELETE_PERMANENTLY -> pick(drive.all().filter { !it.isFolder })?.let {
                 say("web: permanently deleted ${it.id} '${it.name}'")
                 drive.deletePermanently(it.id)
+            }
+            Kind.WEB_TAKE_ACCESS -> pick(inFolders)?.let {
+                say("web: the phones have no access to ${it.id} '${it.name}' any more")
+                drive.withoutAccess += it.id
+            }
+            Kind.WEB_GIVE_ACCESS_BACK -> drive.withoutAccess.randomOrNull(random)?.let {
+                say("web: the phones have access to $it again")
+                giveAccessBack(it)
             }
             Kind.WEB_ADD_OTHER_FILE -> present.randomOrNull(random)?.let { folder ->
                 when (random.nextInt(3)) {
@@ -662,6 +726,7 @@ class Simulation(
         indent = "end: "
         val random = Random(scenario.seed)
         finishReplacing(random)
+        drive.withoutAccess.toList().forEach(::giveAccessBack)
         folders.forEach { id -> drive.item(id)?.takeIf { drive.isTrashed(it) }?.let { drive.untrash(id) } }
         for (phone in phones) {
             phone.editor = null

@@ -74,10 +74,12 @@ internal data class FolderNameRow(@PrimaryKey val folderId: String, val name: St
 private const val CREATE = "CREATE"
 private const val UPDATE = "UPDATE"
 private const val TRASH = "TRASH"
+private const val RENAME = "RENAME"
 
 internal fun Note.toRow(): NoteRow {
     val create = pending as? Pending.Create
     val update = pending as? Pending.Update
+    val rename = pending as? Pending.Rename
     return NoteRow(
         id = id,
         name = name,
@@ -94,9 +96,10 @@ internal fun Note.toRow(): NoteRow {
             is Pending.Create -> CREATE
             is Pending.Update -> UPDATE
             Pending.Trash -> TRASH
+            is Pending.Rename -> RENAME
         },
         pendingFileId = create?.fileId,
-        pendingName = create?.name,
+        pendingName = create?.name ?: rename?.name,
         pendingSent = (create?.sent ?: update?.sent)?.toJson(),
         pendingKnownRevisions = update?.knownRevisions?.toJson(),
         pendingRefusals = update?.refusals,
@@ -128,9 +131,11 @@ private fun NoteRow.pending(): Pending? {
             pendingRefusals.required("pending"),
         )
         TRASH -> Pending.Trash
+        RENAME -> Pending.Rename(pendingName.required("pending"))
         else -> damaged("pending")
     }
-    expect(result is Pending.Create || (pendingFileId == null && pendingName == null), "pending")
+    expect(result is Pending.Create || pendingFileId == null, "pending")
+    expect(result is Pending.Create || result is Pending.Rename || pendingName == null, "pending")
     expect(result is Pending.Update || (pendingKnownRevisions == null && pendingRefusals == null), "pending")
     expect(result is Pending.Create || result is Pending.Update || pendingSent == null, "pending")
     return result

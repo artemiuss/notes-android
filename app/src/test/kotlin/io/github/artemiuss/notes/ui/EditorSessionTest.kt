@@ -1,15 +1,18 @@
 package io.github.artemiuss.notes.ui
 
+import io.github.artemiuss.notes.sync.Deletion
 import io.github.artemiuss.notes.sync.Mark
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Saved
 import io.github.artemiuss.notes.sync.SyncEngine
+import io.github.artemiuss.notes.sync.delete
 import io.github.artemiuss.notes.sync.textHash
 import kotlin.coroutines.CoroutineContext
 import kotlin.random.Random
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
@@ -56,7 +59,7 @@ class EditorSessionTest {
             cursor = start + typed.length
             session.selectionStart = cursor
             session.selectionEnd = cursor
-            session.typed(text)
+            session.typed(text, this)
         }
     }
 
@@ -243,7 +246,7 @@ class EditorSessionTest {
     @Test
     fun `an empty new note leaves nothing behind`() = test { env ->
         val screen = open(env, null)
-        assertEquals(Deleted(null), screen.session.delete())
+        assertEquals(Deletion.Gone, screen.session.delete())
         env.editors.close(screen.session)
         runCurrent()
         assertEquals(emptyMap(), env.all())
@@ -272,7 +275,7 @@ class EditorSessionTest {
         assertEquals("Plan.md", screen.session.state.value.name)
 
         screen.type("c")
-        val deleted = assertNotNull(screen.session.delete())
+        val deleted = assertIs<Deletion.Done>(screen.session.delete())
         assertEquals(emptyMap(), env.all())
         env.notes.restore(assertNotNull(deleted.savedId))
         assertEquals(mapOf("Plan.md" to "abc"), env.all())
@@ -320,7 +323,7 @@ class EditorSessionTest {
         assertEquals("Plan.md", env.editors.rename(note, "Plan.md"))
         assertEquals(mapOf("Plan.md" to "ab"), env.all())
         screen.type("c")
-        env.notes.restore(assertNotNull(env.editors.delete(note)?.savedId))
+        env.notes.restore(assertIs<Deletion.Done>(env.editors.delete(note)).savedId)
         assertEquals(mapOf("Plan.md" to "abc"), env.all())
     }
 

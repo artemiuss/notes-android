@@ -82,6 +82,7 @@ internal data class ChangeFolderRoute(val folderId: String? = null, val folderNa
 fun NotesApp(services: AppServices, settings: SettingsStore, lock: AppLock, screenLock: ScreenLock) {
     val model = viewModel { AppModel(services, settings) }
     WatchLock(lock) { model.settings.value?.appLock == true }
+    LaunchedEffect(lock) { lock.notStored.collect { model.show(Message(R.string.message_setting_failed)) } }
     val current by model.settings.collectAsStateWithLifecycle()
     // The settings are there within a few milliseconds. Before that, the window shows its own background.
     val loaded = current ?: return

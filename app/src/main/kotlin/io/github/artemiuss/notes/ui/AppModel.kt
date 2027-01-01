@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.artemiuss.notes.AppServices
 import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.sync.Event
+import io.github.artemiuss.notes.sync.Deletion
 import io.github.artemiuss.notes.sync.Mark
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Saved
@@ -94,12 +95,17 @@ class AppModel(
 
     fun delete(note: Note) = change { deleted(editors.delete(note)) }
 
-    /** [deleted] is what the editor or the list got. Null means that nothing was deleted. */
-    fun deleted(deleted: Deleted?) {
-        when {
-            deleted == null -> show(Message(R.string.message_failed))
-            deleted.savedId != null ->
-                show(Message(R.string.message_deleted, action = R.string.undo) { restore(deleted.savedId, quiet = true) })
+    /** The answer for a note that is not in Drive. */
+    fun deleteFromPhone(note: Note) = change { deleted(editors.delete(note, fromPhone = true)) }
+
+    /** [deletion] is what the editor or the list got. Null means that it failed. */
+    fun deleted(deletion: Deletion?) {
+        when (deletion) {
+            null -> show(Message(R.string.message_failed))
+            Deletion.Changed -> show(Message(R.string.widget_changed))
+            Deletion.Gone -> {}
+            is Deletion.Done ->
+                show(Message(R.string.message_deleted, action = R.string.undo) { restore(deletion.savedId, quiet = true) })
         }
     }
 
@@ -124,7 +130,10 @@ class AppModel(
         val oldId = services.notes.saved().find { it.id == savedId }?.noteId
         val note = services.notes.restore(savedId) ?: return@change
         // Not for a previous version of a note that is still there.
-        if (oldId != null && services.notes.list().none { it.id == oldId }) services.noteReturned(oldId, note.id)
+        if (oldId != null && services.notes.list().none { it.id == oldId }) {
+            services.noteReturned(oldId, note.id)
+            store.update { if (oldId in it.pinned) it.copy(pinned = it.pinned - oldId + note.id) else it }
+        }
         services.sync.noteChanged()
         if (!quiet) show(Message(R.string.message_restored, note.name, R.string.open) { open(note) })
     }

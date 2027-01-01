@@ -26,6 +26,7 @@ import io.github.artemiuss.notes.R
 import io.github.artemiuss.notes.RealAppTest
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Saved
+import io.github.artemiuss.notes.sync.delete
 import io.github.artemiuss.notes.ui.AppModel
 import io.github.artemiuss.notes.ui.Editors
 import io.github.artemiuss.notes.ui.ScreenLock

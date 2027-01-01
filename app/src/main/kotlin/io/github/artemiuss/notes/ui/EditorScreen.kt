@@ -68,6 +68,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import io.github.artemiuss.notes.R
+import io.github.artemiuss.notes.sync.Deletion
 import io.github.artemiuss.notes.sync.Mark
 import io.github.artemiuss.notes.sync.Saved
 import kotlinx.coroutines.launch
@@ -300,9 +301,9 @@ internal fun EditorScreen(
                                     close {
                                         // The screen closes only when the text is safe in the trash.
                                         model.viewModelScope.launch {
-                                            val deleted = session.delete()
-                                            model.deleted(deleted)
-                                            if (deleted != null) onBack()
+                                            val deletion = session.delete()
+                                            model.deleted(deletion)
+                                            if (deletion != null && deletion != Deletion.Changed) onBack()
                                         }
                                     }
                                 },

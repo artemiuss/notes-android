@@ -208,10 +208,12 @@ class GoogleDriveConnection(
         folder: DriveFolder,
         keepOthers: Boolean,
         skipCheck: Boolean,
-    ) = exclusive {
+    ): FolderChange? = exclusive {
         folderNames.setName(folder.id, folder.name)
         // Selecting the same folder again must not move its notes to the app trash.
-        if (folder.id == folderId()) sync.syncNow() else changeFolder(plan, folder.id, keepOthers, skipCheck)
+        if (folder.id != folderId()) return@exclusive changeFolder(plan, folder.id, keepOthers, skipCheck)
+        sync.syncNow()
+        null
     }
 
     /**
@@ -219,16 +221,20 @@ class GoogleDriveConnection(
      * the user's other phones would lose access too. It is also not needed: without a saved account, no token is
      * requested in the background, and the next sign-in always asks for an account.
      */
-    override suspend fun signOut(plan: FolderChange, keepOthers: Boolean, skipCheck: Boolean) = exclusive {
-        changeFolder(plan, null, keepOthers, skipCheck)
-        account.write(null)
-        attempts.clear()
+    override suspend fun signOut(plan: FolderChange, keepOthers: Boolean, skipCheck: Boolean): FolderChange? = exclusive {
+        val next = changeFolder(plan, null, keepOthers, skipCheck)
+        if (next == null) {
+            account.write(null)
+            attempts.clear()
+        }
+        next
     }
 
     private suspend fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean, skipCheck: Boolean) =
         sync.withoutSync {
-            engine.changeFolder(plan, folderId, keepOthers, skipCheck)
-            sync.folderChanged(selected = folderId != null)
+            val next = engine.changeFolder(plan, folderId, keepOthers, skipCheck)
+            if (next == null) sync.folderChanged(selected = folderId != null)
+            next
         }
 
     private fun folderId(): String? = database.transaction { folderId }

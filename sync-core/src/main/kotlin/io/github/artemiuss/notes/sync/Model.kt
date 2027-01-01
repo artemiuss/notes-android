@@ -42,6 +42,21 @@ public sealed interface Pending {
     ) : Pending
 
     public data object Trash : Pending
+
+    /** Without it, our own [name] would look like one that somebody gave the file in Drive, if the answer is lost. */
+    public data class Rename(val name: String) : Pending
+}
+
+/** What became of a deletion that the user asked for. */
+public sealed interface Deletion {
+    /** The note is in the app trash, under [savedId]. */
+    public data class Done(val savedId: String) : Deletion
+
+    /** There is no such note any more. */
+    public data object Gone : Deletion
+
+    /** The note is not the one that the user has seen, so it stays. */
+    public data object Changed : Deletion
 }
 
 /** Something the user should look at or decide. */
@@ -58,7 +73,10 @@ public enum class Mark {
      */
     RECOVERED,
 
-    /** The file is unavailable: permanently deleted, or access was lost. The user decides. */
+    /**
+     * The file is unavailable: permanently deleted, or access was lost. The user decides. On a deleted note it means that only
+     * the phone was to forget it: should the file come back, it is not touched.
+     */
     NOT_IN_DRIVE,
 
     /** Many notes disappeared from the Drive folder at once. The user decides. */

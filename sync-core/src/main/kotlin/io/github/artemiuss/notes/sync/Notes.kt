@@ -67,6 +67,15 @@ public class Notes(
     }
 
     /**
+     * Like [save], for a change that is only meant for this note as it was, such as a tick in a widget. Returns null and
+     * stores nothing if the note was changed or removed in the meantime.
+     */
+    public fun saveUnchanged(noteId: String, basedOn: TextHash, bytes: ByteArray): Note? = commit(bytes) { text ->
+        val note = note(noteId)?.takeIf { !it.deleted && it.text == basedOn } ?: return@commit null
+        if (text == basedOn) note else note.copy(text = text, editedAt = environment.now()).also { put(it) }
+    }
+
+    /**
      * Gives the note the text back that it had before the user edited it. The current text, which must still be
      * [current], is kept for 30 days. Returns the ID of that entry, or null if the note is not the same any more.
      */
@@ -92,12 +101,31 @@ public class Notes(
         note.copy(name = uniqueName(cleanName(name, splitName(note.name).second), others)).also { put(it) }
     }
 
-    /** Moves the note to the app trash. Sync carries the deletion over to Drive. */
-    public fun delete(noteId: String): Unit = database.transaction {
-        val note = note(noteId)?.takeIf { !it.deleted } ?: return@transaction
-        keep(note, Saved.Kind.DELETED_ON_PHONE)
+    /**
+     * Moves the note to the app trash if it still has the text [seen], which is the one the user wants to delete. Sync carries
+     * the deletion over to Drive. With [kept], the user has chosen between two notes, and that one must not have changed
+     * either.
+     *
+     * A note marked [Mark.NOT_IN_DRIVE] only leaves the phone. Its file stays as it is, also if the access to it returns.
+     */
+    public fun delete(noteId: String, seen: TextHash, kept: Note? = null): Deletion = database.transaction {
+        if (kept != null && note(kept.id)?.takeIf { !it.deleted }?.text != kept.text) Deletion.Changed
+        else deleteSeen(noteId, seen)
+    }
+
+    /** The answer "delete from the phone" for a note marked [Mark.NOT_IN_DRIVE]. Without the mark, the question is settled. */
+    public fun deleteFromPhone(noteId: String, seen: TextHash): Deletion = database.transaction {
+        val note = note(noteId)
+        if (note != null && !note.deleted && note.mark != Mark.NOT_IN_DRIVE) Deletion.Changed else deleteSeen(noteId, seen)
+    }
+
+    private fun Tx.deleteSeen(noteId: String, seen: TextHash): Deletion {
+        val note = note(noteId)?.takeIf { !it.deleted } ?: return Deletion.Gone
+        if (note.text != seen) return Deletion.Changed
+        val savedId = keep(note, Saved.Kind.DELETED_ON_PHONE)
         if (note.link == null && note.pending == null) removeNote(noteId)
-        else put(note.copy(deleted = true, mark = null))
+        else put(note.copy(deleted = true, mark = note.mark.takeIf { it == Mark.NOT_IN_DRIVE }))
+        return Deletion.Done(savedId)
     }
 
     /** Takes an entry out of the app trash. */
@@ -119,7 +147,7 @@ public class Notes(
         if (note.mark in setOf(Mark.CONFLICT_DRIVE, Mark.CONFLICT_PHONE, Mark.RECOVERED)) put(note.copy(mark = null))
     }
 
-    /** The answer "upload to Drive again" for a note marked [Mark.NOT_IN_DRIVE]. For "delete", use [delete]. */
+    /** The answer "upload to Drive again" for a note marked [Mark.NOT_IN_DRIVE]. For "delete", use [deleteFromPhone]. */
     public fun uploadAgain(noteId: String): Unit = database.transaction {
         val note = note(noteId)?.takeIf { it.mark == Mark.NOT_IN_DRIVE && !it.deleted } ?: return@transaction
         if (note.pending is Pending.Update) log(event(Event.Kind.HISTORY_UNAVAILABLE, note.name))

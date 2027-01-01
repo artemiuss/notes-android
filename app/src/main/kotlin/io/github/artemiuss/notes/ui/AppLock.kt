@@ -37,6 +37,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.artemiuss.notes.R
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
 /** The phone's own unlock: fingerprint, face, PIN, pattern or password. */
@@ -64,6 +67,11 @@ class AppLock(
 
     var unlocked by mutableStateOf(false)
         private set
+
+    private val failures = Channel<Unit>(Channel.CONFLATED)
+
+    /** The setting could not be stored, so the lock is as it was before. */
+    val notStored: Flow<Unit> = failures.receiveAsFlow()
 
     /** What the phone is asking about now. */
     private var question: Question? = null
@@ -127,7 +135,7 @@ class AppLock(
     }
 
     private fun set(on: Boolean) {
-        val change: suspend () -> Unit = { settings.update { it.copy(appLock = on) } }
+        val change: suspend () -> Unit = { if (!settings.update { it.copy(appLock = on) }) failures.trySend(Unit) }
         scope.launch { if (on) whileHidden(change) else change() }
     }
 

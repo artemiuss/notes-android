@@ -138,18 +138,25 @@ class FakeServices(
             return NewFolder.Created(folder)
         }
 
-        override suspend fun planFolderChange(): FolderChange = plan
+        /** What the next change finds instead of the notes of its plan. */
+        var nextPlan: FolderChange? = null
 
-        override suspend fun changeFolder(plan: FolderChange, folder: DriveFolder, keepOthers: Boolean, skipCheck: Boolean) {
+        override suspend fun planFolderChange(): FolderChange = plan.copy(oldFolderId = state.value.folder?.id)
+
+        override suspend fun changeFolder(plan: FolderChange, folder: DriveFolder, keepOthers: Boolean, skipCheck: Boolean): FolderChange? {
             if (!skipCheck) failure?.let { throw it }
+            nextPlan?.let { return it.also { nextPlan = null } }
             changes += Change(plan, folder, keepOthers, skipCheck)
             state.value = state.value.copy(folder = folder)
+            return null
         }
 
-        override suspend fun signOut(plan: FolderChange, keepOthers: Boolean, skipCheck: Boolean) {
+        override suspend fun signOut(plan: FolderChange, keepOthers: Boolean, skipCheck: Boolean): FolderChange? {
             if (!skipCheck) failure?.let { throw it }
+            nextPlan?.let { return it.also { nextPlan = null } }
             changes += Change(plan, null, keepOthers, skipCheck)
             state.value = ConnectionState(null, null)
+            return null
         }
     }
 }

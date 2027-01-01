@@ -2,10 +2,10 @@ package io.github.artemiuss.notes.ui
 
 import io.github.artemiuss.notes.AppServices
 import io.github.artemiuss.notes.sync.DamagedTextException
+import io.github.artemiuss.notes.sync.Deletion
 import io.github.artemiuss.notes.sync.Mark
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Notes
-import io.github.artemiuss.notes.sync.Saved
 import io.github.artemiuss.notes.sync.TextHash
 import io.github.artemiuss.notes.sync.textHash
 import java.io.IOException
@@ -98,7 +98,9 @@ class EditorSession(
     /** Here and not in the screen, so that a rotation after a deletion does not make it final. */
     internal val history = TextHistory()
     private var version = Version(null, "", TextFormat())
-    private var screen: Screen? = null
+
+    /** Usually one. Android can show the app twice, for example in two windows. */
+    private val screens = mutableListOf<Screen>()
 
     private val scope: CoroutineScope = services.appScope + main
     private val mutex = Mutex()
@@ -153,18 +155,22 @@ class EditorSession(
     }
 
     fun attach(screen: Screen) {
-        this.screen = screen
+        screens += screen
         screen.show(text, selectionStart, selectionEnd)
     }
 
     fun detach(screen: Screen) {
-        if (this.screen === screen) this.screen = null
+        screens -= screen
     }
 
-    fun typed(newText: String) {
+    private fun show() = screens.forEach { it.show(text, selectionStart, selectionEnd) }
+
+    /** [newText] is all of the text on [screen], so every other screen has to show it before the user can type there. */
+    fun typed(newText: String, screen: Screen? = null) {
         // Sync has just brought a file that is only shown. A key that is still on its way would replace all of it.
         if (state.value.content is EditorContent.ReadOnly) return
         text = newText
+        screens.forEach { if (it !== screen) it.show(newText, selectionStart, selectionEnd) }
         mutableState.update { it.copy(unsaved = unsaved, changed = changed) }
         pause?.cancel()
         if (!unsaved) {
@@ -173,12 +179,16 @@ class EditorSession(
             scope.launch { refresh() }   // a change made by sync in the meantime could not be shown until now
             return
         }
-        pause = scope.launch {
-            delay(PAUSE)
-            launchSave()
-        }
+        saveAfterPause()
         if (limit?.isActive != true) limit = scope.launch {
             delay(LIMIT)
+            launchSave()
+        }
+    }
+
+    private fun saveAfterPause() {
+        pause = scope.launch {
+            delay(PAUSE)
             launchSave()
         }
     }
@@ -229,7 +239,7 @@ class EditorSession(
         if (new != accepted) acceptedFile = null
         accepted = new
         acceptedNew = noteId == null
-        acceptedAt = state.value.note?.editedAt ?: 0
+        state.value.note?.let { acceptedAt = it.editedAt }   // a note in the trash may come back
         mutableState.update { it.copy(changed = changed) }
     }
 
@@ -240,8 +250,8 @@ class EditorSession(
         services.sync.noteChanged()
     }
 
-    /** What [discard] did: [deleted] for a new note, otherwise the entry with the discarded text. */
-    class Discarded(val savedId: String?, val text: TextHash?, val deleted: Deleted?)
+    /** What [discard] did: [deleted] is the entry of a new note in the app trash, otherwise the entry with the discarded text. */
+    class Discarded(val savedId: String?, val text: TextHash?, val deleted: Deletion?)
 
     /**
      * The user does not want the changes. The discarded text can still be restored. Returns null if that failed or if
@@ -253,7 +263,7 @@ class EditorSession(
         val old = accepted
         if (old == null || !changed || state.value.content != EditorContent.Editable) return@locked null
         val id = noteId
-        if (id == null || acceptedNew) return@locked deleteSaved()?.let { Discarded(null, null, it) }
+        if (id == null || acceptedNew) return@locked deleteSaved().takeIf { it != Deletion.Changed }?.let { Discarded(null, null, it) }
         val from = version
         val (saved, hash) = try {
             withContext(io) {
@@ -266,7 +276,7 @@ class EditorSession(
             return@locked null
         }
         if (saved == null) return@locked null
-        if (unsaved) {
+        if (unsaved && text != old) {
             // Something was typed in the meantime. It belongs to the text from before now, and the user is asked again.
             version = Version(hash, old, from.format)
             return@locked null
@@ -281,11 +291,15 @@ class EditorSession(
     private suspend fun <T> locked(block: suspend () -> T): T = scope.async { mutex.withLock { block() } }.await()
 
     private suspend fun saveAll(): Boolean {
-        while (unsaved) if (!saveOnce()) return false
+        while (unsaved) if (saveOnce() != true) return false
         return true
     }
 
-    private suspend fun saveOnce(): Boolean {
+    /**
+     * With [onlyThisNote], the text is only meant for the note as it was shown. Returns null if it is not that any more. Then
+     * nothing is saved.
+     */
+    private suspend fun saveOnce(onlyThisNote: Boolean = false): Boolean? {
         if (unsaved) {
             val sent = text
             val id = noteId
@@ -296,6 +310,7 @@ class EditorSession(
                     // The same text means the same file, also if its line breaks were mixed.
                     val bytes = acceptedFile?.takeIf { sent == accepted } ?: from.format.encode(sent)
                     val note = if (id == null) services.notes.create(name, bytes)
+                    else if (onlyThisNote) services.notes.saveUnchanged(id, checkNotNull(from.hash), bytes)
                     else services.notes.save(id, checkNotNull(from.hash), bytes, name)
                     note to textHash(bytes)
                 }
@@ -305,12 +320,15 @@ class EditorSession(
                 saveFailed()
                 return false
             }
+            if (note == null) return null
             version = Version(hash, sent, from.format)
             noteId = note.id
             failures = 0
             retry?.cancel()
             limit?.cancel()
             limit = null
+            // What was typed during the write may have looked like the saved text until now.
+            if (unsaved && pause?.isActive != true) saveAfterPause()
             mutableState.update {
                 it.copy(
                     name = note.name,
@@ -407,14 +425,14 @@ class EditorSession(
             top = line
             text = new
             history.clear()   // undoing must not bring back the text before a sync
-            screen?.show(new, start, end)
+            show()
         }
         version = Version(hash, new, format)
         accepted = new
         acceptedFile = file
         acceptedNew = false
         acceptedAt = editedAt
-        mutableState.update { it.copy(changed = false) }
+        mutableState.update { it.copy(unsaved = false, changed = false) }
     }
 
     /**
@@ -435,26 +453,26 @@ class EditorSession(
             accepted = newAccepted
             acceptedFile = file
             mutableState.update { it.copy(unsaved = unsaved, changed = changed) }
-            screen?.show(new, selectionStart, selectionEnd)
+            show()
         }
         val agreed = old?.let { text -> tickOlder(seen, at, text)?.let { text.replaceRange(it.start, it.end, it.text) } ?: text }
-        set(ticked, agreed, null)
-        if (!saveOnce()) {
-            // Whoever tapped is told that it did not work, so it must not happen later. If something was typed or undone
-            // since then, the editor is on the screen and takes care of the text.
-            if (text != ticked) {
-                if (accepted == agreed) {
-                    accepted = old
-                    acceptedFile = oldFile
-                    mutableState.update { it.copy(changed = changed) }
-                }
-            } else {
-                history.forget()
-                retry?.cancel()
-                set(before, old, oldFile)
-                mutableState.update { it.copy(saveFailed = false) }
+        set(ticked, agreed, oldFile.takeIf { agreed == old })
+        val saved = saveOnce(onlyThisNote = true)
+        if (saved != true) {
+            // Whoever tapped is told that it did not work, so it must not happen later, not even with what was typed since.
+            val mark = before.substring(edit.start, edit.end)
+            val place = when {
+                ticked.commonPrefixWith(text).length >= edit.end -> edit.start
+                ticked.commonSuffixWith(text).length >= ticked.length - edit.start -> edit.start + text.length - ticked.length
+                else -> null   // the user has undone it or has changed the line there
             }
-            return@locked Ticked.FAILED
+            val takenBack = if (place == null) text else text.replaceRange(place, place + mark.length, mark)
+            if (text == ticked) history.forget() else if (place != null) history.record(place, edit.text, mark, alone = true)
+            val (text, file) = if (accepted == agreed) old to oldFile else accepted to acceptedFile
+            set(takenBack, text, file)
+            if (!unsaved) retry?.cancel()
+            mutableState.update { it.copy(saveFailed = it.saveFailed && unsaved) }
+            return@locked if (saved == null) Ticked.CHANGED else Ticked.FAILED
         }
         if (!changed) accepted(text)
         send()
@@ -478,23 +496,33 @@ class EditorSession(
         true
     }
 
-    /** Returns null if that failed, or if the text could not be saved first. Then the note is still there. */
-    suspend fun delete(): Deleted? = locked {
-        if (saveAll()) deleteSaved() else null
+    /**
+     * Returns null if that failed, or if the text could not be saved first. Then the note is still there. [delete] is for a
+     * deletion outside of the editor, where the user may have seen another text.
+     */
+    suspend fun delete(delete: ((noteId: String, shown: TextHash?) -> Deletion)? = null): Deletion? = locked {
+        if (saveAll()) deleteSaved(delete ?: ::deleteShown) else null
     }
 
-    private suspend fun deleteSaved(): Deleted? {
-        val id = noteId ?: return Deleted(null)
-        val deleted = try {
-            withContext(io) { services.notes.deleteForUndo(id) }
+    /** A text that sync has just brought and that nobody has seen here must not be deleted. */
+    private fun deleteShown(id: String, shown: TextHash?): Deletion =
+        if (shown == null) Deletion.Changed else services.notes.delete(id, shown)
+
+    private suspend fun deleteSaved(delete: (String, TextHash?) -> Deletion = ::deleteShown): Deletion? {
+        val id = noteId ?: return Deletion.Gone
+        // For a file that cannot be read, the editor shows no text, but says so about this one.
+        val shown = if (state.value.content is EditorContent.Damaged) state.value.note?.text else version.hash
+        val deletion = try {
+            withContext(io) { delete(id, shown) }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             return null
         }
+        if (deletion == Deletion.Changed) return deletion
         mutableState.update { it.copy(note = null, removed = true) }
         services.sync.noteChanged()
-        return deleted
+        return deletion
     }
 
     fun dismissNotice() = mutableState.update { it.copy(notice = null) }
@@ -516,14 +544,3 @@ class EditorSession(
 
 /** What became of a tap on a box: also [DONE] if the box had that state already, [CHANGED] if the note is not as it was seen. */
 internal enum class Ticked { DONE, CHANGED, FAILED }
-
-/** [savedId] is the entry in the app trash. Null if there was nothing to delete. */
-data class Deleted(val savedId: String?)
-
-/** Deletes the note and finds the entry with which it can be restored. */
-internal fun Notes.deleteForUndo(noteId: String): Deleted {
-    fun entries() = saved().filter { it.noteId == noteId && it.kind == Saved.Kind.DELETED_ON_PHONE }
-    val before = entries().mapTo(HashSet()) { it.id }
-    delete(noteId)
-    return Deleted(entries().firstOrNull { it.id !in before }?.id)
-}

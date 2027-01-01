@@ -18,6 +18,7 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import io.github.artemiuss.notes.R
+import io.github.artemiuss.notes.sync.delete
 import io.github.artemiuss.notes.ui.Samples.fill
 import io.github.artemiuss.notes.ui.Samples.note
 import kotlin.test.assertEquals

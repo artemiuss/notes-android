@@ -7,6 +7,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /** The named scenarios of section 9 of docs/SPEC.md and the rules of 6.1, 6.2, 6.4, 6.5, 6.6, 6.7 and 6.8. */
@@ -677,6 +679,40 @@ class NamedScenarioTest {
         )
     }
 
+    /** The file is not touched, so it is a new one for the phone. Before the next run, the deletion can be undone. */
+    @Test
+    fun `404 - a file that comes back after the deletion from the phone stays in Drive`() {
+        start()
+        val file = drive.files.remove("file-1")!!
+        world.sync()
+        val seen = world.note("note-1").text
+        val deletion = assertIs<Deletion.Done>(notes.deleteFromPhone("note-1", seen))
+        notes.restore(deletion.savedId)
+        assertEquals(Mark.NOT_IN_DRIVE, world.note("note-1").mark, "the question is open again")
+        notes.deleteFromPhone("note-1", seen)
+        drive.files["file-1"] = file
+        world.sync()
+        world.expectSettled(
+            notes = listOf("new A.md = one -> file-1"),
+            saved = listOf("DELETED_ON_PHONE A.md = one"),
+            drive = listOf("file-1 A.md = one"),
+        )
+        notes.delete(notes.list().single().id)
+        world.sync()
+        assertTrue(drive.files.getValue("file-1").trashed, "an ordinary deletion reaches Drive")
+    }
+
+    @Test
+    fun `404 - an old question cannot delete a note that is in Drive again`() {
+        start()
+        val file = drive.files.remove("file-1")!!
+        world.sync()
+        drive.files["file-1"] = file
+        world.sync()
+        assertEquals(Deletion.Changed, notes.deleteFromPhone("note-1", world.note("note-1").text))
+        world.expectSettled(notes = listOf("note-1 A.md = one -> file-1"), drive = listOf("file-1 A.md = one"))
+    }
+
     // --- 6.4, conflicts ----------------------------------------------------------------------------------------------
 
     private val conflictNotes = listOf(
@@ -1308,12 +1344,29 @@ class NamedScenarioTest {
     }
 
     @Test
-    fun `folder change - a note edited after the check stays`() {
+    fun `folder change - the user is asked again about a note edited after the check`() {
         start()
         val plan = world.engine.planFolderChange()
         save("note-1", "mine")
-        world.engine.changeFolder(plan, TABLE_ELSEWHERE, keepOthers = false)
+        val before = world.state()
+        val next = assertNotNull(world.engine.changeFolder(plan, TABLE_ELSEWHERE, keepOthers = false))
+        assertEquals(before, world.state())
+        assertEquals(listOf("A.md"), namesOf(next.others))
+        assertNull(world.engine.changeFolder(next, TABLE_ELSEWHERE, keepOthers = true))
         world.expect(notes = listOf("note-1 A.md = mine"), drive = listOf("file-1 A.md = one"))
+    }
+
+    @Test
+    fun `folder change - a new note is kept without a question if nothing is uploaded or nothing was in a folder`() {
+        start()
+        val plan = world.engine.planFolderChange()
+        notes.create("New.md", "new".toByteArray())
+        assertNull(world.engine.changeFolder(plan, null, keepOthers = false))
+        assertEquals(listOf("New.md"), namesOf(notes.list()))
+        val first = world.engine.planFolderChange()
+        notes.create("Second.md", "new".toByteArray())
+        assertNull(world.engine.changeFolder(first, TABLE_ELSEWHERE, keepOthers = true))
+        assertEquals(listOf("New.md", "Second.md"), namesOf(notes.list()))
     }
 
     @Test

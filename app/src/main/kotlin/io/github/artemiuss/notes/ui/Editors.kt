@@ -1,6 +1,7 @@
 package io.github.artemiuss.notes.ui
 
 import io.github.artemiuss.notes.AppServices
+import io.github.artemiuss.notes.sync.Deletion
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.TextHash
 import kotlin.coroutines.cancellation.CancellationException
@@ -126,10 +127,21 @@ class Editors(
         }
     }.await()
 
-    /** Returns null if that failed. */
-    suspend fun delete(note: Note): Deleted? = scope.async {
-        find(note.id, null)?.session?.delete() ?: attempt { services.notes.deleteForUndo(note.id) }
-            ?.also { services.sync.noteChanged() }
+    /**
+     * Deletes [note] as the user has seen it, or as its open editor shows it. Returns null if that failed, also because a text
+     * could not be saved first. With [kept], the user has compared the two, so neither may have changed at all. With
+     * [fromPhone], it is the answer for a note that is not in Drive.
+     */
+    suspend fun delete(note: Note, kept: Note? = null, fromPhone: Boolean = false): Deletion? = scope.async {
+        fun delete(id: String, seen: TextHash) =
+            if (fromPhone) services.notes.deleteFromPhone(id, seen) else services.notes.delete(id, seen, kept)
+        val session = find(note.id, null)?.session
+        // Not [attempt] after a failure of the session: its text is saved nowhere.
+        if (session == null) attempt { delete(note.id, note.text) }?.also { services.sync.noteChanged() }
+        else session.delete { id, shown ->
+            val first = if (shown == null || kept != null) Deletion.Changed else delete(id, shown)
+            if (first == Deletion.Changed) delete(id, note.text) else first
+        }
     }.await()
 
     /** Returns null if that failed. */

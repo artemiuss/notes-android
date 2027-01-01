@@ -89,14 +89,22 @@ interface DriveConnection {
     /** Looks up what [changeFolder] would do with the notes that belong to the current folder. */
     suspend fun planFolderChange(): FolderChange
 
-    /** See SyncEngine.changeFolder. Starts a sync afterwards. */
-    suspend fun changeFolder(plan: FolderChange, folder: DriveFolder, keepOthers: Boolean, skipCheck: Boolean = false)
+    /**
+     * See SyncEngine.changeFolder. Starts a sync afterwards. Returns a new plan instead if the notes are not what the user has
+     * decided about. Then nothing has changed.
+     */
+    suspend fun changeFolder(
+        plan: FolderChange,
+        folder: DriveFolder,
+        keepOthers: Boolean,
+        skipCheck: Boolean = false,
+    ): FolderChange?
 
     /**
      * Forgets the account and closes the link to the folder, like a change to no folder. The next [signIn] can use
-     * another account.
+     * another account. The result is the same as of [changeFolder].
      */
-    suspend fun signOut(plan: FolderChange, keepOthers: Boolean, skipCheck: Boolean = false)
+    suspend fun signOut(plan: FolderChange, keepOthers: Boolean, skipCheck: Boolean = false): FolderChange?
 }
 
 data class SyncStatus(

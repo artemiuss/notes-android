@@ -4,6 +4,7 @@ import io.github.artemiuss.notes.sync.Environment
 import io.github.artemiuss.notes.sync.Mark
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Notes
+import io.github.artemiuss.notes.sync.delete
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull

@@ -10,7 +10,7 @@ interface Syncer {
 
     fun planFolderChange(): FolderChange
 
-    fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean)
+    fun changeFolder(plan: FolderChange, folderId: String?, keepOthers: Boolean): FolderChange?
 }
 
 fun realEngine(notes: Notes, drive: Drive): Syncer = object : Syncer {

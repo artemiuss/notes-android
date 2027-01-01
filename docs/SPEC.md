@@ -291,8 +291,10 @@ Additional rules:
 
 - "Ask" means a mark on the note with the choice "delete from the phone" or "upload to Drive again". All other notes sync as usual.
 - If one run would remove 5 or more notes from the phone because of Drive, the app asks first. "No" keeps the notes and creates them in Drive again. The answer covers only the notes that were shown.
+- A deletion is carried out only if the note still has the text that the user has seen. Otherwise nothing is deleted, and the app says that the note was changed. This is also true for "Don't save" in a new note and for "Keep this version" in a comparison, where neither of the two notes may have changed.
+- "Delete from the phone" never touches the file. If the access to the file returns later, the phone downloads it as a new note. If the access has returned before the answer, the question is settled and nothing is deleted.
 - If a cancelled deletion is about to download a new text, and the deleted note had an edit that was never uploaded, that edit is first saved as a separate entry in the app trash.
-- Restoring a note from the app trash creates a new note without a link to the old file. If the deletion was never sent to Drive, restoring only clears the mark.
+- Restoring a note from the app trash creates a new note without a link to the old file. If the deletion was never sent to Drive, restoring only takes it back.
 
 ### 6.4. Conflicts
 
@@ -309,6 +311,8 @@ A conflict never overwrites the file in Drive.
 
 The name is compared with the base separately from the text. A change on one side is carried over to the other. If both sides changed it, Drive wins and the previous name is written to the activity log. Drive allows equal names, and the app shows both notes. The app itself does not create duplicate names: it adds a number instead. It also keeps the `.md` or `.txt` extension when a note is renamed.
 
+The name is stored before it is sent. If the response is lost, the next run recognizes it in Drive as the phone's own, and a name that the user has chosen since then is not replaced by it.
+
 ### 6.6. Execution
 
 **Create.** The file ID is requested in advance and saved in the database before the upload. After an interruption, the retry uses the same ID. A 409 response means the file already exists. In that case the app requests the file and compares the MD5.
@@ -317,13 +321,13 @@ The name is compared with the base separately from the text. A change on one sid
 
 **Download.** To a temporary file → check the MD5 → make sure the note on the phone has not changed → save the current text as a previous version → replace. Previous versions are kept on the phone for 30 days, counted in days on which the app ran, so that a wrong clock cannot remove them early. The app trash works the same way. This matters when an editor on the computer still has an old text open and saves over an edit made on the phone: to the app, that looks like an ordinary change in Drive.
 
-**Changed in the meantime.** If a note or its file is no longer as it was when the decision was made, nothing is done with it, and the app makes another pass, at most three in one run.
+**Changed in the meantime.** If a note or its file is no longer as it was when the decision was made, nothing is done with it, and the app makes another pass, at most three in one run. What the last pass leaves undone, or a download that never matches its MD5, counts as a failure: the result and the activity log say so.
 
 **Trash a file in Drive.** Check the version → trash → compare the MD5 and the folder in the response. If the file was changed or moved in between, take it out of the trash and decide again.
 
 **Open editor.** All writes go through one place and require the MD5 of the version they started from. If the version is already different, the text from the editor is saved as a conflict copy, and the editor continues in that copy. If the note has been moved to the app trash in the meantime, the text is saved as a new note, and the editor continues there.
 
-**Known window.** The Drive API has no "update only if unchanged". Between the check and the upload there is a fraction of a second in which someone else's edit can be overwritten. The app therefore lists the revision IDs before the upload and again after it, including when the response was lost. A new revision that is not ours is a foreign edit, and the app saves its text as a separate note, `Name (recovered, 2026-12-29 14-03).md`, once per MD5. The order of the list is not used, because E2 showed that it is not reliable. The "keep forever" mark is not used either: it was not needed for the download and could not be removed. Two exceptions:
+**Known window.** The Drive API has no "update only if unchanged". Between the check and the upload there is a fraction of a second in which someone else's edit can be overwritten. The app therefore lists the revision IDs before the upload and again after it, including when the response was lost. A new revision that is not ours is a foreign edit, and the app saves its text as a separate note, `Name (recovered, 2026-12-29 14-03).md`, once per MD5. It is not saved again only if this note itself still has it, as its text or in the app trash, or another recovered note does. The same text in any other note is no reason: that note may change at any time. The order of the list is not used, because E2 showed that it is not reliable. The "keep forever" mark is not used either: it was not needed for the download and could not be removed. Two exceptions:
 
 - If the upload never arrived, nothing was overwritten, and nothing is saved.
 - If there are several such texts, most of them are later saves made after a lost response, and nothing shows reliably which one was overwritten. They are all kept on the phone for 30 days as overwritten versions, and the note is marked. A separate note for each would flood the folder.
@@ -346,7 +350,9 @@ A widget does not start a sync by itself and does not wake the phone. It changes
 
 Changing the folder or account is **never** treated as deleting notes. Notes always leave the phone through the app trash. The old link is closed. Before removing anything, the app checks each file in Drive: the old folder may no longer exist, and the phone may hold the last copy. The old folder itself is looked at before and after the files, because files of a folder that has just gone to the trash still look as if they were there. Notes whose current text is confirmed in Drive are removed from the phone after confirmation. All other notes, including those whose file cannot be checked, are treated as not uploaded: they stay, and the app asks what to do with them. A sync may bring more notes of the old folder while the user reads the question. They are checked in the same way when the folder is changed, so that they do not end up in the new folder.
 
-An unfinished upload is checked first (6.6), because after the change nothing would look for an edit it overwrote. If the check is impossible, for example without a connection, the folder is not changed. If the user cannot sign in to the old account any more, the app explains this and lets them continue without the check.
+The answer is about the notes that were shown. Those that were listed as not uploaded are treated as the user has chosen, even if a sync has uploaded them since. If any other note would now be uploaded to the new folder, because it is new, was changed or is no longer confirmed in Drive, the folder is not changed: the app shows the new state and asks again. Without a new folder, as when signing out, such a note simply stays on the phone.
+
+An unfinished upload or deletion is checked first (6.6), because after the change nothing would look for an edit it hit. If the check is impossible, for example without a connection, the folder is not changed. If the user cannot sign in to the old account any more, the app explains this and lets them continue without the check.
 
 ## 7. Editor
 
@@ -393,6 +399,7 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 
 **Other rules.**
 
+- Android can show the app twice, for example in two windows. Both show the same text of a note, also while one of them is used for typing.
 - Undo goes back to the last sync that changed the open note, not further. Otherwise it could bring back a text that Drive has already replaced.
 - Texts from other apps are saved as a new note at once, before the editor opens and even while the app is locked.
 - The two versions of a conflict find each other by their names, because nothing else links them, also on another phone. After renaming one of them there is nothing to compare. "Keep this version" only moves the other note to the trash.
@@ -402,9 +409,9 @@ An unfinished upload is checked first (6.6), because after the change nothing wo
 
 The widget shows the name and the text of one note with light formatting. A tap on a box ticks it, a tap elsewhere opens the note, and "+" begins a new one. Android's own `RemoteViews` are used instead of Jetpack Glance: Glance would be one more dependency for a single list, sends its updates through WorkManager, which leaves it open when a widget is really hidden, and uses the same `RemoteViews` underneath.
 
-**A tap on a box is an edit like any other.** It goes through the editor session of the note, or a new one that ends right after it, and so through `save` with the version it started from (6.6).
+**A tap on a box is an edit like any other.** It goes through the editor session of the note, or a new one that ends right after it, and needs the version it started from (6.6). Unlike a typed text, a tick is worth nothing without its note: if the note was changed or deleted during the write, there is no conflict copy and no new note, and nothing is ticked.
 
-- The home screen can show an older text than the note has. The tap therefore says which text the user saw and where the box was in it. The app looks for that line in the current text: everything above it or everything below it must be the same, apart from ticks. If the line cannot be found with certainty, nothing is ticked, and the widget shows the current text and says that the note was changed.
+- The home screen can show an older text than the note has. The tap therefore says which text the user saw and where the box was in it. The app looks for that line in the current text: everything above it or everything below it must be the same, apart from ticks. For the first and the last line that can mean nothing at all, so if the text was changed, their words must not repeat in it. If the line cannot be found with certainty, nothing is ticked, and the widget shows the current text and says that the note was changed.
 - A tap sets the state that the user wanted and does not switch the box back and forth, so the second of two quick taps on one box changes nothing.
 - The widget shows a tick only when it is saved. If that fails, for example because the disk is full, the box stays as it was, the widget says so, and nothing is saved later by itself.
 - Nobody is asked about a tick, and "Don't save" in an open editor does not take it back. The undo button of that editor does. Only if the entry itself was written or changed since the last answer, "Don't save" gives it back as it was before, without the tick, or removes it.
@@ -447,8 +454,10 @@ The code, the texts and the permissions `REQUEST_INSTALL_PACKAGES` and `UPDATE_P
 2. **Simulation:** a fake Drive, two phones and a "computer" perform thousands of random actions. Failures: a lost connection before and after the response, the app stopped at every step, an incomplete listing, 404, 429, duplicate names.
    - *Nothing is lost:* every text the user saved is in a note, a conflict copy, a previous version, the app trash or the Drive trash, unless an edit made on top of it replaced it. Drive revision history does not count, because it is purged and can be incomplete. The fake Drive reproduces these limits.
    - *Review scenarios:* each problem found in the design review is a named test: a deletion over an unsent edit, a lost response to a creation or an update, a folder trashed during a run, a restore from the trash, a replaced file, equal names, an editor open while its note changes or is trashed, a stale save on the computer, and a folder change when the old folder is gone.
+   - *Nothing without consent:* a note is uploaded to a new folder, leaves the phone or goes to the Drive trash only as the user was told.
    - *Everything converges:* once edits and failures stop, all devices have the same state.
    - *No needless writes:* a repeated run without changes sends nothing.
+   - *The editor tells the truth:* after random typing, undo, answers, ticks, deletions and syncs during slow or failing writes, the disk has what the screen shows, and the editor says so.
 3. **Real Drive:** a separate test folder with copies of notes.
 4. **Phone:** sign-in, background work, offline mode, stopping the app during sync, and the update within the app ([steps](releases/README.md#try-the-update-within-the-app)).
 5. **Release build:** CI uses it on emulators like a person and updates to it from the last release. The note and the settings must still be there. [Details](testing.md).

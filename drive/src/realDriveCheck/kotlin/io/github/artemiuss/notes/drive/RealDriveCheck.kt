@@ -197,7 +197,7 @@ internal class RealDriveCheck(
         b.sync()
         a.syncUntil("a new name reaches the other phone") { contents() == b.contents() }
 
-        a.notes.delete(a.note("Delete me.md").id)
+        a.note("Delete me.md").let { a.notes.delete(it.id, it.text) }
         a.sync()
         b.syncUntil("a deletion reaches the other phone") { contents().size == 3 && contents() == a.contents() }
 

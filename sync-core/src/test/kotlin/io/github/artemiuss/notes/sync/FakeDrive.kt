@@ -70,6 +70,9 @@ class FakeDrive(
     }
 
     private val items = LinkedHashMap<String, Item>()
+
+    /** Files that exist, but to which the account of the phones has no access now. Requests give 404. */
+    val withoutAccess = mutableSetOf<String>()
     private val deleted = HashMap<String, Item>()
     private var lastId = 0
 
@@ -191,12 +194,12 @@ class FakeDrive(
         var writes = 0
             private set
 
-        override fun get(fileId: String): RemoteFile? = request(Op.GET, fileId) { items[fileId]?.toRemote() }
+        override fun get(fileId: String): RemoteFile? = request(Op.GET, fileId) { items[fileId]?.takeIf { it.id !in withoutAccess }?.toRemote() }
 
         /** A trashed folder gives an empty list and not an error. This is why sync checks the folder twice. */
         override fun list(folderId: String): List<RemoteFile> = request(Op.LIST, folderId) {
             findFolder(folderId)
-            items.values.filter { it.parent == folderId && !isTrashed(it) }.map { it.toRemote() }.shuffled(random)
+            items.values.filter { it.parent == folderId && !isTrashed(it) && it.id !in withoutAccess }.map { it.toRemote() }.shuffled(random)
         }
 
         override fun newFileId(): String = request(Op.NEW_ID, null) { newId("F") }
@@ -241,7 +244,7 @@ class FakeDrive(
                 revision.bytes.copyOf()
             }
 
-        private fun find(id: String): Item = items[id] ?: throw DriveException("404: $id", onlyThisFile = true)
+        private fun find(id: String): Item = items[id]?.takeIf { id !in withoutAccess } ?: throw DriveException("404: $id", onlyThisFile = true)
 
         /** Without the folder nothing works, so this is not a problem of one file. */
         private fun findFolder(id: String): Item = items[id] ?: throw DriveException("404: folder $id")

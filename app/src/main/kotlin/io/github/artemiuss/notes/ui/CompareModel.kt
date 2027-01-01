@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.artemiuss.notes.R
+import io.github.artemiuss.notes.sync.Deletion
 import io.github.artemiuss.notes.sync.Note
 import io.github.artemiuss.notes.sync.Saved
 import io.github.artemiuss.notes.sync.TextHash
@@ -192,28 +193,18 @@ internal class CompareViewModel(private val model: AppModel, private val route: 
         val (keptNote, removedNote) = checkNotNull(kept.note) to checkNotNull(removed.note)
         // Not in the scope of this screen, because the message belongs to the whole app.
         model.viewModelScope.launch {
-            val current = current() ?: return@launch model.show(Message(R.string.message_failed))
-            val seen = listOf(kept, removed).all {
-                it.hash != null && current[it.note?.id] == it.hash && model.editors.unsaved(it.note!!.id) == null
-            }
-            if (!seen) return@launch model.show(Message(R.string.compare_changed))
-            val deleted = model.editors.delete(removedNote)
-            model.deleted(deleted)
+            val (keptText, removedText) = kept.hash to removed.hash
+            val seen = keptText != null && removedText != null &&
+                listOf(keptNote, removedNote).all { model.editors.unsaved(it.id) == null }
+            val deletion = if (!seen) Deletion.Changed
+            else model.editors.delete(removedNote.copy(text = removedText), keptNote.copy(text = keptText))
+            if (deletion == Deletion.Changed) return@launch model.show(Message(R.string.compare_changed))
+            model.deleted(deletion)
+            if (deletion == null) return@launch
             // The banner of a conflict says that both versions are kept, which is not true any more.
-            if (deleted != null) {
-                model.markSeen(keptNote.id)
-                model.editors.conflictSettled(keptNote.id)
-            }
-            if (deleted != null && current()?.containsKey(removedNote.id) == false) onKept(keptNote.id)
+            model.markSeen(keptNote.id)
+            model.editors.conflictSettled(keptNote.id)
+            onKept(keptNote.id)
         }
-    }
-
-    /** The texts of all notes. Null if the database cannot be read. */
-    private suspend fun current(): Map<String, TextHash>? = try {
-        withContext(Dispatchers.IO) { services.notes.list() }.associate { it.id to it.text }
-    } catch (e: CancellationException) {
-        throw e
-    } catch (_: Exception) {
-        null
     }
 }

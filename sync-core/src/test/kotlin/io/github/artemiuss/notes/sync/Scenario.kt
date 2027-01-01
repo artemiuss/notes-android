@@ -45,6 +45,8 @@ enum class Kind(val weight: Int, val onPhone: Boolean = false, val duringRun: Bo
     WEB_MOVE_OUT(3),
     WEB_MOVE_BACK(3),
     WEB_DELETE_PERMANENTLY(2),
+    WEB_TAKE_ACCESS(2),
+    WEB_GIVE_ACCESS_BACK(3),
     WEB_ADD_OTHER_FILE(1),
     WEB_TRASH_FOLDER(1),
     WEB_UNTRASH_FOLDER(2),

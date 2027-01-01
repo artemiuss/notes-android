@@ -13,6 +13,7 @@ import io.github.artemiuss.notes.sync.Saved
 import io.github.artemiuss.notes.sync.SyncEngine
 import io.github.artemiuss.notes.sync.SyncResult
 import io.github.artemiuss.notes.sync.TextHash
+import io.github.artemiuss.notes.sync.delete
 import io.github.artemiuss.notes.sync.textHash
 import java.io.File
 import kotlin.random.Random
