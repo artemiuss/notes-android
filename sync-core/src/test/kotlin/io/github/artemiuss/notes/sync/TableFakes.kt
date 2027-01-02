@@ -52,6 +52,7 @@ internal class TableDatabase : Database {
         override fun notes() = notes.values.toList()
         override fun note(id: String) = notes[id]
         override fun put(note: Note) {
+            require(note.unseen == null || (note.mark?.isAboutFile == true && !note.unseen.isAboutFile)) { "The database would refuse $note" }
             notes[note.id] = note
         }
 

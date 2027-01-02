@@ -235,7 +235,7 @@ A read is repeated after temporary errors. A change whose outcome is unknown is 
 
 ### 6.1. Rules
 
-1. **Clocks take no part in decisions.** A change is detected by comparing the MD5 with the base. Dates are only displayed.
+1. **Clocks take no part in decisions about texts.** A change is detected by comparing the MD5 with the base. Dates are only displayed. Time only ends what would otherwise never end: saved texts are kept for 30 days, and an old file is waited for just as long (6.6).
 2. **A missing file is not a deleted file.** Explicit evidence is required.
 3. **An incomplete listing leads to no decisions.** An error on any page, `incompleteSearch` or an unavailable folder stops the run without changes.
 4. **Files are identified by ID,** not by name.
@@ -303,7 +303,7 @@ The text changed on both sides and the results differ:
 1. The Drive version is downloaded and stored.
 2. In one transaction, the phone version becomes a new note, `Name (conflict, Pixel 8, 2026-12-29 14-03).md`, and the original note gets the Drive version. An interruption therefore leaves either both changes or neither, and never a second copy.
 3. The conflict copy is uploaded to Drive like any other new file.
-4. Both notes are marked in the list until the user has looked at them. If the app has to say something about the file of a marked note in the meantime, for example that it is unavailable, that is shown first, and the mark comes back afterwards.
+4. Both notes are marked in the list until the user has looked at them. "Keep this version" in the comparison settles the conflict too. If the app has to say something about the file of a marked note in the meantime, for example that it is unavailable, that is shown first, and the mark comes back afterwards.
 
 A conflict never overwrites the file in Drive.
 
@@ -330,11 +330,11 @@ The name is stored before it is sent. If the response is lost, the next run reco
 **Known window.** The Drive API has no "update only if unchanged". Between the check and the upload there is a fraction of a second in which someone else's edit can be overwritten. The app therefore lists the revision IDs before the upload and again after it, including when the response was lost. A new revision that is not ours is a foreign edit, and the app saves its text as a separate note, `Name (recovered, 2026-12-29 14-03).md`, once per MD5. It is not saved again only if this note itself still has it, as its text or in the app trash, or another recovered note does. The same text in any other note is no reason: that note may change at any time. The order of the list is not used, because E2 showed that it is not reliable. The "keep forever" mark is not used either: it was not needed for the download and could not be removed. Two exceptions:
 
 - If the upload never arrived, nothing was overwritten, and nothing is saved.
-- If there are several such texts, most of them are later saves made after a lost response, and nothing shows reliably which one was overwritten. They are all kept on the phone for 30 days as overwritten versions, and the note is marked. A separate note for each would flood the folder.
+- If there are several such texts, most of them are later saves made after a lost response, and nothing shows reliably which one was overwritten. They are all kept on the phone for 30 days as overwritten versions, and the note is marked. If the note itself was deleted, one of them becomes the recovered note and has the others as its versions. A separate note for each would flood the folder.
 
 An overwritten text that is in the file again at that moment gets no note of its own, but is kept as an overwritten version, because the file may change before it is downloaded.
 
-If the file becomes unavailable before this check, the user may answer "Upload again" or "Delete from phone". The app then goes on looking for the old file for up to 30 days, which is about how long Drive keeps old versions, and saves the overwritten edit if the access returns. After that, or if the folder is changed, it gives up and writes this to the activity log.
+If the file becomes unavailable before this check, the user may answer "Upload again" or "Delete from phone", or may have deleted the note. The app then goes on looking for the old file for up to 30 days, which is about how long Drive keeps old versions, and saves the overwritten edit if the access returns. After that, or if the folder is changed, it gives up and writes this to the activity log.
 
 If Drive refuses to return such a text, the note waits and the app asks again in the next runs. After 5 refusals it gives up and shows this on the sync screen.
 

@@ -56,7 +56,10 @@ internal class SyncPass(
 
     fun run() {
         readFolder()
-        each({ it.pending != null }) { settle(it) }
+        each({ it.isWaiting() && it.link?.fileId.let { id -> remote[id] ?: Remote.Unavailable } == Remote.Unavailable }) {
+            if (notes.environment.now() - it.editedAt >= Notes.KEEP) forget(it)
+        }
+        each({ it.pending != null && !(it.isWaiting() && it.link?.fileId !in remote) }) { settle(it) }
         unfinished.clear()   // this pass goes on with these notes as they are now
         linkReplacedFiles()
         val removable = askAboutRemovals()
@@ -84,7 +87,14 @@ internal class SyncPass(
             val note = notes.read { notes() }
                 .firstOrNull { (it.pending is Pending.Update || it.pending == Pending.Trash) && it.id !in done } ?: return
             if (note.pending is Pending.Update) {
-                if (settleUpdate(note, note.pending) == null) {
+                val file = try {
+                    settleUpdate(note, note.pending)
+                } catch (e: DriveException) {
+                    // The user does not see this note any more and could do nothing about a refusal.
+                    if (!e.onlyThisFile || !note.isWaiting()) throw e
+                    null
+                }
+                if (file == null) {
                     done += note.id
                     notes.read { log(Event.Kind.HISTORY_UNAVAILABLE, note.name) }
                 }
@@ -127,7 +137,7 @@ internal class SyncPass(
             } catch (e: DriveException) {
                 // Nothing is known about this file, so nothing is done with its note in this pass.
                 if (!e.onlyThisFile) throw e
-                failed(note.name, e.message)
+                if (!note.isWaiting()) failed(note.name, e.message)
             }
         }
         checkFolder()
@@ -260,17 +270,21 @@ internal class SyncPass(
             val recovered = overwritten.keys - known.toSet()
             // One text is the edit our upload overwrote. Several can only appear after a lost response, and then most
             // of them are later saves that Drive keeps in no reliable order. A note for each would flood the folder.
-            val marked = if (recovered.size > 1) current.withTextMark(Mark.RECOVERED) else current
+            val several = recovered.size > 1 && !current.deleted
+            val marked = if (several) current.withTextMark(Mark.RECOVERED) else current
             put(marked.copy(link = link.copy(base = base), pending = null))
             for (text in inFile.keys - known.toSet()) with(notes) { keep(current.copy(text = text), Saved.Kind.OVERWRITTEN) }
             if (arrived != null) log(Event.Kind.UPLOADED, current.name)
             if (refused) log(Event.Kind.HISTORY_UNAVAILABLE, current.name)
             if (recovered.isNotEmpty()) log(Event.Kind.RECOVERED, current.name)
-            if (recovered.size > 1) {
-                for (text in recovered) with(notes) { keep(current.copy(text = text), Saved.Kind.OVERWRITTEN) }
-            } else for (text in recovered) {
+            var owner = current
+            if (!several && recovered.isNotEmpty()) {
                 val name = nameWith(current.name, "recovered", notes.environment.timeForName())
-                with(notes) { newNote(uniqueName(name, visibleNames()), text, Mark.RECOVERED) }
+                owner = with(notes) { newNote(uniqueName(name, visibleNames()), recovered.first(), Mark.RECOVERED) }
+            }
+            // A deleted note cannot show them, so they belong to the new one.
+            for (text in if (several) recovered else recovered.drop(1)) {
+                with(notes) { keep(owner.copy(text = text), Saved.Kind.OVERWRITTEN) }
             }
         }
         return head
@@ -346,7 +360,10 @@ internal class SyncPass(
         val base = note.link!!.base
         when (val state = remote[note.link.fileId] ?: return) {
             Remote.Unavailable -> when {
-                note.deleted -> if (!note.isWaiting()) forget(note)
+                // From now on, only the phone is to forget it: nobody expects a file to go to the trash weeks later.
+                note.deleted && note.pending is Pending.Update ->
+                    if (!note.isWaiting()) change(note) { put(it.copy(mark = Mark.NOT_IN_DRIVE)) }
+                note.deleted -> forget(note)
                 note.mark != Mark.NOT_IN_DRIVE -> change(note) {
                     put(it.withFileMark(Mark.NOT_IN_DRIVE))
                     log(Event.Kind.NOT_IN_DRIVE, it.name)
@@ -515,8 +532,7 @@ internal class SyncPass(
     }
 
     /** A file without access may come back, and then an edit that our upload has overwritten can still be saved. */
-    private fun Note.isWaiting() =
-        pending is Pending.Update && mark == Mark.NOT_IN_DRIVE && notes.environment.now() - editedAt < Notes.KEEP
+    private fun Note.isWaiting() = deleted && pending is Pending.Update && mark == Mark.NOT_IN_DRIVE
 
     /** Drops a deleted note whose file is gone as well. Its text is in the app trash. */
     private fun forget(note: Note) {

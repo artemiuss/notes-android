@@ -241,7 +241,11 @@ class FakePhone(
 
         override fun notes(): List<Note> = state.notes.values.toList()
         override fun note(id: String): Note? = state.notes[id]
-        override fun put(note: Note) = change(state.copy(notes = state.notes + (note.id to note)))
+        override fun put(note: Note) {
+            require(note.unseen == null || (note.mark?.isAboutFile == true && !note.unseen.isAboutFile)) { "The database would refuse $note" }
+            change(state.copy(notes = state.notes + (note.id to note)))
+        }
+
         override fun removeNote(id: String) = change(state.copy(notes = state.notes - id))
         override fun saved(): List<Saved> = state.saved.values.toList()
         override fun put(saved: Saved) = change(state.copy(saved = state.saved + (saved.id to saved)))

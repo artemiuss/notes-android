@@ -13,7 +13,10 @@ public data class Note(
     val id: String,
     val name: String,
     val text: TextHash,
-    /** Shown to the user. Never used in decisions. */
+    /**
+     * Shown to the user. Not used in decisions, except that a deleted note with an unfinished upload has the time of the deletion
+     * here, for the end of the wait. See [SyncPass].
+     */
     val editedAt: Long,
     val link: Link? = null,
     val pending: Pending? = null,
@@ -97,8 +100,15 @@ internal fun Note.withFileMark(new: Mark): Note = copy(mark = new, unseen = if (
 
 internal fun Note.withoutFileMark(): Note = if (mark?.isAboutFile == true) copy(mark = unseen, unseen = null) else this
 
-/** Says something about the text, without hiding a question about the file. */
-internal fun Note.withTextMark(new: Mark): Note = if (mark?.isAboutFile == true) copy(unseen = new) else copy(mark = new)
+/**
+ * Says something about the text, without hiding a question about the file. [Mark.RECOVERED] stays when a conflict comes: only
+ * this mark points to overwritten versions, while the copy of a conflict has a mark of its own.
+ */
+internal fun Note.withTextMark(new: Mark): Note = when {
+    new == Mark.CONFLICT_DRIVE && (mark == Mark.RECOVERED || unseen == Mark.RECOVERED) -> this
+    mark?.isAboutFile == true -> copy(unseen = new)
+    else -> copy(mark = new)
+}
 
 /** A text that the user can get back: a deleted note, or a text that sync replaced. */
 public data class Saved(

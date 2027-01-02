@@ -189,12 +189,6 @@ class Simulation(
     private fun giveAccessBack(fileId: String) {
         accessSince[fileId] = drive.nextTick()
         drive.withoutAccess -= fileId
-        // A phone whose user has given the note or the folder up in the meantime does not look any more, and has logged that.
-        overwritten.removeAll { entry ->
-            val stored = entry.by.fake.stored
-            entry.fileId == fileId && stored.log.any { it.kind == Event.Kind.HISTORY_UNAVAILABLE } &&
-                stored.notes.values.none { it.link?.fileId == fileId && it.pending is Pending.Update }
-        }
     }
 
     private fun revisionLost(item: FakeDrive.Item, revision: FakeDrive.Revision) {
@@ -371,6 +365,8 @@ class Simulation(
         val folderBefore = phone.folderId
         val removals = { phone.fake.notes.saved().filter { it.kind == Saved.Kind.FOLDER_CHANGED }.map { it.id }.toSet() }
         val removalsBefore = removals()
+        val givenUp = { phone.fake.stored.log.count { it.kind == Event.Kind.HISTORY_UNAVAILABLE } }
+        val givenUpBefore = givenUp()
         try {
             // What was not in the plan is a new question. After a few of them, the user gives up.
             for (round in 1..4) {
@@ -390,6 +386,11 @@ class Simulation(
             }
             log { "${phone.name}: the folder was not changed: ${e.message}" }
             return
+        } finally {
+            // With the folder, the app gives up the files that it cannot read now, and logs that. Also if it is stopped right after.
+            if (phone.folderId != folderBefore && givenUp() > givenUpBefore) {
+                overwritten.removeAll { it.by === phone && it.fileId in drive.withoutAccess }
+            }
         }
         log { "${phone.name}: the folder is now $target, other notes ${if (phone.keepsOthers) "stay" else "are removed"}" }
     }

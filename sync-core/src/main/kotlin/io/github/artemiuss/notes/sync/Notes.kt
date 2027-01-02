@@ -109,8 +109,12 @@ public class Notes(
      * A note marked [Mark.NOT_IN_DRIVE] only leaves the phone. Its file stays as it is, also if the access to it returns.
      */
     public fun delete(noteId: String, seen: TextHash, kept: Note? = null): Deletion = database.transaction {
-        if (kept != null && note(kept.id)?.takeIf { !it.deleted }?.text != kept.text) Deletion.Changed
-        else deleteSeen(noteId, seen)
+        if (kept != null && note(kept.id)?.takeIf { !it.deleted }?.text != kept.text) return@transaction Deletion.Changed
+        deleteSeen(noteId, seen).also { result ->
+            // The conflict is settled, so its mark must not come back from behind one about the file.
+            val now = kept?.let { note(it.id) }
+            if (result is Deletion.Done && now != null && now.unseen != null) put(now.copy(unseen = null))
+        }
     }
 
     /** The answer "delete from the phone" for a note marked [Mark.NOT_IN_DRIVE]. Without the mark, the question is settled. */
@@ -124,9 +128,12 @@ public class Notes(
         if (note.text != seen) return Deletion.Changed
         val savedId = keep(note, Saved.Kind.DELETED_ON_PHONE)
         if (note.link == null && note.pending == null) removeNote(noteId)
-        else put(note.copy(deleted = true, mark = note.mark.takeIf { it == Mark.NOT_IN_DRIVE }, unseen = null))
+        else put(note.hidden().copy(mark = note.mark.takeIf { it == Mark.NOT_IN_DRIVE }))
         return Deletion.Done(savedId)
     }
+
+    private fun Note.hidden() =
+        copy(deleted = true, unseen = null, editedAt = if (pending is Pending.Update) environment.now() else editedAt)
 
     /** Takes an entry out of the app trash. */
     public fun restore(savedId: String): Note? = database.transaction {
@@ -156,7 +163,7 @@ public class Notes(
     public fun uploadAgain(noteId: String): Unit = database.transaction {
         val note = note(noteId)?.takeIf { it.mark == Mark.NOT_IN_DRIVE && !it.deleted } ?: return@transaction
         if (note.pending is Pending.Update) {
-            put(note.copy(id = environment.newId(), editedAt = environment.now(), deleted = true, unseen = null))
+            put(note.hidden().copy(id = environment.newId()))
         }
         put(note.withoutFileMark().copy(link = null, pending = null))
     }
