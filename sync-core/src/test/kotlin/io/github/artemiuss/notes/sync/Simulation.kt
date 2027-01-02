@@ -22,6 +22,9 @@ enum class Invariant {
     /** The app did something with a note that the user was not asked about, or not what they have answered. */
     WITHOUT_CONSENT,
 
+    /** A note does not say any more that there is another version, although the user has not looked at it. */
+    MARK_LOST,
+
     /** The engine threw an exception instead of returning a result. */
     ENGINE_THREW,
 
@@ -252,6 +255,7 @@ class Simulation(
         if (!phone.engineActs) return
         logCommit(phone, before, after)
         checkPhoneTexts()
+        checkMarks(phone, before.visible, after)
         for (old in before.visible) {
             val new = after.notes[old.id]?.takeIf { !it.deleted }
             if (new?.text != old.text && !phone.fake.holds(old.text)) {
@@ -555,14 +559,21 @@ class Simulation(
             log { "${phone.name}: '${note.name}' (${note.id}) is not in Drive: ${if (upload) "upload again" else "delete"}" }
             if (upload) {
                 notes.uploadAgain(note.id)
-                // The old file is given up, and the app has logged that its versions were not checked.
-                overwritten.removeAll { it.by === phone && it.fileId == note.link?.fileId }
             } else if (notes.deleteFromPhone(note.id, note.text) is Deletion.Done) phone.onlyFromPhone += note.id
         }
         if (visible.any { it.mark == Mark.REMOVAL_ASKED }) {
             val remove = random.nextBoolean()
             log { "${phone.name}: many notes disappeared: ${if (remove) "remove them" else "keep them"}" }
             notes.answerRemovals(notes.list().map { it.id }.toSet(), remove)
+        }
+        checkMarks(phone, visible, phone.fake.stored)
+    }
+
+    /** Only the user can settle that there is another version, by looking at it. */
+    private fun checkMarks(phone: Phone, before: Collection<Note>, after: Stored) {
+        fun Note.isMarked() = listOf(mark, unseen).any { it != null && !it.isAboutFile }
+        before.firstOrNull { it.isMarked() && after.notes[it.id]?.run { deleted || isMarked() } == false }?.let {
+            fail(Invariant.MARK_LOST, "'${it.name}' (${it.id}) on ${phone.name} does not say any more that there is another version")
         }
     }
 
@@ -830,6 +841,7 @@ class Simulation(
             listOfNotNull(
                 "deleted".takeIf { note.deleted },
                 note.mark?.name,
+                note.unseen?.let { "then $it" },
                 note.link?.let { "${it.fileId} '${it.base.name}' ${label(it.base.text)}" },
                 note.pending?.let { it::class.simpleName },
             ).joinToString(prefix = " [", postfix = "]")

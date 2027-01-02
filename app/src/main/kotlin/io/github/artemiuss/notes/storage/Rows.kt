@@ -39,6 +39,8 @@ internal data class NoteRow(
     val pendingSent: String?,
     val pendingKnownRevisions: String?,
     val pendingRefusals: Int?,
+    /** Since version 2. */
+    val unseen: String?,
 )
 
 @Entity(tableName = "saved")
@@ -103,11 +105,16 @@ internal fun Note.toRow(): NoteRow {
         pendingSent = (create?.sent ?: update?.sent)?.toJson(),
         pendingKnownRevisions = update?.knownRevisions?.toJson(),
         pendingRefusals = update?.refusals,
+        unseen = unseen?.name,
     )
 }
 
-internal fun NoteRow.toNote() =
-    Note(id, name, text, editedAt, link(), pending(), deleted, mark?.let { enumValue<Mark>(it, "mark") })
+internal fun NoteRow.toNote(): Note {
+    val shown = mark?.let { enumValue<Mark>(it, "mark") }
+    val hidden = unseen?.let { enumValue<Mark>(it, "unseen") }
+    expect(hidden == null || (!hidden.isAboutFile && shown?.isAboutFile == true), "unseen")
+    return Note(id, name, text, editedAt, link(), pending(), deleted, shown, hidden)
+}
 
 private fun NoteRow.link(): Link? {
     if (fileId == null) {

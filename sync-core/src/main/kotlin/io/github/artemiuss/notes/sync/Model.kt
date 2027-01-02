@@ -19,6 +19,8 @@ public data class Note(
     val pending: Pending? = null,
     val deleted: Boolean = false,
     val mark: Mark? = null,
+    /** What the user has not seen yet about the text, while [mark] says something about the Drive file. */
+    val unseen: Mark? = null,
 )
 
 /** The Drive file of a note and the version on which the phone and Drive last agreed. */
@@ -84,7 +86,19 @@ public enum class Mark {
 
     /** The user agreed to a removal that needed a question. */
     REMOVAL_APPROVED,
+    ;
+
+    /** Whether it describes the Drive file. The others are about the text and stay until the user has looked at it. */
+    public val isAboutFile: Boolean get() = this == NOT_IN_DRIVE || this == REMOVAL_ASKED || this == REMOVAL_APPROVED
 }
+
+/** Says something about the Drive file. A mark about the text comes back with [withoutFileMark]. */
+internal fun Note.withFileMark(new: Mark): Note = copy(mark = new, unseen = if (mark?.isAboutFile == false) mark else unseen)
+
+internal fun Note.withoutFileMark(): Note = if (mark?.isAboutFile == true) copy(mark = unseen, unseen = null) else this
+
+/** Says something about the text, without hiding a question about the file. */
+internal fun Note.withTextMark(new: Mark): Note = if (mark?.isAboutFile == true) copy(unseen = new) else copy(mark = new)
 
 /** A text that the user can get back: a deleted note, or a text that sync replaced. */
 public data class Saved(

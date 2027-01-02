@@ -105,7 +105,21 @@ class SyncControllerTest {
         app.controller.syncNow()
         runCurrent()
         assertEquals(1, app.runs)
-        assertEquals(SyncStatus(false, app.time, app.time, Finished(2)), app.status)
+        assertEquals(SyncStatus(false, app.time, null, Finished(2)), app.status, "two notes were not synced, so it was no success")
+    }
+
+    @Test
+    fun `a run in which a note failed does not count as the last successful one`() = test { app ->
+        app.controller.sync()
+        val success = app.time
+        app.time += 5
+        app.onRun = { Finished(1) }
+        app.controller.sync()
+        app.time += 5
+        app.onRun = { Stopped(Reason.DRIVE_ERROR) }
+        app.controller.sync()
+        assertEquals(success, app.status.lastSuccessAt)
+        assertEquals(app.time, app.status.lastRunAt)
     }
 
     @Test

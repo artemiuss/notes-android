@@ -210,7 +210,7 @@ class SyncController(
                 val time = now()
                 ended = SyncStatus(
                     lastRunAt = time,
-                    lastSuccessAt = if (result is SyncResult.Finished) time else ended.lastSuccessAt,
+                    lastSuccessAt = if (result == SyncResult.Finished(failed = 0)) time else ended.lastSuccessAt,
                     lastResult = result,
                 )
                 history.save(ended)

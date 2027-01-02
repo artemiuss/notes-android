@@ -155,7 +155,7 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
                         with(notes) { keep(note, Saved.Kind.FOLDER_CHANGED) }
                         removeNote(note.id)
                     }
-                    else -> put(note.copy(link = null, pending = null, mark = note.mark.withoutDriveState()))
+                    else -> put(note.withoutFileMark().copy(link = null, pending = null))
                 }
             }
             this.folderId = folderId
@@ -192,9 +192,3 @@ public class SyncEngine(private val notes: Notes, private val drive: Drive) {
 internal class CancelledException : Exception()
 
 internal class FolderUnavailableException : Exception()
-
-/** Removes marks that describe the Drive file. Marks about conflicts and recovered texts stay. */
-internal fun Mark?.withoutDriveState(): Mark? = when (this) {
-    Mark.NOT_IN_DRIVE, Mark.REMOVAL_ASKED, Mark.REMOVAL_APPROVED -> null
-    else -> this
-}

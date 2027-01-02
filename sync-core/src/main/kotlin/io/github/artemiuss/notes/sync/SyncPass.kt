@@ -226,17 +226,18 @@ internal class SyncPass(
             listed.map { it.id }.containsAll(pending.knownRevisions)
 
         val overwritten = HashMap<TextHash, ByteArray>()
+        // The same text is in the file again, so the note gets it with the next download. But the file may change before that.
+        val inFile = HashMap<TextHash, ByteArray>()
         for (revision in if (neverArrived) emptyList() else added) {
             if (revision.id == head.revisionId || revision.text in pending.sent) continue
-            if (revision.text != null && revision.text == head.text) continue
             try {
                 val bytes = drive.downloadRevision(link.fileId, revision.id)
                 val text = textHash(bytes)
                 if (revision.text != null && revision.text != text) refused = true
-                else if (text != head.text && text !in pending.sent) overwritten[text] = bytes
+                else if (text !in pending.sent) (if (text == head.text) inFile else overwritten)[text] = bytes
             } catch (e: DriveException) {
                 if (!e.onlyThisFile) throw e
-                refused = true
+                if (revision.text == null || revision.text != head.text) refused = true
             }
         }
         if (refused && pending.refusals < MAX_REFUSALS) {
@@ -251,17 +252,17 @@ internal class SyncPass(
         else Base(link.base.name, arrived, head.revisionId.takeIf { head.text == arrived })
         if (head.text != base.text) later(note.name)
 
-        notes.commit(overwritten) {
+        notes.commit(overwritten + inFile) {
             val current = expect(note) ?: return@commit
             // What the user can get back for this note. The same text in another note is no help: it may change or go at any time.
             val known = saved().filter { it.noteId == current.id }.map { it.text } + current.text + link.base.text +
-                notes().filter { it.mark == Mark.RECOVERED && !it.deleted }.map { it.text }
+                notes().filter { (it.mark == Mark.RECOVERED || it.unseen == Mark.RECOVERED) && !it.deleted }.map { it.text }
             val recovered = overwritten.keys - known.toSet()
             // One text is the edit our upload overwrote. Several can only appear after a lost response, and then most
             // of them are later saves that Drive keeps in no reliable order. A note for each would flood the folder.
-            val onlyFromPhone = current.deleted && current.mark == Mark.NOT_IN_DRIVE   // the file must not be touched
-            val mark = if (recovered.size > 1 && !onlyFromPhone) Mark.RECOVERED else current.mark
-            put(current.copy(link = link.copy(base = base), pending = null, mark = mark))
+            val marked = if (recovered.size > 1) current.withTextMark(Mark.RECOVERED) else current
+            put(marked.copy(link = link.copy(base = base), pending = null))
+            for (text in inFile.keys - known.toSet()) with(notes) { keep(current.copy(text = text), Saved.Kind.OVERWRITTEN) }
             if (arrived != null) log(Event.Kind.UPLOADED, current.name)
             if (refused) log(Event.Kind.HISTORY_UNAVAILABLE, current.name)
             if (recovered.isNotEmpty()) log(Event.Kind.RECOVERED, current.name)
@@ -337,7 +338,7 @@ internal class SyncPass(
         }
         val (approved, others) = removals.partition { it.mark == Mark.REMOVAL_APPROVED }
         val ask = removed + others.size >= ASK_FROM || others.any { it.mark == Mark.REMOVAL_ASKED }
-        if (ask) others.filter { it.mark != Mark.REMOVAL_ASKED }.forEach { put(it.copy(mark = Mark.REMOVAL_ASKED)) }
+        if (ask) others.filter { it.mark != Mark.REMOVAL_ASKED }.forEach { put(it.withFileMark(Mark.REMOVAL_ASKED)) }
         (if (ask) approved else removals).map { it.id }.toSet()
     }
 
@@ -345,9 +346,9 @@ internal class SyncPass(
         val base = note.link!!.base
         when (val state = remote[note.link.fileId] ?: return) {
             Remote.Unavailable -> when {
-                note.deleted -> forget(note)
+                note.deleted -> if (!note.isWaiting()) forget(note)
                 note.mark != Mark.NOT_IN_DRIVE -> change(note) {
-                    put(it.copy(mark = Mark.NOT_IN_DRIVE))
+                    put(it.withFileMark(Mark.NOT_IN_DRIVE))
                     log(Event.Kind.NOT_IN_DRIVE, it.name)
                 }
             }
@@ -355,7 +356,7 @@ internal class SyncPass(
                 note.deleted -> forget(note)
                 // Changed text stays. Without a link, the note is created in the folder again.
                 note.text != base.text -> change(note) {
-                    put(it.copy(link = null, mark = it.mark.withoutDriveState()))
+                    put(it.withoutFileMark().copy(link = null))
                 }
                 note.id in removable -> removeFromPhone(note)
             }
@@ -387,11 +388,10 @@ internal class SyncPass(
     /** Returns the note with its name in order, or null if something changed in the meantime. */
     private fun syncName(note: Note, file: RemoteFile): Note? {
         val link = note.link!!
-        val mark = note.mark.withoutDriveState()
         if (file.name != link.base.name) {
             return change(note) {
                 if (it.name != link.base.name && it.name != file.name) log(Event.Kind.NAME_REPLACED, file.name, it.name)
-                put(it.copy(name = file.name, mark = mark, link = link.copy(base = link.base.copy(name = file.name))))
+                put(it.withoutFileMark().copy(name = file.name, link = link.copy(base = link.base.copy(name = file.name))))
             }
         }
         if (note.name != link.base.name) {
@@ -414,11 +414,11 @@ internal class SyncPass(
             remote[link.fileId] = stateOf(renamed)
             fileNames[link.fileId] = renamed.name
             return change(sending) {
-                put(it.copy(mark = mark, pending = null, link = link.copy(base = link.base.copy(name = renamed.name))))
+                put(it.withoutFileMark().copy(pending = null, link = link.copy(base = link.base.copy(name = renamed.name))))
                 log(Event.Kind.RENAMED, renamed.name)
             }
         }
-        return if (mark != note.mark) change(note) { put(it.copy(mark = mark)) } else note
+        return if (note.mark?.isAboutFile == true) change(note) { put(it.withoutFileMark()) } else note
     }
 
     private fun syncText(note: Note, file: RemoteFile) {
@@ -471,7 +471,7 @@ internal class SyncPass(
         notes.commit(bytes) { text ->
             val current = expect(note, sameText = true) ?: return@commit
             with(notes) { newNote(conflictName(current.name), current.text, Mark.CONFLICT_PHONE, current.editedAt) }
-            put(current.withDriveText(text, file).copy(mark = Mark.CONFLICT_DRIVE))
+            put(current.withDriveText(text, file).withTextMark(Mark.CONFLICT_DRIVE))
             log(Event.Kind.CONFLICT, current.name)
         }
     }
@@ -513,6 +513,10 @@ internal class SyncPass(
             log(Event.Kind.REMOVED_FROM_PHONE, current.name)
         }
     }
+
+    /** A file without access may come back, and then an edit that our upload has overwritten can still be saved. */
+    private fun Note.isWaiting() =
+        pending is Pending.Update && mark == Mark.NOT_IN_DRIVE && notes.environment.now() - editedAt < Notes.KEEP
 
     /** Drops a deleted note whose file is gone as well. Its text is in the app trash. */
     private fun forget(note: Note) {

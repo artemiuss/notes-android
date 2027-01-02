@@ -303,7 +303,7 @@ The text changed on both sides and the results differ:
 1. The Drive version is downloaded and stored.
 2. In one transaction, the phone version becomes a new note, `Name (conflict, Pixel 8, 2026-12-29 14-03).md`, and the original note gets the Drive version. An interruption therefore leaves either both changes or neither, and never a second copy.
 3. The conflict copy is uploaded to Drive like any other new file.
-4. Both notes are marked in the list until the user has looked at them.
+4. Both notes are marked in the list until the user has looked at them. If the app has to say something about the file of a marked note in the meantime, for example that it is unavailable, that is shown first, and the mark comes back afterwards.
 
 A conflict never overwrites the file in Drive.
 
@@ -331,6 +331,10 @@ The name is stored before it is sent. If the response is lost, the next run reco
 
 - If the upload never arrived, nothing was overwritten, and nothing is saved.
 - If there are several such texts, most of them are later saves made after a lost response, and nothing shows reliably which one was overwritten. They are all kept on the phone for 30 days as overwritten versions, and the note is marked. A separate note for each would flood the folder.
+
+An overwritten text that is in the file again at that moment gets no note of its own, but is kept as an overwritten version, because the file may change before it is downloaded.
+
+If the file becomes unavailable before this check, the user may answer "Upload again" or "Delete from phone". The app then goes on looking for the old file for up to 30 days, which is about how long Drive keeps old versions, and saves the overwritten edit if the access returns. After that, or if the folder is changed, it gives up and writes this to the activity log.
 
 If Drive refuses to return such a text, the note waits and the app asks again in the next runs. After 5 refusals it gives up and shows this on the sync screen.
 

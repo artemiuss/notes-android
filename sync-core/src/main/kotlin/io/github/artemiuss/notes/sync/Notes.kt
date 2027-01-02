@@ -59,7 +59,7 @@ public class Notes(
             note.text == text || text == basedOn -> note
             note.text == basedOn -> note.copy(text = text, editedAt = environment.now()).also { put(it) }
             else -> {
-                put(note.copy(mark = Mark.CONFLICT_DRIVE))
+                put(note.withTextMark(Mark.CONFLICT_DRIVE))
                 log(event(Event.Kind.CONFLICT, note.name))
                 newNote(conflictName(note.name), text, Mark.CONFLICT_PHONE)
             }
@@ -124,7 +124,7 @@ public class Notes(
         if (note.text != seen) return Deletion.Changed
         val savedId = keep(note, Saved.Kind.DELETED_ON_PHONE)
         if (note.link == null && note.pending == null) removeNote(noteId)
-        else put(note.copy(deleted = true, mark = note.mark.takeIf { it == Mark.NOT_IN_DRIVE }))
+        else put(note.copy(deleted = true, mark = note.mark.takeIf { it == Mark.NOT_IN_DRIVE }, unseen = null))
         return Deletion.Done(savedId)
     }
 
@@ -144,14 +144,21 @@ public class Notes(
     /** The user has looked at a note marked because of a conflict or a recovered text. */
     public fun markSeen(noteId: String): Unit = database.transaction {
         val note = note(noteId) ?: return@transaction
-        if (note.mark in setOf(Mark.CONFLICT_DRIVE, Mark.CONFLICT_PHONE, Mark.RECOVERED)) put(note.copy(mark = null))
+        if (note.mark?.isAboutFile == false) put(note.copy(mark = null))
     }
 
-    /** The answer "upload to Drive again" for a note marked [Mark.NOT_IN_DRIVE]. For "delete", use [deleteFromPhone]. */
+    /**
+     * The answer "upload to Drive again" for a note marked [Mark.NOT_IN_DRIVE]. For "delete", use [deleteFromPhone].
+     *
+     * An unfinished upload may have overwritten a foreign edit in the old file. A hidden row goes on waiting for that file, like
+     * the one of a note that was only deleted from the phone, and sync gives it up after [KEEP].
+     */
     public fun uploadAgain(noteId: String): Unit = database.transaction {
         val note = note(noteId)?.takeIf { it.mark == Mark.NOT_IN_DRIVE && !it.deleted } ?: return@transaction
-        if (note.pending is Pending.Update) log(event(Event.Kind.HISTORY_UNAVAILABLE, note.name))
-        put(note.copy(link = null, pending = null, mark = null))
+        if (note.pending is Pending.Update) {
+            put(note.copy(id = environment.newId(), editedAt = environment.now(), deleted = true, unseen = null))
+        }
+        put(note.withoutFileMark().copy(link = null, pending = null))
     }
 
     /**
@@ -160,7 +167,7 @@ public class Notes(
      */
     public fun answerRemovals(noteIds: Set<String>, remove: Boolean): Unit = database.transaction {
         notes().filter { it.id in noteIds && it.mark == Mark.REMOVAL_ASKED && !it.deleted }.forEach {
-            put(if (remove) it.copy(mark = Mark.REMOVAL_APPROVED) else it.copy(link = null, pending = null, mark = null))
+            put(if (remove) it.withFileMark(Mark.REMOVAL_APPROVED) else it.withoutFileMark().copy(link = null, pending = null))
         }
     }
 
@@ -224,9 +231,11 @@ public class Notes(
     internal fun event(kind: Event.Kind, name: String? = null, detail: String? = null) =
         Event(environment.now(), kind, name, detail)
 
-    private companion object {
-        const val HOUR = 60L * 60 * 1000
-        const val DAY = 24 * HOUR
+    internal companion object {
+        private const val HOUR = 60L * 60 * 1000
+        private const val DAY = 24 * HOUR
+
+        /** How long saved texts are kept, and about how long Drive keeps old versions. */
         const val KEEP = 30 * DAY
     }
 }

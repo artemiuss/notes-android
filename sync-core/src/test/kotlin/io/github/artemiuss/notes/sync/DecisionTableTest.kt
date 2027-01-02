@@ -480,7 +480,11 @@ class DecisionTableTest {
         world.notes.uploadAgain("note-1")
         world.sync()
         world.expectSettled(
-            notes = listOf("note-1 A.md = mine -> new"),
+            notes = listOf(
+                // Hidden: it waits for the old file, because the upload may have overwritten an edit.
+                "new A.md = mine -> file-1 (base A.md = one) PENDING Update deleted NOT_IN_DRIVE",
+                "note-1 A.md = mine -> new",
+            ),
             drive = listOf("new A.md = mine"),
             writes = listOf("create new"),
         )

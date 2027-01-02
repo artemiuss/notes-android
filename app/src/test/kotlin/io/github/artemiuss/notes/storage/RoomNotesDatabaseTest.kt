@@ -15,6 +15,7 @@ import io.github.artemiuss.notes.sync.Pending
 import io.github.artemiuss.notes.sync.Saved
 import io.github.artemiuss.notes.sync.Tx
 import io.github.artemiuss.notes.sync.textHash
+import java.io.File
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
@@ -34,6 +35,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.produceIn
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import org.json.JSONObject
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -95,15 +97,18 @@ class RoomNotesDatabaseTest {
             Pending.Trash,
             Pending.Rename(oddName),
         )
-        val notes = buildList {
+        val notes = mutableListOf<Note>().apply {
             for (link in links) for (pending in pendings) for (mark in listOf(null) + Mark.entries) {
                 for (deleted in listOf(false, true)) {
                     add(Note("n$size", oddName, hash, Long.MIN_VALUE + size, link, pending, deleted, mark))
                 }
             }
         }
+        for (unseen in Mark.entries.filter { !it.isAboutFile }) for (mark in Mark.entries.filter { it.isAboutFile }) {
+            notes += Note("n${notes.size}", "x.md", hash, 1, mark = mark, unseen = unseen)
+        }
         tx { notes.forEach { put(it) } }
-        assertEquals(notes, tx { notes() })
+        assertEquals<List<Note>>(notes, tx { notes() })
         reopen()
         assertEquals(notes, tx { notes() })
         assertEquals(notes, tx { notes.map { note(it.id) } })
@@ -348,7 +353,7 @@ class RoomNotesDatabaseTest {
     @Test
     fun `a database of a newer version is refused and kept`() {
         tx { put(note) }
-        sql("PRAGMA user_version = 2")
+        sql("PRAGMA user_version = 3")
         background { database.close() }
         open()
         assertFailsWith<IOException> { tx { notes() } }
@@ -356,9 +361,48 @@ class RoomNotesDatabaseTest {
         background { database.close() }
         SQLiteDatabase.openDatabase(
             context.getDatabasePath("notes.db").path, null, SQLiteDatabase.OPEN_READWRITE,
-        ).use { it.version = 1 }
+        ).use { it.version = 2 }
         open()
         assertEquals(listOf(note), tx { notes() })
+    }
+
+    /** As the versions up to 0.4.2 have written it, from the schema that was exported then. */
+    @Test
+    fun `a database of version 1 keeps everything`() {
+        background { database.close() }
+        val schema = JSONObject(File("schemas/io.github.artemiuss.notes.storage.NotesRoom/1.json").readText()).getJSONObject("database")
+        val file = context.getDatabasePath("notes.db").apply { delete(); parentFile!!.mkdirs() }
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { old ->
+            val entities = schema.getJSONArray("entities")
+            for (i in 0 until entities.length()) entities.getJSONObject(i).let {
+                old.execSQL(it.getString("createSql").replace("\${TABLE_NAME}", it.getString("tableName")))
+            }
+            val setup = schema.getJSONArray("setupQueries")
+            for (i in 0 until setup.length()) old.execSQL(setup.getString(i))
+            old.execSQL(
+                "INSERT INTO notes VALUES ('a', 'A.md', '$hash', 7, 0, 'CONFLICT_DRIVE', 'F', 'A.md', '$hash', 'r', " +
+                    "'UPDATE', NULL, NULL, '[\"$hash\"]', '[\"r\"]', 2)",
+            )
+            old.execSQL("INSERT INTO notes (id, name, text, editedAt, deleted, mark) VALUES ('b', 'B.md', '$hash', 8, 1, 'NOT_IN_DRIVE')")
+            old.execSQL("INSERT INTO saved VALUES ('s', 'OVERWRITTEN', 'a', 'A.md', '$hash', 5, 6, 7)")
+            old.execSQL("INSERT INTO events (at, kind, noteName) VALUES (9, 'UPLOADED', 'A.md')")
+            old.execSQL("INSERT INTO folder VALUES (0, 'folder')")
+            old.execSQL("INSERT INTO folder_names VALUES ('folder', 'notes')")
+            old.version = 1
+        }
+        open()
+        val base = Link("F", Base("A.md", hash, "r"))
+        val notes = listOf(
+            Note("a", "A.md", hash, 7, base, Pending.Update(listOf(hash), setOf("r"), 2), mark = Mark.CONFLICT_DRIVE),
+            Note("b", "B.md", hash, 8, deleted = true, mark = Mark.NOT_IN_DRIVE),
+        )
+        repeat(2) {
+            assertEquals(notes, tx { notes() })
+            assertEquals(listOf(Saved("s", Saved.Kind.OVERWRITTEN, "a", "A.md", hash, 5, 6, 7)), tx { saved() })
+            assertEquals(listOf(Event(9, Event.Kind.UPLOADED, "A.md")), database.events.now())
+            assertEquals(StoredFolder("folder", "notes"), background { database.folder() })
+            reopen()
+        }
     }
 
     @Test
@@ -371,7 +415,8 @@ class RoomNotesDatabaseTest {
             "mark = 'SEEN'", "mark = ''", "mark = 'recovered'", "pending = 'MOVE'", "pending = NULL", "pending = 'TRASH'", "pending = 'RENAME'",
             "pending = 'CREATE'", "pendingSent = NULL", "pendingSent = '[secret'", "pendingSent = '{}'", "pendingSent = ''",
             "pendingSent = '[null]'", "pendingKnownRevisions = NULL", "pendingRefusals = NULL", "pendingName = 'x'",
-            "fileId = NULL", "baseName = NULL", "baseText = NULL",
+            "fileId = NULL", "baseName = NULL", "baseText = NULL", "unseen = 'RECOVERED'", "mark = 'NOT_IN_DRIVE', unseen = 'X'",
+            "mark = 'NOT_IN_DRIVE', unseen = 'REMOVAL_ASKED'",
         )
         for (change in changes) {
             tx { put(update) }

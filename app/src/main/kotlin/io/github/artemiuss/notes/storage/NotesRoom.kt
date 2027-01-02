@@ -2,6 +2,7 @@ package io.github.artemiuss.notes.storage
 
 import android.content.Context
 import android.database.sqlite.SQLiteException
+import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Insert
@@ -16,7 +17,8 @@ import kotlinx.coroutines.flow.Flow
 
 @Database(
     entities = [NoteRow::class, SavedRow::class, EventRow::class, FolderRow::class, FolderNameRow::class],
-    version = 1,
+    version = 2,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],   // a mark that waits behind another one
 )
 internal abstract class NotesRoom : RoomDatabase() {
     abstract fun dao(): NotesDao
