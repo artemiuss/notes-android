@@ -99,7 +99,7 @@ class NoteScrollTest : AppTest() {
         tapIcon(R.string.read_note)
         waitFor(tall)
         fun middleAt(position: Float): Float {
-            thumb().performSemanticsAction(SemanticsActions.SetProgress) { it(position) }
+            thumb().performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(position)) }
             return node("Middle").fetchSemanticsNode().positionInRoot.y
         }
         assertTrue(middleAt(0.35f) > middleAt(0.65f))
