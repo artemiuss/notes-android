@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Το κείμενο αυτής της σημείωσης έχει καταστραφεί σε αυτό το τηλέφωνο. Αν η σημείωση υπάρχει στο Drive, ο επόμενος συγχρονισμός θα κάνει ξανά λήψη της. Δείτε και τις προηγούμενες εκδόσεις.</string>
     <string name="note_missing">Αυτή η σημείωση δεν υπάρχει πια. Δείτε στον κάδο.</string>
     <string name="redo">Επανάληψη</string>
+    <string name="scroll_to_end">Μετάβαση στο τέλος</string>
+    <string name="scroll_to_start">Μετάβαση στην αρχή</string>
+    <string name="scroll_position">Θέση στη σημείωση</string>
     <string name="find_in_note">Εύρεση στη σημείωση</string>
     <string name="find_position">%1$d από %2$d</string>
     <string name="find_previous">Προηγούμενη αντιστοιχία</string>

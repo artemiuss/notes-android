@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Textul acestei note este deteriorat pe acest telefon. Dacă nota este în Drive, următoarea sincronizare o descarcă din nou. Uită-te și la versiunile anterioare.</string>
     <string name="note_missing">Această notă nu mai există. Caut-o în coșul de gunoi.</string>
     <string name="redo">Repetă</string>
+    <string name="scroll_to_end">Mergi la sfârșit</string>
+    <string name="scroll_to_start">Mergi la început</string>
+    <string name="scroll_position">Poziția în notă</string>
     <string name="find_in_note">Găsește în notă</string>
     <string name="find_position">%1$d din %2$d</string>
     <string name="find_previous">Rezultatul anterior</string>

@@ -43,6 +43,7 @@ cae6ead29fefca19df323e2e8f92cbfc3dd50bac8dc6cfca36f7ce7f514bdf9b
 ## Features
 
 - **Editor:** monospace font by default, line numbers, highlight of the current line, undo and redo, search and replace in the note, `- [ ]` boxes that are ticked with a tap, lists continued by Enter. Long lines wrap or scroll sideways. A tap on a link opens it while the keyboard is closed; this can be switched off.
+- **Long notes:** drag the scroll bar at the edge of the screen, or open the menu and tap **Go to end** or **Go to beginning**. This also works in the formatted view and in read-only files.
 - **Markdown:** a row of buttons above the keyboard for boxes, lists, headings, indentation and more, light highlighting while you type, and a formatted view for reading.
 - **Boxes:** move done entries to the end of their list, uncheck all, or delete done entries (never an open one), in the whole note or in the selected lines. Each can be undone.
 - **Conflicts:** compare the two versions line by line and keep one of them. The other goes to the trash.

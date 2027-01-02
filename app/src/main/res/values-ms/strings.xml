@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Teks nota ini rosak pada telefon ini. Jika nota ini ada dalam Drive, penyegerakan seterusnya akan memuat turun nota ini semula. Lihat juga versi terdahulu.</string>
     <string name="note_missing">Nota ini tidak wujud lagi. Cari dalam sampah.</string>
     <string name="redo">Buat semula</string>
+    <string name="scroll_to_end">Pergi ke akhir</string>
+    <string name="scroll_to_start">Pergi ke awal</string>
+    <string name="scroll_position">Kedudukan dalam nota</string>
     <string name="find_in_note">Cari dalam nota</string>
     <string name="find_position">%1$d daripada %2$d</string>
     <string name="find_previous">Padanan sebelumnya</string>

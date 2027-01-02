@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Tekst tej notatki jest uszkodzony na tym telefonie. Jeśli notatka jest na Dysku, następna synchronizacja pobierze ją ponownie. Sprawdź też poprzednie wersje.</string>
     <string name="note_missing">Tej notatki już nie ma. Poszukaj jej w koszu.</string>
     <string name="redo">Ponów</string>
+    <string name="scroll_to_end">Przejdź na koniec</string>
+    <string name="scroll_to_start">Przejdź na początek</string>
+    <string name="scroll_position">Pozycja w notatce</string>
     <string name="find_in_note">Znajdź w notatce</string>
     <string name="find_position">%1$d z %2$d</string>
     <string name="find_previous">Poprzedni wynik</string>

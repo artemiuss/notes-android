@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Tämän muistiinpanon teksti on vioittunut tässä puhelimessa. Jos muistiinpano on Drivessa, seuraava synkronointi lataa sen uudelleen. Katso myös aiemmat versiot.</string>
     <string name="note_missing">Tätä muistiinpanoa ei enää ole. Katso roskakorista.</string>
     <string name="redo">Tee uudelleen</string>
+    <string name="scroll_to_end">Siirry loppuun</string>
+    <string name="scroll_to_start">Siirry alkuun</string>
+    <string name="scroll_position">Kohta muistiinpanossa</string>
     <string name="find_in_note">Etsi muistiinpanosta</string>
     <string name="find_position">%1$d/%2$d</string>
     <string name="find_previous">Edellinen osuma</string>

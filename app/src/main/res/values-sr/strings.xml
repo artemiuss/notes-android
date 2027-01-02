@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Текст ове белешке је оштећен на овом телефону. Ако је белешка на Диску, следећа синхронизација ће је поново преузети. Погледајте и претходне верзије.</string>
     <string name="note_missing">Ова белешка више не постоји. Погледајте у отпаду.</string>
     <string name="redo">Понови</string>
+    <string name="scroll_to_end">Иди на крај</string>
+    <string name="scroll_to_start">Иди на почетак</string>
+    <string name="scroll_position">Положај у белешци</string>
     <string name="find_in_note">Пронађи у белешци</string>
     <string name="find_position">%1$d од %2$d</string>
     <string name="find_previous">Претходни резултат</string>

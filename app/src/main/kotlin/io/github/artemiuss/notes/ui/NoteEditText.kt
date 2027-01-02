@@ -44,7 +44,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.luminance
@@ -123,7 +126,7 @@ internal class NoteEditText(
     private val find: NoteFind,
     isNew: Boolean,
 ) : ScrollView(ContextThemeWrapper(context, if (dark) R.style.Theme_Notes_Editor_Dark else R.style.Theme_Notes_Editor_Light)),
-    EditorSession.Screen {
+    EditorSession.Screen, NoteScroll {
 
     data class Look(
         val fontSize: Int, val typeface: NoteTypeface, val wrap: Boolean, val color: Int, val hintColor: Int,
@@ -200,6 +203,7 @@ internal class NoteEditText(
 
     init {
         isFillViewport = true
+        isVerticalScrollBarEnabled = false   // The editor and the reading views share a draggable one.
         // Without this, the field would get the focus, and with it the keyboard, as soon as the note is opened.
         isFocusableInTouchMode = true
         descendantFocusability = FOCUS_BEFORE_DESCENDANTS
@@ -307,6 +311,8 @@ internal class NoteEditText(
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         super.onLayout(changed, left, top, right, bottom)
+        scrollRange = (field.height - height).coerceAtLeast(0)
+        updateFraction()
         val before = beginning
         beginning = beginning()
         if (beginning != before) field.scrollTo(field.scrollX + beginning - before, 0)
@@ -534,6 +540,20 @@ internal class NoteEditText(
 
     // --- scrolling -----------------------------------------------------------------------------------------------
 
+    private var scrollRange by mutableIntStateOf(0)
+    override val canScroll get() = scrollRange > 0
+    override var fraction by mutableFloatStateOf(0f)
+        private set
+
+    private fun updateFraction() {
+        fraction = if (canScroll) (scrollY.toFloat() / scrollRange).coerceIn(0f, 1f) else 0f
+    }
+
+    override fun seek(fraction: Float) {
+        scrollTo(0, (fraction * scrollRange).roundToInt())
+        fling(0)   // Stop any previous fling here, even if the thumb was grabbed in mid-flight.
+    }
+
     /** Shows the same part of the text after the next layout, which may have other lines. */
     private fun keepTop() {
         val top = session.top
@@ -551,6 +571,7 @@ internal class NoteEditText(
 
     override fun onScrollChanged(left: Int, top: Int, oldLeft: Int, oldTop: Int) {
         super.onScrollChanged(left, top, oldLeft, oldTop)
+        updateFraction()
         field.scrolled()
         val layout = field.layout ?: return
         session.top = layout.getLineStart(layout.getLineForVertical(top - field.totalPaddingTop))

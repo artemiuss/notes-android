@@ -88,6 +88,9 @@
     <string name="damaged_explanation">O texto desta nota está danado neste teléfono. Se a nota está en Drive, a próxima sincronización descargaraa de novo. Consulta tamén as versións anteriores.</string>
     <string name="note_missing">Esta nota xa non existe. Búscaa na papeleira.</string>
     <string name="redo">Refacer</string>
+    <string name="scroll_to_end">Ir ao final</string>
+    <string name="scroll_to_start">Ir ao inicio</string>
+    <string name="scroll_position">Posición na nota</string>
     <string name="find_in_note">Buscar na nota</string>
     <string name="find_position">%1$d de %2$d</string>
     <string name="find_previous">Resultado anterior</string>

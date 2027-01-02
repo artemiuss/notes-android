@@ -88,6 +88,9 @@
     <string name="damaged_explanation">نص هذه الملاحظة تالف على هذا الهاتف. إذا كانت الملاحظة في Drive، ستنزّلها المزامنة التالية مرة أخرى. راجِع الإصدارات السابقة أيضًا.</string>
     <string name="note_missing">لم تعُد هذه الملاحظة موجودة. ابحث عنها في المهملات.</string>
     <string name="redo">إعادة</string>
+    <string name="scroll_to_end">الانتقال إلى النهاية</string>
+    <string name="scroll_to_start">الانتقال إلى البداية</string>
+    <string name="scroll_position">الموضع في الملاحظة</string>
     <string name="find_in_note">البحث في الملاحظة</string>
     <string name="find_position">%1$d من %2$d</string>
     <string name="find_previous">النتيجة السابقة</string>

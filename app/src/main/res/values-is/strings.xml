@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Texti þessarar glósu er skemmdur í þessum síma. Ef glósan er á Drive sækir næsta samstilling hana aftur. Skoðaðu líka fyrri útgáfur.</string>
     <string name="note_missing">Þessi glósa er ekki lengur til. Leitaðu í ruslinu.</string>
     <string name="redo">Endurgera</string>
+    <string name="scroll_to_end">Fara í lokin</string>
+    <string name="scroll_to_start">Fara í byrjun</string>
+    <string name="scroll_position">Staðsetning í glósunni</string>
     <string name="find_in_note">Finna í glósunni</string>
     <string name="find_position">%1$d af %2$d</string>
     <string name="find_previous">Fyrri niðurstaða</string>

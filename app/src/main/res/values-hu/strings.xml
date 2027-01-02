@@ -88,6 +88,9 @@
     <string name="damaged_explanation">A jegyzet szövege megsérült ezen a telefonon. Ha a jegyzet megvan a Drive-ban, a következő szinkronizálás újra letölti. Nézze meg a korábbi verziókat is.</string>
     <string name="note_missing">Ez a jegyzet már nem létezik. Nézze meg a kukában.</string>
     <string name="redo">Újra</string>
+    <string name="scroll_to_end">Ugrás a végére</string>
+    <string name="scroll_to_start">Ugrás az elejére</string>
+    <string name="scroll_position">Hely a jegyzetben</string>
     <string name="find_in_note">Keresés a jegyzetben</string>
     <string name="find_position">%1$d / %2$d</string>
     <string name="find_previous">Előző találat</string>

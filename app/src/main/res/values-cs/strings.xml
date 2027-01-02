@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Text této poznámky je v telefonu poškozený. Pokud je poznámka na Disku, příští synchronizace ji znovu stáhne. Podívejte se také na předchozí verze.</string>
     <string name="note_missing">Tato poznámka už neexistuje. Podívejte se do koše.</string>
     <string name="redo">Opakovat</string>
+    <string name="scroll_to_end">Přejít na konec</string>
+    <string name="scroll_to_start">Přejít na začátek</string>
+    <string name="scroll_position">Pozice v poznámce</string>
     <string name="find_in_note">Najít v poznámce</string>
     <string name="find_position">%1$d z %2$d</string>
     <string name="find_previous">Předchozí výskyt</string>

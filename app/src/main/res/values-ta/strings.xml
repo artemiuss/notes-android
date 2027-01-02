@@ -88,6 +88,9 @@
     <string name="damaged_explanation">இந்தக் குறிப்பின் உரை இந்த மொபைலில் சேதமடைந்துள்ளது. குறிப்பு Driveவில் இருந்தால், அடுத்த ஒத்திசைவில் அது மீண்டும் பதிவிறக்கப்படும். முந்தைய பதிப்புகளையும் பார்க்கவும்.</string>
     <string name="note_missing">இந்தக் குறிப்பு இப்போது இல்லை. “நீக்கியவை” பகுதியில் பார்க்கவும்.</string>
     <string name="redo">மீண்டும்செய்</string>
+    <string name="scroll_to_end">இறுதிக்குச் செல்</string>
+    <string name="scroll_to_start">தொடக்கத்திற்குச் செல்</string>
+    <string name="scroll_position">குறிப்பில் உள்ள இடம்</string>
     <string name="find_in_note">குறிப்பில் தேடு</string>
     <string name="find_position">%1$d / %2$d</string>
     <string name="find_previous">முந்தைய பொருத்தம்</string>

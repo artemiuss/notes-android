@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Der Text dieser Notiz ist auf diesem Smartphone beschädigt. Wenn die Notiz in Drive ist, wird sie bei der nächsten Synchronisierung erneut heruntergeladen. Sieh auch in den früheren Versionen nach.</string>
     <string name="note_missing">Diese Notiz gibt es nicht mehr. Sieh im Papierkorb nach.</string>
     <string name="redo">Wiederholen</string>
+    <string name="scroll_to_end">Zum Ende</string>
+    <string name="scroll_to_start">Zum Anfang</string>
+    <string name="scroll_position">Position in der Notiz</string>
     <string name="find_in_note">In der Notiz suchen</string>
     <string name="find_position">%1$d von %2$d</string>
     <string name="find_previous">Vorheriger Treffer</string>

@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Тэкст гэтай нататкі пашкоджаны на гэтым тэлефоне. Калі нататка ёсць на Дыску, наступная сінхранізацыя спампуе яе зноў. Паглядзіце таксама ранейшыя версіі.</string>
     <string name="note_missing">Гэтай нататкі больш няма. Пашукайце яе ў сметніцы.</string>
     <string name="redo">Узнавіць</string>
+    <string name="scroll_to_end">У канец</string>
+    <string name="scroll_to_start">У пачатак</string>
+    <string name="scroll_position">Пазіцыя ў нататцы</string>
     <string name="find_in_note">Знайсці ў нататцы</string>
     <string name="find_position">%1$d з %2$d</string>
     <string name="find_previous">Папярэдняе супадзенне</string>

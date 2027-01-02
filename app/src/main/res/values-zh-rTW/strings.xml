@@ -88,6 +88,9 @@
     <string name="damaged_explanation">這則筆記在這支手機上的內容已損毀。如果雲端硬碟中有這則筆記，下次同步處理時會重新下載。也請查看先前版本。</string>
     <string name="note_missing">這則筆記已不存在。請到垃圾桶中查看。</string>
     <string name="redo">重做</string>
+    <string name="scroll_to_end">跳至結尾</string>
+    <string name="scroll_to_start">跳至開頭</string>
+    <string name="scroll_position">筆記中的位置</string>
     <string name="find_in_note">在筆記中尋找</string>
     <string name="find_position">%1$d / %2$d</string>
     <string name="find_previous">上一個相符項目</string>

@@ -88,6 +88,9 @@
     <string name="damaged_explanation">ഈ കുറിപ്പിലെ ടെക്സ്റ്റ് ഈ ഫോണിൽ കേടായി. കുറിപ്പ് Drive-ൽ ഉണ്ടെങ്കിൽ അടുത്ത സമന്വയം അത് വീണ്ടും ഡൗൺലോഡ് ചെയ്യും. മുമ്പത്തെ പതിപ്പുകളും നോക്കുക.</string>
     <string name="note_missing">ഈ കുറിപ്പ് ഇപ്പോൾ നിലവിലില്ല. ട്രാഷിൽ നോക്കുക.</string>
     <string name="redo">വീണ്ടും ചെയ്യുക</string>
+    <string name="scroll_to_end">അവസാനത്തിലേക്ക് പോകുക</string>
+    <string name="scroll_to_start">തുടക്കത്തിലേക്ക് പോകുക</string>
+    <string name="scroll_position">കുറിപ്പിലെ സ്ഥാനം</string>
     <string name="find_in_note">കുറിപ്പിൽ തിരയുക</string>
     <string name="find_position">%1$d/%2$d</string>
     <string name="find_previous">മുമ്പത്തെ ഫലം</string>

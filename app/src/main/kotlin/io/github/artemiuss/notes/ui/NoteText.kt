@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
@@ -142,7 +144,12 @@ internal fun rememberNotePaint(settings: Settings): Paint {
 
 /** A text of any size that cannot be changed. Only the visible pieces are laid out. */
 @Composable
-internal fun ReadOnlyText(text: String, settings: Settings, modifier: Modifier = Modifier) = InDirectionOf(text) {
+internal fun ReadOnlyText(
+    text: String,
+    settings: Settings,
+    modifier: Modifier = Modifier,
+    state: LazyListState = rememberLazyListState(),
+) = InDirectionOf(text) {
     val pieces = remember(text) { pieces(text) }
     val style = settings.noteTextStyle()
     val paint = rememberNotePaint(settings)
@@ -150,7 +157,7 @@ internal fun ReadOnlyText(text: String, settings: Settings, modifier: Modifier =
     val padding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)
     if (settings.wrapLines) {
         SelectionContainer(modifier) {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
+            LazyColumn(Modifier.fillMaxSize(), state, contentPadding = padding) {
                 items(pieces) { Piece(it, style, paint, density, wrap = true, Modifier.fillMaxWidth()) }
             }
         }
@@ -164,7 +171,7 @@ internal fun ReadOnlyText(text: String, settings: Settings, modifier: Modifier =
     BoxWithConstraints(modifier) {
         val width = longest.coerceAtLeast(maxWidth - 32.dp)
         SelectionContainer {
-            LazyColumn(Modifier.fillMaxSize().horizontalScroll(rememberScrollState()), contentPadding = padding) {
+            LazyColumn(Modifier.fillMaxSize().horizontalScroll(rememberScrollState()), state, contentPadding = padding) {
                 items(pieces) { Piece(it, aligned, paint, density, wrap = false, Modifier.width(width)) }
             }
         }

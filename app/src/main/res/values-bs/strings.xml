@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Tekst ove bilješke je oštećen na ovom telefonu. Ako je bilješka na Disku, sljedeća sinhronizacija će je ponovo preuzeti. Pogledajte i prethodne verzije.</string>
     <string name="note_missing">Ova bilješka više ne postoji. Pogledajte u otpad.</string>
     <string name="redo">Ponovi</string>
+    <string name="scroll_to_end">Idi na kraj</string>
+    <string name="scroll_to_start">Idi na početak</string>
+    <string name="scroll_position">Položaj u bilješci</string>
     <string name="find_in_note">Pronađi u bilješci</string>
     <string name="find_position">%1$d od %2$d</string>
     <string name="find_previous">Prethodni rezultat</string>

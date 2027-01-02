@@ -88,6 +88,9 @@
     <string name="damaged_explanation">ข้อความของโน้ตนี้เสียหายในโทรศัพท์เครื่องนี้ หากมีโน้ตนี้ในไดรฟ์ การซิงค์ครั้งถัดไปจะดาวน์โหลดมาใหม่ และลองดูเวอร์ชันก่อนหน้าด้วย</string>
     <string name="note_missing">ไม่มีโน้ตนี้แล้ว ลองดูในถังขยะ</string>
     <string name="redo">ทำซ้ำ</string>
+    <string name="scroll_to_end">ไปที่ท้ายโน้ต</string>
+    <string name="scroll_to_start">ไปที่ต้นโน้ต</string>
+    <string name="scroll_position">ตำแหน่งในโน้ต</string>
     <string name="find_in_note">ค้นหาในโน้ต</string>
     <string name="find_position">%1$d จาก %2$d</string>
     <string name="find_previous">รายการก่อนหน้าที่ตรงกัน</string>

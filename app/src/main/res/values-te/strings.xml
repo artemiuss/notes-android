@@ -88,6 +88,9 @@
     <string name="damaged_explanation">ఈ నోట్ టెక్స్ట్ ఈ ఫోన్‌లో పాడైంది. నోట్ Driveలో ఉంటే, తర్వాతి సింక్‌లో అది మళ్లీ డౌన్‌లోడ్ అవుతుంది. మునుపటి వెర్షన్‌లను కూడా చూడండి.</string>
     <string name="note_missing">ఈ నోట్ ఇప్పుడు లేదు. ట్రాష్‌లో చూడండి.</string>
     <string name="redo">మళ్లీ చేయండి</string>
+    <string name="scroll_to_end">చివరికి వెళ్లండి</string>
+    <string name="scroll_to_start">ప్రారంభానికి వెళ్లండి</string>
+    <string name="scroll_position">నోట్‌లో స్థానం</string>
     <string name="find_in_note">నోట్‌లో వెతకండి</string>
     <string name="find_position">%2$dలో %1$d</string>
     <string name="find_previous">మునుపటి మ్యాచ్</string>

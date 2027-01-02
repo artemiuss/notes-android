@@ -88,6 +88,9 @@
     <string name="damaged_explanation">या नोटचा मजकूर या फोनवर खराब झाला आहे. नोट Drive मध्ये असल्यास, पुढील सिंकच्या वेळी ती पुन्हा डाउनलोड होईल. मागील आवृत्त्यादेखील पहा.</string>
     <string name="note_missing">ही नोट आता अस्तित्वात नाही. ट्रॅशमध्ये पहा.</string>
     <string name="redo">पुन्हा करा</string>
+    <string name="scroll_to_end">शेवटी जा</string>
+    <string name="scroll_to_start">सुरुवातीला जा</string>
+    <string name="scroll_position">नोटमधील स्थान</string>
     <string name="find_in_note">नोटमध्ये शोधा</string>
     <string name="find_position">%2$d पैकी %1$d</string>
     <string name="find_previous">मागील जुळणी</string>

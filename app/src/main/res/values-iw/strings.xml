@@ -88,6 +88,9 @@
     <string name="damaged_explanation">הטקסט של הפתק הזה פגום בטלפון הזה. אם הפתק נמצא ב-Drive, הסנכרון הבא יוריד אותו שוב. כדאי לבדוק גם את הגרסאות הקודמות.</string>
     <string name="note_missing">הפתק הזה כבר לא קיים. כדאי לחפש אותו באשפה.</string>
     <string name="redo">ביצוע מחדש</string>
+    <string name="scroll_to_end">מעבר לסוף</string>
+    <string name="scroll_to_start">מעבר להתחלה</string>
+    <string name="scroll_position">מיקום בפתק</string>
     <string name="find_in_note">חיפוש בפתק</string>
     <string name="find_position">%1$d מתוך %2$d</string>
     <string name="find_previous">התוצאה הקודמת</string>

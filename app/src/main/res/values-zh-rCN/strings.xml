@@ -88,6 +88,9 @@
     <string name="damaged_explanation">这条笔记的内容在此手机上已损坏。如果云端硬盘中有这条笔记，下次同步时会重新下载。您也可以查看历史版本。</string>
     <string name="note_missing">这条笔记已不存在。请到回收站中查找。</string>
     <string name="redo">重做</string>
+    <string name="scroll_to_end">跳至末尾</string>
+    <string name="scroll_to_start">跳至开头</string>
+    <string name="scroll_position">笔记中的位置</string>
     <string name="find_in_note">在笔记中查找</string>
     <string name="find_position">%1$d/%2$d</string>
     <string name="find_previous">上一个匹配项</string>

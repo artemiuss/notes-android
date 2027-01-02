@@ -88,6 +88,9 @@
     <string name="damaged_explanation">이 메모의 텍스트가 이 휴대전화에서 손상되었습니다. 메모가 Drive에 있으면 다음 동기화 때 다시 다운로드됩니다. 이전 버전도 확인해 보세요.</string>
     <string name="note_missing">이 메모는 더 이상 없습니다. 휴지통을 확인하세요.</string>
     <string name="redo">다시 실행</string>
+    <string name="scroll_to_end">맨 아래로 이동</string>
+    <string name="scroll_to_start">맨 위로 이동</string>
+    <string name="scroll_position">메모 내 위치</string>
     <string name="find_in_note">메모에서 찾기</string>
     <string name="find_position">%1$d/%2$d</string>
     <string name="find_previous">이전 일치 항목</string>

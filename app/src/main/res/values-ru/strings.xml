@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Текст этой заметки на телефоне повреждён. Если она есть на Диске, следующая синхронизация скачает её снова. Посмотрите также прежние версии.</string>
     <string name="note_missing">Этой заметки больше нет. Поищите её в корзине.</string>
     <string name="redo">Повторить</string>
+    <string name="scroll_to_end">В конец</string>
+    <string name="scroll_to_start">В начало</string>
+    <string name="scroll_position">Позиция в заметке</string>
     <string name="find_in_note">Найти в заметке</string>
     <string name="find_position">%1$d из %2$d</string>
     <string name="find_previous">Предыдущее совпадение</string>

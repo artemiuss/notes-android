@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Le texte de cette note est endommagé sur ce téléphone. Si la note est dans Drive, la prochaine synchronisation la téléchargera de nouveau. Consultez aussi les versions précédentes.</string>
     <string name="note_missing">Cette note n’existe plus. Regardez dans la corbeille.</string>
     <string name="redo">Rétablir</string>
+    <string name="scroll_to_end">Aller à la fin</string>
+    <string name="scroll_to_start">Aller au début</string>
+    <string name="scroll_position">Position dans la note</string>
     <string name="find_in_note">Rechercher dans la note</string>
     <string name="find_position">%1$d sur %2$d</string>
     <string name="find_previous">Résultat précédent</string>

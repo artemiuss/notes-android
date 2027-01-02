@@ -88,6 +88,9 @@
     <string name="damaged_explanation">De tekst van deze notitie is op deze telefoon beschadigd. Als de notitie in Drive staat, wordt die bij de volgende synchronisatie opnieuw gedownload. Kijk ook bij de eerdere versies.</string>
     <string name="note_missing">Deze notitie bestaat niet meer. Kijk in de prullenbak.</string>
     <string name="redo">Opnieuw</string>
+    <string name="scroll_to_end">Naar het einde</string>
+    <string name="scroll_to_start">Naar het begin</string>
+    <string name="scroll_position">Positie in de notitie</string>
     <string name="find_in_note">Zoeken in de notitie</string>
     <string name="find_position">%1$d van %2$d</string>
     <string name="find_previous">Vorig resultaat</string>

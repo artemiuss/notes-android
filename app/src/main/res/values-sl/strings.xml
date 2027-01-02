@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Besedilo tega zapiska je v tem telefonu poškodovano. Če je zapisek v Drivu, ga bo naslednja sinhronizacija znova prenesla. Oglejte si tudi prejšnje različice.</string>
     <string name="note_missing">Ta zapisek ne obstaja več. Poglejte v smetnjak.</string>
     <string name="redo">Uveljavi</string>
+    <string name="scroll_to_end">Pojdi na konec</string>
+    <string name="scroll_to_start">Pojdi na začetek</string>
+    <string name="scroll_position">Položaj v zapisku</string>
     <string name="find_in_note">Najdi v zapisku</string>
     <string name="find_position">%1$d od %2$d</string>
     <string name="find_previous">Prejšnji zadetek</string>

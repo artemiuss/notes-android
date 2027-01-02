@@ -88,6 +88,9 @@
     <string name="damaged_explanation">এই ফোনে এই নোটের টেক্সট নষ্ট হয়ে গেছে। নোটটি Drive-এ থাকলে পরের সিঙ্কে সেটি আবার ডাউনলোড হবে। আগের ভার্সনগুলিও দেখুন।</string>
     <string name="note_missing">এই নোটটি আর নেই। ট্র্যাশে দেখুন।</string>
     <string name="redo">আবার করুন</string>
+    <string name="scroll_to_end">শেষে যান</string>
+    <string name="scroll_to_start">শুরুতে যান</string>
+    <string name="scroll_position">নোটে অবস্থান</string>
     <string name="find_in_note">নোটে খুঁজুন</string>
     <string name="find_position">%2$d-এর মধ্যে %1$d</string>
     <string name="find_previous">আগের মিল</string>

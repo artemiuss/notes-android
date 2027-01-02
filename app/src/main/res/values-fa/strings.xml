@@ -88,6 +88,9 @@
     <string name="damaged_explanation">متن این یادداشت در این تلفن خراب شده است. اگر یادداشت در Drive باشد، همگام‌سازی بعدی دوباره آن را بارگیری می‌کند. نسخه‌های قبلی را هم ببینید.</string>
     <string name="note_missing">این یادداشت دیگر وجود ندارد. در سطل زباله بگردید.</string>
     <string name="redo">ازنو</string>
+    <string name="scroll_to_end">رفتن به انتها</string>
+    <string name="scroll_to_start">رفتن به ابتدا</string>
+    <string name="scroll_position">موقعیت در یادداشت</string>
     <string name="find_in_note">یافتن در یادداشت</string>
     <string name="find_position">%1$d از %2$d</string>
     <string name="find_previous">مورد قبلی</string>

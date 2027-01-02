@@ -39,6 +39,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -170,6 +171,12 @@ internal fun EditorScreen(
     // In a .txt file, the characters of Markdown may mean something else.
     val readable = editable && state.name.endsWith(".md", ignoreCase = true)
     val reading = readable && wantsToRead
+    val scope = rememberCoroutineScope()
+    val scroll = when {
+        reading || state.content is EditorContent.ReadOnly -> remember(readingPlace) { ReadingScroll(readingPlace, scope) }
+        editable -> tools.field
+        else -> null
+    }
     val finding = editable && !reading && tools.find.open
     var asking by rememberSaveable { mutableStateOf(false) }
     val mustAsk = settings.confirmChanges && editable && state.changed
@@ -247,6 +254,16 @@ internal fun EditorScreen(
                                 { Text(stringResource(R.string.read_note)) },
                                 { close(::read) },
                             )
+                            if (scroll != null && scroll.canScroll) {
+                                DropdownMenuItem(
+                                    { Text(stringResource(R.string.scroll_to_end)) },
+                                    { close { scroll.seek(1f) } },
+                                )
+                                DropdownMenuItem(
+                                    { Text(stringResource(R.string.scroll_to_start)) },
+                                    { close { scroll.seek(0f) } },
+                                )
+                            }
                             DropdownMenuItem(
                                 { Text(stringResource(R.string.find_in_note)) },
                                 { close { tools.startFinding(replacing = false) } },
@@ -329,10 +346,11 @@ internal fun EditorScreen(
                             openAddress(context, address)?.let { model.show(Message(it)) }
                         })
 
-                    is EditorContent.ReadOnly -> ReadOnlyText(content.text, settings)
+                    is EditorContent.ReadOnly -> ReadOnlyText(content.text, settings, state = readingPlace)
                     EditorContent.Damaged -> CenteredHint(stringResource(R.string.damaged_explanation))
                     EditorContent.Missing -> CenteredHint(stringResource(R.string.note_missing))
                 }
+                if (scroll != null) NoteScrollbar(scroll, fullScreen)
                 if (fullScreen) LeaveFullScreen { fullScreen = false }
             }
             if (settings.symbolRow && editable && !reading && !finding && WindowInsets.isImeVisible) SymbolRow(tools)

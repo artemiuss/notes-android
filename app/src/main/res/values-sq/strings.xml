@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Teksti i këtij shënimi është i dëmtuar në këtë telefon. Nëse shënimi është në Disk, sinkronizimi tjetër e shkarkon përsëri. Shiko edhe versionet e mëparshme.</string>
     <string name="note_missing">Ky shënim nuk ekziston më. Shiko te koshi.</string>
     <string name="redo">Ribëj</string>
+    <string name="scroll_to_end">Shko në fund</string>
+    <string name="scroll_to_start">Shko në fillim</string>
+    <string name="scroll_position">Pozicioni në shënim</string>
     <string name="find_in_note">Gjej në shënim</string>
     <string name="find_position">%1$d nga %2$d</string>
     <string name="find_previous">Rezultati i mëparshëm</string>

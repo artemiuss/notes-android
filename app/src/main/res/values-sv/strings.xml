@@ -88,6 +88,9 @@
     <string name="damaged_explanation">Texten i den här anteckningen är skadad på den här telefonen. Om anteckningen finns i Drive laddar nästa synkronisering ned den igen. Titta även bland de tidigare versionerna.</string>
     <string name="note_missing">Den här anteckningen finns inte längre. Titta i papperskorgen.</string>
     <string name="redo">Gör om</string>
+    <string name="scroll_to_end">Gå till slutet</string>
+    <string name="scroll_to_start">Gå till början</string>
+    <string name="scroll_position">Position i anteckningen</string>
     <string name="find_in_note">Sök i anteckningen</string>
     <string name="find_position">%1$d av %2$d</string>
     <string name="find_previous">Föregående träff</string>
